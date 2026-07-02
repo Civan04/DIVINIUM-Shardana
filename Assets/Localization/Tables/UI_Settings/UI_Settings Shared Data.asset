@@ -1,0 +1,448 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: UI_Settings Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: UI_Settings
+  m_TableCollectionNameGuidString: 63e31d539cd10e43085e7cad3b89dd5d
+  m_Entries:
+  - m_Id: 2100000000001
+    m_Key: settings.audio.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000002
+    m_Key: settings.game.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000003
+    m_Key: settings.graphics.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000004
+    m_Key: settings.keyboard.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000005
+    m_Key: settings.controller.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000006
+    m_Key: settings.accessibility.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000007
+    m_Key: settings.audio.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000008
+    m_Key: settings.game.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000009
+    m_Key: settings.graphics.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000010
+    m_Key: settings.display.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000011
+    m_Key: settings.keyboard.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000012
+    m_Key: settings.controller.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000013
+    m_Key: settings.accessibility.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000014
+    m_Key: settings.help.apply
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000015
+    m_Key: settings.help.back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000016
+    m_Key: settings.audio.master_volume.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000017
+    m_Key: settings.audio.master_volume.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000018
+    m_Key: settings.audio.music_volume.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000019
+    m_Key: settings.audio.music_volume.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000020
+    m_Key: settings.audio.sfx_volume.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000021
+    m_Key: settings.audio.sfx_volume.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000022
+    m_Key: settings.audio.output_device.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000023
+    m_Key: settings.audio.output_device.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000024
+    m_Key: settings.game.auto_advance.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000025
+    m_Key: settings.game.auto_advance.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000026
+    m_Key: settings.graphics.quality.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000027
+    m_Key: settings.graphics.quality.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000028
+    m_Key: settings.graphics.render_scale.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000029
+    m_Key: settings.graphics.render_scale.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000030
+    m_Key: settings.graphics.shadow_quality.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000031
+    m_Key: settings.graphics.shadow_quality.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000032
+    m_Key: settings.graphics.shadows.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000033
+    m_Key: settings.graphics.shadows.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000034
+    m_Key: settings.graphics.anisotropic.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000035
+    m_Key: settings.graphics.anisotropic.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000036
+    m_Key: settings.graphics.antialiasing.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000037
+    m_Key: settings.graphics.antialiasing.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000038
+    m_Key: settings.display.resolution.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000039
+    m_Key: settings.display.resolution.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000040
+    m_Key: settings.display.monitor.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000041
+    m_Key: settings.display.monitor.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000042
+    m_Key: settings.display.screen_mode.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000043
+    m_Key: settings.display.screen_mode.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000044
+    m_Key: settings.display.vsync.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000045
+    m_Key: settings.display.vsync.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000046
+    m_Key: settings.display.maximum_fps.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000047
+    m_Key: settings.display.maximum_fps.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000048
+    m_Key: settings.keyboard.reset_defaults.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000049
+    m_Key: settings.keyboard.reset_defaults.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000050
+    m_Key: settings.bindings.cancel_current.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000051
+    m_Key: settings.bindings.cancel_current.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000052
+    m_Key: settings.controller.movement_control.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000053
+    m_Key: settings.controller.movement_control.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000054
+    m_Key: settings.controller.camera_control.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000055
+    m_Key: settings.controller.camera_control.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000056
+    m_Key: settings.controller.reset_defaults.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000057
+    m_Key: settings.controller.reset_defaults.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000058
+    m_Key: settings.accessibility.text_size.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000059
+    m_Key: settings.accessibility.text_size.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000060
+    m_Key: settings.accessibility.high_contrast.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000061
+    m_Key: settings.accessibility.high_contrast.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000062
+    m_Key: settings.accessibility.reduce_motion.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000063
+    m_Key: settings.accessibility.reduce_motion.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000064
+    m_Key: settings.accessibility.subtitles.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000065
+    m_Key: settings.accessibility.subtitles.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000066
+    m_Key: settings.binding.move_up.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000067
+    m_Key: settings.binding.move_down.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000068
+    m_Key: settings.binding.move_left.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000069
+    m_Key: settings.binding.move_right.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000070
+    m_Key: settings.binding.jump.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000071
+    m_Key: settings.binding.attack.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000072
+    m_Key: settings.binding.interact.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000073
+    m_Key: settings.binding.sprint.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000074
+    m_Key: settings.binding.previous.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000075
+    m_Key: settings.binding.next.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000076
+    m_Key: settings.binding.move_up.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000077
+    m_Key: settings.binding.move_down.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000078
+    m_Key: settings.binding.move_left.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000079
+    m_Key: settings.binding.move_right.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000080
+    m_Key: settings.binding.keyboard.jump.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000081
+    m_Key: settings.binding.keyboard.attack.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000082
+    m_Key: settings.binding.keyboard.interact.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000083
+    m_Key: settings.binding.keyboard.sprint.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000084
+    m_Key: settings.binding.keyboard.previous.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000085
+    m_Key: settings.binding.keyboard.next.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000086
+    m_Key: settings.binding.controller.jump.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000087
+    m_Key: settings.binding.controller.attack.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000088
+    m_Key: settings.binding.controller.interact.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000089
+    m_Key: settings.binding.controller.sprint.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000090
+    m_Key: settings.binding.controller.previous.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000091
+    m_Key: settings.binding.controller.next.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000092
+    m_Key: settings.dialog.display.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000093
+    m_Key: settings.dialog.display_confirmation.body_countdown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000094
+    m_Key: settings.dialog.unsaved.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000095
+    m_Key: settings.help.display_reverted
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000096
+    m_Key: settings.accessibility.input_sensitivity.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000097
+    m_Key: settings.accessibility.input_sensitivity.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000098
+    m_Key: settings.audio.ui_submit_volume.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000099
+    m_Key: settings.audio.ui_submit_volume.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000100
+    m_Key: settings.audio.ui_back_volume.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000101
+    m_Key: settings.audio.ui_back_volume.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000102
+    m_Key: settings.audio.ui_hover_volume.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000103
+    m_Key: settings.audio.ui_hover_volume.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000104
+    m_Key: settings.audio.ui_error_volume.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000105
+    m_Key: settings.audio.ui_error_volume.help
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 4471470395962163201
+  references:
+    version: 2
+    RefIds:
+    - rid: 4471470395962163201
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1782845908124

@@ -1,0 +1,244 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: UI_Common Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: UI_Common
+  m_TableCollectionNameGuidString: ce670f5190e774961ae48a2314bb955d
+  m_Entries:
+  - m_Id: 2000000000001
+    m_Key: common.apply
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000002
+    m_Key: common.back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000003
+    m_Key: common.cancel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000004
+    m_Key: common.discard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000005
+    m_Key: common.keep
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000006
+    m_Key: common.revert
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000007
+    m_Key: common.reset
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000008
+    m_Key: common.rebind
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000009
+    m_Key: common.start
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000010
+    m_Key: common.exit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000011
+    m_Key: common.language
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000012
+    m_Key: common.english
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000013
+    m_Key: common.italian
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000014
+    m_Key: common.on
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000015
+    m_Key: common.off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000016
+    m_Key: common.default
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000017
+    m_Key: common.system_default
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000018
+    m_Key: common.main_display
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000019
+    m_Key: common.display
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000020
+    m_Key: common.exclusive_fullscreen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000021
+    m_Key: common.fullscreen_window
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000022
+    m_Key: common.maximized_window
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000023
+    m_Key: common.windowed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000024
+    m_Key: common.unlimited
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000025
+    m_Key: common.unassigned
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000026
+    m_Key: common.unsaved_changes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000027
+    m_Key: common.unsaved_changes_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000028
+    m_Key: common.low
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000029
+    m_Key: common.medium
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000030
+    m_Key: common.high
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000031
+    m_Key: common.ultra
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000032
+    m_Key: common.small
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000033
+    m_Key: common.normal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000034
+    m_Key: common.large
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000035
+    m_Key: common.status.starting_new_game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000036
+    m_Key: common.status.continuing_game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000037
+    m_Key: common.status.loading_game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000038
+    m_Key: common.status.save_unavailable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000039
+    m_Key: common.status.new_game_prepared
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000040
+    m_Key: common.status.quitting_game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000041
+    m_Key: common.status.settings_applied
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000042
+    m_Key: common.status.changes_discarded
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000043
+    m_Key: common.status.listening_for_binding
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000044
+    m_Key: common.status.binding_conflict
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000045
+    m_Key: common.status.binding_canceled
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000046
+    m_Key: common.status.binding_reset
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000047
+    m_Key: common.dialog.new_game.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000048
+    m_Key: common.dialog.new_game.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000049
+    m_Key: common.dialog.exit.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000050
+    m_Key: common.overwrite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000051
+    m_Key: common.progress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000052
+    m_Key: common.playtime
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000053
+    m_Key: common.dialog.overwrite_save.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000054
+    m_Key: common.dialog.overwrite_save.body
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 4471470395962163205
+  references:
+    version: 2
+    RefIds:
+    - rid: 4471470395962163205
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1782846013969

@@ -1,0 +1,443 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: UI_Settings_it
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: it
+  m_SharedData: {fileID: 11400000, guid: 63e31d539cd10e43085e7cad3b89dd5d, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 2100000000001
+    m_Localized: "Audio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000002
+    m_Localized: "Gioco"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000003
+    m_Localized: "Grafica"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000004
+    m_Localized: "Binding tastiera"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000005
+    m_Localized: "Binding controller"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000006
+    m_Localized: "Accessibilita"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000007
+    m_Localized: "Regola volume generale, musica, effetti e dispositivo audio preferito."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000008
+    m_Localized: "Modifica le preferenze di gioco visibili al giocatore."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000009
+    m_Localized: "Regola qualita visiva, scala di rendering, ombre, filtro anisotropico e antialiasing."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000010
+    m_Localized: "Regola risoluzione, monitor, modalita schermo, VSync e FPS massimi."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000011
+    m_Localized: "Seleziona un comando e premi un nuovo input da tastiera o mouse."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000012
+    m_Localized: "Seleziona un comando e premi un nuovo input del controller."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000013
+    m_Localized: "Regola leggibilita, movimento, contrasto e preferenze sottotitoli."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000014
+    m_Localized: "Salva e applica le impostazioni di questa pagina."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000015
+    m_Localized: "Torna all'hub impostazioni. Se ci sono modifiche non salvate, verra mostrato un avviso."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000016
+    m_Localized: "Volume generale"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000017
+    m_Localized: "Controlla il volume globale del gioco."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000018
+    m_Localized: "Volume musica"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000019
+    m_Localized: "Controlla il volume della musica tramite il bus musica del mixer."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000020
+    m_Localized: "Volume effetti"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000021
+    m_Localized: "Controlla gli effetti sonori di gioco tramite il bus SFX del mixer."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000022
+    m_Localized: "Dispositivo output"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000023
+    m_Localized: "Seleziona il dispositivo preferito. Su Linux, il backend PulseAudio/PipeWire applica il dispositivo quando disponibile."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000024
+    m_Localized: "Avanzamento automatico dialoghi"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000025
+    m_Localized: "Quando attivo, le battute di dialogo possono avanzare automaticamente senza input di conferma."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000026
+    m_Localized: "Qualita grafica"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000027
+    m_Localized: "Cambia il preset di qualita attivo di Unity."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000028
+    m_Localized: "Scala di rendering"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000029
+    m_Localized: "Scala la risoluzione interna di rendering. Valori bassi migliorano prestazioni, valori alti aumentano la nitidezza."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000030
+    m_Localized: "Qualita ombre"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000031
+    m_Localized: "Cambia la qualita delle mappe ombra."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000032
+    m_Localized: "Ombre"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000033
+    m_Localized: "Attiva o disattiva il rendering delle ombre dove la pipeline attiva lo permette."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000034
+    m_Localized: "Filtro anisotropico"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000035
+    m_Localized: "Migliora la nitidezza delle texture viste di taglio."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000036
+    m_Localized: "Antialiasing"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000037
+    m_Localized: "Smussa i bordi seghettati usando MSAA quando supportato."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000038
+    m_Localized: "Risoluzione"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000039
+    m_Localized: "Seleziona la risoluzione di output."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000040
+    m_Localized: "Monitor"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000041
+    m_Localized: "Sposta la finestra di gioco sul monitor selezionato dove supportato."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000042
+    m_Localized: "Modalita schermo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000043
+    m_Localized: "Seleziona schermo intero, borderless, massimizzata o finestra."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000044
+    m_Localized: "VSync"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000045
+    m_Localized: "Sincronizza i frame con il refresh del display."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000046
+    m_Localized: "FPS massimi"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000047
+    m_Localized: "Limita gli FPS massimi quando VSync e disattivato."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000048
+    m_Localized: "Ripristina tastiera"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000049
+    m_Localized: "Ripristina tutti i binding di tastiera e mouse ai valori predefiniti."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000050
+    m_Localized: "Annulla riassegnazione"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000051
+    m_Localized: "Annulla l'ascolto corrente senza cambiare binding."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000052
+    m_Localized: "Controllo movimento"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000053
+    m_Localized: "Seleziona l'input del controller usato per il movimento."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000054
+    m_Localized: "Controllo camera"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000055
+    m_Localized: "Seleziona l'input del controller usato per muovere la camera."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000056
+    m_Localized: "Ripristina controller"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000057
+    m_Localized: "Ripristina tutti i binding del controller ai valori predefiniti."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000058
+    m_Localized: "Dimensione testo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000059
+    m_Localized: "Cambia la dimensione del testo del menu."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000060
+    m_Localized: "Contrasto alto"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000061
+    m_Localized: "Usa testi piu luminosi per migliorare la leggibilita."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000062
+    m_Localized: "Riduci movimento"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000063
+    m_Localized: "Riduce pulsazioni e movimento delle transizioni del menu."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000064
+    m_Localized: "Sottotitoli"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000065
+    m_Localized: "Salva la preferenza dei sottotitoli per dialoghi e scene."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000066
+    m_Localized: "Muovi su"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000067
+    m_Localized: "Muovi giu"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000068
+    m_Localized: "Muovi a sinistra"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000069
+    m_Localized: "Muovi a destra"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000070
+    m_Localized: "Salta"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000071
+    m_Localized: "Attacca"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000072
+    m_Localized: "Interagisci"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000073
+    m_Localized: "Scatta"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000074
+    m_Localized: "Precedente"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000075
+    m_Localized: "Successivo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000076
+    m_Localized: "Cambia il tasto usato per muoversi in avanti."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000077
+    m_Localized: "Cambia il tasto usato per muoversi indietro."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000078
+    m_Localized: "Cambia il tasto usato per muoversi a sinistra."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000079
+    m_Localized: "Cambia il tasto usato per muoversi a destra."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000080
+    m_Localized: "Cambia il tasto usato per saltare."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000081
+    m_Localized: "Cambia il comando usato per attaccare."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000082
+    m_Localized: "Cambia il tasto usato per interagire."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000083
+    m_Localized: "Cambia il tasto usato per scattare."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000084
+    m_Localized: "Cambia il tasto usato per elemento o scheda precedente."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000085
+    m_Localized: "Cambia il tasto usato per elemento o scheda successiva."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000086
+    m_Localized: "Cambia il pulsante del controller usato per saltare."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000087
+    m_Localized: "Cambia il pulsante del controller usato per attaccare."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000088
+    m_Localized: "Cambia il pulsante del controller usato per interagire."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000089
+    m_Localized: "Cambia il pulsante del controller usato per scattare."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000090
+    m_Localized: "Cambia il pulsante del controller usato per elemento o scheda precedente."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000091
+    m_Localized: "Cambia il pulsante del controller usato per elemento o scheda successiva."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000092
+    m_Localized: "Conferma impostazioni display"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000093
+    m_Localized: "Mantenere queste impostazioni display? Ripristino tra {seconds} secondi."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000094
+    m_Localized: "Hai modificato le impostazioni senza confermarle. Cosa vuoi fare?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000095
+    m_Localized: "Impostazioni display ripristinate."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000096
+    m_Localized: "Sensibilita input"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000097
+    m_Localized: "Salva la sensibilita preferita per i controlli di gioco."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000098
+    m_Localized: "Volume UI conferma"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000099
+    m_Localized: "Controlla il volume dei suoni UI di conferma."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000100
+    m_Localized: "Volume UI indietro"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000101
+    m_Localized: "Controlla il volume dei suoni UI di ritorno e annullamento."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000102
+    m_Localized: "Volume UI hover"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000103
+    m_Localized: "Controlla il volume dei suoni UI di hover e selezione."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000104
+    m_Localized: "Volume UI errore"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2100000000105
+    m_Localized: "Controlla il volume dei suoni UI di errore e conflitto."
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

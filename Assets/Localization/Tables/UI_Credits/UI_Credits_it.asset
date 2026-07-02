@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: UI_Credits_it
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: it
+  m_SharedData: {fileID: 11400000, guid: b7aefde138cd35b0999854185090ddd4, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 2200000000001
+    m_Localized: "DIVINIUM: SHARDANA\n\nCreato da\nDivano Studios\n\nDirezione di gioco\nIvan Carnassale\n\nDesign di gioco\nIvan Carnassale\n\nProgrammazione\nIvan Carnassale\n\nDirezione artistica\nIvan Carnassale\n\nMusica\nColonna sonora originale / assistita da AI diretta da Ivan Carnassale\n\nEffetti sonori\nKenney UI Audio by Kenney - CC0\nKenney Interface Sounds by Kenney - CC0\n\nScrittura e worldbuilding\nIvan Carnassale\n\nLocalizzazione\nInglese: Ivan Carnassale\nItaliano: Ivan Carnassale\n\nPlaytesting\n[Nome 1]\n[Nome 2]\n[Nome 3]\n\nRingraziamenti speciali\n[Nome 1]\n[Nome 2]\n[Nome 3]\n\nCreato con Unity\n\nAsset e strumenti di terze parti\nUnity Engine by Unity Technologies\nGoogle AI Studio by Google\nKenney UI Audio by Kenney - Creative Commons CC0\nKenney Interface Sounds by Kenney - Creative Commons CC0\n\nVersione {version}\nUnity {unityVersion}"
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []
