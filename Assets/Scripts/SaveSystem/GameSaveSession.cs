@@ -8,7 +8,8 @@ namespace DiviniumShardana.SaveSystem
     public sealed class GameSaveSession : MonoBehaviour
     {
         [SerializeField] private bool loadActiveSlotOnStart = true;
-        [SerializeField] private bool createDebugSaveIfMissing = true;
+        [SerializeField] private bool createDebugSaveIfMissing;
+        [SerializeField, Range(0, GameSaveManager.SaveSlotCount - 1)] private int debugSaveSlotIndex;
         [SerializeField] private bool autoSaveOnPause = true;
         [SerializeField] private bool autoSaveOnQuit = true;
         [SerializeField] private float autoSaveIntervalSeconds = 60f;
@@ -75,13 +76,18 @@ namespace DiviniumShardana.SaveSystem
                     return false;
                 }
 
-                slotIndex = 0;
+                slotIndex = FindSafeDebugSaveSlot();
+                if (!GameSaveManager.IsValidSlot(slotIndex))
+                {
+                    return false;
+                }
+
                 currentSave = GameSaveManager.CreateNewGame(slotIndex, SceneManager.GetActiveScene().name, fallbackLocationName);
             }
             else
             {
                 currentSave = GameSaveManager.Load(slotIndex);
-                if (currentSave == null && createDebugSaveIfMissing)
+                if (currentSave == null && createDebugSaveIfMissing && !GameSaveManager.HasSave(slotIndex))
                 {
                     currentSave = GameSaveManager.CreateNewGame(slotIndex, SceneManager.GetActiveScene().name, fallbackLocationName);
                 }
@@ -100,6 +106,24 @@ namespace DiviniumShardana.SaveSystem
 
             autoSaveTimer = 0f;
             return true;
+        }
+
+        private int FindSafeDebugSaveSlot()
+        {
+            if (GameSaveManager.IsValidSlot(debugSaveSlotIndex) && !GameSaveManager.HasSave(debugSaveSlotIndex))
+            {
+                return debugSaveSlotIndex;
+            }
+
+            for (int i = 0; i < GameSaveManager.SaveSlotCount; i++)
+            {
+                if (!GameSaveManager.HasSave(i))
+                {
+                    return i;
+                }
+            }
+
+            return -1;
         }
 
         public bool SaveNow()

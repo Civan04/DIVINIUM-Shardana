@@ -9,6 +9,7 @@ namespace DiviniumShardana.UI
     {
         [Header("Root")]
         public Canvas canvas;
+        public SettingsMenuView sharedSettingsView;
         public CanvasGroup splashGroup;
         public CanvasGroup mainMenuGroup;
         public CanvasGroup settingsGroup;
@@ -170,10 +171,11 @@ namespace DiviniumShardana.UI
 
         public bool HasCoreReferences()
         {
+            bool hasSettings = sharedSettingsView != null && sharedSettingsView.HasCoreReferences ||
+                               settingsGroup != null && settingsHubGroup != null && unsavedDialogGroup != null && displayConfirmDialogGroup != null;
             return splashGroup != null &&
                    mainMenuGroup != null &&
-                   settingsGroup != null &&
-                   settingsHubGroup != null &&
+                   hasSettings &&
                    loadGameGroup != null &&
                    creditsGroup != null &&
                    confirmationDialogGroup != null;

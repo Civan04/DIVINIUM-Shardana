@@ -9,7 +9,7 @@ namespace DiviniumShardana.Editor
     {
         private const string MainMenuScenePath = "Assets/Scenes/MainMenu.unity";
 
-        [MenuItem("DIVINIUM/Main Menu/Rebuild Scene-Driven View")]
+        [MenuItem("DIVINIUM/Main Menu/Validate Scene-Driven View")]
         public static void RebuildCurrentSceneMainMenu()
         {
             MainMenuController controller = Object.FindFirstObjectByType<MainMenuController>();
@@ -19,8 +19,18 @@ namespace DiviniumShardana.Editor
                 return;
             }
 
-            controller.RebuildSceneDrivenMenuViewForEditor();
+            MainMenuView view = controller.GetComponentInChildren<MainMenuView>(true);
+            if (view == null || !view.HasCoreReferences())
+            {
+                Debug.LogError("The main menu scene does not contain a fully configured MainMenuView.");
+                return;
+            }
+
+            SerializedObject serializedController = new SerializedObject(controller);
+            serializedController.FindProperty("sceneView").objectReferenceValue = view;
+            serializedController.ApplyModifiedPropertiesWithoutUndo();
             EditorSceneManager.MarkSceneDirty(controller.gameObject.scene);
+            Debug.Log("Main menu scene-driven view is configured correctly.");
         }
 
         public static void RebuildMainMenuScene()
