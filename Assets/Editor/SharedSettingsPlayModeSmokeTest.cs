@@ -1,8 +1,10 @@
 using System;
+using DiviniumShardana.Audio;
 using DiviniumShardana.UI;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.UI;
 
 namespace DiviniumShardana.Editor
@@ -15,6 +17,7 @@ namespace DiviniumShardana.Editor
         private const string LanguageKey = "divinium.shared_settings_smoke.language";
         private const string MainMenuScenePath = "Assets/Scenes/MainMenu.unity";
         private const string GameplayScenePath = "Assets/Scenes/Gameplay.unity";
+        private const string AudioMixerPath = "Assets/Audio/MainAudioMixer.mixer";
 
         static SharedSettingsPlayModeSmokeTest()
         {
@@ -88,6 +91,7 @@ namespace DiviniumShardana.Editor
         {
             MainMenuView menu = UnityEngine.Object.FindFirstObjectByType<MainMenuView>(FindObjectsInactive.Include);
             Require(menu != null && menu.sharedSettingsView != null, "MainMenu shared settings view is missing.");
+            RequireUiAudioService();
             menu.settingsButton.onClick.Invoke();
             TestSettingsFlow(menu.sharedSettingsView);
         }
@@ -97,6 +101,7 @@ namespace DiviniumShardana.Editor
             PauseMenuController controller = UnityEngine.Object.FindFirstObjectByType<PauseMenuController>(FindObjectsInactive.Include);
             PauseMenuView menu = UnityEngine.Object.FindFirstObjectByType<PauseMenuView>(FindObjectsInactive.Include);
             Require(controller != null && menu != null && menu.sharedSettingsView != null, "Gameplay pause settings view is missing.");
+            RequireUiAudioService();
             controller.OpenPauseMenu();
             controller.ShowSettingsMenu();
             TestSettingsFlow(menu.sharedSettingsView);
@@ -105,6 +110,7 @@ namespace DiviniumShardana.Editor
 
         private static void TestSettingsFlow(SettingsMenuView settingsView)
         {
+            RequireNoLegacyUiVolumeRows(settingsView);
             SerializedProperty references = new SerializedObject(settingsView).FindProperty("references");
             CanvasGroup root = GetObject<CanvasGroup>(references, "root");
             CanvasGroup hub = GetObject<CanvasGroup>(references, "hub");
@@ -112,8 +118,13 @@ namespace DiviniumShardana.Editor
 
             GetObject<Button>(references, "audioCategoryButton").onClick.Invoke();
             Slider master = GetObject<Slider>(references, "masterVolumeSlider");
-            master.value = master.value > 0.5f ? 0.35f : 0.8f;
+            Slider uiVolume = GetObject<Slider>(references, "uiVolumeSlider");
             SerializedProperty audioPage = references.FindPropertyRelative("audioPage");
+            Button audioApply = GetObject<Button>(audioPage, "applyButton");
+            VerifyUiMixerVolume(uiVolume, audioApply);
+
+            master.value = master.value > 0.5f ? 0.35f : 0.8f;
+            uiVolume.value = uiVolume.value > 0.5f ? 0.4f : 0.85f;
             GetObject<Button>(audioPage, "backButton").onClick.Invoke();
             Require(IsVisible(GetObject<CanvasGroup>(references, "unsavedDialog")), "Unsaved changes dialog did not open.");
             GetObject<Button>(references, "unsavedDiscardButton").onClick.Invoke();
@@ -127,6 +138,55 @@ namespace DiviniumShardana.Editor
 
             GetObject<Button>(references, "hubBackButton").onClick.Invoke();
             Require(!root.gameObject.activeSelf, "Settings root did not close.");
+        }
+
+        private static void RequireNoLegacyUiVolumeRows(SettingsMenuView settingsView)
+        {
+            string[] legacyNames =
+            {
+                "Submit UI Volume Row",
+                "Back UI Volume Row",
+                "Hover UI Volume Row",
+                "Error UI Volume Row"
+            };
+            Transform[] transforms = settingsView.GetComponentsInChildren<Transform>(true);
+            for (int i = 0; i < transforms.Length; i++)
+            {
+                for (int j = 0; j < legacyNames.Length; j++)
+                {
+                    Require(transforms[i].name != legacyNames[j], "Legacy UI volume row is still present: " + legacyNames[j]);
+                }
+            }
+        }
+
+        private static void RequireUiAudioService()
+        {
+            Require(UIAudioService.IsConfigured, "UI audio service is not routed to an AudioMixer group.");
+            Require(UIAudioService.OutputGroupName == "UI", "UI audio service is not routed to the UI mixer group.");
+            UIAudioService[] services = UnityEngine.Object.FindObjectsByType<UIAudioService>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            Require(services.Length == 1, "Expected exactly one persistent UI audio service.");
+            Require(services[0].GetComponents<AudioSource>().Length == 1, "UI audio service must own exactly one AudioSource.");
+        }
+
+        private static void VerifyUiMixerVolume(Slider slider, Button applyButton)
+        {
+            AudioMixer mixer = AssetDatabase.LoadAssetAtPath<AudioMixer>(AudioMixerPath);
+            Require(mixer != null, "MainAudioMixer asset is missing.");
+            float original = slider.value;
+            float testValue = original > 0.5f ? 0.4f : 0.85f;
+            try
+            {
+                slider.value = testValue;
+                applyButton.onClick.Invoke();
+                Require(mixer.GetFloat("UIVolume", out float decibels), "UIVolume is not exposed on MainAudioMixer.");
+                float expected = Mathf.Log10(testValue) * 20f;
+                Require(Mathf.Abs(decibels - expected) < 0.05f, "UI Volume was not applied to MainAudioMixer.");
+            }
+            finally
+            {
+                slider.value = original;
+                applyButton.onClick.Invoke();
+            }
         }
 
         private static T GetObject<T>(SerializedProperty parent, string name) where T : UnityEngine.Object

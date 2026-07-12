@@ -3,12 +3,12 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
 using UnityEngine.SceneManagement;
-using UnityEngine.UI;
 
 namespace DiviniumShardana.UI
 {
     public sealed class LoadingScreen : MonoBehaviour
     {
+        private const string PrefabResourcePath = "UI/LoadingScreen";
         private const string LanguagePreferenceKey = "divinium.language";
         private const string ItalianCode = "it";
 
@@ -35,20 +35,13 @@ namespace DiviniumShardana.UI
         [SerializeField] private float minimumDisplayTime = 1.2f;
         [SerializeField] private float progressFillSpeed = 0.75f;
         [SerializeField] private float tipInterval = 5f;
+        [SerializeField] private LoadingScreenView sceneView;
 
-        private Canvas canvas;
-        private CanvasGroup canvasGroup;
-        private Text titleText;
-        private Text progressText;
-        private Text tipText;
-        private RectTransform progressFill;
         private Coroutine loadingRoutine;
         private int tipIndex;
         private float displayedProgress;
         private float nextTipTime;
         private float lastInputTipTime;
-        private bool interfaceBuilt;
-
         private bool IsItalian => PlayerPrefs.GetString(LanguagePreferenceKey, string.Empty) == ItalianCode;
 
         public static bool IsLoading => instance != null && instance.loadingRoutine != null;
@@ -61,7 +54,17 @@ namespace DiviniumShardana.UI
                 return;
             }
 
-            EnsureInstance().BeginLoad(sceneName);
+            LoadingScreen loadingScreen = EnsureInstance();
+            if (loadingScreen != null)
+            {
+                loadingScreen.BeginLoad(sceneName);
+            }
+        }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetState()
+        {
+            instance = null;
         }
 
         private static LoadingScreen EnsureInstance()
@@ -71,9 +74,22 @@ namespace DiviniumShardana.UI
                 return instance;
             }
 
-            GameObject root = new GameObject("Loading Screen", typeof(RectTransform));
-            instance = root.AddComponent<LoadingScreen>();
-            DontDestroyOnLoad(root);
+            instance = FindFirstObjectByType<LoadingScreen>(FindObjectsInactive.Include);
+            if (instance != null)
+            {
+                return instance;
+            }
+
+            GameObject prefab = Resources.Load<GameObject>(PrefabResourcePath);
+            if (prefab == null || prefab.GetComponent<LoadingScreen>() == null)
+            {
+                Debug.LogError("LoadingScreen prefab is missing from Resources/" + PrefabResourcePath + ".");
+                return null;
+            }
+
+            GameObject root = Instantiate(prefab);
+            root.name = "Loading Screen";
+            instance = root.GetComponent<LoadingScreen>();
             return instance;
         }
 
@@ -87,10 +103,26 @@ namespace DiviniumShardana.UI
 
             instance = this;
             DontDestroyOnLoad(gameObject);
-            if (canvas == null)
+            if (sceneView == null)
             {
-                BuildInterface();
-                HideImmediate();
+                sceneView = GetComponentInChildren<LoadingScreenView>(true);
+            }
+
+            if (sceneView == null || !sceneView.HasCoreReferences)
+            {
+                Debug.LogError("LoadingScreen requires a configured LoadingScreenView prefab.");
+                enabled = false;
+                return;
+            }
+
+            HideImmediate();
+        }
+
+        private void OnDestroy()
+        {
+            if (instance == this)
+            {
+                instance = null;
             }
         }
 
@@ -107,7 +139,7 @@ namespace DiviniumShardana.UI
         private IEnumerator LoadSceneRoutine(string sceneName)
         {
             Time.timeScale = 1f;
-            Show(sceneName);
+            Show();
 
             AsyncOperation operation = SceneManager.LoadSceneAsync(sceneName);
             if (operation == null)
@@ -151,132 +183,37 @@ namespace DiviniumShardana.UI
             loadingRoutine = null;
         }
 
-        private void BuildInterface()
-        {
-            if (interfaceBuilt)
-            {
-                return;
-            }
-
-            interfaceBuilt = true;
-            gameObject.layer = 0;
-
-            canvas = gameObject.GetComponent<Canvas>();
-            if (canvas == null)
-            {
-                canvas = gameObject.AddComponent<Canvas>();
-            }
-
-            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            canvas.sortingOrder = 5000;
-
-            CanvasScaler scaler = gameObject.GetComponent<CanvasScaler>();
-            if (scaler == null)
-            {
-                scaler = gameObject.AddComponent<CanvasScaler>();
-            }
-
-            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(1920f, 1080f);
-            scaler.matchWidthOrHeight = 0.5f;
-
-            if (gameObject.GetComponent<GraphicRaycaster>() == null)
-            {
-                gameObject.AddComponent<GraphicRaycaster>();
-            }
-
-            canvasGroup = gameObject.GetComponent<CanvasGroup>();
-            if (canvasGroup == null)
-            {
-                canvasGroup = gameObject.AddComponent<CanvasGroup>();
-            }
-
-            if (transform is RectTransform rootRect)
-            {
-                StretchToParent(rootRect);
-            }
-
-            RectTransform background = CreatePanel("Background", transform, MenuVisualStyle.BackgroundColor);
-            StretchToParent(background);
-
-            RectTransform panel = CreatePanel("Loading Frame", transform, MenuVisualStyle.PanelColor);
-            SetAnchoredRect(panel, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(980f, 390f), Vector2.zero);
-
-            RectTransform leftAccent = CreatePanel("Shardana Accent", panel, MenuVisualStyle.TealColor);
-            SetAnchoredRect(leftAccent, new Vector2(0.06f, 0.5f), new Vector2(0.06f, 0.5f), new Vector2(5f, 270f), Vector2.zero);
-
-            RectTransform topRule = CreatePanel("Gold Rule", panel, MenuVisualStyle.GoldColor);
-            SetAnchoredRect(topRule, new Vector2(0.5f, 0.68f), new Vector2(0.5f, 0.68f), new Vector2(620f, 2f), Vector2.zero);
-
-            Text brandText = CreateText("Brand", panel, "DIVINIUM SHARDANA", 24, MenuVisualStyle.TealColor, TextAnchor.MiddleCenter, FontStyle.Bold, true);
-            SetAnchoredRect(brandText.rectTransform, new Vector2(0.5f, 0.82f), new Vector2(0.5f, 0.82f), new Vector2(720f, 44f), Vector2.zero);
-
-            titleText = CreateText("Title", panel, string.Empty, 48, MenuVisualStyle.GoldColor, TextAnchor.MiddleCenter, FontStyle.Bold, true);
-            SetAnchoredRect(titleText.rectTransform, new Vector2(0.5f, 0.6f), new Vector2(0.5f, 0.6f), new Vector2(760f, 76f), Vector2.zero);
-
-            RectTransform progressFrame = CreatePanel("Progress Frame", panel, MenuVisualStyle.RowColor);
-            SetAnchoredRect(progressFrame, new Vector2(0.5f, 0.43f), new Vector2(0.5f, 0.43f), new Vector2(760f, 34f), Vector2.zero);
-
-            RectTransform progressTrack = CreatePanel("Progress Track", progressFrame, MenuVisualStyle.SurfaceColor);
-            StretchToParent(progressTrack);
-            progressTrack.offsetMin = new Vector2(3f, 3f);
-            progressTrack.offsetMax = new Vector2(-3f, -3f);
-
-            progressFill = CreatePanel("Progress Fill", progressTrack, MenuVisualStyle.GoldColor);
-            progressFill.anchorMin = Vector2.zero;
-            progressFill.anchorMax = new Vector2(0f, 1f);
-            progressFill.offsetMin = Vector2.zero;
-            progressFill.offsetMax = Vector2.zero;
-            progressFill.pivot = new Vector2(0f, 0.5f);
-
-            progressText = CreateText("Progress", panel, string.Empty, 22, MenuVisualStyle.PaleTextColor, TextAnchor.MiddleCenter, FontStyle.Bold);
-            SetAnchoredRect(progressText.rectTransform, new Vector2(0.5f, 0.31f), new Vector2(0.5f, 0.31f), new Vector2(300f, 42f), Vector2.zero);
-
-            tipText = CreateText("Tip", panel, string.Empty, 24, MenuVisualStyle.MutedTextColor, TextAnchor.MiddleCenter, FontStyle.Normal);
-            SetAnchoredRect(tipText.rectTransform, new Vector2(0.5f, 0.16f), new Vector2(0.5f, 0.16f), new Vector2(820f, 84f), Vector2.zero);
-        }
-
-        private void Show(string sceneName)
+        private void Show()
         {
             displayedProgress = 0f;
             tipIndex = Random.Range(0, TipsEnglish.Length);
             nextTipTime = Time.unscaledTime + tipInterval;
             lastInputTipTime = -1f;
-            canvas.enabled = true;
-            canvasGroup.alpha = 1f;
-            canvasGroup.interactable = false;
-            canvasGroup.blocksRaycasts = true;
-            titleText.text = IsItalian ? "Caricamento" : "Loading";
+            sceneView.SetVisibleImmediate(true);
+            sceneView.TitleText.text = IsItalian ? "Caricamento" : "Loading";
             ShowCurrentTip();
             UpdateProgress(0f);
         }
 
         private void HideImmediate()
         {
-            if (canvas != null)
+            if (sceneView != null && sceneView.HasCoreReferences)
             {
-                canvas.enabled = false;
-            }
-
-            if (canvasGroup != null)
-            {
-                canvasGroup.alpha = 0f;
-                canvasGroup.interactable = false;
-                canvasGroup.blocksRaycasts = false;
+                sceneView.SetVisibleImmediate(false);
             }
         }
 
         private void UpdateProgress(float progress)
         {
             float normalizedProgress = Mathf.Clamp01(progress);
-            if (progressFill != null)
+            if (sceneView != null && sceneView.ProgressFill != null)
             {
-                progressFill.anchorMax = new Vector2(normalizedProgress, 1f);
+                sceneView.ProgressFill.anchorMax = new Vector2(normalizedProgress, 1f);
             }
 
-            if (progressText != null)
+            if (sceneView != null && sceneView.ProgressText != null)
             {
-                progressText.text = Mathf.RoundToInt(normalizedProgress * 100f) + "%";
+                sceneView.ProgressText.text = Mathf.RoundToInt(normalizedProgress * 100f) + "%";
             }
         }
 
@@ -324,54 +261,7 @@ namespace DiviniumShardana.UI
         {
             string prefix = IsItalian ? "Suggerimento: " : "Tip: ";
             string[] tips = IsItalian ? TipsItalian : TipsEnglish;
-            tipText.text = prefix + tips[Mathf.Clamp(tipIndex, 0, tips.Length - 1)];
-        }
-
-        private RectTransform CreatePanel(string name, Transform parent, Color color)
-        {
-            GameObject panelObject = new GameObject(name, typeof(RectTransform), typeof(Image));
-            panelObject.transform.SetParent(parent, false);
-            Image image = panelObject.GetComponent<Image>();
-            image.color = color;
-            return panelObject.GetComponent<RectTransform>();
-        }
-
-        private Text CreateText(string name, Transform parent, string content, int fontSize, Color color, TextAnchor alignment, FontStyle style, bool useDisplayFont = false)
-        {
-            GameObject textObject = new GameObject(name, typeof(RectTransform), typeof(Text));
-            textObject.transform.SetParent(parent, false);
-            Text text = textObject.GetComponent<Text>();
-            text.text = content;
-            text.font = MenuVisualStyle.GetFont(useDisplayFont);
-            text.fontSize = fontSize;
-            text.fontStyle = style;
-            text.alignment = alignment;
-            text.color = color;
-            text.horizontalOverflow = HorizontalWrapMode.Wrap;
-            text.verticalOverflow = VerticalWrapMode.Truncate;
-            text.resizeTextForBestFit = true;
-            text.resizeTextMinSize = Mathf.Max(12, fontSize - 10);
-            text.resizeTextMaxSize = fontSize;
-            text.raycastTarget = false;
-            return text;
-        }
-
-        private static void StretchToParent(RectTransform rectTransform)
-        {
-            rectTransform.anchorMin = Vector2.zero;
-            rectTransform.anchorMax = Vector2.one;
-            rectTransform.offsetMin = Vector2.zero;
-            rectTransform.offsetMax = Vector2.zero;
-            rectTransform.localScale = Vector3.one;
-        }
-
-        private static void SetAnchoredRect(RectTransform rectTransform, Vector2 anchorMin, Vector2 anchorMax, Vector2 size, Vector2 position)
-        {
-            rectTransform.anchorMin = anchorMin;
-            rectTransform.anchorMax = anchorMax;
-            rectTransform.sizeDelta = size;
-            rectTransform.anchoredPosition = position;
-            rectTransform.localScale = Vector3.one;
+            sceneView.TipText.text = prefix + tips[Mathf.Clamp(tipIndex, 0, tips.Length - 1)];
         }
 
     }

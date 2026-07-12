@@ -65,18 +65,12 @@ namespace DiviniumShardana.UI
         public Slider masterVolumeSlider;
         public Slider musicVolumeSlider;
         public Slider sfxVolumeSlider;
-        public Slider uiSubmitVolumeSlider;
-        public Slider uiBackVolumeSlider;
-        public Slider uiHoverVolumeSlider;
-        public Slider uiErrorVolumeSlider;
+        public Slider uiVolumeSlider;
         public Button audioOutputButton;
         public Text masterVolumeValueText;
         public Text musicVolumeValueText;
         public Text sfxVolumeValueText;
-        public Text uiSubmitVolumeValueText;
-        public Text uiBackVolumeValueText;
-        public Text uiHoverVolumeValueText;
-        public Text uiErrorVolumeValueText;
+        public Text uiVolumeValueText;
         public Text audioOutputValueText;
         public Button autoAdvanceButton;
         public Text autoAdvanceValueText;
@@ -108,21 +102,17 @@ namespace DiviniumShardana.UI
         public Text keyboardCancelValueText;
         public MainMenuBindingRowView[] keyboardBindingRows;
         public Button controllerMoveButton;
-        public Button controllerLookButton;
         public Button controllerResetButton;
         public Button controllerCancelButton;
         public Text controllerMoveValueText;
-        public Text controllerLookValueText;
         public Text controllerResetValueText;
         public Text controllerCancelValueText;
         public MainMenuBindingRowView[] controllerBindingRows;
         public Button textScaleButton;
-        public Button inputSensitivityButton;
         public Button highContrastButton;
         public Button reduceMotionButton;
         public Button subtitlesButton;
         public Text textScaleValueText;
-        public Text inputSensitivityValueText;
         public Text highContrastValueText;
         public Text reduceMotionValueText;
         public Text subtitlesValueText;
@@ -134,14 +124,13 @@ namespace DiviniumShardana.UI
             controllerCategoryButton != null && accessibilityCategoryButton != null && hubBackButton != null &&
             HasPage(audioPage) && HasPage(gameplayPage) && HasPage(graphicsPage) && HasPage(displayPage) &&
             HasPage(keyboardPage) && HasPage(controllerPage) && HasPage(accessibilityPage) &&
-            masterVolumeSlider != null && musicVolumeSlider != null && sfxVolumeSlider != null &&
-            uiSubmitVolumeSlider != null && uiBackVolumeSlider != null && uiHoverVolumeSlider != null && uiErrorVolumeSlider != null &&
+            masterVolumeSlider != null && musicVolumeSlider != null && sfxVolumeSlider != null && uiVolumeSlider != null &&
             audioOutputButton != null && autoAdvanceButton != null && graphicsQualityButton != null && renderScaleSlider != null &&
             shadowQualityButton != null && shadowsButton != null && anisotropicButton != null && antialiasingButton != null &&
             resolutionButton != null && monitorButton != null && screenModeButton != null && vsyncButton != null && fpsButton != null &&
             keyboardResetButton != null && keyboardCancelButton != null && HasBindingRows(keyboardBindingRows, 10) &&
-            controllerMoveButton != null && controllerLookButton != null && controllerResetButton != null && controllerCancelButton != null &&
-            HasBindingRows(controllerBindingRows, 6) && textScaleButton != null && inputSensitivityButton != null &&
+            controllerMoveButton != null && controllerResetButton != null && controllerCancelButton != null &&
+            HasBindingRows(controllerBindingRows, 6) && textScaleButton != null &&
             highContrastButton != null && reduceMotionButton != null && subtitlesButton != null &&
             unsavedApplyButton != null && unsavedDiscardButton != null && unsavedCancelButton != null &&
             displayConfirmKeepButton != null && displayConfirmRevertButton != null;
@@ -180,10 +169,8 @@ namespace DiviniumShardana.UI
                 view.graphicsCategoryButton, view.displayCategoryButton, view.keyboardCategoryButton, view.controllerCategoryButton,
                 view.accessibilityCategoryButton, view.settingsHubBackButton,
                 view.audioPage, view.gameplayPage, view.graphicsPage, view.displayPage, view.keyboardPage, view.controllerPage, view.accessibilityPage,
-                view.masterVolumeSlider, view.musicVolumeSlider, view.sfxVolumeSlider, view.uiSubmitVolumeSlider, view.uiBackVolumeSlider,
-                view.uiHoverVolumeSlider, view.uiErrorVolumeSlider, view.audioOutputButton,
-                view.masterVolumeValueText, view.musicVolumeValueText, view.sfxVolumeValueText, view.uiSubmitVolumeValueText,
-                view.uiBackVolumeValueText, view.uiHoverVolumeValueText, view.uiErrorVolumeValueText, view.audioOutputValueText,
+                view.masterVolumeSlider, view.musicVolumeSlider, view.sfxVolumeSlider, view.uiVolumeSlider, view.audioOutputButton,
+                view.masterVolumeValueText, view.musicVolumeValueText, view.sfxVolumeValueText, view.uiVolumeValueText, view.audioOutputValueText,
                 view.autoAdvanceButton, view.autoAdvanceValueText,
                 view.graphicsQualityButton, view.renderScaleSlider, view.shadowQualityButton, view.shadowsButton, view.anisotropicButton,
                 view.antialiasingButton, view.graphicsQualityValueText, view.renderScaleValueText, view.shadowQualityValueText,
@@ -191,10 +178,10 @@ namespace DiviniumShardana.UI
                 view.resolutionButton, view.monitorButton, view.screenModeButton, view.vsyncButton, view.fpsButton,
                 view.resolutionValueText, view.monitorValueText, view.screenModeValueText, view.vsyncValueText, view.fpsValueText,
                 view.keyboardResetButton, view.keyboardCancelButton, view.keyboardResetValueText, view.keyboardCancelValueText, view.keyboardBindingRows,
-                view.controllerMoveButton, view.controllerLookButton, view.controllerResetButton, view.controllerCancelButton,
-                view.controllerMoveValueText, view.controllerLookValueText, view.controllerResetValueText, view.controllerCancelValueText,
-                view.controllerBindingRows, view.textScaleButton, view.inputSensitivityButton, view.highContrastButton, view.reduceMotionButton,
-                view.subtitlesButton, view.textScaleValueText, view.inputSensitivityValueText, view.highContrastValueText,
+                view.controllerMoveButton, view.controllerResetButton, view.controllerCancelButton,
+                view.controllerMoveValueText, view.controllerResetValueText, view.controllerCancelValueText,
+                view.controllerBindingRows, view.textScaleButton, view.highContrastButton, view.reduceMotionButton,
+                view.subtitlesButton, view.textScaleValueText, view.highContrastValueText,
                 view.reduceMotionValueText, view.subtitlesValueText);
         }
 
@@ -215,10 +202,8 @@ namespace DiviniumShardana.UI
                 view.graphicsCategoryButton, view.displayCategoryButton, view.keyboardCategoryButton, view.controllerCategoryButton,
                 view.accessibilityCategoryButton, view.settingsHubBackButton,
                 view.audioPage, view.gameplayPage, view.graphicsPage, view.displayPage, view.keyboardPage, view.controllerPage, view.accessibilityPage,
-                view.masterVolumeSlider, view.musicVolumeSlider, view.sfxVolumeSlider, view.uiSubmitVolumeSlider, view.uiBackVolumeSlider,
-                view.uiHoverVolumeSlider, view.uiErrorVolumeSlider, view.audioOutputButton,
-                view.masterVolumeValueText, view.musicVolumeValueText, view.sfxVolumeValueText, view.uiSubmitVolumeValueText,
-                view.uiBackVolumeValueText, view.uiHoverVolumeValueText, view.uiErrorVolumeValueText, view.audioOutputValueText,
+                view.masterVolumeSlider, view.musicVolumeSlider, view.sfxVolumeSlider, view.uiVolumeSlider, view.audioOutputButton,
+                view.masterVolumeValueText, view.musicVolumeValueText, view.sfxVolumeValueText, view.uiVolumeValueText, view.audioOutputValueText,
                 view.autoAdvanceButton, view.autoAdvanceValueText,
                 view.graphicsQualityButton, view.renderScaleSlider, view.shadowQualityButton, view.shadowsButton, view.anisotropicButton,
                 view.antialiasingButton, view.graphicsQualityValueText, view.renderScaleValueText, view.shadowQualityValueText,
@@ -226,10 +211,10 @@ namespace DiviniumShardana.UI
                 view.resolutionButton, view.monitorButton, view.screenModeButton, view.vsyncButton, view.fpsButton,
                 view.resolutionValueText, view.monitorValueText, view.screenModeValueText, view.vsyncValueText, view.fpsValueText,
                 view.keyboardResetButton, view.keyboardCancelButton, view.keyboardResetValueText, view.keyboardCancelValueText, view.keyboardBindingRows,
-                view.controllerMoveButton, view.controllerLookButton, view.controllerResetButton, view.controllerCancelButton,
-                view.controllerMoveValueText, view.controllerLookValueText, view.controllerResetValueText, view.controllerCancelValueText,
-                view.controllerBindingRows, view.textScaleButton, view.inputSensitivityButton, view.highContrastButton, view.reduceMotionButton,
-                view.subtitlesButton, view.textScaleValueText, view.inputSensitivityValueText, view.highContrastValueText,
+                view.controllerMoveButton, view.controllerResetButton, view.controllerCancelButton,
+                view.controllerMoveValueText, view.controllerResetValueText, view.controllerCancelValueText,
+                view.controllerBindingRows, view.textScaleButton, view.highContrastButton, view.reduceMotionButton,
+                view.subtitlesButton, view.textScaleValueText, view.highContrastValueText,
                 view.reduceMotionValueText, view.subtitlesValueText);
         }
 
@@ -245,10 +230,8 @@ namespace DiviniumShardana.UI
             MainMenuSettingsPageView audioPage, MainMenuSettingsPageView gameplayPage, MainMenuSettingsPageView graphicsPage,
             MainMenuSettingsPageView displayPage, MainMenuSettingsPageView keyboardPage, MainMenuSettingsPageView controllerPage,
             MainMenuSettingsPageView accessibilityPage,
-            Slider masterVolumeSlider, Slider musicVolumeSlider, Slider sfxVolumeSlider, Slider uiSubmitVolumeSlider,
-            Slider uiBackVolumeSlider, Slider uiHoverVolumeSlider, Slider uiErrorVolumeSlider, Button audioOutputButton,
-            Text masterVolumeValueText, Text musicVolumeValueText, Text sfxVolumeValueText, Text uiSubmitVolumeValueText,
-            Text uiBackVolumeValueText, Text uiHoverVolumeValueText, Text uiErrorVolumeValueText, Text audioOutputValueText,
+            Slider masterVolumeSlider, Slider musicVolumeSlider, Slider sfxVolumeSlider, Slider uiVolumeSlider, Button audioOutputButton,
+            Text masterVolumeValueText, Text musicVolumeValueText, Text sfxVolumeValueText, Text uiVolumeValueText, Text audioOutputValueText,
             Button autoAdvanceButton, Text autoAdvanceValueText,
             Button graphicsQualityButton, Slider renderScaleSlider, Button shadowQualityButton, Button shadowsButton,
             Button anisotropicButton, Button antialiasingButton, Text graphicsQualityValueText, Text renderScaleValueText,
@@ -257,11 +240,11 @@ namespace DiviniumShardana.UI
             Text resolutionValueText, Text monitorValueText, Text screenModeValueText, Text vsyncValueText, Text fpsValueText,
             Button keyboardResetButton, Button keyboardCancelButton, Text keyboardResetValueText, Text keyboardCancelValueText,
             MainMenuBindingRowView[] keyboardBindingRows,
-            Button controllerMoveButton, Button controllerLookButton, Button controllerResetButton, Button controllerCancelButton,
-            Text controllerMoveValueText, Text controllerLookValueText, Text controllerResetValueText, Text controllerCancelValueText,
+            Button controllerMoveButton, Button controllerResetButton, Button controllerCancelButton,
+            Text controllerMoveValueText, Text controllerResetValueText, Text controllerCancelValueText,
             MainMenuBindingRowView[] controllerBindingRows,
-            Button textScaleButton, Button inputSensitivityButton, Button highContrastButton, Button reduceMotionButton,
-            Button subtitlesButton, Text textScaleValueText, Text inputSensitivityValueText, Text highContrastValueText,
+            Button textScaleButton, Button highContrastButton, Button reduceMotionButton,
+            Button subtitlesButton, Text textScaleValueText, Text highContrastValueText,
             Text reduceMotionValueText, Text subtitlesValueText)
         {
             return new SettingsMenuReferences
@@ -304,18 +287,12 @@ namespace DiviniumShardana.UI
                 masterVolumeSlider = masterVolumeSlider,
                 musicVolumeSlider = musicVolumeSlider,
                 sfxVolumeSlider = sfxVolumeSlider,
-                uiSubmitVolumeSlider = uiSubmitVolumeSlider,
-                uiBackVolumeSlider = uiBackVolumeSlider,
-                uiHoverVolumeSlider = uiHoverVolumeSlider,
-                uiErrorVolumeSlider = uiErrorVolumeSlider,
+                uiVolumeSlider = uiVolumeSlider,
                 audioOutputButton = audioOutputButton,
                 masterVolumeValueText = masterVolumeValueText,
                 musicVolumeValueText = musicVolumeValueText,
                 sfxVolumeValueText = sfxVolumeValueText,
-                uiSubmitVolumeValueText = uiSubmitVolumeValueText,
-                uiBackVolumeValueText = uiBackVolumeValueText,
-                uiHoverVolumeValueText = uiHoverVolumeValueText,
-                uiErrorVolumeValueText = uiErrorVolumeValueText,
+                uiVolumeValueText = uiVolumeValueText,
                 audioOutputValueText = audioOutputValueText,
                 autoAdvanceButton = autoAdvanceButton,
                 autoAdvanceValueText = autoAdvanceValueText,
@@ -347,21 +324,17 @@ namespace DiviniumShardana.UI
                 keyboardCancelValueText = keyboardCancelValueText,
                 keyboardBindingRows = keyboardBindingRows ?? Array.Empty<MainMenuBindingRowView>(),
                 controllerMoveButton = controllerMoveButton,
-                controllerLookButton = controllerLookButton,
                 controllerResetButton = controllerResetButton,
                 controllerCancelButton = controllerCancelButton,
                 controllerMoveValueText = controllerMoveValueText,
-                controllerLookValueText = controllerLookValueText,
                 controllerResetValueText = controllerResetValueText,
                 controllerCancelValueText = controllerCancelValueText,
                 controllerBindingRows = controllerBindingRows ?? Array.Empty<MainMenuBindingRowView>(),
                 textScaleButton = textScaleButton,
-                inputSensitivityButton = inputSensitivityButton,
                 highContrastButton = highContrastButton,
                 reduceMotionButton = reduceMotionButton,
                 subtitlesButton = subtitlesButton,
                 textScaleValueText = textScaleValueText,
-                inputSensitivityValueText = inputSensitivityValueText,
                 highContrastValueText = highContrastValueText,
                 reduceMotionValueText = reduceMotionValueText,
                 subtitlesValueText = subtitlesValueText
@@ -375,6 +348,7 @@ namespace DiviniumShardana.UI
         public string masterVolumeParameter;
         public string musicVolumeParameter;
         public string sfxVolumeParameter;
+        public string uiVolumeParameter;
         public Func<bool> isItalian;
         public Action<bool> setItalian;
         public Func<string, string, string> localize;
@@ -399,8 +373,6 @@ namespace DiviniumShardana.UI
         private static readonly string[] TextScaleEnglish = { "Small", "Normal", "Large" };
         private static readonly string[] TextScaleItalian = { "Piccolo", "Normale", "Grande" };
         private static readonly float[] TextScaleValues = { 0.9f, 1f, 1.15f };
-        private static readonly string[] InputSensitivityEnglish = { "Low", "Normal", "High" };
-        private static readonly string[] InputSensitivityItalian = { "Bassa", "Normale", "Alta" };
         private static readonly int[] ShadowMapSizes = { 512, 1024, 2048, 4096 };
         private static readonly int[] FpsValues = { -1, 30, 60, 90, 120, 144, 240 };
         private static readonly FullScreenMode[] ScreenModeValues =
@@ -412,14 +384,13 @@ namespace DiviniumShardana.UI
         };
 
         private static readonly string[] ControllerMoveOptions = { "<Gamepad>/leftStick", "<Gamepad>/dpad" };
-        private static readonly string[] ControllerLookOptions = { "<Gamepad>/rightStick", "<Gamepad>/leftStick" };
         private static readonly BindingDefinition[] KeyboardBindings =
         {
             new BindingDefinition("move_up", "Move", "up", "<Keyboard>/w"),
             new BindingDefinition("move_down", "Move", "down", "<Keyboard>/s"),
             new BindingDefinition("move_left", "Move", "left", "<Keyboard>/a"),
             new BindingDefinition("move_right", "Move", "right", "<Keyboard>/d"),
-            new BindingDefinition("jump", "Jump", null, "<Keyboard>/space"),
+            new BindingDefinition("game_menu", "OpenGameMenu", null, "<Keyboard>/tab"),
             new BindingDefinition("attack", "Attack", null, "<Mouse>/leftButton"),
             new BindingDefinition("interact", "Interact", null, "<Keyboard>/e"),
             new BindingDefinition("sprint", "Sprint", null, "<Keyboard>/leftShift"),
@@ -429,7 +400,7 @@ namespace DiviniumShardana.UI
 
         private static readonly BindingDefinition[] ControllerBindings =
         {
-            new BindingDefinition("jump", "Jump", null, "<Gamepad>/buttonSouth"),
+            new BindingDefinition("game_menu", "OpenGameMenu", null, "<Gamepad>/start"),
             new BindingDefinition("attack", "Attack", null, "<Gamepad>/buttonWest"),
             new BindingDefinition("interact", "Interact", null, "<Gamepad>/buttonNorth"),
             new BindingDefinition("sprint", "Sprint", null, "<Gamepad>/leftStickPress"),
@@ -461,10 +432,6 @@ namespace DiviniumShardana.UI
         private float displayConfirmationDeadline;
 
         public bool IsOpen => IsVisible(view.root);
-        public float SubmitVolume => draft != null ? draft.uiSubmitVolume : saved != null ? saved.uiSubmitVolume : 1f;
-        public float BackVolume => draft != null ? draft.uiBackVolume : saved != null ? saved.uiBackVolume : 1f;
-        public float HoverVolume => draft != null ? draft.uiHoverVolume : saved != null ? saved.uiHoverVolume : 1f;
-        public float ErrorVolume => draft != null ? draft.uiErrorVolume : saved != null ? saved.uiErrorVolume : 1f;
         public bool ReduceMotion => saved != null && saved.reduceMotion;
 
         public SettingsMenuController(SettingsMenuReferences references, SettingsMenuHost settingsHost)
@@ -634,10 +601,7 @@ namespace DiviniumShardana.UI
             BindSlider(view.masterVolumeSlider, value => Change(SharedSettingsPage.Audio, () => draft.masterVolume = Mathf.Clamp01(value)));
             BindSlider(view.musicVolumeSlider, value => Change(SharedSettingsPage.Audio, () => draft.musicVolume = Mathf.Clamp01(value)));
             BindSlider(view.sfxVolumeSlider, value => Change(SharedSettingsPage.Audio, () => draft.sfxVolume = Mathf.Clamp01(value)));
-            BindSlider(view.uiSubmitVolumeSlider, value => Change(SharedSettingsPage.Audio, () => draft.uiSubmitVolume = Mathf.Clamp01(value)));
-            BindSlider(view.uiBackVolumeSlider, value => Change(SharedSettingsPage.Audio, () => draft.uiBackVolume = Mathf.Clamp01(value)));
-            BindSlider(view.uiHoverVolumeSlider, value => Change(SharedSettingsPage.Audio, () => draft.uiHoverVolume = Mathf.Clamp01(value)));
-            BindSlider(view.uiErrorVolumeSlider, value => Change(SharedSettingsPage.Audio, () => draft.uiErrorVolume = Mathf.Clamp01(value)));
+            BindSlider(view.uiVolumeSlider, value => Change(SharedSettingsPage.Audio, () => draft.uiVolume = Mathf.Clamp01(value)));
             BindButton(view.audioOutputButton, () =>
             {
                 RefreshAudioDevices();
@@ -664,13 +628,11 @@ namespace DiviniumShardana.UI
             BindButton(view.keyboardCancelButton, CancelCurrentRebind);
             WireBindingRows(view.keyboardBindingRows, BindingDevice.Keyboard);
             BindButton(view.controllerMoveButton, () => Change(SharedSettingsPage.Controller, () => draft.controllerMoveIndex = NextIndex(draft.controllerMoveIndex, ControllerMoveOptions.Length)));
-            BindButton(view.controllerLookButton, () => Change(SharedSettingsPage.Controller, () => draft.controllerLookIndex = NextIndex(draft.controllerLookIndex, ControllerLookOptions.Length)));
             BindButton(view.controllerResetButton, ResetControllerBindings);
             BindButton(view.controllerCancelButton, CancelCurrentRebind);
             WireBindingRows(view.controllerBindingRows, BindingDevice.Controller);
 
             BindButton(view.textScaleButton, () => Change(SharedSettingsPage.Accessibility, () => draft.textScaleIndex = NextIndex(draft.textScaleIndex, TextScaleValues.Length)));
-            BindButton(view.inputSensitivityButton, () => Change(SharedSettingsPage.Accessibility, () => draft.inputSensitivityIndex = NextIndex(draft.inputSensitivityIndex, InputSensitivityEnglish.Length)));
             BindButton(view.highContrastButton, () => Change(SharedSettingsPage.Accessibility, () => draft.highContrast = !draft.highContrast));
             BindButton(view.reduceMotionButton, () => Change(SharedSettingsPage.Accessibility, () => draft.reduceMotion = !draft.reduceMotion));
             BindButton(view.subtitlesButton, () => Change(SharedSettingsPage.Accessibility, () => draft.subtitles = !draft.subtitles));
@@ -916,17 +878,11 @@ namespace DiviniumShardana.UI
             view.masterVolumeSlider?.SetValueWithoutNotify(draft.masterVolume);
             view.musicVolumeSlider?.SetValueWithoutNotify(draft.musicVolume);
             view.sfxVolumeSlider?.SetValueWithoutNotify(draft.sfxVolume);
-            view.uiSubmitVolumeSlider?.SetValueWithoutNotify(draft.uiSubmitVolume);
-            view.uiBackVolumeSlider?.SetValueWithoutNotify(draft.uiBackVolume);
-            view.uiHoverVolumeSlider?.SetValueWithoutNotify(draft.uiHoverVolume);
-            view.uiErrorVolumeSlider?.SetValueWithoutNotify(draft.uiErrorVolume);
+            view.uiVolumeSlider?.SetValueWithoutNotify(draft.uiVolume);
             SetText(view.masterVolumeValueText, FormatPercent(draft.masterVolume));
             SetText(view.musicVolumeValueText, FormatPercent(draft.musicVolume));
             SetText(view.sfxVolumeValueText, FormatPercent(draft.sfxVolume));
-            SetText(view.uiSubmitVolumeValueText, FormatPercent(draft.uiSubmitVolume));
-            SetText(view.uiBackVolumeValueText, FormatPercent(draft.uiBackVolume));
-            SetText(view.uiHoverVolumeValueText, FormatPercent(draft.uiHoverVolume));
-            SetText(view.uiErrorVolumeValueText, FormatPercent(draft.uiErrorVolume));
+            SetText(view.uiVolumeValueText, FormatPercent(draft.uiVolume));
             ResolveAudioSelection(draft);
             AudioOutputDeviceInfo device = GetAudioDevice(draft.audioOutputIndex);
             SetText(view.audioOutputValueText, device != null ? device.displayName : Localize("System Default", "Predefinito di sistema"));
@@ -965,7 +921,6 @@ namespace DiviniumShardana.UI
         private void RefreshControllerControls()
         {
             SetText(view.controllerMoveValueText, PathToDisplay(ControllerMoveOptions[Mathf.Clamp(draft.controllerMoveIndex, 0, ControllerMoveOptions.Length - 1)]));
-            SetText(view.controllerLookValueText, PathToDisplay(ControllerLookOptions[Mathf.Clamp(draft.controllerLookIndex, 0, ControllerLookOptions.Length - 1)]));
             SetText(view.controllerResetValueText, Localize("Reset", "Ripristina"));
             SetText(view.controllerCancelValueText, Localize("Cancel", "Annulla"));
             RefreshBindingRows(view.controllerBindingRows, draft.controllerBindings, BindingDevice.Controller);
@@ -989,7 +944,6 @@ namespace DiviniumShardana.UI
         private void RefreshAccessibilityControls()
         {
             SetText(view.textScaleValueText, LocalizedOption(TextScaleEnglish, TextScaleItalian, draft.textScaleIndex));
-            SetText(view.inputSensitivityValueText, LocalizedOption(InputSensitivityEnglish, InputSensitivityItalian, draft.inputSensitivityIndex));
             SetText(view.highContrastValueText, FormatOnOff(draft.highContrast));
             SetText(view.reduceMotionValueText, FormatOnOff(draft.reduceMotion));
             SetText(view.subtitlesValueText, FormatOnOff(draft.subtitles));
@@ -1012,9 +966,8 @@ namespace DiviniumShardana.UI
             {
                 case SharedSettingsPage.Audio:
                     return !FloatEqual(draft.masterVolume, saved.masterVolume) || !FloatEqual(draft.musicVolume, saved.musicVolume) ||
-                           !FloatEqual(draft.sfxVolume, saved.sfxVolume) || !FloatEqual(draft.uiSubmitVolume, saved.uiSubmitVolume) ||
-                           !FloatEqual(draft.uiBackVolume, saved.uiBackVolume) || !FloatEqual(draft.uiHoverVolume, saved.uiHoverVolume) ||
-                           !FloatEqual(draft.uiErrorVolume, saved.uiErrorVolume) || draft.audioOutputIndex != saved.audioOutputIndex ||
+                           !FloatEqual(draft.sfxVolume, saved.sfxVolume) || !FloatEqual(draft.uiVolume, saved.uiVolume) ||
+                           draft.audioOutputIndex != saved.audioOutputIndex ||
                            draft.audioOutputDeviceId != saved.audioOutputDeviceId;
                 case SharedSettingsPage.Gameplay:
                     return draft.autoAdvanceDialogues != saved.autoAdvanceDialogues;
@@ -1028,11 +981,11 @@ namespace DiviniumShardana.UI
                 case SharedSettingsPage.Keyboard:
                     return !BindingsEqual(draft.keyboardBindings, saved.keyboardBindings);
                 case SharedSettingsPage.Controller:
-                    return draft.controllerMoveIndex != saved.controllerMoveIndex || draft.controllerLookIndex != saved.controllerLookIndex ||
-                           !BindingsEqual(draft.controllerBindings, saved.controllerBindings);
+                    return draft.controllerMoveIndex != saved.controllerMoveIndex ||
+                        !BindingsEqual(draft.controllerBindings, saved.controllerBindings);
                 case SharedSettingsPage.Accessibility:
-                    return draft.textScaleIndex != saved.textScaleIndex || draft.inputSensitivityIndex != saved.inputSensitivityIndex ||
-                           draft.highContrast != saved.highContrast || draft.reduceMotion != saved.reduceMotion || draft.subtitles != saved.subtitles;
+                    return draft.textScaleIndex != saved.textScaleIndex ||
+                        draft.highContrast != saved.highContrast || draft.reduceMotion != saved.reduceMotion || draft.subtitles != saved.subtitles;
                 default:
                     return false;
             }
@@ -1046,10 +999,7 @@ namespace DiviniumShardana.UI
                     target.masterVolume = source.masterVolume;
                     target.musicVolume = source.musicVolume;
                     target.sfxVolume = source.sfxVolume;
-                    target.uiSubmitVolume = source.uiSubmitVolume;
-                    target.uiBackVolume = source.uiBackVolume;
-                    target.uiHoverVolume = source.uiHoverVolume;
-                    target.uiErrorVolume = source.uiErrorVolume;
+                    target.uiVolume = source.uiVolume;
                     target.audioOutputIndex = source.audioOutputIndex;
                     target.audioOutputDeviceId = source.audioOutputDeviceId;
                     break;
@@ -1076,12 +1026,10 @@ namespace DiviniumShardana.UI
                     break;
                 case SharedSettingsPage.Controller:
                     target.controllerMoveIndex = source.controllerMoveIndex;
-                    target.controllerLookIndex = source.controllerLookIndex;
                     target.controllerBindings = (string[])source.controllerBindings.Clone();
                     break;
                 case SharedSettingsPage.Accessibility:
                     target.textScaleIndex = source.textScaleIndex;
-                    target.inputSensitivityIndex = source.inputSensitivityIndex;
                     target.highContrast = source.highContrast;
                     target.reduceMotion = source.reduceMotion;
                     target.subtitles = source.subtitles;
@@ -1108,6 +1056,7 @@ namespace DiviniumShardana.UI
                     SetMixerVolume(host.masterVolumeParameter, settings.masterVolume);
                     SetMixerVolume(host.musicVolumeParameter, settings.musicVolume);
                     SetMixerVolume(host.sfxVolumeParameter, settings.sfxVolume);
+                    SetMixerVolume(host.uiVolumeParameter, settings.uiVolume);
                     ApplyAudioOutput(settings);
                     break;
                 case SharedSettingsPage.Graphics:
@@ -1209,7 +1158,6 @@ namespace DiviniumShardana.UI
             }
 
             ApplyBindingOverride("Move", null, "Gamepad", ControllerMoveOptions[Mathf.Clamp(settings.controllerMoveIndex, 0, ControllerMoveOptions.Length - 1)]);
-            ApplyBindingOverride("Look", null, "Gamepad", ControllerLookOptions[Mathf.Clamp(settings.controllerLookIndex, 0, ControllerLookOptions.Length - 1)]);
             for (int i = 0; i < ControllerBindings.Length; i++)
             {
                 ApplyBindingOverride(ControllerBindings[i].actionName, ControllerBindings[i].partName, "Gamepad", settings.controllerBindings[i]);
@@ -1332,7 +1280,6 @@ namespace DiviniumShardana.UI
         {
             CancelRebind();
             draft.controllerMoveIndex = 0;
-            draft.controllerLookIndex = 0;
             for (int i = 0; i < ControllerBindings.Length; i++)
             {
                 draft.controllerBindings[i] = ControllerBindings[i].defaultPath;
@@ -1410,10 +1357,7 @@ namespace DiviniumShardana.UI
                 masterVolume = PlayerPrefs.GetFloat(SettingsPrefix + "audio.master", AudioListener.volume > 0f ? AudioListener.volume : 1f),
                 musicVolume = PlayerPrefs.GetFloat(SettingsPrefix + "audio.music", 1f),
                 sfxVolume = PlayerPrefs.GetFloat(SettingsPrefix + "audio.sfx", 1f),
-                uiSubmitVolume = PlayerPrefs.GetFloat(SettingsPrefix + "audio.ui_submit", 1f),
-                uiBackVolume = PlayerPrefs.GetFloat(SettingsPrefix + "audio.ui_back", 1f),
-                uiHoverVolume = PlayerPrefs.GetFloat(SettingsPrefix + "audio.ui_hover", 1f),
-                uiErrorVolume = PlayerPrefs.GetFloat(SettingsPrefix + "audio.ui_error", 1f),
+                uiVolume = PlayerPrefs.GetFloat(SettingsPrefix + "audio.ui", 1f),
                 audioOutputIndex = PlayerPrefs.GetInt(SettingsPrefix + "audio.output", 0),
                 audioOutputDeviceId = PlayerPrefs.GetString(SettingsPrefix + "audio.output_device_id", string.Empty),
                 autoAdvanceDialogues = PlayerPrefs.GetInt(SettingsPrefix + "game.auto_advance", 0) == 1,
@@ -1429,9 +1373,7 @@ namespace DiviniumShardana.UI
                 vsync = PlayerPrefs.GetInt(SettingsPrefix + "display.vsync", QualitySettings.vSyncCount > 0 ? 1 : 0) == 1,
                 fpsCapIndex = PlayerPrefs.GetInt(SettingsPrefix + "display.fps", FindCurrentFpsIndex()),
                 controllerMoveIndex = PlayerPrefs.GetInt(SettingsPrefix + "bindings.controller.move", 0),
-                controllerLookIndex = PlayerPrefs.GetInt(SettingsPrefix + "bindings.controller.look", 0),
                 textScaleIndex = PlayerPrefs.GetInt(SettingsPrefix + "accessibility.text_scale", 1),
-                inputSensitivityIndex = PlayerPrefs.GetInt(SettingsPrefix + "accessibility.input_sensitivity", 1),
                 highContrast = PlayerPrefs.GetInt(SettingsPrefix + "accessibility.high_contrast", 0) == 1,
                 reduceMotion = PlayerPrefs.GetInt(SettingsPrefix + "accessibility.reduce_motion", 0) == 1,
                 subtitles = PlayerPrefs.GetInt(SettingsPrefix + "accessibility.subtitles", 1) == 1,
@@ -1448,10 +1390,7 @@ namespace DiviniumShardana.UI
             PlayerPrefs.SetFloat(SettingsPrefix + "audio.master", settings.masterVolume);
             PlayerPrefs.SetFloat(SettingsPrefix + "audio.music", settings.musicVolume);
             PlayerPrefs.SetFloat(SettingsPrefix + "audio.sfx", settings.sfxVolume);
-            PlayerPrefs.SetFloat(SettingsPrefix + "audio.ui_submit", settings.uiSubmitVolume);
-            PlayerPrefs.SetFloat(SettingsPrefix + "audio.ui_back", settings.uiBackVolume);
-            PlayerPrefs.SetFloat(SettingsPrefix + "audio.ui_hover", settings.uiHoverVolume);
-            PlayerPrefs.SetFloat(SettingsPrefix + "audio.ui_error", settings.uiErrorVolume);
+            PlayerPrefs.SetFloat(SettingsPrefix + "audio.ui", settings.uiVolume);
             PlayerPrefs.SetInt(SettingsPrefix + "audio.output", settings.audioOutputIndex);
             PlayerPrefs.SetString(SettingsPrefix + "audio.output_device_id", settings.audioOutputDeviceId ?? string.Empty);
             PlayerPrefs.SetInt(SettingsPrefix + "game.auto_advance", settings.autoAdvanceDialogues ? 1 : 0);
@@ -1467,9 +1406,7 @@ namespace DiviniumShardana.UI
             PlayerPrefs.SetInt(SettingsPrefix + "display.vsync", settings.vsync ? 1 : 0);
             PlayerPrefs.SetInt(SettingsPrefix + "display.fps", settings.fpsCapIndex);
             PlayerPrefs.SetInt(SettingsPrefix + "bindings.controller.move", settings.controllerMoveIndex);
-            PlayerPrefs.SetInt(SettingsPrefix + "bindings.controller.look", settings.controllerLookIndex);
             PlayerPrefs.SetInt(SettingsPrefix + "accessibility.text_scale", settings.textScaleIndex);
-            PlayerPrefs.SetInt(SettingsPrefix + "accessibility.input_sensitivity", settings.inputSensitivityIndex);
             PlayerPrefs.SetInt(SettingsPrefix + "accessibility.high_contrast", settings.highContrast ? 1 : 0);
             PlayerPrefs.SetInt(SettingsPrefix + "accessibility.reduce_motion", settings.reduceMotion ? 1 : 0);
             PlayerPrefs.SetInt(SettingsPrefix + "accessibility.subtitles", settings.subtitles ? 1 : 0);
@@ -1483,10 +1420,7 @@ namespace DiviniumShardana.UI
             settings.masterVolume = Mathf.Clamp01(settings.masterVolume);
             settings.musicVolume = Mathf.Clamp01(settings.musicVolume);
             settings.sfxVolume = Mathf.Clamp01(settings.sfxVolume);
-            settings.uiSubmitVolume = Mathf.Clamp01(settings.uiSubmitVolume);
-            settings.uiBackVolume = Mathf.Clamp01(settings.uiBackVolume);
-            settings.uiHoverVolume = Mathf.Clamp01(settings.uiHoverVolume);
-            settings.uiErrorVolume = Mathf.Clamp01(settings.uiErrorVolume);
+            settings.uiVolume = Mathf.Clamp01(settings.uiVolume);
             ResolveAudioSelection(settings);
             settings.qualityIndex = Mathf.Clamp(settings.qualityIndex, 0, Mathf.Max(0, GetQualityCount() - 1));
             settings.renderScale = Mathf.Clamp(settings.renderScale, 0.5f, 1.5f);
@@ -1496,9 +1430,7 @@ namespace DiviniumShardana.UI
             settings.screenModeIndex = Mathf.Clamp(settings.screenModeIndex, 0, ScreenModeValues.Length - 1);
             settings.fpsCapIndex = Mathf.Clamp(settings.fpsCapIndex, 0, FpsValues.Length - 1);
             settings.controllerMoveIndex = Mathf.Clamp(settings.controllerMoveIndex, 0, ControllerMoveOptions.Length - 1);
-            settings.controllerLookIndex = Mathf.Clamp(settings.controllerLookIndex, 0, ControllerLookOptions.Length - 1);
             settings.textScaleIndex = Mathf.Clamp(settings.textScaleIndex, 0, TextScaleValues.Length - 1);
-            settings.inputSensitivityIndex = Mathf.Clamp(settings.inputSensitivityIndex, 0, InputSensitivityEnglish.Length - 1);
             EnsureBindings(ref settings.keyboardBindings, KeyboardBindings, BindingDevice.Keyboard);
             EnsureBindings(ref settings.controllerBindings, ControllerBindings, BindingDevice.Controller);
         }
@@ -1898,10 +1830,7 @@ namespace DiviniumShardana.UI
             public float masterVolume;
             public float musicVolume;
             public float sfxVolume;
-            public float uiSubmitVolume;
-            public float uiBackVolume;
-            public float uiHoverVolume;
-            public float uiErrorVolume;
+            public float uiVolume;
             public int audioOutputIndex;
             public string audioOutputDeviceId;
             public bool autoAdvanceDialogues;
@@ -1917,9 +1846,7 @@ namespace DiviniumShardana.UI
             public bool vsync;
             public int fpsCapIndex;
             public int controllerMoveIndex;
-            public int controllerLookIndex;
             public int textScaleIndex;
-            public int inputSensitivityIndex;
             public bool highContrast;
             public bool reduceMotion;
             public bool subtitles;
@@ -1933,10 +1860,7 @@ namespace DiviniumShardana.UI
                     masterVolume = masterVolume,
                     musicVolume = musicVolume,
                     sfxVolume = sfxVolume,
-                    uiSubmitVolume = uiSubmitVolume,
-                    uiBackVolume = uiBackVolume,
-                    uiHoverVolume = uiHoverVolume,
-                    uiErrorVolume = uiErrorVolume,
+                    uiVolume = uiVolume,
                     audioOutputIndex = audioOutputIndex,
                     audioOutputDeviceId = audioOutputDeviceId,
                     autoAdvanceDialogues = autoAdvanceDialogues,
@@ -1952,9 +1876,7 @@ namespace DiviniumShardana.UI
                     vsync = vsync,
                     fpsCapIndex = fpsCapIndex,
                     controllerMoveIndex = controllerMoveIndex,
-                    controllerLookIndex = controllerLookIndex,
                     textScaleIndex = textScaleIndex,
-                    inputSensitivityIndex = inputSensitivityIndex,
                     highContrast = highContrast,
                     reduceMotion = reduceMotion,
                     subtitles = subtitles,

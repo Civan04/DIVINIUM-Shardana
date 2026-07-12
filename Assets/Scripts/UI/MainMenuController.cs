@@ -90,7 +90,8 @@ namespace DiviniumShardana.UI
         [SerializeField] private string masterVolumeParameter = "MasterVolume";
         [SerializeField] private string musicVolumeParameter = "MusicVolume";
         [SerializeField] private string sfxVolumeParameter = "SfxVolume";
-        [SerializeField] private AudioSource uiAudioSource;
+        [SerializeField] private string uiVolumeParameter = "UIVolume";
+        [SerializeField] private string uiMixerGroupName = "UI";
         [SerializeField] private AudioClip uiSubmitClip;
         [SerializeField] private AudioClip uiBackClip;
         [SerializeField] private AudioClip uiHoverClip;
@@ -280,14 +281,8 @@ namespace DiviniumShardana.UI
             AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.audio.music_volume.help", "Controls music volume through the music mixer bus.");
             AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.audio.sfx_volume.label", "Sound Effects Volume");
             AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.audio.sfx_volume.help", "Controls gameplay sound effects through the SFX mixer bus.");
-            AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.audio.ui_submit_volume.label", "Submit UI Volume");
-            AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.audio.ui_submit_volume.help", "Controls the volume of confirm and submit UI sounds.");
-            AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.audio.ui_back_volume.label", "Back UI Volume");
-            AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.audio.ui_back_volume.help", "Controls the volume of back and cancel UI sounds.");
-            AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.audio.ui_hover_volume.label", "Hover UI Volume");
-            AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.audio.ui_hover_volume.help", "Controls the volume of hover and selection UI sounds.");
-            AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.audio.ui_error_volume.label", "Error UI Volume");
-            AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.audio.ui_error_volume.help", "Controls the volume of error and conflict UI sounds.");
+            AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.audio.ui_volume.label", "UI Volume");
+            AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.audio.ui_volume.help", "Controls the overall volume of interface sounds.");
             AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.audio.output_device.label", "Output Device");
             AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.audio.output_device.help", "Selects the preferred output device. On Linux, the PulseAudio/PipeWire backend applies the device when available.");
             AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.game.auto_advance.label", "Auto Advance Dialogues");
@@ -323,15 +318,11 @@ namespace DiviniumShardana.UI
             AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.bindings.cancel_current.help", "Cancels the current listening state without changing a binding.");
             AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.controller.movement_control.label", "Movement Control");
             AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.controller.movement_control.help", "Selects the controller input used for movement.");
-            AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.controller.camera_control.label", "Camera Control");
-            AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.controller.camera_control.help", "Selects the controller input used for camera look.");
             AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.controller.reset_defaults.label", "Reset Controller Defaults");
             AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.controller.reset_defaults.help", "Restores all controller bindings to their defaults.");
 
             AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.accessibility.text_size.label", "Text Size");
             AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.accessibility.text_size.help", "Changes the size of menu text.");
-            AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.accessibility.input_sensitivity.label", "Input Sensitivity");
-            AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.accessibility.input_sensitivity.help", "Stores the preferred input sensitivity for gameplay controls.");
             AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.accessibility.high_contrast.label", "High Contrast");
             AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.accessibility.high_contrast.help", "Uses brighter menu text for readability.");
             AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.accessibility.reduce_motion.label", "Reduce Motion");
@@ -343,7 +334,7 @@ namespace DiviniumShardana.UI
             AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.binding.move_down.label", "Move Down");
             AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.binding.move_left.label", "Move Left");
             AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.binding.move_right.label", "Move Right");
-            AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.binding.jump.label", "Jump");
+            AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.binding.game_menu.label", "Game Menu");
             AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.binding.attack.label", "Attack");
             AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.binding.interact.label", "Interact");
             AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.binding.sprint.label", "Sprint");
@@ -353,13 +344,13 @@ namespace DiviniumShardana.UI
             AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.binding.move_down.help", "Changes the key used to move backward.");
             AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.binding.move_left.help", "Changes the key used to move left.");
             AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.binding.move_right.help", "Changes the key used to move right.");
-            AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.binding.keyboard.jump.help", "Changes the key used to jump.");
+            AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.binding.keyboard.game_menu.help", "Changes the key used to open the game menu.");
             AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.binding.keyboard.attack.help", "Changes the input used to attack.");
             AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.binding.keyboard.interact.help", "Changes the key used to interact.");
             AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.binding.keyboard.sprint.help", "Changes the key used to sprint.");
             AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.binding.keyboard.previous.help", "Changes the key used for the previous item or tab.");
             AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.binding.keyboard.next.help", "Changes the key used for the next item or tab.");
-            AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.binding.controller.jump.help", "Changes the controller button used to jump.");
+            AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.binding.controller.game_menu.help", "Changes the controller button used to open the game menu.");
             AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.binding.controller.attack.help", "Changes the controller button used to attack.");
             AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.binding.controller.interact.help", "Changes the controller button used to interact.");
             AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.binding.controller.sprint.help", "Changes the controller button used to sprint.");
@@ -383,7 +374,7 @@ namespace DiviniumShardana.UI
             language = LoadLanguage();
             SyncUnityLocale(language);
             LocalizationSettings.SelectedLocaleChanged += HandleUnityLocaleChanged;
-            EnsureUiAudioSource();
+            ConfigureUiAudioService();
             RefreshSaveSlots();
 
             EnsureEventSystem();
@@ -561,6 +552,7 @@ namespace DiviniumShardana.UI
                 masterVolumeParameter = masterVolumeParameter,
                 musicVolumeParameter = musicVolumeParameter,
                 sfxVolumeParameter = sfxVolumeParameter,
+                uiVolumeParameter = uiVolumeParameter,
                 isItalian = () => language == MainMenuLanguage.Italian,
                 setItalian = italian => SetLanguage(italian ? MainMenuLanguage.Italian : MainMenuLanguage.English),
                 localize = Localize,
@@ -1523,16 +1515,15 @@ namespace DiviniumShardana.UI
             inputModule.AssignDefaultActions();
         }
 
-        private void EnsureUiAudioSource()
+        private void ConfigureUiAudioService()
         {
-            if (uiAudioSource != null)
-            {
-                return;
-            }
-
-            uiAudioSource = gameObject.AddComponent<AudioSource>();
-            uiAudioSource.playOnAwake = false;
-            uiAudioSource.ignoreListenerPause = true;
+            UIAudioService.Configure(
+                audioMixer,
+                uiMixerGroupName,
+                uiSubmitClip,
+                uiBackClip,
+                uiHoverClip,
+                uiErrorClip);
         }
 
         private void EnsureMenuMusicSource()
@@ -1666,70 +1657,22 @@ namespace DiviniumShardana.UI
 
         private void PlayUiSubmit()
         {
-            PlayUiClip(uiSubmitClip, GetUiSubmitVolume());
+            UIAudioService.Play(UISound.Submit);
         }
 
         private void PlayUiBack()
         {
-            PlayUiClip(uiBackClip, GetUiBackVolume());
+            UIAudioService.Play(UISound.Back);
         }
 
         private void PlayUiHover()
         {
-            PlayUiClip(uiHoverClip, GetUiHoverVolume());
+            UIAudioService.Play(UISound.Hover);
         }
 
         private void PlayUiError()
         {
-            PlayUiClip(uiErrorClip != null ? uiErrorClip : uiBackClip, GetUiErrorVolume());
-        }
-
-        private void PlayUiClip(AudioClip clip, float volume)
-        {
-            if (uiAudioSource != null && clip != null)
-            {
-                uiAudioSource.PlayOneShot(clip, Mathf.Clamp01(volume));
-            }
-        }
-
-        private float GetUiSubmitVolume()
-        {
-            if (sharedSettingsController != null)
-            {
-                return sharedSettingsController.SubmitVolume;
-            }
-
-            return 1f;
-        }
-
-        private float GetUiBackVolume()
-        {
-            if (sharedSettingsController != null)
-            {
-                return sharedSettingsController.BackVolume;
-            }
-
-            return 1f;
-        }
-
-        private float GetUiHoverVolume()
-        {
-            if (sharedSettingsController != null)
-            {
-                return sharedSettingsController.HoverVolume;
-            }
-
-            return 1f;
-        }
-
-        private float GetUiErrorVolume()
-        {
-            if (sharedSettingsController != null)
-            {
-                return sharedSettingsController.ErrorVolume;
-            }
-
-            return 1f;
+            UIAudioService.Play(UISound.Error);
         }
 
 

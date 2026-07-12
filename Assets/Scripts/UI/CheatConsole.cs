@@ -15,19 +15,19 @@ namespace DiviniumShardana.UI
 {
     public sealed class CheatConsole : MonoBehaviour
     {
+        private const string PrefabResourcePath = "UI/CheatConsole";
         private const int MaxLogLines = 80;
 
         private static CheatConsole instance;
 
         [SerializeField] private Key toggleKey = Key.Backslash;
+        [SerializeField] private bool developmentBuildOnly = true;
+        [SerializeField] private CheatConsoleView sceneView;
 
         private readonly List<string> logLines = new List<string>();
         private readonly Dictionary<string, Action<string[]>> commands = new Dictionary<string, Action<string[]>>(StringComparer.OrdinalIgnoreCase);
 
-        private Canvas canvas;
-        private CanvasGroup canvasGroup;
         private Text logText;
-        private Text promptText;
         private InputField inputField;
         private bool isOpen;
         private Keyboard textInputKeyboard;
@@ -36,6 +36,12 @@ namespace DiviniumShardana.UI
         private bool previousCursorVisible;
 
         public static bool IsOpen => instance != null && instance.isOpen;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetState()
+        {
+            instance = null;
+        }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void Bootstrap()
@@ -50,14 +56,39 @@ namespace DiviniumShardana.UI
                 return instance;
             }
 
-            GameObject root = new GameObject("Cheat Console");
-            instance = root.AddComponent<CheatConsole>();
-            DontDestroyOnLoad(root);
+            instance = FindFirstObjectByType<CheatConsole>(FindObjectsInactive.Include);
+            if (instance != null)
+            {
+                return instance;
+            }
+
+            GameObject prefab = Resources.Load<GameObject>(PrefabResourcePath);
+            CheatConsole template = prefab != null ? prefab.GetComponent<CheatConsole>() : null;
+            if (template == null)
+            {
+                Debug.LogError("CheatConsole prefab is missing from Resources/" + PrefabResourcePath + ".");
+                return null;
+            }
+
+            if (template.developmentBuildOnly && !Application.isEditor && !Debug.isDebugBuild)
+            {
+                return null;
+            }
+
+            GameObject root = Instantiate(prefab);
+            root.name = "Cheat Console";
+            instance = root.GetComponent<CheatConsole>();
             return instance;
         }
 
         private void Awake()
         {
+            if (developmentBuildOnly && !Application.isEditor && !Debug.isDebugBuild)
+            {
+                Destroy(gameObject);
+                return;
+            }
+
             if (instance != null && instance != this)
             {
                 Destroy(gameObject);
@@ -66,9 +97,22 @@ namespace DiviniumShardana.UI
 
             instance = this;
             DontDestroyOnLoad(gameObject);
+            if (sceneView == null)
+            {
+                sceneView = GetComponentInChildren<CheatConsoleView>(true);
+            }
+
+            if (sceneView == null || !sceneView.HasCoreReferences)
+            {
+                Debug.LogError("CheatConsole requires a configured CheatConsoleView prefab.");
+                enabled = false;
+                return;
+            }
+
+            logText = sceneView.LogText;
+            inputField = sceneView.InputField;
             RegisterCommands();
             EnsureEventSystem();
-            BuildInterface();
             HideImmediate();
             WriteLine("Cheat console ready. Type 'help' for commands.");
         }
@@ -112,6 +156,15 @@ namespace DiviniumShardana.UI
         private void OnDisable()
         {
             UnsubscribeTextInputKeyboard();
+        }
+
+        private void OnDestroy()
+        {
+            UnsubscribeTextInputKeyboard();
+            if (instance == this)
+            {
+                instance = null;
+            }
         }
 
         private void TrackTextInputKeyboard(Keyboard keyboard)
@@ -169,18 +222,29 @@ namespace DiviniumShardana.UI
             }
         }
 
+        public static void ToggleConsole()
+        {
+            CheatConsole console = EnsureInstance();
+            if (console != null && console.enabled)
+            {
+                console.Toggle();
+            }
+        }
+
         private void Open()
         {
+            if (sceneView == null || !sceneView.HasCoreReferences)
+            {
+                return;
+            }
+
             isOpen = true;
             previousCursorLockMode = Cursor.lockState;
             previousCursorVisible = Cursor.visible;
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
 
-            canvas.enabled = true;
-            canvasGroup.alpha = 1f;
-            canvasGroup.interactable = true;
-            canvasGroup.blocksRaycasts = true;
+            sceneView.SetVisibleImmediate(true);
             ActivateInput();
         }
 
@@ -194,16 +258,9 @@ namespace DiviniumShardana.UI
 
         private void HideImmediate()
         {
-            if (canvas != null)
+            if (sceneView != null && sceneView.HasCoreReferences)
             {
-                canvas.enabled = false;
-            }
-
-            if (canvasGroup != null)
-            {
-                canvasGroup.alpha = 0f;
-                canvasGroup.interactable = false;
-                canvasGroup.blocksRaycasts = false;
+                sceneView.SetVisibleImmediate(false);
             }
         }
 
@@ -445,87 +502,6 @@ namespace DiviniumShardana.UI
             }
         }
 
-        private void BuildInterface()
-        {
-            GameObject canvasObject = new GameObject("Cheat Console Canvas", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster), typeof(CanvasGroup));
-            canvasObject.transform.SetParent(transform, false);
-
-            canvas = canvasObject.GetComponent<Canvas>();
-            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            canvas.sortingOrder = 6000;
-
-            CanvasScaler scaler = canvasObject.GetComponent<CanvasScaler>();
-            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(1920f, 1080f);
-            scaler.matchWidthOrHeight = 0.5f;
-
-            canvasGroup = canvasObject.GetComponent<CanvasGroup>();
-            StretchToParent(canvasObject.GetComponent<RectTransform>());
-
-            RectTransform panel = CreatePanel("Panel", canvasObject.transform, MenuVisualStyle.PanelColor);
-            panel.anchorMin = new Vector2(0f, 0.55f);
-            panel.anchorMax = new Vector2(1f, 1f);
-            panel.offsetMin = Vector2.zero;
-            panel.offsetMax = Vector2.zero;
-
-            RectTransform leftAccent = CreatePanel("Shardana Accent", panel, MenuVisualStyle.TealColor);
-            leftAccent.anchorMin = new Vector2(0f, 0f);
-            leftAccent.anchorMax = new Vector2(0f, 1f);
-            leftAccent.offsetMin = Vector2.zero;
-            leftAccent.offsetMax = new Vector2(5f, 0f);
-
-            RectTransform topRule = CreatePanel("Gold Rule", panel, MenuVisualStyle.GoldColor);
-            topRule.anchorMin = new Vector2(0f, 1f);
-            topRule.anchorMax = new Vector2(1f, 1f);
-            topRule.offsetMin = new Vector2(24f, -54f);
-            topRule.offsetMax = new Vector2(-24f, -52f);
-
-            Text brand = CreateText("Brand", panel, "DIVINIUM SHARDANA", 18, MenuVisualStyle.TealColor, TextAnchor.MiddleLeft, FontStyle.Bold, true);
-            SetAnchoredRect(brand.rectTransform, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(-48f, 28f), new Vector2(24f, -22f));
-
-            Text title = CreateText("Title", panel, "CHEAT CONSOLE", 24, MenuVisualStyle.GoldColor, TextAnchor.MiddleRight, FontStyle.Bold, true);
-            SetAnchoredRect(title.rectTransform, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(-48f, 32f), new Vector2(24f, -22f));
-
-            logText = CreateText("Log", panel, string.Empty, 18, MenuVisualStyle.PaleTextColor, TextAnchor.LowerLeft, FontStyle.Normal);
-            logText.verticalOverflow = VerticalWrapMode.Truncate;
-            SetAnchoredRect(logText.rectTransform, new Vector2(0f, 0f), new Vector2(1f, 1f), new Vector2(-48f, -110f), new Vector2(24f, 58f));
-
-            RectTransform inputFrame = CreatePanel("Input Frame", panel, MenuVisualStyle.RowColor);
-            inputFrame.anchorMin = new Vector2(0f, 0f);
-            inputFrame.anchorMax = new Vector2(1f, 0f);
-            inputFrame.offsetMin = new Vector2(24f, 18f);
-            inputFrame.offsetMax = new Vector2(-24f, 58f);
-
-            promptText = CreateText("Prompt", inputFrame, ">", 20, MenuVisualStyle.GoldColor, TextAnchor.MiddleLeft, FontStyle.Bold, true);
-            SetAnchoredRect(promptText.rectTransform, new Vector2(0f, 0f), new Vector2(0f, 1f), new Vector2(24f, 0f), new Vector2(18f, 0f));
-
-            inputField = inputFrame.gameObject.AddComponent<InputField>();
-            inputField.targetGraphic = inputFrame.GetComponent<Image>();
-            inputField.customCaretColor = true;
-            inputField.caretColor = MenuVisualStyle.GoldColor;
-            inputField.selectionColor = new Color(MenuVisualStyle.TealColor.r, MenuVisualStyle.TealColor.g, MenuVisualStyle.TealColor.b, 0.35f);
-
-            Text inputText = CreateText("Input Text", inputFrame, string.Empty, 20, MenuVisualStyle.PaleTextColor, TextAnchor.MiddleLeft, FontStyle.Normal);
-            inputText.horizontalOverflow = HorizontalWrapMode.Overflow;
-            inputText.verticalOverflow = VerticalWrapMode.Truncate;
-            inputText.rectTransform.anchorMin = new Vector2(0f, 0f);
-            inputText.rectTransform.anchorMax = new Vector2(1f, 1f);
-            inputText.rectTransform.offsetMin = new Vector2(48f, 0f);
-            inputText.rectTransform.offsetMax = new Vector2(-16f, 0f);
-
-            Text placeholder = CreateText("Placeholder", inputFrame, "type a command...", 20, MenuVisualStyle.MutedTextColor, TextAnchor.MiddleLeft, FontStyle.Italic);
-            placeholder.color = new Color(placeholder.color.r, placeholder.color.g, placeholder.color.b, 0.72f);
-            placeholder.rectTransform.anchorMin = new Vector2(0f, 0f);
-            placeholder.rectTransform.anchorMax = new Vector2(1f, 1f);
-            placeholder.rectTransform.offsetMin = new Vector2(48f, 0f);
-            placeholder.rectTransform.offsetMax = new Vector2(-16f, 0f);
-
-            inputField.textComponent = inputText;
-            inputField.placeholder = placeholder;
-            inputField.lineType = InputField.LineType.SingleLine;
-            inputField.shouldHideMobileInput = true;
-        }
-
         private static string[] SplitArguments(string input)
         {
             var args = new List<string>();
@@ -571,51 +547,6 @@ namespace DiviniumShardana.UI
             }
 
             return string.Join(" ", args, startIndex, args.Length - startIndex);
-        }
-
-        private static RectTransform CreatePanel(string name, Transform parent, Color color)
-        {
-            GameObject panelObject = new GameObject(name, typeof(RectTransform), typeof(Image));
-            panelObject.transform.SetParent(parent, false);
-            Image image = panelObject.GetComponent<Image>();
-            image.color = color;
-            return panelObject.GetComponent<RectTransform>();
-        }
-
-        private static Text CreateText(string name, Transform parent, string content, int fontSize, Color color, TextAnchor alignment, FontStyle style, bool useDisplayFont = false)
-        {
-            GameObject textObject = new GameObject(name, typeof(RectTransform), typeof(Text));
-            textObject.transform.SetParent(parent, false);
-
-            Text text = textObject.GetComponent<Text>();
-            text.text = content;
-            text.font = MenuVisualStyle.GetFont(useDisplayFont);
-            text.fontSize = fontSize;
-            text.fontStyle = style;
-            text.alignment = alignment;
-            text.color = color;
-            text.horizontalOverflow = HorizontalWrapMode.Wrap;
-            text.verticalOverflow = VerticalWrapMode.Truncate;
-            text.raycastTarget = false;
-            return text;
-        }
-
-        private static void StretchToParent(RectTransform rectTransform)
-        {
-            rectTransform.anchorMin = Vector2.zero;
-            rectTransform.anchorMax = Vector2.one;
-            rectTransform.offsetMin = Vector2.zero;
-            rectTransform.offsetMax = Vector2.zero;
-            rectTransform.localScale = Vector3.one;
-        }
-
-        private static void SetAnchoredRect(RectTransform rectTransform, Vector2 anchorMin, Vector2 anchorMax, Vector2 sizeDelta, Vector2 anchoredPosition)
-        {
-            rectTransform.anchorMin = anchorMin;
-            rectTransform.anchorMax = anchorMax;
-            rectTransform.sizeDelta = sizeDelta;
-            rectTransform.anchoredPosition = anchoredPosition;
-            rectTransform.localScale = Vector3.one;
         }
 
         private static void EnsureEventSystem()

@@ -5028,18 +5028,12 @@ MonoBehaviour:
   masterVolumeSlider: {fileID: 0}
   musicVolumeSlider: {fileID: 0}
   sfxVolumeSlider: {fileID: 0}
-  uiSubmitVolumeSlider: {fileID: 0}
-  uiBackVolumeSlider: {fileID: 0}
-  uiHoverVolumeSlider: {fileID: 0}
-  uiErrorVolumeSlider: {fileID: 0}
+  uiVolumeSlider: {fileID: 0}
   audioOutputButton: {fileID: 0}
   masterVolumeValueText: {fileID: 0}
   musicVolumeValueText: {fileID: 0}
   sfxVolumeValueText: {fileID: 0}
-  uiSubmitVolumeValueText: {fileID: 0}
-  uiBackVolumeValueText: {fileID: 0}
-  uiHoverVolumeValueText: {fileID: 0}
-  uiErrorVolumeValueText: {fileID: 0}
+  uiVolumeValueText: {fileID: 0}
   audioOutputValueText: {fileID: 0}
   autoAdvanceButton: {fileID: 0}
   autoAdvanceValueText: {fileID: 0}
@@ -5803,7 +5797,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1994537399}
   - component: {fileID: 1994537398}
-  - component: {fileID: 1994537400}
   m_Layer: 0
   m_Name: MainMenuController
   m_TagString: Untagged
@@ -5842,7 +5835,8 @@ MonoBehaviour:
   masterVolumeParameter: MasterVolume
   musicVolumeParameter: MusicVolume
   sfxVolumeParameter: SfxVolume
-  uiAudioSource: {fileID: 1994537400}
+  uiVolumeParameter: UIVolume
+  uiMixerGroupName: UI
   uiSubmitClip: {fileID: 8300000, guid: 6a4243e7c3b247dea9c5db141b35d6eb, type: 3}
   uiBackClip: {fileID: 8300000, guid: d4a595f1f8baf8ee78739d564b88a6ba, type: 3}
   uiHoverClip: {fileID: 8300000, guid: b81c9af72e6ca51c68a8765ff2abfe54, type: 3}
@@ -5872,103 +5866,6 @@ Transform:
   - {fileID: 1468965957}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!82 &1994537400
-AudioSource:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1994537397}
-  m_Enabled: 1
-  serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
-  m_PlayOnAwake: 0
-  m_Volume: 1
-  m_Pitch: 1
-  Loop: 0
-  Mute: 0
-  Spatialize: 0
-  SpatializePostEffects: 0
-  Priority: 128
-  DopplerLevel: 1
-  MinDistance: 1
-  MaxDistance: 500
-  Pan2D: 0
-  rolloffMode: 0
-  BypassEffects: 0
-  BypassListenerEffects: 0
-  BypassReverbZones: 0
-  rolloffCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  panLevelCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  spreadCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  reverbZoneMixCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
 --- !u!1 &2011938677
 GameObject:
   m_ObjectHideFlags: 0

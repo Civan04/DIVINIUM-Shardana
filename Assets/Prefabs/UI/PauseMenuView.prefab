@@ -2652,18 +2652,12 @@ MonoBehaviour:
   masterVolumeSlider: {fileID: 0}
   musicVolumeSlider: {fileID: 0}
   sfxVolumeSlider: {fileID: 0}
-  uiSubmitVolumeSlider: {fileID: 0}
-  uiBackVolumeSlider: {fileID: 0}
-  uiHoverVolumeSlider: {fileID: 0}
-  uiErrorVolumeSlider: {fileID: 0}
+  uiVolumeSlider: {fileID: 0}
   audioOutputButton: {fileID: 0}
   masterVolumeValueText: {fileID: 0}
   musicVolumeValueText: {fileID: 0}
   sfxVolumeValueText: {fileID: 0}
-  uiSubmitVolumeValueText: {fileID: 0}
-  uiBackVolumeValueText: {fileID: 0}
-  uiHoverVolumeValueText: {fileID: 0}
-  uiErrorVolumeValueText: {fileID: 0}
+  uiVolumeValueText: {fileID: 0}
   audioOutputValueText: {fileID: 0}
   autoAdvanceButton: {fileID: 0}
   autoAdvanceValueText: {fileID: 0}
@@ -2715,11 +2709,9 @@ MonoBehaviour:
   - valueText: {fileID: 0}
     rebindButton: {fileID: 0}
   controllerMoveButton: {fileID: 0}
-  controllerLookButton: {fileID: 0}
   controllerResetButton: {fileID: 0}
   controllerCancelButton: {fileID: 0}
   controllerMoveValueText: {fileID: 0}
-  controllerLookValueText: {fileID: 0}
   controllerResetValueText: {fileID: 0}
   controllerCancelValueText: {fileID: 0}
   controllerBindingRows:
@@ -2736,12 +2728,10 @@ MonoBehaviour:
   - valueText: {fileID: 0}
     rebindButton: {fileID: 0}
   textScaleButton: {fileID: 0}
-  inputSensitivityButton: {fileID: 0}
   highContrastButton: {fileID: 0}
   reduceMotionButton: {fileID: 0}
   subtitlesButton: {fileID: 0}
   textScaleValueText: {fileID: 0}
-  inputSensitivityValueText: {fileID: 0}
   highContrastValueText: {fileID: 0}
   reduceMotionValueText: {fileID: 0}
   subtitlesValueText: {fileID: 0}

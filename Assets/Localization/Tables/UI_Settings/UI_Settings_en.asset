@@ -19,423 +19,393 @@ MonoBehaviour:
     m_Items: []
   m_TableData:
   - m_Id: 2100000000001
-    m_Localized: "Audio"
+    m_Localized: Audio
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000002
-    m_Localized: "Game"
+    m_Localized: Game
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000003
-    m_Localized: "Graphics"
+    m_Localized: Graphics
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000004
-    m_Localized: "Keyboard Bindings"
+    m_Localized: Keyboard Bindings
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000005
-    m_Localized: "Controller Bindings"
+    m_Localized: Controller Bindings
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000006
-    m_Localized: "Accessibility"
+    m_Localized: Accessibility
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000007
-    m_Localized: "Adjust overall loudness, music, effects, and the preferred audio output target."
+    m_Localized: Adjust overall loudness, music, effects, and the preferred audio
+      output target.
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000008
-    m_Localized: "Change player-facing gameplay preferences."
+    m_Localized: Change player-facing gameplay preferences.
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000009
-    m_Localized: "Tune visual quality, render scale, shadows, anisotropic filtering, and anti-aliasing."
+    m_Localized: Tune visual quality, render scale, shadows, anisotropic filtering,
+      and anti-aliasing.
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000010
-    m_Localized: "Adjust resolution, monitor, screen mode, VSync, and maximum frame rate."
+    m_Localized: Adjust resolution, monitor, screen mode, VSync, and maximum frame
+      rate.
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000011
-    m_Localized: "Select a command and press a new keyboard or mouse input."
+    m_Localized: Select a command and press a new keyboard or mouse input.
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000012
-    m_Localized: "Select a command and press a new controller input."
+    m_Localized: Select a command and press a new controller input.
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000013
-    m_Localized: "Adjust readability, motion, contrast, and subtitle preferences."
+    m_Localized: Adjust readability, motion, contrast, and subtitle preferences.
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000014
-    m_Localized: "Saves and applies the settings on this page."
+    m_Localized: Saves and applies the settings on this page.
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000015
-    m_Localized: "Returns to the settings hub. If there are unsaved changes, you will be asked what to do."
+    m_Localized: Returns to the settings hub. If there are unsaved changes, you will
+      be asked what to do.
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000016
-    m_Localized: "Master Volume"
+    m_Localized: Master Volume
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000017
-    m_Localized: "Controls the global game volume."
+    m_Localized: Controls the global game volume.
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000018
-    m_Localized: "Music Volume"
+    m_Localized: Music Volume
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000019
-    m_Localized: "Controls music volume through the music mixer bus."
+    m_Localized: Controls music volume through the music mixer bus.
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000020
-    m_Localized: "Sound Effects Volume"
+    m_Localized: Sound Effects Volume
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000021
-    m_Localized: "Controls gameplay sound effects through the SFX mixer bus."
+    m_Localized: Controls gameplay sound effects through the SFX mixer bus.
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000022
-    m_Localized: "Output Device"
+    m_Localized: Output Device
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000023
-    m_Localized: "Selects the preferred output device. On Linux, the PulseAudio/PipeWire backend applies the device when available."
+    m_Localized: Selects the preferred output device. On Linux, the PulseAudio/PipeWire
+      backend applies the device when available.
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000024
-    m_Localized: "Auto Advance Dialogues"
+    m_Localized: Auto Advance Dialogues
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000025
-    m_Localized: "When enabled, dialogue lines can advance automatically without a confirm input."
+    m_Localized: When enabled, dialogue lines can advance automatically without a
+      confirm input.
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000026
-    m_Localized: "Graphics Quality"
+    m_Localized: Graphics Quality
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000027
-    m_Localized: "Changes Unity's active quality preset."
+    m_Localized: Changes Unity's active quality preset.
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000028
-    m_Localized: "Rendering Scale"
+    m_Localized: Rendering Scale
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000029
-    m_Localized: "Scales the internal render resolution. Lower values improve performance, higher values improve sharpness."
+    m_Localized: Scales the internal render resolution. Lower values improve performance,
+      higher values improve sharpness.
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000030
-    m_Localized: "Shadow Quality"
+    m_Localized: Shadow Quality
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000031
-    m_Localized: "Changes shadow map quality."
+    m_Localized: Changes shadow map quality.
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000032
-    m_Localized: "Shadows"
+    m_Localized: Shadows
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000033
-    m_Localized: "Enables or disables shadow rendering where the active render pipeline allows it."
+    m_Localized: Enables or disables shadow rendering where the active render pipeline
+      allows it.
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000034
-    m_Localized: "Anisotropic Filter"
+    m_Localized: Anisotropic Filter
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000035
-    m_Localized: "Improves texture clarity at grazing angles."
+    m_Localized: Improves texture clarity at grazing angles.
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000036
-    m_Localized: "Anti-Aliasing"
+    m_Localized: Anti-Aliasing
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000037
-    m_Localized: "Smooths jagged edges using MSAA when supported."
+    m_Localized: Smooths jagged edges using MSAA when supported.
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000038
-    m_Localized: "Resolution"
+    m_Localized: Resolution
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000039
-    m_Localized: "Selects the output resolution."
+    m_Localized: Selects the output resolution.
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000040
-    m_Localized: "Monitor"
+    m_Localized: Monitor
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000041
-    m_Localized: "Moves the game window to the selected monitor where supported."
+    m_Localized: Moves the game window to the selected monitor where supported.
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000042
-    m_Localized: "Screen Mode"
+    m_Localized: Screen Mode
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000043
-    m_Localized: "Selects fullscreen, borderless fullscreen, maximized, or windowed mode."
+    m_Localized: Selects fullscreen, borderless fullscreen, maximized, or windowed
+      mode.
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000044
-    m_Localized: "VSync"
+    m_Localized: VSync
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000045
-    m_Localized: "Synchronizes frames to the display refresh rate."
+    m_Localized: Synchronizes frames to the display refresh rate.
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000046
-    m_Localized: "Maximum FPS"
+    m_Localized: Maximum FPS
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000047
-    m_Localized: "Caps the maximum frame rate when VSync is disabled."
+    m_Localized: Caps the maximum frame rate when VSync is disabled.
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000048
-    m_Localized: "Reset Keyboard Defaults"
+    m_Localized: Reset Keyboard Defaults
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000049
-    m_Localized: "Restores all keyboard and mouse bindings to their defaults."
+    m_Localized: Restores all keyboard and mouse bindings to their defaults.
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000050
-    m_Localized: "Cancel Current Rebind"
+    m_Localized: Cancel Current Rebind
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000051
-    m_Localized: "Cancels the current listening state without changing a binding."
+    m_Localized: Cancels the current listening state without changing a binding.
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000052
-    m_Localized: "Movement Control"
+    m_Localized: Movement Control
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000053
-    m_Localized: "Selects the controller input used for movement."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2100000000054
-    m_Localized: "Camera Control"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2100000000055
-    m_Localized: "Selects the controller input used for camera look."
+    m_Localized: Selects the controller input used for movement.
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000056
-    m_Localized: "Reset Controller Defaults"
+    m_Localized: Reset Controller Defaults
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000057
-    m_Localized: "Restores all controller bindings to their defaults."
+    m_Localized: Restores all controller bindings to their defaults.
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000058
-    m_Localized: "Text Size"
+    m_Localized: Text Size
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000059
-    m_Localized: "Changes the size of menu text."
+    m_Localized: Changes the size of menu text.
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000060
-    m_Localized: "High Contrast"
+    m_Localized: High Contrast
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000061
-    m_Localized: "Uses brighter menu text for readability."
+    m_Localized: Uses brighter menu text for readability.
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000062
-    m_Localized: "Reduce Motion"
+    m_Localized: Reduce Motion
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000063
-    m_Localized: "Reduces menu pulsing and transition motion."
+    m_Localized: Reduces menu pulsing and transition motion.
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000064
-    m_Localized: "Subtitles"
+    m_Localized: Subtitles
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000065
-    m_Localized: "Stores the preferred subtitle state for dialogue and cutscenes."
+    m_Localized: Stores the preferred subtitle state for dialogue and cutscenes.
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000066
-    m_Localized: "Move Up"
+    m_Localized: Move Up
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000067
-    m_Localized: "Move Down"
+    m_Localized: Move Down
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000068
-    m_Localized: "Move Left"
+    m_Localized: Move Left
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000069
-    m_Localized: "Move Right"
+    m_Localized: Move Right
     m_Metadata:
       m_Items: []
-  - m_Id: 2100000000070
-    m_Localized: "Jump"
+  - m_Id: 4316771750744065
+    m_Localized: Changes the controller button used to open the game menu.
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000071
-    m_Localized: "Attack"
+    m_Localized: Attack
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000072
-    m_Localized: "Interact"
+    m_Localized: Interact
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000073
-    m_Localized: "Sprint"
+    m_Localized: Sprint
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000074
-    m_Localized: "Previous"
+    m_Localized: Previous
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000075
-    m_Localized: "Next"
+    m_Localized: Next
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000076
-    m_Localized: "Changes the key used to move forward."
+    m_Localized: Changes the key used to move forward.
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000077
-    m_Localized: "Changes the key used to move backward."
+    m_Localized: Changes the key used to move backward.
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000078
-    m_Localized: "Changes the key used to move left."
+    m_Localized: Changes the key used to move left.
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000079
-    m_Localized: "Changes the key used to move right."
+    m_Localized: Changes the key used to move right.
     m_Metadata:
       m_Items: []
-  - m_Id: 2100000000080
-    m_Localized: "Changes the key used to jump."
+  - m_Id: 4316771750744064
+    m_Localized: Changes the key used to open the game menu.
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000081
-    m_Localized: "Changes the input used to attack."
+    m_Localized: Changes the input used to attack.
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000082
-    m_Localized: "Changes the key used to interact."
+    m_Localized: Changes the key used to interact.
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000083
-    m_Localized: "Changes the key used to sprint."
+    m_Localized: Changes the key used to sprint.
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000084
-    m_Localized: "Changes the key used for the previous item or tab."
+    m_Localized: Changes the key used for the previous item or tab.
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000085
-    m_Localized: "Changes the key used for the next item or tab."
+    m_Localized: Changes the key used for the next item or tab.
     m_Metadata:
       m_Items: []
-  - m_Id: 2100000000086
-    m_Localized: "Changes the controller button used to jump."
+  - m_Id: 4316771725578240
+    m_Localized: Game Menu
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000087
-    m_Localized: "Changes the controller button used to attack."
+    m_Localized: Changes the controller button used to attack.
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000088
-    m_Localized: "Changes the controller button used to interact."
+    m_Localized: Changes the controller button used to interact.
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000089
-    m_Localized: "Changes the controller button used to sprint."
+    m_Localized: Changes the controller button used to sprint.
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000090
-    m_Localized: "Changes the controller button used for the previous item or tab."
+    m_Localized: Changes the controller button used for the previous item or tab.
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000091
-    m_Localized: "Changes the controller button used for the next item or tab."
+    m_Localized: Changes the controller button used for the next item or tab.
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000092
-    m_Localized: "Confirm Display Settings"
+    m_Localized: Confirm Display Settings
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000093
-    m_Localized: "Keep these display settings? Reverting in {seconds} seconds."
+    m_Localized: Keep these display settings? Reverting in {seconds} seconds.
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000094
-    m_Localized: "You changed settings without applying them. What do you want to do?"
+    m_Localized: You changed settings without applying them. What do you want to
+      do?
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000095
-    m_Localized: "Display settings reverted."
+    m_Localized: Display settings reverted.
     m_Metadata:
       m_Items: []
-  - m_Id: 2100000000096
-    m_Localized: "Input Sensitivity"
+  - m_Id: 3942973004288000
+    m_Localized: UI Volume
     m_Metadata:
       m_Items: []
-  - m_Id: 2100000000097
-    m_Localized: "Stores the preferred input sensitivity for gameplay controls."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2100000000098
-    m_Localized: "Submit UI Volume"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2100000000099
-    m_Localized: "Controls the volume of confirm and submit UI sounds."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2100000000100
-    m_Localized: "Back UI Volume"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2100000000101
-    m_Localized: "Controls the volume of back and cancel UI sounds."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2100000000102
-    m_Localized: "Hover UI Volume"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2100000000103
-    m_Localized: "Controls the volume of hover and selection UI sounds."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2100000000104
-    m_Localized: "Error UI Volume"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2100000000105
-    m_Localized: "Controls the volume of error and conflict UI sounds."
+  - m_Id: 3942973046231040
+    m_Localized: Controls the overall volume of interface sounds.
     m_Metadata:
       m_Items: []
   references:

@@ -50,8 +50,21 @@ namespace DiviniumShardana.SaveSystem
             maxMana = Mathf.Max(0, saveData.player.maxMana);
             currentMana = Mathf.Clamp(saveData.player.currentMana, 0, maxMana);
             checkpointId = saveData.player.checkpointId;
-            transform.position = saveData.player.position.ToVector3();
-            transform.rotation = Quaternion.Euler(0f, saveData.player.rotationY, 0f);
+            CharacterController characterController = GetComponent<CharacterController>();
+            bool controllerWasEnabled = characterController != null && characterController.enabled;
+            if (controllerWasEnabled)
+            {
+                characterController.enabled = false;
+            }
+
+            transform.SetPositionAndRotation(
+                saveData.player.position.ToVector3(),
+                Quaternion.Euler(0f, saveData.player.rotationY, 0f));
+
+            if (controllerWasEnabled)
+            {
+                characterController.enabled = true;
+            }
         }
     }
 }

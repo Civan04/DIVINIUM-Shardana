@@ -59,18 +59,12 @@ namespace DiviniumShardana.UI
         public Slider masterVolumeSlider;
         public Slider musicVolumeSlider;
         public Slider sfxVolumeSlider;
-        public Slider uiSubmitVolumeSlider;
-        public Slider uiBackVolumeSlider;
-        public Slider uiHoverVolumeSlider;
-        public Slider uiErrorVolumeSlider;
+        public Slider uiVolumeSlider;
         public Button audioOutputButton;
         public Text masterVolumeValueText;
         public Text musicVolumeValueText;
         public Text sfxVolumeValueText;
-        public Text uiSubmitVolumeValueText;
-        public Text uiBackVolumeValueText;
-        public Text uiHoverVolumeValueText;
-        public Text uiErrorVolumeValueText;
+        public Text uiVolumeValueText;
         public Text audioOutputValueText;
 
         [Header("Game Settings")]
@@ -112,23 +106,19 @@ namespace DiviniumShardana.UI
 
         [Header("Controller Bindings")]
         public Button controllerMoveButton;
-        public Button controllerLookButton;
         public Button controllerResetButton;
         public Button controllerCancelButton;
         public Text controllerMoveValueText;
-        public Text controllerLookValueText;
         public Text controllerResetValueText;
         public Text controllerCancelValueText;
         public MainMenuBindingRowView[] controllerBindingRows = Array.Empty<MainMenuBindingRowView>();
 
         [Header("Accessibility Settings")]
         public Button textScaleButton;
-        public Button inputSensitivityButton;
         public Button highContrastButton;
         public Button reduceMotionButton;
         public Button subtitlesButton;
         public Text textScaleValueText;
-        public Text inputSensitivityValueText;
         public Text highContrastValueText;
         public Text reduceMotionValueText;
         public Text subtitlesValueText;

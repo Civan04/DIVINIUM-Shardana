@@ -47,7 +47,8 @@ namespace DiviniumShardana.UI
         [SerializeField] private string masterVolumeParameter = "MasterVolume";
         [SerializeField] private string musicVolumeParameter = "MusicVolume";
         [SerializeField] private string sfxVolumeParameter = "SfxVolume";
-        [SerializeField] private AudioSource uiAudioSource;
+        [SerializeField] private string uiVolumeParameter = "UIVolume";
+        [SerializeField] private string uiMixerGroupName = "UI";
         [SerializeField] private AudioClip uiSubmitClip;
         [SerializeField] private AudioClip uiBackClip;
         [SerializeField] private AudioClip uiHoverClip;
@@ -82,7 +83,7 @@ namespace DiviniumShardana.UI
             LocalizationSettings.SelectedLocaleChanged += HandleUnityLocaleChanged;
             saveSession = FindFirstObjectByType<GameSaveSession>();
             EnsureEventSystem();
-            EnsureUiAudioSource();
+            ConfigureUiAudioService();
             RefreshSaveSlots();
             BuildInterface();
             if (activeView == null)
@@ -587,6 +588,7 @@ namespace DiviniumShardana.UI
                 masterVolumeParameter = masterVolumeParameter,
                 musicVolumeParameter = musicVolumeParameter,
                 sfxVolumeParameter = sfxVolumeParameter,
+                uiVolumeParameter = uiVolumeParameter,
                 isItalian = () => language == PauseMenuLanguage.Italian,
                 setItalian = italian => SetLanguage(italian ? PauseMenuLanguage.Italian : PauseMenuLanguage.English),
                 localize = Localize,
@@ -875,14 +877,6 @@ namespace DiviniumShardana.UI
                     return new LocalizationBinding(SettingsLocalizationTable, "settings.audio.music_volume.label");
                 case "Sound Effects Volume":
                     return new LocalizationBinding(SettingsLocalizationTable, "settings.audio.sfx_volume.label");
-                case "Submit UI Volume":
-                    return new LocalizationBinding(SettingsLocalizationTable, "settings.audio.ui_submit_volume.label");
-                case "Back UI Volume":
-                    return new LocalizationBinding(SettingsLocalizationTable, "settings.audio.ui_back_volume.label");
-                case "Hover UI Volume":
-                    return new LocalizationBinding(SettingsLocalizationTable, "settings.audio.ui_hover_volume.label");
-                case "Error UI Volume":
-                    return new LocalizationBinding(SettingsLocalizationTable, "settings.audio.ui_error_volume.label");
                 case "Output Device":
                     return new LocalizationBinding(SettingsLocalizationTable, "settings.audio.output_device.label");
                 case "Auto Advance Dialogues":
@@ -915,14 +909,10 @@ namespace DiviniumShardana.UI
                     return new LocalizationBinding(SettingsLocalizationTable, "settings.bindings.cancel_current.label");
                 case "Movement Control":
                     return new LocalizationBinding(SettingsLocalizationTable, "settings.controller.movement_control.label");
-                case "Camera Control":
-                    return new LocalizationBinding(SettingsLocalizationTable, "settings.controller.camera_control.label");
                 case "Reset Controller Defaults":
                     return new LocalizationBinding(SettingsLocalizationTable, "settings.controller.reset_defaults.label");
                 case "Text Size":
                     return new LocalizationBinding(SettingsLocalizationTable, "settings.accessibility.text_size.label");
-                case "Input Sensitivity":
-                    return new LocalizationBinding(SettingsLocalizationTable, "settings.accessibility.input_sensitivity.label");
                 case "High Contrast":
                     return new LocalizationBinding(SettingsLocalizationTable, "settings.accessibility.high_contrast.label");
                 case "Reduce Motion":
@@ -1239,84 +1229,35 @@ namespace DiviniumShardana.UI
             inputModule.AssignDefaultActions();
         }
 
-        private void EnsureUiAudioSource()
+        private void ConfigureUiAudioService()
         {
-            if (uiAudioSource != null)
-            {
-                return;
-            }
-
-            uiAudioSource = gameObject.AddComponent<AudioSource>();
-            uiAudioSource.playOnAwake = false;
-            uiAudioSource.ignoreListenerPause = true;
+            UIAudioService.Configure(
+                audioMixer,
+                uiMixerGroupName,
+                uiSubmitClip,
+                uiBackClip,
+                uiHoverClip,
+                uiErrorClip);
         }
 
         private void PlayUiSubmit()
         {
-            PlayUiClip(uiSubmitClip, GetUiSubmitVolume());
+            UIAudioService.Play(UISound.Submit);
         }
 
         private void PlayUiBack()
         {
-            PlayUiClip(uiBackClip, GetUiBackVolume());
+            UIAudioService.Play(UISound.Back);
         }
 
         private void PlayUiHover()
         {
-            PlayUiClip(uiHoverClip, GetUiHoverVolume());
+            UIAudioService.Play(UISound.Hover);
         }
 
         private void PlayUiError()
         {
-            PlayUiClip(uiErrorClip != null ? uiErrorClip : uiBackClip, GetUiErrorVolume());
-        }
-
-        private void PlayUiClip(AudioClip clip, float volume)
-        {
-            if (uiAudioSource != null && clip != null)
-            {
-                uiAudioSource.PlayOneShot(clip, Mathf.Clamp01(volume));
-            }
-        }
-
-        private float GetUiSubmitVolume()
-        {
-            if (sharedSettingsController != null)
-            {
-                return sharedSettingsController.SubmitVolume;
-            }
-
-            return 1f;
-        }
-
-        private float GetUiBackVolume()
-        {
-            if (sharedSettingsController != null)
-            {
-                return sharedSettingsController.BackVolume;
-            }
-
-            return 1f;
-        }
-
-        private float GetUiHoverVolume()
-        {
-            if (sharedSettingsController != null)
-            {
-                return sharedSettingsController.HoverVolume;
-            }
-
-            return 1f;
-        }
-
-        private float GetUiErrorVolume()
-        {
-            if (sharedSettingsController != null)
-            {
-                return sharedSettingsController.ErrorVolume;
-            }
-
-            return 1f;
+            UIAudioService.Play(UISound.Error);
         }
 
 

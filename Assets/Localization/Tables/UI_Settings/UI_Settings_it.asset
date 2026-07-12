@@ -236,14 +236,6 @@ MonoBehaviour:
     m_Localized: Seleziona l'input del controller usato per il movimento.
     m_Metadata:
       m_Items: []
-  - m_Id: 2100000000054
-    m_Localized: Controllo camera
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2100000000055
-    m_Localized: Seleziona l'input del controller usato per muovere la camera.
-    m_Metadata:
-      m_Items: []
   - m_Id: 2100000000056
     m_Localized: Ripristina controller
     m_Metadata:
@@ -300,8 +292,8 @@ MonoBehaviour:
     m_Localized: Muovi a destra
     m_Metadata:
       m_Items: []
-  - m_Id: 2100000000070
-    m_Localized: Salta
+  - m_Id: 4316771750744065
+    m_Localized: Cambia il pulsante del controller usato per aprire il menu di gioco.
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000071
@@ -340,8 +332,8 @@ MonoBehaviour:
     m_Localized: Cambia il tasto usato per muoversi a destra.
     m_Metadata:
       m_Items: []
-  - m_Id: 2100000000080
-    m_Localized: Cambia il tasto usato per saltare.
+  - m_Id: 4316771750744064
+    m_Localized: Cambia il tasto usato per aprire il menu di gioco.
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000081
@@ -364,8 +356,8 @@ MonoBehaviour:
     m_Localized: Cambia il tasto usato per elemento o scheda successiva.
     m_Metadata:
       m_Items: []
-  - m_Id: 2100000000086
-    m_Localized: Cambia il pulsante del controller usato per saltare.
+  - m_Id: 4316771725578240
+    m_Localized: Menu di gioco
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000087
@@ -405,44 +397,12 @@ MonoBehaviour:
     m_Localized: Impostazioni display ripristinate.
     m_Metadata:
       m_Items: []
-  - m_Id: 2100000000096
-    m_Localized: Sensibilita input
+  - m_Id: 3942973004288000
+    m_Localized: Volume UI
     m_Metadata:
       m_Items: []
-  - m_Id: 2100000000097
-    m_Localized: Salva la sensibilita preferita per i controlli di gioco.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2100000000098
-    m_Localized: Volume UI conferma
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2100000000099
-    m_Localized: Controlla il volume dei suoni UI di conferma.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2100000000100
-    m_Localized: Volume UI indietro
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2100000000101
-    m_Localized: Controlla il volume dei suoni UI di ritorno e annullamento.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2100000000102
-    m_Localized: Volume UI hover
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2100000000103
-    m_Localized: Controlla il volume dei suoni UI di hover e selezione.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2100000000104
-    m_Localized: Volume UI errore
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2100000000105
-    m_Localized: Controlla il volume dei suoni UI di errore e conflitto.
+  - m_Id: 3942973046231040
+    m_Localized: Controlla il volume generale dei suoni dell'interfaccia.
     m_Metadata:
       m_Items: []
   references:
