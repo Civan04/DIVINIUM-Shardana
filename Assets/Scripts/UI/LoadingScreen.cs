@@ -1,4 +1,5 @@
 using System.Collections;
+using DiviniumShardana.Gameplay;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
@@ -138,7 +139,7 @@ namespace DiviniumShardana.UI
 
         private IEnumerator LoadSceneRoutine(string sceneName)
         {
-            Time.timeScale = 1f;
+            GameplayTimeCoordinator.ResetForSceneLoad(1f);
             Show();
 
             AsyncOperation operation = SceneManager.LoadSceneAsync(sceneName);

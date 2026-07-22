@@ -15,14 +15,32 @@ MonoBehaviour:
   m_GroupName: Localization-String-Tables-Italian (it)
   m_GUID: d5b8afb1b3e7b6ddaa5d58c24a59fb27
   m_SerializeEntries:
+  - m_GUID: 32cf57d04c34a4109bfb048f8daf473a
+    m_Address: Dialogue_it
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-it
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 4dbf0b7b228dac2b2801eae8f4332fa4
     m_Address: UI_Credits_it
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-it
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5d37cb930d1de53d9961c086e86bb105
+    m_Address: UI_Dialogue_it
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-it
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 72079b332643431b88ad8f36727a375a
     m_Address: UI_Common_it
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-it
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7304e1436f00bc9a19276007a4d4ae20
+    m_Address: UI_World_it
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-it

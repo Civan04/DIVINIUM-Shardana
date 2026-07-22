@@ -2,6 +2,8 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using DiviniumShardana.Audio;
+using DiviniumShardana.Dialogue;
+using DiviniumShardana.Gameplay;
 using DiviniumShardana.SaveSystem;
 using UnityEngine;
 using UnityEngine.Audio;
@@ -66,7 +68,6 @@ namespace DiviniumShardana.UI
         private PausePanel activePanel;
         private PauseMenuLanguage language;
         private bool isPaused;
-        private float previousTimeScale = 1f;
         private CursorLockMode previousCursorLockMode;
         private bool previousCursorVisible;
         private string statusEnglish = "";
@@ -75,6 +76,7 @@ namespace DiviniumShardana.UI
         private bool localizationWarningLogged;
 
         private bool IsItalian => language == PauseMenuLanguage.Italian;
+        public bool IsPaused => isPaused;
 
         private void Awake()
         {
@@ -114,6 +116,10 @@ namespace DiviniumShardana.UI
 
             if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
             {
+                if (DialogueController.TryHandleBackInput())
+                {
+                    return;
+                }
                 HandleEscapePressed();
             }
 
@@ -144,10 +150,9 @@ namespace DiviniumShardana.UI
             if (!isPaused)
             {
                 isPaused = true;
-                previousTimeScale = Time.timeScale > 0f ? Time.timeScale : 1f;
                 previousCursorLockMode = Cursor.lockState;
                 previousCursorVisible = Cursor.visible;
-                Time.timeScale = 0f;
+                GameplayTimeCoordinator.Pause(this);
                 Cursor.lockState = CursorLockMode.None;
                 Cursor.visible = true;
             }
@@ -408,7 +413,7 @@ namespace DiviniumShardana.UI
         private void RestoreGameTimeAndCursor()
         {
             isPaused = false;
-            Time.timeScale = previousTimeScale > 0f ? previousTimeScale : 1f;
+            GameplayTimeCoordinator.Resume(this);
             Cursor.lockState = previousCursorLockMode;
             Cursor.visible = previousCursorVisible;
         }

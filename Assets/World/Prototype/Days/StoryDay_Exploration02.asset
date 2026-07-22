@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4addf578b247d0c8c9b9f5a40357a5d7, type: 3}
+  m_Name: StoryDay_Exploration02
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.World.StoryDayDefinition
+  dayId: prototype_day_02
+  dayNumber: 2
+  displayName:
+    tableName: UI_World
+    entryKey: day.prototype
+    englishFallback: Exploration Day
+    italianFallback: Giornata di esplorazione
+  startingPhase: 0
+  weatherSelection: 1
+  fixedWeather: {fileID: 0}
+  weatherOptions:
+  - weather: {fileID: 11400000, guid: 29e6b989275e88eac89a054e667f2a70, type: 2}
+    weight: 3
+  - weather: {fileID: 11400000, guid: f62f4e10f1a8aca4db6e64e174143090, type: 2}
+    weight: 2
+  - weather: {fileID: 11400000, guid: 4a624465b1377738ab800682d23476f8, type: 2}
+    weight: 1.3
+  - weather: {fileID: 11400000, guid: 90e6d66dca3c8303782cc6c575cff941, type: 2}
+    weight: 0.7
+  - weather: {fileID: 11400000, guid: 6bfd652a3ccdfec81be8d6765f0a141f, type: 2}
+    weight: 0.35

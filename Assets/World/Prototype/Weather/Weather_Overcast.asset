@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e436d824a8da7e30993ae1f2b6b870fe, type: 3}
+  m_Name: Weather_Overcast
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.World.WeatherProfile
+  weatherId: overcast
+  kind: 1
+  displayName:
+    tableName: UI_World
+    entryKey: weather.overcast
+    englishFallback: Overcast
+    italianFallback: Nuvoloso
+  sunIntensityMultiplier: 0.56
+  sunColorTint: {r: 0.77, g: 0.84, b: 0.93, a: 1}
+  ambientIntensityMultiplier: 0.78
+  ambientColorTint: {r: 0.72, g: 0.78, b: 0.86, a: 1}
+  cameraBackgroundTint: {r: 0.72, g: 0.78, b: 0.84, a: 1}
+  addsFog: 1
+  fogColor: {r: 0.3, g: 0.34, b: 0.39, a: 1}
+  fogDensity: 0.006
+  precipitationRate: 0
+  precipitationColor: {r: 0.65, g: 0.78, b: 0.9, a: 0.72}
+  windStrength: 0.16
+  lightningFlashesPerMinute: 0
+  lightningIntensity: 0
+  ambienceLoop: {fileID: 0}
+  ambienceVolume: 0.65

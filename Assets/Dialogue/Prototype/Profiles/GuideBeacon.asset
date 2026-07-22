@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0525eb818c11cf708964da5d6216b0c6, type: 3}
+  m_Name: GuideBeacon
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Dialogue.DialogueSpeakerProfile
+  speakerId: guidebeacon
+  protagonist: 0
+  displayName:
+    tableName: Dialogue
+    entryKey: speaker.guide
+    englishFallback: Guide Beacon
+    italianFallback: Faro guida
+  neutral: {fileID: 21300000, guid: 085d87096582ac023b9e1a687b817619, type: 3}
+  happy: {fileID: 21300000, guid: 06f0f3c3934f8dded8a6f7907d7eaa8f, type: 3}
+  sad: {fileID: 21300000, guid: e2ca659277eb01720995027f57ac2acb, type: 3}
+  angry: {fileID: 21300000, guid: bdca7ff8bc7853cd08ccf24dc3ee128f, type: 3}
+  surprised: {fileID: 21300000, guid: 5e4ff856c7eb1eded88f00a5344d5368, type: 3}
+  disgust: {fileID: 21300000, guid: bc806f88e9c6a0875ba0a95640c6908e, type: 3}

@@ -1,0 +1,181 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e8c89de5bc410d77b496fd039e7ff00, type: 3}
+  m_Name: GuideBeaconDialogue
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Dialogue.DialogueAsset
+  conversationId: guide_beacon
+  presentationMode: 0
+  protagonistProfile: {fileID: 11400000, guid: 2dfa88e87b881d0e18fe60e3b8eb5ba6, type: 2}
+  visualNovelBackground: {fileID: 0}
+  startNodeId: start
+  nodes:
+  - nodeId: start
+    type: 0
+    speaker: {fileID: 11400000, guid: af5bd87062dfea8e484e7e04884da9bd, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: guide.01
+      englishFallback: You have reached the edge of the training chamber. The world
+        beyond it is still taking shape.
+      italianFallback: Hai raggiunto il limite della camera di addestramento. Il
+        mondo oltre questa soglia sta ancora prendendo forma.
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    autoAdvanceDelay: 2.2
+    nextNodeId: echo
+    choices: []
+    events: []
+  - nodeId: echo
+    type: 0
+    speaker: {fileID: 11400000, guid: 7bd8e8ef46a63a33e8b6188997e68a55, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: guide.02
+      englishFallback: A second voice can enter the same conversation, even when
+        it has no portrait.
+      italianFallback: "Una seconda voce pu\xF2 entrare nella stessa conversazione,
+        anche quando non possiede un ritratto."
+    speakerEmotion: 0
+    protagonistEmotion: 4
+    backgroundOverride: {fileID: 0}
+    autoAdvanceDelay: 2.2
+    nextNodeId: question
+    choices: []
+    events: []
+  - nodeId: question
+    type: 0
+    speaker: {fileID: 11400000, guid: af5bd87062dfea8e484e7e04884da9bd, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: guide.03
+      englishFallback: What will you test first?
+      italianFallback: Cosa metterai alla prova per prima cosa?
+    speakerEmotion: 1
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    autoAdvanceDelay: 2.2
+    nextNodeId: choice
+    choices: []
+    events: []
+  - nodeId: choice
+    type: 1
+    speaker: {fileID: 11400000, guid: af5bd87062dfea8e484e7e04884da9bd, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: 
+      englishFallback: 
+      italianFallback: 
+    speakerEmotion: 0
+    protagonistEmotion: 1
+    backgroundOverride: {fileID: 0}
+    autoAdvanceDelay: 2
+    nextNodeId: 
+    choices:
+    - text:
+        tableName: Dialogue
+        entryKey: guide.choice.paths
+        englishFallback: The paths through the room.
+        italianFallback: I percorsi attraverso la stanza.
+      protagonistEmotion: 1
+      nextNodeId: paths
+      events: []
+    - text:
+        tableName: Dialogue
+        entryKey: guide.choice.console
+        englishFallback: The old console.
+        italianFallback: La vecchia console.
+      protagonistEmotion: 4
+      nextNodeId: console
+      events: []
+    - text:
+        tableName: Dialogue
+        entryKey: guide.choice.ready
+        englishFallback: I am ready to continue.
+        italianFallback: Sono pronto a continuare.
+      protagonistEmotion: 0
+      nextNodeId: ready
+      events: []
+    events: []
+  - nodeId: paths
+    type: 0
+    speaker: {fileID: 11400000, guid: af5bd87062dfea8e484e7e04884da9bd, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: guide.reply.paths
+      englishFallback: Then watch how every zone changes the camera without taking
+        control away from you.
+      italianFallback: Allora osserva come ogni zona cambia la telecamera senza toglierti
+        il controllo.
+    speakerEmotion: 1
+    protagonistEmotion: 1
+    backgroundOverride: {fileID: 0}
+    autoAdvanceDelay: 2.2
+    nextNodeId: end
+    choices: []
+    events: []
+  - nodeId: console
+    type: 0
+    speaker: {fileID: 11400000, guid: af5bd87062dfea8e484e7e04884da9bd, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: guide.reply.console
+      englishFallback: The console carries a different presentation. Approach it
+        when you are ready.
+      italianFallback: La console usa una presentazione diversa. Avvicinati quando
+        sei pronto.
+    speakerEmotion: 4
+    protagonistEmotion: 4
+    backgroundOverride: {fileID: 0}
+    autoAdvanceDelay: 2.2
+    nextNodeId: end
+    choices: []
+    events: []
+  - nodeId: ready
+    type: 0
+    speaker: {fileID: 11400000, guid: af5bd87062dfea8e484e7e04884da9bd, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: guide.reply.ready
+      englishFallback: Good. The chamber will remain here whenever you need to test
+        it again.
+      italianFallback: "Bene. La camera rester\xE0 qui ogni volta che vorrai provarla
+        di nuovo."
+    speakerEmotion: 1
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    autoAdvanceDelay: 2.2
+    nextNodeId: end
+    choices: []
+    events: []
+  - nodeId: end
+    type: 3
+    speaker: {fileID: 0}
+    text:
+      tableName: Dialogue
+      entryKey: 
+      englishFallback: 
+      italianFallback: 
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    autoAdvanceDelay: 2
+    nextNodeId: 
+    choices: []
+    events:
+    - eventId: prototype.guide_met
+      execution: 1
+      type: 1
+      key: met_guide_beacon
+      value: 
+      amount: 1
+      questState: 1

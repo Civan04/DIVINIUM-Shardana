@@ -161,6 +161,10 @@ namespace DiviniumShardana.Editor
                         {
                             Require(interaction.CurrentTarget != null, "Guide Beacon was not detected as interactable.");
                             Require(interaction.TryInteract(), "Interaction command did not complete.");
+                            Require(Dialogue.DialogueController.IsDialogueActive, "Guide Beacon did not start its assigned dialogue.");
+                            UnityEngine.Object.FindFirstObjectByType<Dialogue.DialogueController>()?.AbortDialogue();
+                            Require(!Dialogue.DialogueController.IsDialogueActive && Time.timeScale > 0f,
+                                "Closing the interaction dialogue did not restore gameplay time.");
                             Teleport(new Vector3(-6f, 0f, 1.2f), Quaternion.identity);
                             frame = 0;
                             phase = TestPhase.TopDownZone;

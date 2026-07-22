@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4addf578b247d0c8c9b9f5a40357a5d7, type: 3}
+  m_Name: StoryDay_Prologue01
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.World.StoryDayDefinition
+  dayId: prologue_day_01
+  dayNumber: 1
+  displayName:
+    tableName: UI_World
+    entryKey: day.prologue
+    englishFallback: Training Day
+    italianFallback: Giornata di prova
+  startingPhase: 2
+  weatherSelection: 0
+  fixedWeather: {fileID: 11400000, guid: f62f4e10f1a8aca4db6e64e174143090, type: 2}
+  weatherOptions: []

@@ -1,0 +1,160 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e8c89de5bc410d77b496fd039e7ff00, type: 3}
+  m_Name: ShardConsoleDialogue
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Dialogue.DialogueAsset
+  conversationId: shard_console
+  presentationMode: 1
+  protagonistProfile: {fileID: 11400000, guid: 2dfa88e87b881d0e18fe60e3b8eb5ba6, type: 2}
+  visualNovelBackground: {fileID: 21300000, guid: 2aa655a2837f1e56bac99dcb7b244682, type: 3}
+  startNodeId: start
+  nodes:
+  - nodeId: start
+    type: 0
+    speaker: {fileID: 11400000, guid: 482a84c546b8213408a587d6129c3029, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: vn.01
+      englishFallback: The shard remembers every hand that tried to give it a purpose.
+      italianFallback: Il frammento ricorda ogni mano che ha tentato di dargli uno
+        scopo.
+    speakerEmotion: 0
+    protagonistEmotion: 2
+    backgroundOverride: {fileID: 0}
+    autoAdvanceDelay: 2.2
+    nextNodeId: echo
+    choices: []
+    events: []
+  - nodeId: echo
+    type: 0
+    speaker: {fileID: 11400000, guid: 7bd8e8ef46a63a33e8b6188997e68a55, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: vn.02
+      englishFallback: Even a faceless voice can cross the memory of this place.
+      italianFallback: "Anche una voce senza volto pu\xF2 attraversare la memoria
+        di questo luogo."
+    speakerEmotion: 0
+    protagonistEmotion: 4
+    backgroundOverride: {fileID: 0}
+    autoAdvanceDelay: 2.2
+    nextNodeId: question
+    choices: []
+    events: []
+  - nodeId: question
+    type: 0
+    speaker: {fileID: 11400000, guid: 482a84c546b8213408a587d6129c3029, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: vn.03
+      englishFallback: Choose how you answer. Your expression belongs to the choice,
+        even if your voice remains unheard.
+      italianFallback: Scegli come rispondere. La tua espressione appartiene alla
+        scelta, anche se la tua voce resta inascoltata.
+    speakerEmotion: 4
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    autoAdvanceDelay: 2.2
+    nextNodeId: choice
+    choices: []
+    events: []
+  - nodeId: choice
+    type: 1
+    speaker: {fileID: 11400000, guid: 482a84c546b8213408a587d6129c3029, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: 
+      englishFallback: 
+      italianFallback: 
+    speakerEmotion: 0
+    protagonistEmotion: 1
+    backgroundOverride: {fileID: 0}
+    autoAdvanceDelay: 2
+    nextNodeId: 
+    choices:
+    - text:
+        tableName: Dialogue
+        entryKey: vn.choice.listen
+        englishFallback: I will listen.
+        italianFallback: "Ascolter\xF2."
+      protagonistEmotion: 1
+      nextNodeId: listen
+      events:
+      - eventId: prototype.shard_answer
+        execution: 0
+        type: 2
+        key: prototype.shard_answer
+        value: listen
+        amount: 1
+        questState: 1
+    - text:
+        tableName: Dialogue
+        entryKey: vn.choice.shape
+        englishFallback: I decide what the shard becomes.
+        italianFallback: "Decido io cosa diventer\xE0 il frammento."
+      protagonistEmotion: 3
+      nextNodeId: shape
+      events:
+      - eventId: prototype.shard_answer
+        execution: 0
+        type: 2
+        key: prototype.shard_answer
+        value: shape
+        amount: 1
+        questState: 1
+    events: []
+  - nodeId: listen
+    type: 0
+    speaker: {fileID: 11400000, guid: 482a84c546b8213408a587d6129c3029, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: vn.reply.listen
+      englishFallback: Patience opens doors that force cannot even see.
+      italianFallback: La pazienza apre porte che la forza non riesce nemmeno a vedere.
+    speakerEmotion: 1
+    protagonistEmotion: 1
+    backgroundOverride: {fileID: 0}
+    autoAdvanceDelay: 2.2
+    nextNodeId: end
+    choices: []
+    events: []
+  - nodeId: shape
+    type: 0
+    speaker: {fileID: 11400000, guid: 482a84c546b8213408a587d6129c3029, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: vn.reply.shape
+      englishFallback: Then remember that creation always leaves a mark on its creator.
+      italianFallback: Allora ricorda che la creazione lascia sempre un segno sul
+        suo creatore.
+    speakerEmotion: 3
+    protagonistEmotion: 3
+    backgroundOverride: {fileID: 0}
+    autoAdvanceDelay: 2.2
+    nextNodeId: end
+    choices: []
+    events: []
+  - nodeId: end
+    type: 3
+    speaker: {fileID: 0}
+    text:
+      tableName: Dialogue
+      entryKey: 
+      englishFallback: 
+      italianFallback: 
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    autoAdvanceDelay: 2
+    nextNodeId: 
+    choices: []
+    events: []

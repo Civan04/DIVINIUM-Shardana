@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c531940755bad3eb8759e5537b54bbf, type: 3}
+  m_Name: TimeOfDay_Morning
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.World.TimeOfDayProfile
+  profileId: morning
+  phase: 1
+  displayName:
+    tableName: UI_World
+    entryKey: phase.morning
+    englishFallback: Morning
+    italianFallback: Mattina
+  solarTime01: 0.36
+  sunEulerAngles: {x: 32, y: -36, z: 0}
+  sunColor: {r: 1, g: 0.84, b: 0.65, a: 1}
+  sunIntensity: 0.94
+  shadowStrength: 0.9
+  ambientSkyColor: {r: 0.3, g: 0.34, b: 0.39, a: 1}
+  ambientEquatorColor: {r: 0.19, g: 0.2, b: 0.22, a: 1}
+  ambientGroundColor: {r: 0.075, g: 0.07, b: 0.065, a: 1}
+  ambientIntensity: 0.92
+  fogEnabled: 0
+  fogColor: {r: 0.32, g: 0.35, b: 0.39, a: 1}
+  fogDensity: 0.001
+  cameraBackgroundColor: {r: 0.035, g: 0.045, b: 0.055, a: 1}

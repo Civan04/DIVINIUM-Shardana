@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c531940755bad3eb8759e5537b54bbf, type: 3}
+  m_Name: TimeOfDay_Night
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.World.TimeOfDayProfile
+  profileId: night
+  phase: 4
+  displayName:
+    tableName: UI_World
+    entryKey: phase.night
+    englishFallback: Night
+    italianFallback: Notte
+  solarTime01: 0.9
+  sunEulerAngles: {x: -20, y: 120, z: 0}
+  sunColor: {r: 0.32, g: 0.45, b: 0.78, a: 1}
+  sunIntensity: 0.055
+  shadowStrength: 0.28
+  ambientSkyColor: {r: 0.025, g: 0.04, b: 0.085, a: 1}
+  ambientEquatorColor: {r: 0.018, g: 0.028, b: 0.055, a: 1}
+  ambientGroundColor: {r: 0.008, g: 0.012, b: 0.025, a: 1}
+  ambientIntensity: 0.32
+  fogEnabled: 1
+  fogColor: {r: 0.045, g: 0.065, b: 0.11, a: 1}
+  fogDensity: 0.006
+  cameraBackgroundColor: {r: 0.006, g: 0.01, b: 0.024, a: 1}

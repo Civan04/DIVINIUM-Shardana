@@ -1,0 +1,866 @@
+using System;
+using System.Collections.Generic;
+using System.Text;
+using DiviniumShardana.Audio;
+using DiviniumShardana.Gameplay;
+using DiviniumShardana.SaveSystem;
+using DiviniumShardana.UI;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
+
+namespace DiviniumShardana.Dialogue
+{
+    [DefaultExecutionOrder(-10)]
+    [DisallowMultipleComponent]
+    public sealed class DialogueController : MonoBehaviour
+    {
+        private const string AutoAdvancePreferenceKey = "divinium.settings.game.auto_advance";
+        private const int MaximumAutomaticNodeHops = 100;
+
+        private sealed class LogEntry
+        {
+            public DialogueSpeakerProfile speaker;
+            public LocalizedDialogueText text;
+            public bool isChoice;
+        }
+
+        private static DialogueController instance;
+
+        [Header("Scene-Driven UI")]
+        [SerializeField] private DialogueView sceneView;
+        [SerializeField] private DialogueSaveComponent saveState;
+
+        [Header("Pacing")]
+        [SerializeField, Min(1f)] private float charactersPerSecond = 42f;
+        [SerializeField, Min(1f)] private float fastForwardCharactersPerSecond = 260f;
+        [SerializeField, Min(0f)] private float fastForwardAdvanceDelay = 0.08f;
+        [SerializeField, Min(0f)] private float initialInputDelay = 0.12f;
+        [SerializeField, Min(0f)] private float interactionRestartDelay = 0.25f;
+
+        private readonly List<LogEntry> logEntries = new List<LogEntry>();
+        private DialogueAsset activeDialogue;
+        private DialogueNodeData currentNode;
+        private DialogueSpeakerProfile currentLeftSpeaker;
+        private DialogueSpeakerProfile lastDisplayedSpeaker;
+        private LocalizedDialogueText lastDisplayedText;
+        private GameObject dialogueOwner;
+        private InputAction interactAction;
+        private PauseMenuController pauseMenu;
+        private string currentLine = string.Empty;
+        private float visibleCharacters;
+        private float completedLineTime;
+        private float inputAllowedAt;
+        private bool inputArmed;
+        private bool lineComplete;
+        private bool waitingForChoice;
+        private bool autoPlayEnabled;
+        private bool fastForwardEnabled;
+        private bool logOpen;
+        private bool buttonsWired;
+        private bool waitForInteractionRelease;
+        private float interactionBlockedUntil;
+        private CursorLockMode previousCursorLockMode;
+        private bool previousCursorVisible;
+
+        public static bool IsDialogueActive => instance != null && instance.activeDialogue != null;
+        public static bool CanStartFromInteraction => instance == null || instance.CanAcceptWorldInteraction();
+        public DialogueAsset ActiveDialogue => activeDialogue;
+        public DialogueNodeData CurrentNode => currentNode;
+        public DialogueView View => sceneView;
+        public DialogueSaveComponent SaveState => saveState;
+        public bool IsWaitingForChoice => waitingForChoice;
+        public bool IsCurrentLineComplete => lineComplete;
+        public bool IsAutoPlayEnabled => autoPlayEnabled;
+        public bool IsFastForwardEnabled => fastForwardEnabled;
+        public bool IsLogOpen => logOpen;
+        public int VisibleChoiceCount => waitingForChoice && currentNode?.choices != null ? Mathf.Min(3, currentNode.choices.Count) : 0;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetState()
+        {
+            instance = null;
+        }
+
+        public static bool TryStartDialogue(DialogueAsset dialogue, GameObject owner = null)
+        {
+            if (dialogue == null)
+            {
+                return false;
+            }
+
+            if (instance == null)
+            {
+                instance = FindFirstObjectByType<DialogueController>(FindObjectsInactive.Include);
+            }
+
+            return instance != null && instance.CanAcceptWorldInteraction() && instance.StartDialogue(dialogue, owner);
+        }
+
+        public static bool TryHandleBackInput()
+        {
+            if (!IsDialogueActive || !instance.logOpen)
+            {
+                return false;
+            }
+
+            instance.CloseLog();
+            return true;
+        }
+
+        private void Awake()
+        {
+            if (instance != null && instance != this)
+            {
+                Debug.LogError("Gameplay contains more than one DialogueController.", this);
+                enabled = false;
+                return;
+            }
+
+            instance = this;
+            if (sceneView == null)
+            {
+                sceneView = GetComponentInChildren<DialogueView>(true);
+            }
+            if (saveState == null)
+            {
+                saveState = FindFirstObjectByType<DialogueSaveComponent>(FindObjectsInactive.Include);
+            }
+
+            if (sceneView == null || !sceneView.HasCoreReferences)
+            {
+                Debug.LogError("DialogueController requires a fully configured DialogueView.", this);
+                enabled = false;
+                return;
+            }
+
+            ResolveInputAction();
+            WireButtons();
+            sceneView.SetVisibleImmediate(false);
+        }
+
+        private void OnEnable()
+        {
+            LocalizationSettings.SelectedLocaleChanged += HandleLocaleChanged;
+        }
+
+        private void OnDisable()
+        {
+            LocalizationSettings.SelectedLocaleChanged -= HandleLocaleChanged;
+            if (activeDialogue != null)
+            {
+                ReleaseDialogue(false);
+            }
+        }
+
+        private void OnDestroy()
+        {
+            if (instance == this)
+            {
+                instance = null;
+            }
+        }
+
+        private void Update()
+        {
+            if (activeDialogue == null || IsProgressionBlocked())
+            {
+                return;
+            }
+
+            if (!inputArmed)
+            {
+                inputArmed = Time.unscaledTime >= inputAllowedAt && !IsAdvanceInputHeld();
+            }
+
+            if (logOpen || waitingForChoice)
+            {
+                return;
+            }
+
+            if (currentNode != null && currentNode.type == DialogueNodeType.Line && !lineComplete)
+            {
+                UpdateTypewriter();
+            }
+
+            if (inputArmed && WasAdvancePressedThisFrame())
+            {
+                AdvanceDialogue();
+                return;
+            }
+
+            if (currentNode == null || currentNode.type != DialogueNodeType.Line || !lineComplete)
+            {
+                return;
+            }
+
+            float delay = fastForwardEnabled
+                ? fastForwardAdvanceDelay
+                : autoPlayEnabled ? Mathf.Max(0f, currentNode.autoAdvanceDelay) : -1f;
+            if (delay < 0f)
+            {
+                return;
+            }
+
+            completedLineTime += Time.unscaledDeltaTime;
+            if (completedLineTime >= delay)
+            {
+                EnterNode(currentNode.nextNodeId);
+            }
+        }
+
+        public void Configure(DialogueView view, DialogueSaveComponent dialogueSaveState)
+        {
+            sceneView = view;
+            saveState = dialogueSaveState;
+        }
+
+        public bool StartDialogue(DialogueAsset dialogue, GameObject owner = null)
+        {
+            if (!enabled || dialogue == null || activeDialogue != null || LoadingScreen.IsLoading)
+            {
+                return false;
+            }
+            if (!dialogue.IsValid(out string validationError))
+            {
+                Debug.LogError("Cannot start dialogue '" + dialogue.name + "': " + validationError, dialogue);
+                UIAudioService.Play(UISound.Error);
+                return false;
+            }
+
+            if (saveState == null)
+            {
+                saveState = FindFirstObjectByType<DialogueSaveComponent>(FindObjectsInactive.Include);
+            }
+
+            activeDialogue = dialogue;
+            dialogueOwner = owner;
+            currentNode = null;
+            currentLeftSpeaker = null;
+            lastDisplayedSpeaker = null;
+            lastDisplayedText = null;
+            logEntries.Clear();
+            currentLine = string.Empty;
+            visibleCharacters = 0f;
+            completedLineTime = 0f;
+            waitingForChoice = false;
+            lineComplete = false;
+            logOpen = false;
+            autoPlayEnabled = PlayerPrefs.GetInt(AutoAdvancePreferenceKey, 0) == 1;
+            fastForwardEnabled = false;
+            inputAllowedAt = Time.unscaledTime + initialInputDelay;
+            inputArmed = false;
+            previousCursorLockMode = Cursor.lockState;
+            previousCursorVisible = Cursor.visible;
+
+            GameplayTimeCoordinator.Pause(this);
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+            sceneView.SetVisibleImmediate(true);
+            sceneView.SetPresentation(dialogue.PresentationMode, dialogue.VisualNovelBackground);
+            sceneView.HideChoices();
+            sceneView.SetLogVisible(false, string.Empty, string.Empty, string.Empty);
+            RefreshToolLabels();
+            EnterNode(dialogue.StartNodeId);
+            return activeDialogue != null;
+        }
+
+        public void AdvanceDialogue()
+        {
+            if (activeDialogue == null || logOpen || waitingForChoice || IsProgressionBlocked())
+            {
+                return;
+            }
+
+            if (currentNode == null)
+            {
+                CompleteDialogue();
+                return;
+            }
+
+            if (currentNode.type == DialogueNodeType.Line)
+            {
+                if (!lineComplete)
+                {
+                    CompleteCurrentLine();
+                }
+                else
+                {
+                    EnterNode(currentNode.nextNodeId);
+                }
+            }
+        }
+
+        public void SelectChoice(int choiceIndex)
+        {
+            if (activeDialogue == null || !waitingForChoice || logOpen || IsProgressionBlocked() ||
+                currentNode?.choices == null || choiceIndex < 0 || choiceIndex >= currentNode.choices.Count || choiceIndex >= 3)
+            {
+                return;
+            }
+
+            DialogueNodeData choiceNode = currentNode;
+            DialogueChoiceData choice = choiceNode.choices[choiceIndex];
+            AppendLog(activeDialogue.ProtagonistProfile, choice.text, true);
+            saveState?.RecordChoice(activeDialogue.ConversationId, choiceNode.nodeId, choiceIndex);
+            ExecuteEvents(choice.events, choiceNode.nodeId + ".choice." + choiceIndex);
+
+            waitingForChoice = false;
+            sceneView.HideChoices();
+            EnterNode(choice.nextNodeId);
+        }
+
+        public void PreviewChoice(int choiceIndex)
+        {
+            if (activeDialogue == null || !waitingForChoice || currentNode?.choices == null ||
+                choiceIndex < 0 || choiceIndex >= currentNode.choices.Count)
+            {
+                return;
+            }
+
+            if (activeDialogue.PresentationMode == DialoguePresentationMode.VisualNovel)
+            {
+                DialogueSpeakerProfile protagonist = activeDialogue.ProtagonistProfile;
+                sceneView.SetRightPortrait(protagonist?.GetPortrait(currentNode.choices[choiceIndex].protagonistEmotion), true);
+            }
+        }
+
+        public void ToggleAutoPlay()
+        {
+            if (activeDialogue == null)
+            {
+                return;
+            }
+
+            autoPlayEnabled = !autoPlayEnabled;
+            completedLineTime = 0f;
+            UIAudioService.Play(UISound.Submit);
+            RefreshToolLabels();
+            RestoreDialogueSelection();
+        }
+
+        public void ToggleFastForward()
+        {
+            if (activeDialogue == null)
+            {
+                return;
+            }
+
+            fastForwardEnabled = !fastForwardEnabled;
+            completedLineTime = 0f;
+            UIAudioService.Play(UISound.Submit);
+            RefreshToolLabels();
+            RestoreDialogueSelection();
+        }
+
+        public void OpenLog()
+        {
+            if (activeDialogue == null || logOpen)
+            {
+                return;
+            }
+
+            logOpen = true;
+            UIAudioService.Play(UISound.Submit);
+            RefreshLogView();
+            Select(sceneView.CloseLogButton?.gameObject);
+        }
+
+        public void CloseLog()
+        {
+            if (!logOpen)
+            {
+                return;
+            }
+
+            logOpen = false;
+            UIAudioService.Play(UISound.Back);
+            sceneView.SetLogVisible(false, string.Empty, string.Empty, string.Empty);
+            RestoreDialogueSelection();
+        }
+
+        public void AbortDialogue()
+        {
+            ReleaseDialogue(false);
+        }
+
+        private void EnterNode(string nodeId)
+        {
+            if (activeDialogue == null)
+            {
+                return;
+            }
+
+            for (int hop = 0; hop < MaximumAutomaticNodeHops; hop++)
+            {
+                if (string.IsNullOrEmpty(nodeId))
+                {
+                    CompleteDialogue();
+                    return;
+                }
+
+                DialogueNodeData node = activeDialogue.FindNode(nodeId);
+                if (node == null)
+                {
+                    Debug.LogError("Dialogue '" + activeDialogue.name + "' points to missing node '" + nodeId + "'.", activeDialogue);
+                    ReleaseDialogue(false);
+                    return;
+                }
+
+                currentNode = node;
+                ExecuteEvents(node.events, node.nodeId);
+                if (node.type == DialogueNodeType.Event)
+                {
+                    nodeId = node.nextNodeId;
+                    continue;
+                }
+                if (node.type == DialogueNodeType.End)
+                {
+                    CompleteDialogue();
+                    return;
+                }
+                if (node.type == DialogueNodeType.Choice)
+                {
+                    PresentChoiceNode(node);
+                    return;
+                }
+
+                PresentLineNode(node);
+                return;
+            }
+
+            Debug.LogError("Dialogue '" + activeDialogue.name + "' exceeded the automatic node-hop limit. Check for an Event-node loop.", activeDialogue);
+            ReleaseDialogue(false);
+        }
+
+        private void PresentLineNode(DialogueNodeData node)
+        {
+            waitingForChoice = false;
+            sceneView.HideChoices();
+            currentLine = node.text?.Resolve() ?? string.Empty;
+            visibleCharacters = 0f;
+            completedLineTime = 0f;
+            lineComplete = currentLine.Length == 0;
+            sceneView.SetDialogueText(ResolveSpeakerName(node.speaker), lineComplete ? currentLine : string.Empty);
+            lastDisplayedSpeaker = node.speaker;
+            lastDisplayedText = node.text;
+            AppendLog(node.speaker, node.text, false);
+            ApplyVisualNovelLineState(node);
+            if (lineComplete)
+            {
+                CompleteCurrentLine();
+            }
+            Select(sceneView.AdvanceButton?.gameObject);
+        }
+
+        private void PresentChoiceNode(DialogueNodeData node, bool appendPromptToLog = true)
+        {
+            waitingForChoice = true;
+            lineComplete = true;
+            completedLineTime = 0f;
+            bool hasOwnPrompt = node.text != null && !node.text.IsEmpty;
+            LocalizedDialogueText displayedText = hasOwnPrompt ? node.text : lastDisplayedText;
+            DialogueSpeakerProfile displayedSpeaker = node.speaker != null ? node.speaker : lastDisplayedSpeaker;
+            currentLine = displayedText?.Resolve() ?? string.Empty;
+            sceneView.SetDialogueText(ResolveSpeakerName(displayedSpeaker), currentLine);
+            if (hasOwnPrompt)
+            {
+                lastDisplayedSpeaker = displayedSpeaker;
+                lastDisplayedText = node.text;
+                if (appendPromptToLog)
+                {
+                    AppendLog(displayedSpeaker, node.text, false);
+                }
+            }
+            ApplyVisualNovelChoiceState(node);
+
+            int choiceCount = Mathf.Min(3, node.choices?.Count ?? 0);
+            sceneView.ShowChoices(choiceCount);
+            for (int i = 0; i < choiceCount; i++)
+            {
+                DialogueChoiceData choice = node.choices[i];
+                sceneView.Choices[i].Bind(i, choice.text?.Resolve() ?? string.Empty, SelectChoice, PreviewChoice);
+            }
+            Select(choiceCount > 0 ? sceneView.Choices[0].Button?.gameObject : null);
+            if (choiceCount > 0)
+            {
+                PreviewChoice(0);
+            }
+        }
+
+        private void UpdateTypewriter()
+        {
+            float speed = fastForwardEnabled ? fastForwardCharactersPerSecond : charactersPerSecond;
+            visibleCharacters += Mathf.Max(1f, speed) * Time.unscaledDeltaTime;
+            int count = Mathf.Clamp(Mathf.FloorToInt(visibleCharacters), 0, currentLine.Length);
+            sceneView.LineText.text = currentLine.Substring(0, count);
+            if (count >= currentLine.Length)
+            {
+                CompleteCurrentLine();
+            }
+        }
+
+        private void CompleteCurrentLine()
+        {
+            lineComplete = true;
+            visibleCharacters = currentLine.Length;
+            completedLineTime = 0f;
+            sceneView.LineText.text = currentLine;
+        }
+
+        private void ApplyVisualNovelLineState(DialogueNodeData node)
+        {
+            if (activeDialogue.PresentationMode != DialoguePresentationMode.VisualNovel)
+            {
+                return;
+            }
+
+            sceneView.SetBackground(node.backgroundOverride != null ? node.backgroundOverride : activeDialogue.VisualNovelBackground);
+            DialogueSpeakerProfile protagonist = activeDialogue.ProtagonistProfile;
+            if (node.speaker != null && node.speaker.IsProtagonist)
+            {
+                sceneView.SetPortraits(
+                    currentLeftSpeaker?.GetPortrait(DialogueEmotion.Neutral),
+                    protagonist?.GetPortrait(node.speakerEmotion),
+                    false,
+                    true);
+                return;
+            }
+
+            if (node.speaker != null)
+            {
+                currentLeftSpeaker = node.speaker;
+            }
+            sceneView.SetPortraits(
+                currentLeftSpeaker?.GetPortrait(node.speakerEmotion),
+                protagonist?.GetPortrait(node.protagonistEmotion),
+                true,
+                false);
+        }
+
+        private void ApplyVisualNovelChoiceState(DialogueNodeData node)
+        {
+            if (activeDialogue.PresentationMode != DialoguePresentationMode.VisualNovel)
+            {
+                return;
+            }
+
+            sceneView.SetBackground(node.backgroundOverride != null ? node.backgroundOverride : activeDialogue.VisualNovelBackground);
+            if (node.speaker != null && !node.speaker.IsProtagonist)
+            {
+                currentLeftSpeaker = node.speaker;
+            }
+            DialogueSpeakerProfile protagonist = activeDialogue.ProtagonistProfile;
+            sceneView.SetPortraits(
+                currentLeftSpeaker?.GetPortrait(node.speakerEmotion),
+                protagonist?.GetPortrait(node.protagonistEmotion),
+                false,
+                true);
+        }
+
+        private void CompleteDialogue()
+        {
+            saveState?.MarkCompleted(activeDialogue.ConversationId);
+            ReleaseDialogue(true);
+        }
+
+        private void ReleaseDialogue(bool completed)
+        {
+            if (activeDialogue == null)
+            {
+                return;
+            }
+
+            DialogueAsset finishedDialogue = activeDialogue;
+            GameObject finishedOwner = dialogueOwner;
+            waitForInteractionRelease = true;
+            interactionBlockedUntil = Time.unscaledTime + interactionRestartDelay;
+            activeDialogue = null;
+            currentNode = null;
+            currentLeftSpeaker = null;
+            lastDisplayedSpeaker = null;
+            lastDisplayedText = null;
+            dialogueOwner = null;
+            waitingForChoice = false;
+            lineComplete = false;
+            logOpen = false;
+            logEntries.Clear();
+            sceneView?.SetVisibleImmediate(false);
+            GameplayTimeCoordinator.Resume(this);
+
+            if (pauseMenu == null)
+            {
+                pauseMenu = FindFirstObjectByType<PauseMenuController>(FindObjectsInactive.Include);
+            }
+            if (pauseMenu == null || !pauseMenu.IsPaused)
+            {
+                Cursor.lockState = previousCursorLockMode;
+                Cursor.visible = previousCursorVisible;
+            }
+
+            if (completed)
+            {
+                Debug.Log("Completed dialogue '" + finishedDialogue.ConversationId + "'.", finishedOwner);
+            }
+        }
+
+        private void ExecuteEvents(IReadOnlyList<DialogueEventData> events, string sourceId)
+        {
+            if (events == null)
+            {
+                return;
+            }
+
+            for (int i = 0; i < events.Count; i++)
+            {
+                DialogueEventData dialogueEvent = events[i];
+                if (dialogueEvent == null)
+                {
+                    continue;
+                }
+
+                string eventId = !string.IsNullOrWhiteSpace(dialogueEvent.eventId)
+                    ? dialogueEvent.eventId
+                    : activeDialogue.ConversationId + "." + sourceId + "." + i;
+                if (dialogueEvent.execution == DialogueEventExecution.OncePerSave && saveState != null && saveState.HasExecutedEvent(eventId))
+                {
+                    continue;
+                }
+
+                ExecuteEvent(dialogueEvent);
+                if (dialogueEvent.execution == DialogueEventExecution.OncePerSave)
+                {
+                    saveState?.MarkEventExecuted(eventId);
+                }
+            }
+        }
+
+        private void ExecuteEvent(DialogueEventData dialogueEvent)
+        {
+            switch (dialogueEvent.type)
+            {
+                case DialogueEventType.UnlockFlag:
+                    FindFirstObjectByType<GameProgressSaveComponent>(FindObjectsInactive.Include)?.UnlockFlag(dialogueEvent.key);
+                    break;
+                case DialogueEventType.SetVariable:
+                    saveState?.SetVariable(dialogueEvent.key, dialogueEvent.value);
+                    break;
+                case DialogueEventType.GiveItem:
+                    FindFirstObjectByType<InventorySaveComponent>(FindObjectsInactive.Include)?.AddItem(dialogueEvent.key, Mathf.Max(1, dialogueEvent.amount));
+                    break;
+                case DialogueEventType.SetQuestState:
+                    FindFirstObjectByType<QuestLogSaveComponent>(FindObjectsInactive.Include)?.SetQuestState(dialogueEvent.key, dialogueEvent.questState);
+                    break;
+            }
+
+            DialogueEventBus.Raise(dialogueEvent);
+        }
+
+        private void AppendLog(DialogueSpeakerProfile speaker, LocalizedDialogueText text, bool isChoice)
+        {
+            if (text == null || text.IsEmpty)
+            {
+                return;
+            }
+
+            logEntries.Add(new LogEntry { speaker = speaker, text = text, isChoice = isChoice });
+            if (logOpen)
+            {
+                RefreshLogView();
+            }
+        }
+
+        private string BuildLogText()
+        {
+            var builder = new StringBuilder();
+            for (int i = 0; i < logEntries.Count; i++)
+            {
+                LogEntry entry = logEntries[i];
+                if (i > 0)
+                {
+                    builder.AppendLine().AppendLine();
+                }
+                string speaker = ResolveSpeakerName(entry.speaker);
+                if (!string.IsNullOrEmpty(speaker))
+                {
+                    builder.Append(speaker).AppendLine();
+                }
+                if (entry.isChoice)
+                {
+                    builder.Append("> ");
+                }
+                builder.Append(entry.text?.Resolve() ?? string.Empty);
+            }
+            return builder.ToString();
+        }
+
+        private void RefreshLogView()
+        {
+            sceneView.SetLogVisible(
+                true,
+                DialogueLocalization.ResolveUi("dialogue.log.title", "Conversation log", "Registro conversazione"),
+                DialogueLocalization.ResolveUi("dialogue.log.close", "Close", "Chiudi"),
+                BuildLogText());
+            Select(sceneView.CloseLogButton?.gameObject);
+        }
+
+        private void RefreshToolLabels()
+        {
+            string autoLabel = autoPlayEnabled
+                ? DialogueLocalization.ResolveUi("dialogue.autoplay.on", "AUTO: ON", "AUTO: SI")
+                : DialogueLocalization.ResolveUi("dialogue.autoplay.off", "AUTO: OFF", "AUTO: NO");
+            string fastLabel = fastForwardEnabled
+                ? DialogueLocalization.ResolveUi("dialogue.fast.on", ">> ON", ">> SI")
+                : DialogueLocalization.ResolveUi("dialogue.fast.off", ">> OFF", ">> NO");
+            string logLabel = DialogueLocalization.ResolveUi("dialogue.log.button", "LOG", "REGISTRO");
+            sceneView.SetToolLabels(autoLabel, fastLabel, logLabel);
+            sceneView.SetToolStates(autoPlayEnabled, fastForwardEnabled);
+        }
+
+        private void HandleLocaleChanged(Locale locale)
+        {
+            if (activeDialogue == null)
+            {
+                return;
+            }
+
+            RefreshToolLabels();
+            if (waitingForChoice)
+            {
+                PresentChoiceNode(currentNode, false);
+            }
+            else if (currentNode != null && currentNode.type == DialogueNodeType.Line)
+            {
+                bool wasComplete = lineComplete;
+                float progress = currentLine.Length > 0 ? visibleCharacters / currentLine.Length : 1f;
+                currentLine = currentNode.text?.Resolve() ?? string.Empty;
+                visibleCharacters = wasComplete ? currentLine.Length : Mathf.Clamp01(progress) * currentLine.Length;
+                lineComplete = wasComplete || currentLine.Length == 0;
+                int visibleCount = lineComplete ? currentLine.Length : Mathf.Clamp(Mathf.FloorToInt(visibleCharacters), 0, currentLine.Length);
+                sceneView.SetDialogueText(ResolveSpeakerName(currentNode.speaker), currentLine.Substring(0, visibleCount));
+            }
+            if (logOpen)
+            {
+                RefreshLogView();
+            }
+        }
+
+        private string ResolveSpeakerName(DialogueSpeakerProfile speaker)
+        {
+            if (speaker != null)
+            {
+                return speaker.DisplayName?.Resolve() ?? string.Empty;
+            }
+            return string.Empty;
+        }
+
+        private bool IsProgressionBlocked()
+        {
+            if (LoadingScreen.IsLoading || CheatConsole.IsOpen)
+            {
+                return true;
+            }
+            if (pauseMenu == null)
+            {
+                pauseMenu = FindFirstObjectByType<PauseMenuController>(FindObjectsInactive.Include);
+            }
+            return pauseMenu != null && pauseMenu.IsPaused;
+        }
+
+        private void ResolveInputAction()
+        {
+            InputActionMap playerMap = InputSystem.actions?.FindActionMap("Player", false);
+            interactAction = playerMap?.FindAction("Interact", false);
+        }
+
+        private bool WasAdvancePressedThisFrame()
+        {
+            if (interactAction != null && interactAction.WasPressedThisFrame())
+            {
+                return true;
+            }
+            return Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame;
+        }
+
+        private bool IsAdvanceInputHeld()
+        {
+            if (interactAction != null && interactAction.IsPressed())
+            {
+                return true;
+            }
+            if (Keyboard.current != null && Keyboard.current.eKey.isPressed)
+            {
+                return true;
+            }
+            return Gamepad.current != null && Gamepad.current.buttonNorth.isPressed;
+        }
+
+        private bool CanAcceptWorldInteraction()
+        {
+            if (activeDialogue != null)
+            {
+                return false;
+            }
+
+            if (waitForInteractionRelease)
+            {
+                if (IsAdvanceInputHeld())
+                {
+                    return false;
+                }
+                waitForInteractionRelease = false;
+            }
+
+            return Time.unscaledTime >= interactionBlockedUntil;
+        }
+
+        private void WireButtons()
+        {
+            if (buttonsWired || sceneView == null)
+            {
+                return;
+            }
+
+            buttonsWired = true;
+            sceneView.AdvanceButton.onClick.AddListener(HandleAdvanceButton);
+            sceneView.AutoPlayButton.onClick.AddListener(ToggleAutoPlay);
+            sceneView.FastForwardButton.onClick.AddListener(ToggleFastForward);
+            sceneView.LogButton.onClick.AddListener(OpenLog);
+            sceneView.CloseLogButton.onClick.AddListener(CloseLog);
+        }
+
+        private void HandleAdvanceButton()
+        {
+            UIAudioService.Play(UISound.Submit);
+            AdvanceDialogue();
+        }
+
+        private void RestoreDialogueSelection()
+        {
+            if (logOpen)
+            {
+                Select(sceneView.CloseLogButton?.gameObject);
+            }
+            else if (waitingForChoice && VisibleChoiceCount > 0)
+            {
+                Select(sceneView.Choices[0].Button?.gameObject);
+                PreviewChoice(0);
+            }
+            else
+            {
+                Select(sceneView.AdvanceButton?.gameObject);
+            }
+        }
+
+        private static void Select(GameObject target)
+        {
+            if (EventSystem.current != null && target != null && target.activeInHierarchy)
+            {
+                EventSystem.current.SetSelectedGameObject(null);
+                EventSystem.current.SetSelectedGameObject(target);
+            }
+        }
+    }
+}

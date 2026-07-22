@@ -21,8 +21,26 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-en
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0e9e6e2c992fdd9eb9f955c225afd5c2
+    m_Address: Dialogue_en
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9e1ab286f5c898bf7a74da399b7dc07e
+    m_Address: UI_World_en
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: ab8373cce68e1cddcadf2bfa67304d3b
     m_Address: UI_Credits_en
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d20f85b777655b1bcab8e7106becde05
+    m_Address: UI_Dialogue_en
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en

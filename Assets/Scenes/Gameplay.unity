@@ -370,7 +370,7 @@ GameObject:
   - component: {fileID: 78423499}
   - component: {fileID: 78423498}
   - component: {fileID: 78423497}
-  - component: {fileID: 78423496}
+  - component: {fileID: 78423500}
   m_Layer: 0
   m_Name: Guide Beacon
   m_TagString: Untagged
@@ -393,26 +393,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1444331528}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &78423496
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 78423494}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 65817c8d46c2f59daa5abeaa6a36918c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Gameplay.PrototypeInteractable
-  interactionPoint: {fileID: 0}
-  targetRenderer: {fileID: 78423497}
-  promptEnglish: Talk to the test guide
-  promptItalian: Parla con la guida di prova
-  messageEnglish: Movement, running, interaction and saving are online.
-  messageItalian: Movimento, corsa, interazione e salvataggio sono attivi.
-  idleColor: {r: 0.079999976, g: 0.42999998, b: 0.42999998, a: 1}
-  activeColor: {r: 0.95, g: 0.72, b: 0.24, a: 1}
 --- !u!23 &78423497
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -493,6 +473,25 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 78423494}
   m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &78423500
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 78423494}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2730ff1f7be5ad027887c75c32dbc86e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Dialogue.NpcDialogueInteractable
+  dialogue: {fileID: 11400000, guid: b3985ac8a7d4618b193cff6fe3f79d74, type: 2}
+  interactionPoint: {fileID: 0}
+  prompt:
+    tableName: Dialogue
+    entryKey: 
+    englishFallback: 
+    italianFallback: 
 --- !u!1 &78646395
 GameObject:
   m_ObjectHideFlags: 0
@@ -605,6 +604,63 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 78646395}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1001 &137934154
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2398338571305702338, guid: 9a5c5d0109e1d0fdea9919465967229c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2398338571305702338, guid: 9a5c5d0109e1d0fdea9919465967229c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2398338571305702338, guid: 9a5c5d0109e1d0fdea9919465967229c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2398338571305702338, guid: 9a5c5d0109e1d0fdea9919465967229c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2398338571305702338, guid: 9a5c5d0109e1d0fdea9919465967229c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2398338571305702338, guid: 9a5c5d0109e1d0fdea9919465967229c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2398338571305702338, guid: 9a5c5d0109e1d0fdea9919465967229c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2398338571305702338, guid: 9a5c5d0109e1d0fdea9919465967229c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2398338571305702338, guid: 9a5c5d0109e1d0fdea9919465967229c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2398338571305702338, guid: 9a5c5d0109e1d0fdea9919465967229c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3478279859893798493, guid: 9a5c5d0109e1d0fdea9919465967229c, type: 3}
+      propertyPath: m_Name
+      value: Dialogue System
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 9a5c5d0109e1d0fdea9919465967229c, type: 3}
 --- !u!1 &151762939
 GameObject:
   m_ObjectHideFlags: 0
@@ -1207,6 +1263,74 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 327034686}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1001 &345287685
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 8042212558508681523, guid: 35fcfac934974b850b5abe4911a6bbd7, type: 3}
+      propertyPath: m_Name
+      value: World Environment
+      objectReference: {fileID: 0}
+    - target: {fileID: 8378644394679177921, guid: 35fcfac934974b850b5abe4911a6bbd7, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8378644394679177921, guid: 35fcfac934974b850b5abe4911a6bbd7, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8378644394679177921, guid: 35fcfac934974b850b5abe4911a6bbd7, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8378644394679177921, guid: 35fcfac934974b850b5abe4911a6bbd7, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8378644394679177921, guid: 35fcfac934974b850b5abe4911a6bbd7, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8378644394679177921, guid: 35fcfac934974b850b5abe4911a6bbd7, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8378644394679177921, guid: 35fcfac934974b850b5abe4911a6bbd7, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8378644394679177921, guid: 35fcfac934974b850b5abe4911a6bbd7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8378644394679177921, guid: 35fcfac934974b850b5abe4911a6bbd7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8378644394679177921, guid: 35fcfac934974b850b5abe4911a6bbd7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 35fcfac934974b850b5abe4911a6bbd7, type: 3}
+--- !u!114 &345287686 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7993734237836271600, guid: 35fcfac934974b850b5abe4911a6bbd7, type: 3}
+  m_PrefabInstance: {fileID: 345287685}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d219b6c67c7c08f58c02d227a78d51f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.World.WorldEnvironmentController
 --- !u!1 &367379055
 GameObject:
   m_ObjectHideFlags: 0
@@ -2659,7 +2783,7 @@ GameObject:
   - component: {fileID: 726037251}
   - component: {fileID: 726037250}
   - component: {fileID: 726037249}
-  - component: {fileID: 726037248}
+  - component: {fileID: 726037252}
   m_Layer: 0
   m_Name: Weather Terminal
   m_TagString: Untagged
@@ -2682,27 +2806,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1444331528}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &726037248
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 726037246}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 65817c8d46c2f59daa5abeaa6a36918c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Gameplay.PrototypeInteractable
-  interactionPoint: {fileID: 0}
-  targetRenderer: {fileID: 726037249}
-  promptEnglish: Inspect the weather terminal
-  promptItalian: Esamina il terminale meteo
-  messageEnglish: Daylight and weather hooks are reserved for a later gameplay pass.
-  messageItalian: I collegamenti a luce diurna e meteo sono riservati a una fase
-    successiva.
-  idleColor: {r: 0.37999994, g: 0.089999996, b: 0.11999995, a: 1}
-  activeColor: {r: 0.95, g: 0.72, b: 0.24, a: 1}
 --- !u!23 &726037249
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -2781,6 +2884,25 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 726037246}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &726037252
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 726037246}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2842278c3752bc6c3ae4d92a7f929ff9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.World.WorldEnvironmentTerminal
+  controller: {fileID: 345287686}
+  interactionPoint: {fileID: 0}
+  prompt:
+    tableName: UI_World
+    entryKey: terminal.prompt
+    englishFallback: Test world phase
+    italianFallback: Prova fase del mondo
 --- !u!1 &815620650
 GameObject:
   m_ObjectHideFlags: 0
@@ -8465,7 +8587,7 @@ GameObject:
   - component: {fileID: 1806268904}
   - component: {fileID: 1806268903}
   - component: {fileID: 1806268902}
-  - component: {fileID: 1806268901}
+  - component: {fileID: 1806268905}
   m_Layer: 0
   m_Name: Shard Console
   m_TagString: Untagged
@@ -8488,28 +8610,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1444331528}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1806268901
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1806268899}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 65817c8d46c2f59daa5abeaa6a36918c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Gameplay.PrototypeInteractable
-  interactionPoint: {fileID: 0}
-  targetRenderer: {fileID: 1806268902}
-  promptEnglish: Inspect the shard console
-  promptItalian: Esamina la console del frammento
-  messageEnglish: The shard responds. This object can later become an NPC or quest
-    device.
-  messageItalian: Il frammento risponde. Questo oggetto potra diventare un NPC o
-    un dispositivo di quest.
-  idleColor: {r: 0.78, g: 0.52, b: 0.15999997, a: 1}
-  activeColor: {r: 0.95, g: 0.72, b: 0.24, a: 1}
 --- !u!23 &1806268902
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -8588,6 +8688,25 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1806268899}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1806268905
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1806268899}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2730ff1f7be5ad027887c75c32dbc86e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Dialogue.NpcDialogueInteractable
+  dialogue: {fileID: 11400000, guid: 15523fb76568a57b5821dfa040dc1a7b, type: 2}
+  interactionPoint: {fileID: 0}
+  prompt:
+    tableName: Dialogue
+    entryKey: 
+    englishFallback: 
+    italianFallback: 
 --- !u!1 &1835360651
 GameObject:
   m_ObjectHideFlags: 0
@@ -9585,6 +9704,7 @@ GameObject:
   - component: {fileID: 2000000101}
   - component: {fileID: 2000000102}
   - component: {fileID: 2000000103}
+  - component: {fileID: 2000000104}
   m_Layer: 0
   m_Name: Game Save System
   m_TagString: Untagged
@@ -9641,6 +9761,22 @@ MonoBehaviour:
   locationName: Prototype Cheat Room
   progressPercent: 0
   unlockedFlags: []
+--- !u!114 &2000000104
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2000000100}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39bbad7229d81339bbc04e2f9aa6a4ae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Dialogue.DialogueSaveComponent
+  completedConversationIds: []
+  executedEventIds: []
+  choices: []
+  variables: []
 --- !u!1 &2000000200
 GameObject:
   m_ObjectHideFlags: 0
@@ -9976,3 +10112,5 @@ SceneRoots:
   - {fileID: 2133157207}
   - {fileID: 1444331528}
   - {fileID: 1836125486}
+  - {fileID: 137934154}
+  - {fileID: 345287685}

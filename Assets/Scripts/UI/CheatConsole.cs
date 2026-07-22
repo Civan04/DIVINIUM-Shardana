@@ -2,7 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
+using DiviniumShardana.Gameplay;
 using DiviniumShardana.SaveSystem;
+using DiviniumShardana.World;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -311,7 +313,7 @@ namespace DiviniumShardana.UI
         {
             commands.Clear();
             commands["help"] = _ => WriteLine(
-                "Commands: help, clear, close, echo <text>, scene <name>, reload, timescale <value>, save, load <slot>, progress <0-100>, unlock <flag>, give <itemId> [qty]");
+                "Commands: help, clear, close, echo, scene, reload, timescale, save, load, progress, unlock, give, world, phase, nextphase, day, nextday, weather");
             commands["clear"] = _ =>
             {
                 logLines.Clear();
@@ -327,6 +329,12 @@ namespace DiviniumShardana.UI
             commands["progress"] = ProgressCommand;
             commands["unlock"] = UnlockFlagCommand;
             commands["give"] = GiveItemCommand;
+            commands["world"] = _ => WorldStatusCommand();
+            commands["phase"] = PhaseCommand;
+            commands["nextphase"] = NextPhaseCommand;
+            commands["day"] = DayCommand;
+            commands["nextday"] = NextDayCommand;
+            commands["weather"] = WeatherCommand;
         }
 
         private void LoadSceneCommand(string[] args)
@@ -357,8 +365,8 @@ namespace DiviniumShardana.UI
                 return;
             }
 
-            Time.timeScale = Mathf.Clamp(value, 0f, 5f);
-            WriteLine("Time scale set to " + Time.timeScale.ToString("0.###", CultureInfo.InvariantCulture));
+            GameplayTimeCoordinator.SetBaseTimeScale(value);
+            WriteLine("Time scale set to " + GameplayTimeCoordinator.BaseTimeScale.ToString("0.###", CultureInfo.InvariantCulture));
         }
 
         private void SaveCommand()
@@ -464,6 +472,159 @@ namespace DiviniumShardana.UI
             quantity = Mathf.Max(1, quantity);
             inventory.AddItem(args[1], quantity);
             WriteLine("Added item: " + args[1] + " x" + quantity);
+        }
+
+        private void WorldStatusCommand()
+        {
+            WorldEnvironmentController environment = FindFirstObjectByType<WorldEnvironmentController>();
+            if (environment == null)
+            {
+                WriteLine("No WorldEnvironmentController found in this scene.");
+                return;
+            }
+
+            string principal = environment.PrincipalWeather != null ? environment.PrincipalWeather.WeatherId : "none";
+            string active = environment.ActiveWeather != null ? environment.ActiveWeather.WeatherId : "none";
+            WriteLine(environment.GetStateSummary());
+            WriteLine("Principal weather: " + principal + "; active: " + active + (environment.HasWeatherOverride ? " (override)" : string.Empty));
+        }
+
+        private void PhaseCommand(string[] args)
+        {
+            WorldEnvironmentController environment = FindFirstObjectByType<WorldEnvironmentController>();
+            if (environment == null)
+            {
+                WriteLine("No WorldEnvironmentController found in this scene.");
+                return;
+            }
+            if (args.Length < 2)
+            {
+                WriteLine("Usage: phase <dawn|morning|afternoon|sunset|night> [transitionSeconds]");
+                return;
+            }
+
+            float duration = ParseOptionalDuration(args, 2);
+            if (!environment.TrySetPhase(args[1], duration))
+            {
+                WriteLine("Unknown or unavailable phase: " + args[1]);
+                return;
+            }
+            WriteLine("World phase set: " + environment.CurrentPhase);
+        }
+
+        private void NextPhaseCommand(string[] args)
+        {
+            WorldEnvironmentController environment = FindFirstObjectByType<WorldEnvironmentController>();
+            if (environment == null)
+            {
+                WriteLine("No WorldEnvironmentController found in this scene.");
+                return;
+            }
+            float duration = ParseOptionalDuration(args, 1);
+            if (!environment.AdvancePhase(duration))
+            {
+                WriteLine("Night is the final phase. A story event must begin the next day.");
+                return;
+            }
+            WriteLine("World phase advanced: " + environment.CurrentPhase);
+        }
+
+        private void DayCommand(string[] args)
+        {
+            WorldEnvironmentController environment = FindFirstObjectByType<WorldEnvironmentController>();
+            if (environment == null)
+            {
+                WriteLine("No WorldEnvironmentController found in this scene.");
+                return;
+            }
+            if (args.Length < 2)
+            {
+                var ids = new List<string>();
+                for (int i = 0; i < environment.StoryDays.Count; i++)
+                {
+                    if (environment.StoryDays[i] != null)
+                    {
+                        ids.Add(environment.StoryDays[i].DayId);
+                    }
+                }
+                WriteLine("Usage: day <dayId> [transitionSeconds]. Available: " + string.Join(", ", ids));
+                return;
+            }
+
+            float duration = ParseOptionalDuration(args, 2);
+            if (!environment.BeginDay(args[1], duration))
+            {
+                WriteLine("Unknown story day: " + args[1]);
+                return;
+            }
+            WriteLine("Story day started: " + environment.GetStateSummary());
+        }
+
+        private void NextDayCommand(string[] args)
+        {
+            WorldEnvironmentController environment = FindFirstObjectByType<WorldEnvironmentController>();
+            if (environment == null)
+            {
+                WriteLine("No WorldEnvironmentController found in this scene.");
+                return;
+            }
+            float duration = ParseOptionalDuration(args, 1);
+            if (!environment.BeginNextConfiguredDay(duration))
+            {
+                WriteLine("No configured story day is available.");
+                return;
+            }
+            WriteLine("Story day started: " + environment.GetStateSummary());
+        }
+
+        private void WeatherCommand(string[] args)
+        {
+            WorldEnvironmentController environment = FindFirstObjectByType<WorldEnvironmentController>();
+            if (environment == null)
+            {
+                WriteLine("No WorldEnvironmentController found in this scene.");
+                return;
+            }
+            if (args.Length < 2)
+            {
+                WriteLine("Usage: weather <weatherId|reset|intensity> [value|transitionSeconds]");
+                return;
+            }
+
+            if (args[1].Equals("reset", StringComparison.OrdinalIgnoreCase))
+            {
+                environment.ClearWeatherOverride(ParseOptionalDuration(args, 2));
+                WriteLine("Weather override cleared. Active: " + (environment.ActiveWeather != null ? environment.ActiveWeather.WeatherId : "none"));
+                return;
+            }
+            if (args[1].Equals("intensity", StringComparison.OrdinalIgnoreCase))
+            {
+                if (args.Length < 3 || !float.TryParse(args[2], NumberStyles.Float, CultureInfo.InvariantCulture, out float intensity))
+                {
+                    WriteLine("Usage: weather intensity <0-1> [transitionSeconds]");
+                    return;
+                }
+                environment.SetWeatherIntensity(intensity, ParseOptionalDuration(args, 3));
+                WriteLine("Weather intensity set to " + Mathf.RoundToInt(environment.WeatherIntensity * 100f) + "%.");
+                return;
+            }
+
+            float duration = ParseOptionalDuration(args, 2);
+            if (!environment.SetWeatherOverride(args[1], duration))
+            {
+                WriteLine("Unknown weather profile: " + args[1]);
+                return;
+            }
+            WriteLine("Weather override set: " + environment.ActiveWeather.WeatherId);
+        }
+
+        private static float ParseOptionalDuration(string[] args, int index)
+        {
+            if (args.Length <= index || !float.TryParse(args[index], NumberStyles.Float, CultureInfo.InvariantCulture, out float duration))
+            {
+                return -1f;
+            }
+            return Mathf.Max(0f, duration);
         }
 
         private void WriteLine(string line)

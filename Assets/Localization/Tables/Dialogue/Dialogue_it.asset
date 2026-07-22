@@ -1,0 +1,110 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Dialogue_it
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: it
+  m_SharedData: {fileID: 11400000, guid: 41e24bc13308ee401a9e2c0ae1a62d49, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 180850688
+    m_Localized: Viandante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 185044992
+    m_Localized: Faro guida
+    m_Metadata:
+      m_Items: []
+  - m_Id: 185044993
+    m_Localized: Custode del frammento
+    m_Metadata:
+      m_Items: []
+  - m_Id: 185044994
+    m_Localized: Eco del frammento
+    m_Metadata:
+      m_Items: []
+  - m_Id: 185044995
+    m_Localized: Hai raggiunto il limite della camera di addestramento. Il mondo
+      oltre questa soglia sta ancora prendendo forma.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 185044996
+    m_Localized: "Una seconda voce pu\xF2 entrare nella stessa conversazione, anche
+      quando non possiede un ritratto."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 185044997
+    m_Localized: Cosa metterai alla prova per prima cosa?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 185044998
+    m_Localized: I percorsi attraverso la stanza.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 185044999
+    m_Localized: La vecchia console.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 185045000
+    m_Localized: Sono pronto a continuare.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 185045001
+    m_Localized: Allora osserva come ogni zona cambia la telecamera senza toglierti
+      il controllo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 185045002
+    m_Localized: La console usa una presentazione diversa. Avvicinati quando sei
+      pronto.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 185045003
+    m_Localized: "Bene. La camera rester\xE0 qui ogni volta che vorrai provarla di
+      nuovo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 185045004
+    m_Localized: Il frammento ricorda ogni mano che ha tentato di dargli uno scopo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 185045005
+    m_Localized: "Anche una voce senza volto pu\xF2 attraversare la memoria di questo
+      luogo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 185045006
+    m_Localized: Scegli come rispondere. La tua espressione appartiene alla scelta,
+      anche se la tua voce resta inascoltata.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 185045007
+    m_Localized: "Ascolter\xF2."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 185045008
+    m_Localized: "Decido io cosa diventer\xE0 il frammento."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 185045009
+    m_Localized: La pazienza apre porte che la forza non riesce nemmeno a vedere.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 185045010
+    m_Localized: Allora ricorda che la creazione lascia sempre un segno sul suo creatore.
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

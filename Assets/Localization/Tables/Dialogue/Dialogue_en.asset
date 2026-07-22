@@ -1,0 +1,109 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Dialogue_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: 41e24bc13308ee401a9e2c0ae1a62d49, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 180850688
+    m_Localized: Traveler
+    m_Metadata:
+      m_Items: []
+  - m_Id: 185044992
+    m_Localized: Guide Beacon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 185044993
+    m_Localized: Shard Warden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 185044994
+    m_Localized: Shard Echo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 185044995
+    m_Localized: You have reached the edge of the training chamber. The world beyond
+      it is still taking shape.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 185044996
+    m_Localized: A second voice can enter the same conversation, even when it has
+      no portrait.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 185044997
+    m_Localized: What will you test first?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 185044998
+    m_Localized: The paths through the room.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 185044999
+    m_Localized: The old console.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 185045000
+    m_Localized: I am ready to continue.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 185045001
+    m_Localized: Then watch how every zone changes the camera without taking control
+      away from you.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 185045002
+    m_Localized: The console carries a different presentation. Approach it when you
+      are ready.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 185045003
+    m_Localized: Good. The chamber will remain here whenever you need to test it
+      again.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 185045004
+    m_Localized: The shard remembers every hand that tried to give it a purpose.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 185045005
+    m_Localized: Even a faceless voice can cross the memory of this place.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 185045006
+    m_Localized: Choose how you answer. Your expression belongs to the choice, even
+      if your voice remains unheard.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 185045007
+    m_Localized: I will listen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 185045008
+    m_Localized: I decide what the shard becomes.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 185045009
+    m_Localized: Patience opens doors that force cannot even see.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 185045010
+    m_Localized: Then remember that creation always leaves a mark on its creator.
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []
