@@ -21,7 +21,12 @@ namespace DiviniumShardana.Gameplay
         public Vector2 Move => CanReadGameplayInput ? moveAction?.ReadValue<Vector2>() ?? Vector2.zero : Vector2.zero;
         public bool SprintHeld => CanReadGameplayInput && sprintAction != null && sprintAction.IsPressed();
         public bool InteractPressedThisFrame => CanReadGameplayInput && interactAction != null && interactAction.WasPressedThisFrame();
-        public bool OpenGameMenuPressedThisFrame => CanReadGameplayInput && openGameMenuAction != null && openGameMenuAction.WasPressedThisFrame();
+        public bool OpenGameMenuPressedThisFrame => CanReadGameplayInput && OpenGameMenuTogglePressedThisFrame;
+        public bool OpenGameMenuTogglePressedThisFrame =>
+            !CheatConsole.IsOpen &&
+            !LoadingScreen.IsLoading &&
+            openGameMenuAction != null &&
+            openGameMenuAction.WasPressedThisFrame();
         public bool LastInputWasGamepad => lastInputWasGamepad;
 
         public static bool CanReadGameplayInput => Time.timeScale > 0f && !CheatConsole.IsOpen && !LoadingScreen.IsLoading;
@@ -41,7 +46,7 @@ namespace DiviniumShardana.Gameplay
 
         public string GetInteractBindingDisplayString()
         {
-            if (interactAction == null)
+            if (Application.isBatchMode || interactAction == null)
             {
                 return lastInputWasGamepad ? "Y" : "E";
             }

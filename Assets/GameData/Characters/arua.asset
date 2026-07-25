@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f52d3d0a3e180f0d822e98e85f86af5, type: 3}
+  m_Name: arua
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Combat.CharacterDefinition
+  characterId: arua
+  displayName:
+    tableName: GameData
+    entryKey: character.arua.name
+    englishFallback: Arua
+    italianFallback: Arua
+  roleName:
+    tableName: GameData
+    entryKey: character.arua.role
+    englishFallback: Tank
+    italianFallback: Tank
+  description:
+    tableName: GameData
+    entryKey: character.arua.description
+    englishFallback: Takes, redirects and controls incoming damage to create safe
+      tactical windows.
+    italianFallback: Assorbe, redistribuisce e controlla il danno in arrivo per creare
+      finestre sicure.
+  role: 2
+  nature: 0
+  basicAttackType: 1
+  baseCriticalChance: 0.05
+  minimumJoinLevel: 6
+  levelOneStats:
+    maxHealth: 155
+    attack: 22
+    defense: 28
+    technique: 13
+    speed: 10
+    accuracy: 99
+    evasion: 2
+  levelThirtyStats:
+    maxHealth: 518
+    attack: 74
+    defense: 106
+    technique: 45
+    speed: 32
+    accuracy: 103
+    evasion: 4
+  techniques:
+  - {fileID: 11400000, guid: 86a07ba0bdb7b397fa2d34212b88e579, type: 2}
+  - {fileID: 11400000, guid: 069a29ca53cf11a1a874a46ea31f3fe6, type: 2}
+  - {fileID: 11400000, guid: 8ef7f5f93b8daac499cfc861a81f3421, type: 2}
+  - {fileID: 11400000, guid: 516a1e680078f41b099d985e1d996fc7, type: 2}
+  portrait: {fileID: 0}

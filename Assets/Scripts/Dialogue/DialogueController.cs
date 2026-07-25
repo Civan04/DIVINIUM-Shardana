@@ -62,8 +62,6 @@ namespace DiviniumShardana.Dialogue
         private bool buttonsWired;
         private bool waitForInteractionRelease;
         private float interactionBlockedUntil;
-        private CursorLockMode previousCursorLockMode;
-        private bool previousCursorVisible;
 
         public static bool IsDialogueActive => instance != null && instance.activeDialogue != null;
         public static bool CanStartFromInteraction => instance == null || instance.CanAcceptWorldInteraction();
@@ -157,6 +155,7 @@ namespace DiviniumShardana.Dialogue
 
         private void OnDestroy()
         {
+            CursorStateCoordinator.Release(this);
             if (instance == this)
             {
                 instance = null;
@@ -252,12 +251,9 @@ namespace DiviniumShardana.Dialogue
             fastForwardEnabled = false;
             inputAllowedAt = Time.unscaledTime + initialInputDelay;
             inputArmed = false;
-            previousCursorLockMode = Cursor.lockState;
-            previousCursorVisible = Cursor.visible;
 
             GameplayTimeCoordinator.Pause(this);
-            Cursor.lockState = CursorLockMode.None;
-            Cursor.visible = true;
+            CursorStateCoordinator.RequestVisible(this);
             sceneView.SetVisibleImmediate(true);
             sceneView.SetPresentation(dialogue.PresentationMode, dialogue.VisualNovelBackground);
             sceneView.HideChoices();
@@ -589,16 +585,7 @@ namespace DiviniumShardana.Dialogue
             logEntries.Clear();
             sceneView?.SetVisibleImmediate(false);
             GameplayTimeCoordinator.Resume(this);
-
-            if (pauseMenu == null)
-            {
-                pauseMenu = FindFirstObjectByType<PauseMenuController>(FindObjectsInactive.Include);
-            }
-            if (pauseMenu == null || !pauseMenu.IsPaused)
-            {
-                Cursor.lockState = previousCursorLockMode;
-                Cursor.visible = previousCursorVisible;
-            }
+            CursorStateCoordinator.Release(this);
 
             if (completed)
             {

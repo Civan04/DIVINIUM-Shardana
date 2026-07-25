@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30af2e12d150a5bf69f4181ca53c9c3f, type: 3}
+  m_Name: arua_grave_toll
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Combat.TechniqueDefinition
+  techniqueId: arua.grave_toll
+  displayName:
+    tableName: GameData
+    entryKey: technique.arua.grave_toll.name
+    englishFallback: Grave Toll
+    italianFallback: Rintocco Grave
+  description:
+    tableName: GameData
+    entryKey: technique.arua.grave_toll.description
+    englishFallback: Deals 0.70 ATK Physical damage to all enemies, Provokes them
+      and reduces ATK for one round.
+    italianFallback: Infligge 0,70 ATK Fisico a tutti i nemici, li Provoca e riduce
+      ATK per un round.
+  unlockLevel: 1
+  energyCost: 25
+  initiativePriority: 0
+  target: 4
+  hits:
+  - scalingStat: 1
+    damageType: 1
+    coefficient: 0.7
+    baseAccuracy: 100
+    infallible: 0
+  icon: {fileID: 0}

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30af2e12d150a5bf69f4181ca53c9c3f, type: 3}
+  m_Name: jonah_countercurrent
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Combat.TechniqueDefinition
+  techniqueId: jonah.countercurrent
+  displayName:
+    tableName: GameData
+    entryKey: technique.jonah.countercurrent.name
+    englishFallback: Countercurrent
+    italianFallback: Marea Contraria
+  description:
+    tableName: GameData
+    entryKey: technique.jonah.countercurrent.description
+    englishFallback: Deals 1.00 TEC Demonic damage to all enemies, reduces ATK and
+      SPD, and delays charged actions.
+    italianFallback: Infligge 1,00 TEC Demoniaco a tutti i nemici, riduce ATK e VEL
+      e ritarda le azioni caricate.
+  unlockLevel: 5
+  energyCost: 40
+  initiativePriority: 0
+  target: 4
+  hits:
+  - scalingStat: 2
+    damageType: 3
+    coefficient: 1
+    baseAccuracy: 100
+    infallible: 0
+  icon: {fileID: 0}

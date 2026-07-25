@@ -394,8 +394,19 @@ namespace DiviniumShardana.UI
             }
         }
 
+        private void OnEnable()
+        {
+            CursorStateCoordinator.RequestVisible(this);
+        }
+
+        private void OnDisable()
+        {
+            CursorStateCoordinator.Release(this);
+        }
+
         private void OnDestroy()
         {
+            CursorStateCoordinator.Release(this);
             LocalizationSettings.SelectedLocaleChanged -= HandleUnityLocaleChanged;
             sharedSettingsController?.Dispose();
         }

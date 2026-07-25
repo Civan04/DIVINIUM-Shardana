@@ -97,6 +97,7 @@ namespace DiviniumShardana.Editor
                     "Guide Beacon is not connected to the standard dialogue.");
                 Require(GameObject.Find("Shard Console")?.GetComponent<NpcDialogueInteractable>()?.Dialogue == visualNovelDialogue,
                     "Shard Console is not connected to the visual novel dialogue.");
+                RequireCursorState(false, "Gameplay should start with a hidden cursor before dialogue.");
 
                 hadAutoAdvancePreference = PlayerPrefs.HasKey(AutoAdvanceKey);
                 originalAutoAdvancePreference = PlayerPrefs.GetInt(AutoAdvanceKey, 0);
@@ -252,6 +253,7 @@ namespace DiviniumShardana.Editor
             Require(controller.StartDialogue(standardDialogue), "Could not start the standard sample dialogue.");
             Require(DialogueController.IsDialogueActive && Mathf.Approximately(Time.timeScale, 0f),
                 "Starting a dialogue did not pause the world.");
+            RequireCursorState(true, "Starting a dialogue did not release the cursor.");
             Require(!controller.IsAutoPlayEnabled, "Conversation autoplay did not inherit the saved disabled setting.");
             Require(!controller.View.VisualNovelRoot.activeSelf, "Standard dialogue incorrectly enabled visual-novel presentation.");
             Require(!controller.IsCurrentLineComplete, "Typewriter line should begin progressively.");
@@ -259,6 +261,7 @@ namespace DiviniumShardana.Editor
             Require(controller.IsAutoPlayEnabled, "Local autoplay toggle did not enable.");
             controller.AbortDialogue();
             Require(!DialogueController.IsDialogueActive && Time.timeScale > 0f, "Aborting a dialogue did not resume gameplay.");
+            RequireCursorState(false, "Closing a dialogue did not restore the Gameplay cursor state.");
             Require(controller.StartDialogue(standardDialogue), "Could not repeat the standard sample dialogue.");
             Require(!controller.IsAutoPlayEnabled, "Per-conversation autoplay leaked into the next conversation.");
         }
@@ -277,13 +280,17 @@ namespace DiviniumShardana.Editor
         private static void TestStackedPause()
         {
             Require(controller.StartDialogue(standardDialogue), "Could not start dialogue for stacked-pause test.");
+            RequireCursorState(true, "Dialogue cursor was unavailable before opening PauseMenu.");
             pauseMenu.OpenPauseMenu();
             Require(pauseMenu.IsPaused && Mathf.Approximately(Time.timeScale, 0f), "Pause menu did not stack over dialogue.");
+            RequireCursorState(true, "PauseMenu hid the cursor while stacked over dialogue.");
             pauseMenu.ResumeGame();
             Require(!pauseMenu.IsPaused && DialogueController.IsDialogueActive && Mathf.Approximately(Time.timeScale, 0f),
                 "Closing pause menu incorrectly resumed the world behind an active dialogue.");
+            RequireCursorState(true, "Closing PauseMenu hid the cursor required by the active dialogue.");
             controller.AbortDialogue();
             Require(Time.timeScale > 0f, "World remained paused after both pause owners closed.");
+            RequireCursorState(false, "Cursor remained available after dialogue and PauseMenu both closed.");
         }
 
         private static void StartVisualNovel()
@@ -462,6 +469,17 @@ namespace DiviniumShardana.Editor
             if (!condition)
             {
                 throw new InvalidOperationException(message);
+            }
+        }
+
+        private static void RequireCursorState(bool visible, string message)
+        {
+            Require(CursorStateCoordinator.ShouldShowCursor == visible, message + " Coordinator state is incorrect.");
+            Require(Cursor.visible == visible, message + " Cursor visibility is incorrect.");
+            if (!Application.isBatchMode)
+            {
+                CursorLockMode expectedLockMode = visible ? CursorLockMode.None : CursorLockMode.Locked;
+                Require(Cursor.lockState == expectedLockMode, message + " Cursor lock mode is incorrect.");
             }
         }
 

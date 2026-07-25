@@ -1,0 +1,715 @@
+using System;
+using System.IO;
+using System.Reflection;
+using DiviniumShardana.Party;
+using DiviniumShardana.SaveSystem;
+using DiviniumShardana.UI;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
+using UnityEngine.UI;
+
+namespace DiviniumShardana.Editor
+{
+    [InitializeOnLoad]
+    public static class GameMenuPartyPlayModeSmokeTest
+    {
+        private const string RunningKey = "divinium.game_menu_party_smoke.running";
+        private const string ErrorKey = "divinium.game_menu_party_smoke.error";
+        private const string ExitWhenFinishedKey =
+            "divinium.game_menu_party_smoke.exit_when_finished";
+        private const string GameplayScenePath = "Assets/Scenes/Gameplay.unity";
+
+        private static GameMenuController controller;
+        private static GameMenuView view;
+        private static InventorySaveComponent inventory;
+        private static PartyRosterComponent party;
+        private static Locale previousLocale;
+        private static int previousScreenWidth;
+        private static int previousScreenHeight;
+        private static EditorWindow gameViewWindow;
+        private static int previousGameViewSizeIndex = -1;
+        private static int frame;
+        private static TestPhase phase;
+
+        static GameMenuPartyPlayModeSmokeTest()
+        {
+            EditorApplication.playModeStateChanged -= HandlePlayModeStateChanged;
+            EditorApplication.playModeStateChanged += HandlePlayModeStateChanged;
+            EditorApplication.update -= Tick;
+        }
+
+        [MenuItem("DIVINIUM/Game Menu/Run Party Play Mode Smoke Test")]
+        public static void Run()
+        {
+            SessionState.SetBool(RunningKey, true);
+            SessionState.EraseString(ErrorKey);
+            EditorSceneManager.OpenScene(GameplayScenePath);
+            EditorApplication.EnterPlaymode();
+        }
+
+        public static void RunFromCommandLine()
+        {
+            SessionState.SetBool(ExitWhenFinishedKey, true);
+            Run();
+        }
+
+        private static void HandlePlayModeStateChanged(PlayModeStateChange state)
+        {
+            if (!SessionState.GetBool(RunningKey, false))
+            {
+                return;
+            }
+
+            if (state == PlayModeStateChange.EnteredPlayMode)
+            {
+                BeginTest();
+                return;
+            }
+
+            if (state == PlayModeStateChange.EnteredEditMode)
+            {
+                string error = SessionState.GetString(ErrorKey, string.Empty);
+                Finish(
+                    string.IsNullOrEmpty(error) ? 0 : 1,
+                    string.IsNullOrEmpty(error)
+                        ? "Game menu Party Play Mode smoke test passed."
+                        : "Game menu Party Play Mode smoke test failed: " + error);
+            }
+        }
+
+        private static void BeginTest()
+        {
+            try
+            {
+                GameSaveSession session =
+                    UnityEngine.Object.FindFirstObjectByType<GameSaveSession>(
+                        FindObjectsInactive.Include);
+                if (session != null)
+                {
+                    session.gameObject.SetActive(false);
+                }
+
+                LocalizationSettings.InitializationOperation.WaitForCompletion();
+                controller =
+                    UnityEngine.Object.FindFirstObjectByType<GameMenuController>(
+                        FindObjectsInactive.Include);
+                view = controller != null ? controller.View : null;
+                inventory =
+                    UnityEngine.Object.FindFirstObjectByType<InventorySaveComponent>(
+                        FindObjectsInactive.Include);
+                party =
+                    UnityEngine.Object.FindFirstObjectByType<PartyRosterComponent>(
+                        FindObjectsInactive.Include);
+                previousLocale = LocalizationSettings.SelectedLocale;
+                previousScreenWidth = Screen.width;
+                previousScreenHeight = Screen.height;
+                CaptureGameViewSettings();
+
+                Require(controller != null, "GameMenuController is missing.");
+                Require(
+                    view != null && view.HasPartyReferences(),
+                    "Party view references are incomplete.");
+                Require(
+                    inventory != null && inventory.Catalog != null,
+                    "Inventory or ItemCatalog is missing.");
+                Require(
+                    party != null && party.CharacterCatalog != null,
+                    "Party roster or CharacterCatalog is missing.");
+
+                SetLocale("en");
+                PrepareParty();
+                controller.OpenGameMenu();
+                controller.ShowPartyPanel();
+                frame = 0;
+                phase = TestPhase.InitialSettle;
+                EditorApplication.update -= Tick;
+                EditorApplication.update += Tick;
+            }
+            catch (Exception exception)
+            {
+                Fail(exception);
+            }
+        }
+
+        private static void PrepareParty()
+        {
+            inventory.RestoreSave(new GameSaveData());
+            party.RestoreSave(new GameSaveData { party = new PartySaveData() });
+            AddItem("salt_crystal");
+            AddItem("pit_tooth");
+            AddItem("bare_stone");
+            Require(party.Recruit("arua", 6, false), "Could not recruit Arua.");
+            Require(party.Recruit("silar", 11, false), "Could not recruit Silar.");
+            Require(party.Recruit("tiria", 16, false), "Could not recruit Tiria.");
+            Require(
+                party.SetActiveParty(new[] { "kaelo", "jonah", "arua", "silar" }),
+                "Could not prepare the four active party slots.");
+            Require(
+                party.SetCurrentHealth("kaelo", 40),
+                "Could not prepare Kaelo's test health.");
+        }
+
+        private static void AddItem(string itemId)
+        {
+            Require(
+                inventory.TryAddItem(itemId, 1, out int accepted, out _) &&
+                accepted == 1,
+                "Could not add test Talisman: " + itemId);
+        }
+
+        private static void Tick()
+        {
+            if (!EditorApplication.isPlaying)
+            {
+                EditorApplication.update -= Tick;
+                return;
+            }
+
+            try
+            {
+                switch (phase)
+                {
+                    case TestPhase.InitialSettle:
+                        if (++frame >= 10)
+                        {
+                            TestInitialPartyPanel();
+                            SetResolution(1280, 720);
+                            frame = 0;
+                            phase = TestPhase.Capture16By9;
+                        }
+                        break;
+
+                    case TestPhase.Capture16By9:
+                        if (++frame >= 5)
+                        {
+                            TestResponsiveLayout();
+                            RequestScreenshot("GameMenu_Party_16x9.png");
+                            frame = 0;
+                            phase = TestPhase.Validate16By9;
+                        }
+                        break;
+
+                    case TestPhase.Validate16By9:
+                        if (++frame >= 3)
+                        {
+                            ValidateScreenshot("GameMenu_Party_16x9.png", 1280, 720);
+                            SetResolution(1720, 720);
+                            frame = 0;
+                            phase = TestPhase.CaptureUltrawide;
+                        }
+                        break;
+
+                    case TestPhase.CaptureUltrawide:
+                        if (++frame >= 5)
+                        {
+                            TestResponsiveLayout();
+                            RequestScreenshot("GameMenu_Party_Ultrawide.png");
+                            frame = 0;
+                            phase = TestPhase.ValidateUltrawide;
+                        }
+                        break;
+
+                    case TestPhase.ValidateUltrawide:
+                        if (++frame >= 3)
+                        {
+                            ValidateScreenshot(
+                                "GameMenu_Party_Ultrawide.png",
+                                1720,
+                                720);
+                            SetResolution(800, 600);
+                            frame = 0;
+                            phase = TestPhase.CaptureLowResolution;
+                        }
+                        break;
+
+                    case TestPhase.CaptureLowResolution:
+                        if (++frame >= 5)
+                        {
+                            TestResponsiveLayout();
+                            RequestScreenshot("GameMenu_Party_LowResolution.png");
+                            frame = 0;
+                            phase = TestPhase.ValidateLowResolution;
+                        }
+                        break;
+
+                    case TestPhase.ValidateLowResolution:
+                        if (++frame >= 3)
+                        {
+                            ValidateScreenshot(
+                                "GameMenu_Party_LowResolution.png",
+                                800,
+                                600);
+                            TestTalismanRules();
+                            TestPartyReplacement();
+                            TestSaveRoundTrip();
+                            SetLocale("it");
+                            frame = 0;
+                            phase = TestPhase.LocaleSettle;
+                        }
+                        break;
+
+                    case TestPhase.LocaleSettle:
+                        if (++frame >= 5)
+                        {
+                            TestItalianLocalization();
+                            LocalizationSettings.SelectedLocale = previousLocale;
+                            RestoreResolution();
+                            controller.CloseGameMenu();
+                            Complete();
+                        }
+                        break;
+                }
+            }
+            catch (Exception exception)
+            {
+                Fail(exception);
+            }
+        }
+
+        private static void TestInitialPartyPanel()
+        {
+            Require(controller.IsOpen, "Game menu did not remain open.");
+            Require(
+                view.partyPanel.gameObject.activeSelf &&
+                !view.mapPanel.gameObject.activeSelf &&
+                !view.missionsPanel.gameObject.activeSelf &&
+                !view.inventoryPanel.gameObject.activeSelf,
+                "Party panel did not replace the other panels.");
+            Require(view.partyTabButton.interactable, "Party tab is not available.");
+            Require(
+                EventSystem.current != null &&
+                EventSystem.current.currentSelectedGameObject != null,
+                "Party panel has no keyboard/controller focus.");
+            Require(CountActiveSlots() == 4, "The four active party slots were not built.");
+            Require(CountRosterMembers() == 5, "Available roster should contain five members.");
+            Require(CountStats() == 7, "Character details should show seven combat stats.");
+            Require(
+                view.partyActiveCountText.text == "4 / 4",
+                "Active party count is incorrect.");
+            Require(
+                view.partyNameText.text == "Kaelo" &&
+                view.partyHealthValueText.text == "40 / 118",
+                "Initial Kaelo details are incorrect.");
+            Require(
+                !string.IsNullOrWhiteSpace(view.partyTechniquesText.text),
+                "Technique summary is missing.");
+            Require(
+                view.partySlotsContent.GetComponent<HorizontalLayoutGroup>() != null &&
+                view.partyRosterContent.GetComponent<VerticalLayoutGroup>() != null &&
+                view.partyStatsContent.GetComponent<GridLayoutGroup>() != null,
+                "Party layout groups are incomplete.");
+        }
+
+        private static void TestResponsiveLayout()
+        {
+            Canvas.ForceUpdateCanvases();
+            RectTransform rosterPane =
+                view.partyRosterScrollRect.transform.parent as RectTransform;
+            RectTransform detailsPane =
+                view.partyDetailsRoot.transform.parent as RectTransform;
+            Require(
+                rosterPane != null &&
+                detailsPane != null &&
+                rosterPane.rect.width >= 260f &&
+                detailsPane.rect.width >= 425f,
+                "Party columns became too narrow at " +
+                Screen.width + "x" + Screen.height + ".");
+            Require(
+                IsFullyInside(
+                    view.partyDetailsRoot.GetComponent<RectTransform>(),
+                    detailsPane),
+                "Party details exceed their pane at " +
+                Screen.width + "x" + Screen.height + ".");
+
+            var panelCorners = new Vector3[4];
+            var tabCorners = new Vector3[4];
+            view.partyPanel.GetComponent<RectTransform>().GetWorldCorners(panelCorners);
+            view.partyTabButton.GetComponent<RectTransform>().GetWorldCorners(tabCorners);
+            Require(
+                panelCorners[2].y <= tabCorners[0].y - 4f,
+                "Party content overlaps the top tab bar at " +
+                Screen.width + "x" + Screen.height + ".");
+        }
+
+        private static void TestTalismanRules()
+        {
+            int saltIndex = FindDropdownOption(
+                view.partyTalismanDropdown,
+                "Cristallo delle Saline");
+            Require(
+                saltIndex > 0,
+                "Cristallo delle Saline is missing from Kaelo's Talisman list.");
+            view.partyTalismanDropdown.value = saltIndex;
+            PartyMemberSaveData kaelo = party.FindMember("kaelo");
+            Require(
+                kaelo.equippedTalismanId == "salt_crystal" &&
+                party.GetMaximumHealth(kaelo) == 132,
+                "Equipping Salt Crystal did not apply its maximum HP bonus.");
+            Require(
+                view.partyHealthValueText.text == "40 / 132",
+                "Effective Talisman stats are not reflected in the Party UI.");
+
+            FindRosterMember("jonah").Button.onClick.Invoke();
+            Require(
+                FindDropdownOption(
+                    view.partyTalismanDropdown,
+                    "Cristallo delle Saline") < 0,
+                "A Talisman equipped by Kaelo is still selectable for Jonah.");
+            Require(
+                !party.TryEquipTalisman("jonah", "salt_crystal", inventory),
+                "The domain allowed one unique Talisman on two characters.");
+        }
+
+        private static void TestPartyReplacement()
+        {
+            GameMenuPartySlotItem[] slots =
+                view.partySlotsContent.GetComponentsInChildren<GameMenuPartySlotItem>(false);
+            Require(slots.Length == 4, "Active slots disappeared before replacement.");
+            slots[1].Button.onClick.Invoke();
+            FindRosterMember("tiria").Button.onClick.Invoke();
+            Require(
+                view.partyCompositionButton.interactable &&
+                view.partyCompositionButtonLabel.text.EndsWith(
+                    "2",
+                    StringComparison.Ordinal),
+                "Reserve-member replacement did not target slot 2.");
+            view.partyCompositionButton.onClick.Invoke();
+            Require(
+                string.Equals(
+                    party.ActiveCharacterIds[1],
+                    "tiria",
+                    StringComparison.OrdinalIgnoreCase),
+                "Tiria did not replace slot 2.");
+            Require(
+                party.FindMember("tiria").activeSlotIndex == 1 &&
+                party.FindMember("jonah").activeSlotIndex == -1,
+                "Active and reserve slot indices are inconsistent after replacement.");
+            Require(
+                view.partyNameText.text == "Tiria",
+                "Details did not stay on the newly assigned member.");
+        }
+
+        private static void TestSaveRoundTrip()
+        {
+            var save = new GameSaveData();
+            inventory.CaptureSave(save);
+            party.CaptureSave(save);
+            party.TryEquipTalisman("kaelo", string.Empty, inventory);
+            party.SetActiveParty(new[] { "kaelo", "jonah" });
+            inventory.RestoreSave(save);
+            party.RestoreSave(save);
+            Require(
+                party.ActiveCharacterIds.Count == 4 &&
+                string.Equals(
+                    party.ActiveCharacterIds[1],
+                    "tiria",
+                    StringComparison.OrdinalIgnoreCase),
+                "Active party composition did not survive the save round trip.");
+            Require(
+                party.FindMember("kaelo").equippedTalismanId == "salt_crystal",
+                "Equipped Talisman did not survive the save round trip.");
+        }
+
+        private static void TestItalianLocalization()
+        {
+            Require(
+                view.partyActiveTitleText.text == "Party attivo" &&
+                view.partyRosterTitleText.text == "Roster disponibile",
+                "Party headings did not localize to Italian.");
+            Require(
+                view.partyHealthLabelText.text == "Salute" &&
+                view.partyExperienceLabelText.text == "Esperienza" &&
+                view.partyTalismanLabelText.text == "Talismano",
+                "Party detail labels did not localize to Italian.");
+            Require(
+                view.partyTalismanDropdown.options.Count > 0 &&
+                view.partyTalismanDropdown.options[0].text == "Nessun Talismano",
+                "Talisman dropdown did not localize to Italian.");
+        }
+
+        private static GameMenuPartyRosterItem FindRosterMember(string characterId)
+        {
+            GameMenuPartyRosterItem[] items =
+                view.partyRosterContent.GetComponentsInChildren<GameMenuPartyRosterItem>(false);
+            for (int i = 0; i < items.Length; i++)
+            {
+                if (items[i].gameObject.name.EndsWith(
+                    characterId,
+                    StringComparison.OrdinalIgnoreCase))
+                {
+                    return items[i];
+                }
+            }
+            throw new InvalidOperationException("Missing party roster member: " + characterId);
+        }
+
+        private static int FindDropdownOption(Dropdown dropdown, string label)
+        {
+            for (int i = 0; i < dropdown.options.Count; i++)
+            {
+                if (string.Equals(
+                    dropdown.options[i].text,
+                    label,
+                    StringComparison.OrdinalIgnoreCase))
+                {
+                    return i;
+                }
+            }
+            return -1;
+        }
+
+        private static int CountActiveSlots()
+        {
+            return view.partySlotsContent.GetComponentsInChildren<
+                GameMenuPartySlotItem>(false).Length;
+        }
+
+        private static int CountRosterMembers()
+        {
+            return view.partyRosterContent.GetComponentsInChildren<
+                GameMenuPartyRosterItem>(false).Length;
+        }
+
+        private static int CountStats()
+        {
+            return view.partyStatsContent.GetComponentsInChildren<
+                GameMenuPartyStatItem>(false).Length;
+        }
+
+        private static void SetLocale(string code)
+        {
+            for (int i = 0; i < LocalizationSettings.AvailableLocales.Locales.Count; i++)
+            {
+                Locale locale = LocalizationSettings.AvailableLocales.Locales[i];
+                if (locale.Identifier.Code.StartsWith(code, StringComparison.OrdinalIgnoreCase))
+                {
+                    LocalizationSettings.SelectedLocale = locale;
+                    return;
+                }
+            }
+            throw new InvalidOperationException("Missing locale: " + code);
+        }
+
+        private static void SetResolution(int width, int height)
+        {
+            if (!Application.isBatchMode)
+            {
+                Type gameViewType = typeof(EditorWindow).Assembly.GetType("UnityEditor.GameView");
+                gameViewWindow ??= EditorWindow.GetWindow(gameViewType);
+                MethodInfo setCustomResolution = gameViewType.GetMethod(
+                    "SetCustomResolution",
+                    BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+                Require(
+                    setCustomResolution != null,
+                    "Unity GameView.SetCustomResolution is unavailable.");
+                setCustomResolution.Invoke(
+                    gameViewWindow,
+                    new object[]
+                    {
+                        new Vector2(Mathf.Max(640, width), Mathf.Max(480, height)),
+                        "DIVINIUM Party Test"
+                    });
+                gameViewWindow.Repaint();
+                return;
+            }
+
+            Screen.SetResolution(
+                Mathf.Max(640, width),
+                Mathf.Max(480, height),
+                FullScreenMode.Windowed);
+        }
+
+        private static void CaptureGameViewSettings()
+        {
+            if (Application.isBatchMode)
+            {
+                return;
+            }
+            Type gameViewType = typeof(EditorWindow).Assembly.GetType("UnityEditor.GameView");
+            gameViewWindow = EditorWindow.GetWindow(gameViewType);
+            PropertyInfo selectedSize = gameViewType.GetProperty(
+                "selectedSizeIndex",
+                BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+            if (selectedSize != null)
+            {
+                previousGameViewSizeIndex = (int)selectedSize.GetValue(gameViewWindow);
+            }
+        }
+
+        private static void RestoreResolution()
+        {
+            if (!Application.isBatchMode &&
+                gameViewWindow != null &&
+                previousGameViewSizeIndex >= 0)
+            {
+                Type gameViewType = typeof(EditorWindow).Assembly.GetType("UnityEditor.GameView");
+                PropertyInfo selectedSize = gameViewType.GetProperty(
+                    "selectedSizeIndex",
+                    BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+                selectedSize?.SetValue(gameViewWindow, previousGameViewSizeIndex);
+                gameViewWindow.Repaint();
+                return;
+            }
+            Screen.SetResolution(
+                Mathf.Max(640, previousScreenWidth),
+                Mathf.Max(480, previousScreenHeight),
+                FullScreenMode.Windowed);
+        }
+
+        private static bool IsFullyInside(RectTransform child, RectTransform parent)
+        {
+            var childCorners = new Vector3[4];
+            var parentCorners = new Vector3[4];
+            child.GetWorldCorners(childCorners);
+            parent.GetWorldCorners(parentCorners);
+            const float tolerance = 1f;
+            return childCorners[0].x >= parentCorners[0].x - tolerance &&
+                childCorners[0].y >= parentCorners[0].y - tolerance &&
+                childCorners[2].x <= parentCorners[2].x + tolerance &&
+                childCorners[2].y <= parentCorners[2].y + tolerance;
+        }
+
+        private static void RequestScreenshot(string fileName)
+        {
+            if (Application.isBatchMode)
+            {
+                return;
+            }
+            string path = Path.Combine(Path.GetTempPath(), fileName);
+            if (File.Exists(path))
+            {
+                File.Delete(path);
+            }
+            ScreenCapture.CaptureScreenshot(path);
+        }
+
+        private static void ValidateScreenshot(
+            string fileName,
+            int expectedWidth,
+            int expectedHeight)
+        {
+            if (Application.isBatchMode)
+            {
+                return;
+            }
+            string path = Path.Combine(Path.GetTempPath(), fileName);
+            Require(File.Exists(path), "Screenshot was not created: " + fileName);
+            var texture = new Texture2D(2, 2, TextureFormat.RGB24, false);
+            try
+            {
+                Require(
+                    texture.LoadImage(File.ReadAllBytes(path)),
+                    "Screenshot could not be read: " + fileName);
+                Require(
+                    texture.width == expectedWidth &&
+                    texture.height == expectedHeight,
+                    "Screenshot resolution is " + texture.width + "x" + texture.height +
+                    " instead of " + expectedWidth + "x" + expectedHeight + ".");
+                Require(
+                    ContainsPartyComposition(texture),
+                    "Party composition is incomplete at " +
+                    expectedWidth + "x" + expectedHeight + ".");
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(texture);
+            }
+        }
+
+        private static bool ContainsPartyComposition(Texture2D texture)
+        {
+            int darkPixels = 0;
+            int goldPixels = 0;
+            int tealPixels = 0;
+            for (int y = 0; y < texture.height; y += 4)
+            {
+                for (int x = 0; x < texture.width; x += 4)
+                {
+                    Color pixel = texture.GetPixel(x, y);
+                    float luminance =
+                        pixel.r * 0.2126f +
+                        pixel.g * 0.7152f +
+                        pixel.b * 0.0722f;
+                    if (luminance < 0.12f)
+                    {
+                        darkPixels++;
+                    }
+                    if (pixel.r > 0.45f &&
+                        pixel.g > 0.28f &&
+                        pixel.r > pixel.b * 1.35f)
+                    {
+                        goldPixels++;
+                    }
+                    if (pixel.g > 0.28f &&
+                        pixel.b > 0.25f &&
+                        pixel.g > pixel.r * 1.25f)
+                    {
+                        tealPixels++;
+                    }
+                }
+            }
+            return darkPixels > 1000 && goldPixels > 20 && tealPixels > 10;
+        }
+
+        private static void Complete()
+        {
+            EditorApplication.update -= Tick;
+            EditorApplication.ExitPlaymode();
+        }
+
+        private static void Fail(Exception exception)
+        {
+            EditorApplication.update -= Tick;
+            SessionState.SetString(ErrorKey, exception.ToString());
+            if (EditorApplication.isPlaying)
+            {
+                EditorApplication.ExitPlaymode();
+            }
+        }
+
+        private static void Require(bool condition, string message)
+        {
+            if (!condition)
+            {
+                throw new InvalidOperationException(message);
+            }
+        }
+
+        private static void Finish(int exitCode, string message)
+        {
+            EditorApplication.update -= Tick;
+            SessionState.EraseBool(RunningKey);
+            SessionState.EraseString(ErrorKey);
+            bool exitWhenFinished = SessionState.GetBool(ExitWhenFinishedKey, false);
+            SessionState.EraseBool(ExitWhenFinishedKey);
+            if (exitCode == 0)
+            {
+                Debug.Log(message);
+            }
+            else
+            {
+                Debug.LogError(message);
+            }
+            if (Application.isBatchMode || exitWhenFinished)
+            {
+                EditorApplication.Exit(exitCode);
+            }
+        }
+
+        private enum TestPhase
+        {
+            InitialSettle,
+            Capture16By9,
+            Validate16By9,
+            CaptureUltrawide,
+            ValidateUltrawide,
+            CaptureLowResolution,
+            ValidateLowResolution,
+            LocaleSettle
+        }
+    }
+}

@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30af2e12d150a5bf69f4181ca53c9c3f, type: 3}
+  m_Name: arua_bearer_of_the_burden
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Combat.TechniqueDefinition
+  techniqueId: arua.bearer_of_the_burden
+  displayName:
+    tableName: GameData
+    entryKey: technique.arua.bearer_of_the_burden.name
+    englishFallback: Bearer of the Burden
+    italianFallback: Portatrice del Peso
+  description:
+    tableName: GameData
+    entryKey: technique.arua.bearer_of_the_burden.description
+    englishFallback: Redirects all party direct damage to Arua for the round, halves
+      it and lets her survive the first lethal hit.
+    italianFallback: Devia su Arua tutti i danni diretti del party per il round,
+      li dimezza e le fa superare il primo colpo letale.
+  unlockLevel: 22
+  energyCost: 100
+  initiativePriority: 50
+  target: 2
+  hits: []
+  icon: {fileID: 0}

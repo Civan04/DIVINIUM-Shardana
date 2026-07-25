@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30af2e12d150a5bf69f4181ca53c9c3f, type: 3}
+  m_Name: kaelo_the_world_makes_no_sound
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Combat.TechniqueDefinition
+  techniqueId: kaelo.the_world_makes_no_sound
+  displayName:
+    tableName: GameData
+    entryKey: technique.kaelo.the_world_makes_no_sound.name
+    englishFallback: The World Makes No Sound
+    italianFallback: Il Mondo Non Suona
+  description:
+    tableName: GameData
+    entryKey: technique.kaelo.the_world_makes_no_sound.description
+    englishFallback: An infallible 5.00 ATK strike that ignores 50% DEF. It critically
+      hits a Marked target and consumes the Mark.
+    italianFallback: Un colpo infallibile da 5,00 ATK che ignora il 50% DEF. Su un
+      Marchiato infligge un critico e consuma il Marchio.
+  unlockLevel: 22
+  energyCost: 100
+  initiativePriority: 0
+  target: 3
+  hits:
+  - scalingStat: 1
+    damageType: 1
+    coefficient: 5
+    baseAccuracy: 100
+    infallible: 1
+  icon: {fileID: 0}

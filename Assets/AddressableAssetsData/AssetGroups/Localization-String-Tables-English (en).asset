@@ -27,6 +27,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-en
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8bf10571ba1f23992b45057661be326b
+    m_Address: GameData_en
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 9e1ab286f5c898bf7a74da399b7dc07e
     m_Address: UI_World_en
     m_ReadOnly: 1
@@ -53,6 +59,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: ec7adf62734977556b6a9057ac165d72
     m_Address: UI_Common_en
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ed7535a0e800454cf84b014894f0f22a
+    m_Address: UI_GameMenu_en
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en

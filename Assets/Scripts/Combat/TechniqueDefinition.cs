@@ -1,0 +1,64 @@
+using System.Collections.Generic;
+using DiviniumShardana.GameData;
+using UnityEngine;
+
+namespace DiviniumShardana.Combat
+{
+    [CreateAssetMenu(menuName = "DIVINIUM/Combat/Technique Definition", fileName = "Technique")]
+    public sealed class TechniqueDefinition : ScriptableObject
+    {
+        [SerializeField] private string techniqueId;
+        [SerializeField] private LocalizedGameText displayName = new LocalizedGameText();
+        [SerializeField] private LocalizedGameText description = new LocalizedGameText();
+        [SerializeField, Range(1, 30)] private int unlockLevel = 1;
+        [SerializeField, Range(0, 100)] private int energyCost = 25;
+        [SerializeField] private int initiativePriority;
+        [SerializeField] private TechniqueTarget target = TechniqueTarget.SingleEnemy;
+        [SerializeField] private List<TechniqueHitProfile> hits = new List<TechniqueHitProfile>();
+        [SerializeField] private Sprite icon;
+
+        public string TechniqueId => techniqueId;
+        public LocalizedGameText DisplayName => displayName;
+        public LocalizedGameText Description => description;
+        public int UnlockLevel => unlockLevel;
+        public int EnergyCost => energyCost;
+        public int InitiativePriority => initiativePriority;
+        public TechniqueTarget Target => target;
+        public IReadOnlyList<TechniqueHitProfile> Hits => hits;
+        public bool HasDirectDamage => hits != null && hits.Count > 0;
+        public Sprite Icon => icon;
+
+        public void Configure(
+            string configuredId,
+            string englishName,
+            string italianName,
+            string englishDescription,
+            string italianDescription,
+            int configuredUnlockLevel,
+            int configuredEnergyCost,
+            int configuredPriority,
+            TechniqueTarget configuredTarget,
+            IReadOnlyList<TechniqueHitProfile> configuredHits)
+        {
+            techniqueId = configuredId;
+            displayName.Configure("technique." + configuredId + ".name", englishName, italianName);
+            description.Configure("technique." + configuredId + ".description", englishDescription, italianDescription);
+            unlockLevel = Mathf.Clamp(configuredUnlockLevel, 1, 30);
+            energyCost = Mathf.Clamp(configuredEnergyCost, 0, 100);
+            initiativePriority = configuredPriority;
+            target = configuredTarget;
+            hits = configuredHits != null
+                ? new List<TechniqueHitProfile>(configuredHits)
+                : new List<TechniqueHitProfile>();
+        }
+
+        private void OnValidate()
+        {
+            techniqueId = techniqueId?.Trim();
+            unlockLevel = Mathf.Clamp(unlockLevel, 1, 30);
+            energyCost = Mathf.Clamp(energyCost, 0, 100);
+            hits ??= new List<TechniqueHitProfile>();
+            hits.RemoveAll(hit => hit == null);
+        }
+    }
+}

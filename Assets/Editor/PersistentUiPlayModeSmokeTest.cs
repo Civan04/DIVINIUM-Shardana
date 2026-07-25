@@ -82,18 +82,23 @@ namespace DiviniumShardana.Editor
                 Require(cheat != null, "CheatConsole was not instantiated in MainMenu.");
                 CheatConsoleView cheatView = cheat.GetComponentInChildren<CheatConsoleView>(true);
                 Require(cheatView != null && !cheatView.gameObject.activeSelf, "CheatConsole view should start disabled.");
+                RequireCursorState(true, "MainMenu should start with an available cursor.");
 
                 cheatInstanceId = cheat.GetInstanceID();
                 CheatConsole.ToggleConsole();
                 Require(CheatConsole.IsOpen && cheatView.gameObject.activeInHierarchy, "CheatConsole did not open.");
+                RequireCursorState(true, "Opening CheatConsole in MainMenu should keep the cursor available.");
                 CheatConsole.ToggleConsole();
                 Require(!CheatConsole.IsOpen && !cheatView.gameObject.activeSelf, "CheatConsole did not close completely.");
+                RequireCursorState(true, "Closing CheatConsole incorrectly hid the MainMenu cursor.");
 
                 LoadingScreen.LoadScene("Gameplay");
                 LoadingScreen loading = UnityEngine.Object.FindFirstObjectByType<LoadingScreen>(FindObjectsInactive.Include);
                 Require(loading != null && LoadingScreen.IsLoading, "LoadingScreen did not start an asynchronous load.");
                 LoadingScreenView loadingView = loading.GetComponentInChildren<LoadingScreenView>(true);
                 Require(loadingView != null && loadingView.gameObject.activeInHierarchy, "LoadingScreen view did not open.");
+                Require(CursorStateCoordinator.IsHiddenForced, "LoadingScreen did not request priority cursor hiding.");
+                RequireCursorState(false, "LoadingScreen should hide the cursor even while MainMenu still exists.");
 
                 loadingInstanceId = loading.GetInstanceID();
                 deadline = EditorApplication.timeSinceStartup + 30d;
@@ -145,13 +150,17 @@ namespace DiviniumShardana.Editor
                     "More than one LoadingScreen controller exists.");
                 Require(UnityEngine.Object.FindObjectsByType<CheatConsole>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length == 1,
                     "More than one CheatConsole controller exists.");
+                Require(!CursorStateCoordinator.IsHiddenForced, "LoadingScreen retained its hidden-cursor request after loading.");
+                RequireCursorState(false, "Gameplay should start with a hidden and locked cursor.");
 
                 CheatConsole.ToggleConsole();
                 Require(CheatConsole.IsOpen && cheatView.gameObject.activeInHierarchy,
                     "CheatConsole did not open after the scene change.");
+                RequireCursorState(true, "CheatConsole did not release the cursor in Gameplay.");
                 CheatConsole.ToggleConsole();
                 Require(!CheatConsole.IsOpen && !cheatView.gameObject.activeSelf,
                     "CheatConsole did not close after the scene change.");
+                RequireCursorState(false, "Closing CheatConsole did not restore the Gameplay cursor state.");
             }
             catch (Exception exception)
             {
@@ -177,6 +186,17 @@ namespace DiviniumShardana.Editor
             if (!condition)
             {
                 throw new InvalidOperationException(message);
+            }
+        }
+
+        private static void RequireCursorState(bool visible, string message)
+        {
+            Require(CursorStateCoordinator.ShouldShowCursor == visible, message + " Coordinator state is incorrect.");
+            Require(Cursor.visible == visible, message + " Cursor visibility is incorrect.");
+            if (!Application.isBatchMode)
+            {
+                CursorLockMode expectedLockMode = visible ? CursorLockMode.None : CursorLockMode.Locked;
+                Require(Cursor.lockState == expectedLockMode, message + " Cursor lock mode is incorrect.");
             }
         }
 

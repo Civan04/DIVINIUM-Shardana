@@ -121,6 +121,7 @@ namespace DiviniumShardana.UI
 
         private void OnDestroy()
         {
+            CursorStateCoordinator.Release(this);
             if (instance == this)
             {
                 instance = null;
@@ -186,6 +187,7 @@ namespace DiviniumShardana.UI
 
         private void Show()
         {
+            CursorStateCoordinator.RequestHidden(this);
             displayedProgress = 0f;
             tipIndex = Random.Range(0, TipsEnglish.Length);
             nextTipTime = Time.unscaledTime + tipInterval;
@@ -198,6 +200,7 @@ namespace DiviniumShardana.UI
 
         private void HideImmediate()
         {
+            CursorStateCoordinator.Release(this);
             if (sceneView != null && sceneView.HasCoreReferences)
             {
                 sceneView.SetVisibleImmediate(false);

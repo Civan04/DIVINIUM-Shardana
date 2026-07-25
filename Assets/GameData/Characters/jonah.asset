@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f52d3d0a3e180f0d822e98e85f86af5, type: 3}
+  m_Name: jonah
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Combat.CharacterDefinition
+  characterId: jonah
+  displayName:
+    tableName: GameData
+    entryKey: character.jonah.name
+    englishFallback: Jonah
+    italianFallback: Jonah
+  roleName:
+    tableName: GameData
+    entryKey: character.jonah.role
+    englishFallback: Temporary Support
+    italianFallback: Support temporaneo
+  description:
+    tableName: GameData
+    entryKey: character.jonah.description
+    englishFallback: Creates immediate advantages that always carry a tactical debt
+      or risk.
+    italianFallback: Crea vantaggi immediati che comportano sempre un debito o un
+      rischio tattico.
+  role: 1
+  nature: 0
+  basicAttackType: 1
+  baseCriticalChance: 0.05
+  minimumJoinLevel: 1
+  levelOneStats:
+    maxHealth: 130
+    attack: 22
+    defense: 20
+    technique: 27
+    speed: 20
+    accuracy: 103
+    evasion: 7
+  levelThirtyStats:
+    maxHealth: 403
+    attack: 77
+    defense: 71
+    technique: 92
+    speed: 68
+    accuracy: 108
+    evasion: 13
+  techniques:
+  - {fileID: 11400000, guid: 1845f77704a97cce9b29dee918a53f68, type: 2}
+  - {fileID: 11400000, guid: 78ec4cc828f49e1eea2989dc86e4316d, type: 2}
+  - {fileID: 11400000, guid: 50b0598650125d6759462e6eeca95d81, type: 2}
+  - {fileID: 11400000, guid: 67813b3e2d5ce8571a424eefea137216, type: 2}
+  portrait: {fileID: 0}

@@ -15,8 +15,18 @@ MonoBehaviour:
   m_GroupName: Localization-Assets-Shared
   m_GUID: c98f7592e73176014883fd0c3f066802
   m_SerializeEntries:
+  - m_GUID: 06a1433e5c83362f5ae3ce52770543eb
+    m_Address: Assets/Localization/Tables/GameData/GameData Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 30f2d8d63a32311cb84a679f513419b1
     m_Address: Assets/Localization/Tables/UI_World/UI_World Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 35f18838116936928ab07f087cac5d05
+    m_Address: Assets/Localization/Tables/UI_GameMenu/UI_GameMenu Shared Data.asset
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

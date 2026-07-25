@@ -1,0 +1,94 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd78503b41f4859689b7518b6545aa54, type: 3}
+  m_Name: MapArea_GameplayCheatRoom
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Mapping.MapAreaDefinition
+  areaId: gameplay_cheat_room
+  displayName:
+    tableName: UI_GameMenu
+    entryKey: area.gameplay_cheat_room.name
+    englishFallback: Prototype Cheat Room
+    italianFallback: Stanza prototipo
+  description:
+    tableName: UI_GameMenu
+    entryKey: area.gameplay_cheat_room.description
+    englishFallback: A controlled space used to test exploration, dialogue, cameras
+      and world systems.
+    italianFallback: Uno spazio controllato usato per provare esplorazione, dialoghi,
+      telecamere e sistemi del mondo.
+  worldBounds:
+    m_Center: {x: 0, y: 3, z: 4}
+    m_Extent: {x: 15, y: 5, z: 13}
+  minimapOrthographicSize: 7
+  mapCameraHeight: 34
+  revealRadius: 5.25
+  fogResolution: 128
+  cameraBackground: {r: 0.018, g: 0.024, b: 0.032, a: 1}
+  markers:
+  - markerId: central_hall
+    displayName:
+      tableName: UI_GameMenu
+      entryKey: marker.central_hall.name
+      englishFallback: Central Hall
+      italianFallback: Sala centrale
+    description:
+      tableName: UI_GameMenu
+      entryKey: marker.central_hall.description
+      englishFallback: The main crossing point of the prototype room.
+      italianFallback: Il punto di passaggio principale della stanza prototipo.
+    worldPosition: {x: 0, y: 0.1, z: 1}
+    category: 0
+    icon: {fileID: 0}
+    color: {r: 0.78039217, g: 0.6313726, b: 0.35686275, a: 1}
+    visibleBeforeDiscovered: 1
+    showOnMinimap: 1
+    showOnFullMap: 1
+    fastTravelPoint: 0
+  - markerId: shard_console
+    displayName:
+      tableName: UI_GameMenu
+      entryKey: marker.shard_console.name
+      englishFallback: Shard Console
+      italianFallback: Console del frammento
+    description:
+      tableName: UI_GameMenu
+      entryKey: marker.shard_console.description
+      englishFallback: A dialogue station used to test conversations and choices.
+      italianFallback: Una postazione usata per provare conversazioni e scelte.
+    worldPosition: {x: -6, y: 0.7, z: 6}
+    category: 1
+    icon: {fileID: 0}
+    color: {r: 0.12, g: 0.58, b: 0.58, a: 1}
+    visibleBeforeDiscovered: 1
+    showOnMinimap: 1
+    showOnFullMap: 1
+    fastTravelPoint: 0
+  - markerId: weather_terminal
+    displayName:
+      tableName: UI_GameMenu
+      entryKey: marker.weather_terminal.name
+      englishFallback: Weather Terminal
+      italianFallback: Terminale meteorologico
+    description:
+      tableName: UI_GameMenu
+      entryKey: marker.weather_terminal.description
+      englishFallback: Controls the current day phase and the weather test profiles.
+      italianFallback: Controlla la fase del giorno e i profili meteorologici di
+        prova.
+    worldPosition: {x: 6, y: 0.7, z: 6}
+    category: 1
+    icon: {fileID: 0}
+    color: {r: 0.12, g: 0.58, b: 0.58, a: 1}
+    visibleBeforeDiscovered: 1
+    showOnMinimap: 1
+    showOnFullMap: 1
+    fastTravelPoint: 0

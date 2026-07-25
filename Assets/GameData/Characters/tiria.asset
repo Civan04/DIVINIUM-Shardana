@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f52d3d0a3e180f0d822e98e85f86af5, type: 3}
+  m_Name: tiria
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Combat.CharacterDefinition
+  characterId: tiria
+  displayName:
+    tableName: GameData
+    entryKey: character.tiria.name
+    englishFallback: Tiria
+    italianFallback: Tiria
+  roleName:
+    tableName: GameData
+    entryKey: character.tiria.role
+    englishFallback: Controller
+    italianFallback: Controller
+  description:
+    tableName: GameData
+    entryKey: character.tiria.description
+    englishFallback: Manipulates initiative and bonds, freeing allies from enemy
+      control.
+    italianFallback: Manipola iniziativa e legami, liberando gli alleati dal controllo
+      nemico.
+  role: 4
+  nature: 0
+  basicAttackType: 1
+  baseCriticalChance: 0.05
+  minimumJoinLevel: 16
+  levelOneStats:
+    maxHealth: 106
+    attack: 17
+    defense: 15
+    technique: 28
+    speed: 29
+    accuracy: 104
+    evasion: 13
+  levelThirtyStats:
+    maxHealth: 332
+    attack: 53
+    defense: 51
+    technique: 95
+    speed: 91
+    accuracy: 109
+    evasion: 24
+  techniques:
+  - {fileID: 11400000, guid: 06943c98750d490b0a327725d0ef5dd9, type: 2}
+  - {fileID: 11400000, guid: f2ecbff70fb3ada259430c4eb1bcb0a6, type: 2}
+  - {fileID: 11400000, guid: e77a5528294018b0485add7e5720256c, type: 2}
+  - {fileID: 11400000, guid: 4f6c12fe9be5970c38a48e97440caff0, type: 2}
+  portrait: {fileID: 0}

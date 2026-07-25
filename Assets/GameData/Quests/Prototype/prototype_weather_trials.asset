@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5268d6f1ebba1b5a8834c671cde735e, type: 3}
+  m_Name: prototype_weather_trials
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Quests.QuestDefinition
+  questId: prototype_weather_trials
+  category: 1
+  displayName:
+    tableName: GameData
+    entryKey: quest.prototype_weather_trials.name
+    englishFallback: Weather Trials
+    italianFallback: Prove meteorologiche
+  description:
+    tableName: GameData
+    entryKey: quest.prototype_weather_trials.description
+    englishFallback: Cycle through several world phases to test the day and weather
+      presentation.
+    italianFallback: Scorri diverse fasi del mondo per provare la presentazione del
+      giorno e del meteo.
+  locationName:
+    tableName: GameData
+    entryKey: quest.prototype_weather_trials.location
+    englishFallback: Weather Terminal
+    italianFallback: Terminale meteorologico
+  expectedLevel: 1
+  autoCompleteWhenObjectivesComplete: 1
+  objectives:
+  - objectiveId: prototype_weather_trials_cycle_weather
+    description:
+      tableName: GameData
+      entryKey: quest.objective.prototype_weather_trials_cycle_weather.description
+      englishFallback: Use the Weather Terminal three times.
+      italianFallback: Usa il Terminale meteorologico tre volte.
+    requiredAmount: 3
+    mapMarkerId: weather_terminal
+  rewards:
+    fixedExperience: 40
+    expectedLevelExperienceFraction: 0
+    bronze: 60
+    items: []

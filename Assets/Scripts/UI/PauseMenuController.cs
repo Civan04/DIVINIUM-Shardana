@@ -68,8 +68,6 @@ namespace DiviniumShardana.UI
         private PausePanel activePanel;
         private PauseMenuLanguage language;
         private bool isPaused;
-        private CursorLockMode previousCursorLockMode;
-        private bool previousCursorVisible;
         private string statusEnglish = "";
         private string statusItalian = "";
         private bool isSyncingUnityLocale;
@@ -101,6 +99,7 @@ namespace DiviniumShardana.UI
 
         private void OnDestroy()
         {
+            CursorStateCoordinator.Release(this);
             LocalizationSettings.SelectedLocaleChanged -= HandleUnityLocaleChanged;
             sharedSettingsController?.Dispose();
         }
@@ -120,6 +119,10 @@ namespace DiviniumShardana.UI
                 {
                     return;
                 }
+                if (GameMenuController.TryHandleBackInput())
+                {
+                    return;
+                }
                 HandleEscapePressed();
             }
 
@@ -131,6 +134,7 @@ namespace DiviniumShardana.UI
             {
                 RestoreGameTimeAndCursor();
             }
+            CursorStateCoordinator.Release(this);
         }
 
         public void TogglePause()
@@ -150,11 +154,8 @@ namespace DiviniumShardana.UI
             if (!isPaused)
             {
                 isPaused = true;
-                previousCursorLockMode = Cursor.lockState;
-                previousCursorVisible = Cursor.visible;
                 GameplayTimeCoordinator.Pause(this);
-                Cursor.lockState = CursorLockMode.None;
-                Cursor.visible = true;
+                CursorStateCoordinator.RequestVisible(this);
             }
 
             sharedSettingsController?.Hide();
@@ -414,8 +415,7 @@ namespace DiviniumShardana.UI
         {
             isPaused = false;
             GameplayTimeCoordinator.Resume(this);
-            Cursor.lockState = previousCursorLockMode;
-            Cursor.visible = previousCursorVisible;
+            CursorStateCoordinator.Release(this);
         }
 
         private void ShowConfirmation(string titleEnglish, string titleItalian, string bodyEnglish, string bodyItalian, string confirmEnglish, string confirmItalian, Action onConfirm, CanvasGroup panelToReplace = null)

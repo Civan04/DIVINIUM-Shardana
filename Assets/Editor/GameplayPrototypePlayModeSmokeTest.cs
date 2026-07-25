@@ -97,6 +97,7 @@ namespace DiviniumShardana.Editor
                 ValidateResponsiveHud();
 
                 motor.enabled = false;
+                Teleport(Vector3.zero, Quaternion.identity);
                 phase = TestPhase.InitialSettle;
                 frame = 0;
                 EditorApplication.update -= Tick;
@@ -123,8 +124,11 @@ namespace DiviniumShardana.Editor
                     case TestPhase.InitialSettle:
                         if (++frame >= 5)
                         {
-                            Require(cameraController.ActiveProfile != null && cameraController.ActiveProfile.name.Contains("DefaultBehind"),
-                                "Default camera profile was not selected.");
+                            CameraProfile initialCameraProfile = cameraController.ActiveProfile;
+                            Require(initialCameraProfile != null && initialCameraProfile.name.Contains("DefaultBehind"),
+                                "Default camera profile was not selected. Active=" +
+                                (initialCameraProfile != null ? initialCameraProfile.name : "<none>") +
+                                ", playerPosition=" + motor.transform.position + ".");
                             phaseStartPosition = motor.transform.position;
                             frame = 0;
                             phase = TestPhase.Walk;

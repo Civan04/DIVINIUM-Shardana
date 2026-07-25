@@ -10,7 +10,7 @@ namespace DiviniumShardana.World
     {
         [SerializeField] private WorldEnvironmentController controller;
         [SerializeField] private Text statusText;
-        [SerializeField] private bool developmentBuildOnly = true;
+        [SerializeField] private bool developmentBuildOnly;
 
         public Text StatusText => statusText;
 
@@ -46,17 +46,28 @@ namespace DiviniumShardana.World
             LocalizationSettings.SelectedLocaleChanged -= HandleLocaleChanged;
         }
 
-        public void Configure(WorldEnvironmentController configuredController, Text configuredStatusText)
+        public void Configure(WorldEnvironmentController configuredController, Text configuredStatusText, bool configuredDevelopmentBuildOnly = false)
         {
             controller = configuredController;
             statusText = configuredStatusText;
+            developmentBuildOnly = configuredDevelopmentBuildOnly;
         }
 
         public void Refresh()
         {
             if (statusText != null && controller != null)
             {
-                statusText.text = controller.GetStateSummary().ToUpperInvariant();
+                string day = controller.CurrentDay != null
+                    ? controller.CurrentDay.DisplayName
+                    : "Day " + controller.CurrentDayNumber;
+                string phase = controller.CurrentTimeProfile != null
+                    ? controller.CurrentTimeProfile.DisplayName
+                    : controller.CurrentPhase.ToString();
+                string weather = controller.ActiveWeather != null
+                    ? controller.ActiveWeather.DisplayName
+                    : "None";
+                statusText.text = (day + "  |  " + phase + "\n" +
+                    weather + "  |  " + Mathf.RoundToInt(controller.WeatherIntensity * 100f) + "%").ToUpperInvariant();
             }
         }
 

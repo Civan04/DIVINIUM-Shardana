@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30af2e12d150a5bf69f4181ca53c9c3f, type: 3}
+  m_Name: silar_mending_the_breath
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Combat.TechniqueDefinition
+  techniqueId: silar.mending_the_breath
+  displayName:
+    tableName: GameData
+    entryKey: technique.silar.mending_the_breath.name
+    englishFallback: Mending the Breath
+    italianFallback: Rammendo del Respiro
+  description:
+    tableName: GameData
+    entryKey: technique.silar.mending_the_breath.description
+    englishFallback: Heals one ally and applies Thread, restoring additional health
+      at round end.
+    italianFallback: Cura un alleato e applica Filo, che ripristina altra salute
+      a fine round.
+  unlockLevel: 1
+  energyCost: 25
+  initiativePriority: 0
+  target: 1
+  hits: []
+  icon: {fileID: 0}

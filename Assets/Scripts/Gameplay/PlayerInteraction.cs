@@ -63,6 +63,7 @@ namespace DiviniumShardana.Gameplay
             }
 
             string message = currentTarget.Interact(gameObject);
+            NotifyInteractionCompleted(currentTarget);
             promptView?.ShowMessage(message);
             return true;
         }
@@ -100,6 +101,23 @@ namespace DiviniumShardana.Gameplay
             }
 
             return best;
+        }
+
+        private void NotifyInteractionCompleted(IInteractable interactable)
+        {
+            if (!(interactable is Component component))
+            {
+                return;
+            }
+
+            MonoBehaviour[] behaviours = component.GetComponents<MonoBehaviour>();
+            for (int i = 0; i < behaviours.Length; i++)
+            {
+                if (behaviours[i] is IInteractionCompletionHandler handler)
+                {
+                    handler.OnInteractionCompleted(gameObject);
+                }
+            }
         }
 
         private static IInteractable FindInteractable(Collider targetCollider)

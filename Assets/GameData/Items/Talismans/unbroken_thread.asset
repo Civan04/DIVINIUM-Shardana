@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c906df061834a71cb11b46a3a995c79, type: 3}
+  m_Name: unbroken_thread
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Inventory.TalismanDefinition
+  itemId: unbroken_thread
+  displayName:
+    tableName: GameData
+    entryKey: item.unbroken_thread.name
+    englishFallback: Filo Intatto
+    italianFallback: Filo Intatto
+  description:
+    tableName: GameData
+    entryKey: item.unbroken_thread.description
+    englishFallback: Survives the first lethal hit each battle with 1 HP.
+    italianFallback: Sopravvive al primo colpo letale di ogni battaglia con 1 HP.
+  category: 1
+  rarity: 2
+  maximumQuantity: 1
+  purchasePrice: -1
+  icon: {fileID: 0}
+  effectKind: 11
+  primaryValue: 1
+  secondaryValue: 0
+  affectedDamageType: 0
+  conditionId: 

@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30af2e12d150a5bf69f4181ca53c9c3f, type: 3}
+  m_Name: kaelo_hunt_in_the_dark
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Combat.TechniqueDefinition
+  techniqueId: kaelo.hunt_in_the_dark
+  displayName:
+    tableName: GameData
+    entryKey: technique.kaelo.hunt_in_the_dark.name
+    englishFallback: Hunt in the Dark
+    italianFallback: Caccia nel Buio
+  description:
+    tableName: GameData
+    entryKey: technique.kaelo.hunt_in_the_dark.description
+    englishFallback: Strikes once with Physical damage and once with Demonic damage.
+      Marked targets take 15% more damage and keep the Mark.
+    italianFallback: Colpisce una volta con danno Fisico e una con danno Demoniaco.
+      I Marchiati subiscono il 15% di danni in più e conservano il Marchio.
+  unlockLevel: 14
+  energyCost: 60
+  initiativePriority: 0
+  target: 3
+  hits:
+  - scalingStat: 1
+    damageType: 1
+    coefficient: 1.2
+    baseAccuracy: 100
+    infallible: 0
+  - scalingStat: 1
+    damageType: 3
+    coefficient: 1.2
+    baseAccuracy: 100
+    infallible: 0
+  icon: {fileID: 0}

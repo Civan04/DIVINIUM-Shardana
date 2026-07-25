@@ -34,8 +34,6 @@ namespace DiviniumShardana.UI
         private bool isOpen;
         private Keyboard textInputKeyboard;
         private bool backslashTextInputQueued;
-        private CursorLockMode previousCursorLockMode;
-        private bool previousCursorVisible;
 
         public static bool IsOpen => instance != null && instance.isOpen;
 
@@ -157,11 +155,15 @@ namespace DiviniumShardana.UI
 
         private void OnDisable()
         {
+            isOpen = false;
+            HideImmediate();
+            CursorStateCoordinator.Release(this);
             UnsubscribeTextInputKeyboard();
         }
 
         private void OnDestroy()
         {
+            CursorStateCoordinator.Release(this);
             UnsubscribeTextInputKeyboard();
             if (instance == this)
             {
@@ -241,10 +243,7 @@ namespace DiviniumShardana.UI
             }
 
             isOpen = true;
-            previousCursorLockMode = Cursor.lockState;
-            previousCursorVisible = Cursor.visible;
-            Cursor.lockState = CursorLockMode.None;
-            Cursor.visible = true;
+            CursorStateCoordinator.RequestVisible(this);
 
             sceneView.SetVisibleImmediate(true);
             ActivateInput();
@@ -254,8 +253,7 @@ namespace DiviniumShardana.UI
         {
             isOpen = false;
             HideImmediate();
-            Cursor.lockState = previousCursorLockMode;
-            Cursor.visible = previousCursorVisible;
+            CursorStateCoordinator.Release(this);
         }
 
         private void HideImmediate()
@@ -313,7 +311,7 @@ namespace DiviniumShardana.UI
         {
             commands.Clear();
             commands["help"] = _ => WriteLine(
-                "Commands: help, clear, close, echo, scene, reload, timescale, save, load, progress, unlock, give, world, phase, nextphase, day, nextday, weather");
+                "Commands: help, clear, close, echo, scene, reload, timescale, save, load, progress, unlock, give, bronze, world, phase, nextphase, day, nextday, weather");
             commands["clear"] = _ =>
             {
                 logLines.Clear();
@@ -329,6 +327,7 @@ namespace DiviniumShardana.UI
             commands["progress"] = ProgressCommand;
             commands["unlock"] = UnlockFlagCommand;
             commands["give"] = GiveItemCommand;
+            commands["bronze"] = BronzeCommand;
             commands["world"] = _ => WorldStatusCommand();
             commands["phase"] = PhaseCommand;
             commands["nextphase"] = NextPhaseCommand;
@@ -470,8 +469,34 @@ namespace DiviniumShardana.UI
             }
 
             quantity = Mathf.Max(1, quantity);
-            inventory.AddItem(args[1], quantity);
-            WriteLine("Added item: " + args[1] + " x" + quantity);
+            if (!inventory.TryAddItem(args[1], quantity, out int accepted, out int overflow))
+            {
+                WriteLine("Item unavailable or stack already full: " + args[1]);
+                return;
+            }
+
+            string overflowText = overflow > 0 ? "; overflow " + overflow : string.Empty;
+            WriteLine("Added item: " + args[1] + " x" + accepted + overflowText);
+        }
+
+        private void BronzeCommand(string[] args)
+        {
+            if (args.Length < 2 ||
+                !int.TryParse(args[1], NumberStyles.Integer, CultureInfo.InvariantCulture, out int amount))
+            {
+                WriteLine("Usage: bronze <amount>");
+                return;
+            }
+
+            InventorySaveComponent inventory = FindFirstObjectByType<InventorySaveComponent>();
+            if (inventory == null)
+            {
+                WriteLine("No InventorySaveComponent found in this scene.");
+                return;
+            }
+
+            inventory.SetBronze(amount);
+            WriteLine("Bronze set to " + inventory.Bronze + ".");
         }
 
         private void WorldStatusCommand()

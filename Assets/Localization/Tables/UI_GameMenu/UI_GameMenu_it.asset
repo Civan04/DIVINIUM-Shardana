@@ -1,0 +1,628 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: UI_GameMenu_it
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: it
+  m_SharedData: {fileID: 11400000, guid: 35f18838116936928ab07f087cac5d05, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 461869056
+    m_Localized: Diario
+    m_Metadata:
+      m_Items: []
+  - m_Id: 482840576
+    m_Localized: Mappa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 487034880
+    m_Localized: Missioni
+    m_Metadata:
+      m_Items: []
+  - m_Id: 487034881
+    m_Localized: Inventario
+    m_Metadata:
+      m_Items: []
+  - m_Id: 487034882
+    m_Localized: Party
+    m_Metadata:
+      m_Items: []
+  - m_Id: 487034883
+    m_Localized: Area
+    m_Metadata:
+      m_Items: []
+  - m_Id: 487034884
+    m_Localized: Esplorata
+    m_Metadata:
+      m_Items: []
+  - m_Id: 487034885
+    m_Localized: Luoghi conosciuti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 487034886
+    m_Localized: Zoom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 487034887
+    m_Localized: Luogo d'interesse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 487034888
+    m_Localized: Servizio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 487034889
+    m_Localized: Missione
+    m_Metadata:
+      m_Items: []
+  - m_Id: 487034890
+    m_Localized: Viaggio rapido
+    m_Metadata:
+      m_Items: []
+  - m_Id: 487034891
+    m_Localized: Stanza prototipo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 487034892
+    m_Localized: Uno spazio controllato usato per provare esplorazione, dialoghi,
+      telecamere e sistemi del mondo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 487034893
+    m_Localized: Sala centrale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 487034894
+    m_Localized: Il punto di passaggio principale della stanza prototipo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 487034895
+    m_Localized: Console del frammento
+    m_Metadata:
+      m_Items: []
+  - m_Id: 487034896
+    m_Localized: Una postazione usata per provare conversazioni e scelte.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 487034897
+    m_Localized: Terminale meteorologico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 487034898
+    m_Localized: Controlla la fase del giorno e i profili meteorologici di prova.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9185194905600
+    m_Localized: Missione seguita
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9185199099904
+    m_Localized: Missioni assegnate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9185199099905
+    m_Localized: Missioni completate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9185199099906
+    m_Localized: Nessuna missione selezionata
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9185199099907
+    m_Localized: Progresso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9185199099908
+    m_Localized: Obiettivi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9185199099909
+    m_Localized: Ricompense
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9185199099910
+    m_Localized: SEGUITA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9185199099911
+    m_Localized: Segui missione
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9185199099912
+    m_Localized: Smetti di seguire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9185203294208
+    m_Localized: Missione principale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9185203294209
+    m_Localized: Missione secondaria
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9185203294210
+    m_Localized: Missione
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9185203294211
+    m_Localized: Seguita
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9185203294212
+    m_Localized: Attiva
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9185203294213
+    m_Localized: Completata
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9185203294214
+    m_Localized: Fallita
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9185203294215
+    m_Localized: Livello
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9185203294216
+    m_Localized: Nessuna ricompensa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9185203294217
+    m_Localized: Esperienza
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9185203294218
+    m_Localized: Esperienza del livello previsto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9185203294219
+    m_Localized: Bronzo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629190672384
+    m_Localized: oggetti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392640
+    m_Localized: Bronzo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392641
+    m_Localized: Nessun oggetto selezionato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392642
+    m_Localized: "Quantit\xE0"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392643
+    m_Localized: "Disponibilit\xE0"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392644
+    m_Localized: Effetto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392645
+    m_Localized: Prezzo indicativo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392646
+    m_Localized: Bersaglio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392647
+    m_Localized: Usa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392648
+    m_Localized: Tutte le categorie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392649
+    m_Localized: Consumabili
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392650
+    m_Localized: Talismani
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392651
+    m_Localized: Oggetti chiave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392652
+    m_Localized: Tutti gli usi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392653
+    m_Localized: Uso in esplorazione
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392654
+    m_Localized: Uso in combattimento
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392655
+    m_Localized: 'Ordina: nome'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392656
+    m_Localized: 'Ordina: categoria'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392657
+    m_Localized: "Ordina: quantit\xE0"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392658
+    m_Localized: Consumabile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392659
+    m_Localized: Talismano
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392660
+    m_Localized: Oggetto chiave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392661
+    m_Localized: Comune
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392662
+    m_Localized: Raro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392663
+    m_Localized: Unico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392664
+    m_Localized: Equipaggiabile fuori combattimento
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392665
+    m_Localized: Non consumabile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392666
+    m_Localized: Combattimento ed esplorazione
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392667
+    m_Localized: Esplorazione
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392668
+    m_Localized: Combattimento
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392669
+    m_Localized: Nessun uso attivo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392670
+    m_Localized: Non acquistabile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392671
+    m_Localized: EQUIPAGGIATO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392672
+    m_Localized: Equipaggiato da
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392673
+    m_Localized: Equipaggia i Talismani dal pannello Party.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392674
+    m_Localized: Intero party attivo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392675
+    m_Localized: il party
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392676
+    m_Localized: LIV
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392677
+    m_Localized: usato su
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392678
+    m_Localized: "Questo oggetto pu\xF2 essere usato solo in combattimento."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392679
+    m_Localized: Ripristina
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392680
+    m_Localized: degli HP massimi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392681
+    m_Localized: Rimuove uno status comune
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392682
+    m_Localized: Rimuove tutti gli status comuni
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392683
+    m_Localized: Rianima al
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392684
+    m_Localized: Energia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392685
+    m_Localized: round
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392686
+    m_Localized: livello
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392687
+    m_Localized: Pronto per l'uso.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392688
+    m_Localized: "Questo oggetto non \xE8 pi\xF9 disponibile."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392689
+    m_Localized: "Il membro selezionato ha gi\xE0 tutti gli HP."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392690
+    m_Localized: Gli oggetti curativi non possono rianimare un membro sconfitto.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392691
+    m_Localized: "Il membro selezionato \xE8 gi\xE0 al livello massimo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392692
+    m_Localized: "Questo oggetto non pu\xF2 essere usato sul membro selezionato."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392693
+    m_Localized: Questo effetto richiede il futuro sistema persistente degli status.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392694
+    m_Localized: Seleziona un membro valido del party.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545253371904
+    m_Localized: Party attivo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732032
+    m_Localized: Roster disponibile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732033
+    m_Localized: membri
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732034
+    m_Localized: Slot vuoto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732035
+    m_Localized: Nessun membro del party selezionato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732036
+    m_Localized: Livello
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732037
+    m_Localized: LIV
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732038
+    m_Localized: Salute
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732039
+    m_Localized: Esperienza
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732040
+    m_Localized: LIVELLO MAX
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732041
+    m_Localized: Statistiche di combattimento
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732042
+    m_Localized: Tecniche
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732043
+    m_Localized: Nessuna tecnica disponibile.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732044
+    m_Localized: PRONTA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732045
+    m_Localized: SI SBLOCCA AL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732046
+    m_Localized: EN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732047
+    m_Localized: Talismano
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732048
+    m_Localized: Nessun Talismano
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732049
+    m_Localized: Nessun effetto passivo del Talismano e attivo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732050
+    m_Localized: Talismano equipaggiato.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732051
+    m_Localized: Talismano rimosso.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732052
+    m_Localized: Quel Talismano non e disponibile.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732053
+    m_Localized: ATTIVO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732054
+    m_Localized: RISERVA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732055
+    m_Localized: Slot attivo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732056
+    m_Localized: Membro di riserva
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732057
+    m_Localized: Membro attivo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732058
+    m_Localized: Aggiungi al party
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732059
+    m_Localized: Sostituisci slot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732060
+    m_Localized: Seleziona uno slot attivo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732061
+    m_Localized: assegnato al party attivo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732062
+    m_Localized: Non e stato possibile modificare il party attivo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732063
+    m_Localized: HP MAX
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732064
+    m_Localized: ATT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732065
+    m_Localized: DIF
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732066
+    m_Localized: TEC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732067
+    m_Localized: VEL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732068
+    m_Localized: PRE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732069
+    m_Localized: SCH
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545286926336
+    m_Localized: Attaccante tattico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545286926337
+    m_Localized: Supporto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545286926338
+    m_Localized: Difensore
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545286926339
+    m_Localized: Guaritore
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545286926340
+    m_Localized: Controllore
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545286926341
+    m_Localized: Biologico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545286926342
+    m_Localized: Costrutto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545286926343
+    m_Localized: Divino
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545286926344
+    m_Localized: Manifestazione
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545286926345
+    m_Localized: Neutrale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545286926346
+    m_Localized: Fisico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545286926347
+    m_Localized: Angelico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545286926348
+    m_Localized: Demonico
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

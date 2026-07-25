@@ -57,6 +57,18 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-it
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b8d026d4f2bf29dcfaa008db902cde21
+    m_Address: GameData_it
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-it
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e3bd33ecd4cb3526f94325497f2604dc
+    m_Address: UI_GameMenu_it
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-it
+    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 1
   m_Settings: {fileID: 11400000, guid: 71b765cfa7367def0b044fb7f820d652, type: 2}
   m_SchemaSet:

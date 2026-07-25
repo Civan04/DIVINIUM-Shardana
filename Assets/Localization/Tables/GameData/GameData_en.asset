@@ -1,0 +1,550 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: GameData_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: 06a1433e5c83362f5ae3ce52770543eb, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 650612736
+    m_Localized: Eye of the Abyss
+    m_Metadata:
+      m_Items: []
+  - m_Id: 684167168
+    m_Localized: Reveals type, resistances and intent, then applies Abyssal Mark
+      for three rounds. Kaelo's next attack cannot miss.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 684167169
+    m_Localized: Resonant Fracture
+    m_Metadata:
+      m_Items: []
+  - m_Id: 684167170
+    m_Localized: Deals 2.20 ATK Physical damage. Against a Marked target it consumes
+      the Mark, ignores 35% DEF and applies Fracture.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361472
+    m_Localized: Hunt in the Dark
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361473
+    m_Localized: Strikes once with Physical damage and once with Demonic damage.
+      Marked targets take 15% more damage and keep the Mark.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361474
+    m_Localized: The World Makes No Sound
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361475
+    m_Localized: An infallible 5.00 ATK strike that ignores 50% DEF. It critically
+      hits a Marked target and consumes the Mark.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361476
+    m_Localized: Fallen King's Counsel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361477
+    m_Localized: Another ally gains 20% ATK and SPD for two rounds; their next Technique
+      costs 10 less Energy.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361478
+    m_Localized: Countercurrent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361479
+    m_Localized: Deals 1.00 TEC Demonic damage to all enemies, reduces ATK and SPD,
+      and delays charged actions.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361480
+    m_Localized: Castaway's Gift
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361481
+    m_Localized: An ally gains 45 Energy and 15% HP, but becomes Exposed for two
+      rounds.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361482
+    m_Localized: Sunken Kingdom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361483
+    m_Localized: Deals Demonic damage to all enemies, removes one buff from each,
+      and empowers the party.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361484
+    m_Localized: Grave Toll
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361485
+    m_Localized: Deals 0.70 ATK Physical damage to all enemies, Provokes them and
+      reduces ATK for one round.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361486
+    m_Localized: Dike Guard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361487
+    m_Localized: The party takes 30% less damage and gains status resistance for
+      the round; area attacks cannot critically hit.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361488
+    m_Localized: Shared Burden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361489
+    m_Localized: Transfers 75% of one ally's direct damage to Arua for two rounds
+      and increases Arua's DEF.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361490
+    m_Localized: Bearer of the Burden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361491
+    m_Localized: Redirects all party direct damage to Arua for the round, halves
+      it and lets her survive the first lethal hit.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361492
+    m_Localized: Mending the Breath
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361493
+    m_Localized: Heals one ally and applies Thread, restoring additional health at
+      round end.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361494
+    m_Localized: Shared Water
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361495
+    m_Localized: Heals the party and removes one common status from every ally.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361496
+    m_Localized: Unsevered Thread
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361497
+    m_Localized: Creates a barrier on one ally; the first KO leaves them at 1 HP
+      and ends the effect.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361498
+    m_Localized: Recall of Breaths
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361499
+    m_Localized: Once per battle, revives every KO ally. A single revived ally returns
+      with more health.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361500
+    m_Localized: Loosened Knot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361501
+    m_Localized: Removes one control effect, advances an ally in the timeline and
+      grants Evasion.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361502
+    m_Localized: Returning Lasso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361503
+    m_Localized: Deals 1.10 ATK Physical damage and applies Bound for two rounds,
+      reduced against bosses.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361504
+    m_Localized: Concordant Steps
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361505
+    m_Localized: Raises party SPD and Evasion and cancels the first slow, immobilize
+      or delay on each ally.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361506
+    m_Localized: Open Way
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361507
+    m_Localized: Removes all controls and reorders remaining allied actions without
+      granting extra turns.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361508
+    m_Localized: Kaelo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361509
+    m_Localized: Tactical Attacker
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361510
+    m_Localized: Analyses enemies, creates openings and delivers precise single-target
+      bursts.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361511
+    m_Localized: Jonah
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361512
+    m_Localized: Temporary Support
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361513
+    m_Localized: Creates immediate advantages that always carry a tactical debt or
+      risk.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361514
+    m_Localized: Arua
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361515
+    m_Localized: Tank
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361516
+    m_Localized: Takes, redirects and controls incoming damage to create safe tactical
+      windows.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361517
+    m_Localized: Silar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361518
+    m_Localized: Healer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361519
+    m_Localized: Prevents collapse through healing, cleansing, barriers and revival.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361520
+    m_Localized: Tiria
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361521
+    m_Localized: Controller
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361522
+    m_Localized: Manipulates initiative and bonds, freeing allies from enemy control.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361523
+    m_Localized: Linen Bandage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361524
+    m_Localized: Restores 25% of one party member's maximum HP.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361525
+    m_Localized: Medicinal Poultice
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361526
+    m_Localized: Restores 50% of one party member's maximum HP.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361527
+    m_Localized: Three Villages Preparation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361528
+    m_Localized: Fully restores one party member's HP.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361529
+    m_Localized: Clear Infusion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361530
+    m_Localized: Removes one common status.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361531
+    m_Localized: Purified Salt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361532
+    m_Localized: Removes all common statuses.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361533
+    m_Localized: Waking Salts
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361534
+    m_Localized: Revives one KO party member at 25% HP.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361535
+    m_Localized: Preserved Breath
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361536
+    m_Localized: Revives one KO party member at 50% HP.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361537
+    m_Localized: Resonant Fragment
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361538
+    m_Localized: Restores 30 Energy.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361539
+    m_Localized: Vein Core
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361540
+    m_Localized: Restores 60 Energy.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361541
+    m_Localized: Bronze Powder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361542
+    m_Localized: Applies Vigor for three rounds.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361543
+    m_Localized: Still Water
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361544
+    m_Localized: Raises DEF by 20% for three rounds.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361545
+    m_Localized: Golden Sip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361546
+    m_Localized: Applies Focus for three rounds.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361547
+    m_Localized: Taut Cord
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361548
+    m_Localized: Applies Haste for three rounds.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361549
+    m_Localized: Memory Fragment
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361550
+    m_Localized: Raises one eligible party member by one level outside battle.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361551
+    m_Localized: Cristallo delle Saline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361552
+    m_Localized: Maximum HP +12%.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361553
+    m_Localized: Pietra di Paratia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361554
+    m_Localized: DEF +10%.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361555
+    m_Localized: Dente della Fossa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361556
+    m_Localized: ATK +10%.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361557
+    m_Localized: Filo d'Ambra
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361558
+    m_Localized: TEC +10%.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361559
+    m_Localized: Nodo Aperto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361560
+    m_Localized: Evasion +8.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361561
+    m_Localized: Occhio di Sale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361562
+    m_Localized: Accuracy +5 and critical chance +3%.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361563
+    m_Localized: Sigillo Spezzato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361564
+    m_Localized: Starts battle with 45 Energy.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361565
+    m_Localized: Anello delle Correnti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361566
+    m_Localized: Guard and Dodge generate 25% more Energy.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361567
+    m_Localized: Pietra Risonante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361568
+    m_Localized: The first Basic Attack generates 20 Energy instead of 10.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361569
+    m_Localized: Coppa Comune
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361570
+    m_Localized: Healing produced +15%.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361571
+    m_Localized: Ampolla d'Ambra
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361572
+    m_Localized: Healing received +20%.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361573
+    m_Localized: Filo Intatto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361574
+    m_Localized: Survives the first lethal hit each battle with 1 HP.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361575
+    m_Localized: Frammento Bianco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361576
+    m_Localized: Angelic damage received -15%.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361577
+    m_Localized: Scaglia dell'Abisso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361578
+    m_Localized: Demonic damage received -15%.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361579
+    m_Localized: Pietra Nuda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361580
+    m_Localized: Physical damage received -12%.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361581
+    m_Localized: Corda del Guidatore
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361582
+    m_Localized: Negates the first control effect each battle.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361583
+    m_Localized: Maschera Infranta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361584
+    m_Localized: Damage +12% against Marked, Exposed or Fractured targets.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17508795387904
+    m_Localized: Prototype Orientation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17508833136640
+    m_Localized: Check the two main test stations and verify that the cheat room
+      responds correctly.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17508833136641
+    m_Localized: Prototype Cheat Room
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17508833136642
+    m_Localized: Interact with the Shard Console.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17508833136643
+    m_Localized: Interact with the Weather Terminal.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17508833136644
+    m_Localized: Weather Trials
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17508833136645
+    m_Localized: Cycle through several world phases to test the day and weather presentation.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17508833136646
+    m_Localized: Weather Terminal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17508833136647
+    m_Localized: Use the Weather Terminal three times.
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

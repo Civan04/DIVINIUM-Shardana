@@ -1,0 +1,553 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: GameData_it
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: it
+  m_SharedData: {fileID: 11400000, guid: 06a1433e5c83362f5ae3ce52770543eb, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 650612736
+    m_Localized: Occhio dell'Abisso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 684167168
+    m_Localized: Rivela tipo, resistenze e intenzione, poi applica Marchio Abissale
+      per tre round. Il prossimo attacco di Kaelo non manca.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 684167169
+    m_Localized: Frattura Risonante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 684167170
+    m_Localized: Infligge 2,20 ATK Fisico. Su un bersaglio Marchiato consuma il Marchio,
+      ignora il 35% DEF e applica Frattura.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361472
+    m_Localized: Caccia nel Buio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361473
+    m_Localized: "Colpisce una volta con danno Fisico e una con danno Demoniaco.
+      I Marchiati subiscono il 15% di danni in pi\xF9 e conservano il Marchio."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361474
+    m_Localized: Il Mondo Non Suona
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361475
+    m_Localized: Un colpo infallibile da 5,00 ATK che ignora il 50% DEF. Su un Marchiato
+      infligge un critico e consuma il Marchio.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361476
+    m_Localized: Consiglio del Re Caduto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361477
+    m_Localized: Un altro alleato ottiene il 20% ATK e VEL per due round; la prossima
+      Tecnica costa 10 Energia in meno.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361478
+    m_Localized: Marea Contraria
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361479
+    m_Localized: Infligge 1,00 TEC Demoniaco a tutti i nemici, riduce ATK e VEL e
+      ritarda le azioni caricate.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361480
+    m_Localized: Dono del Naufrago
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361481
+    m_Localized: Un alleato ottiene 45 Energia e il 15% HP, ma diventa Esposto per
+      due round.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361482
+    m_Localized: Regno Sommerso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361483
+    m_Localized: Infligge danno Demoniaco a tutti i nemici, rimuove un buff da ciascuno
+      e potenzia il party.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361484
+    m_Localized: Rintocco Grave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361485
+    m_Localized: Infligge 0,70 ATK Fisico a tutti i nemici, li Provoca e riduce ATK
+      per un round.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361486
+    m_Localized: Guardia degli Argini
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361487
+    m_Localized: Il party subisce il 30% di danni in meno e ottiene resistenza agli
+      status per il round; le aree non infliggono critici.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361488
+    m_Localized: Peso Condiviso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361489
+    m_Localized: Trasferisce ad Arua il 75% dei danni diretti di un alleato per due
+      round e aumenta la DEF di Arua.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361490
+    m_Localized: Portatrice del Peso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361491
+    m_Localized: Devia su Arua tutti i danni diretti del party per il round, li dimezza
+      e le fa superare il primo colpo letale.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361492
+    m_Localized: Rammendo del Respiro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361493
+    m_Localized: Cura un alleato e applica Filo, che ripristina altra salute a fine
+      round.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361494
+    m_Localized: Acqua Condivisa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361495
+    m_Localized: Cura il party e rimuove uno status comune da ogni alleato.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361496
+    m_Localized: Filo Non Reciso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361497
+    m_Localized: Crea una barriera su un alleato; il primo KO lo lascia a 1 HP e
+      termina l'effetto.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361498
+    m_Localized: Richiamo dei Respiri
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361499
+    m_Localized: "Una volta per battaglia rianima tutti gli alleati KO. Se \xE8 uno
+      solo, ritorna con pi\xF9 salute."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361500
+    m_Localized: Nodo Sciolto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361501
+    m_Localized: Rimuove un controllo, anticipa un alleato nella timeline e gli concede
+      Schiva.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361502
+    m_Localized: Laccio di Ritorno
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361503
+    m_Localized: Infligge 1,10 ATK Fisico e applica Legato per due round, in forma
+      ridotta sui boss.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361504
+    m_Localized: Passi Concordi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361505
+    m_Localized: "Aumenta VEL e Schiva del party e annulla il primo rallentamento,
+      immobilit\xE0 o ritardo su ogni alleato."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361506
+    m_Localized: Via Aperta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361507
+    m_Localized: Rimuove tutti i controlli e riordina le azioni alleate rimanenti
+      senza concedere turni extra.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361508
+    m_Localized: Kaelo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361509
+    m_Localized: Attaccante tattico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361510
+    m_Localized: Analizza i nemici, crea aperture e conclude con danni precisi a
+      bersaglio singolo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361511
+    m_Localized: Jonah
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361512
+    m_Localized: Support temporaneo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361513
+    m_Localized: Crea vantaggi immediati che comportano sempre un debito o un rischio
+      tattico.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361514
+    m_Localized: Arua
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361515
+    m_Localized: Tank
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361516
+    m_Localized: Assorbe, redistribuisce e controlla il danno in arrivo per creare
+      finestre sicure.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361517
+    m_Localized: Silar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361518
+    m_Localized: Healer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361519
+    m_Localized: Previene il collasso con cure, rimozione degli status, barriere
+      e rianimazione.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361520
+    m_Localized: Tiria
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361521
+    m_Localized: Controller
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361522
+    m_Localized: Manipola iniziativa e legami, liberando gli alleati dal controllo
+      nemico.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361523
+    m_Localized: Fascia di lino
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361524
+    m_Localized: Ripristina il 25% degli HP massimi di un membro.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361525
+    m_Localized: Impacco medicinale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361526
+    m_Localized: Ripristina il 50% degli HP massimi di un membro.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361527
+    m_Localized: Preparato dei Tre Villaggi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361528
+    m_Localized: Ripristina completamente gli HP di un membro.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361529
+    m_Localized: Infuso Chiaro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361530
+    m_Localized: Rimuove uno status comune.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361531
+    m_Localized: Sale Purificato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361532
+    m_Localized: Rimuove tutti gli status comuni.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361533
+    m_Localized: Sali del Risveglio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361534
+    m_Localized: Rianima un membro KO al 25% HP.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361535
+    m_Localized: Respiro Conservato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361536
+    m_Localized: Rianima un membro KO al 50% HP.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361537
+    m_Localized: Frammento Risonante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361538
+    m_Localized: Ripristina 30 Energia.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361539
+    m_Localized: Nucleo delle Vene
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361540
+    m_Localized: Ripristina 60 Energia.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361541
+    m_Localized: Polvere di bronzo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361542
+    m_Localized: Applica Vigore per tre round.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361543
+    m_Localized: Acqua ferma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361544
+    m_Localized: Aumenta la DEF del 20% per tre round.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361545
+    m_Localized: Sorso Dorato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361546
+    m_Localized: Applica Concentrazione per tre round.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361547
+    m_Localized: Corda tesa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361548
+    m_Localized: "Applica Celerit\xE0 per tre round."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361549
+    m_Localized: Frammento di Memoria
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361550
+    m_Localized: Aumenta di un livello un membro idoneo fuori dalla battaglia.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361551
+    m_Localized: Cristallo delle Saline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361552
+    m_Localized: HP massimi +12%.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361553
+    m_Localized: Pietra di Paratia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361554
+    m_Localized: DEF +10%.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361555
+    m_Localized: Dente della Fossa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361556
+    m_Localized: ATK +10%.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361557
+    m_Localized: Filo d'Ambra
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361558
+    m_Localized: TEC +10%.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361559
+    m_Localized: Nodo Aperto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361560
+    m_Localized: Schiva +8.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361561
+    m_Localized: Occhio di Sale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361562
+    m_Localized: "Precisione +5 e probabilit\xE0 di critico +3%."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361563
+    m_Localized: Sigillo Spezzato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361564
+    m_Localized: Inizia la battaglia con 45 Energia.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361565
+    m_Localized: Anello delle Correnti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361566
+    m_Localized: "Difendi e Schiva generano il 25% di Energia in pi\xF9."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361567
+    m_Localized: Pietra Risonante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361568
+    m_Localized: Il primo Attacco base genera 20 Energia invece di 10.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361569
+    m_Localized: Coppa Comune
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361570
+    m_Localized: Cure prodotte +15%.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361571
+    m_Localized: Ampolla d'Ambra
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361572
+    m_Localized: Cure ricevute +20%.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361573
+    m_Localized: Filo Intatto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361574
+    m_Localized: Sopravvive al primo colpo letale di ogni battaglia con 1 HP.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361575
+    m_Localized: Frammento Bianco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361576
+    m_Localized: Danni Angelici ricevuti -15%.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361577
+    m_Localized: Scaglia dell'Abisso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361578
+    m_Localized: Danni Demoniaci ricevuti -15%.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361579
+    m_Localized: Pietra Nuda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361580
+    m_Localized: Danni Fisici ricevuti -12%.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361581
+    m_Localized: Corda del Guidatore
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361582
+    m_Localized: Annulla il primo controllo di ogni battaglia.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361583
+    m_Localized: Maschera Infranta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688361584
+    m_Localized: Danni +12% contro bersagli Marchiati, Esposti o Fratturati.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17508795387904
+    m_Localized: Orientamento prototipo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17508833136640
+    m_Localized: Controlla le due postazioni di prova principali e verifica che la
+      cheat room risponda correttamente.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17508833136641
+    m_Localized: Stanza prototipo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17508833136642
+    m_Localized: Interagisci con la Console del frammento.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17508833136643
+    m_Localized: Interagisci con il Terminale meteorologico.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17508833136644
+    m_Localized: Prove meteorologiche
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17508833136645
+    m_Localized: Scorri diverse fasi del mondo per provare la presentazione del giorno
+      e del meteo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17508833136646
+    m_Localized: Terminale meteorologico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17508833136647
+    m_Localized: Usa il Terminale meteorologico tre volte.
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

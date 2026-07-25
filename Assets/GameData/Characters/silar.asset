@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f52d3d0a3e180f0d822e98e85f86af5, type: 3}
+  m_Name: silar
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Combat.CharacterDefinition
+  characterId: silar
+  displayName:
+    tableName: GameData
+    entryKey: character.silar.name
+    englishFallback: Silar
+    italianFallback: Silar
+  roleName:
+    tableName: GameData
+    entryKey: character.silar.role
+    englishFallback: Healer
+    italianFallback: Healer
+  description:
+    tableName: GameData
+    entryKey: character.silar.description
+    englishFallback: Prevents collapse through healing, cleansing, barriers and revival.
+    italianFallback: Previene il collasso con cure, rimozione degli status, barriere
+      e rianimazione.
+  role: 3
+  nature: 0
+  basicAttackType: 1
+  baseCriticalChance: 0.05
+  minimumJoinLevel: 11
+  levelOneStats:
+    maxHealth: 120
+    attack: 12
+    defense: 20
+    technique: 29
+    speed: 15
+    accuracy: 102
+    evasion: 5
+  levelThirtyStats:
+    maxHealth: 375
+    attack: 37
+    defense: 72
+    technique: 100
+    speed: 47
+    accuracy: 106
+    evasion: 9
+  techniques:
+  - {fileID: 11400000, guid: ff472128e70a29eb1baf0dea1a183874, type: 2}
+  - {fileID: 11400000, guid: c50e8fbc262d11ec58ea6f1e0b20e085, type: 2}
+  - {fileID: 11400000, guid: c1ebef36ae577d60ba42b88f6b31c777, type: 2}
+  - {fileID: 11400000, guid: 01f18bfb3dc5db187a15552742d087ac, type: 2}
+  portrait: {fileID: 0}

@@ -1,0 +1,632 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: UI_GameMenu Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: UI_GameMenu
+  m_TableCollectionNameGuidString: 35f18838116936928ab07f087cac5d05
+  m_Entries:
+  - m_Id: 461869056
+    m_Key: menu.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 482840576
+    m_Key: tab.map
+    m_Metadata:
+      m_Items: []
+  - m_Id: 487034880
+    m_Key: tab.missions
+    m_Metadata:
+      m_Items: []
+  - m_Id: 487034881
+    m_Key: tab.inventory
+    m_Metadata:
+      m_Items: []
+  - m_Id: 487034882
+    m_Key: tab.party
+    m_Metadata:
+      m_Items: []
+  - m_Id: 487034883
+    m_Key: map.area
+    m_Metadata:
+      m_Items: []
+  - m_Id: 487034884
+    m_Key: map.explored
+    m_Metadata:
+      m_Items: []
+  - m_Id: 487034885
+    m_Key: map.known_locations
+    m_Metadata:
+      m_Items: []
+  - m_Id: 487034886
+    m_Key: map.zoom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 487034887
+    m_Key: marker.category.landmark
+    m_Metadata:
+      m_Items: []
+  - m_Id: 487034888
+    m_Key: marker.category.service
+    m_Metadata:
+      m_Items: []
+  - m_Id: 487034889
+    m_Key: marker.category.quest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 487034890
+    m_Key: marker.category.fast_travel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 487034891
+    m_Key: area.gameplay_cheat_room.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 487034892
+    m_Key: area.gameplay_cheat_room.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 487034893
+    m_Key: marker.central_hall.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 487034894
+    m_Key: marker.central_hall.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 487034895
+    m_Key: marker.shard_console.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 487034896
+    m_Key: marker.shard_console.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 487034897
+    m_Key: marker.weather_terminal.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 487034898
+    m_Key: marker.weather_terminal.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9185194905600
+    m_Key: missions.section.tracked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9185199099904
+    m_Key: missions.section.assigned
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9185199099905
+    m_Key: missions.section.completed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9185199099906
+    m_Key: missions.empty_selection
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9185199099907
+    m_Key: missions.progress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9185199099908
+    m_Key: missions.objectives
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9185199099909
+    m_Key: missions.rewards
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9185199099910
+    m_Key: missions.tracked_badge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9185199099911
+    m_Key: missions.track
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9185199099912
+    m_Key: missions.untrack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9185203294208
+    m_Key: missions.category.main
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9185203294209
+    m_Key: missions.category.secondary
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9185203294210
+    m_Key: missions.category.mission
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9185203294211
+    m_Key: missions.state.tracked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9185203294212
+    m_Key: missions.state.active
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9185203294213
+    m_Key: missions.state.completed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9185203294214
+    m_Key: missions.state.failed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9185203294215
+    m_Key: missions.level
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9185203294216
+    m_Key: missions.rewards.none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9185203294217
+    m_Key: missions.rewards.experience
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9185203294218
+    m_Key: missions.rewards.level_experience
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9185203294219
+    m_Key: missions.rewards.bronze
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629190672384
+    m_Key: inventory.items
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392640
+    m_Key: inventory.bronze
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392641
+    m_Key: inventory.empty_selection
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392642
+    m_Key: inventory.quantity
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392643
+    m_Key: inventory.usage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392644
+    m_Key: inventory.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392645
+    m_Key: inventory.price
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392646
+    m_Key: inventory.target
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392647
+    m_Key: inventory.use
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392648
+    m_Key: inventory.filter.all
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392649
+    m_Key: inventory.filter.consumables
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392650
+    m_Key: inventory.filter.talismans
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392651
+    m_Key: inventory.filter.key_items
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392652
+    m_Key: inventory.filter.all_uses
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392653
+    m_Key: inventory.filter.exploration
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392654
+    m_Key: inventory.filter.combat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392655
+    m_Key: inventory.sort.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392656
+    m_Key: inventory.sort.category
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392657
+    m_Key: inventory.sort.quantity
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392658
+    m_Key: inventory.category.consumable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392659
+    m_Key: inventory.category.talisman
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392660
+    m_Key: inventory.category.key_item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392661
+    m_Key: inventory.rarity.common
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392662
+    m_Key: inventory.rarity.rare
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392663
+    m_Key: inventory.rarity.unique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392664
+    m_Key: inventory.usage.equip_outside
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392665
+    m_Key: inventory.usage.not_consumable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392666
+    m_Key: inventory.usage.both
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392667
+    m_Key: inventory.usage.exploration
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392668
+    m_Key: inventory.usage.combat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392669
+    m_Key: inventory.usage.none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392670
+    m_Key: inventory.not_purchasable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392671
+    m_Key: inventory.equipped_badge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392672
+    m_Key: inventory.equipped_by
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392673
+    m_Key: inventory.equip_from_party
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392674
+    m_Key: inventory.target.all_party
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392675
+    m_Key: inventory.target.party
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392676
+    m_Key: inventory.level_short
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392677
+    m_Key: inventory.used_on
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392678
+    m_Key: inventory.combat_only
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392679
+    m_Key: inventory.effect.heal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392680
+    m_Key: inventory.effect.maximum_hp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392681
+    m_Key: inventory.effect.remove_one_status
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392682
+    m_Key: inventory.effect.remove_all_statuses
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392683
+    m_Key: inventory.effect.revive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392684
+    m_Key: inventory.effect.energy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392685
+    m_Key: inventory.effect.rounds
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392686
+    m_Key: inventory.effect.level
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392687
+    m_Key: inventory.ready_to_use
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392688
+    m_Key: inventory.item_unavailable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392689
+    m_Key: inventory.target_full_health
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392690
+    m_Key: inventory.target_defeated
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392691
+    m_Key: inventory.maximum_level
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392692
+    m_Key: inventory.restricted_target
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392693
+    m_Key: inventory.effect_not_available
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365629249392694
+    m_Key: inventory.invalid_target
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545253371904
+    m_Key: party.active_party
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732032
+    m_Key: party.roster
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732033
+    m_Key: party.members
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732034
+    m_Key: party.empty_slot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732035
+    m_Key: party.empty_selection
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732036
+    m_Key: party.level
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732037
+    m_Key: party.level_short
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732038
+    m_Key: party.health
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732039
+    m_Key: party.experience
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732040
+    m_Key: party.maximum_level
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732041
+    m_Key: party.stats
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732042
+    m_Key: party.techniques
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732043
+    m_Key: party.no_techniques
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732044
+    m_Key: party.technique.ready
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732045
+    m_Key: party.technique.unlocks
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732046
+    m_Key: party.energy_short
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732047
+    m_Key: party.talisman
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732048
+    m_Key: party.talisman.none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732049
+    m_Key: party.talisman.empty_help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732050
+    m_Key: party.talisman.equipped
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732051
+    m_Key: party.talisman.removed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732052
+    m_Key: party.talisman.unavailable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732053
+    m_Key: party.status.active
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732054
+    m_Key: party.status.reserve
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732055
+    m_Key: party.active_slot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732056
+    m_Key: party.reserve_member
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732057
+    m_Key: party.action.active
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732058
+    m_Key: party.action.add
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732059
+    m_Key: party.action.replace
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732060
+    m_Key: party.action.select_slot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732061
+    m_Key: party.action.assigned_feedback
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732062
+    m_Key: party.action.failed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732063
+    m_Key: party.stat.hp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732064
+    m_Key: party.stat.attack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732065
+    m_Key: party.stat.defense
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732066
+    m_Key: party.stat.technique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732067
+    m_Key: party.stat.speed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732068
+    m_Key: party.stat.accuracy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545282732069
+    m_Key: party.stat.evasion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545286926336
+    m_Key: party.role.tactical_attacker
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545286926337
+    m_Key: party.role.support
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545286926338
+    m_Key: party.role.tank
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545286926339
+    m_Key: party.role.healer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545286926340
+    m_Key: party.role.controller
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545286926341
+    m_Key: party.nature.biological
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545286926342
+    m_Key: party.nature.construct
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545286926343
+    m_Key: party.nature.divine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545286926344
+    m_Key: party.nature.manifestation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545286926345
+    m_Key: party.damage.neutral
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545286926346
+    m_Key: party.damage.physical
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545286926347
+    m_Key: party.damage.angelic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374545286926348
+    m_Key: party.damage.demonic
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 5254403900215132160
+  references:
+    version: 2
+    RefIds:
+    - rid: 5254403900215132160
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1784909232894

@@ -1,0 +1,56 @@
+using DiviniumShardana.GameData;
+using UnityEngine;
+
+namespace DiviniumShardana.Combat
+{
+    [CreateAssetMenu(menuName = "DIVINIUM/Combat/Status Definition", fileName = "Status")]
+    public sealed class StatusDefinition : ScriptableObject
+    {
+        [SerializeField] private string statusId;
+        [SerializeField] private LocalizedGameText displayName = new LocalizedGameText();
+        [SerializeField] private LocalizedGameText description = new LocalizedGameText();
+        [SerializeField] private StatusCategory category;
+        [SerializeField, Min(0)] private int defaultDurationRounds;
+        [SerializeField] private StatusStackPolicy stackPolicy = StatusStackPolicy.RefreshAndKeepStrongest;
+        [SerializeField] private StatusDispelGroup dispelGroup;
+        [SerializeField] private string bossConversionStatusId;
+        [SerializeField] private Sprite icon;
+
+        public string StatusId => statusId;
+        public LocalizedGameText DisplayName => displayName;
+        public LocalizedGameText Description => description;
+        public StatusCategory Category => category;
+        public int DefaultDurationRounds => defaultDurationRounds;
+        public StatusStackPolicy StackPolicy => stackPolicy;
+        public StatusDispelGroup DispelGroup => dispelGroup;
+        public string BossConversionStatusId => bossConversionStatusId;
+        public Sprite Icon => icon;
+
+        public void Configure(
+            string configuredId,
+            string englishName,
+            string italianName,
+            string englishDescription,
+            string italianDescription,
+            StatusCategory configuredCategory,
+            int configuredDuration,
+            StatusDispelGroup configuredDispelGroup,
+            string configuredBossConversion = "")
+        {
+            statusId = configuredId;
+            displayName.Configure("status." + configuredId + ".name", englishName, italianName);
+            description.Configure("status." + configuredId + ".description", englishDescription, italianDescription);
+            category = configuredCategory;
+            defaultDurationRounds = Mathf.Max(0, configuredDuration);
+            stackPolicy = StatusStackPolicy.RefreshAndKeepStrongest;
+            dispelGroup = configuredDispelGroup;
+            bossConversionStatusId = configuredBossConversion;
+        }
+
+        private void OnValidate()
+        {
+            statusId = statusId?.Trim();
+            defaultDurationRounds = Mathf.Max(0, defaultDurationRounds);
+        }
+    }
+}

@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e14262c35652c13ea9c979b5937f6300, type: 3}
+  m_Name: CharacterCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Combat.CharacterCatalog
+  characters:
+  - {fileID: 11400000, guid: ae866b889d71141858bd7dfcd2c6e550, type: 2}
+  - {fileID: 11400000, guid: a75fd4f6dcf3269069d28bf0ac3216bb, type: 2}
+  - {fileID: 11400000, guid: a46cb97e857da5287849303c0c4448a4, type: 2}
+  - {fileID: 11400000, guid: bfad58d70937a1ff585b31c60426c3ae, type: 2}
+  - {fileID: 11400000, guid: 8e05779b3eb86f822b34acbaa8deaaeb, type: 2}

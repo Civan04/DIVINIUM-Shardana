@@ -7,7 +7,9 @@ namespace DiviniumShardana.SaveSystem
     [Serializable]
     public sealed class GameSaveData
     {
-        public int schemaVersion = 1;
+        public const int CurrentSchemaVersion = 2;
+
+        public int schemaVersion = CurrentSchemaVersion;
         public int slotIndex;
         public string saveId;
         public long createdAtUtcTicks;
@@ -17,17 +19,17 @@ namespace DiviniumShardana.SaveSystem
         public int progressPercent;
         public double playtimeSeconds;
         public PlayerSaveData player = new PlayerSaveData();
+        public PartySaveData party = new PartySaveData();
         public List<QuestSaveData> quests = new List<QuestSaveData>();
+        public string trackedQuestId;
         public List<InventoryItemSaveData> inventory = new List<InventoryItemSaveData>();
+        public int bronze;
         public List<string> unlockedFlags = new List<string>();
         public List<SaveKeyValue> customData = new List<SaveKeyValue>();
 
         public void EnsureDefaults()
         {
-            if (schemaVersion <= 0)
-            {
-                schemaVersion = 1;
-            }
+            int loadedSchemaVersion = schemaVersion <= 0 ? 1 : schemaVersion;
 
             if (string.IsNullOrEmpty(saveId))
             {
@@ -47,6 +49,11 @@ namespace DiviniumShardana.SaveSystem
             if (player == null)
             {
                 player = new PlayerSaveData();
+            }
+
+            if (party == null)
+            {
+                party = new PartySaveData();
             }
 
             if (quests == null)
@@ -71,6 +78,42 @@ namespace DiviniumShardana.SaveSystem
 
             progressPercent = Mathf.Clamp(progressPercent, 0, 100);
             playtimeSeconds = Math.Max(0d, playtimeSeconds);
+            bronze = Mathf.Max(0, bronze);
+
+            if (loadedSchemaVersion < 2)
+            {
+                MigrateLegacyPlayerToParty();
+            }
+
+            party.EnsureDefaults();
+            trackedQuestId ??= string.Empty;
+            schemaVersion = CurrentSchemaVersion;
+        }
+
+        private void MigrateLegacyPlayerToParty()
+        {
+            party.members ??= new List<PartyMemberSaveData>();
+            party.activeCharacterIds ??= new List<string>();
+            if (party.members.Count > 0 || player == null)
+            {
+                return;
+            }
+
+            string characterId = string.IsNullOrWhiteSpace(player.playerId) ||
+                string.Equals(player.playerId, "player", StringComparison.OrdinalIgnoreCase)
+                ? "kaelo"
+                : player.playerId.Trim().ToLowerInvariant();
+            party.members.Add(new PartyMemberSaveData
+            {
+                characterId = characterId,
+                level = Mathf.Max(1, player.level),
+                experience = Mathf.Max(0, player.experience),
+                currentHealth = Mathf.Clamp(player.currentHealth, 0, Mathf.Max(1, player.maxHealth)),
+                isAvailable = true,
+                activeSlotIndex = 0,
+                equippedTalismanId = string.Empty
+            });
+            party.activeCharacterIds.Add(characterId);
         }
 
         public GameSaveMetadata ToMetadata()
@@ -90,6 +133,75 @@ namespace DiviniumShardana.SaveSystem
                 schemaVersion = schemaVersion
             };
         }
+    }
+
+    [Serializable]
+    public sealed class PartySaveData
+    {
+        public List<PartyMemberSaveData> members = new List<PartyMemberSaveData>();
+        public List<string> activeCharacterIds = new List<string>();
+
+        public void EnsureDefaults()
+        {
+            members ??= new List<PartyMemberSaveData>();
+            activeCharacterIds ??= new List<string>();
+
+            var knownMembers = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            for (int i = members.Count - 1; i >= 0; i--)
+            {
+                PartyMemberSaveData member = members[i];
+                if (member == null || string.IsNullOrWhiteSpace(member.characterId) ||
+                    !knownMembers.Add(member.characterId))
+                {
+                    members.RemoveAt(i);
+                    continue;
+                }
+
+                member.characterId = member.characterId.Trim().ToLowerInvariant();
+                member.level = Mathf.Clamp(member.level, 1, 30);
+                member.experience = Mathf.Max(0, member.experience);
+                member.currentHealth = Mathf.Max(0, member.currentHealth);
+                member.activeSlotIndex = Mathf.Clamp(member.activeSlotIndex, -1, 3);
+                member.equippedTalismanId ??= string.Empty;
+            }
+
+            var activeIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            for (int i = activeCharacterIds.Count - 1; i >= 0; i--)
+            {
+                string characterId = activeCharacterIds[i]?.Trim().ToLowerInvariant();
+                if (string.IsNullOrEmpty(characterId) || !knownMembers.Contains(characterId) ||
+                    !activeIds.Add(characterId))
+                {
+                    activeCharacterIds.RemoveAt(i);
+                    continue;
+                }
+                activeCharacterIds[i] = characterId;
+            }
+
+            if (activeCharacterIds.Count > 4)
+            {
+                activeCharacterIds.RemoveRange(4, activeCharacterIds.Count - 4);
+            }
+
+            for (int i = 0; i < members.Count; i++)
+            {
+                PartyMemberSaveData member = members[i];
+                member.activeSlotIndex = activeCharacterIds.FindIndex(id =>
+                    string.Equals(id, member.characterId, StringComparison.OrdinalIgnoreCase));
+            }
+        }
+    }
+
+    [Serializable]
+    public sealed class PartyMemberSaveData
+    {
+        public string characterId;
+        public int level = 1;
+        public int experience;
+        public int currentHealth = 1;
+        public bool isAvailable = true;
+        public int activeSlotIndex = -1;
+        public string equippedTalismanId;
     }
 
     [Serializable]

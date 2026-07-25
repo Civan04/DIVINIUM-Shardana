@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f52d3d0a3e180f0d822e98e85f86af5, type: 3}
+  m_Name: kaelo
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Combat.CharacterDefinition
+  characterId: kaelo
+  displayName:
+    tableName: GameData
+    entryKey: character.kaelo.name
+    englishFallback: Kaelo
+    italianFallback: Kaelo
+  roleName:
+    tableName: GameData
+    entryKey: character.kaelo.role
+    englishFallback: Tactical Attacker
+    italianFallback: Attaccante tattico
+  description:
+    tableName: GameData
+    entryKey: character.kaelo.description
+    englishFallback: Analyses enemies, creates openings and delivers precise single-target
+      bursts.
+    italianFallback: Analizza i nemici, crea aperture e conclude con danni precisi
+      a bersaglio singolo.
+  role: 0
+  nature: 0
+  basicAttackType: 1
+  baseCriticalChance: 0.08
+  minimumJoinLevel: 1
+  levelOneStats:
+    maxHealth: 118
+    attack: 26
+    defense: 15
+    technique: 20
+    speed: 24
+    accuracy: 105
+    evasion: 10
+  levelThirtyStats:
+    maxHealth: 394
+    attack: 91
+    defense: 53
+    technique: 68
+    speed: 75
+    accuracy: 110
+    evasion: 18
+  techniques:
+  - {fileID: 11400000, guid: 1bbfdc9445bd4fe21b1c3f20981f3212, type: 2}
+  - {fileID: 11400000, guid: ad40fc787a8d0d641a9e6c29e309ab20, type: 2}
+  - {fileID: 11400000, guid: 1c11595c24ec52778951d198b79c9277, type: 2}
+  - {fileID: 11400000, guid: 776b1371d979e90dcb0dd441373b4c36, type: 2}
+  portrait: {fileID: 0}

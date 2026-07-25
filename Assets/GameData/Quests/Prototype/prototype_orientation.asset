@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5268d6f1ebba1b5a8834c671cde735e, type: 3}
+  m_Name: prototype_orientation
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Quests.QuestDefinition
+  questId: prototype_orientation
+  category: 0
+  displayName:
+    tableName: GameData
+    entryKey: quest.prototype_orientation.name
+    englishFallback: Prototype Orientation
+    italianFallback: Orientamento prototipo
+  description:
+    tableName: GameData
+    entryKey: quest.prototype_orientation.description
+    englishFallback: Check the two main test stations and verify that the cheat room
+      responds correctly.
+    italianFallback: Controlla le due postazioni di prova principali e verifica che
+      la cheat room risponda correttamente.
+  locationName:
+    tableName: GameData
+    entryKey: quest.prototype_orientation.location
+    englishFallback: Prototype Cheat Room
+    italianFallback: Stanza prototipo
+  expectedLevel: 1
+  autoCompleteWhenObjectivesComplete: 1
+  objectives:
+  - objectiveId: prototype_orientation_shard_console
+    description:
+      tableName: GameData
+      entryKey: quest.objective.prototype_orientation_shard_console.description
+      englishFallback: Interact with the Shard Console.
+      italianFallback: Interagisci con la Console del frammento.
+    requiredAmount: 1
+    mapMarkerId: shard_console
+  - objectiveId: prototype_orientation_weather_terminal
+    description:
+      tableName: GameData
+      entryKey: quest.objective.prototype_orientation_weather_terminal.description
+      englishFallback: Interact with the Weather Terminal.
+      italianFallback: Interagisci con il Terminale meteorologico.
+    requiredAmount: 1
+    mapMarkerId: weather_terminal
+  rewards:
+    fixedExperience: 80
+    expectedLevelExperienceFraction: 0
+    bronze: 100
+    items:
+    - itemId: linen_bandage
+      quantity: 2
