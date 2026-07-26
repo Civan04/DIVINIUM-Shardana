@@ -1,0 +1,2725 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Text;
+using DiviniumShardana.Audio;
+using DiviniumShardana.Dialogue;
+using DiviniumShardana.Gameplay;
+using DiviniumShardana.Inventory;
+using DiviniumShardana.Party;
+using DiviniumShardana.SaveSystem;
+using DiviniumShardana.UI;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.UI;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
+using UnityEngine.UI;
+
+namespace DiviniumShardana.Combat
+{
+    [DefaultExecutionOrder(-8)]
+    [DisallowMultipleComponent]
+    public sealed class CombatController : MonoBehaviour
+    {
+        private const string LocalizationTable = "UI_Combat";
+        private const int MaximumLogLines = 80;
+
+        private enum SelectionMode
+        {
+            None,
+            Commands,
+            Techniques,
+            Items,
+            Targets,
+            Preview,
+            Resolving,
+            Result
+        }
+
+        private static CombatController instance;
+        private static readonly Color PartyAccent =
+            new Color(0.04f, 0.66f, 0.68f, 1f);
+        private static readonly Color EnemyAccent =
+            new Color(0.76f, 0.53f, 0.16f, 1f);
+
+        [Header("Scene-Driven UI")]
+        [SerializeField] private CombatView sceneView;
+
+        [Header("Gameplay References")]
+        [SerializeField] private CombatBalanceProfile balanceProfile;
+        [SerializeField] private CombatContentCatalog contentCatalog;
+        [SerializeField] private PartyRosterComponent party;
+        [SerializeField] private InventorySaveComponent inventory;
+
+        [Header("Presentation")]
+        [SerializeField, Min(0f)] private float actionPresentationDelay = 0.42f;
+
+        private readonly List<CombatOptionButtonView> optionViews =
+            new List<CombatOptionButtonView>();
+        private readonly List<CombatantCardView> combatantCards =
+            new List<CombatantCardView>();
+        private readonly List<CombatTimelineItemView> timelineItems =
+            new List<CombatTimelineItemView>();
+        private readonly List<string> logLines = new List<string>();
+
+        private CombatSession session;
+        private EncounterDefinition activeEncounter;
+        private GameObject encounterSource;
+        private SelectionMode selectionMode;
+        private CombatCommandType pendingCommand;
+        private TechniqueDefinition pendingTechnique;
+        private ConsumableItemDefinition pendingItem;
+        private Coroutine resolutionCoroutine;
+        private bool outcomeCommitted;
+        private int resolvedTimelineCount;
+        private int lastUiScreenWidth = -1;
+        private int lastUiScreenHeight = -1;
+        private int handledBackInputFrame = -1;
+
+        public static bool IsCombatActive =>
+            instance != null &&
+            instance.session != null &&
+            instance.session.Phase != CombatPhase.Inactive;
+
+        public static bool CanStartFromInteraction =>
+            instance != null &&
+            instance.enabled &&
+            !IsCombatActive &&
+            !GameplayTimeCoordinator.IsPaused &&
+            !DialogueController.IsDialogueActive &&
+            !GameMenuController.IsAnyOpen &&
+            !CheatConsole.IsOpen &&
+            !LoadingScreen.IsLoading;
+
+        public CombatSession Session => session;
+        public CombatContentCatalog ContentCatalog => contentCatalog;
+        public CombatView View => sceneView;
+        public string CurrentSelectionMode => selectionMode.ToString();
+        public float ActionPresentationDelay
+        {
+            get => actionPresentationDelay;
+            set => actionPresentationDelay = Mathf.Max(0f, value);
+        }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetState()
+        {
+            instance = null;
+        }
+
+        public static bool TryStartEncounter(
+            EncounterDefinition encounter,
+            GameObject source = null)
+        {
+            if (instance == null)
+            {
+                instance = FindFirstObjectByType<CombatController>(
+                    FindObjectsInactive.Include);
+            }
+            return instance != null && instance.StartEncounter(encounter, source);
+        }
+
+        public static bool TryStartEncounter(
+            string encounterId,
+            GameObject source = null)
+        {
+            if (instance == null)
+            {
+                instance = FindFirstObjectByType<CombatController>(
+                    FindObjectsInactive.Include);
+            }
+            EncounterDefinition encounter =
+                instance?.contentCatalog?.FindEncounter(encounterId);
+            return encounter != null &&
+                instance.StartEncounter(encounter, source);
+        }
+
+        public static bool TryHandleBackInput()
+        {
+            if (!IsCombatActive)
+            {
+                return false;
+            }
+            if (instance.handledBackInputFrame == Time.frameCount)
+            {
+                return true;
+            }
+            instance.handledBackInputFrame = Time.frameCount;
+            instance.HandleBackInput();
+            return true;
+        }
+
+        public void Configure(
+            CombatView configuredView,
+            CombatBalanceProfile configuredBalance,
+            CombatContentCatalog configuredContent = null,
+            PartyRosterComponent configuredParty = null,
+            InventorySaveComponent configuredInventory = null)
+        {
+            sceneView = configuredView;
+            balanceProfile = configuredBalance;
+            contentCatalog = configuredContent;
+            party = configuredParty;
+            inventory = configuredInventory;
+        }
+
+        private void Awake()
+        {
+            if (instance != null && instance != this)
+            {
+                Debug.LogError(
+                    "Gameplay contains more than one CombatController.",
+                    this);
+                enabled = false;
+                return;
+            }
+
+            instance = this;
+            sceneView ??= GetComponentInChildren<CombatView>(true);
+            party ??= FindFirstObjectByType<PartyRosterComponent>(
+                FindObjectsInactive.Include);
+            inventory ??= FindFirstObjectByType<InventorySaveComponent>(
+                FindObjectsInactive.Include);
+            EnsureEventSystem();
+
+            if (sceneView == null || !sceneView.HasCoreReferences)
+            {
+                Debug.LogError(
+                    "CombatController requires a fully configured CombatView.",
+                    this);
+                enabled = false;
+                return;
+            }
+            if (balanceProfile == null ||
+                contentCatalog == null ||
+                party == null ||
+                inventory == null)
+            {
+                Debug.LogError(
+                    "CombatController requires balance, content, Party and Inventory references.",
+                    this);
+                enabled = false;
+                return;
+            }
+
+            BindInterface();
+            sceneView.combatantCardTemplate.gameObject.SetActive(false);
+            sceneView.optionTemplate.gameObject.SetActive(false);
+            sceneView.timelineItemTemplate.gameObject.SetActive(false);
+            sceneView.SetVisibleImmediate(false);
+        }
+
+        private void OnEnable()
+        {
+            LocalizationSettings.SelectedLocaleChanged += HandleLocaleChanged;
+        }
+
+        private void OnDisable()
+        {
+            LocalizationSettings.SelectedLocaleChanged -= HandleLocaleChanged;
+            if (session != null)
+            {
+                CloseCombat(false);
+            }
+            CursorStateCoordinator.Release(this);
+        }
+
+        private void OnDestroy()
+        {
+            CursorStateCoordinator.Release(this);
+            if (instance == this)
+            {
+                instance = null;
+            }
+        }
+
+        private void Update()
+        {
+            if (session == null)
+            {
+                return;
+            }
+
+            if (lastUiScreenWidth != Screen.width ||
+                lastUiScreenHeight != Screen.height)
+            {
+                RefreshResponsiveOptionLayout();
+            }
+
+            bool keyboardBack = Keyboard.current != null &&
+                Keyboard.current.escapeKey.wasPressedThisFrame;
+            bool controllerBack = Gamepad.current != null &&
+                Gamepad.current.buttonEast.wasPressedThisFrame;
+            if (keyboardBack || controllerBack)
+            {
+                TryHandleBackInput();
+            }
+        }
+
+        public bool StartEncounter(
+            EncounterDefinition encounter,
+            GameObject source = null)
+        {
+            if (!CanStartFromInteraction || encounter == null)
+            {
+                UIAudioService.Play(UISound.Error);
+                return false;
+            }
+            if (!encounter.IsValid(out string encounterError))
+            {
+                Debug.LogError(
+                    "Cannot start combat encounter: " + encounterError,
+                    encounter);
+                UIAudioService.Play(UISound.Error);
+                return false;
+            }
+
+            List<CombatantState> partyCombatants = BuildPartyCombatants();
+            List<CombatantState> enemyCombatants = BuildEnemyCombatants(encounter);
+            if (partyCombatants.Count == 0 ||
+                enemyCombatants.Count == 0 ||
+                !HasConsciousCombatant(partyCombatants))
+            {
+                Debug.LogError(
+                    "Combat requires at least one conscious active party member and one enemy.",
+                    this);
+                UIAudioService.Play(UISound.Error);
+                return false;
+            }
+
+            session = new CombatSession(
+                balanceProfile,
+                encounter.DeterministicSeed,
+                contentCatalog);
+            session.Start(encounter, partyCombatants, enemyCombatants);
+            activeEncounter = encounter;
+            encounterSource = source;
+            selectionMode = SelectionMode.None;
+            outcomeCommitted = false;
+            resolvedTimelineCount = 0;
+            logLines.Clear();
+
+            GameplayTimeCoordinator.Pause(this);
+            CursorStateCoordinator.RequestVisible(this);
+            sceneView.SetVisibleImmediate(true);
+            sceneView.resultRoot.SetActive(false);
+            sceneView.selectionRoot.SetActive(true);
+            Canvas.ForceUpdateCanvases();
+            RefreshResponsiveOptionLayout();
+            AddLog(Localize(
+                "log.encounter_started",
+                "Combat begins: {0}.",
+                "Inizia il combattimento: {0}.",
+                encounter.DisplayName.Resolve()));
+            RefreshStaticText();
+            RefreshAllState();
+            ShowCommands();
+            Canvas.ForceUpdateCanvases();
+            sceneView.presentationPlayer.PrepareForEncounter(
+                combatantCards,
+                actionPresentationDelay <= 0.02f);
+            UIAudioService.Play(UISound.Submit);
+            return true;
+        }
+
+        public void ConfirmRound()
+        {
+            if (session == null ||
+                selectionMode != SelectionMode.Preview ||
+                session.Phase != CombatPhase.RoundPreview ||
+                resolutionCoroutine != null)
+            {
+                return;
+            }
+
+            resolutionCoroutine = StartCoroutine(ResolveRoundRoutine());
+        }
+
+        public void UndoLastAction()
+        {
+            if (session == null ||
+                selectionMode == SelectionMode.Resolving ||
+                selectionMode == SelectionMode.Result)
+            {
+                return;
+            }
+
+            if (session.Phase == CombatPhase.RoundPreview)
+            {
+                session.ReturnToSelection();
+            }
+            if (!session.UndoLastPlayerAction())
+            {
+                SetWarning(Localize(
+                    "warning.nothing_to_undo",
+                    "There is no planned action to undo.",
+                    "Non ci sono azioni pianificate da annullare."));
+                UIAudioService.Play(UISound.Error);
+                return;
+            }
+
+            UIAudioService.Play(UISound.Back);
+            resolvedTimelineCount = 0;
+            RefreshAllState();
+            ShowCommands();
+        }
+
+        public void ContinueAfterResult()
+        {
+            if (selectionMode == SelectionMode.Result)
+            {
+                CloseCombat(true);
+            }
+        }
+
+        private void BindInterface()
+        {
+            sceneView.confirmButton.onClick.AddListener(ConfirmRound);
+            sceneView.undoButton.onClick.AddListener(UndoLastAction);
+            sceneView.backButton.onClick.AddListener(HandleBackInput);
+            sceneView.resultContinueButton.onClick.AddListener(
+                ContinueAfterResult);
+        }
+
+        private List<CombatantState> BuildPartyCombatants()
+        {
+            var combatants = new List<CombatantState>();
+            IReadOnlyList<string> activeIds = party.ActiveCharacterIds;
+            for (int i = 0;
+                 i < activeIds.Count &&
+                 combatants.Count < balanceProfile.MaximumCombatantsPerSide;
+                 i++)
+            {
+                PartyMemberSaveData member = party.FindMember(activeIds[i]);
+                CharacterDefinition definition = member != null
+                    ? party.FindDefinition(member.characterId)
+                    : null;
+                if (member == null || definition == null || !member.isAvailable)
+                {
+                    continue;
+                }
+
+                CombatStatBlock stats = party.CalculateEffectiveStats(member);
+                combatants.Add(CombatantState.CreatePartyMember(
+                    "party." + i + "." + definition.CharacterId,
+                    i,
+                    definition,
+                    member.level,
+                    stats,
+                    Mathf.Clamp(member.currentHealth, 0, stats.maxHealth),
+                    balanceProfile.BattleStartEnergy,
+                    balanceProfile.MaximumEnergy,
+                    member.equippedTalismanId,
+                    party.FindTalismanDefinition(
+                        member.equippedTalismanId)));
+            }
+            return combatants;
+        }
+
+        private List<CombatantState> BuildEnemyCombatants(
+            EncounterDefinition encounter)
+        {
+            var combatants = new List<CombatantState>();
+            int globalIndex = 0;
+            for (int entryIndex = 0;
+                 entryIndex < encounter.Enemies.Count &&
+                 combatants.Count < balanceProfile.MaximumCombatantsPerSide;
+                 entryIndex++)
+            {
+                EncounterEnemyEntry entry = encounter.Enemies[entryIndex];
+                if (entry?.Enemy == null)
+                {
+                    continue;
+                }
+                for (int copy = 0;
+                     copy < entry.Count &&
+                     combatants.Count < balanceProfile.MaximumCombatantsPerSide;
+                     copy++)
+                {
+                    string baseName = entry.Enemy.DisplayName.Resolve();
+                    string displayName = encounter.TotalEnemyCount > 1
+                        ? baseName + " " + (char)('A' + globalIndex)
+                        : baseName;
+                    combatants.Add(CombatantState.CreateEnemy(
+                        "enemy." + globalIndex + "." + entry.Enemy.EnemyId,
+                        displayName,
+                        globalIndex,
+                        entry.Enemy,
+                        balanceProfile.BattleStartEnergy,
+                        balanceProfile.MaximumEnergy));
+                    globalIndex++;
+                }
+            }
+            return combatants;
+        }
+
+        private void ShowCommands()
+        {
+            if (session == null || session.Phase != CombatPhase.PlayerSelection)
+            {
+                return;
+            }
+
+            CombatantState actor = session.GetNextUnplannedPartyCombatant();
+            if (actor == null)
+            {
+                if (session.PrepareRound())
+                {
+                    ShowRoundPreview();
+                }
+                return;
+            }
+
+            selectionMode = SelectionMode.Commands;
+            pendingTechnique = null;
+            pendingItem = null;
+            SetSelectionState(
+                Localize(
+                    "selection.actor",
+                    "{0}'s action",
+                    "Azione di {0}",
+                    actor.DisplayName),
+                Localize(
+                    "selection.choose_command",
+                    "Choose a command.",
+                    "Scegli un comando."),
+                Localize(
+                    "help.command_default",
+                    "Each conscious party member plans one action before the round begins.",
+                    "Ogni membro cosciente del party pianifica un'azione prima dell'inizio del round."));
+            ClearOptions();
+
+            AddCommandOption(
+                actor,
+                CombatCommandType.Attack,
+                "command.attack",
+                "Attack",
+                "Attacca",
+                "help.attack",
+                "Deal Physical damage and gain 10 Energy.",
+                "Infligge danni fisici e fornisce 10 Energia.",
+                HasLivingCombatant(session.Enemies));
+            AddCommandOption(
+                actor,
+                CombatCommandType.Technique,
+                "command.technique",
+                "Technique",
+                "Tecnica",
+                "help.technique",
+                "Spend Energy to use one of this character's permanent Techniques.",
+                "Spendi Energia per usare una Tecnica permanente del personaggio.",
+                HasAvailableTechnique(actor));
+            AddCommandOption(
+                actor,
+                CombatCommandType.Defend,
+                "command.defend",
+                "Defend",
+                "Difendi",
+                "help.defend",
+                "Act early, halve incoming damage and gain 15 Energy.",
+                "Agisci presto, dimezza i danni subiti e ottieni 15 Energia.",
+                true);
+            AddCommandOption(
+                actor,
+                CombatCommandType.Dodge,
+                "command.dodge",
+                "Dodge",
+                "Schiva",
+                "help.dodge",
+                "Gain 35 Evasion until the next action and Energy when avoiding a hit.",
+                "Ottieni 35 Elusione fino alla prossima azione ed Energia se eviti un colpo.",
+                true);
+            AddCommandOption(
+                actor,
+                CombatCommandType.Heal,
+                "command.heal",
+                "Heal",
+                "Cura",
+                "help.heal",
+                "Use the universal basic heal on one wounded ally.",
+                "Usa la cura base universale su un alleato ferito.",
+                CanUseUniversalHeal(actor));
+            AddCommandOption(
+                actor,
+                CombatCommandType.Item,
+                "command.item",
+                "Bag",
+                "Borsa",
+                "help.item",
+                "Use one combat item. The party may open the Bag once per round.",
+                "Usa un oggetto da combattimento. Il party puo aprire la Borsa una volta per round.",
+                !session.BagCommittedThisRound && HasCombatItem());
+            AddCommandOption(
+                actor,
+                CombatCommandType.Escape,
+                "command.escape",
+                "Escape",
+                "Fuggi",
+                "help.escape",
+                "Attempt to leave the encounter before other actions resolve.",
+                "Tenta di lasciare lo scontro prima che si risolvano le altre azioni.",
+                activeEncounter != null && activeEncounter.EscapeAllowed);
+
+            RefreshButtons();
+            SelectFirstOption();
+        }
+
+        private void AddCommandOption(
+            CombatantState actor,
+            CombatCommandType command,
+            string titleKey,
+            string titleEnglish,
+            string titleItalian,
+            string helpKey,
+            string helpEnglish,
+            string helpItalian,
+            bool available)
+        {
+            string title = Localize(titleKey, titleEnglish, titleItalian);
+            string help = Localize(helpKey, helpEnglish, helpItalian);
+            CreateOption(
+                title,
+                help,
+                available,
+                () => SelectCommand(actor, command),
+                () => sceneView.helpText.text = help,
+                command == CombatCommandType.Escape
+                    ? EnemyAccent
+                    : PartyAccent);
+        }
+
+        private void SelectCommand(
+            CombatantState actor,
+            CombatCommandType command)
+        {
+            if (actor == null || session == null)
+            {
+                return;
+            }
+
+            pendingCommand = command;
+            switch (command)
+            {
+                case CombatCommandType.Attack:
+                    ShowTargetSelection(
+                        actor,
+                        LivingCombatants(session.Enemies),
+                        Localize(
+                            "selection.choose_enemy",
+                            "Choose an enemy.",
+                            "Scegli un nemico."));
+                    break;
+                case CombatCommandType.Technique:
+                    ShowTechniques(actor);
+                    break;
+                case CombatCommandType.Heal:
+                    ShowTargetSelection(
+                        actor,
+                        WoundedCombatants(session.Party),
+                        Localize(
+                            "selection.choose_ally",
+                            "Choose a wounded ally.",
+                            "Scegli un alleato ferito."));
+                    break;
+                case CombatCommandType.Item:
+                    ShowItems(actor);
+                    break;
+                default:
+                    QueuePlayerAction(new CombatActionSelection(
+                        actor.RuntimeId,
+                        command));
+                    break;
+            }
+        }
+
+        private void ShowTechniques(CombatantState actor)
+        {
+            selectionMode = SelectionMode.Techniques;
+            SetSelectionState(
+                Localize(
+                    "selection.technique_for",
+                    "{0}: Techniques",
+                    "{0}: Tecniche",
+                    actor.DisplayName),
+                Localize(
+                    "selection.choose_technique",
+                    "Choose a Technique.",
+                    "Scegli una Tecnica."),
+                Localize(
+                    "help.technique_list",
+                    "Energy is battle-only and resets after combat.",
+                    "L'Energia esiste solo in battaglia e si azzera al termine."));
+            ClearOptions();
+
+            IReadOnlyList<TechniqueDefinition> techniques =
+                actor.CharacterDefinition?.Techniques;
+            int availableCount = 0;
+            if (techniques != null)
+            {
+                for (int i = 0; i < techniques.Count; i++)
+                {
+                    TechniqueDefinition technique = techniques[i];
+                    if (technique == null ||
+                        technique.UnlockLevel > actor.Level ||
+                        (!technique.HasDirectDamage &&
+                         !technique.HasResolvableEffects))
+                    {
+                        continue;
+                    }
+                    availableCount++;
+                    int cost = actor.GetTechniqueCost(technique);
+                    bool affordable = actor.Energy >= cost;
+                    string detail = Localize(
+                        "technique.cost",
+                        "{0} Energy | {1}",
+                        "{0} Energia | {1}",
+                        cost,
+                        ResolveTargetLabel(technique.Target));
+                    string description = technique.Description?.Resolve();
+                    if (!string.IsNullOrWhiteSpace(description))
+                    {
+                        detail += "\n" + description;
+                    }
+                    TechniqueDefinition selectedTechnique = technique;
+                    CreateOption(
+                        technique.DisplayName.Resolve(),
+                        detail,
+                        affordable,
+                        () => SelectTechnique(actor, selectedTechnique),
+                        () => sceneView.helpText.text = detail,
+                        PartyAccent);
+                }
+            }
+
+            if (availableCount == 0)
+            {
+                CreateOption(
+                    Localize(
+                        "empty.techniques",
+                        "No Techniques available",
+                        "Nessuna Tecnica disponibile"),
+                    string.Empty,
+                    false,
+                    null,
+                    null,
+                    PartyAccent);
+            }
+            RefreshButtons();
+            SelectFirstOption();
+        }
+
+        private void SelectTechnique(
+            CombatantState actor,
+            TechniqueDefinition technique)
+        {
+            pendingCommand = CombatCommandType.Technique;
+            pendingTechnique = technique;
+            switch (technique.Target)
+            {
+                case TechniqueTarget.Self:
+                    QueuePlayerAction(new CombatActionSelection(
+                        actor.RuntimeId,
+                        CombatCommandType.Technique,
+                        new[] { actor.RuntimeId },
+                        technique));
+                    break;
+                case TechniqueTarget.AllAllies:
+                case TechniqueTarget.AllEnemies:
+                case TechniqueTarget.AllCombatants:
+                    QueuePlayerAction(new CombatActionSelection(
+                        actor.RuntimeId,
+                        CombatCommandType.Technique,
+                        null,
+                        technique));
+                    break;
+                case TechniqueTarget.SingleAlly:
+                    ShowTargetSelection(
+                        actor,
+                        LivingCombatants(session.Party),
+                        Localize(
+                            "selection.choose_ally",
+                            "Choose an ally.",
+                            "Scegli un alleato."));
+                    break;
+                case TechniqueTarget.AnyCombatant:
+                    var allCombatants = new List<CombatantState>();
+                    allCombatants.AddRange(LivingCombatants(session.Party));
+                    allCombatants.AddRange(LivingCombatants(session.Enemies));
+                    ShowTargetSelection(
+                        actor,
+                        allCombatants,
+                        Localize(
+                            "selection.choose_any",
+                            "Choose a combatant.",
+                            "Scegli un combattente."));
+                    break;
+                default:
+                    ShowTargetSelection(
+                        actor,
+                        LivingCombatants(session.Enemies),
+                        Localize(
+                            "selection.choose_enemy",
+                            "Choose an enemy.",
+                            "Scegli un nemico."));
+                    break;
+            }
+        }
+
+        private void ShowItems(CombatantState actor)
+        {
+            selectionMode = SelectionMode.Items;
+            SetSelectionState(
+                Localize(
+                    "selection.bag_for",
+                    "{0}: Bag",
+                    "{0}: Borsa",
+                    actor.DisplayName),
+                Localize(
+                    "selection.choose_item",
+                    "Choose a combat item.",
+                    "Scegli un oggetto da combattimento."),
+                Localize(
+                    "help.item_list",
+                    "Only one Bag action can be committed by the party each round.",
+                    "Il party puo pianificare una sola azione Borsa per round."));
+            ClearOptions();
+
+            int itemCount = 0;
+            IReadOnlyList<InventoryItemSaveData> items = inventory.Items;
+            for (int i = 0; i < items.Count; i++)
+            {
+                InventoryItemSaveData savedItem = items[i];
+                ConsumableItemDefinition item = savedItem != null
+                    ? inventory.FindDefinition(savedItem.itemId) as
+                        ConsumableItemDefinition
+                    : null;
+                if (item == null ||
+                    savedItem.quantity <= 0 ||
+                    !item.CanUseIn(ItemUsageContext.Combat))
+                {
+                    continue;
+                }
+
+                itemCount++;
+                string detail = Localize(
+                    "item.quantity",
+                    "Quantity: {0}",
+                    "Quantita: {0}",
+                    savedItem.quantity);
+                string description = item.Description?.Resolve();
+                if (!string.IsNullOrWhiteSpace(description))
+                {
+                    detail += " | " + description;
+                }
+                ConsumableItemDefinition selectedItem = item;
+                CreateOption(
+                    item.DisplayName.Resolve(),
+                    detail,
+                    CanItemAffectAnyone(item),
+                    () => SelectItem(actor, selectedItem),
+                    () => sceneView.helpText.text = detail,
+                    PartyAccent);
+            }
+
+            if (itemCount == 0)
+            {
+                CreateOption(
+                    Localize(
+                        "empty.items",
+                        "No combat items",
+                        "Nessun oggetto da combattimento"),
+                    string.Empty,
+                    false,
+                    null,
+                    null,
+                    PartyAccent);
+            }
+            RefreshButtons();
+            SelectFirstOption();
+        }
+
+        private void SelectItem(
+            CombatantState actor,
+            ConsumableItemDefinition item)
+        {
+            pendingCommand = CombatCommandType.Item;
+            pendingItem = item;
+            if (item.Target == ItemTarget.AllPartyMembers)
+            {
+                QueuePlayerAction(new CombatActionSelection(
+                    actor.RuntimeId,
+                    CombatCommandType.Item,
+                    null,
+                    null,
+                    item));
+                return;
+            }
+
+            IReadOnlyList<CombatantState> targets =
+                item.EffectKind == ConsumableEffectKind.ReviveHealthPercent
+                    ? DefeatedCombatants(session.Party)
+                    : LivingCombatants(session.Party);
+            ShowTargetSelection(
+                actor,
+                targets,
+                Localize(
+                    "selection.choose_item_target",
+                    "Choose the item target.",
+                    "Scegli il bersaglio dell'oggetto."));
+        }
+
+        private void ShowTargetSelection(
+            CombatantState actor,
+            IReadOnlyList<CombatantState> candidates,
+            string instruction)
+        {
+            selectionMode = SelectionMode.Targets;
+            SetSelectionState(
+                Localize(
+                    "selection.target_for",
+                    "{0}: Target",
+                    "{0}: Bersaglio",
+                    actor.DisplayName),
+                instruction,
+                Localize(
+                    "help.target",
+                    "Only compatible targets are shown.",
+                    "Sono mostrati soltanto i bersagli compatibili."));
+            ClearOptions();
+
+            for (int i = 0; i < candidates.Count; i++)
+            {
+                CombatantState candidate = candidates[i];
+                string detail = Localize(
+                    "target.vitals",
+                    "Level {0} | HP {1}/{2}",
+                    "Livello {0} | PS {1}/{2}",
+                    candidate.Level,
+                    candidate.CurrentHealth,
+                    candidate.MaximumHealth);
+                CombatantState selectedTarget = candidate;
+                CreateOption(
+                    candidate.DisplayName,
+                    detail,
+                    true,
+                    () => QueueTargetedAction(actor, selectedTarget),
+                    () => sceneView.helpText.text = detail,
+                    candidate.Side == CombatSide.Party
+                        ? PartyAccent
+                        : EnemyAccent);
+            }
+
+            if (candidates.Count == 0)
+            {
+                CreateOption(
+                    Localize(
+                        "empty.targets",
+                        "No compatible target",
+                        "Nessun bersaglio compatibile"),
+                    string.Empty,
+                    false,
+                    null,
+                    null,
+                    EnemyAccent);
+            }
+            RefreshButtons();
+            SelectFirstOption();
+        }
+
+        private void QueueTargetedAction(
+            CombatantState actor,
+            CombatantState target)
+        {
+            QueuePlayerAction(new CombatActionSelection(
+                actor.RuntimeId,
+                pendingCommand,
+                new[] { target.RuntimeId },
+                pendingTechnique,
+                pendingItem));
+        }
+
+        private void QueuePlayerAction(CombatActionSelection action)
+        {
+            if (session == null)
+            {
+                return;
+            }
+            if (!session.TryQueuePlayerAction(action, out string error))
+            {
+                SetWarning(ResolveValidationError(error));
+                UIAudioService.Play(UISound.Error);
+                return;
+            }
+
+            SetWarning(string.Empty);
+            RefreshAllState();
+            if (session.GetNextUnplannedPartyCombatant() == null)
+            {
+                if (!session.PrepareRound())
+                {
+                    SetWarning(Localize(
+                        "warning.round_incomplete",
+                        "The round plan is incomplete.",
+                        "Il piano del round non e completo."));
+                    UIAudioService.Play(UISound.Error);
+                    return;
+                }
+                ShowRoundPreview();
+                return;
+            }
+
+            ShowCommands();
+        }
+
+        private void ShowRoundPreview()
+        {
+            selectionMode = SelectionMode.Preview;
+            SetSelectionState(
+                Localize(
+                    "preview.title",
+                    "Projected timeline",
+                    "Sequenza prevista"),
+                Localize(
+                    "preview.instruction",
+                    "Review the order, then confirm the round.",
+                    "Controlla l'ordine, poi conferma il round."),
+                Localize(
+                    "preview.help",
+                    "Ties use natural Speed, side, slot and internal ID in that order.",
+                    "I pareggi usano Velocita naturale, fazione, slot e ID interno in quest'ordine."));
+            ClearOptions();
+            resolvedTimelineCount = 0;
+            RefreshAllState();
+            RefreshButtons();
+            SelectSelectable(sceneView.confirmButton);
+        }
+
+        private IEnumerator ResolveRoundRoutine()
+        {
+            selectionMode = SelectionMode.Resolving;
+            ClearOptions();
+            SetSelectionState(
+                Localize(
+                    "resolution.title",
+                    "Round {0}",
+                    "Round {0}",
+                    session.RoundNumber),
+                Localize(
+                    "resolution.instruction",
+                    "Actions are resolving.",
+                    "Le azioni sono in esecuzione."),
+                Localize(
+                    "resolution.help",
+                    "The projected timeline is resolved deterministically.",
+                    "La sequenza prevista viene risolta in modo deterministico."));
+            session.BeginResolution();
+            RefreshButtons();
+
+            for (int i = 0; i < session.Timeline.Count; i++)
+            {
+                CombatActionSelection action = session.Timeline[i];
+                CombatActionResolution resolution =
+                    session.ResolveAction(action);
+                if (resolution.ConsumeItem && action.Item != null)
+                {
+                    if (!inventory.RemoveItem(action.Item.ItemId, 1))
+                    {
+                        AddLog(Localize(
+                            "log.item_sync_failed",
+                            "The item could not be removed from the inventory.",
+                            "Impossibile rimuovere l'oggetto dall'inventario."));
+                    }
+                }
+                AppendEvents(resolution.Events);
+                resolvedTimelineCount = i + 1;
+                RefreshAllState();
+                yield return sceneView.presentationPlayer.PlayAction(
+                    action,
+                    resolution.Events,
+                    combatantCards,
+                    ResolveActionLabel(action),
+                    ResolveFeedbackText,
+                    actionPresentationDelay);
+                if (session.Outcome != CombatOutcome.None)
+                {
+                    resolutionCoroutine = null;
+                    ShowResult();
+                    yield break;
+                }
+            }
+
+            CombatActionResolution endRound = session.FinishRound();
+            AppendEvents(endRound.Events);
+            RefreshAllState();
+            yield return sceneView.presentationPlayer.PlayEvents(
+                endRound.Events,
+                combatantCards,
+                ResolveFeedbackText,
+                actionPresentationDelay);
+            if (session.Outcome != CombatOutcome.None)
+            {
+                resolutionCoroutine = null;
+                ShowResult();
+                yield break;
+            }
+
+            resolutionCoroutine = null;
+            resolvedTimelineCount = 0;
+            ShowCommands();
+        }
+
+        private void ShowResult()
+        {
+            if (session == null)
+            {
+                return;
+            }
+
+            selectionMode = SelectionMode.Result;
+            CommitOutcome();
+            sceneView.selectionRoot.SetActive(false);
+            sceneView.timelineRoot.SetActive(false);
+            sceneView.resultRoot.SetActive(true);
+            sceneView.resultContinueLabel.text = Localize(
+                "result.continue",
+                "Continue",
+                "Continua");
+
+            switch (session.Outcome)
+            {
+                case CombatOutcome.Victory:
+                    sceneView.resultTitleText.text = Localize(
+                        "result.victory",
+                        "Victory",
+                        "Vittoria");
+                    sceneView.resultBodyText.text = BuildVictorySummary();
+                    break;
+                case CombatOutcome.Escaped:
+                    sceneView.resultTitleText.text = Localize(
+                        "result.escaped",
+                        "Escaped",
+                        "Fuga riuscita");
+                    sceneView.resultBodyText.text = Localize(
+                        "result.escaped_body",
+                        "The party left the encounter. Current Health was preserved.",
+                        "Il party ha lasciato lo scontro. La Salute attuale e stata conservata.");
+                    break;
+                default:
+                    sceneView.resultTitleText.text = Localize(
+                        "result.defeat",
+                        "Defeat",
+                        "Sconfitta");
+                    sceneView.resultBodyText.text = Localize(
+                        "result.defeat_body",
+                        "The training trial ended. The pre-battle party state was restored.",
+                        "La prova di addestramento e terminata. Lo stato del party precedente alla battaglia e stato ripristinato.");
+                    break;
+            }
+
+            SelectSelectable(sceneView.resultContinueButton);
+            UIAudioService.Play(
+                session.Outcome == CombatOutcome.Victory
+                    ? UISound.Submit
+                    : UISound.Error);
+        }
+
+        private void CommitOutcome()
+        {
+            if (outcomeCommitted || session == null)
+            {
+                return;
+            }
+            outcomeCommitted = true;
+
+            if (session.Outcome == CombatOutcome.Defeat)
+            {
+                return;
+            }
+
+            for (int i = 0; i < session.Party.Count; i++)
+            {
+                CombatantState combatant = session.Party[i];
+                party.SetCurrentHealth(
+                    combatant.DefinitionId,
+                    combatant.CurrentHealth);
+                if (session.Outcome == CombatOutcome.Victory)
+                {
+                    PartyMemberSaveData member =
+                        party.FindMember(combatant.DefinitionId);
+                    if (member != null)
+                    {
+                        party.AddExperience(
+                            combatant.DefinitionId,
+                            session.CalculateExperienceReward(member.level));
+                    }
+                }
+            }
+
+            if (session.Outcome != CombatOutcome.Victory)
+            {
+                return;
+            }
+
+            inventory.AddBronze(session.BronzeReward);
+            for (int i = 0; i < activeEncounter.ItemRewards.Count; i++)
+            {
+                EncounterItemReward reward = activeEncounter.ItemRewards[i];
+                inventory.TryAddItem(
+                    reward.ItemId,
+                    reward.Quantity,
+                    out int accepted,
+                    out int overflow);
+                if (overflow > 0)
+                {
+                    AddLog(Localize(
+                        "log.reward_overflow",
+                        "{0} reward item(s) did not fit in the inventory.",
+                        "{0} oggetto/i ricompensa non entrano nell'inventario.",
+                        overflow));
+                }
+                else if (accepted > 0)
+                {
+                    ItemDefinition definition =
+                        inventory.FindDefinition(reward.ItemId);
+                    AddLog(Localize(
+                        "log.reward_item",
+                        "Obtained {0} x{1}.",
+                        "Ottenuto {0} x{1}.",
+                        definition != null
+                            ? definition.DisplayName.Resolve()
+                            : reward.ItemId,
+                        accepted));
+                }
+            }
+        }
+
+        private string BuildVictorySummary()
+        {
+            var builder = new StringBuilder();
+            builder.AppendLine(Localize(
+                "result.victory_body",
+                "The enemy formation has been defeated.",
+                "La formazione nemica e stata sconfitta."));
+            builder.AppendLine();
+            builder.AppendLine(Localize(
+                "result.bronze",
+                "Bronze: +{0}",
+                "Bronzo: +{0}",
+                session.BronzeReward));
+            for (int i = 0; i < session.Party.Count; i++)
+            {
+                CombatantState combatant = session.Party[i];
+                builder.AppendLine(Localize(
+                    "result.experience",
+                    "{0}: +{1} EXP",
+                    "{0}: +{1} ESP",
+                    combatant.DisplayName,
+                    session.CalculateExperienceReward(combatant.Level)));
+            }
+            if (activeEncounter.ItemRewards.Count > 0)
+            {
+                builder.AppendLine();
+                builder.Append(Localize(
+                    "result.items",
+                    "Item rewards: {0}",
+                    "Oggetti ricompensa: {0}",
+                    FormatItemRewards()));
+            }
+            return builder.ToString().TrimEnd();
+        }
+
+        private string FormatItemRewards()
+        {
+            var values = new List<string>();
+            for (int i = 0; i < activeEncounter.ItemRewards.Count; i++)
+            {
+                EncounterItemReward reward = activeEncounter.ItemRewards[i];
+                ItemDefinition definition = inventory.FindDefinition(reward.ItemId);
+                values.Add(
+                    (definition != null
+                        ? definition.DisplayName.Resolve()
+                        : reward.ItemId) +
+                    " x" + reward.Quantity);
+            }
+            return string.Join(", ", values);
+        }
+
+        private void HandleBackInput()
+        {
+            if (session == null ||
+                selectionMode == SelectionMode.Resolving ||
+                selectionMode == SelectionMode.Result)
+            {
+                return;
+            }
+
+            if (selectionMode == SelectionMode.Commands)
+            {
+                if (session.PlayerActions.Count > 0)
+                {
+                    UndoLastAction();
+                }
+                else
+                {
+                    SetWarning(Localize(
+                        "warning.use_escape",
+                        "Choose Escape to leave combat.",
+                        "Scegli Fuggi per lasciare il combattimento."));
+                    UIAudioService.Play(UISound.Error);
+                }
+                return;
+            }
+
+            if (selectionMode == SelectionMode.Preview)
+            {
+                UndoLastAction();
+                return;
+            }
+
+            UIAudioService.Play(UISound.Back);
+            ShowCommands();
+        }
+
+        private void CloseCombat(bool playSound)
+        {
+            if (resolutionCoroutine != null)
+            {
+                StopCoroutine(resolutionCoroutine);
+                resolutionCoroutine = null;
+            }
+
+            sceneView?.presentationPlayer?.ResetImmediate(combatantCards);
+            sceneView?.SetVisibleImmediate(false);
+            GameplayTimeCoordinator.Resume(this);
+            CursorStateCoordinator.Release(this);
+            session = null;
+            activeEncounter = null;
+            encounterSource = null;
+            pendingTechnique = null;
+            pendingItem = null;
+            selectionMode = SelectionMode.None;
+            outcomeCommitted = false;
+            lastUiScreenWidth = -1;
+            lastUiScreenHeight = -1;
+            ClearOptions();
+            ClearGeneratedViews(
+                sceneView != null ? sceneView.enemyContent : null,
+                sceneView != null
+                    ? sceneView.combatantCardTemplate?.gameObject
+                    : null);
+            ClearGeneratedViews(
+                sceneView != null ? sceneView.partyContent : null,
+                sceneView != null
+                    ? sceneView.combatantCardTemplate?.gameObject
+                    : null);
+            ClearGeneratedViews(
+                sceneView != null ? sceneView.timelineContent : null,
+                sceneView != null
+                    ? sceneView.timelineItemTemplate?.gameObject
+                    : null);
+            combatantCards.Clear();
+            timelineItems.Clear();
+            if (playSound)
+            {
+                UIAudioService.Play(UISound.Back);
+            }
+        }
+
+        private void RefreshAllState()
+        {
+            if (session == null)
+            {
+                return;
+            }
+            RefreshHeader();
+            RefreshFormations();
+            RefreshPlan();
+            RefreshTimeline();
+            RefreshButtons();
+            RefreshLog();
+        }
+
+        private void RefreshHeader()
+        {
+            sceneView.encounterTitleText.text =
+                activeEncounter?.DisplayName.Resolve() ?? string.Empty;
+            string field = activeEncounter?.FieldConditionName.Resolve();
+            sceneView.fieldConditionText.text = string.IsNullOrWhiteSpace(field)
+                ? string.Empty
+                : Localize(
+                    "header.field",
+                    "Field: {0}",
+                    "Campo: {0}",
+                    field);
+            sceneView.roundText.text = Localize(
+                "header.round",
+                "Round {0}",
+                "Round {0}",
+                session.RoundNumber);
+            sceneView.phaseText.text = ResolvePhaseLabel(session.Phase);
+        }
+
+        private void RefreshFormations()
+        {
+            CombatantState currentActor =
+                session.Phase == CombatPhase.PlayerSelection
+                    ? session.GetNextUnplannedPartyCombatant()
+                    : null;
+
+            if (!CombatantCardsMatchSession())
+            {
+                RebuildCombatantCards(currentActor);
+                return;
+            }
+
+            ApplyCombatantCards(session.Enemies, currentActor);
+            ApplyCombatantCards(session.Party, currentActor);
+        }
+
+        private bool CombatantCardsMatchSession()
+        {
+            int expectedCount = session.Enemies.Count + session.Party.Count;
+            if (combatantCards.Count != expectedCount)
+            {
+                return false;
+            }
+            for (int i = 0; i < combatantCards.Count; i++)
+            {
+                CombatantCardView card = combatantCards[i];
+                if (card == null ||
+                    session.FindCombatant(card.RuntimeId) == null)
+                {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        private void RebuildCombatantCards(CombatantState currentActor)
+        {
+            sceneView.presentationPlayer.ResetImmediate(combatantCards);
+            ClearGeneratedViews(
+                sceneView.enemyContent,
+                sceneView.combatantCardTemplate.gameObject);
+            ClearGeneratedViews(
+                sceneView.partyContent,
+                sceneView.combatantCardTemplate.gameObject);
+            combatantCards.Clear();
+            CreateCombatantCards(
+                session.Enemies,
+                sceneView.enemyContent,
+                currentActor);
+            CreateCombatantCards(
+                session.Party,
+                sceneView.partyContent,
+                currentActor);
+        }
+
+        private void CreateCombatantCards(
+            IReadOnlyList<CombatantState> combatants,
+            RectTransform parent,
+            CombatantState currentActor)
+        {
+            for (int i = 0; i < combatants.Count; i++)
+            {
+                CombatantState combatant = combatants[i];
+                CombatantCardView card = Instantiate(
+                    sceneView.combatantCardTemplate,
+                    parent);
+                card.name = "Combatant " + combatant.RuntimeId;
+                card.gameObject.SetActive(true);
+                card.Apply(
+                    combatant,
+                    Localize("label.level", "Lv.", "Lv."),
+                    Localize("label.health", "HP", "PS"),
+                    Localize("label.energy", "EN", "EN"),
+                    BuildStatusLabel(combatant),
+                    BuildIntentLabel(combatant),
+                    currentActor == combatant);
+                combatantCards.Add(card);
+            }
+        }
+
+        private void ApplyCombatantCards(
+            IReadOnlyList<CombatantState> combatants,
+            CombatantState currentActor)
+        {
+            for (int i = 0; i < combatants.Count; i++)
+            {
+                CombatantState combatant = combatants[i];
+                CombatantCardView card =
+                    FindCombatantCard(combatant.RuntimeId);
+                if (card == null)
+                {
+                    continue;
+                }
+                card.Apply(
+                    combatant,
+                    Localize("label.level", "Lv.", "Lv."),
+                    Localize("label.health", "HP", "PS"),
+                    Localize("label.energy", "EN", "EN"),
+                    BuildStatusLabel(combatant),
+                    BuildIntentLabel(combatant),
+                    currentActor == combatant);
+            }
+        }
+
+        private CombatantCardView FindCombatantCard(string runtimeId)
+        {
+            for (int i = 0; i < combatantCards.Count; i++)
+            {
+                CombatantCardView card = combatantCards[i];
+                if (card != null &&
+                    string.Equals(
+                        card.RuntimeId,
+                        runtimeId,
+                        StringComparison.Ordinal))
+                {
+                    return card;
+                }
+            }
+            return null;
+        }
+
+        private string BuildStatusLabel(CombatantState combatant)
+        {
+            if (combatant.IsDefeated)
+            {
+                return Localize("status.ko", "K.O.", "K.O.");
+            }
+
+            var statuses = new List<string>();
+            if (combatant.IsGuarding)
+            {
+                statuses.Add(Localize(
+                    "status.defending",
+                    "Defending",
+                    "In difesa"));
+            }
+            if (combatant.IsDodging)
+            {
+                statuses.Add(Localize(
+                    "status.dodging",
+                    "Dodging",
+                    "In schivata"));
+            }
+            if (combatant.BarrierHealth > 0)
+            {
+                statuses.Add(Localize(
+                    "status.barrier",
+                    "Barrier {0}",
+                    "Barriera {0}",
+                    combatant.BarrierHealth));
+            }
+            for (int i = 0; i < combatant.Statuses.Count; i++)
+            {
+                CombatStatusState status = combatant.Statuses[i];
+                if (status?.Definition == null)
+                {
+                    continue;
+                }
+                string label = status.Definition.DisplayName.Resolve();
+                if (status.ExpiresByRound)
+                {
+                    label += " (" + status.RemainingRounds + ")";
+                }
+                statuses.Add(label);
+            }
+            for (int i = 0; i < combatant.Modifiers.Count; i++)
+            {
+                CombatModifierState modifier = combatant.Modifiers[i];
+                statuses.Add(ResolveModifierLabel(modifier));
+            }
+            if (statuses.Count > 4)
+            {
+                int hidden = statuses.Count - 3;
+                statuses.RemoveRange(3, statuses.Count - 3);
+                statuses.Add("+" + hidden);
+            }
+            return statuses.Count > 0
+                ? string.Join(" | ", statuses)
+                : Localize("status.ready", "Ready", "Pronto");
+        }
+
+        private string BuildIntentLabel(CombatantState combatant)
+        {
+            if (combatant.Side != CombatSide.Enemy || combatant.IsDefeated)
+            {
+                return string.Empty;
+            }
+            if (!combatant.IntentRevealed)
+            {
+                return Localize(
+                    "intent.generic",
+                    "Intent: Hostile",
+                    "Intento: Ostile");
+            }
+
+            CombatActionSelection action = FindTimelineAction(
+                combatant.RuntimeId);
+            return action != null
+                ? Localize(
+                    "intent.revealed",
+                    "Intent: {0}",
+                    "Intento: {0}",
+                    ResolveActionLabel(action))
+                : Localize(
+                    "intent.revealed_waiting",
+                    "Intent: Revealed",
+                    "Intento: Rivelato");
+        }
+
+        private void RefreshPlan()
+        {
+            sceneView.planTitleText.text = Localize(
+                "plan.title",
+                "Party plan",
+                "Piano del party");
+            if (session.PlayerActions.Count == 0)
+            {
+                sceneView.planText.text = Localize(
+                    "plan.empty",
+                    "No actions planned.",
+                    "Nessuna azione pianificata.");
+                return;
+            }
+
+            var builder = new StringBuilder();
+            for (int i = 0; i < session.PlayerActions.Count; i++)
+            {
+                CombatActionSelection action = session.PlayerActions[i];
+                CombatantState actor = session.FindCombatant(
+                    action.ActorRuntimeId);
+                builder.Append(i + 1);
+                builder.Append(". ");
+                builder.Append(actor?.DisplayName ?? action.ActorRuntimeId);
+                builder.Append(": ");
+                builder.Append(ResolveActionLabel(action));
+                string targets = ResolveTargetsLabel(action);
+                if (!string.IsNullOrWhiteSpace(targets))
+                {
+                    builder.Append(" -> ");
+                    builder.Append(targets);
+                }
+                if (i < session.PlayerActions.Count - 1)
+                {
+                    builder.AppendLine();
+                }
+            }
+            sceneView.planText.text = builder.ToString();
+        }
+
+        private void RefreshTimeline()
+        {
+            ClearGeneratedViews(
+                sceneView.timelineContent,
+                sceneView.timelineItemTemplate.gameObject);
+            timelineItems.Clear();
+            bool hasTimeline = session.Timeline.Count > 0;
+            sceneView.timelineRoot.SetActive(
+                hasTimeline && selectionMode != SelectionMode.Result);
+            if (!hasTimeline)
+            {
+                return;
+            }
+
+            for (int i = 0; i < session.Timeline.Count; i++)
+            {
+                CombatActionSelection action = session.Timeline[i];
+                CombatantState actor = session.FindCombatant(
+                    action.ActorRuntimeId);
+                string actionLabel = actor != null &&
+                    actor.Side == CombatSide.Enemy &&
+                    !actor.IntentRevealed
+                    ? Localize(
+                        "intent.unknown_action",
+                        "Unknown intent",
+                        "Intento sconosciuto")
+                    : ResolveActionLabel(action);
+                CombatTimelineItemView item = Instantiate(
+                    sceneView.timelineItemTemplate,
+                    sceneView.timelineContent);
+                item.name = "Timeline " + i;
+                item.gameObject.SetActive(true);
+                item.Apply(
+                    i + 1,
+                    actor?.DisplayName ?? action.ActorRuntimeId,
+                    actionLabel,
+                    actor?.Side ?? CombatSide.Enemy,
+                    i < resolvedTimelineCount);
+                timelineItems.Add(item);
+            }
+        }
+
+        private void RefreshButtons()
+        {
+            if (session == null)
+            {
+                return;
+            }
+            bool resolving = selectionMode == SelectionMode.Resolving;
+            bool result = selectionMode == SelectionMode.Result;
+            sceneView.confirmButton.gameObject.SetActive(!result);
+            sceneView.undoButton.gameObject.SetActive(!result);
+            sceneView.backButton.gameObject.SetActive(!result);
+            sceneView.confirmButton.interactable =
+                selectionMode == SelectionMode.Preview &&
+                session.CanConfirmRound();
+            sceneView.undoButton.interactable =
+                !resolving &&
+                session.PlayerActions.Count > 0;
+            sceneView.backButton.interactable = !resolving;
+        }
+
+        private void RefreshStaticText()
+        {
+            sceneView.enemyFormationTitleText.text = Localize(
+                "formation.enemies",
+                "Enemies",
+                "Nemici");
+            sceneView.partyFormationTitleText.text = Localize(
+                "formation.party",
+                "Party",
+                "Party");
+            sceneView.timelineTitleText.text = Localize(
+                "timeline.title",
+                "Timeline",
+                "Sequenza");
+            sceneView.undoButtonLabel.text = Localize(
+                "button.undo",
+                "Undo",
+                "Annulla");
+            sceneView.confirmButtonLabel.text = Localize(
+                "button.confirm_round",
+                "Confirm round",
+                "Conferma round");
+            sceneView.backButtonLabel.text = Localize(
+                "button.back",
+                "Back",
+                "Indietro");
+            sceneView.logTitleText.text = Localize(
+                "log.title",
+                "Combat log",
+                "Registro di battaglia");
+        }
+
+        private void SetSelectionState(
+            string actor,
+            string instruction,
+            string help)
+        {
+            sceneView.selectionRoot.SetActive(true);
+            sceneView.resultRoot.SetActive(false);
+            sceneView.actorText.text = actor ?? string.Empty;
+            sceneView.instructionText.text = instruction ?? string.Empty;
+            sceneView.helpText.text = help ?? string.Empty;
+            SetWarning(string.Empty);
+        }
+
+        private CombatOptionButtonView CreateOption(
+            string title,
+            string detail,
+            bool interactable,
+            Action submit,
+            Action preview,
+            Color accent)
+        {
+            CombatOptionButtonView option = Instantiate(
+                sceneView.optionTemplate,
+                sceneView.optionsContent);
+            option.name = "Option " + optionViews.Count;
+            option.gameObject.SetActive(true);
+            option.Bind(
+                title,
+                detail,
+                interactable,
+                submit,
+                preview,
+                accent);
+            optionViews.Add(option);
+            return option;
+        }
+
+        private void ClearOptions()
+        {
+            if (sceneView == null ||
+                sceneView.optionsContent == null ||
+                sceneView.optionTemplate == null)
+            {
+                optionViews.Clear();
+                return;
+            }
+            ClearGeneratedViews(
+                sceneView.optionsContent,
+                sceneView.optionTemplate.gameObject);
+            optionViews.Clear();
+            sceneView.optionsScrollRect.verticalNormalizedPosition = 1f;
+        }
+
+        private void RefreshResponsiveOptionLayout()
+        {
+            lastUiScreenWidth = Screen.width;
+            lastUiScreenHeight = Screen.height;
+            if (sceneView == null ||
+                sceneView.optionsContent == null ||
+                sceneView.optionsScrollRect == null)
+            {
+                return;
+            }
+
+            GridLayoutGroup grid =
+                sceneView.optionsContent.GetComponent<GridLayoutGroup>();
+            RectTransform viewport = sceneView.optionsScrollRect.viewport;
+            if (grid == null || viewport == null)
+            {
+                return;
+            }
+
+            int columns = Screen.width >= 1100 ? 3 : 2;
+            float availableWidth = Mathf.Max(1f, viewport.rect.width);
+            float cellWidth = (
+                availableWidth -
+                grid.spacing.x * (columns - 1)) /
+                columns;
+            grid.constraintCount = columns;
+            grid.cellSize = new Vector2(
+                Mathf.Max(210f, cellWidth),
+                grid.cellSize.y);
+            LayoutRebuilder.MarkLayoutForRebuild(sceneView.optionsContent);
+        }
+
+        private void SelectFirstOption()
+        {
+            for (int i = 0; i < optionViews.Count; i++)
+            {
+                Button button = optionViews[i].Button;
+                if (button != null && button.interactable)
+                {
+                    SelectSelectable(button);
+                    return;
+                }
+            }
+            SelectSelectable(sceneView.backButton);
+        }
+
+        private void AppendEvents(IReadOnlyList<CombatEvent> events)
+        {
+            for (int i = 0; i < events.Count; i++)
+            {
+                string line = FormatEvent(events[i]);
+                if (!string.IsNullOrWhiteSpace(line))
+                {
+                    AddLog(line);
+                }
+            }
+        }
+
+        private void AddLog(string line)
+        {
+            if (string.IsNullOrWhiteSpace(line))
+            {
+                return;
+            }
+            logLines.Add(line);
+            if (logLines.Count > MaximumLogLines)
+            {
+                logLines.RemoveRange(0, logLines.Count - MaximumLogLines);
+            }
+            RefreshLog();
+        }
+
+        private void RefreshLog()
+        {
+            if (sceneView == null || sceneView.logText == null)
+            {
+                return;
+            }
+            sceneView.logText.text = string.Join("\n", logLines);
+            Canvas.ForceUpdateCanvases();
+            sceneView.logScrollRect.verticalNormalizedPosition = 0f;
+        }
+
+        private string FormatEvent(CombatEvent combatEvent)
+        {
+            CombatantState actor = session.FindCombatant(
+                combatEvent.ActorRuntimeId);
+            CombatantState target = session.FindCombatant(
+                combatEvent.TargetRuntimeId);
+            string actorName = actor?.DisplayName ?? string.Empty;
+            string targetName = target?.DisplayName ?? string.Empty;
+            switch (combatEvent.Kind)
+            {
+                case CombatEventKind.Action:
+                    return Localize(
+                        "log.action",
+                        "{0} uses {1}.",
+                        "{0} usa {1}.",
+                        actorName,
+                        ResolveEventActionLabel(combatEvent.Detail));
+                case CombatEventKind.Damage:
+                    return Localize(
+                        combatEvent.Critical
+                            ? "log.damage_critical"
+                            : "log.damage",
+                        combatEvent.Critical
+                            ? "{0} takes {1} damage. Critical hit!"
+                            : "{0} takes {1} damage.",
+                        combatEvent.Critical
+                            ? "{0} subisce {1} danni. Colpo critico!"
+                            : "{0} subisce {1} danni.",
+                        targetName,
+                        combatEvent.Amount);
+                case CombatEventKind.Healing:
+                    return Localize(
+                        "log.healing",
+                        "{0} recovers {1} HP.",
+                        "{0} recupera {1} PS.",
+                        targetName,
+                        combatEvent.Amount);
+                case CombatEventKind.Miss:
+                    return Localize(
+                        "log.miss",
+                        "{0}'s attack misses {1}.",
+                        "L'attacco di {0} manca {1}.",
+                        actorName,
+                        targetName);
+                case CombatEventKind.Guard:
+                    return Localize(
+                        "log.guard",
+                        "{0} takes a defensive stance.",
+                        "{0} assume una posizione difensiva.",
+                        actorName);
+                case CombatEventKind.Dodge:
+                    return combatEvent.Detail == "dodge_triggered"
+                        ? Localize(
+                            "log.dodge_triggered",
+                            "{0} avoids the hit and gains {1} Energy.",
+                            "{0} evita il colpo e ottiene {1} Energia.",
+                            targetName,
+                            combatEvent.Amount)
+                        : Localize(
+                            "log.dodge_ready",
+                            "{0} prepares to dodge.",
+                            "{0} si prepara a schivare.",
+                            actorName);
+                case CombatEventKind.Energy:
+                    return Localize(
+                        "log.energy",
+                        "{0} gains {1} Energy.",
+                        "{0} ottiene {1} Energia.",
+                        targetName,
+                        combatEvent.Amount);
+                case CombatEventKind.Modifier:
+                    return Localize(
+                        "log.modifier",
+                        "{0}: {1}.",
+                        "{0}: {1}.",
+                        targetName,
+                        ResolveModifierDetail(combatEvent.Detail));
+                case CombatEventKind.StatusApplied:
+                    return Localize(
+                        "log.status_applied",
+                        "{0} gains {1}.",
+                        "{0} ottiene {1}.",
+                        targetName,
+                        ResolveStatusName(combatEvent.Detail));
+                case CombatEventKind.StatusRemoved:
+                    return Localize(
+                        "log.status_removed",
+                        "{0} is freed from {1}.",
+                        "{0} viene liberato da {1}.",
+                        targetName,
+                        ResolveStatusName(combatEvent.Detail));
+                case CombatEventKind.StatusResisted:
+                    return Localize(
+                        "log.status_resisted",
+                        "{0} resists {1}.",
+                        "{0} resiste a {1}.",
+                        targetName,
+                        ResolveStatusName(combatEvent.Detail));
+                case CombatEventKind.Barrier:
+                    if (combatEvent.Detail == "barrier_applied")
+                    {
+                        return Localize(
+                            "log.barrier_applied",
+                            "{0} gains a {1}-point Barrier.",
+                            "{0} ottiene una Barriera da {1}.",
+                            targetName,
+                            combatEvent.Amount);
+                    }
+                    if (combatEvent.Detail == "barrier_absorbed")
+                    {
+                        return Localize(
+                            "log.barrier_absorbed",
+                            "{0}'s Barrier absorbs {1} damage.",
+                            "La Barriera di {0} assorbe {1} danni.",
+                            targetName,
+                            combatEvent.Amount);
+                    }
+                    return Localize(
+                        "log.barrier_expired",
+                        "{0}'s Barrier expires.",
+                        "La Barriera di {0} svanisce.",
+                        targetName);
+                case CombatEventKind.Knockout:
+                    return Localize(
+                        "log.knockout",
+                        "{0} is knocked out.",
+                        "{0} e fuori combattimento.",
+                        targetName);
+                case CombatEventKind.Failed:
+                    return ResolveFailureEvent(combatEvent.Detail, actorName);
+                case CombatEventKind.Victory:
+                    return Localize(
+                        "log.victory",
+                        "The enemy formation is defeated.",
+                        "La formazione nemica e sconfitta.");
+                case CombatEventKind.Defeat:
+                    return Localize(
+                        "log.defeat",
+                        "The party is defeated.",
+                        "Il party e sconfitto.");
+                case CombatEventKind.Escaped:
+                    return Localize(
+                        "log.escaped",
+                        "The party escapes.",
+                        "Il party fugge.");
+                default:
+                    return string.Empty;
+            }
+        }
+
+        private string ResolveFeedbackText(CombatEvent combatEvent)
+        {
+            if (combatEvent == null)
+            {
+                return string.Empty;
+            }
+
+            switch (combatEvent.Kind)
+            {
+                case CombatEventKind.Damage:
+                    return combatEvent.Critical
+                        ? Localize(
+                            "feedback.critical_damage",
+                            "Critical -{0}",
+                            "Critico -{0}",
+                            combatEvent.Amount)
+                        : Localize(
+                            "feedback.damage",
+                            "-{0}",
+                            "-{0}",
+                            combatEvent.Amount);
+                case CombatEventKind.Healing:
+                    return Localize(
+                        "feedback.healing",
+                        "+{0} HP",
+                        "+{0} PS",
+                        combatEvent.Amount);
+                case CombatEventKind.Energy:
+                    return combatEvent.Amount > 0
+                        ? Localize(
+                            "feedback.energy",
+                            "+{0} EN",
+                            "+{0} EN",
+                            combatEvent.Amount)
+                        : string.Empty;
+                case CombatEventKind.Miss:
+                    return Localize(
+                        "feedback.miss",
+                        "Miss",
+                        "Mancato");
+                case CombatEventKind.Guard:
+                    return Localize(
+                        "feedback.guard",
+                        "Guard",
+                        "Difesa");
+                case CombatEventKind.Dodge:
+                    return Localize(
+                        "feedback.dodge",
+                        "Dodge",
+                        "Schivata");
+                case CombatEventKind.Modifier:
+                    return ResolveModifierDetail(combatEvent.Detail);
+                case CombatEventKind.StatusApplied:
+                    return ResolveStatusName(combatEvent.Detail);
+                case CombatEventKind.StatusRemoved:
+                    return Localize(
+                        "feedback.status_removed",
+                        "Cleansed",
+                        "Rimosso");
+                case CombatEventKind.StatusResisted:
+                    return Localize(
+                        "feedback.status_resisted",
+                        "Resisted",
+                        "Resistito");
+                case CombatEventKind.Barrier:
+                    return combatEvent.Detail == "barrier_absorbed"
+                        ? Localize(
+                            "feedback.barrier_absorbed",
+                            "Barrier -{0}",
+                            "Barriera -{0}",
+                            combatEvent.Amount)
+                        : combatEvent.Detail == "barrier_applied"
+                            ? Localize(
+                                "feedback.barrier_applied",
+                                "Barrier +{0}",
+                                "Barriera +{0}",
+                                combatEvent.Amount)
+                            : string.Empty;
+                case CombatEventKind.Item:
+                    return Localize(
+                        "feedback.item",
+                        "Item",
+                        "Oggetto");
+                case CombatEventKind.Knockout:
+                    return Localize(
+                        "feedback.knockout",
+                        "K.O.",
+                        "K.O.");
+                case CombatEventKind.Failed:
+                    return Localize(
+                        "feedback.failed",
+                        "Failed",
+                        "Fallita");
+                case CombatEventKind.Victory:
+                    return Localize(
+                        "feedback.victory",
+                        "Victory",
+                        "Vittoria");
+                case CombatEventKind.Defeat:
+                    return Localize(
+                        "feedback.defeat",
+                        "Defeat",
+                        "Sconfitta");
+                case CombatEventKind.Escaped:
+                    return Localize(
+                        "feedback.escaped",
+                        "Escaped",
+                        "Fuga");
+                default:
+                    return string.Empty;
+            }
+        }
+
+        private string ResolveFailureEvent(string detail, string actorName)
+        {
+            if (detail == "escape_failed")
+            {
+                return Localize(
+                    "log.escape_failed",
+                    "{0} cannot find a way out.",
+                    "{0} non trova una via di fuga.",
+                    actorName);
+            }
+            if (detail == "item_no_effect")
+            {
+                return Localize(
+                    "log.item_no_effect",
+                    "The item has no valid effect.",
+                    "L'oggetto non produce alcun effetto valido.");
+            }
+            if (detail == "action_blocked_by_status")
+            {
+                return Localize(
+                    "log.action_blocked",
+                    "{0} cannot act.",
+                    "{0} non puo agire.",
+                    actorName);
+            }
+            return Localize(
+                "log.action_failed",
+                "{0}'s action fails.",
+                "L'azione di {0} fallisce.",
+                actorName);
+        }
+
+        private string ResolveEventActionLabel(string detail)
+        {
+            if (Enum.TryParse(detail, true, out CombatCommandType command))
+            {
+                return ResolveCommandLabel(command);
+            }
+            return detail;
+        }
+
+        private string ResolveValidationError(string error)
+        {
+            switch (error)
+            {
+                case "not_enough_energy":
+                    return Localize(
+                        "warning.energy",
+                        "Not enough Energy.",
+                        "Energia insufficiente.");
+                case "bag_committed":
+                    return Localize(
+                        "warning.bag_committed",
+                        "The Bag is already committed this round.",
+                        "La Borsa e gia stata pianificata in questo round.");
+                case "heal_spent":
+                    return Localize(
+                        "warning.heal_spent",
+                        "This character has already used the universal Heal.",
+                        "Questo personaggio ha gia usato la Cura universale.");
+                case "technique_blocked":
+                    return Localize(
+                        "warning.technique_blocked",
+                        "A status prevents Techniques.",
+                        "Uno status impedisce le Tecniche.");
+                case "technique_spent":
+                    return Localize(
+                        "warning.technique_spent",
+                        "This Technique can be used only once per battle.",
+                        "Questa Tecnica puo essere usata una sola volta per battaglia.");
+                case "dodge_blocked":
+                    return Localize(
+                        "warning.dodge_blocked",
+                        "A status prevents Dodge.",
+                        "Uno status impedisce Schiva.");
+                case "escape_blocked":
+                    return Localize(
+                        "warning.escape_blocked",
+                        "A status prevents escape.",
+                        "Uno status impedisce la fuga.");
+                case "self_target_forbidden":
+                    return Localize(
+                        "warning.self_target_forbidden",
+                        "This Technique must target another ally.",
+                        "Questa Tecnica deve bersagliare un altro alleato.");
+                case "invalid_healing_target":
+                case "invalid_target":
+                    return Localize(
+                        "warning.target",
+                        "That target is not compatible.",
+                        "Quel bersaglio non e compatibile.");
+                default:
+                    return Localize(
+                        "warning.action",
+                        "That action cannot be planned.",
+                        "Quell'azione non puo essere pianificata.");
+            }
+        }
+
+        private string ResolveActionLabel(CombatActionSelection action)
+        {
+            if (action == null)
+            {
+                return string.Empty;
+            }
+            if (action.Command == CombatCommandType.Technique)
+            {
+                return action.Technique?.DisplayName.Resolve() ??
+                    ResolveCommandLabel(action.Command);
+            }
+            if (action.Command == CombatCommandType.Item)
+            {
+                return action.Item?.DisplayName.Resolve() ??
+                    ResolveCommandLabel(action.Command);
+            }
+            return ResolveCommandLabel(action.Command);
+        }
+
+        private string ResolveCommandLabel(CombatCommandType command)
+        {
+            switch (command)
+            {
+                case CombatCommandType.Attack:
+                    return Localize("command.attack", "Attack", "Attacca");
+                case CombatCommandType.Defend:
+                    return Localize("command.defend", "Defend", "Difendi");
+                case CombatCommandType.Dodge:
+                    return Localize("command.dodge", "Dodge", "Schiva");
+                case CombatCommandType.Heal:
+                    return Localize("command.heal", "Heal", "Cura");
+                case CombatCommandType.Item:
+                    return Localize("command.item", "Bag", "Borsa");
+                case CombatCommandType.Technique:
+                    return Localize(
+                        "command.technique",
+                        "Technique",
+                        "Tecnica");
+                case CombatCommandType.Escape:
+                    return Localize("command.escape", "Escape", "Fuggi");
+                default:
+                    return command.ToString();
+            }
+        }
+
+        private string ResolveTargetsLabel(CombatActionSelection action)
+        {
+            if (action.TargetRuntimeIds.Count == 0)
+            {
+                if (action.Technique != null)
+                {
+                    return ResolveTargetLabel(action.Technique.Target);
+                }
+                if (action.Item != null &&
+                    action.Item.Target == ItemTarget.AllPartyMembers)
+                {
+                    return Localize(
+                        "target.all_allies",
+                        "All allies",
+                        "Tutti gli alleati");
+                }
+                return string.Empty;
+            }
+
+            var names = new List<string>();
+            for (int i = 0; i < action.TargetRuntimeIds.Count; i++)
+            {
+                CombatantState target = session.FindCombatant(
+                    action.TargetRuntimeIds[i]);
+                if (target != null)
+                {
+                    names.Add(target.DisplayName);
+                }
+            }
+            return string.Join(", ", names);
+        }
+
+        private string ResolveTargetLabel(TechniqueTarget target)
+        {
+            switch (target)
+            {
+                case TechniqueTarget.Self:
+                    return Localize("target.self", "Self", "Se stesso");
+                case TechniqueTarget.SingleAlly:
+                    return Localize(
+                        "target.single_ally",
+                        "One ally",
+                        "Un alleato");
+                case TechniqueTarget.AllAllies:
+                    return Localize(
+                        "target.all_allies",
+                        "All allies",
+                        "Tutti gli alleati");
+                case TechniqueTarget.SingleEnemy:
+                    return Localize(
+                        "target.single_enemy",
+                        "One enemy",
+                        "Un nemico");
+                case TechniqueTarget.AllEnemies:
+                    return Localize(
+                        "target.all_enemies",
+                        "All enemies",
+                        "Tutti i nemici");
+                case TechniqueTarget.AnyCombatant:
+                    return Localize(
+                        "target.any",
+                        "Any combatant",
+                        "Qualsiasi combattente");
+                default:
+                    return Localize(
+                        "target.everyone",
+                        "All combatants",
+                        "Tutti i combattenti");
+            }
+        }
+
+        private string ResolvePhaseLabel(CombatPhase phase)
+        {
+            switch (phase)
+            {
+                case CombatPhase.PlayerSelection:
+                    return Localize(
+                        "phase.planning",
+                        "Planning",
+                        "Pianificazione");
+                case CombatPhase.RoundPreview:
+                    return Localize(
+                        "phase.preview",
+                        "Timeline",
+                        "Sequenza");
+                case CombatPhase.Resolving:
+                    return Localize(
+                        "phase.resolving",
+                        "Resolving",
+                        "Risoluzione");
+                case CombatPhase.Victory:
+                    return Localize("phase.victory", "Victory", "Vittoria");
+                case CombatPhase.Defeat:
+                    return Localize("phase.defeat", "Defeat", "Sconfitta");
+                case CombatPhase.Escaped:
+                    return Localize("phase.escaped", "Escaped", "Fuga");
+                default:
+                    return string.Empty;
+            }
+        }
+
+        private string ResolveStatusName(string statusId)
+        {
+            StatusDefinition definition = contentCatalog?.FindStatus(statusId);
+            if (definition != null)
+            {
+                return definition.DisplayName.Resolve();
+            }
+            switch (statusId)
+            {
+                case "common_status":
+                case "common_statuses":
+                    return Localize(
+                        "status.common_effects",
+                        "common effects",
+                        "effetti comuni");
+                case "control_status":
+                case "control_statuses":
+                    return Localize(
+                        "status.control_effects",
+                        "control effects",
+                        "effetti di controllo");
+                case "positive_status":
+                    return Localize(
+                        "status.positive_effect",
+                        "a positive effect",
+                        "un effetto positivo");
+                case "negative_modifiers_removed":
+                    return Localize(
+                        "status.negative_effects",
+                        "negative effects",
+                        "effetti negativi");
+                case "initiative_delay":
+                    return Localize(
+                        "status.initiative_delay",
+                        "initiative delay",
+                        "ritardo d'iniziativa");
+                default:
+                    return string.IsNullOrWhiteSpace(statusId)
+                        ? Localize("status.effect", "an effect", "un effetto")
+                        : statusId.Replace('_', ' ');
+            }
+        }
+
+        private string ResolveModifierLabel(CombatModifierState modifier)
+        {
+            string label = ResolveModifierDetail(modifier.Kind.ToString());
+            return modifier.RemainingRounds > 0
+                ? label + " " + modifier.RemainingRounds
+                : label;
+        }
+
+        private string ResolveModifierDetail(string detail)
+        {
+            switch (detail)
+            {
+                case "AttackPercent":
+                    return Localize("modifier.attack", "Attack", "Attacco");
+                case "DefensePercent":
+                    return Localize("modifier.defense", "Defense", "Difesa");
+                case "TechniquePercent":
+                    return Localize(
+                        "modifier.technique",
+                        "Technique",
+                        "Tecnica");
+                case "SpeedPercent":
+                    return Localize("modifier.speed", "Speed", "Velocita");
+                case "EvasionFlat":
+                    return Localize(
+                        "modifier.evasion",
+                        "Evasion",
+                        "Elusione");
+                case "PeriodicHealPercent":
+                    return Localize(
+                        "modifier.thread",
+                        "Thread",
+                        "Filo");
+                case "Provoke":
+                    return Localize(
+                        "modifier.provoke",
+                        "Provoked",
+                        "Provocato");
+                case "AbyssalMark":
+                    return Localize(
+                        "modifier.abyssal_mark",
+                        "Abyssal Mark",
+                        "Marchio abissale");
+                case "NextAttackInfallible":
+                    return Localize(
+                        "modifier.infallible",
+                        "Certain strike",
+                        "Colpo certo");
+                case "TechniqueCostReduction":
+                    return Localize(
+                        "modifier.discount",
+                        "Technique discount",
+                        "Sconto Tecnica");
+                case "intent_revealed":
+                    return Localize(
+                        "modifier.intent",
+                        "Intent revealed",
+                        "Intento rivelato");
+                case "negative_modifiers_removed":
+                    return Localize(
+                        "modifier.cleansed",
+                        "Negative effects removed",
+                        "Effetti negativi rimossi");
+                case "initiative_advanced":
+                    return Localize(
+                        "modifier.initiative_advanced",
+                        "Initiative advanced",
+                        "Iniziativa anticipata");
+                case "initiative_delayed":
+                    return Localize(
+                        "modifier.initiative_delayed",
+                        "Initiative delayed",
+                        "Iniziativa ritardata");
+                case "timeline_reordered":
+                    return Localize(
+                        "modifier.timeline_reordered",
+                        "Timeline reordered",
+                        "Sequenza riordinata");
+                default:
+                    return detail;
+            }
+        }
+
+        private CombatActionSelection FindTimelineAction(string actorRuntimeId)
+        {
+            for (int i = 0; i < session.Timeline.Count; i++)
+            {
+                if (string.Equals(
+                    session.Timeline[i].ActorRuntimeId,
+                    actorRuntimeId,
+                    StringComparison.OrdinalIgnoreCase))
+                {
+                    return session.Timeline[i];
+                }
+            }
+            return null;
+        }
+
+        private bool HasAvailableTechnique(CombatantState actor)
+        {
+            IReadOnlyList<TechniqueDefinition> techniques =
+                actor.CharacterDefinition?.Techniques;
+            if (techniques == null)
+            {
+                return false;
+            }
+            for (int i = 0; i < techniques.Count; i++)
+            {
+                TechniqueDefinition technique = techniques[i];
+                if (technique != null &&
+                    technique.UnlockLevel <= actor.Level &&
+                    (technique.HasDirectDamage ||
+                     technique.HasResolvableEffects))
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        private bool CanUseUniversalHeal(CombatantState actor)
+        {
+            bool healer = actor.CharacterDefinition != null &&
+                actor.CharacterDefinition.Role == CharacterRole.Healer;
+            return (healer || !actor.UniversalHealUsed) &&
+                WoundedCombatants(session.Party).Count > 0;
+        }
+
+        private bool HasCombatItem()
+        {
+            for (int i = 0; i < inventory.Items.Count; i++)
+            {
+                InventoryItemSaveData savedItem = inventory.Items[i];
+                ConsumableItemDefinition item = savedItem != null
+                    ? inventory.FindDefinition(savedItem.itemId) as
+                        ConsumableItemDefinition
+                    : null;
+                if (item != null &&
+                    savedItem.quantity > 0 &&
+                    item.CanUseIn(ItemUsageContext.Combat) &&
+                    CanItemAffectAnyone(item))
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        private bool CanItemAffectAnyone(ConsumableItemDefinition item)
+        {
+            if (item == null)
+            {
+                return false;
+            }
+            if (item.EffectKind == ConsumableEffectKind.ReviveHealthPercent)
+            {
+                return DefeatedCombatants(session.Party).Count > 0;
+            }
+            if (item.EffectKind == ConsumableEffectKind.HealHealthPercent)
+            {
+                return WoundedCombatants(session.Party).Count > 0;
+            }
+            return HasLivingCombatant(session.Party);
+        }
+
+        private static List<CombatantState> LivingCombatants(
+            IReadOnlyList<CombatantState> source)
+        {
+            var values = new List<CombatantState>();
+            for (int i = 0; i < source.Count; i++)
+            {
+                if (!source[i].IsDefeated)
+                {
+                    values.Add(source[i]);
+                }
+            }
+            return values;
+        }
+
+        private static List<CombatantState> WoundedCombatants(
+            IReadOnlyList<CombatantState> source)
+        {
+            var values = new List<CombatantState>();
+            for (int i = 0; i < source.Count; i++)
+            {
+                if (!source[i].IsDefeated &&
+                    source[i].CurrentHealth < source[i].MaximumHealth)
+                {
+                    values.Add(source[i]);
+                }
+            }
+            return values;
+        }
+
+        private static List<CombatantState> DefeatedCombatants(
+            IReadOnlyList<CombatantState> source)
+        {
+            var values = new List<CombatantState>();
+            for (int i = 0; i < source.Count; i++)
+            {
+                if (source[i].IsDefeated)
+                {
+                    values.Add(source[i]);
+                }
+            }
+            return values;
+        }
+
+        private static bool HasLivingCombatant(
+            IReadOnlyList<CombatantState> source)
+        {
+            for (int i = 0; i < source.Count; i++)
+            {
+                if (!source[i].IsDefeated)
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        private static bool HasConsciousCombatant(
+            IReadOnlyList<CombatantState> source)
+        {
+            return HasLivingCombatant(source);
+        }
+
+        private void SetWarning(string warning)
+        {
+            sceneView.warningText.text = warning ?? string.Empty;
+            sceneView.warningText.gameObject.SetActive(
+                !string.IsNullOrWhiteSpace(warning));
+        }
+
+        private void HandleLocaleChanged(Locale locale)
+        {
+            if (sceneView == null)
+            {
+                return;
+            }
+            RefreshStaticText();
+            if (session != null)
+            {
+                RefreshAllState();
+            }
+        }
+
+        private static void ClearGeneratedViews(
+            RectTransform parent,
+            GameObject template)
+        {
+            if (parent == null)
+            {
+                return;
+            }
+            for (int i = parent.childCount - 1; i >= 0; i--)
+            {
+                GameObject child = parent.GetChild(i).gameObject;
+                if (child == template)
+                {
+                    continue;
+                }
+                child.SetActive(false);
+                Destroy(child);
+            }
+        }
+
+        private static void SelectSelectable(Selectable selectable)
+        {
+            if (selectable == null || !selectable.IsInteractable())
+            {
+                return;
+            }
+            EventSystem.current?.SetSelectedGameObject(selectable.gameObject);
+        }
+
+        private static void EnsureEventSystem()
+        {
+            if (EventSystem.current != null)
+            {
+                return;
+            }
+            var eventSystemObject = new GameObject("EventSystem");
+            eventSystemObject.AddComponent<EventSystem>();
+            eventSystemObject.AddComponent<InputSystemUIInputModule>();
+        }
+
+        private static string Localize(
+            string key,
+            string englishFallback,
+            string italianFallback,
+            params object[] arguments)
+        {
+            string value = string.Empty;
+            try
+            {
+                value = LocalizationSettings.StringDatabase.GetLocalizedString(
+                    LocalizationTable,
+                    key,
+                    arguments,
+                    LocalizationSettings.SelectedLocale);
+            }
+            catch (Exception)
+            {
+                // Fallbacks keep combat usable while Localization initializes.
+            }
+
+            if (string.IsNullOrWhiteSpace(value) ||
+                value.StartsWith(
+                    "No translation found for",
+                    StringComparison.Ordinal))
+            {
+                bool italian = LocalizationSettings.SelectedLocale != null
+                    ? LocalizationSettings.SelectedLocale.Identifier.Code
+                        .StartsWith(
+                            "it",
+                            StringComparison.OrdinalIgnoreCase)
+                    : PlayerPrefs.GetString("divinium.language", "en")
+                        .StartsWith(
+                            "it",
+                            StringComparison.OrdinalIgnoreCase);
+                value = italian ? italianFallback : englishFallback;
+                if (arguments != null && arguments.Length > 0)
+                {
+                    value = string.Format(value, arguments);
+                }
+            }
+            return value;
+        }
+    }
+}

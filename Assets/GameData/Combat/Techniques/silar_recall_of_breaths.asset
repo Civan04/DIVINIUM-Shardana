@@ -23,11 +23,24 @@ MonoBehaviour:
     entryKey: technique.silar.recall_of_breaths.description
     englishFallback: Once per battle, revives every KO ally. A single revived ally
       returns with more health.
-    italianFallback: Una volta per battaglia rianima tutti gli alleati KO. Se è uno
-      solo, ritorna con più salute.
+    italianFallback: "Una volta per battaglia rianima tutti gli alleati KO. Se \xE8
+      uno solo, ritorna con pi\xF9 salute."
   unlockLevel: 22
   energyCost: 100
   initiativePriority: 0
   target: 2
+  allowSelfTarget: 1
+  oncePerBattle: 1
   hits: []
+  effects:
+  - effectKind: 5
+    recipient: 4
+    modifierKind: 0
+    status: {fileID: 0}
+    primaryValue: 0.25
+    secondaryValue: 0.5
+    durationRounds: 0
+    requiresSuccessfulHit: 0
+    requiresConditionalHit: 0
+    excludeActor: 1
   icon: {fileID: 0}

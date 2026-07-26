@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0701d989bb14f60a494154212de7c815, type: 3}
+  m_Name: bleeding
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Combat.StatusDefinition
+  statusId: bleeding
+  displayName:
+    tableName: GameData
+    entryKey: status.bleeding.name
+    englishFallback: Bleeding
+    italianFallback: Sanguinamento
+  description:
+    tableName: GameData
+    entryKey: status.bleeding.description
+    englishFallback: Loses 5% maximum HP at round end, but cannot fall below 1 HP.
+    italianFallback: Perde il 5% dei PS massimi a fine round, senza scendere sotto
+      1 PS.
+  category: 1
+  defaultDurationRounds: 3
+  stackPolicy: 0
+  dispelGroup: 1
+  bossConversionStatusId: 
+  effects:
+  - effectKind: 9
+    value: -0.05
+  icon: {fileID: 0}

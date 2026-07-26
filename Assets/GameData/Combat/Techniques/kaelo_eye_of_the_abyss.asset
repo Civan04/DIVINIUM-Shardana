@@ -29,5 +29,38 @@ MonoBehaviour:
   energyCost: 25
   initiativePriority: 0
   target: 3
+  allowSelfTarget: 1
+  oncePerBattle: 0
   hits: []
+  effects:
+  - effectKind: 3
+    recipient: 0
+    modifierKind: 0
+    status: {fileID: 0}
+    primaryValue: 0
+    secondaryValue: 0
+    durationRounds: 0
+    requiresSuccessfulHit: 0
+    requiresConditionalHit: 0
+    excludeActor: 0
+  - effectKind: 6
+    recipient: 0
+    modifierKind: 0
+    status: {fileID: 11400000, guid: fd9d379bdf83fcf0f9f6f9a43a2318b9, type: 2}
+    primaryValue: 0
+    secondaryValue: 0
+    durationRounds: 3
+    requiresSuccessfulHit: 0
+    requiresConditionalHit: 0
+    excludeActor: 0
+  - effectKind: 2
+    recipient: 1
+    modifierKind: 10
+    status: {fileID: 0}
+    primaryValue: 0
+    secondaryValue: 0
+    durationRounds: 99
+    requiresSuccessfulHit: 0
+    requiresConditionalHit: 0
+    excludeActor: 0
   icon: {fileID: 0}

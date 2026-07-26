@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0701d989bb14f60a494154212de7c815, type: 3}
+  m_Name: defense_up
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Combat.StatusDefinition
+  statusId: defense_up
+  displayName:
+    tableName: GameData
+    entryKey: status.defense_up.name
+    englishFallback: Steadiness
+    italianFallback: Saldezza
+  description:
+    tableName: GameData
+    entryKey: status.defense_up.description
+    englishFallback: Defense +20%.
+    italianFallback: Difesa +20%.
+  category: 0
+  defaultDurationRounds: 3
+  stackPolicy: 0
+  dispelGroup: 1
+  bossConversionStatusId: 
+  effects:
+  - effectKind: 1
+    value: 0.2
+  icon: {fileID: 0}

@@ -29,10 +29,39 @@ MonoBehaviour:
   energyCost: 25
   initiativePriority: 0
   target: 4
+  allowSelfTarget: 1
+  oncePerBattle: 0
   hits:
   - scalingStat: 1
     damageType: 1
     coefficient: 0.7
     baseAccuracy: 100
     infallible: 0
+    defenseIgnorePercent: 0
+    conditionalStatusId:
+    conditionalDamagePercent: 0
+    conditionalDefenseIgnorePercent: 0
+    consumeConditionalStatus: 0
+    criticalWhenConditionalStatus: 0
+  effects:
+  - effectKind: 6
+    recipient: 0
+    modifierKind: 0
+    status: {fileID: 11400000, guid: 1c1f87f29f5228e078d5aea2627815b1, type: 2}
+    primaryValue: 0
+    secondaryValue: 0
+    durationRounds: 1
+    requiresSuccessfulHit: 1
+    requiresConditionalHit: 0
+    excludeActor: 0
+  - effectKind: 6
+    recipient: 0
+    modifierKind: 0
+    status: {fileID: 11400000, guid: 3afd9fbd0591d8f3498817a08196fb76, type: 2}
+    primaryValue: 0
+    secondaryValue: 0
+    durationRounds: 1
+    requiresSuccessfulHit: 1
+    requiresConditionalHit: 0
+    excludeActor: 0
   icon: {fileID: 0}

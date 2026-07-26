@@ -29,10 +29,29 @@ MonoBehaviour:
   energyCost: 40
   initiativePriority: 0
   target: 3
+  allowSelfTarget: 1
+  oncePerBattle: 0
   hits:
   - scalingStat: 1
     damageType: 1
     coefficient: 2.2
     baseAccuracy: 105
     infallible: 0
+    defenseIgnorePercent: 0
+    conditionalStatusId: abyssal_mark
+    conditionalDamagePercent: 0
+    conditionalDefenseIgnorePercent: 0.35
+    consumeConditionalStatus: 1
+    criticalWhenConditionalStatus: 0
+  effects:
+  - effectKind: 6
+    recipient: 0
+    modifierKind: 0
+    status: {fileID: 11400000, guid: c1b6962d1f31df2458ec91cdd376c202, type: 2}
+    primaryValue: 0
+    secondaryValue: 0
+    durationRounds: 2
+    requiresSuccessfulHit: 1
+    requiresConditionalHit: 1
+    excludeActor: 0
   icon: {fileID: 0}

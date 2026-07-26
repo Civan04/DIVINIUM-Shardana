@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7be6156b60ba95b5f95d4186f69966f1, type: 3}
+  m_Name: concord_guard
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Combat.EnemyDefinition
+  enemyId: concord_guard
+  displayName:
+    tableName: GameData
+    entryKey: enemy.concord_guard.name
+    englishFallback: Concord Guard
+    italianFallback: Guardia della Concordia
+  archetypeName:
+    tableName: GameData
+    entryKey: enemy.concord_guard.archetype
+    englishFallback: Physical Defender
+    italianFallback: Difensore Fisico
+  description:
+    tableName: GameData
+    entryKey: enemy.concord_guard.description
+    englishFallback: A disciplined guard who protects the arena formation.
+    italianFallback: Una guardia disciplinata che protegge la formazione dell'arena.
+  level: 2
+  nature: 0
+  affinityType: 1
+  basicAttackType: 1
+  baseCriticalChance: 0.03
+  stats:
+    maxHealth: 106
+    attack: 17
+    defense: 20
+    technique: 11
+    speed: 12
+    accuracy: 96
+    evasion: 2
+  aiProfile: 3
+  elite: 0
+  statusResistance: 0
+  techniques:
+  - {fileID: 11400000, guid: 81794c6d1645a98ff83b28f61117cc5e, type: 2}
+  - {fileID: 11400000, guid: bfca404d1467da82186adb32429ff647, type: 2}
+  experienceReward: 40
+  bronzeReward: 12
+  portrait: {fileID: 0}

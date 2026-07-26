@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b31aa69d4e571759b3c16d36b4f0a07, type: 3}
+  m_Name: arena_formation_trial
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Combat.EncounterDefinition
+  encounterId: arena_formation_trial
+  displayName:
+    tableName: GameData
+    entryKey: encounter.arena_formation_trial.name
+    englishFallback: Arena Formation
+    italianFallback: Formazione dell'Arena
+  description:
+    tableName: GameData
+    entryKey: encounter.arena_formation_trial.description
+    englishFallback: An Assault and Defender pair test pressure and protection.
+    italianFallback: Una coppia Assalto-Difensore mette alla prova pressione e protezione.
+  fieldConditionName:
+    tableName: GameData
+    entryKey: encounter.arena_formation_trial.field
+    englishFallback: Ritual Mandate
+    italianFallback: Mandato Rituale
+  enemies:
+  - enemy: {fileID: 11400000, guid: f6f513ea35b5a4db09910e15bd6a44fd, type: 2}
+    count: 1
+  - enemy: {fileID: 11400000, guid: ca8dc3b0b0324db3e8a618b16a208371, type: 2}
+    count: 1
+  escapeAllowed: 1
+  escapeChance: 0.8
+  itemRewards:
+  - itemId: linen_bandage
+    quantity: 1
+  deterministicSeed: 2102

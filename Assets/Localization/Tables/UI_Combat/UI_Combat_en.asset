@@ -1,0 +1,674 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: UI_Combat_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: 817ae5ba705b5af46b7a83d5dddc609a, type: 2}
+  m_Metadata:
+    m_Items:
+    - rid: 5254403943585021954
+  m_TableData:
+  - m_Id: 1212649472
+    m_Localized: Enemies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1237815296
+    m_Localized: Party
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1237815297
+    m_Localized: Timeline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1237815298
+    m_Localized: 'Field: {0}'
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021954
+  - m_Id: 1242009600
+    m_Localized: Round {0}
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021954
+  - m_Id: 1242009601
+    m_Localized: Lv.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203904
+    m_Localized: HP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203905
+    m_Localized: EN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203906
+    m_Localized: Undo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203907
+    m_Localized: Confirm round
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203908
+    m_Localized: Back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203909
+    m_Localized: Combat log
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203910
+    m_Localized: Attack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203911
+    m_Localized: Technique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203912
+    m_Localized: Defend
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203913
+    m_Localized: Dodge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203914
+    m_Localized: Heal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203915
+    m_Localized: Bag
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203916
+    m_Localized: Escape
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203917
+    m_Localized: Planning
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203918
+    m_Localized: Timeline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203919
+    m_Localized: Resolving
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203920
+    m_Localized: Victory
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203921
+    m_Localized: Defeat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203922
+    m_Localized: Escaped
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203923
+    m_Localized: '{0}''s action'
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021954
+  - m_Id: 1246203924
+    m_Localized: Choose a command.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203925
+    m_Localized: '{0}: Techniques'
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021954
+  - m_Id: 1246203926
+    m_Localized: Choose a Technique.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203927
+    m_Localized: '{0}: Bag'
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021954
+  - m_Id: 1246203928
+    m_Localized: Choose a combat item.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203929
+    m_Localized: '{0}: Target'
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021954
+  - m_Id: 1246203930
+    m_Localized: Choose an enemy.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203931
+    m_Localized: Choose an ally.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203932
+    m_Localized: Choose a combatant.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203933
+    m_Localized: Choose the item target.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203934
+    m_Localized: Projected timeline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203935
+    m_Localized: Review the order, then confirm the round.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203936
+    m_Localized: Round {0}
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021954
+  - m_Id: 1246203937
+    m_Localized: Actions are resolving.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203938
+    m_Localized: Party plan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203939
+    m_Localized: No actions planned.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203940
+    m_Localized: '{0} Energy | {1}'
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021954
+  - m_Id: 1246203941
+    m_Localized: 'Quantity: {0}'
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021954
+  - m_Id: 1246203942
+    m_Localized: Level {0} | HP {1}/{2}
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021954
+  - m_Id: 1246203943
+    m_Localized: Self
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203944
+    m_Localized: One ally
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203945
+    m_Localized: All allies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203946
+    m_Localized: One enemy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203947
+    m_Localized: All enemies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203948
+    m_Localized: Any combatant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203949
+    m_Localized: All combatants
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203950
+    m_Localized: 'Intent: Hostile'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203951
+    m_Localized: 'Intent: {0}'
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021954
+  - m_Id: 1246203952
+    m_Localized: 'Intent: Revealed'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203953
+    m_Localized: Unknown intent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203954
+    m_Localized: K.O.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203955
+    m_Localized: Defending
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203956
+    m_Localized: Dodging
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203957
+    m_Localized: Ready
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203958
+    m_Localized: No Techniques available
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203959
+    m_Localized: No combat items
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203960
+    m_Localized: No compatible target
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203961
+    m_Localized: Not enough Energy.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203962
+    m_Localized: The Bag is already committed this round.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203963
+    m_Localized: That target is not compatible.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203964
+    m_Localized: Choose Escape to leave combat.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203965
+    m_Localized: Continue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203966
+    m_Localized: Victory
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203967
+    m_Localized: Defeat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203968
+    m_Localized: Escaped
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203969
+    m_Localized: The enemy formation has been defeated.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203970
+    m_Localized: 'Bronze: +{0}'
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021954
+  - m_Id: 1246203971
+    m_Localized: '{0}: +{1} EXP'
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021954
+  - m_Id: 1246203972
+    m_Localized: 'Item rewards: {0}'
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021954
+  - m_Id: 1246203973
+    m_Localized: 'Combat begins: {0}.'
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021954
+  - m_Id: 1246203974
+    m_Localized: '{0} uses {1}.'
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021954
+  - m_Id: 1246203975
+    m_Localized: '{0} takes {1} damage.'
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021954
+  - m_Id: 1246203976
+    m_Localized: '{0} takes {1} damage. Critical hit!'
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021954
+  - m_Id: 1246203977
+    m_Localized: '{0} recovers {1} HP.'
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021954
+  - m_Id: 1246203978
+    m_Localized: '{0}''s attack misses {1}.'
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021954
+  - m_Id: 1246203979
+    m_Localized: '{0} takes a defensive stance.'
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021954
+  - m_Id: 1246203980
+    m_Localized: '{0} gains {1} Energy.'
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021954
+  - m_Id: 1246203981
+    m_Localized: '{0}: {1}.'
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021954
+  - m_Id: 1246203982
+    m_Localized: '{0} is knocked out.'
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021954
+  - m_Id: 1246203983
+    m_Localized: The enemy formation is defeated.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203984
+    m_Localized: The party is defeated.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203985
+    m_Localized: The party escapes.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646162825216
+    m_Localized: Ties use natural Speed, side, slot and internal ID in that order.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646187991040
+    m_Localized: The projected timeline is resolved deterministically.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646187991041
+    m_Localized: Each conscious party member plans one action before the round begins.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646187991042
+    m_Localized: Deal Physical damage and gain 10 Energy.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646187991043
+    m_Localized: Spend Energy to use one of this character's permanent Techniques.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646187991044
+    m_Localized: Act early, halve incoming damage and gain 15 Energy.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646187991045
+    m_Localized: Gain 35 Evasion until the next action and Energy when avoiding a
+      hit.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646187991046
+    m_Localized: Use the universal basic heal on one wounded ally.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646187991047
+    m_Localized: Use one combat item. The party may open the Bag once per round.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646187991048
+    m_Localized: Attempt to leave the encounter before other actions resolve.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646187991049
+    m_Localized: Energy is battle-only and resets after combat.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646187991050
+    m_Localized: Only one Bag action can be committed by the party each round.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646187991051
+    m_Localized: Only compatible targets are shown.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646187991052
+    m_Localized: This character has already used the universal Heal.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646192185344
+    m_Localized: That action cannot be planned.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646192185345
+    m_Localized: The round plan is incomplete.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646192185346
+    m_Localized: There is no planned action to undo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646192185347
+    m_Localized: The party left the encounter. Current Health was preserved.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646192185348
+    m_Localized: The training trial ended. The pre-battle party state was restored.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646192185349
+    m_Localized: '{0} prepares to dodge.'
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021954
+  - m_Id: 5646192185350
+    m_Localized: '{0} avoids the hit and gains {1} Energy.'
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021954
+  - m_Id: 5646192185351
+    m_Localized: '{0} cannot find a way out.'
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021954
+  - m_Id: 5646192185352
+    m_Localized: The item has no valid effect.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646192185353
+    m_Localized: '{0}''s action fails.'
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021954
+  - m_Id: 5646192185354
+    m_Localized: The item could not be removed from the inventory.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646192185355
+    m_Localized: '{0} reward item(s) did not fit in the inventory.'
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021954
+  - m_Id: 5646192185356
+    m_Localized: Obtained {0} x{1}.
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021954
+  - m_Id: 5646192185357
+    m_Localized: Attack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646192185358
+    m_Localized: Defense
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646192185359
+    m_Localized: Technique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646192185360
+    m_Localized: Speed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646192185361
+    m_Localized: Evasion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646192185362
+    m_Localized: Thread
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646192185363
+    m_Localized: Provoked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646192185364
+    m_Localized: Abyssal Mark
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646192185365
+    m_Localized: Certain strike
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646192185366
+    m_Localized: Technique discount
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646192185367
+    m_Localized: Intent revealed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646192185368
+    m_Localized: Negative effects removed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13652321603584
+    m_Localized: Critical -{0}
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021954
+  - m_Id: 13652350963712
+    m_Localized: -{0}
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021954
+  - m_Id: 13652350963713
+    m_Localized: +{0} HP
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021954
+  - m_Id: 13652350963714
+    m_Localized: +{0} EN
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021954
+  - m_Id: 13652350963715
+    m_Localized: Miss
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13652350963716
+    m_Localized: Guard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13652350963717
+    m_Localized: Dodge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13652355158016
+    m_Localized: Item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13652355158017
+    m_Localized: K.O.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13652355158018
+    m_Localized: Failed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13652355158019
+    m_Localized: Victory
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13652355158020
+    m_Localized: Defeat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13652355158021
+    m_Localized: Escaped
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33942355283968
+    m_Localized: Initiative advanced
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33942397227008
+    m_Localized: Initiative delayed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33942397227009
+    m_Localized: Timeline reordered
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33942397227010
+    m_Localized: initiative delay
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 5254403943585021954
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 
+        m_SharedEntries:
+        - id: 1237815298
+        - id: 1242009600
+        - id: 1246203923
+        - id: 1246203925
+        - id: 1246203927
+        - id: 1246203929
+        - id: 1246203936
+        - id: 1246203940
+        - id: 1246203941
+        - id: 1246203942
+        - id: 1246203951
+        - id: 1246203970
+        - id: 1246203971
+        - id: 1246203972
+        - id: 1246203973
+        - id: 1246203974
+        - id: 1246203975
+        - id: 1246203976
+        - id: 1246203977
+        - id: 1246203978
+        - id: 1246203979
+        - id: 1246203980
+        - id: 1246203981
+        - id: 1246203982
+        - id: 5646192185349
+        - id: 5646192185350
+        - id: 5646192185351
+        - id: 5646192185353
+        - id: 5646192185355
+        - id: 5646192185356
+        - id: 13652321603584
+        - id: 13652350963712
+        - id: 13652350963713
+        - id: 13652350963714

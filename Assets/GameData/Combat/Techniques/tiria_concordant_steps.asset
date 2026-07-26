@@ -23,11 +23,24 @@ MonoBehaviour:
     entryKey: technique.tiria.concordant_steps.description
     englishFallback: Raises party SPD and Evasion and cancels the first slow, immobilize
       or delay on each ally.
-    italianFallback: Aumenta VEL e Schiva del party e annulla il primo rallentamento,
-      immobilità o ritardo su ogni alleato.
+    italianFallback: "Aumenta VEL e Schiva del party e annulla il primo rallentamento,
+      immobilit\xE0 o ritardo su ogni alleato."
   unlockLevel: 14
   energyCost: 60
   initiativePriority: 0
   target: 2
+  allowSelfTarget: 1
+  oncePerBattle: 0
   hits: []
+  effects:
+  - effectKind: 6
+    recipient: 2
+    modifierKind: 0
+    status: {fileID: 11400000, guid: 0ab6ba3b16177c3a7bfc23ac1a35af86, type: 2}
+    primaryValue: 0
+    secondaryValue: 0
+    durationRounds: 2
+    requiresSuccessfulHit: 0
+    requiresConditionalHit: 0
+    excludeActor: 0
   icon: {fileID: 0}

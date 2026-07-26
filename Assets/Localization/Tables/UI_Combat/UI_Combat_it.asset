@@ -1,0 +1,678 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: UI_Combat_it
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: it
+  m_SharedData: {fileID: 11400000, guid: 817ae5ba705b5af46b7a83d5dddc609a, type: 2}
+  m_Metadata:
+    m_Items:
+    - rid: 5254403943585021953
+  m_TableData:
+  - m_Id: 1212649472
+    m_Localized: Nemici
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1237815296
+    m_Localized: Party
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1237815297
+    m_Localized: Sequenza
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1237815298
+    m_Localized: 'Campo: {0}'
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021953
+  - m_Id: 1242009600
+    m_Localized: Round {0}
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021953
+  - m_Id: 1242009601
+    m_Localized: Lv.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203904
+    m_Localized: PS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203905
+    m_Localized: EN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203906
+    m_Localized: Annulla
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203907
+    m_Localized: Conferma round
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203908
+    m_Localized: Indietro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203909
+    m_Localized: Registro di battaglia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203910
+    m_Localized: Attacca
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203911
+    m_Localized: Tecnica
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203912
+    m_Localized: Difendi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203913
+    m_Localized: Schiva
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203914
+    m_Localized: Cura
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203915
+    m_Localized: Borsa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203916
+    m_Localized: Fuggi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203917
+    m_Localized: Pianificazione
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203918
+    m_Localized: Sequenza
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203919
+    m_Localized: Risoluzione
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203920
+    m_Localized: Vittoria
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203921
+    m_Localized: Sconfitta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203922
+    m_Localized: Fuga
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203923
+    m_Localized: Azione di {0}
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021953
+  - m_Id: 1246203924
+    m_Localized: Scegli un comando.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203925
+    m_Localized: '{0}: Tecniche'
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021953
+  - m_Id: 1246203926
+    m_Localized: Scegli una Tecnica.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203927
+    m_Localized: '{0}: Borsa'
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021953
+  - m_Id: 1246203928
+    m_Localized: Scegli un oggetto da combattimento.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203929
+    m_Localized: '{0}: Bersaglio'
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021953
+  - m_Id: 1246203930
+    m_Localized: Scegli un nemico.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203931
+    m_Localized: Scegli un alleato.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203932
+    m_Localized: Scegli un combattente.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203933
+    m_Localized: Scegli il bersaglio dell'oggetto.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203934
+    m_Localized: Sequenza prevista
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203935
+    m_Localized: Controlla l'ordine, poi conferma il round.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203936
+    m_Localized: Round {0}
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021953
+  - m_Id: 1246203937
+    m_Localized: Le azioni sono in esecuzione.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203938
+    m_Localized: Piano del party
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203939
+    m_Localized: Nessuna azione pianificata.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203940
+    m_Localized: '{0} Energia | {1}'
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021953
+  - m_Id: 1246203941
+    m_Localized: 'Quantita: {0}'
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021953
+  - m_Id: 1246203942
+    m_Localized: Livello {0} | PS {1}/{2}
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021953
+  - m_Id: 1246203943
+    m_Localized: Se stesso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203944
+    m_Localized: Un alleato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203945
+    m_Localized: Tutti gli alleati
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203946
+    m_Localized: Un nemico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203947
+    m_Localized: Tutti i nemici
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203948
+    m_Localized: Qualsiasi combattente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203949
+    m_Localized: Tutti i combattenti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203950
+    m_Localized: 'Intento: Ostile'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203951
+    m_Localized: 'Intento: {0}'
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021953
+  - m_Id: 1246203952
+    m_Localized: 'Intento: Rivelato'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203953
+    m_Localized: Intento sconosciuto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203954
+    m_Localized: K.O.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203955
+    m_Localized: In difesa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203956
+    m_Localized: In schivata
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203957
+    m_Localized: Pronto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203958
+    m_Localized: Nessuna Tecnica disponibile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203959
+    m_Localized: Nessun oggetto da combattimento
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203960
+    m_Localized: Nessun bersaglio compatibile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203961
+    m_Localized: Energia insufficiente.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203962
+    m_Localized: La Borsa e gia stata pianificata in questo round.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203963
+    m_Localized: Quel bersaglio non e compatibile.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203964
+    m_Localized: Scegli Fuggi per lasciare il combattimento.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203965
+    m_Localized: Continua
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203966
+    m_Localized: Vittoria
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203967
+    m_Localized: Sconfitta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203968
+    m_Localized: Fuga riuscita
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203969
+    m_Localized: La formazione nemica e stata sconfitta.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203970
+    m_Localized: 'Bronzo: +{0}'
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021953
+  - m_Id: 1246203971
+    m_Localized: '{0}: +{1} ESP'
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021953
+  - m_Id: 1246203972
+    m_Localized: 'Oggetti ricompensa: {0}'
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021953
+  - m_Id: 1246203973
+    m_Localized: 'Inizia il combattimento: {0}.'
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021953
+  - m_Id: 1246203974
+    m_Localized: '{0} usa {1}.'
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021953
+  - m_Id: 1246203975
+    m_Localized: '{0} subisce {1} danni.'
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021953
+  - m_Id: 1246203976
+    m_Localized: '{0} subisce {1} danni. Colpo critico!'
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021953
+  - m_Id: 1246203977
+    m_Localized: '{0} recupera {1} PS.'
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021953
+  - m_Id: 1246203978
+    m_Localized: L'attacco di {0} manca {1}.
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021953
+  - m_Id: 1246203979
+    m_Localized: '{0} assume una posizione difensiva.'
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021953
+  - m_Id: 1246203980
+    m_Localized: '{0} ottiene {1} Energia.'
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021953
+  - m_Id: 1246203981
+    m_Localized: '{0}: {1}.'
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021953
+  - m_Id: 1246203982
+    m_Localized: '{0} e fuori combattimento.'
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021953
+  - m_Id: 1246203983
+    m_Localized: La formazione nemica e sconfitta.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203984
+    m_Localized: Il party e sconfitto.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203985
+    m_Localized: Il party fugge.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646162825216
+    m_Localized: I pareggi usano Velocita naturale, fazione, slot e ID interno in
+      quest'ordine.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646187991040
+    m_Localized: La sequenza prevista viene risolta in modo deterministico.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646187991041
+    m_Localized: Ogni membro cosciente del party pianifica un'azione prima dell'inizio
+      del round.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646187991042
+    m_Localized: Infligge danni fisici e fornisce 10 Energia.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646187991043
+    m_Localized: Spendi Energia per usare una Tecnica permanente del personaggio.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646187991044
+    m_Localized: Agisci presto, dimezza i danni subiti e ottieni 15 Energia.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646187991045
+    m_Localized: Ottieni 35 Elusione fino alla prossima azione ed Energia se eviti
+      un colpo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646187991046
+    m_Localized: Usa la cura base universale su un alleato ferito.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646187991047
+    m_Localized: Usa un oggetto da combattimento. Il party puo aprire la Borsa una
+      volta per round.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646187991048
+    m_Localized: Tenta di lasciare lo scontro prima che si risolvano le altre azioni.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646187991049
+    m_Localized: L'Energia esiste solo in battaglia e si azzera al termine.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646187991050
+    m_Localized: Il party puo pianificare una sola azione Borsa per round.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646187991051
+    m_Localized: Sono mostrati soltanto i bersagli compatibili.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646187991052
+    m_Localized: Questo personaggio ha gia usato la Cura universale.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646192185344
+    m_Localized: Quell'azione non puo essere pianificata.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646192185345
+    m_Localized: Il piano del round non e completo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646192185346
+    m_Localized: Non ci sono azioni pianificate da annullare.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646192185347
+    m_Localized: Il party ha lasciato lo scontro. La Salute attuale e stata conservata.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646192185348
+    m_Localized: La prova di addestramento e terminata. Lo stato del party precedente
+      alla battaglia e stato ripristinato.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646192185349
+    m_Localized: '{0} si prepara a schivare.'
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021953
+  - m_Id: 5646192185350
+    m_Localized: '{0} evita il colpo e ottiene {1} Energia.'
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021953
+  - m_Id: 5646192185351
+    m_Localized: '{0} non trova una via di fuga.'
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021953
+  - m_Id: 5646192185352
+    m_Localized: L'oggetto non produce alcun effetto valido.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646192185353
+    m_Localized: L'azione di {0} fallisce.
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021953
+  - m_Id: 5646192185354
+    m_Localized: Impossibile rimuovere l'oggetto dall'inventario.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646192185355
+    m_Localized: '{0} oggetto/i ricompensa non entrano nell''inventario.'
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021953
+  - m_Id: 5646192185356
+    m_Localized: Ottenuto {0} x{1}.
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021953
+  - m_Id: 5646192185357
+    m_Localized: Attacco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646192185358
+    m_Localized: Difesa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646192185359
+    m_Localized: Tecnica
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646192185360
+    m_Localized: Velocita
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646192185361
+    m_Localized: Elusione
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646192185362
+    m_Localized: Filo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646192185363
+    m_Localized: Provocato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646192185364
+    m_Localized: Marchio abissale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646192185365
+    m_Localized: Colpo certo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646192185366
+    m_Localized: Sconto Tecnica
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646192185367
+    m_Localized: Intento rivelato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646192185368
+    m_Localized: Effetti negativi rimossi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13652321603584
+    m_Localized: Critico -{0}
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021953
+  - m_Id: 13652350963712
+    m_Localized: -{0}
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021953
+  - m_Id: 13652350963713
+    m_Localized: +{0} PS
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021953
+  - m_Id: 13652350963714
+    m_Localized: +{0} EN
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021953
+  - m_Id: 13652350963715
+    m_Localized: Mancato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13652350963716
+    m_Localized: Difesa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13652350963717
+    m_Localized: Schivata
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13652355158016
+    m_Localized: Oggetto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13652355158017
+    m_Localized: K.O.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13652355158018
+    m_Localized: Fallita
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13652355158019
+    m_Localized: Vittoria
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13652355158020
+    m_Localized: Sconfitta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13652355158021
+    m_Localized: Fuga
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33942355283968
+    m_Localized: Iniziativa anticipata
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33942397227008
+    m_Localized: Iniziativa ritardata
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33942397227009
+    m_Localized: Sequenza riordinata
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33942397227010
+    m_Localized: ritardo d'iniziativa
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 5254403943585021953
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 
+        m_SharedEntries:
+        - id: 1237815298
+        - id: 1242009600
+        - id: 1246203923
+        - id: 1246203925
+        - id: 1246203927
+        - id: 1246203929
+        - id: 1246203936
+        - id: 1246203940
+        - id: 1246203941
+        - id: 1246203942
+        - id: 1246203951
+        - id: 1246203970
+        - id: 1246203971
+        - id: 1246203972
+        - id: 1246203973
+        - id: 1246203974
+        - id: 1246203975
+        - id: 1246203976
+        - id: 1246203977
+        - id: 1246203978
+        - id: 1246203979
+        - id: 1246203980
+        - id: 1246203981
+        - id: 1246203982
+        - id: 5646192185349
+        - id: 5646192185350
+        - id: 5646192185351
+        - id: 5646192185353
+        - id: 5646192185355
+        - id: 5646192185356
+        - id: 13652321603584
+        - id: 13652350963712
+        - id: 13652350963713
+        - id: 13652350963714

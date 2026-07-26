@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using DiviniumShardana.GameData;
 using UnityEngine;
 
@@ -14,6 +15,8 @@ namespace DiviniumShardana.Combat
         [SerializeField] private StatusStackPolicy stackPolicy = StatusStackPolicy.RefreshAndKeepStrongest;
         [SerializeField] private StatusDispelGroup dispelGroup;
         [SerializeField] private string bossConversionStatusId;
+        [SerializeField] private List<StatusEffectProfile> effects =
+            new List<StatusEffectProfile>();
         [SerializeField] private Sprite icon;
 
         public string StatusId => statusId;
@@ -24,6 +27,7 @@ namespace DiviniumShardana.Combat
         public StatusStackPolicy StackPolicy => stackPolicy;
         public StatusDispelGroup DispelGroup => dispelGroup;
         public string BossConversionStatusId => bossConversionStatusId;
+        public IReadOnlyList<StatusEffectProfile> Effects => effects;
         public Sprite Icon => icon;
 
         public void Configure(
@@ -35,22 +39,30 @@ namespace DiviniumShardana.Combat
             StatusCategory configuredCategory,
             int configuredDuration,
             StatusDispelGroup configuredDispelGroup,
-            string configuredBossConversion = "")
+            string configuredBossConversion = "",
+            IReadOnlyList<StatusEffectProfile> configuredEffects = null,
+            StatusStackPolicy configuredStackPolicy =
+                StatusStackPolicy.RefreshAndKeepStrongest)
         {
             statusId = configuredId;
             displayName.Configure("status." + configuredId + ".name", englishName, italianName);
             description.Configure("status." + configuredId + ".description", englishDescription, italianDescription);
             category = configuredCategory;
             defaultDurationRounds = Mathf.Max(0, configuredDuration);
-            stackPolicy = StatusStackPolicy.RefreshAndKeepStrongest;
+            stackPolicy = configuredStackPolicy;
             dispelGroup = configuredDispelGroup;
             bossConversionStatusId = configuredBossConversion;
+            effects = configuredEffects != null
+                ? new List<StatusEffectProfile>(configuredEffects)
+                : new List<StatusEffectProfile>();
         }
 
         private void OnValidate()
         {
             statusId = statusId?.Trim();
             defaultDurationRounds = Mathf.Max(0, defaultDurationRounds);
+            effects ??= new List<StatusEffectProfile>();
+            effects.RemoveAll(effect => effect == null);
         }
     }
 }

@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0701d989bb14f60a494154212de7c815, type: 3}
+  m_Name: immobilized
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Combat.StatusDefinition
+  statusId: immobilized
+  displayName:
+    tableName: GameData
+    entryKey: status.immobilized.name
+    englishFallback: Immobilized
+    italianFallback: Immobilizzato
+  description:
+    tableName: GameData
+    entryKey: status.immobilized.description
+    englishFallback: Initiative -30; cannot Dodge or Escape.
+    italianFallback: Iniziativa -30; non puo Schivare o Fuggire.
+  category: 1
+  defaultDurationRounds: 1
+  stackPolicy: 0
+  dispelGroup: 2
+  bossConversionStatusId: off_balance
+  effects:
+  - effectKind: 10
+    value: -30
+  - effectKind: 12
+    value: 0
+  icon: {fileID: 0}

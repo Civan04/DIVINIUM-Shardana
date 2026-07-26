@@ -209,7 +209,10 @@ namespace DiviniumShardana.UI
 
         private void Update()
         {
-            if (activeView == null || CheatConsole.IsOpen || LoadingScreen.IsLoading)
+            if (activeView == null ||
+                CombatController.IsCombatActive ||
+                CheatConsole.IsOpen ||
+                LoadingScreen.IsLoading)
             {
                 return;
             }
@@ -238,6 +241,7 @@ namespace DiviniumShardana.UI
         public void OpenGameMenu()
         {
             if (isOpen || activeView == null ||
+                CombatController.IsCombatActive ||
                 GameplayTimeCoordinator.IsPaused ||
                 DialogueController.IsDialogueActive ||
                 CheatConsole.IsOpen ||

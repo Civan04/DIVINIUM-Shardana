@@ -1,0 +1,1034 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Reflection;
+using DiviniumShardana.Combat;
+using DiviniumShardana.Party;
+using DiviniumShardana.SaveSystem;
+using DiviniumShardana.UI;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
+using UnityEngine.UI;
+
+namespace DiviniumShardana.Editor
+{
+    [InitializeOnLoad]
+    public static class CombatPlayModeSmokeTest
+    {
+        private const string RunningKey =
+            "divinium.combat_playmode_smoke.running";
+        private const string ErrorKey =
+            "divinium.combat_playmode_smoke.error";
+        private const string ExitWhenFinishedKey =
+            "divinium.combat_playmode_smoke.exit";
+        private const string GameplayScenePath = "Assets/Scenes/Gameplay.unity";
+
+        private static CombatController controller;
+        private static CombatView view;
+        private static CombatEncounterInteractable interactable;
+        private static PartyRosterComponent party;
+        private static InventorySaveComponent inventory;
+        private static PauseMenuController pauseMenu;
+        private static GameMenuController gameMenu;
+        private static Locale originalLocale;
+        private static EditorWindow gameViewWindow;
+        private static int originalGameViewSizeIndex = -1;
+        private static int originalScreenWidth;
+        private static int originalScreenHeight;
+        private static int frame;
+        private static int attackRoundCount;
+        private static TestPhase phase;
+        private static readonly Dictionary<string, int>
+            initialCombatantCardIds =
+                new Dictionary<string, int>(StringComparer.Ordinal);
+
+        static CombatPlayModeSmokeTest()
+        {
+            EditorApplication.playModeStateChanged -= HandlePlayModeStateChanged;
+            EditorApplication.playModeStateChanged += HandlePlayModeStateChanged;
+            EditorApplication.update -= Tick;
+        }
+
+        [MenuItem("DIVINIUM/Combat/Run Combat Play Mode Smoke Test")]
+        public static void Run()
+        {
+            SessionState.SetBool(RunningKey, true);
+            SessionState.EraseString(ErrorKey);
+            EditorSceneManager.OpenScene(GameplayScenePath);
+            EditorApplication.EnterPlaymode();
+        }
+
+        public static void RunFromCommandLine()
+        {
+            SessionState.SetBool(ExitWhenFinishedKey, true);
+            Run();
+        }
+
+        private static void HandlePlayModeStateChanged(
+            PlayModeStateChange state)
+        {
+            if (!SessionState.GetBool(RunningKey, false))
+            {
+                return;
+            }
+
+            if (state == PlayModeStateChange.EnteredPlayMode)
+            {
+                BeginTest();
+                return;
+            }
+
+            if (state == PlayModeStateChange.EnteredEditMode)
+            {
+                string error = SessionState.GetString(ErrorKey, string.Empty);
+                Finish(
+                    string.IsNullOrEmpty(error) ? 0 : 1,
+                    string.IsNullOrEmpty(error)
+                        ? "Combat Play Mode smoke test passed."
+                        : "Combat Play Mode smoke test failed: " + error);
+            }
+        }
+
+        private static void BeginTest()
+        {
+            try
+            {
+                Debug.Log("Combat smoke: entering Play Mode setup.");
+                GameSaveSession saveSession =
+                    UnityEngine.Object.FindFirstObjectByType<GameSaveSession>(
+                        FindObjectsInactive.Include);
+                if (saveSession != null)
+                {
+                    saveSession.gameObject.SetActive(false);
+                }
+
+                LocalizationSettings.InitializationOperation.WaitForCompletion();
+                Debug.Log("Combat smoke: Localization initialized.");
+                originalLocale = LocalizationSettings.SelectedLocale;
+                originalScreenWidth = Screen.width;
+                originalScreenHeight = Screen.height;
+                CaptureGameViewSettings();
+
+                controller =
+                    UnityEngine.Object.FindFirstObjectByType<CombatController>(
+                        FindObjectsInactive.Include);
+                view = controller != null ? controller.View : null;
+                interactable =
+                    UnityEngine.Object.FindFirstObjectByType<
+                        CombatEncounterInteractable>(
+                        FindObjectsInactive.Include);
+                party =
+                    UnityEngine.Object.FindFirstObjectByType<
+                        PartyRosterComponent>(
+                        FindObjectsInactive.Include);
+                inventory =
+                    UnityEngine.Object.FindFirstObjectByType<
+                        InventorySaveComponent>(
+                        FindObjectsInactive.Include);
+                pauseMenu =
+                    UnityEngine.Object.FindFirstObjectByType<
+                        PauseMenuController>(
+                        FindObjectsInactive.Include);
+                gameMenu =
+                    UnityEngine.Object.FindFirstObjectByType<
+                        GameMenuController>(
+                        FindObjectsInactive.Include);
+
+                Require(controller != null, "CombatController is missing.");
+                Require(
+                    view != null && view.HasCoreReferences,
+                    "CombatView references are incomplete.");
+                Require(
+                    interactable != null &&
+                    interactable.Encounter != null,
+                    "Combat Trial Console is missing.");
+                Require(
+                    interactable.Encounter.IsValid(
+                        out string encounterError),
+                    encounterError);
+                Require(party != null, "PartyRosterComponent is missing.");
+                Require(inventory != null, "InventorySaveComponent is missing.");
+
+                controller.ActionPresentationDelay =
+                    Application.isBatchMode ? 0.01f : 0.36f;
+                SetLocale("en");
+                PreparePersistentState();
+                frame = 0;
+                phase = TestPhase.SceneSettle;
+                Debug.Log("Combat smoke: scene references validated.");
+                EditorApplication.update -= Tick;
+                EditorApplication.update += Tick;
+            }
+            catch (Exception exception)
+            {
+                Fail(exception);
+            }
+        }
+
+        private static void PreparePersistentState()
+        {
+            inventory.RestoreSave(new GameSaveData());
+            party.RestoreSave(new GameSaveData
+            {
+                party = new PartySaveData()
+            });
+            Require(
+                party.ActiveCharacterIds.Count == 2,
+                "The combat smoke test requires the Kaelo/Jonah starting party.");
+            Require(
+                party.SetCurrentHealth("kaelo", 70),
+                "Could not prepare Kaelo's test Health.");
+        }
+
+        private static void Tick()
+        {
+            if (!EditorApplication.isPlaying)
+            {
+                EditorApplication.update -= Tick;
+                return;
+            }
+
+            try
+            {
+                switch (phase)
+                {
+                    case TestPhase.SceneSettle:
+                        if (++frame >= 5)
+                        {
+                            SetResolution(1280, 720);
+                            frame = 0;
+                            phase = TestPhase.Capture16By9;
+                        }
+                        break;
+
+                    case TestPhase.Capture16By9:
+                        if (++frame >= 5)
+                        {
+                            Debug.Log("Combat smoke: starting English encounter.");
+                            StartEnglishCombat();
+                            ValidateOpenCombat();
+                            frame = 0;
+                            phase = TestPhase.WaitOpening16By9;
+                        }
+                        break;
+
+                    case TestPhase.WaitOpening16By9:
+                        if (!view.presentationPlayer.IsOpening)
+                        {
+                            ValidateResponsiveLayout();
+                            RequestScreenshot("Combat_16x9.png");
+                            frame = 0;
+                            phase = TestPhase.Validate16By9;
+                            break;
+                        }
+                        Require(
+                            ++frame < 90,
+                            "Combat opening transition did not finish.");
+                        break;
+
+                    case TestPhase.Validate16By9:
+                        if (++frame >= 3)
+                        {
+                            ValidateScreenshot("Combat_16x9.png", 1280, 720);
+                            SetResolution(1720, 720);
+                            frame = 0;
+                            phase = TestPhase.CaptureUltrawide;
+                        }
+                        break;
+
+                    case TestPhase.CaptureUltrawide:
+                        if (++frame >= 5)
+                        {
+                            ValidateResponsiveLayout();
+                            RequestScreenshot("Combat_Ultrawide.png");
+                            frame = 0;
+                            phase = TestPhase.ValidateUltrawide;
+                        }
+                        break;
+
+                    case TestPhase.ValidateUltrawide:
+                        if (++frame >= 3)
+                        {
+                            ValidateScreenshot(
+                                "Combat_Ultrawide.png",
+                                1720,
+                                720);
+                            SetResolution(800, 600);
+                            frame = 0;
+                            phase = TestPhase.CaptureLowResolution;
+                        }
+                        break;
+
+                    case TestPhase.CaptureLowResolution:
+                        if (++frame >= 5)
+                        {
+                            ValidateResponsiveLayout();
+                            RequestScreenshot("Combat_LowResolution.png");
+                            frame = 0;
+                            phase = TestPhase.ValidateLowResolution;
+                        }
+                        break;
+
+                    case TestPhase.ValidateLowResolution:
+                        if (++frame >= 3)
+                        {
+                            ValidateScreenshot(
+                                "Combat_LowResolution.png",
+                                800,
+                                600);
+                            SetResolution(1280, 720);
+                            frame = 0;
+                            phase = TestPhase.PrepareActionFeedback;
+                        }
+                        break;
+
+                    case TestPhase.PrepareActionFeedback:
+                        if (++frame >= 5)
+                        {
+                            ValidateResponsiveLayout();
+                            ValidateBackInputIsConsumedOnce();
+                            PlanFirstRound();
+                            frame = 0;
+                            phase = TestPhase.CaptureActionFeedback;
+                        }
+                        break;
+
+                    case TestPhase.CaptureActionFeedback:
+                        if (Application.isBatchMode)
+                        {
+                            phase = TestPhase.WaitFirstRound;
+                            break;
+                        }
+                        if (view.presentationPlayer.IsPresenting &&
+                            view.presentationPlayer.ActiveFloatingTextCount > 0 &&
+                            view.presentationPlayer.LastPresentedKind ==
+                            CombatEventKind.Damage)
+                        {
+                            Canvas.ForceUpdateCanvases();
+                            RequestScreenshot(
+                                "Combat_ActionFeedback.png");
+                            frame = 0;
+                            phase = TestPhase.ValidateActionFeedback;
+                            break;
+                        }
+                        Require(
+                            ++frame < 90,
+                            "Combat presentation did not expose an active visual cue.");
+                        break;
+
+                    case TestPhase.ValidateActionFeedback:
+                        if (++frame >= 3)
+                        {
+                            ValidateScreenshot(
+                                "Combat_ActionFeedback.png",
+                                1280,
+                                720);
+                            phase = TestPhase.WaitFirstRound;
+                        }
+                        break;
+
+                    case TestPhase.WaitFirstRound:
+                        if (IsPlanningRound(2))
+                        {
+                            Debug.Log("Combat smoke: first round resolved.");
+                            ValidatePresentationAfterFirstRound();
+                            PlanItemRound();
+                            phase = TestPhase.WaitItemRound;
+                        }
+                        break;
+
+                    case TestPhase.WaitItemRound:
+                        if (IsPlanningRound(3))
+                        {
+                            Debug.Log("Combat smoke: Bag round resolved.");
+                            Require(
+                                inventory.GetQuantity("linen_bandage") == 2,
+                                "The combat Bag action did not consume one Linen Bandage.");
+                            attackRoundCount = 0;
+                            phase = TestPhase.FinishBattle;
+                        }
+                        break;
+
+                    case TestPhase.FinishBattle:
+                        TickAttackRounds();
+                        break;
+
+                    case TestPhase.StartItalianCombat:
+                        if (++frame >= 4)
+                        {
+                            StartItalianEscape();
+                            phase = TestPhase.WaitItalianEscape;
+                        }
+                        break;
+
+                    case TestPhase.WaitItalianEscape:
+                        if (controller.Session != null &&
+                            controller.Session.Outcome ==
+                            CombatOutcome.Escaped &&
+                            controller.CurrentSelectionMode == "Result")
+                        {
+                            ValidateItalianEscape();
+                            Complete();
+                        }
+                        break;
+                }
+            }
+            catch (Exception exception)
+            {
+                Fail(exception);
+            }
+        }
+
+        private static void StartEnglishCombat()
+        {
+            Require(
+                interactable.CanInteract(null),
+                "Combat Trial Console is not interactable.");
+            interactable.Interact(null);
+        }
+
+        private static void ValidateOpenCombat()
+        {
+            Require(
+                CombatController.IsCombatActive &&
+                controller.Session != null &&
+                controller.Session.Phase == CombatPhase.PlayerSelection,
+                "Combat did not enter player planning.");
+            Require(
+                view.root.activeSelf &&
+                Time.timeScale == 0f &&
+                CursorStateCoordinator.ShouldShowCursor,
+                "Combat did not pause the world and request the cursor.");
+            Require(
+                controller.Session.Party.Count == 2 &&
+                controller.Session.Enemies.Count == 2,
+                "The prototype formation should be two party members versus two Sentinels.");
+            Require(
+                CountActive<CombatantCardView>() == 4,
+                "Combatant cards do not match the two formations.");
+            Require(
+                view.presentationPlayer != null &&
+                view.presentationPlayer.HasCoreReferences,
+                "Combat presentation references are incomplete.");
+            Require(
+                Mathf.Approximately(
+                    view.presentationPlayer.CombatCanvasAlpha,
+                    1f),
+                "Combat opening transition exposed the world canvas.");
+            Require(
+                ActiveOptions().Length == 7 &&
+                FindOption("Attack") != null,
+                "The complete English command list is not visible.");
+            Require(
+                EventSystem.current != null &&
+                EventSystem.current.currentSelectedGameObject != null,
+                "Combat has no keyboard/controller focus.");
+            Require(
+                inventory.GetQuantity("linen_bandage") == 3 &&
+                inventory.GetQuantity("waking_salts") == 1,
+                "The Combat Trial Console did not provide prototype supplies.");
+
+            pauseMenu?.OpenPauseMenu();
+            gameMenu?.OpenGameMenu();
+            CheatConsole.ToggleConsole();
+            Require(
+                pauseMenu == null || !pauseMenu.IsPaused,
+                "Pause menu opened over combat.");
+            Require(
+                gameMenu == null || !gameMenu.IsOpen,
+                "Game menu opened over combat.");
+            Require(!CheatConsole.IsOpen, "Cheat Console opened over combat.");
+            CaptureInitialCombatantCards();
+        }
+
+        private static void PlanFirstRound()
+        {
+            ClickOption("Attack");
+            ClickFirstOption();
+            ClickOption("Defend");
+            Require(
+                controller.Session.Phase == CombatPhase.RoundPreview &&
+                controller.Session.Timeline.Count == 4,
+                "The first full-party plan did not create a four-action timeline.");
+            Require(
+                controller.Session.Timeline[0].Command ==
+                CombatCommandType.Defend,
+                "Defend priority was not reflected in the projected timeline.");
+            view.confirmButton.onClick.Invoke();
+            Require(
+                controller.Session.Phase == CombatPhase.Resolving,
+                "Round confirmation did not begin deterministic resolution.");
+        }
+
+        private static void ValidateBackInputIsConsumedOnce()
+        {
+            ClickOption("Defend");
+            Require(
+                controller.Session.PlayerActions.Count == 1,
+                "Could not prepare the combat Back input test.");
+            Require(
+                CombatController.TryHandleBackInput() &&
+                CombatController.TryHandleBackInput(),
+                "Combat did not consume Back input.");
+            Require(
+                controller.Session.PlayerActions.Count == 0 &&
+                controller.CurrentSelectionMode == "Commands",
+                "Back input was processed more than once in the same frame.");
+        }
+
+        private static void CaptureInitialCombatantCards()
+        {
+            initialCombatantCardIds.Clear();
+            CombatantCardView[] cards =
+                view.root.GetComponentsInChildren<CombatantCardView>(false);
+            for (int i = 0; i < cards.Length; i++)
+            {
+                Require(
+                    !string.IsNullOrWhiteSpace(cards[i].RuntimeId),
+                    "A combatant card has no runtime binding.");
+                initialCombatantCardIds[cards[i].RuntimeId] =
+                    cards[i].GetInstanceID();
+            }
+            Require(
+                initialCombatantCardIds.Count == 4,
+                "Combatant card bindings are incomplete.");
+        }
+
+        private static void ValidatePresentationAfterFirstRound()
+        {
+            CombatantCardView[] cards =
+                view.root.GetComponentsInChildren<CombatantCardView>(false);
+            Require(
+                cards.Length == initialCombatantCardIds.Count,
+                "Combatant cards were rebuilt during resolution.");
+            for (int i = 0; i < cards.Length; i++)
+            {
+                Require(
+                    initialCombatantCardIds.TryGetValue(
+                        cards[i].RuntimeId,
+                        out int instanceId) &&
+                    instanceId == cards[i].GetInstanceID(),
+                    "Combatant card identity changed during resolution.");
+            }
+            Require(
+                view.presentationPlayer.PresentedCueCount > 0 &&
+                view.presentationPlayer.SpawnedFloatingTextCount > 0,
+                "Combat events did not produce presentation feedback.");
+        }
+
+        private static void PlanItemRound()
+        {
+            ClickOption("Attack");
+            ClickFirstOption();
+            ClickOption("Bag");
+            ClickOption("Linen Bandage");
+            ClickOption("Kaelo");
+            Require(
+                controller.Session.Phase == CombatPhase.RoundPreview,
+                "The Bag round did not reach timeline preview.");
+            Require(
+                controller.Session.BagCommittedThisRound,
+                "The once-per-round Bag commitment was not recorded.");
+            view.confirmButton.onClick.Invoke();
+        }
+
+        private static void TickAttackRounds()
+        {
+            if (controller.Session == null)
+            {
+                throw new InvalidOperationException(
+                    "Combat closed before a victory result.");
+            }
+
+            if (controller.Session.Outcome == CombatOutcome.Victory &&
+                controller.CurrentSelectionMode == "Result")
+            {
+                Debug.Log("Combat smoke: victory reached.");
+                ValidateVictory();
+                view.resultContinueButton.onClick.Invoke();
+                Require(
+                    !CombatController.IsCombatActive &&
+                    !view.root.activeSelf &&
+                    Time.timeScale > 0f,
+                    "Combat did not return cleanly to exploration.");
+                SetLocale("it");
+                frame = 0;
+                phase = TestPhase.StartItalianCombat;
+                return;
+            }
+
+            if (controller.Session.Phase != CombatPhase.PlayerSelection ||
+                controller.CurrentSelectionMode != "Commands" ||
+                view.presentationPlayer.IsPresenting)
+            {
+                return;
+            }
+            Require(
+                ++attackRoundCount <= 8,
+                "The balanced prototype encounter did not finish within eight attack rounds.");
+            while (controller.Session.Phase ==
+                CombatPhase.PlayerSelection)
+            {
+                ClickOption("Attack");
+                ClickFirstOption();
+            }
+            Require(
+                controller.Session.Phase == CombatPhase.RoundPreview,
+                "An all-Attack party plan did not reach preview.");
+            view.confirmButton.onClick.Invoke();
+        }
+
+        private static void ValidateVictory()
+        {
+            Require(view.resultRoot.activeSelf, "Victory result is hidden.");
+            Require(
+                view.resultTitleText.text == "Victory",
+                "English Victory title is incorrect.");
+            Require(
+                inventory.Bronze == 16,
+                "Victory did not grant the two Sentinel Bronze rewards.");
+            Require(
+                inventory.GetQuantity("linen_bandage") == 3,
+                "The consumed Bandage and encounter item reward are inconsistent.");
+            Require(
+                party.FindMember("kaelo").experience > 0 &&
+                party.FindMember("jonah").experience > 0,
+                "Active party members did not receive Experience.");
+            Require(
+                party.FindMember("kaelo").currentHealth ==
+                controller.Session.Party[0].CurrentHealth,
+                "Post-combat Health was not persisted to the Party roster.");
+        }
+
+        private static void StartItalianEscape()
+        {
+            Require(
+                interactable.CanInteract(null),
+                "Combat Trial Console did not reactivate after victory.");
+            interactable.Interact(null);
+            Require(
+                view.encounterTitleText.text == "Prova delle Sentinelle" &&
+                FindOption("Attacca") != null,
+                "Combat did not use the saved Italian locale.");
+            ClickOption("Fuggi");
+            ClickOption("Difendi");
+            Require(
+                controller.Session.Phase == CombatPhase.RoundPreview,
+                "Italian Escape plan did not reach preview.");
+            view.confirmButton.onClick.Invoke();
+        }
+
+        private static void ValidateItalianEscape()
+        {
+            Require(
+                view.resultTitleText.text == "Fuga riuscita",
+                "Italian Escape result is incorrect.");
+            view.resultContinueButton.onClick.Invoke();
+            Require(
+                !CombatController.IsCombatActive &&
+                Time.timeScale > 0f,
+                "Escape did not resume exploration.");
+        }
+
+        private static bool IsPlanningRound(int round)
+        {
+            return controller.Session != null &&
+                controller.Session.Outcome == CombatOutcome.None &&
+                controller.Session.Phase == CombatPhase.PlayerSelection &&
+                controller.Session.RoundNumber == round &&
+                controller.CurrentSelectionMode == "Commands" &&
+                !view.presentationPlayer.IsPresenting;
+        }
+
+        private static CombatOptionButtonView FindOption(string title)
+        {
+            CombatOptionButtonView[] options = ActiveOptions();
+            for (int i = 0; i < options.Length; i++)
+            {
+                if (string.Equals(
+                    options[i].Title,
+                    title,
+                    StringComparison.OrdinalIgnoreCase))
+                {
+                    return options[i];
+                }
+            }
+            return null;
+        }
+
+        private static void ClickOption(string title)
+        {
+            CombatOptionButtonView option = FindOption(title);
+            Require(option != null, "Missing combat option: " + title);
+            Require(
+                option.Button.interactable,
+                "Combat option is disabled: " + title);
+            option.Button.onClick.Invoke();
+        }
+
+        private static void ClickFirstOption()
+        {
+            CombatOptionButtonView[] options = ActiveOptions();
+            for (int i = 0; i < options.Length; i++)
+            {
+                if (options[i].Button.interactable)
+                {
+                    options[i].Button.onClick.Invoke();
+                    return;
+                }
+            }
+            throw new InvalidOperationException(
+                "No interactable combat option is available.");
+        }
+
+        private static CombatOptionButtonView[] ActiveOptions()
+        {
+            return view.optionsContent.GetComponentsInChildren<
+                CombatOptionButtonView>(false);
+        }
+
+        private static int CountActive<T>() where T : Component
+        {
+            return view.root.GetComponentsInChildren<T>(false).Length;
+        }
+
+        private static void ValidateResponsiveLayout()
+        {
+            Canvas.ForceUpdateCanvases();
+            RectTransform overlay = view.root.GetComponent<RectTransform>();
+            RectTransform selection =
+                view.selectionRoot.GetComponent<RectTransform>();
+            RectTransform formation =
+                view.enemyContent.parent as RectTransform;
+            RectTransform timeline =
+                view.timelineRoot.GetComponent<RectTransform>();
+            RectTransform log =
+                view.logTitleText.transform.parent as RectTransform;
+            Require(
+                overlay.rect.width > 0f &&
+                overlay.rect.height > 0f &&
+                selection.rect.width >= 650f &&
+                selection.rect.height >= 260f,
+                "Combat command layout collapsed at " +
+                Screen.width + "x" + Screen.height + ".");
+            Require(
+                formation != null &&
+                formation.rect.width >= 600f &&
+                timeline.rect.width >= 240f &&
+                log != null &&
+                log.rect.width >= 320f,
+                "Combat battlefield columns collapsed at " +
+                Screen.width + "x" + Screen.height + ".");
+            Require(
+                IsInside(view.enemyContent, formation) &&
+                IsInside(view.partyContent, formation),
+                "Combat formations exceed their panel at " +
+                Screen.width + "x" + Screen.height + ".");
+
+            CombatantCardView[] cards =
+                view.root.GetComponentsInChildren<CombatantCardView>(false);
+            Require(
+                cards.Length == 4,
+                "Combatant cards are missing at " +
+                Screen.width + "x" + Screen.height + ".");
+            for (int i = 0; i < cards.Length; i++)
+            {
+                RectTransform card =
+                    cards[i].transform as RectTransform;
+                RectTransform cardParent =
+                    card != null ? card.parent as RectTransform : null;
+                Require(
+                    card != null &&
+                    cardParent != null &&
+                    card.rect.width >= 250f &&
+                    card.rect.height >= 140f &&
+                    IsInside(card, cardParent),
+                    "Combatant card " + i +
+                    " collapsed or escaped its row at " +
+                    Screen.width + "x" + Screen.height + ".");
+            }
+        }
+
+        private static bool IsInside(
+            RectTransform child,
+            RectTransform parent)
+        {
+            var childCorners = new Vector3[4];
+            var parentCorners = new Vector3[4];
+            child.GetWorldCorners(childCorners);
+            parent.GetWorldCorners(parentCorners);
+            const float tolerance = 1f;
+            return childCorners[0].x >= parentCorners[0].x - tolerance &&
+                childCorners[0].y >= parentCorners[0].y - tolerance &&
+                childCorners[2].x <= parentCorners[2].x + tolerance &&
+                childCorners[2].y <= parentCorners[2].y + tolerance;
+        }
+
+        private static void SetLocale(string code)
+        {
+            for (int i = 0;
+                 i < LocalizationSettings.AvailableLocales.Locales.Count;
+                 i++)
+            {
+                Locale locale =
+                    LocalizationSettings.AvailableLocales.Locales[i];
+                if (locale.Identifier.Code.StartsWith(
+                    code,
+                    StringComparison.OrdinalIgnoreCase))
+                {
+                    LocalizationSettings.SelectedLocale = locale;
+                    PlayerPrefs.SetString("divinium.language", code);
+                    return;
+                }
+            }
+            throw new InvalidOperationException("Missing locale: " + code);
+        }
+
+        private static void SetResolution(int width, int height)
+        {
+            if (Application.isBatchMode)
+            {
+                return;
+            }
+            if (!Application.isBatchMode)
+            {
+                Type gameViewType =
+                    typeof(EditorWindow).Assembly.GetType(
+                        "UnityEditor.GameView");
+                gameViewWindow ??= EditorWindow.GetWindow(gameViewType);
+                MethodInfo setCustomResolution =
+                    gameViewType.GetMethod(
+                        "SetCustomResolution",
+                        BindingFlags.Instance |
+                        BindingFlags.Public |
+                        BindingFlags.NonPublic);
+                Require(
+                    setCustomResolution != null,
+                    "Unity GameView.SetCustomResolution is unavailable.");
+                setCustomResolution.Invoke(
+                    gameViewWindow,
+                    new object[]
+                    {
+                        new Vector2(width, height),
+                        "DIVINIUM Combat Test"
+                    });
+                gameViewWindow.Repaint();
+                return;
+            }
+        }
+
+        private static void CaptureGameViewSettings()
+        {
+            if (Application.isBatchMode)
+            {
+                return;
+            }
+            Type gameViewType =
+                typeof(EditorWindow).Assembly.GetType("UnityEditor.GameView");
+            gameViewWindow = EditorWindow.GetWindow(gameViewType);
+            PropertyInfo selectedSize = gameViewType.GetProperty(
+                "selectedSizeIndex",
+                BindingFlags.Instance |
+                BindingFlags.Public |
+                BindingFlags.NonPublic);
+            if (selectedSize != null)
+            {
+                originalGameViewSizeIndex =
+                    (int)selectedSize.GetValue(gameViewWindow);
+            }
+        }
+
+        private static void RestoreResolution()
+        {
+            if (!Application.isBatchMode &&
+                gameViewWindow != null &&
+                originalGameViewSizeIndex >= 0)
+            {
+                Type gameViewType =
+                    typeof(EditorWindow).Assembly.GetType(
+                        "UnityEditor.GameView");
+                PropertyInfo selectedSize = gameViewType.GetProperty(
+                    "selectedSizeIndex",
+                    BindingFlags.Instance |
+                    BindingFlags.Public |
+                    BindingFlags.NonPublic);
+                selectedSize?.SetValue(
+                    gameViewWindow,
+                    originalGameViewSizeIndex);
+                gameViewWindow.Repaint();
+                return;
+            }
+            Screen.SetResolution(
+                Mathf.Max(640, originalScreenWidth),
+                Mathf.Max(480, originalScreenHeight),
+                FullScreenMode.Windowed);
+        }
+
+        private static void RequestScreenshot(string fileName)
+        {
+            if (Application.isBatchMode)
+            {
+                return;
+            }
+            string path = Path.Combine(Path.GetTempPath(), fileName);
+            if (File.Exists(path))
+            {
+                File.Delete(path);
+            }
+            ScreenCapture.CaptureScreenshot(path);
+        }
+
+        private static void ValidateScreenshot(
+            string fileName,
+            int expectedWidth,
+            int expectedHeight)
+        {
+            if (Application.isBatchMode)
+            {
+                return;
+            }
+            string path = Path.Combine(Path.GetTempPath(), fileName);
+            Require(
+                File.Exists(path),
+                "Screenshot was not created: " + fileName);
+            var texture =
+                new Texture2D(2, 2, TextureFormat.RGB24, false);
+            try
+            {
+                Require(
+                    texture.LoadImage(File.ReadAllBytes(path)),
+                    "Screenshot could not be read: " + fileName);
+                Require(
+                    texture.width == expectedWidth &&
+                    texture.height == expectedHeight,
+                    "Combat screenshot has the wrong resolution: " +
+                    texture.width + "x" + texture.height + ".");
+                Require(
+                    ContainsCombatPalette(texture),
+                    "Combat UI palette or content is missing at " +
+                    expectedWidth + "x" + expectedHeight + ".");
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(texture);
+            }
+        }
+
+        private static bool ContainsCombatPalette(Texture2D texture)
+        {
+            int dark = 0;
+            int teal = 0;
+            int gold = 0;
+            for (int y = 0; y < texture.height; y += 4)
+            {
+                for (int x = 0; x < texture.width; x += 4)
+                {
+                    Color pixel = texture.GetPixel(x, y);
+                    float luminance =
+                        pixel.r * 0.2126f +
+                        pixel.g * 0.7152f +
+                        pixel.b * 0.0722f;
+                    if (luminance < 0.1f)
+                    {
+                        dark++;
+                    }
+                    if (pixel.g > 0.28f &&
+                        pixel.b > 0.25f &&
+                        pixel.g > pixel.r * 1.25f)
+                    {
+                        teal++;
+                    }
+                    if (pixel.r > 0.42f &&
+                        pixel.g > 0.25f &&
+                        pixel.r > pixel.b * 1.35f)
+                    {
+                        gold++;
+                    }
+                }
+            }
+            return dark > 900 && teal > 8 && gold > 8;
+        }
+
+        private static void Complete()
+        {
+            Debug.Log("Combat smoke: Italian escape reached.");
+            Cleanup();
+            EditorApplication.update -= Tick;
+            EditorApplication.ExitPlaymode();
+        }
+
+        private static void Fail(Exception exception)
+        {
+            Cleanup();
+            EditorApplication.update -= Tick;
+            SessionState.SetString(ErrorKey, exception.ToString());
+            if (EditorApplication.isPlaying)
+            {
+                EditorApplication.ExitPlaymode();
+            }
+        }
+
+        private static void Cleanup()
+        {
+            if (originalLocale != null)
+            {
+                LocalizationSettings.SelectedLocale = originalLocale;
+            }
+            RestoreResolution();
+        }
+
+        private static void Require(bool condition, string message)
+        {
+            if (!condition)
+            {
+                throw new InvalidOperationException(message);
+            }
+        }
+
+        private static void Finish(int exitCode, string message)
+        {
+            EditorApplication.update -= Tick;
+            SessionState.EraseBool(RunningKey);
+            SessionState.EraseString(ErrorKey);
+            bool exitWhenFinished =
+                SessionState.GetBool(ExitWhenFinishedKey, false);
+            SessionState.EraseBool(ExitWhenFinishedKey);
+            if (exitCode == 0)
+            {
+                Debug.Log(message);
+            }
+            else
+            {
+                Debug.LogError(message);
+            }
+            if (Application.isBatchMode || exitWhenFinished)
+            {
+                EditorApplication.Exit(exitCode);
+            }
+        }
+
+        private enum TestPhase
+        {
+            SceneSettle,
+            Capture16By9,
+            WaitOpening16By9,
+            Validate16By9,
+            CaptureUltrawide,
+            ValidateUltrawide,
+            CaptureLowResolution,
+            ValidateLowResolution,
+            PrepareActionFeedback,
+            CaptureActionFeedback,
+            ValidateActionFeedback,
+            WaitFirstRound,
+            WaitItemRound,
+            FinishBattle,
+            StartItalianCombat,
+            WaitItalianEscape
+        }
+    }
+}

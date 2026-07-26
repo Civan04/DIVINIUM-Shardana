@@ -18,6 +18,7 @@ namespace DiviniumShardana.Party
         [SerializeField] private List<string> activeCharacterIds = new List<string>();
 
         public CharacterCatalog CharacterCatalog => characterCatalog;
+        public ItemCatalog ItemCatalog => itemCatalog;
         public IReadOnlyList<PartyMemberSaveData> Members => members;
         public IReadOnlyList<string> ActiveCharacterIds => activeCharacterIds;
         public int MaximumLevel => balanceProfile != null ? balanceProfile.MaximumLevel : 30;
@@ -106,6 +107,13 @@ namespace DiviniumShardana.Party
         public CharacterDefinition FindDefinition(string characterId)
         {
             return characterCatalog != null ? characterCatalog.Find(characterId) : null;
+        }
+
+        public TalismanDefinition FindTalismanDefinition(string talismanId)
+        {
+            return itemCatalog != null
+                ? itemCatalog.Find<TalismanDefinition>(talismanId)
+                : null;
         }
 
         public bool Recruit(string characterId, int requestedLevel = 1, bool addToActiveParty = true)

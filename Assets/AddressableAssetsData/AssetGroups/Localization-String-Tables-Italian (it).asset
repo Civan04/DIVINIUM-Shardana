@@ -15,6 +15,12 @@ MonoBehaviour:
   m_GroupName: Localization-String-Tables-Italian (it)
   m_GUID: d5b8afb1b3e7b6ddaa5d58c24a59fb27
   m_SerializeEntries:
+  - m_GUID: 0466e63bad497ca5680a5d0f63b70f54
+    m_Address: UI_Combat_it
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-it
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 32cf57d04c34a4109bfb048f8daf473a
     m_Address: Dialogue_it
     m_ReadOnly: 1

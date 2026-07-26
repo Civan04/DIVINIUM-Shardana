@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using DiviniumShardana.Audio;
+using DiviniumShardana.Combat;
 using DiviniumShardana.Gameplay;
 using DiviniumShardana.SaveSystem;
 using DiviniumShardana.UI;
@@ -218,7 +219,11 @@ namespace DiviniumShardana.Dialogue
 
         public bool StartDialogue(DialogueAsset dialogue, GameObject owner = null)
         {
-            if (!enabled || dialogue == null || activeDialogue != null || LoadingScreen.IsLoading)
+            if (!enabled ||
+                dialogue == null ||
+                activeDialogue != null ||
+                CombatController.IsCombatActive ||
+                LoadingScreen.IsLoading)
             {
                 return false;
             }
@@ -745,7 +750,9 @@ namespace DiviniumShardana.Dialogue
 
         private bool IsProgressionBlocked()
         {
-            if (LoadingScreen.IsLoading || CheatConsole.IsOpen)
+            if (CombatController.IsCombatActive ||
+                LoadingScreen.IsLoading ||
+                CheatConsole.IsOpen)
             {
                 return true;
             }
@@ -786,7 +793,7 @@ namespace DiviniumShardana.Dialogue
 
         private bool CanAcceptWorldInteraction()
         {
-            if (activeDialogue != null)
+            if (activeDialogue != null || CombatController.IsCombatActive)
             {
                 return false;
             }

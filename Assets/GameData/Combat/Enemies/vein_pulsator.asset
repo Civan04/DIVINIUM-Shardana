@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7be6156b60ba95b5f95d4186f69966f1, type: 3}
+  m_Name: vein_pulsator
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Combat.EnemyDefinition
+  enemyId: vein_pulsator
+  displayName:
+    tableName: GameData
+    entryKey: enemy.vein_pulsator.name
+    englishFallback: Vein Pulsator
+    italianFallback: Pulsatore delle Vene
+  archetypeName:
+    tableName: GameData
+    entryKey: enemy.vein_pulsator.archetype
+    englishFallback: Angelic Controller
+    italianFallback: Controllore Angelico
+  description:
+    tableName: GameData
+    entryKey: enemy.vein_pulsator.description
+    englishFallback: A pressure engine that delays and weakens intruders.
+    italianFallback: Un motore di pressione che rallenta e indebolisce gli intrusi.
+  level: 4
+  nature: 1
+  affinityType: 2
+  basicAttackType: 2
+  baseCriticalChance: 0.04
+  stats:
+    maxHealth: 104
+    attack: 15
+    defense: 14
+    technique: 25
+    speed: 21
+    accuracy: 101
+    evasion: 10
+  aiProfile: 5
+  elite: 0
+  statusResistance: 0
+  techniques:
+  - {fileID: 11400000, guid: 287cadd987fb91082b5b10f5483ab3af, type: 2}
+  - {fileID: 11400000, guid: 1df832efbd5df5fb89f8a356da40ab1b, type: 2}
+  experienceReward: 58
+  bronzeReward: 17
+  portrait: {fileID: 0}

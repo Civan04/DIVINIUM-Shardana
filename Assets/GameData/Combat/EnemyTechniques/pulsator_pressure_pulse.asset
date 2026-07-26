@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30af2e12d150a5bf69f4181ca53c9c3f, type: 3}
+  m_Name: pulsator_pressure_pulse
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Combat.TechniqueDefinition
+  techniqueId: enemy.pulsator_pressure_pulse
+  displayName:
+    tableName: GameData
+    entryKey: technique.enemy.pulsator_pressure_pulse.name
+    englishFallback: Pressure Pulse
+    italianFallback: Impulso di Pressione
+  description:
+    tableName: GameData
+    entryKey: technique.enemy.pulsator_pressure_pulse.description
+    englishFallback: Angelic damage to the party that applies Slowed.
+    italianFallback: Danno Angelico al party che applica Rallentato.
+  unlockLevel: 1
+  energyCost: 25
+  initiativePriority: 5
+  target: 4
+  allowSelfTarget: 1
+  oncePerBattle: 0
+  hits:
+  - scalingStat: 2
+    damageType: 2
+    coefficient: 0.65
+    baseAccuracy: 100
+    infallible: 0
+    defenseIgnorePercent: 0
+    conditionalStatusId: 
+    conditionalDamagePercent: 0
+    conditionalDefenseIgnorePercent: 0
+    consumeConditionalStatus: 0
+    criticalWhenConditionalStatus: 0
+  effects:
+  - effectKind: 6
+    recipient: 0
+    modifierKind: 0
+    status: {fileID: 11400000, guid: 625e90e8fc9faafd3bba2ac2a92e6263, type: 2}
+    primaryValue: 0
+    secondaryValue: 0
+    durationRounds: 2
+    requiresSuccessfulHit: 1
+    requiresConditionalHit: 0
+    excludeActor: 0
+  icon: {fileID: 0}

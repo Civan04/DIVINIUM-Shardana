@@ -23,21 +23,36 @@ MonoBehaviour:
     entryKey: technique.kaelo.hunt_in_the_dark.description
     englishFallback: Strikes once with Physical damage and once with Demonic damage.
       Marked targets take 15% more damage and keep the Mark.
-    italianFallback: Colpisce una volta con danno Fisico e una con danno Demoniaco.
-      I Marchiati subiscono il 15% di danni in più e conservano il Marchio.
+    italianFallback: "Colpisce una volta con danno Fisico e una con danno Demoniaco.
+      I Marchiati subiscono il 15% di danni in pi\xF9 e conservano il Marchio."
   unlockLevel: 14
   energyCost: 60
   initiativePriority: 0
   target: 3
+  allowSelfTarget: 1
+  oncePerBattle: 0
   hits:
   - scalingStat: 1
     damageType: 1
     coefficient: 1.2
     baseAccuracy: 100
     infallible: 0
+    defenseIgnorePercent: 0
+    conditionalStatusId: abyssal_mark
+    conditionalDamagePercent: 0.15
+    conditionalDefenseIgnorePercent: 0
+    consumeConditionalStatus: 0
+    criticalWhenConditionalStatus: 0
   - scalingStat: 1
     damageType: 3
     coefficient: 1.2
     baseAccuracy: 100
     infallible: 0
+    defenseIgnorePercent: 0
+    conditionalStatusId: abyssal_mark
+    conditionalDamagePercent: 0.15
+    conditionalDefenseIgnorePercent: 0
+    consumeConditionalStatus: 0
+    criticalWhenConditionalStatus: 0
+  effects: []
   icon: {fileID: 0}

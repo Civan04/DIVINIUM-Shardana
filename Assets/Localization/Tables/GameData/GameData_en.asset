@@ -545,6 +545,426 @@ MonoBehaviour:
     m_Localized: Use the Weather Terminal three times.
     m_Metadata:
       m_Items: []
+  - m_Id: 702239925047296
+    m_Localized: Training Sentinel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 702239929241600
+    m_Localized: Resonance Construct
+    m_Metadata:
+      m_Items: []
+  - m_Id: 702239929241601
+    m_Localized: A controlled construct used to test the canonical combat loop.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 702239929241602
+    m_Localized: Sentinel Trial
+    m_Metadata:
+      m_Items: []
+  - m_Id: 702239929241603
+    m_Localized: Two training constructs test planning, timeline and rewards.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 702239929241604
+    m_Localized: Controlled Resonance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527680331776
+    m_Localized: Protected
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527760023552
+    m_Localized: Direct damage -20%; healing received +15%.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527760023553
+    m_Localized: Vigor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527760023554
+    m_Localized: Attack +20%.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527760023555
+    m_Localized: Focus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527760023556
+    m_Localized: Technique +20%.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527760023557
+    m_Localized: Haste
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527760023558
+    m_Localized: Speed +20%.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527760023559
+    m_Localized: Clarity
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527760023560
+    m_Localized: Cancels the next control status.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527760023561
+    m_Localized: Control Resistance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527760023562
+    m_Localized: Converts the next hard control into a reduced form.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527760023563
+    m_Localized: Thread
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527760023564
+    m_Localized: Restores 4% maximum HP at round end.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527760023565
+    m_Localized: Steadiness
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527760023566
+    m_Localized: Defense +20%.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527760023567
+    m_Localized: Dike Guard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527760023568
+    m_Localized: Damage -30%, status resistance +20%; area attacks cannot crit.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527760023569
+    m_Localized: Concordant Steps
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527760023570
+    m_Localized: Speed +20%, Evasion +10 and cancels the next control.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527760023571
+    m_Localized: Shared Burden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527760023572
+    m_Localized: Transfers 75% of direct damage to its source.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527760023573
+    m_Localized: Bearer's Burden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527760023574
+    m_Localized: Transfers all direct damage to Arua.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527760023575
+    m_Localized: Burden Anchor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527760023576
+    m_Localized: Halves direct and redirected damage and prevents one lethal hit.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527760023577
+    m_Localized: Unsevered Thread
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527760023578
+    m_Localized: Prevents the first lethal hit while active.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527760023579
+    m_Localized: Unbound Tempo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527760023580
+    m_Localized: Ignores initiative delays.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527760023581
+    m_Localized: Exposed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527760023582
+    m_Localized: Direct damage received +25%.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217856
+    m_Localized: Fracture
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217857
+    m_Localized: Defense -20%.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217858
+    m_Localized: Slowed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217859
+    m_Localized: Speed -20%.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217860
+    m_Localized: Bound
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217861
+    m_Localized: Speed -25%; cannot Dodge or Escape.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217862
+    m_Localized: Immobilized
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217863
+    m_Localized: Initiative -30; cannot Dodge or Escape.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217864
+    m_Localized: Silenced
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217865
+    m_Localized: Cannot use Techniques.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217866
+    m_Localized: Reduced Healing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217867
+    m_Localized: Healing received -35%.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217868
+    m_Localized: Bleeding
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217869
+    m_Localized: Loses 5% maximum HP at round end, but cannot fall below 1 HP.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217870
+    m_Localized: Stunned
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217871
+    m_Localized: Loses the next action.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217872
+    m_Localized: Provoked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217873
+    m_Localized: Direct single-target actions prioritize the source.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217874
+    m_Localized: Off-Balance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217875
+    m_Localized: Initiative -25.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217876
+    m_Localized: Weakened
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217877
+    m_Localized: Attack -10%.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217878
+    m_Localized: Countercurrent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217879
+    m_Localized: Attack and Speed -15%; pending Techniques lose 20 Initiative.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217880
+    m_Localized: Abyssal Mark
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217881
+    m_Localized: Enables Kaelo's conditional Technique effects.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217882
+    m_Localized: Exhausted
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217883
+    m_Localized: Defense -25% and Speed -20%. Cannot be dispelled.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217884
+    m_Localized: Ritual Slash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217885
+    m_Localized: A physical strike that causes Bleeding.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217886
+    m_Localized: Condemned Fury
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217887
+    m_Localized: Raises the warrior's Attack.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217888
+    m_Localized: Shield
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217889
+    m_Localized: Protects the most vulnerable ally.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412160
+    m_Localized: Ordered Shove
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412161
+    m_Localized: A measured hit that leaves the target Off-Balance.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412162
+    m_Localized: Pressure Pulse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412163
+    m_Localized: Angelic damage to the party that applies Slowed.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412164
+    m_Localized: Discharge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412165
+    m_Localized: A concentrated Angelic discharge.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412166
+    m_Localized: Closed Valve
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412167
+    m_Localized: Protects the whole enemy formation.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412168
+    m_Localized: Hydraulic Blow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412169
+    m_Localized: A heavy Angelic strike that causes Fracture.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412170
+    m_Localized: Redistribution
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412171
+    m_Localized: Restores HP to the enemy formation.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412172
+    m_Localized: Ordeal Warrior
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412173
+    m_Localized: Physical Assault
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412174
+    m_Localized: An arena combatant driven by ritual pressure.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412175
+    m_Localized: Concord Guard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412176
+    m_Localized: Physical Defender
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412177
+    m_Localized: A disciplined guard who protects the arena formation.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412178
+    m_Localized: Vein Pulsator
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412179
+    m_Localized: Angelic Controller
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412180
+    m_Localized: A pressure engine that delays and weakens intruders.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412181
+    m_Localized: Pressure Regulator
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412182
+    m_Localized: Angelic Defender
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412183
+    m_Localized: A sentient valve that protects and repairs its formation.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412184
+    m_Localized: Arena Formation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412185
+    m_Localized: An Assault and Defender pair test pressure and protection.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412186
+    m_Localized: Ritual Mandate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412187
+    m_Localized: Veins Pressure Cycle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412188
+    m_Localized: A Controller and Defender combine slowing, protection and repair.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412189
+    m_Localized: Rising Pressure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412190
+    m_Localized: Mixed Resonance Trial
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412191
+    m_Localized: Three roles create a demanding advanced-system stress test.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412192
+    m_Localized: Crossed Resonance
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

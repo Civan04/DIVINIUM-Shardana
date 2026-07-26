@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b31aa69d4e571759b3c16d36b4f0a07, type: 3}
+  m_Name: mixed_resonance_trial
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Combat.EncounterDefinition
+  encounterId: mixed_resonance_trial
+  displayName:
+    tableName: GameData
+    entryKey: encounter.mixed_resonance_trial.name
+    englishFallback: Mixed Resonance Trial
+    italianFallback: Prova di Risonanza Mista
+  description:
+    tableName: GameData
+    entryKey: encounter.mixed_resonance_trial.description
+    englishFallback: Three roles create a demanding advanced-system stress test.
+    italianFallback: Tre ruoli creano una prova impegnativa dei sistemi avanzati.
+  fieldConditionName:
+    tableName: GameData
+    entryKey: encounter.mixed_resonance_trial.field
+    englishFallback: Crossed Resonance
+    italianFallback: Risonanza Incrociata
+  enemies:
+  - enemy: {fileID: 11400000, guid: f6f513ea35b5a4db09910e15bd6a44fd, type: 2}
+    count: 1
+  - enemy: {fileID: 11400000, guid: 8d35a0c3ba610ec83a775ce31ad70a9e, type: 2}
+    count: 1
+  - enemy: {fileID: 11400000, guid: 571d7f19cf184ae488752ab155634af8, type: 2}
+    count: 1
+  escapeAllowed: 1
+  escapeChance: 0.6
+  itemRewards:
+  - itemId: clear_infusion
+    quantity: 1
+  deterministicSeed: 4303

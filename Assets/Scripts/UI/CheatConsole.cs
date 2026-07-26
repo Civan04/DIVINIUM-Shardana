@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
+using DiviniumShardana.Combat;
 using DiviniumShardana.Gameplay;
 using DiviniumShardana.SaveSystem;
 using DiviniumShardana.World;
@@ -237,7 +238,9 @@ namespace DiviniumShardana.UI
 
         private void Open()
         {
-            if (sceneView == null || !sceneView.HasCoreReferences)
+            if (sceneView == null ||
+                !sceneView.HasCoreReferences ||
+                CombatController.IsCombatActive)
             {
                 return;
             }
@@ -311,7 +314,7 @@ namespace DiviniumShardana.UI
         {
             commands.Clear();
             commands["help"] = _ => WriteLine(
-                "Commands: help, clear, close, echo, scene, reload, timescale, save, load, progress, unlock, give, bronze, world, phase, nextphase, day, nextday, weather");
+                "Commands: help, clear, close, echo, scene, reload, timescale, save, load, progress, unlock, give, bronze, combat, world, phase, nextphase, day, nextday, weather");
             commands["clear"] = _ =>
             {
                 logLines.Clear();
@@ -328,6 +331,7 @@ namespace DiviniumShardana.UI
             commands["unlock"] = UnlockFlagCommand;
             commands["give"] = GiveItemCommand;
             commands["bronze"] = BronzeCommand;
+            commands["combat"] = CombatCommand;
             commands["world"] = _ => WorldStatusCommand();
             commands["phase"] = PhaseCommand;
             commands["nextphase"] = NextPhaseCommand;
@@ -497,6 +501,50 @@ namespace DiviniumShardana.UI
 
             inventory.SetBronze(amount);
             WriteLine("Bronze set to " + inventory.Bronze + ".");
+        }
+
+        private void CombatCommand(string[] args)
+        {
+            CombatController controller =
+                FindFirstObjectByType<CombatController>(
+                    FindObjectsInactive.Include);
+            if (controller == null || controller.ContentCatalog == null)
+            {
+                WriteLine("No configured CombatController found in this scene.");
+                return;
+            }
+            if (args.Length < 2)
+            {
+                var ids = new List<string>();
+                for (int i = 0;
+                     i < controller.ContentCatalog.Encounters.Count;
+                     i++)
+                {
+                    EncounterDefinition encounter =
+                        controller.ContentCatalog.Encounters[i];
+                    if (encounter != null)
+                    {
+                        ids.Add(encounter.EncounterId);
+                    }
+                }
+                WriteLine(
+                    "Usage: combat <encounterId>. Available: " +
+                    string.Join(", ", ids));
+                return;
+            }
+
+            string encounterId = args[1];
+            if (controller.ContentCatalog.FindEncounter(encounterId) == null)
+            {
+                WriteLine("Unknown combat encounter: " + encounterId);
+                return;
+            }
+
+            Close();
+            if (!CombatController.TryStartEncounter(encounterId))
+            {
+                WriteLine("Combat encounter could not start: " + encounterId);
+            }
         }
 
         private void WorldStatusCommand()

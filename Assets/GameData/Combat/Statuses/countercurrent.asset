@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0701d989bb14f60a494154212de7c815, type: 3}
+  m_Name: countercurrent
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Combat.StatusDefinition
+  statusId: countercurrent
+  displayName:
+    tableName: GameData
+    entryKey: status.countercurrent.name
+    englishFallback: Countercurrent
+    italianFallback: Marea Contraria
+  description:
+    tableName: GameData
+    entryKey: status.countercurrent.description
+    englishFallback: Attack and Speed -15%; pending Techniques lose 20 Initiative.
+    italianFallback: Attacco e Velocita -15%; le Tecniche in attesa perdono 20 Iniziativa.
+  category: 1
+  defaultDurationRounds: 2
+  stackPolicy: 0
+  dispelGroup: 1
+  bossConversionStatusId: 
+  effects:
+  - effectKind: 0
+    value: -0.15
+  - effectKind: 3
+    value: -0.15
+  icon: {fileID: 0}

@@ -1,0 +1,604 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: UI_Combat Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: UI_Combat
+  m_TableCollectionNameGuidString: 817ae5ba705b5af46b7a83d5dddc609a
+  m_Entries:
+  - m_Id: 1212649472
+    m_Key: formation.enemies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1237815296
+    m_Key: formation.party
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1237815297
+    m_Key: timeline.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1237815298
+    m_Key: header.field
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1242009600
+    m_Key: header.round
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1242009601
+    m_Key: label.level
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203904
+    m_Key: label.health
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203905
+    m_Key: label.energy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203906
+    m_Key: button.undo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203907
+    m_Key: button.confirm_round
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203908
+    m_Key: button.back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203909
+    m_Key: log.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203910
+    m_Key: command.attack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203911
+    m_Key: command.technique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203912
+    m_Key: command.defend
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203913
+    m_Key: command.dodge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203914
+    m_Key: command.heal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203915
+    m_Key: command.item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203916
+    m_Key: command.escape
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203917
+    m_Key: phase.planning
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203918
+    m_Key: phase.preview
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203919
+    m_Key: phase.resolving
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203920
+    m_Key: phase.victory
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203921
+    m_Key: phase.defeat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203922
+    m_Key: phase.escaped
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203923
+    m_Key: selection.actor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203924
+    m_Key: selection.choose_command
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203925
+    m_Key: selection.technique_for
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203926
+    m_Key: selection.choose_technique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203927
+    m_Key: selection.bag_for
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203928
+    m_Key: selection.choose_item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203929
+    m_Key: selection.target_for
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203930
+    m_Key: selection.choose_enemy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203931
+    m_Key: selection.choose_ally
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203932
+    m_Key: selection.choose_any
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203933
+    m_Key: selection.choose_item_target
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203934
+    m_Key: preview.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203935
+    m_Key: preview.instruction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203936
+    m_Key: resolution.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203937
+    m_Key: resolution.instruction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203938
+    m_Key: plan.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203939
+    m_Key: plan.empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203940
+    m_Key: technique.cost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203941
+    m_Key: item.quantity
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203942
+    m_Key: target.vitals
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203943
+    m_Key: target.self
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203944
+    m_Key: target.single_ally
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203945
+    m_Key: target.all_allies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203946
+    m_Key: target.single_enemy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203947
+    m_Key: target.all_enemies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203948
+    m_Key: target.any
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203949
+    m_Key: target.everyone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203950
+    m_Key: intent.generic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203951
+    m_Key: intent.revealed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203952
+    m_Key: intent.revealed_waiting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203953
+    m_Key: intent.unknown_action
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203954
+    m_Key: status.ko
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203955
+    m_Key: status.defending
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203956
+    m_Key: status.dodging
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203957
+    m_Key: status.ready
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203958
+    m_Key: empty.techniques
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203959
+    m_Key: empty.items
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203960
+    m_Key: empty.targets
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203961
+    m_Key: warning.energy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203962
+    m_Key: warning.bag_committed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203963
+    m_Key: warning.target
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203964
+    m_Key: warning.use_escape
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203965
+    m_Key: result.continue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203966
+    m_Key: result.victory
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203967
+    m_Key: result.defeat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203968
+    m_Key: result.escaped
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203969
+    m_Key: result.victory_body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203970
+    m_Key: result.bronze
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203971
+    m_Key: result.experience
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203972
+    m_Key: result.items
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203973
+    m_Key: log.encounter_started
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203974
+    m_Key: log.action
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203975
+    m_Key: log.damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203976
+    m_Key: log.damage_critical
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203977
+    m_Key: log.healing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203978
+    m_Key: log.miss
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203979
+    m_Key: log.guard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203980
+    m_Key: log.energy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203981
+    m_Key: log.modifier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203982
+    m_Key: log.knockout
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203983
+    m_Key: log.victory
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203984
+    m_Key: log.defeat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246203985
+    m_Key: log.escaped
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646162825216
+    m_Key: preview.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646187991040
+    m_Key: resolution.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646187991041
+    m_Key: help.command_default
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646187991042
+    m_Key: help.attack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646187991043
+    m_Key: help.technique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646187991044
+    m_Key: help.defend
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646187991045
+    m_Key: help.dodge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646187991046
+    m_Key: help.heal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646187991047
+    m_Key: help.item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646187991048
+    m_Key: help.escape
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646187991049
+    m_Key: help.technique_list
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646187991050
+    m_Key: help.item_list
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646187991051
+    m_Key: help.target
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646187991052
+    m_Key: warning.heal_spent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646192185344
+    m_Key: warning.action
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646192185345
+    m_Key: warning.round_incomplete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646192185346
+    m_Key: warning.nothing_to_undo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646192185347
+    m_Key: result.escaped_body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646192185348
+    m_Key: result.defeat_body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646192185349
+    m_Key: log.dodge_ready
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646192185350
+    m_Key: log.dodge_triggered
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646192185351
+    m_Key: log.escape_failed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646192185352
+    m_Key: log.item_no_effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646192185353
+    m_Key: log.action_failed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646192185354
+    m_Key: log.item_sync_failed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646192185355
+    m_Key: log.reward_overflow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646192185356
+    m_Key: log.reward_item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646192185357
+    m_Key: modifier.attack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646192185358
+    m_Key: modifier.defense
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646192185359
+    m_Key: modifier.technique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646192185360
+    m_Key: modifier.speed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646192185361
+    m_Key: modifier.evasion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646192185362
+    m_Key: modifier.thread
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646192185363
+    m_Key: modifier.provoke
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646192185364
+    m_Key: modifier.abyssal_mark
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646192185365
+    m_Key: modifier.infallible
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646192185366
+    m_Key: modifier.discount
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646192185367
+    m_Key: modifier.intent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5646192185368
+    m_Key: modifier.cleansed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13652321603584
+    m_Key: feedback.critical_damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13652350963712
+    m_Key: feedback.damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13652350963713
+    m_Key: feedback.healing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13652350963714
+    m_Key: feedback.energy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13652350963715
+    m_Key: feedback.miss
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13652350963716
+    m_Key: feedback.guard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13652350963717
+    m_Key: feedback.dodge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13652355158016
+    m_Key: feedback.item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13652355158017
+    m_Key: feedback.knockout
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13652355158018
+    m_Key: feedback.failed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13652355158019
+    m_Key: feedback.victory
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13652355158020
+    m_Key: feedback.defeat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13652355158021
+    m_Key: feedback.escaped
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33942355283968
+    m_Key: modifier.initiative_advanced
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33942397227008
+    m_Key: modifier.initiative_delayed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33942397227009
+    m_Key: modifier.timeline_reordered
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33942397227010
+    m_Key: status.initiative_delay
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 5254403943585021952
+  references:
+    version: 2
+    RefIds:
+    - rid: 5254403943585021952
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1785074675132

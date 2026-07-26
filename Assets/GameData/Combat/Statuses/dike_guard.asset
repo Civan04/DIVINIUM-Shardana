@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0701d989bb14f60a494154212de7c815, type: 3}
+  m_Name: dike_guard
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Combat.StatusDefinition
+  statusId: dike_guard
+  displayName:
+    tableName: GameData
+    entryKey: status.dike_guard.name
+    englishFallback: Dike Guard
+    italianFallback: Guardia degli Argini
+  description:
+    tableName: GameData
+    entryKey: status.dike_guard.description
+    englishFallback: Damage -30%, status resistance +20%; area attacks cannot crit.
+    italianFallback: Danni -30%, resistenza status +20%; gli attacchi ad area non
+      possono essere critici.
+  category: 0
+  defaultDurationRounds: 1
+  stackPolicy: 0
+  dispelGroup: 1
+  bossConversionStatusId: 
+  effects:
+  - effectKind: 6
+    value: -0.3
+  - effectKind: 16
+    value: 0.2
+  - effectKind: 17
+    value: 0
+  icon: {fileID: 0}

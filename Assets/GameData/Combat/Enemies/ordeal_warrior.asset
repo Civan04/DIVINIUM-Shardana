@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7be6156b60ba95b5f95d4186f69966f1, type: 3}
+  m_Name: ordeal_warrior
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Combat.EnemyDefinition
+  enemyId: ordeal_warrior
+  displayName:
+    tableName: GameData
+    entryKey: enemy.ordeal_warrior.name
+    englishFallback: Ordeal Warrior
+    italianFallback: Guerriero dell'Ordalia
+  archetypeName:
+    tableName: GameData
+    entryKey: enemy.ordeal_warrior.archetype
+    englishFallback: Physical Assault
+    italianFallback: Assalto Fisico
+  description:
+    tableName: GameData
+    entryKey: enemy.ordeal_warrior.description
+    englishFallback: An arena combatant driven by ritual pressure.
+    italianFallback: Un combattente dell'arena mosso dalla pressione rituale.
+  level: 2
+  nature: 0
+  affinityType: 1
+  basicAttackType: 1
+  baseCriticalChance: 0.05
+  stats:
+    maxHealth: 76
+    attack: 23
+    defense: 10
+    technique: 9
+    speed: 19
+    accuracy: 98
+    evasion: 8
+  aiProfile: 0
+  elite: 0
+  statusResistance: 0
+  techniques:
+  - {fileID: 11400000, guid: d02b35a056e176c029514124110c5641, type: 2}
+  - {fileID: 11400000, guid: aae1c2d7780e6dc84964078c9d4fe9ab, type: 2}
+  experienceReward: 36
+  bronzeReward: 11
+  portrait: {fileID: 0}

@@ -13,6 +13,7 @@ namespace DiviniumShardana.Combat
         [SerializeField] private LocalizedGameText description = new LocalizedGameText();
         [SerializeField] private CharacterRole role;
         [SerializeField] private CombatantNature nature = CombatantNature.Biological;
+        [SerializeField] private DamageType affinityType = DamageType.Physical;
         [SerializeField] private DamageType basicAttackType = DamageType.Physical;
         [SerializeField, Range(0f, 1f)] private float baseCriticalChance = 0.05f;
         [SerializeField, Range(1, 30)] private int minimumJoinLevel = 1;
@@ -27,6 +28,7 @@ namespace DiviniumShardana.Combat
         public LocalizedGameText Description => description;
         public CharacterRole Role => role;
         public CombatantNature Nature => nature;
+        public DamageType AffinityType => affinityType;
         public DamageType BasicAttackType => basicAttackType;
         public float BaseCriticalChance => baseCriticalChance;
         public int MinimumJoinLevel => minimumJoinLevel;
@@ -55,7 +57,8 @@ namespace DiviniumShardana.Combat
             int configuredMinimumJoinLevel,
             CombatStatBlock configuredLevelOneStats,
             CombatStatBlock configuredLevelThirtyStats,
-            IReadOnlyList<TechniqueDefinition> configuredTechniques)
+            IReadOnlyList<TechniqueDefinition> configuredTechniques,
+            DamageType configuredAffinityType = DamageType.Physical)
         {
             characterId = configuredId;
             displayName.Configure("character." + configuredId + ".name", englishName, italianName);
@@ -63,6 +66,7 @@ namespace DiviniumShardana.Combat
             description.Configure("character." + configuredId + ".description", englishDescription, italianDescription);
             role = configuredRole;
             nature = configuredNature;
+            affinityType = configuredAffinityType;
             basicAttackType = configuredBasicAttackType;
             baseCriticalChance = Mathf.Clamp01(configuredCriticalChance);
             minimumJoinLevel = Mathf.Clamp(configuredMinimumJoinLevel, 1, 30);

@@ -28,6 +28,120 @@ namespace DiviniumShardana.Combat
         Controller
     }
 
+    public enum EnemyAiProfile
+    {
+        Aggressive,
+        LowestHealth,
+        Random,
+        Defensive,
+        Support,
+        Controller
+    }
+
+    public enum CombatSide
+    {
+        Party,
+        Enemy
+    }
+
+    public enum CombatPhase
+    {
+        Inactive,
+        PlayerSelection,
+        RoundPreview,
+        Resolving,
+        Victory,
+        Defeat,
+        Escaped
+    }
+
+    public enum CombatCommandType
+    {
+        Attack,
+        Defend,
+        Dodge,
+        Heal,
+        Item,
+        Technique,
+        Escape
+    }
+
+    public enum CombatOutcome
+    {
+        None,
+        Victory,
+        Defeat,
+        Escaped
+    }
+
+    public enum CombatEventKind
+    {
+        Action,
+        Damage,
+        Healing,
+        Miss,
+        Guard,
+        Dodge,
+        Energy,
+        Modifier,
+        Item,
+        Knockout,
+        Failed,
+        Victory,
+        Defeat,
+        Escaped,
+        StatusApplied,
+        StatusRemoved,
+        StatusResisted,
+        Barrier
+    }
+
+    public enum CombatModifierKind
+    {
+        AttackPercent,
+        DefensePercent,
+        TechniquePercent,
+        SpeedPercent,
+        AccuracyFlat,
+        EvasionFlat,
+        DamageTakenPercent,
+        PeriodicHealPercent,
+        Provoke,
+        AbyssalMark,
+        NextAttackInfallible,
+        TechniqueCostReduction,
+        InitiativeShift
+    }
+
+    public enum TechniqueEffectKind
+    {
+        Heal,
+        RestoreEnergy,
+        ApplyModifier,
+        RevealIntent,
+        RemoveCommonNegativeModifier,
+        Revive,
+        ApplyStatus,
+        RemoveOneCommonStatus,
+        RemoveAllCommonStatuses,
+        RemoveOneControlStatus,
+        RemoveAllControlStatuses,
+        RemoveOnePositiveStatus,
+        ApplyBarrier,
+        AdjustPendingInitiative,
+        AdjustPendingTechniqueInitiative,
+        ReorderPendingAllies
+    }
+
+    public enum TechniqueEffectRecipient
+    {
+        ActionTargets,
+        Actor,
+        AllAllies,
+        AllEnemies,
+        AllAlliesIncludingDefeated
+    }
+
     public enum CombatScalingStat
     {
         None,
@@ -68,6 +182,108 @@ namespace DiviniumShardana.Combat
         Unique
     }
 
+    public enum StatusEffectKind
+    {
+        AttackPercent,
+        DefensePercent,
+        TechniquePercent,
+        SpeedPercent,
+        AccuracyFlat,
+        EvasionFlat,
+        DamageTakenPercent,
+        HealingDonePercent,
+        HealingReceivedPercent,
+        PeriodicHealthPercent,
+        InitiativeShift,
+        PreventTechniques,
+        PreventDodgeAndEscape,
+        SkipAction,
+        Provoke,
+        NegateNextControl,
+        StatusResistance,
+        PreventAreaCritical,
+        RedirectDamagePercent,
+        RedirectedDamageTakenPercent,
+        SurviveLethalHit,
+        DelayImmunity
+    }
+
+    public enum CombatEnergyGainSource
+    {
+        Other,
+        BasicAttack,
+        Defend,
+        Dodge
+    }
+
+    [Serializable]
+    public sealed class StatusEffectProfile
+    {
+        [SerializeField] private StatusEffectKind effectKind;
+        [SerializeField] private float value;
+
+        public StatusEffectKind EffectKind => effectKind;
+        public float Value => value;
+
+        public void Configure(
+            StatusEffectKind configuredEffectKind,
+            float configuredValue = 0f)
+        {
+            effectKind = configuredEffectKind;
+            value = configuredValue;
+        }
+    }
+
+    [Serializable]
+    public sealed class TechniqueEffectProfile
+    {
+        [SerializeField] private TechniqueEffectKind effectKind;
+        [SerializeField] private TechniqueEffectRecipient recipient;
+        [SerializeField] private CombatModifierKind modifierKind;
+        [SerializeField] private StatusDefinition status;
+        [SerializeField] private float primaryValue;
+        [SerializeField] private float secondaryValue;
+        [SerializeField, Min(0)] private int durationRounds;
+        [SerializeField] private bool requiresSuccessfulHit;
+        [SerializeField] private bool requiresConditionalHit;
+        [SerializeField] private bool excludeActor;
+
+        public TechniqueEffectKind EffectKind => effectKind;
+        public TechniqueEffectRecipient Recipient => recipient;
+        public CombatModifierKind ModifierKind => modifierKind;
+        public StatusDefinition Status => status;
+        public float PrimaryValue => primaryValue;
+        public float SecondaryValue => secondaryValue;
+        public int DurationRounds => durationRounds;
+        public bool RequiresSuccessfulHit => requiresSuccessfulHit;
+        public bool RequiresConditionalHit => requiresConditionalHit;
+        public bool ExcludeActor => excludeActor;
+
+        public void Configure(
+            TechniqueEffectKind configuredEffectKind,
+            TechniqueEffectRecipient configuredRecipient,
+            float configuredPrimaryValue = 0f,
+            float configuredSecondaryValue = 0f,
+            int configuredDurationRounds = 0,
+            CombatModifierKind configuredModifierKind = CombatModifierKind.AttackPercent,
+            StatusDefinition configuredStatus = null,
+            bool configuredRequiresSuccessfulHit = false,
+            bool configuredRequiresConditionalHit = false,
+            bool configuredExcludeActor = false)
+        {
+            effectKind = configuredEffectKind;
+            recipient = configuredRecipient;
+            modifierKind = configuredModifierKind;
+            status = configuredStatus;
+            primaryValue = configuredPrimaryValue;
+            secondaryValue = configuredSecondaryValue;
+            durationRounds = Mathf.Max(0, configuredDurationRounds);
+            requiresSuccessfulHit = configuredRequiresSuccessfulHit;
+            requiresConditionalHit = configuredRequiresConditionalHit;
+            excludeActor = configuredExcludeActor;
+        }
+    }
+
     [Serializable]
     public sealed class TechniqueHitProfile
     {
@@ -76,25 +292,54 @@ namespace DiviniumShardana.Combat
         [SerializeField, Min(0f)] private float coefficient;
         [SerializeField, Range(0, 200)] private int baseAccuracy = 100;
         [SerializeField] private bool infallible;
+        [SerializeField, Range(0f, 1f)] private float defenseIgnorePercent;
+        [SerializeField] private string conditionalStatusId;
+        [SerializeField] private float conditionalDamagePercent;
+        [SerializeField, Range(0f, 1f)] private float conditionalDefenseIgnorePercent;
+        [SerializeField] private bool consumeConditionalStatus;
+        [SerializeField] private bool criticalWhenConditionalStatus;
 
         public CombatScalingStat ScalingStat => scalingStat;
         public DamageType DamageType => damageType;
         public float Coefficient => coefficient;
         public int BaseAccuracy => baseAccuracy;
         public bool Infallible => infallible;
+        public float DefenseIgnorePercent => defenseIgnorePercent;
+        public string ConditionalStatusId => conditionalStatusId;
+        public float ConditionalDamagePercent => conditionalDamagePercent;
+        public float ConditionalDefenseIgnorePercent =>
+            conditionalDefenseIgnorePercent;
+        public bool ConsumeConditionalStatus => consumeConditionalStatus;
+        public bool CriticalWhenConditionalStatus =>
+            criticalWhenConditionalStatus;
 
         public void Configure(
             CombatScalingStat configuredScalingStat,
             DamageType configuredDamageType,
             float configuredCoefficient,
             int configuredAccuracy = 100,
-            bool configuredInfallible = false)
+            bool configuredInfallible = false,
+            float configuredDefenseIgnorePercent = 0f,
+            string configuredConditionalStatusId = "",
+            float configuredConditionalDamagePercent = 0f,
+            float configuredConditionalDefenseIgnorePercent = 0f,
+            bool configuredConsumeConditionalStatus = false,
+            bool configuredCriticalWhenConditionalStatus = false)
         {
             scalingStat = configuredScalingStat;
             damageType = configuredDamageType;
             coefficient = Mathf.Max(0f, configuredCoefficient);
             baseAccuracy = Mathf.Clamp(configuredAccuracy, 0, 200);
             infallible = configuredInfallible;
+            defenseIgnorePercent = Mathf.Clamp01(
+                configuredDefenseIgnorePercent);
+            conditionalStatusId = configuredConditionalStatusId?.Trim();
+            conditionalDamagePercent = configuredConditionalDamagePercent;
+            conditionalDefenseIgnorePercent = Mathf.Clamp01(
+                configuredConditionalDefenseIgnorePercent);
+            consumeConditionalStatus = configuredConsumeConditionalStatus;
+            criticalWhenConditionalStatus =
+                configuredCriticalWhenConditionalStatus;
         }
     }
 

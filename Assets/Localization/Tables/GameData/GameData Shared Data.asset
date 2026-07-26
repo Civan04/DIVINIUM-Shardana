@@ -519,6 +519,426 @@ MonoBehaviour:
     m_Key: quest.objective.prototype_weather_trials_cycle_weather.description
     m_Metadata:
       m_Items: []
+  - m_Id: 702239925047296
+    m_Key: enemy.training_sentinel.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 702239929241600
+    m_Key: enemy.training_sentinel.archetype
+    m_Metadata:
+      m_Items: []
+  - m_Id: 702239929241601
+    m_Key: enemy.training_sentinel.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 702239929241602
+    m_Key: encounter.prototype_combat_trial.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 702239929241603
+    m_Key: encounter.prototype_combat_trial.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 702239929241604
+    m_Key: encounter.prototype_combat_trial.field
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527680331776
+    m_Key: status.protected.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527760023552
+    m_Key: status.protected.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527760023553
+    m_Key: status.vigor.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527760023554
+    m_Key: status.vigor.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527760023555
+    m_Key: status.focus.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527760023556
+    m_Key: status.focus.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527760023557
+    m_Key: status.haste.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527760023558
+    m_Key: status.haste.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527760023559
+    m_Key: status.clarity.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527760023560
+    m_Key: status.clarity.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527760023561
+    m_Key: status.control_resistance.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527760023562
+    m_Key: status.control_resistance.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527760023563
+    m_Key: status.thread.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527760023564
+    m_Key: status.thread.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527760023565
+    m_Key: status.defense_up.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527760023566
+    m_Key: status.defense_up.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527760023567
+    m_Key: status.dike_guard.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527760023568
+    m_Key: status.dike_guard.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527760023569
+    m_Key: status.concordant_steps.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527760023570
+    m_Key: status.concordant_steps.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527760023571
+    m_Key: status.shared_burden.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527760023572
+    m_Key: status.shared_burden.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527760023573
+    m_Key: status.bearer_burden.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527760023574
+    m_Key: status.bearer_burden.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527760023575
+    m_Key: status.burden_anchor.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527760023576
+    m_Key: status.burden_anchor.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527760023577
+    m_Key: status.unsevered_thread.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527760023578
+    m_Key: status.unsevered_thread.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527760023579
+    m_Key: status.delay_immunity.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527760023580
+    m_Key: status.delay_immunity.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527760023581
+    m_Key: status.exposed.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527760023582
+    m_Key: status.exposed.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217856
+    m_Key: status.fracture.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217857
+    m_Key: status.fracture.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217858
+    m_Key: status.slowed.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217859
+    m_Key: status.slowed.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217860
+    m_Key: status.bound.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217861
+    m_Key: status.bound.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217862
+    m_Key: status.immobilized.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217863
+    m_Key: status.immobilized.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217864
+    m_Key: status.silenced.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217865
+    m_Key: status.silenced.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217866
+    m_Key: status.reduced_healing.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217867
+    m_Key: status.reduced_healing.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217868
+    m_Key: status.bleeding.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217869
+    m_Key: status.bleeding.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217870
+    m_Key: status.stunned.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217871
+    m_Key: status.stunned.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217872
+    m_Key: status.provoked.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217873
+    m_Key: status.provoked.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217874
+    m_Key: status.off_balance.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217875
+    m_Key: status.off_balance.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217876
+    m_Key: status.weakened.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217877
+    m_Key: status.weakened.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217878
+    m_Key: status.countercurrent.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217879
+    m_Key: status.countercurrent.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217880
+    m_Key: status.abyssal_mark.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217881
+    m_Key: status.abyssal_mark.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217882
+    m_Key: status.exhausted.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217883
+    m_Key: status.exhausted.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217884
+    m_Key: technique.enemy.ordeal_ritual_slash.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217885
+    m_Key: technique.enemy.ordeal_ritual_slash.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217886
+    m_Key: technique.enemy.ordeal_condemned_fury.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217887
+    m_Key: technique.enemy.ordeal_condemned_fury.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217888
+    m_Key: technique.enemy.concord_shield.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527764217889
+    m_Key: technique.enemy.concord_shield.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412160
+    m_Key: technique.enemy.concord_ordered_shove.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412161
+    m_Key: technique.enemy.concord_ordered_shove.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412162
+    m_Key: technique.enemy.pulsator_pressure_pulse.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412163
+    m_Key: technique.enemy.pulsator_pressure_pulse.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412164
+    m_Key: technique.enemy.pulsator_discharge.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412165
+    m_Key: technique.enemy.pulsator_discharge.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412166
+    m_Key: technique.enemy.regulator_closed_valve.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412167
+    m_Key: technique.enemy.regulator_closed_valve.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412168
+    m_Key: technique.enemy.regulator_hydraulic_blow.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412169
+    m_Key: technique.enemy.regulator_hydraulic_blow.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412170
+    m_Key: technique.enemy.regulator_redistribution.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412171
+    m_Key: technique.enemy.regulator_redistribution.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412172
+    m_Key: enemy.ordeal_warrior.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412173
+    m_Key: enemy.ordeal_warrior.archetype
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412174
+    m_Key: enemy.ordeal_warrior.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412175
+    m_Key: enemy.concord_guard.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412176
+    m_Key: enemy.concord_guard.archetype
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412177
+    m_Key: enemy.concord_guard.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412178
+    m_Key: enemy.vein_pulsator.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412179
+    m_Key: enemy.vein_pulsator.archetype
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412180
+    m_Key: enemy.vein_pulsator.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412181
+    m_Key: enemy.pressure_regulator.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412182
+    m_Key: enemy.pressure_regulator.archetype
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412183
+    m_Key: enemy.pressure_regulator.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412184
+    m_Key: encounter.arena_formation_trial.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412185
+    m_Key: encounter.arena_formation_trial.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412186
+    m_Key: encounter.arena_formation_trial.field
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412187
+    m_Key: encounter.veins_pressure_trial.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412188
+    m_Key: encounter.veins_pressure_trial.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412189
+    m_Key: encounter.veins_pressure_trial.field
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412190
+    m_Key: encounter.mixed_resonance_trial.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412191
+    m_Key: encounter.mixed_resonance_trial.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731527768412192
+    m_Key: encounter.mixed_resonance_trial.field
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

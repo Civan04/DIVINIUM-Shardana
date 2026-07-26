@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30af2e12d150a5bf69f4181ca53c9c3f, type: 3}
+  m_Name: concord_ordered_shove
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Combat.TechniqueDefinition
+  techniqueId: enemy.concord_ordered_shove
+  displayName:
+    tableName: GameData
+    entryKey: technique.enemy.concord_ordered_shove.name
+    englishFallback: Ordered Shove
+    italianFallback: Spinta Ordinata
+  description:
+    tableName: GameData
+    entryKey: technique.enemy.concord_ordered_shove.description
+    englishFallback: A measured hit that leaves the target Off-Balance.
+    italianFallback: Un colpo misurato che lascia il bersaglio Sbilanciato.
+  unlockLevel: 1
+  energyCost: 40
+  initiativePriority: 10
+  target: 3
+  allowSelfTarget: 1
+  oncePerBattle: 0
+  hits:
+  - scalingStat: 1
+    damageType: 1
+    coefficient: 1.25
+    baseAccuracy: 100
+    infallible: 0
+    defenseIgnorePercent: 0
+    conditionalStatusId: 
+    conditionalDamagePercent: 0
+    conditionalDefenseIgnorePercent: 0
+    consumeConditionalStatus: 0
+    criticalWhenConditionalStatus: 0
+  effects:
+  - effectKind: 6
+    recipient: 0
+    modifierKind: 0
+    status: {fileID: 11400000, guid: 9ef549a7041fa9f8b882fd2de9620de9, type: 2}
+    primaryValue: 0
+    secondaryValue: 0
+    durationRounds: 1
+    requiresSuccessfulHit: 1
+    requiresConditionalHit: 0
+    excludeActor: 0
+  icon: {fileID: 0}
