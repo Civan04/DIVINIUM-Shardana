@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cdce8f18973764d08a96df7f5e66c40a, type: 3}
+  m_Name: prototype_supply_shop
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Economy.ShopDefinition
+  shopId: prototype_supply_shop
+  displayName:
+    tableName: GameData
+    entryKey: shop.prototype_supply_shop.name
+    englishFallback: Shardana Supply Exchange
+    italianFallback: Scambio Rifornimenti Shardana
+  description:
+    tableName: GameData
+    entryKey: shop.prototype_supply_shop.description
+    englishFallback: Trade weighed Bronze for medicines and battle supplies.
+    italianFallback: Scambia Bronzo pesato con medicine e rifornimenti da battaglia.
+  stock:
+  - item: {fileID: 11400000, guid: 65422d330df61ad0db8d19fbc512d319, type: 2}
+    purchaseLimit: 0
+    requiredProgressFlag: 
+    hideWhenLocked: 0
+  - item: {fileID: 11400000, guid: ab0cb106addf8bb78ac0b7993ce135eb, type: 2}
+    purchaseLimit: 0
+    requiredProgressFlag: 
+    hideWhenLocked: 0
+  - item: {fileID: 11400000, guid: 3112961b21d681d51ad75df6a4c848cd, type: 2}
+    purchaseLimit: 0
+    requiredProgressFlag: 
+    hideWhenLocked: 0
+  - item: {fileID: 11400000, guid: d34c94ab101f38300b8091a1f6148afe, type: 2}
+    purchaseLimit: 0
+    requiredProgressFlag: 
+    hideWhenLocked: 0
+  - item: {fileID: 11400000, guid: aec35d2a5d8e92a93879a6a930716d6d, type: 2}
+    purchaseLimit: 0
+    requiredProgressFlag: 
+    hideWhenLocked: 0
+  - item: {fileID: 11400000, guid: 526f9e4b09591039583319ac61f268cf, type: 2}
+    purchaseLimit: 0
+    requiredProgressFlag: 
+    hideWhenLocked: 0
+  - item: {fileID: 11400000, guid: ba620d7e8f5ea4e6287f4d8d5249608f, type: 2}
+    purchaseLimit: 8
+    requiredProgressFlag: shop.donigala_stock
+    hideWhenLocked: 0
+  - item: {fileID: 11400000, guid: 152d205fb66ee5a12b33c6d1b26d79f5, type: 2}
+    purchaseLimit: 3
+    requiredProgressFlag: shop.limited_stock
+    hideWhenLocked: 0
+  - item: {fileID: 11400000, guid: 2335dc4740edf6eb99e93af92542f0fc, type: 2}
+    purchaseLimit: 3
+    requiredProgressFlag: shop.limited_stock
+    hideWhenLocked: 0
+  - item: {fileID: 11400000, guid: 8cad41cf9f23ae3dcb775b1a3b536774, type: 2}
+    purchaseLimit: 3
+    requiredProgressFlag: shop.rare_stock
+    hideWhenLocked: 0
+  - item: {fileID: 11400000, guid: 2f0c21c0599a72d68a9224767bdd0b63, type: 2}
+    purchaseLimit: 2
+    requiredProgressFlag: shop.rare_stock
+    hideWhenLocked: 0

@@ -128,6 +128,29 @@ namespace DiviniumShardana.SaveSystem
             return item != null ? Mathf.Max(0, item.quantity) : 0;
         }
 
+        public int GetRemainingCapacity(string itemId)
+        {
+            if (string.IsNullOrWhiteSpace(itemId))
+            {
+                return 0;
+            }
+
+            ItemDefinition definition =
+                catalog != null ? catalog.Find(itemId) : null;
+            if (catalog != null && definition == null)
+            {
+                return 0;
+            }
+
+            int maximumQuantity =
+                definition != null
+                    ? definition.MaximumQuantity
+                    : int.MaxValue;
+            return Mathf.Max(
+                0,
+                maximumQuantity - GetQuantity(itemId));
+        }
+
         public ItemDefinition FindDefinition(string itemId)
         {
             return catalog != null ? catalog.Find(itemId) : null;

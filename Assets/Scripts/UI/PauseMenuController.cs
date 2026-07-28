@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using DiviniumShardana.Audio;
 using DiviniumShardana.Combat;
 using DiviniumShardana.Dialogue;
+using DiviniumShardana.Economy;
 using DiviniumShardana.Gameplay;
 using DiviniumShardana.SaveSystem;
 using UnityEngine;
@@ -116,6 +117,10 @@ namespace DiviniumShardana.UI
 
             if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
             {
+                if (ShopController.TryHandleBackInput())
+                {
+                    return;
+                }
                 if (CombatController.TryHandleBackInput())
                 {
                     return;
@@ -156,7 +161,7 @@ namespace DiviniumShardana.UI
 
         public void OpenPauseMenu()
         {
-            if (CombatController.IsCombatActive)
+            if (CombatController.IsCombatActive || ShopController.IsOpen)
             {
                 return;
             }

@@ -150,6 +150,11 @@ namespace DiviniumShardana.Editor
                 tiriaDefinition,
                 aruaDefinition,
                 balance);
+            ValidateRoundConfirmationForAllCommands(
+                content,
+                items,
+                kaeloDefinition,
+                balance);
             ValidateSceneEncounterStart(content);
         }
 
@@ -659,6 +664,168 @@ namespace DiviniumShardana.Editor
                 openTiria.HasStatus("delay_immunity") &&
                 openArua.HasStatus("delay_immunity"),
                 "Open Way did not reorder pending allies without extra turns.");
+        }
+
+        private static void ValidateRoundConfirmationForAllCommands(
+            CombatContentCatalog content,
+            ItemCatalog items,
+            CharacterDefinition partyDefinition,
+            CombatBalanceProfile balance)
+        {
+            EncounterDefinition encounter = content.FindEncounter(
+                "prototype_combat_trial");
+            EnemyDefinition enemyDefinition = content.FindEnemy(
+                "training_sentinel");
+            TechniqueDefinition technique = FindTechnique(
+                partyDefinition,
+                "kaelo.eye_of_the_abyss");
+            ConsumableItemDefinition item =
+                items.Find<ConsumableItemDefinition>("linen_bandage");
+            Require(
+                encounter != null &&
+                encounter.EscapeAllowed &&
+                enemyDefinition != null &&
+                technique != null &&
+                item != null &&
+                item.CanUseIn(ItemUsageContext.Combat),
+                "Round confirmation test content is incomplete.");
+
+            Array commands = Enum.GetValues(typeof(CombatCommandType));
+            for (int commandIndex = 0;
+                 commandIndex < commands.Length;
+                 commandIndex++)
+            {
+                CombatCommandType command =
+                    (CombatCommandType)commands.GetValue(commandIndex);
+                CombatantState firstActor = CreatePartyMember(
+                    partyDefinition,
+                    7,
+                    balance,
+                    null,
+                    100,
+                    0);
+                CombatantState secondActor = CreatePartyMember(
+                    partyDefinition,
+                    7,
+                    balance,
+                    null,
+                    100,
+                    1);
+                firstActor.ApplyDamage(
+                    Mathf.Max(1, firstActor.MaximumHealth / 4));
+                secondActor.ApplyDamage(
+                    Mathf.Max(1, secondActor.MaximumHealth / 4));
+                CombatantState enemy = CombatantState.CreateEnemy(
+                    "enemy.confirm." + command.ToString().ToLowerInvariant(),
+                    enemyDefinition.DisplayName.Resolve(),
+                    0,
+                    enemyDefinition,
+                    30,
+                    balance.MaximumEnergy);
+                var session = new CombatSession(
+                    balance,
+                    5000 + commandIndex,
+                    content);
+                session.Start(
+                    encounter,
+                    new[] { firstActor, secondActor },
+                    new[] { enemy });
+
+                CombatActionSelection firstAction =
+                    BuildConfirmationAction(
+                        command,
+                        firstActor,
+                        enemy,
+                        technique,
+                        item);
+                CombatCommandType secondCommand =
+                    command == CombatCommandType.Item
+                        ? CombatCommandType.Defend
+                        : command;
+                CombatActionSelection secondAction =
+                    BuildConfirmationAction(
+                        secondCommand,
+                        secondActor,
+                        enemy,
+                        technique,
+                        item);
+
+                Require(
+                    session.TryQueuePlayerAction(
+                        firstAction,
+                        out string error),
+                    command + " could not be queued: " + error);
+                Require(
+                    !session.CanConfirmRound(),
+                    command +
+                    " enabled confirmation before the party plan was complete.");
+                Require(
+                    session.TryQueuePlayerAction(secondAction, out error),
+                    command +
+                    " could not complete the party plan: " +
+                    error);
+                Require(
+                    !session.CanConfirmRound(),
+                    command +
+                    " enabled confirmation before timeline preview.");
+                Require(
+                    session.PrepareRound() &&
+                    session.Phase == CombatPhase.RoundPreview &&
+                    session.PlayerActions.Count == 2 &&
+                    session.CanConfirmRound(),
+                    command +
+                    " did not enable confirmation for a complete round.");
+                session.BeginResolution();
+                Require(
+                    session.Phase == CombatPhase.Resolving &&
+                    !session.CanConfirmRound(),
+                    command +
+                    " left confirmation enabled during resolution.");
+            }
+        }
+
+        private static CombatActionSelection BuildConfirmationAction(
+            CombatCommandType command,
+            CombatantState actor,
+            CombatantState enemy,
+            TechniqueDefinition technique,
+            ConsumableItemDefinition item)
+        {
+            switch (command)
+            {
+                case CombatCommandType.Attack:
+                    return new CombatActionSelection(
+                        actor.RuntimeId,
+                        command,
+                        new[] { enemy.RuntimeId });
+                case CombatCommandType.Heal:
+                    return new CombatActionSelection(
+                        actor.RuntimeId,
+                        command,
+                        new[] { actor.RuntimeId });
+                case CombatCommandType.Item:
+                    return new CombatActionSelection(
+                        actor.RuntimeId,
+                        command,
+                        new[] { actor.RuntimeId },
+                        null,
+                        item);
+                case CombatCommandType.Technique:
+                    return new CombatActionSelection(
+                        actor.RuntimeId,
+                        command,
+                        new[] { enemy.RuntimeId },
+                        technique);
+                case CombatCommandType.Defend:
+                case CombatCommandType.Dodge:
+                case CombatCommandType.Escape:
+                    return new CombatActionSelection(
+                        actor.RuntimeId,
+                        command);
+                default:
+                    throw new InvalidOperationException(
+                        "Missing round confirmation test for " + command + ".");
+            }
         }
 
         private static void ValidateSceneEncounterStart(

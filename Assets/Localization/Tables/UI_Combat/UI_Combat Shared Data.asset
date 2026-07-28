@@ -591,6 +591,42 @@ MonoBehaviour:
     m_Key: status.initiative_delay
     m_Metadata:
       m_Items: []
+  - m_Id: 43027385520128
+    m_Key: result.level_up
+    m_Metadata:
+      m_Items: []
+  - m_Id: 43027427463168
+    m_Key: result.item_overflow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 43027427463169
+    m_Key: result.escape_bronze
+    m_Metadata:
+      m_Items: []
+  - m_Id: 43027427463170
+    m_Key: result.quest_completed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 43027427463171
+    m_Key: result.quest_progress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 43027427463172
+    m_Key: result.quest_rewards
+    m_Metadata:
+      m_Items: []
+  - m_Id: 43027427463173
+    m_Key: result.quest_experience
+    m_Metadata:
+      m_Items: []
+  - m_Id: 43027427463174
+    m_Key: result.quest_bronze
+    m_Metadata:
+      m_Items: []
+  - m_Id: 43027427463175
+    m_Key: result.quest_no_rewards
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

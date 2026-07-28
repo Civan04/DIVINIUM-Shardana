@@ -7,7 +7,7 @@ namespace DiviniumShardana.SaveSystem
     [Serializable]
     public sealed class GameSaveData
     {
-        public const int CurrentSchemaVersion = 2;
+        public const int CurrentSchemaVersion = 4;
 
         public int schemaVersion = CurrentSchemaVersion;
         public int slotIndex;
@@ -24,6 +24,8 @@ namespace DiviniumShardana.SaveSystem
         public string trackedQuestId;
         public List<InventoryItemSaveData> inventory = new List<InventoryItemSaveData>();
         public int bronze;
+        public List<ShopPurchaseSaveData> shopPurchases =
+            new List<ShopPurchaseSaveData>();
         public List<string> unlockedFlags = new List<string>();
         public List<SaveKeyValue> customData = new List<SaveKeyValue>();
 
@@ -69,6 +71,11 @@ namespace DiviniumShardana.SaveSystem
             if (unlockedFlags == null)
             {
                 unlockedFlags = new List<string>();
+            }
+
+            if (shopPurchases == null)
+            {
+                shopPurchases = new List<ShopPurchaseSaveData>();
             }
 
             if (customData == null)
@@ -262,6 +269,7 @@ namespace DiviniumShardana.SaveSystem
         public QuestSaveState state;
         public int currentStepIndex;
         public int progressPercent;
+        public bool rewardsClaimed;
         public List<QuestObjectiveSaveData> objectives = new List<QuestObjectiveSaveData>();
     }
 
@@ -290,6 +298,14 @@ namespace DiviniumShardana.SaveSystem
         public bool equipped;
         public float durability = 1f;
         public List<SaveKeyValue> customData = new List<SaveKeyValue>();
+    }
+
+    [Serializable]
+    public sealed class ShopPurchaseSaveData
+    {
+        public string shopId;
+        public string itemId;
+        public int purchasedQuantity;
     }
 
     [Serializable]

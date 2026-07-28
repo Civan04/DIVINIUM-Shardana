@@ -120,10 +120,14 @@ namespace DiviniumShardana.Editor
                 FindObjectsInactive.Include);
             PartyRosterComponent party = UnityEngine.Object.FindFirstObjectByType<PartyRosterComponent>(
                 FindObjectsInactive.Include);
+            QuestRewardCoordinator rewardCoordinator =
+                UnityEngine.Object.FindFirstObjectByType<QuestRewardCoordinator>(
+                    FindObjectsInactive.Include);
 
             Require(inventory != null && inventory.Catalog != null, "Gameplay inventory or ItemCatalog is missing.");
             Require(questLog != null && questLog.Catalog != null, "Gameplay quest log or QuestCatalog is missing.");
             Require(party != null && party.CharacterCatalog != null, "Gameplay party or CharacterCatalog is missing.");
+            Require(rewardCoordinator != null, "Quest reward coordinator is missing.");
             Require(inventory.Catalog.Items.Count == 31, "ItemCatalog should contain 14 consumables and 17 Talismans.");
             Require(party.CharacterCatalog.Characters.Count == 5, "CharacterCatalog should contain five controllable characters.");
             Require(inventory.Catalog.IsValid(out string itemCatalogError), itemCatalogError);
@@ -148,6 +152,30 @@ namespace DiviniumShardana.Editor
 
             inventory.RestoreSave(new GameSaveData());
             party.RestoreSave(new GameSaveData { party = new PartySaveData() });
+            questLog.RestoreSave(new GameSaveData());
+            var preCombatQuestSave = new GameSaveData
+            {
+                schemaVersion = 2,
+                trackedQuestId = "prototype_orientation",
+                quests = new List<QuestSaveData>
+                {
+                    new QuestSaveData
+                    {
+                        questId = "prototype_orientation",
+                        state = QuestSaveState.Active
+                    },
+                    new QuestSaveData
+                    {
+                        questId = "prototype_weather_trials",
+                        state = QuestSaveState.Active
+                    }
+                }
+            };
+            questLog.RestoreSave(preCombatQuestSave);
+            Require(
+                questLog.FindQuest("prototype_combat_trials") != null &&
+                questLog.TrackedQuestId == "prototype_orientation",
+                "Existing saves did not receive the new starting mission safely.");
             questLog.RestoreSave(new GameSaveData());
             Require(party.ActiveCharacterIds.Count == 2 &&
                     party.ActiveCharacterIds[0] == "kaelo" &&
@@ -183,9 +211,14 @@ namespace DiviniumShardana.Editor
             QuestSaveData quest = questLog.GetOrCreateQuest("prototype.main_path");
             Require(quest != null && quest.objectives.Count == 1, "Quest did not initialize its objective state.");
             Require(questLog.TrackQuest(quest.questId), "Active quest could not be tracked.");
-            Require(questLog.SetObjectiveProgress(quest.questId, "reach_gate", 2) &&
+            IReadOnlyList<QuestObjectiveProgressChange> progressChanges =
+                questLog.ApplyObjectiveEvent(
+                    QuestObjectiveKind.DefeatEnemy,
+                    "training_sentinel",
+                    2);
+            Require(progressChanges.Count == 1 &&
                     quest.progressPercent == 67,
-                "Quest objective progress was not calculated correctly.");
+                "Typed quest objective progress was not calculated correctly.");
 
             var captured = new GameSaveData();
             inventory.CaptureSave(captured);
@@ -221,9 +254,10 @@ namespace DiviniumShardana.Editor
             string serialized = JsonUtility.ToJson(captured);
             GameSaveData deserialized = JsonUtility.FromJson<GameSaveData>(serialized);
             deserialized.EnsureDefaults();
-            Require(deserialized.schemaVersion == 2 && deserialized.party.members.Count == 2 &&
+            Require(deserialized.schemaVersion == GameSaveData.CurrentSchemaVersion &&
+                    deserialized.party.members.Count == 2 &&
                     deserialized.bronze == 390,
-                "Schema v2 did not survive JSON serialization.");
+                "The current save schema did not survive JSON serialization.");
 
             var legacy = new GameSaveData
             {
@@ -239,12 +273,33 @@ namespace DiviniumShardana.Editor
                 }
             };
             legacy.EnsureDefaults();
-            Require(legacy.schemaVersion == 2 && legacy.party.members.Count == 1,
-                "Legacy save did not migrate to schema v2.");
+            Require(legacy.schemaVersion == GameSaveData.CurrentSchemaVersion &&
+                    legacy.party.members.Count == 1,
+                "Legacy save did not migrate to the current schema.");
             PartyMemberSaveData migratedKaelo = legacy.party.members[0];
             Require(migratedKaelo.characterId == "kaelo" && migratedKaelo.level == 4 &&
                     migratedKaelo.currentHealth == 42,
                 "Legacy player data was not migrated to Kaelo.");
+
+            IReadOnlyList<QuestObjectiveProgressChange> completionChanges =
+                questLog.ApplyObjectiveEvent(
+                    QuestObjectiveKind.DefeatEnemy,
+                    "training_sentinel");
+            Require(completionChanges.Count == 1 &&
+                    completionChanges[0].QuestCompleted,
+                "The typed event did not complete the mission.");
+            IReadOnlyList<QuestRewardGrantResult> granted =
+                rewardCoordinator.ClaimPendingRewards(false);
+            Require(granted.Count == 1 &&
+                    granted[0].Bronze == 40 &&
+                    granted[0].ExperiencePerMember > 0 &&
+                    inventory.Bronze == 430,
+                "Mission rewards were not granted through the shared coordinator.");
+            Require(
+                questLog.FindQuest(quest.questId).rewardsClaimed &&
+                rewardCoordinator.ClaimPendingRewards(false).Count == 0 &&
+                inventory.Bronze == 430,
+                "Mission rewards could be claimed more than once.");
 
             UnityEngine.Object.DestroyImmediate(runtimeQuestCatalog);
         }
@@ -257,7 +312,9 @@ namespace DiviniumShardana.Editor
                 "Reach the gate.",
                 "Raggiungi la porta.",
                 3,
-                "prototype.gate");
+                "prototype.gate",
+                QuestObjectiveKind.DefeatEnemy,
+                "training_sentinel");
             var rewards = new QuestRewardDefinition();
             rewards.Configure(0, 0.2f, 40, Array.Empty<QuestItemReward>());
             QuestDefinition definition = ScriptableObject.CreateInstance<QuestDefinition>();

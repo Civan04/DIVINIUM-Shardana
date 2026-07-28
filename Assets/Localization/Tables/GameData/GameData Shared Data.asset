@@ -939,6 +939,34 @@ MonoBehaviour:
     m_Key: encounter.mixed_resonance_trial.field
     m_Metadata:
       m_Items: []
+  - m_Id: 745266110500864
+    m_Key: quest.prototype_combat_trials.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 745266114695168
+    m_Key: quest.prototype_combat_trials.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 745266114695169
+    m_Key: quest.prototype_combat_trials.location
+    m_Metadata:
+      m_Items: []
+  - m_Id: 745266114695170
+    m_Key: quest.objective.prototype_combat_trials_defeat_sentinels.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 745266114695171
+    m_Key: quest.objective.prototype_combat_trials_complete_trial.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 760716823334912
+    m_Key: shop.prototype_supply_shop.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 760716823334913
+    m_Key: shop.prototype_supply_shop.description
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

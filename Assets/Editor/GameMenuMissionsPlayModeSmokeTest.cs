@@ -24,6 +24,7 @@ namespace DiviniumShardana.Editor
         private const string GameplayScenePath = "Assets/Scenes/Gameplay.unity";
         private const string OrientationQuestId = "prototype_orientation";
         private const string WeatherQuestId = "prototype_weather_trials";
+        private const string CombatQuestId = "prototype_combat_trials";
 
         private static GameMenuController controller;
         private static GameMenuView view;
@@ -128,6 +129,8 @@ namespace DiviniumShardana.Editor
                     "Prototype orientation mission was not initialized.");
                 Require(questLog.FindQuest(WeatherQuestId) != null,
                     "Prototype weather mission was not initialized.");
+                Require(questLog.FindQuest(CombatQuestId) != null,
+                    "Prototype combat mission was not initialized.");
                 Require(questLog.TrackedQuestId == OrientationQuestId,
                     "The initial tracked mission is incorrect.");
 
@@ -287,12 +290,12 @@ namespace DiviniumShardana.Editor
                 "Missions panel has no keyboard/controller focus.");
             Require(view.trackedQuestSection.countText.text == "1",
                 "Tracked section should contain one mission.");
-            Require(view.assignedQuestSection.countText.text == "1",
-                "Assigned section should contain one mission.");
+            Require(view.assignedQuestSection.countText.text == "2",
+                "Assigned section should contain two missions.");
             Require(view.completedQuestSection.countText.text == "0",
                 "Completed section should start empty.");
             Require(CountActiveItems(view.trackedQuestSection) == 1 &&
-                    CountActiveItems(view.assignedQuestSection) == 1,
+                    CountActiveItems(view.assignedQuestSection) == 2,
                 "Mission list items do not match the quest log.");
             Require(view.questNameText.text == "Prototype Orientation",
                 "Tracked mission details were not selected.");
@@ -338,8 +341,14 @@ namespace DiviniumShardana.Editor
             GameMenuQuestListItem[] items =
                 view.assignedQuestSection.listContent.GetComponentsInChildren<
                     GameMenuQuestListItem>(false);
-            Require(items.Length == 1, "Assigned weather mission item is missing.");
-            items[0].Button.onClick.Invoke();
+            GameMenuQuestListItem weatherItem = Array.Find(
+                items,
+                item => item.gameObject.name.EndsWith(
+                    WeatherQuestId,
+                    StringComparison.OrdinalIgnoreCase));
+            Require(weatherItem != null,
+                "Assigned weather mission item is missing.");
+            weatherItem.Button.onClick.Invoke();
             Require(view.questNameText.text == "Weather Trials",
                 "Selecting the assigned mission did not update details.");
             view.questTrackButton.onClick.Invoke();
@@ -350,7 +359,7 @@ namespace DiviniumShardana.Editor
             Require(questLog.TrackedQuestId == WeatherQuestId,
                 "Track command did not update the quest log.");
             Require(view.trackedQuestSection.countText.text == "1" &&
-                    view.assignedQuestSection.countText.text == "1",
+                    view.assignedQuestSection.countText.text == "2",
                 "Tracking did not move missions between sections.");
             Require(view.questNameText.text == "Weather Trials",
                 "Selected mission was lost after rebuilding lists.");
@@ -369,9 +378,13 @@ namespace DiviniumShardana.Editor
             Require(string.IsNullOrEmpty(questLog.TrackedQuestId),
                 "Completed tracked mission was not cleared.");
             Require(view.trackedQuestSection.countText.text == "0" &&
-                    view.assignedQuestSection.countText.text == "0" &&
+                    view.assignedQuestSection.countText.text == "1" &&
                     view.completedQuestSection.countText.text == "2",
                 "Completed missions were not moved to their history section.");
+            Require(
+                questLog.FindQuest(CombatQuestId).state ==
+                    QuestSaveState.Active,
+                "The unplayed combat mission should remain assigned.");
             Require(!view.questTrackButton.gameObject.activeSelf,
                 "Completed mission still exposes the Track command.");
 

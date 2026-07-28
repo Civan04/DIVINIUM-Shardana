@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
 using DiviniumShardana.Combat;
+using DiviniumShardana.Economy;
 using DiviniumShardana.Gameplay;
 using DiviniumShardana.SaveSystem;
 using DiviniumShardana.World;
@@ -240,7 +241,8 @@ namespace DiviniumShardana.UI
         {
             if (sceneView == null ||
                 !sceneView.HasCoreReferences ||
-                CombatController.IsCombatActive)
+                CombatController.IsCombatActive ||
+                ShopController.IsOpen)
             {
                 return;
             }

@@ -7,6 +7,7 @@ using DiviniumShardana.Dialogue;
 using DiviniumShardana.Gameplay;
 using DiviniumShardana.Inventory;
 using DiviniumShardana.Party;
+using DiviniumShardana.Quests;
 using DiviniumShardana.SaveSystem;
 using DiviniumShardana.UI;
 using UnityEngine;
@@ -52,6 +53,9 @@ namespace DiviniumShardana.Combat
         [SerializeField] private CombatContentCatalog contentCatalog;
         [SerializeField] private PartyRosterComponent party;
         [SerializeField] private InventorySaveComponent inventory;
+        [SerializeField] private QuestLogSaveComponent questLog;
+        [SerializeField] private QuestRewardCoordinator questRewards;
+        [SerializeField] private GameSaveSession saveSession;
 
         [Header("Presentation")]
         [SerializeField, Min(0f)] private float actionPresentationDelay = 0.42f;
@@ -65,6 +69,7 @@ namespace DiviniumShardana.Combat
         private readonly List<string> logLines = new List<string>();
 
         private CombatSession session;
+        private CombatOutcomeCommitResult committedResult;
         private EncounterDefinition activeEncounter;
         private GameObject encounterSource;
         private SelectionMode selectionMode;
@@ -94,6 +99,7 @@ namespace DiviniumShardana.Combat
             !LoadingScreen.IsLoading;
 
         public CombatSession Session => session;
+        public CombatOutcomeCommitResult LastOutcomeResult => committedResult;
         public CombatContentCatalog ContentCatalog => contentCatalog;
         public CombatView View => sceneView;
         public string CurrentSelectionMode => selectionMode.ToString();
@@ -156,13 +162,19 @@ namespace DiviniumShardana.Combat
             CombatBalanceProfile configuredBalance,
             CombatContentCatalog configuredContent = null,
             PartyRosterComponent configuredParty = null,
-            InventorySaveComponent configuredInventory = null)
+            InventorySaveComponent configuredInventory = null,
+            QuestLogSaveComponent configuredQuestLog = null,
+            QuestRewardCoordinator configuredQuestRewards = null,
+            GameSaveSession configuredSaveSession = null)
         {
             sceneView = configuredView;
             balanceProfile = configuredBalance;
             contentCatalog = configuredContent;
             party = configuredParty;
             inventory = configuredInventory;
+            questLog = configuredQuestLog;
+            questRewards = configuredQuestRewards;
+            saveSession = configuredSaveSession;
         }
 
         private void Awake()
@@ -181,6 +193,12 @@ namespace DiviniumShardana.Combat
             party ??= FindFirstObjectByType<PartyRosterComponent>(
                 FindObjectsInactive.Include);
             inventory ??= FindFirstObjectByType<InventorySaveComponent>(
+                FindObjectsInactive.Include);
+            questLog ??= FindFirstObjectByType<QuestLogSaveComponent>(
+                FindObjectsInactive.Include);
+            questRewards ??= FindFirstObjectByType<QuestRewardCoordinator>(
+                FindObjectsInactive.Include);
+            saveSession ??= FindFirstObjectByType<GameSaveSession>(
                 FindObjectsInactive.Include);
             EnsureEventSystem();
 
@@ -298,6 +316,7 @@ namespace DiviniumShardana.Combat
             encounterSource = source;
             selectionMode = SelectionMode.None;
             outcomeCommitted = false;
+            committedResult = null;
             resolvedTimelineCount = 0;
             logLines.Clear();
 
@@ -329,6 +348,7 @@ namespace DiviniumShardana.Combat
             if (session == null ||
                 selectionMode != SelectionMode.Preview ||
                 session.Phase != CombatPhase.RoundPreview ||
+                !session.CanConfirmRound() ||
                 resolutionCoroutine != null)
             {
                 return;
@@ -1101,10 +1121,7 @@ namespace DiviniumShardana.Combat
                         "result.escaped",
                         "Escaped",
                         "Fuga riuscita");
-                    sceneView.resultBodyText.text = Localize(
-                        "result.escaped_body",
-                        "The party left the encounter. Current Health was preserved.",
-                        "Il party ha lasciato lo scontro. La Salute attuale e stata conservata.");
+                    sceneView.resultBodyText.text = BuildEscapeSummary();
                     break;
                 default:
                     sceneView.resultTitleText.text = Localize(
@@ -1132,67 +1149,15 @@ namespace DiviniumShardana.Combat
                 return;
             }
             outcomeCommitted = true;
-
-            if (session.Outcome == CombatOutcome.Defeat)
-            {
-                return;
-            }
-
-            for (int i = 0; i < session.Party.Count; i++)
-            {
-                CombatantState combatant = session.Party[i];
-                party.SetCurrentHealth(
-                    combatant.DefinitionId,
-                    combatant.CurrentHealth);
-                if (session.Outcome == CombatOutcome.Victory)
-                {
-                    PartyMemberSaveData member =
-                        party.FindMember(combatant.DefinitionId);
-                    if (member != null)
-                    {
-                        party.AddExperience(
-                            combatant.DefinitionId,
-                            session.CalculateExperienceReward(member.level));
-                    }
-                }
-            }
-
-            if (session.Outcome != CombatOutcome.Victory)
-            {
-                return;
-            }
-
-            inventory.AddBronze(session.BronzeReward);
-            for (int i = 0; i < activeEncounter.ItemRewards.Count; i++)
-            {
-                EncounterItemReward reward = activeEncounter.ItemRewards[i];
-                inventory.TryAddItem(
-                    reward.ItemId,
-                    reward.Quantity,
-                    out int accepted,
-                    out int overflow);
-                if (overflow > 0)
-                {
-                    AddLog(Localize(
-                        "log.reward_overflow",
-                        "{0} reward item(s) did not fit in the inventory.",
-                        "{0} oggetto/i ricompensa non entrano nell'inventario.",
-                        overflow));
-                }
-                else if (accepted > 0)
-                {
-                    ItemDefinition definition =
-                        inventory.FindDefinition(reward.ItemId);
-                    AddLog(Localize(
-                        "log.reward_item",
-                        "Obtained {0} x{1}.",
-                        "Ottenuto {0} x{1}.",
-                        definition != null
-                            ? definition.DisplayName.Resolve()
-                            : reward.ItemId,
-                        accepted));
-                }
-            }
+            committedResult = CombatOutcomeCommitter.Commit(
+                session,
+                activeEncounter,
+                party,
+                inventory,
+                questLog,
+                questRewards,
+                saveSession);
+            AppendRewardLog(committedResult);
         }
 
         private string BuildVictorySummary()
@@ -1207,18 +1172,31 @@ namespace DiviniumShardana.Combat
                 "result.bronze",
                 "Bronze: +{0}",
                 "Bronzo: +{0}",
-                session.BronzeReward));
-            for (int i = 0; i < session.Party.Count; i++)
+                committedResult?.BronzeGained ?? 0));
+            if (committedResult != null)
             {
-                CombatantState combatant = session.Party[i];
-                builder.AppendLine(Localize(
-                    "result.experience",
-                    "{0}: +{1} EXP",
-                    "{0}: +{1} ESP",
-                    combatant.DisplayName,
-                    session.CalculateExperienceReward(combatant.Level)));
+                for (int i = 0; i < committedResult.Members.Count; i++)
+                {
+                    CombatMemberRewardResult member =
+                        committedResult.Members[i];
+                    builder.AppendLine(Localize(
+                        "result.experience",
+                        "{0}: +{1} EXP",
+                        "{0}: +{1} ESP",
+                        member.DisplayName,
+                        member.Experience));
+                    if (member.LeveledUp)
+                    {
+                        builder.AppendLine(Localize(
+                            "result.level_up",
+                            "{0} reached level {1}.",
+                            "{0} ha raggiunto il livello {1}.",
+                            member.DisplayName,
+                            member.CurrentLevel));
+                    }
+                }
             }
-            if (activeEncounter.ItemRewards.Count > 0)
+            if (committedResult != null && committedResult.Items.Count > 0)
             {
                 builder.AppendLine();
                 builder.Append(Localize(
@@ -1227,23 +1205,200 @@ namespace DiviniumShardana.Combat
                     "Oggetti ricompensa: {0}",
                     FormatItemRewards()));
             }
+            AppendQuestSummary(builder);
             return builder.ToString().TrimEnd();
         }
 
         private string FormatItemRewards()
         {
             var values = new List<string>();
-            for (int i = 0; i < activeEncounter.ItemRewards.Count; i++)
+            for (int i = 0;
+                 committedResult != null &&
+                 i < committedResult.Items.Count;
+                 i++)
             {
-                EncounterItemReward reward = activeEncounter.ItemRewards[i];
-                ItemDefinition definition = inventory.FindDefinition(reward.ItemId);
+                CombatItemRewardResult reward = committedResult.Items[i];
+                ItemDefinition definition =
+                    inventory.FindDefinition(reward.ItemId);
                 values.Add(
                     (definition != null
                         ? definition.DisplayName.Resolve()
                         : reward.ItemId) +
-                    " x" + reward.Quantity);
+                    " x" + reward.AcceptedQuantity +
+                    (reward.OverflowQuantity > 0
+                        ? Localize(
+                            "result.item_overflow",
+                            " ({0} not collected)",
+                            " ({0} non raccolti)",
+                            reward.OverflowQuantity)
+                        : string.Empty));
             }
             return string.Join(", ", values);
+        }
+
+        private string BuildEscapeSummary()
+        {
+            var builder = new StringBuilder();
+            builder.Append(Localize(
+                "result.escaped_body",
+                "The party left the encounter. Current Health was preserved.",
+                "Il party ha lasciato lo scontro. La Salute attuale e stata conservata."));
+            if (committedResult != null &&
+                committedResult.BronzeLost > 0)
+            {
+                builder.AppendLine();
+                builder.Append(Localize(
+                    "result.escape_bronze",
+                    "Bronze lost: -{0}",
+                    "Bronzo perso: -{0}",
+                    committedResult.BronzeLost));
+            }
+            return builder.ToString();
+        }
+
+        private void AppendQuestSummary(StringBuilder builder)
+        {
+            if (committedResult == null)
+            {
+                return;
+            }
+
+            var completedQuestIds = new HashSet<string>(
+                StringComparer.OrdinalIgnoreCase);
+            for (int i = 0;
+                 i < committedResult.QuestProgress.Count;
+                 i++)
+            {
+                QuestObjectiveProgressChange change =
+                    committedResult.QuestProgress[i];
+                QuestDefinition quest =
+                    questLog != null
+                        ? questLog.FindDefinition(change.QuestId)
+                        : null;
+                string questName =
+                    quest != null
+                        ? quest.DisplayName.Resolve()
+                        : change.QuestId;
+                if (change.QuestCompleted)
+                {
+                    if (completedQuestIds.Add(change.QuestId))
+                    {
+                        builder.AppendLine();
+                        builder.AppendLine(Localize(
+                            "result.quest_completed",
+                            "Mission completed: {0}",
+                            "Missione completata: {0}",
+                            questName));
+                    }
+                    continue;
+                }
+
+                builder.AppendLine();
+                builder.AppendLine(Localize(
+                    "result.quest_progress",
+                    "Mission updated: {0} ({1}/{2})",
+                    "Missione aggiornata: {0} ({1}/{2})",
+                    questName,
+                    change.CurrentAmount,
+                    change.RequiredAmount));
+            }
+
+            for (int i = 0;
+                 i < committedResult.QuestRewards.Count;
+                 i++)
+            {
+                QuestRewardGrantResult reward =
+                    committedResult.QuestRewards[i];
+                string questName = reward.Definition != null
+                    ? reward.Definition.DisplayName.Resolve()
+                    : reward.QuestId;
+                builder.AppendLine();
+                builder.Append(Localize(
+                    "result.quest_rewards",
+                    "Mission rewards ({0}): {1}",
+                    "Ricompense missione ({0}): {1}",
+                    questName,
+                    FormatQuestRewards(reward)));
+            }
+        }
+
+        private string FormatQuestRewards(QuestRewardGrantResult reward)
+        {
+            var values = new List<string>();
+            if (reward.ExperiencePerMember > 0)
+            {
+                values.Add(Localize(
+                    "result.quest_experience",
+                    "+{0} EXP each",
+                    "+{0} ESP ciascuno",
+                    reward.ExperiencePerMember));
+            }
+            if (reward.Bronze > 0)
+            {
+                values.Add(Localize(
+                    "result.quest_bronze",
+                    "+{0} Bronze",
+                    "+{0} Bronzo",
+                    reward.Bronze));
+            }
+            for (int i = 0; i < reward.Items.Count; i++)
+            {
+                QuestItemRewardResult item = reward.Items[i];
+                ItemDefinition definition =
+                    inventory.FindDefinition(item.ItemId);
+                values.Add(
+                    (definition != null
+                        ? definition.DisplayName.Resolve()
+                        : item.ItemId) +
+                    " x" + item.AcceptedQuantity +
+                    (item.OverflowQuantity > 0
+                        ? Localize(
+                            "result.item_overflow",
+                            " ({0} not collected)",
+                            " ({0} non raccolti)",
+                            item.OverflowQuantity)
+                        : string.Empty));
+            }
+            return values.Count > 0
+                ? string.Join(", ", values)
+                : Localize(
+                    "result.quest_no_rewards",
+                    "No material rewards",
+                    "Nessuna ricompensa materiale");
+        }
+
+        private void AppendRewardLog(CombatOutcomeCommitResult result)
+        {
+            if (result == null)
+            {
+                return;
+            }
+
+            for (int i = 0; i < result.Items.Count; i++)
+            {
+                CombatItemRewardResult reward = result.Items[i];
+                if (reward.AcceptedQuantity > 0)
+                {
+                    ItemDefinition definition =
+                        inventory.FindDefinition(reward.ItemId);
+                    AddLog(Localize(
+                        "log.reward_item",
+                        "Obtained {0} x{1}.",
+                        "Ottenuto {0} x{1}.",
+                        definition != null
+                            ? definition.DisplayName.Resolve()
+                            : reward.ItemId,
+                        reward.AcceptedQuantity));
+                }
+                if (reward.OverflowQuantity > 0)
+                {
+                    AddLog(Localize(
+                        "log.reward_overflow",
+                        "{0} reward item(s) did not fit in the inventory.",
+                        "{0} oggetto/i ricompensa non entrano nell'inventario.",
+                        reward.OverflowQuantity));
+                }
+            }
         }
 
         private void HandleBackInput()

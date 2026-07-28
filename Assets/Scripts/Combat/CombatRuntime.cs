@@ -1348,10 +1348,12 @@ namespace DiviniumShardana.Combat
 
         public bool CanConfirmRound()
         {
-            if (Phase != CombatPhase.PlayerSelection)
-            {
-                return false;
-            }
+            return Phase == CombatPhase.RoundPreview &&
+                HasCompletePlayerPlan();
+        }
+
+        private bool HasCompletePlayerPlan()
+        {
             int consciousMembers = 0;
             for (int i = 0; i < party.Count; i++)
             {
@@ -1362,7 +1364,8 @@ namespace DiviniumShardana.Combat
 
         public bool PrepareRound()
         {
-            if (!CanConfirmRound())
+            if (Phase != CombatPhase.PlayerSelection ||
+                !HasCompletePlayerPlan())
             {
                 return false;
             }

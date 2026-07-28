@@ -11,6 +11,14 @@ namespace DiviniumShardana.Quests
         Secondary
     }
 
+    public enum QuestObjectiveKind
+    {
+        Interaction,
+        DefeatEnemy,
+        ObtainItem,
+        CompleteEncounter
+    }
+
     [Serializable]
     public sealed class QuestObjectiveDefinition
     {
@@ -18,18 +26,24 @@ namespace DiviniumShardana.Quests
         [SerializeField] private LocalizedGameText description = new LocalizedGameText();
         [SerializeField, Min(1)] private int requiredAmount = 1;
         [SerializeField] private string mapMarkerId;
+        [SerializeField] private QuestObjectiveKind objectiveKind;
+        [SerializeField] private string targetId;
 
         public string ObjectiveId => objectiveId;
         public LocalizedGameText Description => description;
         public int RequiredAmount => requiredAmount;
         public string MapMarkerId => mapMarkerId;
+        public QuestObjectiveKind ObjectiveKind => objectiveKind;
+        public string TargetId => targetId;
 
         public void Configure(
             string configuredId,
             string englishDescription,
             string italianDescription,
             int configuredRequiredAmount,
-            string configuredMapMarkerId = "")
+            string configuredMapMarkerId = "",
+            QuestObjectiveKind configuredKind = QuestObjectiveKind.Interaction,
+            string configuredTargetId = "")
         {
             objectiveId = configuredId;
             description.Configure(
@@ -38,6 +52,8 @@ namespace DiviniumShardana.Quests
                 italianDescription);
             requiredAmount = Mathf.Max(1, configuredRequiredAmount);
             mapMarkerId = configuredMapMarkerId;
+            objectiveKind = configuredKind;
+            targetId = configuredTargetId?.Trim().ToLowerInvariant();
         }
     }
 

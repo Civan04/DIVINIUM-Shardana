@@ -22,14 +22,14 @@ namespace DiviniumShardana.SaveSystem
 
         private void Awake()
         {
-            InitializeStartingQuestsIfEmpty(false);
+            EnsureStartingQuests(false);
         }
 
         public void Configure(QuestCatalog configuredCatalog)
         {
             catalog = configuredCatalog;
             NormalizeQuests();
-            InitializeStartingQuestsIfEmpty(false);
+            EnsureStartingQuests(false);
         }
 
         public void ConfigureStartingQuests(
@@ -41,7 +41,7 @@ namespace DiviniumShardana.SaveSystem
                 : new List<string>();
             startingTrackedQuestId = configuredTrackedQuestId;
             NormalizeStartingQuestIds();
-            InitializeStartingQuestsIfEmpty(true);
+            EnsureStartingQuests(true);
         }
 
         public void CaptureSave(GameSaveData saveData)
@@ -66,7 +66,7 @@ namespace DiviniumShardana.SaveSystem
             quests = CloneQuests(saveData.quests);
             trackedQuestId = saveData.trackedQuestId;
             NormalizeQuests();
-            InitializeStartingQuestsIfEmpty(false);
+            EnsureStartingQuests(false);
             Changed?.Invoke();
         }
 
@@ -109,6 +109,10 @@ namespace DiviniumShardana.SaveSystem
             }
 
             quest.state = state;
+            if (state != QuestSaveState.Completed)
+            {
+                quest.rewardsClaimed = false;
+            }
             if (state == QuestSaveState.Completed)
             {
                 quest.progressPercent = 100;
@@ -189,6 +193,124 @@ namespace DiviniumShardana.SaveSystem
                 SetObjectiveProgress(questId, objectiveId, objective.currentAmount + amount);
         }
 
+        public IReadOnlyList<QuestObjectiveProgressChange> ApplyObjectiveEvent(
+            QuestObjectiveKind objectiveKind,
+            string targetId,
+            int amount = 1)
+        {
+            var changes = new List<QuestObjectiveProgressChange>();
+            if (amount <= 0)
+            {
+                return changes;
+            }
+
+            string normalizedTarget = targetId?.Trim().ToLowerInvariant() ?? string.Empty;
+            for (int questIndex = 0; questIndex < quests.Count; questIndex++)
+            {
+                QuestSaveData quest = quests[questIndex];
+                if (quest == null || quest.state != QuestSaveState.Active)
+                {
+                    continue;
+                }
+
+                QuestDefinition definition = FindDefinition(quest.questId);
+                if (definition == null)
+                {
+                    continue;
+                }
+
+                int firstChangeIndex = changes.Count;
+                for (int objectiveIndex = 0;
+                     objectiveIndex < definition.Objectives.Count;
+                     objectiveIndex++)
+                {
+                    QuestObjectiveDefinition objectiveDefinition =
+                        definition.Objectives[objectiveIndex];
+                    if (!MatchesEvent(
+                            objectiveDefinition,
+                            objectiveKind,
+                            normalizedTarget))
+                    {
+                        continue;
+                    }
+
+                    QuestObjectiveSaveData objective =
+                        FindObjective(quest, objectiveDefinition.ObjectiveId);
+                    if (objective == null || objective.completed)
+                    {
+                        continue;
+                    }
+
+                    int previousAmount = objective.currentAmount;
+                    objective.currentAmount = Mathf.Clamp(
+                        previousAmount + amount,
+                        0,
+                        Mathf.Max(1, objective.requiredAmount));
+                    objective.completed =
+                        objective.currentAmount >= objective.requiredAmount;
+                    if (objective.currentAmount == previousAmount)
+                    {
+                        continue;
+                    }
+
+                    changes.Add(new QuestObjectiveProgressChange(
+                        quest.questId,
+                        objective.objectiveId,
+                        previousAmount,
+                        objective.currentAmount,
+                        objective.requiredAmount,
+                        objective.completed));
+                }
+
+                if (changes.Count == firstChangeIndex)
+                {
+                    continue;
+                }
+
+                QuestSaveState previousState = quest.state;
+                RefreshProgress(quest, definition);
+                bool questCompleted =
+                    previousState != QuestSaveState.Completed &&
+                    quest.state == QuestSaveState.Completed;
+                if (questCompleted &&
+                    string.Equals(
+                        trackedQuestId,
+                        quest.questId,
+                        StringComparison.OrdinalIgnoreCase))
+                {
+                    trackedQuestId = string.Empty;
+                }
+
+                for (int changeIndex = firstChangeIndex;
+                     changeIndex < changes.Count;
+                     changeIndex++)
+                {
+                    changes[changeIndex].QuestCompleted = questCompleted;
+                }
+            }
+
+            if (changes.Count > 0)
+            {
+                Changed?.Invoke();
+            }
+            return changes;
+        }
+
+        public bool TryMarkRewardsClaimed(string questId)
+        {
+            QuestSaveData quest = FindQuest(questId);
+            if (quest == null ||
+                quest.state != QuestSaveState.Completed ||
+                quest.rewardsClaimed)
+            {
+                return false;
+            }
+
+            quest.rewardsClaimed = true;
+            Changed?.Invoke();
+            return true;
+        }
+
         public QuestDefinition FindDefinition(string questId)
         {
             return catalog != null ? catalog.Find(questId) : null;
@@ -231,6 +353,10 @@ namespace DiviniumShardana.SaveSystem
                 quest.currentStepIndex = Mathf.Max(0, quest.currentStepIndex);
                 quest.progressPercent = Mathf.Clamp(quest.progressPercent, 0, 100);
                 quest.objectives ??= new List<QuestObjectiveSaveData>();
+                if (quest.state != QuestSaveState.Completed)
+                {
+                    quest.rewardsClaimed = false;
+                }
 
                 QuestDefinition definition = FindDefinition(quest.questId);
                 MergeMissingObjectives(quest, definition);
@@ -257,20 +383,17 @@ namespace DiviniumShardana.SaveSystem
             }
         }
 
-        private void InitializeStartingQuestsIfEmpty(bool notify)
+        private void EnsureStartingQuests(bool notify)
         {
-            if (quests != null && quests.Count > 0)
-            {
-                return;
-            }
-
             NormalizeStartingQuestIds();
+            bool initializeTracking = quests == null || quests.Count == 0;
+            quests ??= new List<QuestSaveData>();
             bool changed = false;
             for (int i = 0; i < startingQuestIds.Count; i++)
             {
                 string questId = startingQuestIds[i];
                 QuestDefinition definition = FindDefinition(questId);
-                if (definition == null)
+                if (definition == null || FindQuest(questId) != null)
                 {
                     continue;
                 }
@@ -279,8 +402,12 @@ namespace DiviniumShardana.SaveSystem
                 changed = true;
             }
 
-            QuestSaveData startingTrackedQuest = FindQuest(startingTrackedQuestId);
-            if (startingTrackedQuest != null && startingTrackedQuest.state == QuestSaveState.Active)
+            QuestSaveData startingTrackedQuest =
+                initializeTracking
+                    ? FindQuest(startingTrackedQuestId)
+                    : null;
+            if (startingTrackedQuest != null &&
+                startingTrackedQuest.state == QuestSaveState.Active)
             {
                 trackedQuestId = startingTrackedQuest.questId;
             }
@@ -316,6 +443,7 @@ namespace DiviniumShardana.SaveSystem
                 state = QuestSaveState.Active,
                 currentStepIndex = 0,
                 progressPercent = 0,
+                rewardsClaimed = false,
                 objectives = CreateObjectiveStates(definition)
             };
         }
@@ -387,6 +515,25 @@ namespace DiviniumShardana.SaveSystem
             return null;
         }
 
+        private static bool MatchesEvent(
+            QuestObjectiveDefinition objective,
+            QuestObjectiveKind objectiveKind,
+            string targetId)
+        {
+            if (objective == null || objective.ObjectiveKind != objectiveKind)
+            {
+                return false;
+            }
+
+            string expectedTarget =
+                objective.TargetId?.Trim().ToLowerInvariant() ?? string.Empty;
+            return string.IsNullOrEmpty(expectedTarget) ||
+                string.Equals(
+                    expectedTarget,
+                    targetId,
+                    StringComparison.OrdinalIgnoreCase);
+        }
+
         private static void RefreshProgress(QuestSaveData quest, QuestDefinition definition)
         {
             if (quest == null)
@@ -452,6 +599,7 @@ namespace DiviniumShardana.SaveSystem
                     state = quest.state,
                     currentStepIndex = Mathf.Max(0, quest.currentStepIndex),
                     progressPercent = Mathf.Clamp(quest.progressPercent, 0, 100),
+                    rewardsClaimed = quest.rewardsClaimed,
                     objectives = CloneObjectives(quest.objectives)
                 });
             }

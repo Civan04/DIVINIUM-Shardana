@@ -4,6 +4,7 @@ using System.IO;
 using System.Reflection;
 using DiviniumShardana.Combat;
 using DiviniumShardana.Party;
+using DiviniumShardana.Quests;
 using DiviniumShardana.SaveSystem;
 using DiviniumShardana.UI;
 using UnityEditor;
@@ -32,6 +33,7 @@ namespace DiviniumShardana.Editor
         private static CombatEncounterInteractable interactable;
         private static PartyRosterComponent party;
         private static InventorySaveComponent inventory;
+        private static QuestLogSaveComponent questLog;
         private static PauseMenuController pauseMenu;
         private static GameMenuController gameMenu;
         private static Locale originalLocale;
@@ -129,6 +131,10 @@ namespace DiviniumShardana.Editor
                     UnityEngine.Object.FindFirstObjectByType<
                         InventorySaveComponent>(
                         FindObjectsInactive.Include);
+                questLog =
+                    UnityEngine.Object.FindFirstObjectByType<
+                        QuestLogSaveComponent>(
+                        FindObjectsInactive.Include);
                 pauseMenu =
                     UnityEngine.Object.FindFirstObjectByType<
                         PauseMenuController>(
@@ -152,6 +158,7 @@ namespace DiviniumShardana.Editor
                     encounterError);
                 Require(party != null, "PartyRosterComponent is missing.");
                 Require(inventory != null, "InventorySaveComponent is missing.");
+                Require(questLog != null, "QuestLogSaveComponent is missing.");
 
                 controller.ActionPresentationDelay =
                     Application.isBatchMode ? 0.01f : 0.36f;
@@ -172,6 +179,7 @@ namespace DiviniumShardana.Editor
         private static void PreparePersistentState()
         {
             inventory.RestoreSave(new GameSaveData());
+            questLog.RestoreSave(new GameSaveData());
             party.RestoreSave(new GameSaveData
             {
                 party = new PartySaveData()
@@ -458,6 +466,9 @@ namespace DiviniumShardana.Editor
                 controller.Session.Timeline[0].Command ==
                 CombatCommandType.Defend,
                 "Defend priority was not reflected in the projected timeline.");
+            Require(
+                view.confirmButton.interactable,
+                "The complete round plan did not enable confirmation.");
             view.confirmButton.onClick.Invoke();
             Require(
                 controller.Session.Phase == CombatPhase.Resolving,
@@ -589,19 +600,44 @@ namespace DiviniumShardana.Editor
                 view.resultTitleText.text == "Victory",
                 "English Victory title is incorrect.");
             Require(
-                inventory.Bronze == 16,
-                "Victory did not grant the two Sentinel Bronze rewards.");
+                inventory.Bronze == 40,
+                "Combat and mission Bronze rewards were not both granted.");
             Require(
                 inventory.GetQuantity("linen_bandage") == 3,
                 "The consumed Bandage and encounter item reward are inconsistent.");
             Require(
+                inventory.GetQuantity("waking_salts") == 2,
+                "The combat mission item reward was not granted.");
+            Require(
                 party.FindMember("kaelo").experience > 0 &&
                 party.FindMember("jonah").experience > 0,
                 "Active party members did not receive Experience.");
+            PartyMemberSaveData kaelo = party.FindMember("kaelo");
+            CombatMemberRewardResult kaeloReward =
+                controller.LastOutcomeResult.Members.Find(
+                    reward => reward.CharacterId == "kaelo");
+            int expectedKaeloHealth =
+                kaeloReward != null && kaeloReward.LeveledUp
+                    ? party.GetMaximumHealth(kaelo)
+                    : controller.Session.Party[0].CurrentHealth;
             Require(
-                party.FindMember("kaelo").currentHealth ==
-                controller.Session.Party[0].CurrentHealth,
-                "Post-combat Health was not persisted to the Party roster.");
+                kaelo.currentHealth == expectedKaeloHealth,
+                "Post-combat Health or level-up healing was not persisted.");
+            QuestSaveData combatQuest =
+                questLog.FindQuest("prototype_combat_trials");
+            Require(
+                combatQuest != null &&
+                combatQuest.state == QuestSaveState.Completed &&
+                combatQuest.rewardsClaimed,
+                "Victory did not complete and claim the combat mission.");
+            Require(
+                controller.LastOutcomeResult != null &&
+                controller.LastOutcomeResult.QuestProgress.Count == 2 &&
+                controller.LastOutcomeResult.QuestRewards.Count == 1,
+                "The committed outcome did not record mission progress and rewards.");
+            Require(
+                view.resultBodyText.text.Contains("Mission completed"),
+                "Victory summary does not report the completed mission.");
         }
 
         private static void StartItalianEscape()
@@ -627,6 +663,10 @@ namespace DiviniumShardana.Editor
             Require(
                 view.resultTitleText.text == "Fuga riuscita",
                 "Italian Escape result is incorrect.");
+            Require(
+                inventory.Bronze == 36 &&
+                controller.LastOutcomeResult.BronzeLost == 4,
+                "Escape did not apply the canonical ten-percent Bronze penalty.");
             view.resultContinueButton.onClick.Invoke();
             Require(
                 !CombatController.IsCombatActive &&

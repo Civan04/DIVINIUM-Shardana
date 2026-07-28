@@ -1,0 +1,135 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: UI_Shop_it
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: it
+  m_SharedData: {fileID: 11400000, guid: d49d66603a2424a798d3776394a11717, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 499617792
+    m_Localized: Apri negozio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 524783616
+    m_Localized: Bronzo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 524783617
+    m_Localized: Merce disponibile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 524783618
+    m_Localized: Chiudi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 524783619
+    m_Localized: Posseduti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 524783620
+    m_Localized: Scorte negozio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 524783621
+    m_Localized: Prezzo unitario
+    m_Metadata:
+      m_Items: []
+  - m_Id: 524783622
+    m_Localized: Quantita
+    m_Metadata:
+      m_Items: []
+  - m_Id: 524783623
+    m_Localized: Il Bronzo rappresenta frammenti pesati e materiali di scambio.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 524783624
+    m_Localized: Illimitate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 524783625
+    m_Localized: Acquista - {0} Bronzo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 524783626
+    m_Localized: Acquisto completato.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 524783627
+    m_Localized: Questa merce non e ancora disponibile.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 524783628
+    m_Localized: Questa merce e esaurita.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 524783629
+    m_Localized: Non puoi trasportare altre unita di questa merce.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 524783630
+    m_Localized: Bronzo insufficiente.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 524783631
+    m_Localized: Questa merce non puo essere acquistata.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 524783632
+    m_Localized: Impossibile completare l'acquisto.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 524783633
+    m_Localized: Bloccato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 524783634
+    m_Localized: Esaurito
+    m_Metadata:
+      m_Items: []
+  - m_Id: 524783635
+    m_Localized: '{0} rimasti'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 524783636
+    m_Localized: Scorta comune
+    m_Metadata:
+      m_Items: []
+  - m_Id: 524783637
+    m_Localized: Consumabile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 524783638
+    m_Localized: Talismano
+    m_Metadata:
+      m_Items: []
+  - m_Id: 524783639
+    m_Localized: Oggetto chiave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 524783640
+    m_Localized: Comune
+    m_Metadata:
+      m_Items: []
+  - m_Id: 524783641
+    m_Localized: Raro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 524783642
+    m_Localized: Unico
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

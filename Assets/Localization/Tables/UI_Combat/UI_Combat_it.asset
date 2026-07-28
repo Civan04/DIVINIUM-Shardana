@@ -634,6 +634,51 @@ MonoBehaviour:
     m_Localized: ritardo d'iniziativa
     m_Metadata:
       m_Items: []
+  - m_Id: 43027385520128
+    m_Localized: '{0} ha raggiunto il livello {1}.'
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021953
+  - m_Id: 43027427463168
+    m_Localized: ' ({0} non raccolti)'
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021953
+  - m_Id: 43027427463169
+    m_Localized: 'Bronzo perso: -{0}'
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021953
+  - m_Id: 43027427463170
+    m_Localized: 'Missione completata: {0}'
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021953
+  - m_Id: 43027427463171
+    m_Localized: 'Missione aggiornata: {0} ({1}/{2})'
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021953
+  - m_Id: 43027427463172
+    m_Localized: 'Ricompense missione ({0}): {1}'
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021953
+  - m_Id: 43027427463173
+    m_Localized: +{0} ESP ciascuno
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021953
+  - m_Id: 43027427463174
+    m_Localized: +{0} Bronzo
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021953
+  - m_Id: 43027427463175
+    m_Localized: Nessuna ricompensa materiale
+    m_Metadata:
+      m_Items:
+      - rid: 5254403943585021953
   references:
     version: 2
     RefIds:
@@ -676,3 +721,12 @@ MonoBehaviour:
         - id: 13652350963712
         - id: 13652350963713
         - id: 13652350963714
+        - id: 43027385520128
+        - id: 43027427463168
+        - id: 43027427463169
+        - id: 43027427463170
+        - id: 43027427463171
+        - id: 43027427463172
+        - id: 43027427463173
+        - id: 43027427463174
+        - id: 43027427463175
