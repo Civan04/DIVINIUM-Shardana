@@ -1,5 +1,6 @@
 using System;
 using DiviniumShardana.Gameplay;
+using DiviniumShardana.World;
 using UnityEngine;
 using UnityEngine.Localization.Settings;
 
@@ -10,18 +11,31 @@ namespace DiviniumShardana.Economy
     {
         private const string LocalizationTable = "UI_Shop";
 
+        [SerializeField] private CityDefinition city;
         [SerializeField] private ShopDefinition shop;
         [SerializeField] private Transform interactionPoint;
 
         public Transform InteractionTransform =>
             interactionPoint != null ? interactionPoint : transform;
-        public ShopDefinition Shop => shop;
+        public CityDefinition City => city;
+        public ShopDefinition Shop =>
+            city != null ? city.Shop : shop;
 
         public void Configure(
             ShopDefinition configuredShop,
             Transform configuredInteractionPoint = null)
         {
+            city = null;
             shop = configuredShop;
+            interactionPoint = configuredInteractionPoint;
+        }
+
+        public void Configure(
+            CityDefinition configuredCity,
+            Transform configuredInteractionPoint = null)
+        {
+            city = configuredCity;
+            shop = null;
             interactionPoint = configuredInteractionPoint;
         }
 
@@ -29,7 +43,7 @@ namespace DiviniumShardana.Economy
         {
             return enabled &&
                 gameObject.activeInHierarchy &&
-                shop != null &&
+                Shop != null &&
                 ShopController.CanOpenFromInteraction;
         }
 
@@ -68,7 +82,7 @@ namespace DiviniumShardana.Economy
 
         public string Interact(GameObject interactor)
         {
-            return ShopController.TryOpen(shop)
+            return ShopController.TryOpen(Shop)
                 ? string.Empty
                 : GetFailureMessage();
         }

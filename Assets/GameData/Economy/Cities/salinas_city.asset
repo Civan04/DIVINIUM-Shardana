@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b1432821fbcee493a47e763a4cc5b19, type: 3}
+  m_Name: salinas_city
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.World.CityDefinition
+  cityId: salinas
+  progressionTier: 1
+  displayName:
+    tableName: GameData
+    entryKey: city.salinas.name
+    englishFallback: Salinas
+    italianFallback: Salinas
+  allianceProgressFlag: city.salinas.allied
+  shop: {fileID: 11400000, guid: 8af4a488026f2e650af4e4a881ffff2a, type: 2}

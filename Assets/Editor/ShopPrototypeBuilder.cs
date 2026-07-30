@@ -2,7 +2,9 @@ using System;
 using System.Collections.Generic;
 using DiviniumShardana.Economy;
 using DiviniumShardana.Inventory;
+using DiviniumShardana.Party;
 using DiviniumShardana.SaveSystem;
+using DiviniumShardana.World;
 using UnityEditor;
 using UnityEditor.Localization;
 using UnityEditor.SceneManagement;
@@ -22,7 +24,13 @@ namespace DiviniumShardana.Editor
             "Assets/Prefabs/UI/ShopView.prefab";
         private const string EconomyDataFolder =
             "Assets/GameData/Economy";
-        private const string ShopAssetPath =
+        private const string ShopsFolder =
+            EconomyDataFolder + "/Shops";
+        private const string CitiesFolder =
+            EconomyDataFolder + "/Cities";
+        private const string CityCatalogPath =
+            EconomyDataFolder + "/CityCatalog.asset";
+        private const string LegacyShopAssetPath =
             EconomyDataFolder + "/prototype_supply_shop.asset";
         private const string ItemCatalogPath =
             "Assets/GameData/Items/ItemCatalog.asset";
@@ -49,7 +57,7 @@ namespace DiviniumShardana.Editor
         private static Font headingFont;
         private static Font bodyFont;
 
-        [MenuItem("DIVINIUM/Economy/Rebuild Prototype Shop")]
+        [MenuItem("DIVINIUM/Economy/Rebuild City Commerce Prototype")]
         public static void RebuildPrototypeShop()
         {
             headingFont = AssetDatabase.LoadAssetAtPath<Font>(
@@ -62,14 +70,17 @@ namespace DiviniumShardana.Editor
             }
 
             EnsureFolder("Assets/GameData", "Economy");
-            ShopDefinition shop = CreateOrUpdateShopDefinition();
+            EnsureFolder(EconomyDataFolder, "Shops");
+            EnsureFolder(EconomyDataFolder, "Cities");
+            CityCatalog cityCatalog = CreateOrUpdateCityCatalog();
             CreateOrUpdateLocalization();
-            GameObject prefab = CreateShopPrefab();
-            InstallInGameplay(prefab, shop);
+            GameObject prefab = LoadOrCreateShopPrefab();
+            InstallInGameplay(prefab, cityCatalog);
+            DeleteLegacyAssets();
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
             Debug.Log(
-                "Prototype shop rebuilt, localized and installed in Gameplay.");
+                "City shops and allied inns rebuilt and installed in Gameplay.");
         }
 
         public static void RebuildFromCommandLine()
@@ -93,7 +104,7 @@ namespace DiviniumShardana.Editor
             }
         }
 
-        private static ShopDefinition CreateOrUpdateShopDefinition()
+        private static CityCatalog CreateOrUpdateCityCatalog()
         {
             ItemCatalog catalog = AssetDatabase.LoadAssetAtPath<ItemCatalog>(
                 ItemCatalogPath);
@@ -103,58 +114,163 @@ namespace DiviniumShardana.Editor
                     "ItemCatalog is missing.");
             }
 
-            var stock = new List<ShopStockEntry>
-            {
-                Stock(catalog, "linen_bandage"),
-                Stock(catalog, "clear_infusion"),
-                Stock(catalog, "bronze_powder"),
-                Stock(catalog, "still_water"),
-                Stock(catalog, "golden_sip"),
-                Stock(catalog, "taut_cord"),
-                Stock(
-                    catalog,
-                    "medicinal_poultice",
-                    8,
-                    "shop.donigala_stock"),
-                Stock(
-                    catalog,
-                    "purified_salt",
-                    3,
-                    "shop.limited_stock"),
-                Stock(
-                    catalog,
-                    "waking_salts",
-                    3,
-                    "shop.limited_stock"),
-                Stock(
-                    catalog,
-                    "resonant_fragment",
-                    3,
-                    "shop.rare_stock"),
-                Stock(
-                    catalog,
-                    "three_villages_preparation",
-                    2,
-                    "shop.rare_stock")
-            };
+            ShopDefinition salinasShop = CreateOrUpdateShop(
+                ShopsFolder + "/salinas_shop.asset",
+                "salinas_shop",
+                "Salinas Provisioner",
+                "Rifornitore di Salinas",
+                "Basic medicines and supplies for the first roads.",
+                "Medicine e rifornimenti di base per i primi percorsi.",
+                new List<ShopStockEntry>
+                {
+                    Stock(catalog, "linen_bandage"),
+                    Stock(catalog, "clear_infusion"),
+                    Stock(catalog, "bronze_powder"),
+                    Stock(catalog, "still_water")
+                });
+            ShopDefinition donigalaShop = CreateOrUpdateShop(
+                ShopsFolder + "/donigala_shop.asset",
+                "donigala_shop",
+                "Donig\u00e0la Cistern Market",
+                "Mercato delle Cisterne di Donig\u00e0la",
+                "Salinas stock plus stronger medicines and field supplies.",
+                "Le scorte di Salinas con medicine e rifornimenti piu efficaci.",
+                new List<ShopStockEntry>
+                {
+                    Stock(catalog, "linen_bandage"),
+                    Stock(catalog, "clear_infusion"),
+                    Stock(catalog, "bronze_powder"),
+                    Stock(catalog, "still_water"),
+                    Stock(catalog, "medicinal_poultice"),
+                    Stock(catalog, "golden_sip"),
+                    Stock(catalog, "taut_cord"),
+                    Stock(catalog, "purified_salt", 3)
+                });
+            ShopDefinition maimoniShop = CreateOrUpdateShop(
+                ShopsFolder + "/maimoni_shop.asset",
+                "maimoni_shop",
+                "Maimoni Concord Exchange",
+                "Scambio della Concordia di Maimoni",
+                "All earlier goods plus rare recovery and Energy supplies.",
+                "Tutta la merce precedente con cure rare e riserve di Energia.",
+                new List<ShopStockEntry>
+                {
+                    Stock(catalog, "linen_bandage"),
+                    Stock(catalog, "clear_infusion"),
+                    Stock(catalog, "bronze_powder"),
+                    Stock(catalog, "still_water"),
+                    Stock(catalog, "medicinal_poultice"),
+                    Stock(catalog, "golden_sip"),
+                    Stock(catalog, "taut_cord"),
+                    Stock(catalog, "purified_salt", 3),
+                    Stock(catalog, "waking_salts", 3),
+                    Stock(catalog, "resonant_fragment", 3),
+                    Stock(
+                        catalog,
+                        "three_villages_preparation",
+                        2)
+                });
 
+            CityDefinition salinas = CreateOrUpdateCity(
+                CitiesFolder + "/salinas_city.asset",
+                "salinas",
+                1,
+                "Salinas",
+                "Salinas",
+                "city.salinas.allied",
+                salinasShop);
+            CityDefinition donigala = CreateOrUpdateCity(
+                CitiesFolder + "/donigala_city.asset",
+                "donigala",
+                2,
+                "Donig\u00e0la",
+                "Donig\u00e0la",
+                "city.donigala.allied",
+                donigalaShop);
+            CityDefinition maimoni = CreateOrUpdateCity(
+                CitiesFolder + "/maimoni_city.asset",
+                "maimoni",
+                3,
+                "Maimoni",
+                "Maimoni",
+                "city.maimoni.allied",
+                maimoniShop);
+
+            CityCatalog cityCatalog =
+                AssetDatabase.LoadAssetAtPath<CityCatalog>(
+                    CityCatalogPath);
+            if (cityCatalog == null)
+            {
+                cityCatalog =
+                    ScriptableObject.CreateInstance<CityCatalog>();
+                AssetDatabase.CreateAsset(
+                    cityCatalog,
+                    CityCatalogPath);
+            }
+            cityCatalog.Configure(
+                new[] { salinas, donigala, maimoni });
+            EditorUtility.SetDirty(cityCatalog);
+            if (!cityCatalog.IsValid(out string error))
+            {
+                throw new InvalidOperationException(
+                    "Generated city catalog is invalid: " + error);
+            }
+            return cityCatalog;
+        }
+
+        private static ShopDefinition CreateOrUpdateShop(
+            string path,
+            string shopId,
+            string englishName,
+            string italianName,
+            string englishDescription,
+            string italianDescription,
+            IReadOnlyList<ShopStockEntry> stock)
+        {
             ShopDefinition shop =
                 AssetDatabase.LoadAssetAtPath<ShopDefinition>(
-                    ShopAssetPath);
+                    path);
             if (shop == null)
             {
                 shop = ScriptableObject.CreateInstance<ShopDefinition>();
-                AssetDatabase.CreateAsset(shop, ShopAssetPath);
+                AssetDatabase.CreateAsset(shop, path);
             }
             shop.Configure(
-                "prototype_supply_shop",
-                "Shardana Supply Exchange",
-                "Scambio Rifornimenti Shardana",
-                "Trade weighed Bronze for medicines and battle supplies.",
-                "Scambia Bronzo pesato con medicine e rifornimenti da battaglia.",
+                shopId,
+                englishName,
+                italianName,
+                englishDescription,
+                italianDescription,
                 stock);
             EditorUtility.SetDirty(shop);
             return shop;
+        }
+
+        private static CityDefinition CreateOrUpdateCity(
+            string path,
+            string cityId,
+            int progressionTier,
+            string englishName,
+            string italianName,
+            string allianceFlag,
+            ShopDefinition shop)
+        {
+            CityDefinition city =
+                AssetDatabase.LoadAssetAtPath<CityDefinition>(path);
+            if (city == null)
+            {
+                city = ScriptableObject.CreateInstance<CityDefinition>();
+                AssetDatabase.CreateAsset(city, path);
+            }
+            city.Configure(
+                cityId,
+                progressionTier,
+                englishName,
+                italianName,
+                allianceFlag,
+                shop);
+            EditorUtility.SetDirty(city);
+            return city;
         }
 
         private static ShopStockEntry Stock(
@@ -231,6 +347,29 @@ namespace DiviniumShardana.Editor
             {
                 throw new InvalidOperationException(
                     "Could not create ShopView prefab.");
+            }
+            return prefab;
+        }
+
+        private static GameObject LoadOrCreateShopPrefab()
+        {
+            GameObject prefab =
+                AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath);
+            if (prefab == null)
+            {
+                return CreateShopPrefab();
+            }
+
+            ShopView view = prefab.GetComponent<ShopView>();
+            ShopController controller =
+                prefab.GetComponent<ShopController>();
+            if (view == null ||
+                !view.HasCoreReferences ||
+                controller == null)
+            {
+                throw new MissingReferenceException(
+                    "The customized ShopView prefab is incomplete. " +
+                    "Repair its serialized references instead of rebuilding it.");
             }
             return prefab;
         }
@@ -950,7 +1089,7 @@ namespace DiviniumShardana.Editor
 
         private static void InstallInGameplay(
             GameObject prefab,
-            ShopDefinition shop)
+            CityCatalog cityCatalog)
         {
             Scene scene = EditorSceneManager.OpenScene(
                 GameplayScenePath,
@@ -959,17 +1098,7 @@ namespace DiviniumShardana.Editor
             ShopController existingController =
                 Object.FindFirstObjectByType<ShopController>(
                     FindObjectsInactive.Include);
-            if (existingController != null)
-            {
-                Object.DestroyImmediate(
-                    existingController.gameObject);
-            }
-            GameObject existingTerminal = GameObject.Find(
-                "Prototype Shop Terminal");
-            if (existingTerminal != null)
-            {
-                Object.DestroyImmediate(existingTerminal);
-            }
+            DestroySceneObject("Prototype Shop Terminal");
 
             InventorySaveComponent inventory =
                 Object.FindFirstObjectByType<InventorySaveComponent>(
@@ -977,10 +1106,13 @@ namespace DiviniumShardana.Editor
             GameProgressSaveComponent progress =
                 Object.FindFirstObjectByType<GameProgressSaveComponent>(
                     FindObjectsInactive.Include);
-            if (inventory == null || progress == null)
+            PartyRosterComponent party =
+                Object.FindFirstObjectByType<PartyRosterComponent>(
+                    FindObjectsInactive.Include);
+            if (inventory == null || progress == null || party == null)
             {
                 throw new MissingReferenceException(
-                    "Gameplay save components are incomplete.");
+                    "Gameplay economy and party components are incomplete.");
             }
 
             ShopService service =
@@ -992,12 +1124,33 @@ namespace DiviniumShardana.Editor
             service.Configure(inventory, progress);
             EditorUtility.SetDirty(service);
 
-            GameObject ui = (GameObject)PrefabUtility.InstantiatePrefab(
-                prefab,
-                scene);
-            ui.name = "Shop UI";
-            ShopView view = ui.GetComponent<ShopView>();
-            ShopController controller = ui.GetComponent<ShopController>();
+            InnService innService =
+                inventory.GetComponent<InnService>();
+            if (innService == null)
+            {
+                innService = inventory.gameObject.AddComponent<InnService>();
+            }
+            innService.Configure(party, progress);
+            EditorUtility.SetDirty(innService);
+
+            ShopController controller = existingController;
+            ShopView view =
+                controller != null ? controller.View : null;
+            if (controller == null)
+            {
+                GameObject ui =
+                    (GameObject)PrefabUtility.InstantiatePrefab(
+                        prefab,
+                        scene);
+                ui.name = "Shop UI";
+                view = ui.GetComponent<ShopView>();
+                controller = ui.GetComponent<ShopController>();
+            }
+            if (view == null || !view.HasCoreReferences)
+            {
+                throw new MissingReferenceException(
+                    "Gameplay Shop UI is incomplete.");
+            }
             controller.Configure(view, service);
             EditorUtility.SetDirty(controller);
 
@@ -1007,32 +1160,85 @@ namespace DiviniumShardana.Editor
                 referenceTerminal != null
                     ? referenceTerminal.transform.parent
                     : null;
-            GameObject terminal = GameObject.CreatePrimitive(
-                PrimitiveType.Cube);
-            terminal.name = "Prototype Shop Terminal";
-            terminal.transform.SetParent(terminalParent, false);
-            terminal.transform.localPosition =
-                new Vector3(0f, 0.7f, 6f);
-            terminal.transform.localScale =
-                new Vector3(1.2f, 1.4f, 1.2f);
-            if (referenceTerminal != null)
+
+            for (int i = 0; i < cityCatalog.Cities.Count; i++)
             {
-                Renderer sourceRenderer =
-                    referenceTerminal.GetComponent<Renderer>();
-                Renderer renderer = terminal.GetComponent<Renderer>();
-                if (sourceRenderer != null && renderer != null)
-                {
-                    renderer.sharedMaterial =
-                        sourceRenderer.sharedMaterial;
-                }
+                CityDefinition city = cityCatalog.Cities[i];
+                float x = (i - 1) * 4f;
+                GameObject shopTerminal = LoadOrCreateTerminal(
+                    city.CityId + " Shop Terminal",
+                    terminalParent,
+                    new Vector3(x, 0.7f, 6f),
+                    referenceTerminal);
+                ShopInteractable shopInteractable =
+                    shopTerminal.GetComponent<ShopInteractable>();
+                shopInteractable ??=
+                    shopTerminal.AddComponent<ShopInteractable>();
+                shopInteractable.Configure(
+                    city,
+                    shopTerminal.transform);
+                EditorUtility.SetDirty(shopInteractable);
+
+                GameObject innTerminal = LoadOrCreateTerminal(
+                    city.CityId + " Inn Terminal",
+                    terminalParent,
+                    new Vector3(x, 0.7f, 10f),
+                    referenceTerminal);
+                InnInteractable innInteractable =
+                    innTerminal.GetComponent<InnInteractable>();
+                innInteractable ??=
+                    innTerminal.AddComponent<InnInteractable>();
+                innInteractable.Configure(
+                    innService,
+                    city,
+                    innTerminal.transform);
+                EditorUtility.SetDirty(innInteractable);
             }
-            ShopInteractable interactable =
-                terminal.AddComponent<ShopInteractable>();
-            interactable.Configure(shop, terminal.transform);
-            EditorUtility.SetDirty(interactable);
 
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);
+        }
+
+        private static GameObject LoadOrCreateTerminal(
+            string name,
+            Transform parent,
+            Vector3 localPosition,
+            GameObject referenceTerminal)
+        {
+            GameObject existing = GameObject.Find(name);
+            if (existing != null)
+            {
+                return existing;
+            }
+
+            GameObject terminal = GameObject.CreatePrimitive(
+                PrimitiveType.Cube);
+            terminal.name = name;
+            terminal.transform.SetParent(parent, false);
+            terminal.transform.localPosition = localPosition;
+            terminal.transform.localScale =
+                new Vector3(1.2f, 1.4f, 1.2f);
+
+            Renderer sourceRenderer =
+                referenceTerminal != null
+                    ? referenceTerminal.GetComponent<Renderer>()
+                    : null;
+            Renderer renderer = terminal.GetComponent<Renderer>();
+            if (sourceRenderer != null && renderer != null)
+            {
+                renderer.sharedMaterial =
+                    sourceRenderer.sharedMaterial;
+            }
+            return terminal;
+        }
+
+        private static void DestroySceneObject(string name)
+        {
+            GameObject existing = GameObject.Find(name);
+            if (existing != null)
+            {
+                Object.DestroyImmediate(existing);
+            }
         }
 
         private static void CreateOrUpdateLocalization()
@@ -1098,16 +1304,73 @@ namespace DiviniumShardana.Editor
             };
             SetStringTableEntries("UI_Shop", entries);
             SetStringTableEntries(
+                "UI_Inn",
+                new Dictionary<string, LocalizedPair>
+                {
+                    ["prompt.rest"] = Pair(
+                        "Rest at the inn",
+                        "Riposa alla locanda"),
+                    ["feedback.rested"] = Pair(
+                        "The party rested at {0}. All HP were restored.",
+                        "Il party ha riposato a {0}. Tutti gli HP sono stati ripristinati."),
+                    ["feedback.already_full"] = Pair(
+                        "The party is already at full health.",
+                        "Il party ha gia tutti gli HP."),
+                    ["feedback.not_allied"] = Pair(
+                        "Free care will be available once {0} becomes your ally.",
+                        "Le cure gratuite saranno disponibili quando {0} diventera tua alleata."),
+                    ["feedback.no_party"] = Pair(
+                        "There is no active party to heal.",
+                        "Non c'e un party attivo da curare."),
+                    ["feedback.unavailable"] = Pair(
+                        "The inn is unavailable.",
+                        "La locanda non e disponibile.")
+                });
+            SetStringTableEntries(
                 "GameData",
                 new Dictionary<string, LocalizedPair>
                 {
-                    ["shop.prototype_supply_shop.name"] = Pair(
-                        "Shardana Supply Exchange",
-                        "Scambio Rifornimenti Shardana"),
-                    ["shop.prototype_supply_shop.description"] = Pair(
-                        "Trade weighed Bronze for medicines and battle supplies.",
-                        "Scambia Bronzo pesato con medicine e rifornimenti da battaglia.")
+                    ["city.salinas.name"] = Pair(
+                        "Salinas",
+                        "Salinas"),
+                    ["city.donigala.name"] = Pair(
+                        "Donig\u00e0la",
+                        "Donig\u00e0la"),
+                    ["city.maimoni.name"] = Pair(
+                        "Maimoni",
+                        "Maimoni"),
+                    ["shop.salinas_shop.name"] = Pair(
+                        "Salinas Provisioner",
+                        "Rifornitore di Salinas"),
+                    ["shop.salinas_shop.description"] = Pair(
+                        "Basic medicines and supplies for the first roads.",
+                        "Medicine e rifornimenti di base per i primi percorsi."),
+                    ["shop.donigala_shop.name"] = Pair(
+                        "Donig\u00e0la Cistern Market",
+                        "Mercato delle Cisterne di Donig\u00e0la"),
+                    ["shop.donigala_shop.description"] = Pair(
+                        "Salinas stock plus stronger medicines and field supplies.",
+                        "Le scorte di Salinas con medicine e rifornimenti piu efficaci."),
+                    ["shop.maimoni_shop.name"] = Pair(
+                        "Maimoni Concord Exchange",
+                        "Scambio della Concordia di Maimoni"),
+                    ["shop.maimoni_shop.description"] = Pair(
+                        "All earlier goods plus rare recovery and Energy supplies.",
+                        "Tutta la merce precedente con cure rare e riserve di Energia.")
                 });
+            RemoveStringTableEntries(
+                "GameData",
+                "shop.prototype_supply_shop.name",
+                "shop.prototype_supply_shop.description");
+        }
+
+        private static void DeleteLegacyAssets()
+        {
+            if (AssetDatabase.LoadMainAssetAtPath(
+                    LegacyShopAssetPath) != null)
+            {
+                AssetDatabase.DeleteAsset(LegacyShopAssetPath);
+            }
         }
 
         private static void SetStringTableEntries(
@@ -1138,6 +1401,28 @@ namespace DiviniumShardana.Editor
                 collection.GetTable("it") as StringTable,
                 entries,
                 true);
+        }
+
+        private static void RemoveStringTableEntries(
+            string collectionName,
+            params string[] entryKeys)
+        {
+            var collection =
+                LocalizationEditorSettings.GetStringTableCollection(
+                    collectionName);
+            if (collection == null || entryKeys == null)
+            {
+                return;
+            }
+
+            for (int i = 0; i < entryKeys.Length; i++)
+            {
+                if (!string.IsNullOrWhiteSpace(entryKeys[i]))
+                {
+                    collection.RemoveEntry(entryKeys[i]);
+                }
+            }
+            EditorUtility.SetDirty(collection.SharedData);
         }
 
         private static void SetTableEntries(

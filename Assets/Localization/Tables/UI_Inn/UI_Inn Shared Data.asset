@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: UI_Inn Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: UI_Inn
+  m_TableCollectionNameGuidString: 2232716b354ecf0898cb7737e2c6ce3e
+  m_Entries:
+  - m_Id: 537366528
+    m_Key: prompt.rest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 562532352
+    m_Key: feedback.rested
+    m_Metadata:
+      m_Items: []
+  - m_Id: 566726656
+    m_Key: feedback.already_full
+    m_Metadata:
+      m_Items: []
+  - m_Id: 566726657
+    m_Key: feedback.not_allied
+    m_Metadata:
+      m_Items: []
+  - m_Id: 566726658
+    m_Key: feedback.no_party
+    m_Metadata:
+      m_Items: []
+  - m_Id: 566726659
+    m_Key: feedback.unavailable
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 5254403983902244864
+  references:
+    version: 2
+    RefIds:
+    - rid: 5254403983902244864
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1785228473017

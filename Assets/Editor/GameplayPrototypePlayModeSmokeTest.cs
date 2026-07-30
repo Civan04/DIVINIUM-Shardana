@@ -15,6 +15,8 @@ namespace DiviniumShardana.Editor
     {
         private const string RunningKey = "divinium.gameplay_prototype_smoke.running";
         private const string ErrorKey = "divinium.gameplay_prototype_smoke.error";
+        private const string ExitWhenFinishedKey =
+            "divinium.gameplay_prototype_smoke.exit";
         private const string GameplayScenePath = "Assets/Scenes/Gameplay.unity";
 
         private static PlayerMotor motor;
@@ -41,6 +43,12 @@ namespace DiviniumShardana.Editor
             SessionState.EraseString(ErrorKey);
             EditorSceneManager.OpenScene(GameplayScenePath);
             EditorApplication.EnterPlaymode();
+        }
+
+        public static void RunFromCommandLine()
+        {
+            SessionState.SetBool(ExitWhenFinishedKey, true);
+            Run();
         }
 
         private static void HandlePlayModeStateChanged(PlayModeStateChange state)
@@ -354,6 +362,11 @@ namespace DiviniumShardana.Editor
             EditorApplication.update -= Tick;
             SessionState.EraseBool(RunningKey);
             SessionState.EraseString(ErrorKey);
+            bool exitWhenFinished =
+                SessionState.GetBool(
+                    ExitWhenFinishedKey,
+                    false);
+            SessionState.EraseBool(ExitWhenFinishedKey);
             if (exitCode == 0)
             {
                 Debug.Log(message);
@@ -363,7 +376,7 @@ namespace DiviniumShardana.Editor
                 Debug.LogError(message);
             }
 
-            if (Application.isBatchMode)
+            if (Application.isBatchMode || exitWhenFinished)
             {
                 EditorApplication.Exit(exitCode);
             }

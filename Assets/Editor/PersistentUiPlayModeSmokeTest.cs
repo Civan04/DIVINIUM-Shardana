@@ -12,6 +12,8 @@ namespace DiviniumShardana.Editor
     {
         private const string RunningKey = "divinium.persistent_ui_smoke.running";
         private const string ErrorKey = "divinium.persistent_ui_smoke.error";
+        private const string ExitWhenFinishedKey =
+            "divinium.persistent_ui_smoke.exit";
         private const string MainMenuScenePath = "Assets/Scenes/MainMenu.unity";
         private const string LoadingResourcePath = "UI/LoadingScreen";
         private const string CheatResourcePath = "UI/CheatConsole";
@@ -35,6 +37,12 @@ namespace DiviniumShardana.Editor
             SessionState.EraseString(ErrorKey);
             EditorSceneManager.OpenScene(MainMenuScenePath);
             EditorApplication.EnterPlaymode();
+        }
+
+        public static void RunFromCommandLine()
+        {
+            SessionState.SetBool(ExitWhenFinishedKey, true);
+            Run();
         }
 
         private static void ValidatePrefabs()
@@ -205,6 +213,11 @@ namespace DiviniumShardana.Editor
             EditorApplication.update -= WaitForSceneLoad;
             SessionState.EraseBool(RunningKey);
             SessionState.EraseString(ErrorKey);
+            bool exitWhenFinished =
+                SessionState.GetBool(
+                    ExitWhenFinishedKey,
+                    false);
+            SessionState.EraseBool(ExitWhenFinishedKey);
             if (exitCode == 0)
             {
                 Debug.Log(message);
@@ -214,7 +227,7 @@ namespace DiviniumShardana.Editor
                 Debug.LogError(message);
             }
 
-            if (Application.isBatchMode)
+            if (Application.isBatchMode || exitWhenFinished)
             {
                 EditorApplication.Exit(exitCode);
             }

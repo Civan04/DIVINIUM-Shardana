@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cdce8f18973764d08a96df7f5e66c40a, type: 3}
+  m_Name: salinas_shop
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Economy.ShopDefinition
+  shopId: salinas_shop
+  displayName:
+    tableName: GameData
+    entryKey: shop.salinas_shop.name
+    englishFallback: Salinas Provisioner
+    italianFallback: Rifornitore di Salinas
+  description:
+    tableName: GameData
+    entryKey: shop.salinas_shop.description
+    englishFallback: Basic medicines and supplies for the first roads.
+    italianFallback: Medicine e rifornimenti di base per i primi percorsi.
+  stock:
+  - item: {fileID: 11400000, guid: 65422d330df61ad0db8d19fbc512d319, type: 2}
+    purchaseLimit: 0
+    requiredProgressFlag:
+    hideWhenLocked: 0
+  - item: {fileID: 11400000, guid: ab0cb106addf8bb78ac0b7993ce135eb, type: 2}
+    purchaseLimit: 0
+    requiredProgressFlag:
+    hideWhenLocked: 0
+  - item: {fileID: 11400000, guid: 3112961b21d681d51ad75df6a4c848cd, type: 2}
+    purchaseLimit: 0
+    requiredProgressFlag:
+    hideWhenLocked: 0
+  - item: {fileID: 11400000, guid: d34c94ab101f38300b8091a1f6148afe, type: 2}
+    purchaseLimit: 0
+    requiredProgressFlag:
+    hideWhenLocked: 0

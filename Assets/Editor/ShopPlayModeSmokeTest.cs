@@ -2,8 +2,10 @@ using System;
 using System.IO;
 using System.Reflection;
 using DiviniumShardana.Economy;
+using DiviniumShardana.Party;
 using DiviniumShardana.SaveSystem;
 using DiviniumShardana.UI;
+using DiviniumShardana.World;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -23,13 +25,19 @@ namespace DiviniumShardana.Editor
             "divinium.shop_playmode_smoke.exit";
         private const string GameplayScenePath =
             "Assets/Scenes/Gameplay.unity";
+        private const string CityCatalogPath =
+            "Assets/GameData/Economy/CityCatalog.asset";
 
         private static ShopController controller;
         private static ShopView view;
         private static ShopService service;
         private static ShopInteractable interactable;
+        private static InnService innService;
+        private static InnInteractable innInteractable;
+        private static CityCatalog cityCatalog;
         private static InventorySaveComponent inventory;
         private static GameProgressSaveComponent progress;
+        private static PartyRosterComponent party;
         private static Locale originalLocale;
         private static EditorWindow gameViewWindow;
         private static int originalGameViewSizeIndex = -1;
@@ -84,8 +92,9 @@ namespace DiviniumShardana.Editor
                 Finish(
                     string.IsNullOrEmpty(error) ? 0 : 1,
                     string.IsNullOrEmpty(error)
-                        ? "Shop Play Mode smoke test passed."
-                        : "Shop Play Mode smoke test failed: " + error);
+                        ? "City commerce Play Mode smoke test passed."
+                        : "City commerce Play Mode smoke test failed: " +
+                            error);
             }
         }
 
@@ -115,10 +124,22 @@ namespace DiviniumShardana.Editor
                 service =
                     UnityEngine.Object.FindFirstObjectByType<ShopService>(
                         FindObjectsInactive.Include);
-                interactable =
-                    UnityEngine.Object.FindFirstObjectByType<
-                        ShopInteractable>(
+                GameObject salinasShopTerminal =
+                    GameObject.Find("salinas Shop Terminal");
+                interactable = salinasShopTerminal != null
+                    ? salinasShopTerminal.GetComponent<ShopInteractable>()
+                    : null;
+                innService =
+                    UnityEngine.Object.FindFirstObjectByType<InnService>(
                         FindObjectsInactive.Include);
+                GameObject salinasInnTerminal =
+                    GameObject.Find("salinas Inn Terminal");
+                innInteractable = salinasInnTerminal != null
+                    ? salinasInnTerminal.GetComponent<InnInteractable>()
+                    : null;
+                cityCatalog =
+                    AssetDatabase.LoadAssetAtPath<CityCatalog>(
+                        CityCatalogPath);
                 inventory =
                     UnityEngine.Object.FindFirstObjectByType<
                         InventorySaveComponent>(
@@ -126,6 +147,10 @@ namespace DiviniumShardana.Editor
                 progress =
                     UnityEngine.Object.FindFirstObjectByType<
                         GameProgressSaveComponent>(
+                        FindObjectsInactive.Include);
+                party =
+                    UnityEngine.Object.FindFirstObjectByType<
+                        PartyRosterComponent>(
                         FindObjectsInactive.Include);
 
                 Require(
@@ -138,6 +163,7 @@ namespace DiviniumShardana.Editor
                     service != null &&
                     interactable != null &&
                     interactable.Shop != null &&
+                    interactable.City != null &&
                     inventory != null &&
                     progress != null &&
                     service.Inventory == inventory,
@@ -145,6 +171,22 @@ namespace DiviniumShardana.Editor
                 Require(
                     interactable.Shop.IsValid(out string shopError),
                     "Gameplay shop definition is invalid: " + shopError);
+                Require(
+                    cityCatalog != null,
+                    "City catalog is missing.");
+                Require(
+                    cityCatalog.IsValid(out string cityError),
+                    "City catalog is invalid: " + cityError);
+                Require(
+                    innService != null &&
+                    innInteractable != null &&
+                    innInteractable.City == interactable.City &&
+                    party != null &&
+                    party.ActiveCharacterIds.Count > 0 &&
+                    innService.Party == party &&
+                    innService.Progress == progress,
+                    "Gameplay inn services are incomplete.");
+                ValidateCityProgression();
 
                 inventory.RestoreSave(new GameSaveData());
                 inventory.SetBronze(2000);
@@ -327,39 +369,35 @@ namespace DiviniumShardana.Editor
                 "Multi-item purchase did not use the canonical total price.");
 
             ShopStockEntry limitedEntry =
-                interactable.Shop.FindEntry("purified_salt");
+                cityCatalog.Find("donigala").Shop.FindEntry(
+                    "purified_salt");
+            ShopDefinition limitedShop =
+                cityCatalog.Find("donigala").Shop;
             Require(
                 limitedEntry != null &&
-                service.TryPurchase(
-                    interactable.Shop,
-                    limitedEntry.Item.ItemId,
-                    1).Failure == ShopPurchaseFailure.Locked,
-                "Narrative stock was purchasable before its flag.");
-            progress.UnlockFlag("shop.limited_stock");
-            Require(
                 service.GetMaximumPurchasableQuantity(
-                    interactable.Shop,
+                    limitedShop,
                     limitedEntry) == 3,
-                "Narrative flag did not unlock limited stock.");
+                "Donigala limited stock was not immediately available in its city.");
 
             ShopPurchaseResult limitedPurchase =
                 service.TryPurchase(
-                    interactable.Shop,
+                    limitedShop,
                     limitedEntry.Item.ItemId,
                     3);
             Require(
                 limitedPurchase.Success &&
                 inventory.GetQuantity("purified_salt") == 3 &&
                 service.GetRemainingStock(
-                    interactable.Shop,
+                    limitedShop,
                     limitedEntry) == 0,
-                "Limited stock purchase did not consume all three copies.");
+                "City-specific limited stock did not consume all three copies.");
             Require(
                 service.TryPurchase(
-                    interactable.Shop,
+                    limitedShop,
                     limitedEntry.Item.ItemId,
                     1).Failure == ShopPurchaseFailure.OutOfStock,
-                "Sold-out limited stock accepted another purchase.");
+                "Sold-out city stock accepted another purchase.");
 
             var captured = new GameSaveData();
             service.CaptureSave(captured);
@@ -369,19 +407,19 @@ namespace DiviniumShardana.Editor
                     GameSaveData.CurrentSchemaVersion &&
                 captured.shopPurchases.Count == 1 &&
                 captured.shopPurchases[0].purchasedQuantity == 3,
-                "Shop stock state was not captured in schema v4.");
+                "City shop stock was not captured in schema v4.");
             service.RestoreSave(new GameSaveData());
             Require(
                 service.GetRemainingStock(
-                    interactable.Shop,
+                    limitedShop,
                     limitedEntry) == 3,
-                "Fresh save did not reset limited stock.");
+                "Fresh save did not reset city stock.");
             service.RestoreSave(captured);
             Require(
                 service.GetRemainingStock(
-                    interactable.Shop,
+                    limitedShop,
                     limitedEntry) == 0,
-                "Limited stock did not survive save restoration.");
+                "City shop stock did not survive save restoration.");
 
             inventory.SetBronze(0);
             Require(
@@ -411,6 +449,8 @@ namespace DiviniumShardana.Editor
                 !view.root.activeSelf &&
                 Time.timeScale > 0f,
                 "Back did not close the shop and resume exploration.");
+
+            RunInnAssertions();
         }
 
         private static void ValidateItalianLocalization()
@@ -423,12 +463,133 @@ namespace DiviniumShardana.Editor
                 view.stockTitleText.text == "Merce disponibile" &&
                 view.closeButtonLabel.text == "X" &&
                 view.shopNameText.text ==
-                    "Scambio Rifornimenti Shardana",
+                    "Rifornitore di Salinas",
                 "Shop did not refresh from Unity Localization in Italian.");
             view.closeButton.onClick.Invoke();
             Require(
                 !ShopController.IsOpen && Time.timeScale > 0f,
                 "Italian shop did not close cleanly.");
+
+            CityDefinition salinas = cityCatalog.Find("salinas");
+            progress.UnlockFlag(salinas.AllianceProgressFlag);
+            PartyMemberSaveData member =
+                party.FindMember(party.ActiveCharacterIds[0]);
+            party.SetCurrentHealth(member.characterId, 1);
+            string innMessage = innInteractable.Interact(null);
+            Require(
+                innInteractable.GetPrompt() == "Riposa alla locanda" &&
+                innMessage.StartsWith(
+                    "Il party ha riposato a Salinas.",
+                    StringComparison.Ordinal) &&
+                member.currentHealth == party.GetMaximumHealth(member),
+                "Inn did not refresh from Unity Localization in Italian.");
+        }
+
+        private static void ValidateCityProgression()
+        {
+            CityDefinition salinas = cityCatalog.Find("salinas");
+            CityDefinition donigala = cityCatalog.Find("donigala");
+            CityDefinition maimoni = cityCatalog.Find("maimoni");
+            Require(
+                cityCatalog.Cities.Count == 3 &&
+                salinas != null &&
+                donigala != null &&
+                maimoni != null &&
+                salinas.Shop.Stock.Count == 4 &&
+                donigala.Shop.Stock.Count == 8 &&
+                maimoni.Shop.Stock.Count == 11,
+                "Prototype city tiers do not expose the expected cumulative stock.");
+            Require(
+                salinas.Shop.FindEntry("medicinal_poultice") == null &&
+                donigala.Shop.FindEntry("medicinal_poultice") != null &&
+                maimoni.Shop.FindEntry("medicinal_poultice") != null &&
+                maimoni.Shop.FindEntry(
+                    "three_villages_preparation") != null,
+                "Stronger goods do not appear in the intended later cities.");
+
+            for (int i = 0; i < cityCatalog.Cities.Count; i++)
+            {
+                CityDefinition city = cityCatalog.Cities[i];
+                Require(
+                    !string.IsNullOrWhiteSpace(
+                        city.AllianceProgressFlag),
+                    "A city is missing its alliance flag.");
+                for (int j = 0; j < city.Shop.Stock.Count; j++)
+                {
+                    Require(
+                        string.IsNullOrWhiteSpace(
+                            city.Shop.Stock[j]
+                                .RequiredProgressFlag),
+                        "City access is incorrectly duplicated by a stock flag.");
+                }
+            }
+        }
+
+        private static void RunInnAssertions()
+        {
+            CityDefinition salinas = cityCatalog.Find("salinas");
+            Require(
+                salinas != null &&
+                innInteractable.CanInteract(null),
+                "Salinas inn terminal is not interactable.");
+
+            for (int i = 0; i < party.ActiveCharacterIds.Count; i++)
+            {
+                PartyMemberSaveData member =
+                    party.FindMember(party.ActiveCharacterIds[i]);
+                party.SetCurrentHealth(member.characterId, 1);
+            }
+
+            string lockedMessage = innInteractable.Interact(null);
+            Require(
+                lockedMessage.Contains(
+                    "once Salinas becomes your ally",
+                    StringComparison.Ordinal) &&
+                !innService.IsFreeRestUnlocked(salinas) &&
+                ActivePartyIsWounded(),
+                "Inn healed the party before the city became allied.");
+
+            progress.UnlockFlag(salinas.AllianceProgressFlag);
+            InnRestResult restResult = innService.TryRest(salinas);
+            Require(
+                restResult.Status == InnRestStatus.Rested &&
+                restResult.RestoredHealth > 0 &&
+                restResult.RestoredMembers ==
+                    party.ActiveCharacterIds.Count &&
+                !ActivePartyIsWounded(),
+                "Allied inn did not restore the full active party.");
+            Require(
+                innService.TryRest(salinas).Status ==
+                    InnRestStatus.AlreadyRested,
+                "Inn did not recognize an already healthy party.");
+
+            var capturedProgress = new GameSaveData();
+            progress.CaptureSave(capturedProgress);
+            capturedProgress.EnsureDefaults();
+            progress.RestoreSave(new GameSaveData());
+            Require(
+                !innService.IsFreeRestUnlocked(salinas),
+                "Fresh progress incorrectly retained city alliance.");
+            progress.RestoreSave(capturedProgress);
+            Require(
+                innService.IsFreeRestUnlocked(salinas),
+                "City alliance did not survive save restoration.");
+        }
+
+        private static bool ActivePartyIsWounded()
+        {
+            for (int i = 0; i < party.ActiveCharacterIds.Count; i++)
+            {
+                PartyMemberSaveData member =
+                    party.FindMember(party.ActiveCharacterIds[i]);
+                if (member != null &&
+                    member.currentHealth <
+                        party.GetMaximumHealth(member))
+                {
+                    return true;
+                }
+            }
+            return false;
         }
 
         private static void ValidateResponsiveLayout()
