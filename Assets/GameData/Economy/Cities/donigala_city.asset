@@ -19,5 +19,6 @@ MonoBehaviour:
     entryKey: city.donigala.name
     englishFallback: "Donig\xE0la"
     italianFallback: "Donig\xE0la"
-  allianceProgressFlag: city.donigala.allied
+  allianceProgressFlag: GF03_DONIGALA_ALLIED
+  innRestPrice: 80
   shop: {fileID: 11400000, guid: 8edf304fe3bdda06480752fe03875cd9, type: 2}

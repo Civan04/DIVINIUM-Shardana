@@ -4,6 +4,53 @@ using UnityEngine;
 
 namespace DiviniumShardana.SaveSystem
 {
+    public static class GameProgressFlags
+    {
+        public const string SalinasAllied = "GF02_SALINAS_ALLIED";
+        public const string DonigalaAllied = "GF03_DONIGALA_ALLIED";
+        public const string FastTravelUnlocked =
+            "GF03_FAST_TRAVEL_UNLOCKED";
+        public const string MaimoniAllied = "GF04_MAIMONI_ALLIED";
+
+        private const string LegacySalinasAllied =
+            "city.salinas.allied";
+        private const string LegacyDonigalaAllied =
+            "city.donigala.allied";
+        private const string LegacyMaimoniAllied =
+            "city.maimoni.allied";
+
+        public static string Canonicalize(string flag)
+        {
+            string trimmed = flag?.Trim();
+            if (string.IsNullOrEmpty(trimmed))
+            {
+                return string.Empty;
+            }
+
+            switch (trimmed.ToLowerInvariant())
+            {
+                case LegacySalinasAllied:
+                case "gf02_salinas_allied":
+                    return SalinasAllied;
+                case LegacyDonigalaAllied:
+                case "gf03_donigala_allied":
+                    return DonigalaAllied;
+                case "gf03_fast_travel_unlocked":
+                    return FastTravelUnlocked;
+                case LegacyMaimoniAllied:
+                case "gf04_maimoni_allied":
+                    return MaimoniAllied;
+                default:
+                    return trimmed;
+            }
+        }
+
+        public static string NormalizeForSave(string flag)
+        {
+            return Canonicalize(flag).ToLowerInvariant();
+        }
+    }
+
     public sealed class GameProgressSaveComponent : MonoBehaviour, IGameSaveParticipant
     {
         [SerializeField] private string locationName = "Prologue";
@@ -47,7 +94,8 @@ namespace DiviniumShardana.SaveSystem
 
         public void UnlockFlag(string flag)
         {
-            string normalizedFlag = flag?.Trim().ToLowerInvariant();
+            string normalizedFlag =
+                GameProgressFlags.NormalizeForSave(flag);
             if (string.IsNullOrEmpty(normalizedFlag))
             {
                 return;
@@ -67,7 +115,10 @@ namespace DiviniumShardana.SaveSystem
 
         public bool HasFlag(string flag)
         {
-            if (string.IsNullOrWhiteSpace(flag) || unlockedFlags == null)
+            string normalizedFlag =
+                GameProgressFlags.NormalizeForSave(flag);
+            if (string.IsNullOrEmpty(normalizedFlag) ||
+                unlockedFlags == null)
             {
                 return false;
             }
@@ -75,9 +126,10 @@ namespace DiviniumShardana.SaveSystem
             for (int i = 0; i < unlockedFlags.Count; i++)
             {
                 if (string.Equals(
-                        unlockedFlags[i],
-                        flag.Trim(),
-                        StringComparison.OrdinalIgnoreCase))
+                        GameProgressFlags.NormalizeForSave(
+                            unlockedFlags[i]),
+                        normalizedFlag,
+                        StringComparison.Ordinal))
                 {
                     return true;
                 }
@@ -93,7 +145,8 @@ namespace DiviniumShardana.SaveSystem
             for (int i = unlockedFlags.Count - 1; i >= 0; i--)
             {
                 string flag =
-                    unlockedFlags[i]?.Trim().ToLowerInvariant();
+                    GameProgressFlags.NormalizeForSave(
+                        unlockedFlags[i]);
                 if (string.IsNullOrEmpty(flag) || !unique.Add(flag))
                 {
                     unlockedFlags.RemoveAt(i);

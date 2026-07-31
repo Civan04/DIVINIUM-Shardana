@@ -179,3 +179,17 @@ MonoBehaviour:
       value: 
       amount: 1
       questState: 1
+    - eventId: prototype.dialogue_trial.accept
+      execution: 1
+      type: 4
+      key: prototype_dialogue_trial
+      value:
+      amount: 1
+      questState: 1
+    - eventId: prototype.dialogue_trial.track
+      execution: 1
+      type: 5
+      key: prototype_dialogue_trial
+      value:
+      amount: 1
+      questState: 1

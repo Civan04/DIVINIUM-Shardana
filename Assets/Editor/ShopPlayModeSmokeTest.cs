@@ -184,7 +184,8 @@ namespace DiviniumShardana.Editor
                     party != null &&
                     party.ActiveCharacterIds.Count > 0 &&
                     innService.Party == party &&
-                    innService.Progress == progress,
+                    innService.Progress == progress &&
+                    innService.Inventory == inventory,
                     "Gameplay inn services are incomplete.");
                 ValidateCityProgression();
 
@@ -477,9 +478,10 @@ namespace DiviniumShardana.Editor
             party.SetCurrentHealth(member.characterId, 1);
             string innMessage = innInteractable.Interact(null);
             Require(
-                innInteractable.GetPrompt() == "Riposa alla locanda" &&
+                innInteractable.GetPrompt() ==
+                    "Riposa alla locanda - Gratis" &&
                 innMessage.StartsWith(
-                    "Il party ha riposato a Salinas.",
+                    "Il party ha riposato gratuitamente a Salinas.",
                     StringComparison.Ordinal) &&
                 member.currentHealth == party.GetMaximumHealth(member),
                 "Inn did not refresh from Unity Localization in Italian.");
@@ -495,6 +497,15 @@ namespace DiviniumShardana.Editor
                 salinas != null &&
                 donigala != null &&
                 maimoni != null &&
+                salinas.AllianceProgressFlag ==
+                    GameProgressFlags.SalinasAllied &&
+                donigala.AllianceProgressFlag ==
+                    GameProgressFlags.DonigalaAllied &&
+                maimoni.AllianceProgressFlag ==
+                    GameProgressFlags.MaimoniAllied &&
+                salinas.InnRestPrice == 40 &&
+                donigala.InnRestPrice == 80 &&
+                maimoni.InnRestPrice == 120 &&
                 salinas.Shop.Stock.Count == 4 &&
                 donigala.Shop.Stock.Count == 8 &&
                 maimoni.Shop.Stock.Count == 11,
@@ -540,28 +551,59 @@ namespace DiviniumShardana.Editor
                 party.SetCurrentHealth(member.characterId, 1);
             }
 
-            string lockedMessage = innInteractable.Interact(null);
+            progress.RestoreSave(new GameSaveData());
+            inventory.SetBronze(salinas.InnRestPrice - 1);
+            string insufficientMessage =
+                innInteractable.Interact(null);
             Require(
-                lockedMessage.Contains(
-                    "once Salinas becomes your ally",
+                innInteractable.GetPrompt() ==
+                    "Rest at the inn - 40 Bronze" &&
+                insufficientMessage.Contains(
+                    "You need 40 Bronze to rest at Salinas.",
                     StringComparison.Ordinal) &&
                 !innService.IsFreeRestUnlocked(salinas) &&
+                inventory.Bronze == salinas.InnRestPrice - 1 &&
                 ActivePartyIsWounded(),
-                "Inn healed the party before the city became allied.");
+                "Paid inn ignored an insufficient Bronze balance.");
 
-            progress.UnlockFlag(salinas.AllianceProgressFlag);
-            InnRestResult restResult = innService.TryRest(salinas);
+            inventory.SetBronze(salinas.InnRestPrice + 25);
+            InnRestResult paidResult =
+                innService.TryRest(salinas);
             Require(
-                restResult.Status == InnRestStatus.Rested &&
-                restResult.RestoredHealth > 0 &&
-                restResult.RestoredMembers ==
+                paidResult.Status == InnRestStatus.Rested &&
+                !paidResult.WasFree &&
+                paidResult.RequiredPrice == salinas.InnRestPrice &&
+                paidResult.PricePaid == salinas.InnRestPrice &&
+                paidResult.RestoredHealth > 0 &&
+                paidResult.RestoredMembers ==
                     party.ActiveCharacterIds.Count &&
+                inventory.Bronze == 25 &&
                 !ActivePartyIsWounded(),
-                "Allied inn did not restore the full active party.");
+                "Paid inn did not charge once and heal the full party.");
+            int bronzeBeforeHealthyRest = inventory.Bronze;
             Require(
                 innService.TryRest(salinas).Status ==
-                    InnRestStatus.AlreadyRested,
-                "Inn did not recognize an already healthy party.");
+                    InnRestStatus.AlreadyRested &&
+                inventory.Bronze == bronzeBeforeHealthyRest,
+                "Inn charged an already healthy party.");
+
+            for (int i = 0; i < party.ActiveCharacterIds.Count; i++)
+            {
+                PartyMemberSaveData member =
+                    party.FindMember(party.ActiveCharacterIds[i]);
+                party.SetCurrentHealth(member.characterId, 1);
+            }
+            inventory.SetBronze(0);
+            progress.UnlockFlag(GameProgressFlags.SalinasAllied);
+            InnRestResult freeResult = innService.TryRest(salinas);
+            Require(
+                freeResult.Status == InnRestStatus.Rested &&
+                freeResult.WasFree &&
+                freeResult.RequiredPrice == 0 &&
+                freeResult.PricePaid == 0 &&
+                inventory.Bronze == 0 &&
+                !ActivePartyIsWounded(),
+                "Allied inn was not free or did not heal the party.");
 
             var capturedProgress = new GameSaveData();
             progress.CaptureSave(capturedProgress);
@@ -574,6 +616,28 @@ namespace DiviniumShardana.Editor
             Require(
                 innService.IsFreeRestUnlocked(salinas),
                 "City alliance did not survive save restoration.");
+
+            var legacyProgress = new GameSaveData
+            {
+                unlockedFlags =
+                    new System.Collections.Generic.List<string>
+                    {
+                        "city.salinas.allied"
+                    }
+            };
+            progress.RestoreSave(legacyProgress);
+            Require(
+                progress.HasFlag(GameProgressFlags.SalinasAllied) &&
+                innService.IsFreeRestUnlocked(salinas),
+                "Legacy city alliance did not migrate.");
+            var migratedProgress = new GameSaveData();
+            progress.CaptureSave(migratedProgress);
+            Require(
+                migratedProgress.unlockedFlags.Contains(
+                    "gf02_salinas_allied") &&
+                !migratedProgress.unlockedFlags.Contains(
+                    "city.salinas.allied"),
+                "Legacy city alliance was not saved under its canonical flag.");
         }
 
         private static bool ActivePartyIsWounded()

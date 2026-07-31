@@ -27,6 +27,9 @@ namespace DiviniumShardana.Mapping
         [SerializeField] private bool showOnMinimap = true;
         [SerializeField] private bool showOnFullMap = true;
         [SerializeField] private bool fastTravelPoint;
+        [SerializeField] private bool useCustomFastTravelArrival;
+        [SerializeField] private Vector3 fastTravelArrivalPosition;
+        [SerializeField] private float fastTravelArrivalYaw;
 
         public string MarkerId => markerId;
         public LocalizedGameText DisplayName => displayName;
@@ -39,6 +42,14 @@ namespace DiviniumShardana.Mapping
         public bool ShowOnMinimap => showOnMinimap;
         public bool ShowOnFullMap => showOnFullMap;
         public bool FastTravelPoint => fastTravelPoint;
+        public Vector3 FastTravelArrivalPosition =>
+            useCustomFastTravelArrival
+                ? fastTravelArrivalPosition
+                : worldPosition;
+        public float FastTravelArrivalYaw =>
+            useCustomFastTravelArrival
+                ? fastTravelArrivalYaw
+                : 0f;
 
         public void Configure(
             string configuredMarkerId,
@@ -70,6 +81,20 @@ namespace DiviniumShardana.Mapping
             showOnFullMap = configuredShowOnFullMap;
             fastTravelPoint = configuredFastTravelPoint;
             icon = configuredIcon;
+        }
+
+        public void ConfigureFastTravelArrival(
+            bool configuredFastTravelPoint,
+            Vector3 configuredArrivalPosition,
+            float configuredArrivalYaw = 0f)
+        {
+            fastTravelPoint = configuredFastTravelPoint;
+            useCustomFastTravelArrival =
+                configuredFastTravelPoint;
+            fastTravelArrivalPosition =
+                configuredArrivalPosition;
+            fastTravelArrivalYaw =
+                configuredArrivalYaw;
         }
     }
 

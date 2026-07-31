@@ -177,7 +177,8 @@ namespace DiviniumShardana.Editor
                 1,
                 "Salinas",
                 "Salinas",
-                "city.salinas.allied",
+                GameProgressFlags.SalinasAllied,
+                40,
                 salinasShop);
             CityDefinition donigala = CreateOrUpdateCity(
                 CitiesFolder + "/donigala_city.asset",
@@ -185,7 +186,8 @@ namespace DiviniumShardana.Editor
                 2,
                 "Donig\u00e0la",
                 "Donig\u00e0la",
-                "city.donigala.allied",
+                GameProgressFlags.DonigalaAllied,
+                80,
                 donigalaShop);
             CityDefinition maimoni = CreateOrUpdateCity(
                 CitiesFolder + "/maimoni_city.asset",
@@ -193,7 +195,8 @@ namespace DiviniumShardana.Editor
                 3,
                 "Maimoni",
                 "Maimoni",
-                "city.maimoni.allied",
+                GameProgressFlags.MaimoniAllied,
+                120,
                 maimoniShop);
 
             CityCatalog cityCatalog =
@@ -253,6 +256,7 @@ namespace DiviniumShardana.Editor
             string englishName,
             string italianName,
             string allianceFlag,
+            int innRestPrice,
             ShopDefinition shop)
         {
             CityDefinition city =
@@ -268,6 +272,7 @@ namespace DiviniumShardana.Editor
                 englishName,
                 italianName,
                 allianceFlag,
+                innRestPrice,
                 shop);
             EditorUtility.SetDirty(city);
             return city;
@@ -1130,7 +1135,7 @@ namespace DiviniumShardana.Editor
             {
                 innService = inventory.gameObject.AddComponent<InnService>();
             }
-            innService.Configure(party, progress);
+            innService.Configure(party, progress, inventory);
             EditorUtility.SetDirty(innService);
 
             ShopController controller = existingController;
@@ -1310,15 +1315,24 @@ namespace DiviniumShardana.Editor
                     ["prompt.rest"] = Pair(
                         "Rest at the inn",
                         "Riposa alla locanda"),
-                    ["feedback.rested"] = Pair(
-                        "The party rested at {0}. All HP were restored.",
-                        "Il party ha riposato a {0}. Tutti gli HP sono stati ripristinati."),
+                    ["prompt.rest_paid"] = Pair(
+                        "Rest at the inn - {0} Bronze",
+                        "Riposa alla locanda - {0} Bronzo"),
+                    ["prompt.rest_free"] = Pair(
+                        "Rest at the inn - Free",
+                        "Riposa alla locanda - Gratis"),
+                    ["feedback.rested_paid"] = Pair(
+                        "The party rested at {0} for {1} Bronze. All HP were restored.",
+                        "Il party ha riposato a {0} per {1} Bronzo. Tutti gli HP sono stati ripristinati."),
+                    ["feedback.rested_free"] = Pair(
+                        "The party rested at {0} free of charge. All HP were restored.",
+                        "Il party ha riposato gratuitamente a {0}. Tutti gli HP sono stati ripristinati."),
                     ["feedback.already_full"] = Pair(
                         "The party is already at full health.",
                         "Il party ha gia tutti gli HP."),
-                    ["feedback.not_allied"] = Pair(
-                        "Free care will be available once {0} becomes your ally.",
-                        "Le cure gratuite saranno disponibili quando {0} diventera tua alleata."),
+                    ["feedback.insufficient_bronze"] = Pair(
+                        "You need {0} Bronze to rest at {1}.",
+                        "Servono {0} Bronzo per riposare a {1}."),
                     ["feedback.no_party"] = Pair(
                         "There is no active party to heal.",
                         "Non c'e un party attivo da curare."),
@@ -1326,6 +1340,10 @@ namespace DiviniumShardana.Editor
                         "The inn is unavailable.",
                         "La locanda non e disponibile.")
                 });
+            RemoveStringTableEntries(
+                "UI_Inn",
+                "feedback.rested",
+                "feedback.not_allied");
             SetStringTableEntries(
                 "GameData",
                 new Dictionary<string, LocalizedPair>

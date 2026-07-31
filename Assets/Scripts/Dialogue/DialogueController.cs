@@ -4,8 +4,11 @@ using System.Text;
 using DiviniumShardana.Audio;
 using DiviniumShardana.Combat;
 using DiviniumShardana.Gameplay;
+using DiviniumShardana.Party;
+using DiviniumShardana.Quests;
 using DiviniumShardana.SaveSystem;
 using DiviniumShardana.UI;
+using DiviniumShardana.World;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -563,7 +566,12 @@ namespace DiviniumShardana.Dialogue
 
         private void CompleteDialogue()
         {
-            saveState?.MarkCompleted(activeDialogue.ConversationId);
+            string conversationId = activeDialogue.ConversationId;
+            saveState?.MarkCompleted(conversationId);
+            FindFirstObjectByType<QuestLogSaveComponent>(
+                FindObjectsInactive.Include)?.ApplyObjectiveEvent(
+                QuestObjectiveKind.CompleteDialogue,
+                conversationId);
             ReleaseDialogue(true);
         }
 
@@ -621,33 +629,119 @@ namespace DiviniumShardana.Dialogue
                     continue;
                 }
 
-                ExecuteEvent(dialogueEvent);
+                if (!ExecuteEvent(dialogueEvent))
+                {
+                    Debug.LogWarning(
+                        "Dialogue event '" + eventId +
+                        "' could not be applied and remains pending.",
+                        activeDialogue);
+                    continue;
+                }
                 if (dialogueEvent.execution == DialogueEventExecution.OncePerSave)
                 {
                     saveState?.MarkEventExecuted(eventId);
                 }
+                DialogueEventBus.Raise(dialogueEvent);
             }
         }
 
-        private void ExecuteEvent(DialogueEventData dialogueEvent)
+        private bool ExecuteEvent(DialogueEventData dialogueEvent)
         {
             switch (dialogueEvent.type)
             {
+                case DialogueEventType.Signal:
+                    return true;
                 case DialogueEventType.UnlockFlag:
-                    FindFirstObjectByType<GameProgressSaveComponent>(FindObjectsInactive.Include)?.UnlockFlag(dialogueEvent.key);
-                    break;
+                    GameProgressSaveComponent progress =
+                        FindFirstObjectByType<GameProgressSaveComponent>(
+                            FindObjectsInactive.Include);
+                    if (progress == null ||
+                        string.IsNullOrWhiteSpace(dialogueEvent.key))
+                    {
+                        return false;
+                    }
+                    progress.UnlockFlag(dialogueEvent.key);
+                    return progress.HasFlag(dialogueEvent.key);
                 case DialogueEventType.SetVariable:
-                    saveState?.SetVariable(dialogueEvent.key, dialogueEvent.value);
-                    break;
+                    if (saveState == null ||
+                        string.IsNullOrWhiteSpace(dialogueEvent.key))
+                    {
+                        return false;
+                    }
+                    saveState.SetVariable(
+                        dialogueEvent.key,
+                        dialogueEvent.value);
+                    return string.Equals(
+                        saveState.GetVariable(dialogueEvent.key),
+                        dialogueEvent.value ?? string.Empty,
+                        StringComparison.Ordinal);
                 case DialogueEventType.GiveItem:
-                    FindFirstObjectByType<InventorySaveComponent>(FindObjectsInactive.Include)?.AddItem(dialogueEvent.key, Mathf.Max(1, dialogueEvent.amount));
-                    break;
+                    InventorySaveComponent inventory =
+                        FindFirstObjectByType<InventorySaveComponent>(
+                            FindObjectsInactive.Include);
+                    return inventory != null &&
+                        inventory.TryAddItem(
+                            dialogueEvent.key,
+                            Mathf.Max(1, dialogueEvent.amount),
+                            out int acceptedQuantity,
+                            out _) &&
+                        acceptedQuantity > 0;
                 case DialogueEventType.SetQuestState:
-                    FindFirstObjectByType<QuestLogSaveComponent>(FindObjectsInactive.Include)?.SetQuestState(dialogueEvent.key, dialogueEvent.questState);
-                    break;
+                    return FindFirstObjectByType<QuestLogSaveComponent>(
+                        FindObjectsInactive.Include)?.SetQuestState(
+                        dialogueEvent.key,
+                        dialogueEvent.questState) == true;
+                case DialogueEventType.TrackQuest:
+                    return FindFirstObjectByType<QuestLogSaveComponent>(
+                        FindObjectsInactive.Include)?.TrackQuest(
+                        dialogueEvent.key) == true;
+                case DialogueEventType.AddQuestObjectiveProgress:
+                    return FindFirstObjectByType<QuestLogSaveComponent>(
+                        FindObjectsInactive.Include)?.AddObjectiveProgress(
+                        dialogueEvent.key,
+                        dialogueEvent.value,
+                        Mathf.Max(1, dialogueEvent.amount)) == true;
+                case DialogueEventType.RecruitPartyMember:
+                    bool addToActiveParty =
+                        !bool.TryParse(
+                            dialogueEvent.value,
+                            out bool parsedAddToActiveParty) ||
+                        parsedAddToActiveParty;
+                    return FindFirstObjectByType<PartyRosterComponent>(
+                        FindObjectsInactive.Include)?.Recruit(
+                        dialogueEvent.key,
+                        Mathf.Max(1, dialogueEvent.amount),
+                        addToActiveParty) == true;
+                case DialogueEventType.SetPartyMemberAvailability:
+                    return bool.TryParse(
+                            dialogueEvent.value,
+                            out bool available) &&
+                        FindFirstObjectByType<PartyRosterComponent>(
+                            FindObjectsInactive.Include)
+                            ?.SetMemberAvailability(
+                                dialogueEvent.key,
+                                available) == true;
+                case DialogueEventType.BeginStoryDay:
+                    return FindFirstObjectByType<WorldEnvironmentController>(
+                        FindObjectsInactive.Include)?.BeginDay(
+                        dialogueEvent.key) == true;
+                case DialogueEventType.SetWeatherOverride:
+                    return FindFirstObjectByType<WorldEnvironmentController>(
+                        FindObjectsInactive.Include)?.SetWeatherOverride(
+                        dialogueEvent.key) == true;
+                case DialogueEventType.ClearWeatherOverride:
+                    WorldEnvironmentController environment =
+                        FindFirstObjectByType<WorldEnvironmentController>(
+                            FindObjectsInactive.Include);
+                    if (environment == null)
+                    {
+                        return false;
+                    }
+                    environment.ClearWeatherOverride();
+                    return true;
+                default:
+                    return false;
             }
-
-            DialogueEventBus.Raise(dialogueEvent);
         }
 
         private void AppendLog(DialogueSpeakerProfile speaker, LocalizedDialogueText text, bool isChoice)

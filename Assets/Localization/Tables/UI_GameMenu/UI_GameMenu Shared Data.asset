@@ -619,6 +619,30 @@ MonoBehaviour:
     m_Key: party.damage.demonic
     m_Metadata:
       m_Items: []
+  - m_Id: 2243276740988928
+    m_Key: map.fast_travel.travel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2243276761960448
+    m_Key: map.fast_travel.available
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2243276761960449
+    m_Key: map.fast_travel.locked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2243276761960450
+    m_Key: map.fast_travel.not_visited
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2243276761960451
+    m_Key: map.fast_travel.current
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2243276761960452
+    m_Key: map.fast_travel.unavailable
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

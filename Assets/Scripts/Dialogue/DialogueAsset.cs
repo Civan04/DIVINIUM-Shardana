@@ -31,7 +31,14 @@ namespace DiviniumShardana.Dialogue
         UnlockFlag,
         SetVariable,
         GiveItem,
-        SetQuestState
+        SetQuestState,
+        TrackQuest,
+        AddQuestObjectiveProgress,
+        RecruitPartyMember,
+        SetPartyMemberAvailability,
+        BeginStoryDay,
+        SetWeatherOverride,
+        ClearWeatherOverride
     }
 
     [Serializable]
@@ -42,7 +49,7 @@ namespace DiviniumShardana.Dialogue
         public DialogueEventType type;
         public string key;
         public string value;
-        public int amount = 1;
+        [Min(1)] public int amount = 1;
         public QuestSaveState questState = QuestSaveState.Active;
     }
 
@@ -137,6 +144,13 @@ namespace DiviniumShardana.Dialogue
                     error = "Choice node '" + node.nodeId + "' must contain between one and three choices.";
                     return false;
                 }
+                if (!ValidateEvents(
+                        node.events,
+                        "node '" + node.nodeId + "'",
+                        out error))
+                {
+                    return false;
+                }
             }
 
             for (int i = 0; i < nodes.Count; i++)
@@ -157,6 +171,14 @@ namespace DiviniumShardana.Dialogue
                             error = "Choice " + (choiceIndex + 1) + " in node '" + node.nodeId + "' is empty.";
                             return false;
                         }
+                        if (!ValidateEvents(
+                                choice.events,
+                                "choice " + (choiceIndex + 1) +
+                                " in node '" + node.nodeId + "'",
+                                out error))
+                        {
+                            return false;
+                        }
                         string target = choice.nextNodeId;
                         if (!string.IsNullOrEmpty(target) && FindNode(target) == null)
                         {
@@ -164,6 +186,73 @@ namespace DiviniumShardana.Dialogue
                             return false;
                         }
                     }
+                }
+            }
+
+            error = null;
+            return true;
+        }
+
+        private static bool ValidateEvents(
+            IReadOnlyList<DialogueEventData> events,
+            string owner,
+            out string error)
+        {
+            if (events == null)
+            {
+                error = null;
+                return true;
+            }
+
+            for (int i = 0; i < events.Count; i++)
+            {
+                DialogueEventData dialogueEvent = events[i];
+                if (dialogueEvent == null)
+                {
+                    error = "Dialogue event " + (i + 1) +
+                        " on " + owner + " is empty.";
+                    return false;
+                }
+
+                bool requiresKey =
+                    dialogueEvent.type != DialogueEventType.Signal &&
+                    dialogueEvent.type !=
+                        DialogueEventType.ClearWeatherOverride;
+                if (requiresKey &&
+                    string.IsNullOrWhiteSpace(dialogueEvent.key))
+                {
+                    error = "Dialogue event " + (i + 1) +
+                        " on " + owner + " requires a key.";
+                    return false;
+                }
+                if (dialogueEvent.type ==
+                        DialogueEventType.AddQuestObjectiveProgress &&
+                    string.IsNullOrWhiteSpace(dialogueEvent.value))
+                {
+                    error = "Quest objective event " + (i + 1) +
+                        " on " + owner + " requires an objective ID.";
+                    return false;
+                }
+                if (dialogueEvent.type ==
+                        DialogueEventType.SetPartyMemberAvailability &&
+                    !bool.TryParse(dialogueEvent.value, out _))
+                {
+                    error = "Party availability event " + (i + 1) +
+                        " on " + owner +
+                        " requires true or false as its value.";
+                    return false;
+                }
+                if ((dialogueEvent.type == DialogueEventType.GiveItem ||
+                     dialogueEvent.type ==
+                         DialogueEventType.AddQuestObjectiveProgress ||
+                     dialogueEvent.type ==
+                         DialogueEventType.RecruitPartyMember) &&
+                    dialogueEvent.amount < 1)
+                {
+                    error = "Dialogue event " + (i + 1) +
+                        " on " + owner +
+                        " requires an amount of at least one.";
+                    return false;
                 }
             }
 

@@ -88,6 +88,9 @@ namespace DiviniumShardana.UI
         public Slider mapZoomSlider;
         public Text mapZoomLabel;
         public Text mapZoomValueText;
+        public Text mapFastTravelStatusText;
+        public Button mapFastTravelButton;
+        public Text mapFastTravelButtonLabel;
 
         [Header("Missions")]
         public GameMenuQuestSectionView trackedQuestSection = new GameMenuQuestSectionView();
@@ -199,7 +202,10 @@ namespace DiviniumShardana.UI
                 fullMapView.HasCoreReferences &&
                 markerListContent != null &&
                 markerListItemTemplate != null &&
-                mapZoomSlider != null;
+                mapZoomSlider != null &&
+                mapFastTravelStatusText != null &&
+                mapFastTravelButton != null &&
+                mapFastTravelButtonLabel != null;
         }
 
         public bool HasMissionReferences()

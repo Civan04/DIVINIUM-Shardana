@@ -15,12 +15,14 @@ namespace DiviniumShardana.World
         [SerializeField] private LocalizedGameText displayName =
             new LocalizedGameText();
         [SerializeField] private string allianceProgressFlag;
+        [SerializeField, Min(1)] private int innRestPrice = 40;
         [SerializeField] private ShopDefinition shop;
 
         public string CityId => cityId;
         public int ProgressionTier => Mathf.Max(1, progressionTier);
         public LocalizedGameText DisplayName => displayName;
         public string AllianceProgressFlag => allianceProgressFlag;
+        public int InnRestPrice => Mathf.Max(1, innRestPrice);
         public ShopDefinition Shop => shop;
 
         public void Configure(
@@ -29,6 +31,7 @@ namespace DiviniumShardana.World
             string englishName,
             string italianName,
             string configuredAllianceProgressFlag,
+            int configuredInnRestPrice,
             ShopDefinition configuredShop)
         {
             cityId = NormalizeId(configuredId);
@@ -37,8 +40,9 @@ namespace DiviniumShardana.World
                 "city." + cityId + ".name",
                 englishName,
                 italianName);
-            allianceProgressFlag =
-                NormalizeId(configuredAllianceProgressFlag);
+            allianceProgressFlag = GameProgressFlags.Canonicalize(
+                configuredAllianceProgressFlag);
+            innRestPrice = Mathf.Max(1, configuredInnRestPrice);
             shop = configuredShop;
         }
 
@@ -66,6 +70,11 @@ namespace DiviniumShardana.World
                 error = "City alliance progress flag is empty.";
                 return false;
             }
+            if (innRestPrice < 1)
+            {
+                error = "City inn rest price must be at least one.";
+                return false;
+            }
             if (shop == null)
             {
                 error = "City shop is missing.";
@@ -85,7 +94,9 @@ namespace DiviniumShardana.World
         {
             cityId = NormalizeId(cityId);
             progressionTier = Mathf.Max(1, progressionTier);
-            allianceProgressFlag = NormalizeId(allianceProgressFlag);
+            allianceProgressFlag = GameProgressFlags.Canonicalize(
+                allianceProgressFlag);
+            innRestPrice = Mathf.Max(1, innRestPrice);
         }
 
         private static string NormalizeId(string value)

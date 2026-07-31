@@ -95,17 +95,17 @@ namespace DiviniumShardana.SaveSystem
             return quest;
         }
 
-        public void SetQuestState(string questId, QuestSaveState state)
+        public bool SetQuestState(string questId, QuestSaveState state)
         {
             if (string.IsNullOrEmpty(questId))
             {
-                return;
+                return false;
             }
 
             QuestSaveData quest = GetOrCreateQuest(questId);
             if (quest == null)
             {
-                return;
+                return false;
             }
 
             quest.state = state;
@@ -138,6 +138,7 @@ namespace DiviniumShardana.SaveSystem
                 }
             }
             Changed?.Invoke();
+            return true;
         }
 
         public bool TrackQuest(string questId)

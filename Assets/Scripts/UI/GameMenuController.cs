@@ -36,6 +36,7 @@ namespace DiviniumShardana.UI
         [Header("Gameplay References")]
         [SerializeField] private PlayerInputReader inputReader;
         [SerializeField] private MapSystemController mapSystem;
+        [SerializeField] private FastTravelService fastTravel;
         [SerializeField] private QuestLogSaveComponent questLog;
         [SerializeField] private InventorySaveComponent inventory;
         [SerializeField] private PartyRosterComponent party;
@@ -98,6 +99,24 @@ namespace DiviniumShardana.UI
             return true;
         }
 
+        public void ConfigureFastTravelService(
+            FastTravelService configuredFastTravel)
+        {
+            if (isActiveAndEnabled && fastTravel != null)
+            {
+                fastTravel.DestinationsChanged -=
+                    HandleFastTravelDestinationsChanged;
+            }
+
+            fastTravel = configuredFastTravel;
+
+            if (isActiveAndEnabled && fastTravel != null)
+            {
+                fastTravel.DestinationsChanged +=
+                    HandleFastTravelDestinationsChanged;
+            }
+        }
+
         private void Awake()
         {
             if (instance != null && instance != this)
@@ -111,6 +130,7 @@ namespace DiviniumShardana.UI
             activeView = sceneView != null ? sceneView : GetComponentInChildren<GameMenuView>(true);
             inputReader ??= FindFirstObjectByType<PlayerInputReader>(FindObjectsInactive.Include);
             mapSystem ??= FindFirstObjectByType<MapSystemController>(FindObjectsInactive.Include);
+            fastTravel ??= FindFirstObjectByType<FastTravelService>(FindObjectsInactive.Include);
             questLog ??= FindFirstObjectByType<QuestLogSaveComponent>(FindObjectsInactive.Include);
             inventory ??= FindFirstObjectByType<InventorySaveComponent>(FindObjectsInactive.Include);
             party ??= FindFirstObjectByType<PartyRosterComponent>(FindObjectsInactive.Include);
@@ -159,6 +179,11 @@ namespace DiviniumShardana.UI
             {
                 mapSystem.ExplorationChanged += HandleExplorationChanged;
             }
+            if (fastTravel != null)
+            {
+                fastTravel.DestinationsChanged +=
+                    HandleFastTravelDestinationsChanged;
+            }
             if (questLog != null)
             {
                 questLog.Changed += HandleQuestLogChanged;
@@ -179,6 +204,11 @@ namespace DiviniumShardana.UI
             if (mapSystem != null)
             {
                 mapSystem.ExplorationChanged -= HandleExplorationChanged;
+            }
+            if (fastTravel != null)
+            {
+                fastTravel.DestinationsChanged -=
+                    HandleFastTravelDestinationsChanged;
             }
             if (questLog != null)
             {
@@ -257,6 +287,7 @@ namespace DiviniumShardana.UI
             ShowMapPanel();
             mapSystem?.ResetFullMapView();
             mapSystem?.SetFullMapMode(true);
+            fastTravel?.RefreshVisitedDestinations();
             activeView.mapZoomSlider.SetValueWithoutNotify(0f);
             RefreshMapContent(true);
             Select(activeView.mapTabButton);
@@ -386,6 +417,10 @@ namespace DiviniumShardana.UI
             SetTabAvailability(activeView.partyTabButton, activeView.partyTabLabel, partyAvailable);
             activeView.mapZoomSlider.onValueChanged.AddListener(HandleMapZoomChanged);
             EnsureSelectableFeedback(activeView.mapZoomSlider);
+            BindButton(
+                activeView.mapFastTravelButton,
+                HandleFastTravelRequested,
+                false);
             activeView.fullMapView.MarkerSelected += HandleMarkerSelected;
             activeView.markerListItemTemplate.gameObject.SetActive(false);
 
@@ -555,6 +590,7 @@ namespace DiviniumShardana.UI
                 SetText(activeView.selectedMarkerCategoryText, Localize("map.area", "Area", "Area"));
                 SetText(activeView.selectedMarkerNameText, ResolveAreaName(mapSystem.AreaDefinition));
                 SetText(activeView.selectedMarkerDescriptionText, mapSystem.AreaDefinition.Description?.Resolve());
+                RefreshFastTravelControls();
                 return;
             }
 
@@ -563,6 +599,38 @@ namespace DiviniumShardana.UI
                 activeView.selectedMarkerNameText,
                 selectedMarker.DisplayName?.Resolve() ?? selectedMarker.MarkerId);
             SetText(activeView.selectedMarkerDescriptionText, selectedMarker.Description?.Resolve());
+            RefreshFastTravelControls();
+        }
+
+        private void RefreshFastTravelControls()
+        {
+            if (activeView?.mapFastTravelButton == null ||
+                activeView.mapFastTravelStatusText == null)
+            {
+                return;
+            }
+
+            bool isFastTravelPoint =
+                selectedMarker != null &&
+                selectedMarker.FastTravelPoint;
+            activeView.mapFastTravelButton.gameObject.SetActive(
+                isFastTravelPoint);
+            activeView.mapFastTravelStatusText.gameObject.SetActive(
+                isFastTravelPoint);
+            if (!isFastTravelPoint)
+            {
+                return;
+            }
+
+            FastTravelAvailability availability =
+                fastTravel != null
+                    ? fastTravel.GetAvailability(selectedMarker)
+                    : FastTravelAvailability.Unavailable;
+            activeView.mapFastTravelButton.interactable =
+                availability == FastTravelAvailability.Available;
+            SetText(
+                activeView.mapFastTravelStatusText,
+                LocalizeFastTravelAvailability(availability));
         }
 
         private void UpdateMarkerListSelection()
@@ -2558,6 +2626,21 @@ namespace DiviniumShardana.UI
             RefreshZoomText(value);
         }
 
+        private void HandleFastTravelRequested()
+        {
+            if (fastTravel == null ||
+                selectedMarker == null ||
+                !fastTravel.TryFastTravel(selectedMarker))
+            {
+                UIAudioService.Play(UISound.Error);
+                RefreshFastTravelControls();
+                return;
+            }
+
+            UIAudioService.Play(UISound.Submit);
+            CloseGameMenu(false);
+        }
+
         private void RefreshZoomText(float value)
         {
             SetText(activeView.mapZoomValueText, Mathf.RoundToInt(Mathf.Lerp(100f, 200f, value)) + "%");
@@ -2616,6 +2699,12 @@ namespace DiviniumShardana.UI
                 activeView.knownLocationsTitleText,
                 Localize("map.known_locations", "Known locations", "Luoghi conosciuti"));
             SetText(activeView.mapZoomLabel, Localize("map.zoom", "Zoom", "Zoom"));
+            SetText(
+                activeView.mapFastTravelButtonLabel,
+                Localize(
+                    "map.fast_travel.travel",
+                    "Travel",
+                    "Viaggia"));
             if (activeView.HasMissionReferences())
             {
                 SetText(
@@ -2744,6 +2833,39 @@ namespace DiviniumShardana.UI
             }
         }
 
+        private string LocalizeFastTravelAvailability(
+            FastTravelAvailability availability)
+        {
+            switch (availability)
+            {
+                case FastTravelAvailability.Available:
+                    return Localize(
+                        "map.fast_travel.available",
+                        "Fast travel is available.",
+                        "Il viaggio rapido \u00e8 disponibile.");
+                case FastTravelAvailability.Locked:
+                    return Localize(
+                        "map.fast_travel.locked",
+                        "Fast travel unlocks after Donig\u00e0la.",
+                        "Il viaggio rapido si sblocca dopo Donig\u00e0la.");
+                case FastTravelAvailability.NotVisited:
+                    return Localize(
+                        "map.fast_travel.not_visited",
+                        "Reach this destination on foot first.",
+                        "Raggiungi prima questa destinazione a piedi.");
+                case FastTravelAvailability.CurrentDestination:
+                    return Localize(
+                        "map.fast_travel.current",
+                        "You are already at this destination.",
+                        "Sei gi\u00e0 in questa destinazione.");
+                default:
+                    return Localize(
+                        "map.fast_travel.unavailable",
+                        "Fast travel is currently unavailable.",
+                        "Il viaggio rapido non \u00e8 disponibile.");
+            }
+        }
+
         private string ResolveAreaName(MapAreaDefinition area)
         {
             string localizedName = area?.DisplayName?.Resolve();
@@ -2791,6 +2913,16 @@ namespace DiviniumShardana.UI
                 activeView.mapPanel.gameObject.activeSelf)
             {
                 RefreshMapContent(false);
+            }
+        }
+
+        private void HandleFastTravelDestinationsChanged()
+        {
+            if (isOpen &&
+                activeView?.mapPanel != null &&
+                activeView.mapPanel.gameObject.activeSelf)
+            {
+                RefreshFastTravelControls();
             }
         }
 

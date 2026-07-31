@@ -39,6 +39,22 @@ namespace DiviniumShardana.World
 
         public string GetPrompt()
         {
+            InnService resolvedService = ResolveService();
+            if (city != null && resolvedService != null)
+            {
+                if (resolvedService.IsFreeRestUnlocked(city))
+                {
+                    return Localize(
+                        "prompt.rest_free",
+                        "Rest at the inn - Free",
+                        "Riposa alla locanda - Gratis");
+                }
+                return Localize(
+                    "prompt.rest_paid",
+                    "Rest at the inn - {0} Bronze",
+                    "Riposa alla locanda - {0} Bronzo",
+                    city.InnRestPrice);
+            }
             return Localize(
                 "prompt.rest",
                 "Rest at the inn",
@@ -60,21 +76,31 @@ namespace DiviniumShardana.World
             switch (result.Status)
             {
                 case InnRestStatus.Rested:
+                    if (result.PricePaid > 0)
+                    {
+                        return Localize(
+                            "feedback.rested_paid",
+                            "The party rested at {0} for {1} Bronze. All HP were restored.",
+                            "Il party ha riposato a {0} per {1} Bronzo. Tutti gli HP sono stati ripristinati.",
+                            cityName,
+                            result.PricePaid);
+                    }
                     return Localize(
-                        "feedback.rested",
-                        "The party rested at {0}. All HP were restored.",
-                        "Il party ha riposato a {0}. Tutti gli HP sono stati ripristinati.",
+                        "feedback.rested_free",
+                        "The party rested at {0} free of charge. All HP were restored.",
+                        "Il party ha riposato gratuitamente a {0}. Tutti gli HP sono stati ripristinati.",
                         cityName);
                 case InnRestStatus.AlreadyRested:
                     return Localize(
                         "feedback.already_full",
                         "The party is already at full health.",
                         "Il party ha gia tutti gli HP.");
-                case InnRestStatus.CityNotAllied:
+                case InnRestStatus.InsufficientBronze:
                     return Localize(
-                        "feedback.not_allied",
-                        "Free care will be available once {0} becomes your ally.",
-                        "Le cure gratuite saranno disponibili quando {0} diventera tua alleata.",
+                        "feedback.insufficient_bronze",
+                        "You need {0} Bronze to rest at {1}.",
+                        "Servono {0} Bronzo per riposare a {1}.",
+                        result.RequiredPrice,
                         cityName);
                 case InnRestStatus.PartyUnavailable:
                     return Localize(

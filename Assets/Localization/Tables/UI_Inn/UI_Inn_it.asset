@@ -22,16 +22,8 @@ MonoBehaviour:
     m_Localized: Riposa alla locanda
     m_Metadata:
       m_Items: []
-  - m_Id: 562532352
-    m_Localized: Il party ha riposato a {0}. Tutti gli HP sono stati ripristinati.
-    m_Metadata:
-      m_Items: []
   - m_Id: 566726656
     m_Localized: Il party ha gia tutti gli HP.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 566726657
-    m_Localized: Le cure gratuite saranno disponibili quando {0} diventera tua alleata.
     m_Metadata:
       m_Items: []
   - m_Id: 566726658
@@ -40,6 +32,28 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 566726659
     m_Localized: La locanda non e disponibile.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 894085922000896
+    m_Localized: Riposa alla locanda - {0} Bronzo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 894085947166720
+    m_Localized: Riposa alla locanda - Gratis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 894085947166721
+    m_Localized: Il party ha riposato a {0} per {1} Bronzo. Tutti gli HP sono stati
+      ripristinati.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 894085947166722
+    m_Localized: Il party ha riposato gratuitamente a {0}. Tutti gli HP sono stati
+      ripristinati.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 894085947166723
+    m_Localized: Servono {0} Bronzo per riposare a {1}.
     m_Metadata:
       m_Items: []
   references:

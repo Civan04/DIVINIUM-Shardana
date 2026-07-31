@@ -52,7 +52,10 @@ MonoBehaviour:
     visibleBeforeDiscovered: 1
     showOnMinimap: 1
     showOnFullMap: 1
-    fastTravelPoint: 0
+    fastTravelPoint: 1
+    useCustomFastTravelArrival: 1
+    fastTravelArrivalPosition: {x: 0, y: 0, z: 1}
+    fastTravelArrivalYaw: 0
   - markerId: shard_console
     displayName:
       tableName: UI_GameMenu
@@ -71,7 +74,10 @@ MonoBehaviour:
     visibleBeforeDiscovered: 1
     showOnMinimap: 1
     showOnFullMap: 1
-    fastTravelPoint: 0
+    fastTravelPoint: 1
+    useCustomFastTravelArrival: 1
+    fastTravelArrivalPosition: {x: -4.2, y: 0, z: 6}
+    fastTravelArrivalYaw: 270
   - markerId: weather_terminal
     displayName:
       tableName: UI_GameMenu
@@ -91,4 +97,7 @@ MonoBehaviour:
     visibleBeforeDiscovered: 1
     showOnMinimap: 1
     showOnFullMap: 1
-    fastTravelPoint: 0
+    fastTravelPoint: 1
+    useCustomFastTravelArrival: 1
+    fastTravelArrivalPosition: {x: 4.2, y: 0, z: 6}
+    fastTravelArrivalYaw: 90

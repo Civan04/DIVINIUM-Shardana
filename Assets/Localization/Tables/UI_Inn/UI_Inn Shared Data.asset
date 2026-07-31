@@ -19,16 +19,8 @@ MonoBehaviour:
     m_Key: prompt.rest
     m_Metadata:
       m_Items: []
-  - m_Id: 562532352
-    m_Key: feedback.rested
-    m_Metadata:
-      m_Items: []
   - m_Id: 566726656
     m_Key: feedback.already_full
-    m_Metadata:
-      m_Items: []
-  - m_Id: 566726657
-    m_Key: feedback.not_allied
     m_Metadata:
       m_Items: []
   - m_Id: 566726658
@@ -37,6 +29,26 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 566726659
     m_Key: feedback.unavailable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 894085922000896
+    m_Key: prompt.rest_paid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 894085947166720
+    m_Key: prompt.rest_free
+    m_Metadata:
+      m_Items: []
+  - m_Id: 894085947166721
+    m_Key: feedback.rested_paid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 894085947166722
+    m_Key: feedback.rested_free
+    m_Metadata:
+      m_Items: []
+  - m_Id: 894085947166723
+    m_Key: feedback.insufficient_bronze
     m_Metadata:
       m_Items: []
   m_Metadata:
