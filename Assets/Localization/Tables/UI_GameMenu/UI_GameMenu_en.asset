@@ -408,7 +408,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 365629249392693
-    m_Localized: This effect requires the future persistent status system.
+    m_Localized: This effect cannot be used while exploring.
     m_Metadata:
       m_Items: []
   - m_Id: 365629249392694
@@ -645,6 +645,42 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 2243276761960452
     m_Localized: Fast travel is currently unavailable.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2431179521757184
+    m_Localized: The selected member has no removable common status.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2431179580477440
+    m_Localized: KO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2431179580477441
+    m_Localized: Conditions
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3163012769222656
+    m_Localized: Memory Stone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3163012773416960
+    m_Localized: A weathered inscription found along the prototype route.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3163012773416961
+    m_Localized: Route Rest Site
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3163012773416962
+    m_Localized: A safe place where the active Party can recover.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3163012773416963
+    m_Localized: Maintenance Shortcut
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3163012773416964
+    m_Localized: A gate that permanently opens a shorter passage.
     m_Metadata:
       m_Items: []
   references:

@@ -7,7 +7,7 @@ namespace DiviniumShardana.SaveSystem
     [Serializable]
     public sealed class GameSaveData
     {
-        public const int CurrentSchemaVersion = 4;
+        public const int CurrentSchemaVersion = 6;
 
         public int schemaVersion = CurrentSchemaVersion;
         public int slotIndex;
@@ -19,6 +19,7 @@ namespace DiviniumShardana.SaveSystem
         public int progressPercent;
         public double playtimeSeconds;
         public PlayerSaveData player = new PlayerSaveData();
+        public CheckpointSaveData checkpoint = new CheckpointSaveData();
         public PartySaveData party = new PartySaveData();
         public List<QuestSaveData> quests = new List<QuestSaveData>();
         public string trackedQuestId;
@@ -58,6 +59,11 @@ namespace DiviniumShardana.SaveSystem
                 party = new PartySaveData();
             }
 
+            if (checkpoint == null)
+            {
+                checkpoint = new CheckpointSaveData();
+            }
+
             if (quests == null)
             {
                 quests = new List<QuestSaveData>();
@@ -92,6 +98,18 @@ namespace DiviniumShardana.SaveSystem
                 MigrateLegacyPlayerToParty();
             }
 
+            if (loadedSchemaVersion < 5 &&
+                !string.IsNullOrWhiteSpace(player.checkpointId) &&
+                string.IsNullOrWhiteSpace(checkpoint.checkpointId))
+            {
+                checkpoint.checkpointId = player.checkpointId;
+            }
+
+            checkpoint.EnsureDefaults();
+            if (checkpoint.IsValid)
+            {
+                player.checkpointId = checkpoint.checkpointId;
+            }
             party.EnsureDefaults();
             trackedQuestId ??= string.Empty;
             schemaVersion = CurrentSchemaVersion;
@@ -170,6 +188,38 @@ namespace DiviniumShardana.SaveSystem
                 member.currentHealth = Mathf.Max(0, member.currentHealth);
                 member.activeSlotIndex = Mathf.Clamp(member.activeSlotIndex, -1, 3);
                 member.equippedTalismanId ??= string.Empty;
+                member.statuses ??= new List<PartyStatusSaveData>();
+                var knownStatuses =
+                    new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                for (int statusIndex = member.statuses.Count - 1;
+                     statusIndex >= 0;
+                     statusIndex--)
+                {
+                    PartyStatusSaveData status =
+                        member.statuses[statusIndex];
+                    if (status == null ||
+                        string.IsNullOrWhiteSpace(status.statusId))
+                    {
+                        member.statuses.RemoveAt(statusIndex);
+                        continue;
+                    }
+
+                    status.statusId =
+                        status.statusId.Trim().ToLowerInvariant();
+                    if (!knownStatuses.Add(status.statusId))
+                    {
+                        member.statuses.RemoveAt(statusIndex);
+                        continue;
+                    }
+                    if (Mathf.Approximately(status.strength, 0f))
+                    {
+                        status.strength = 1f;
+                    }
+                    status.remainingRounds =
+                        status.remainingRounds == 0
+                            ? 1
+                            : Mathf.Max(-1, status.remainingRounds);
+                }
             }
 
             var activeIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -209,6 +259,16 @@ namespace DiviniumShardana.SaveSystem
         public bool isAvailable = true;
         public int activeSlotIndex = -1;
         public string equippedTalismanId;
+        public List<PartyStatusSaveData> statuses =
+            new List<PartyStatusSaveData>();
+    }
+
+    [Serializable]
+    public sealed class PartyStatusSaveData
+    {
+        public string statusId;
+        public float strength = 1f;
+        public int remainingRounds = 1;
     }
 
     [Serializable]
@@ -240,6 +300,40 @@ namespace DiviniumShardana.SaveSystem
         public SerializableVector3 position;
         public float rotationY;
         public string checkpointId;
+    }
+
+    [Serializable]
+    public sealed class CheckpointSaveData
+    {
+        public bool valid;
+        public string checkpointId;
+        public string sceneName;
+        public SerializableVector3 position;
+        public float rotationY;
+        public string displayNameTable;
+        public string displayNameKey;
+        public string displayNameEnglish;
+        public string displayNameItalian;
+        public long activatedAtUtcTicks;
+
+        public bool IsValid =>
+            valid &&
+            !string.IsNullOrWhiteSpace(checkpointId) &&
+            !string.IsNullOrWhiteSpace(sceneName);
+
+        public void EnsureDefaults()
+        {
+            checkpointId ??= string.Empty;
+            sceneName ??= string.Empty;
+            displayNameTable ??= string.Empty;
+            displayNameKey ??= string.Empty;
+            displayNameEnglish ??= string.Empty;
+            displayNameItalian ??= string.Empty;
+            if (!IsValid)
+            {
+                valid = false;
+            }
+        }
     }
 
     [Serializable]

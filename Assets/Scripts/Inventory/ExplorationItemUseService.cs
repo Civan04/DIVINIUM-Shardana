@@ -1,4 +1,5 @@
 using System;
+using DiviniumShardana.Combat;
 using DiviniumShardana.Party;
 using DiviniumShardana.SaveSystem;
 using UnityEngine;
@@ -13,6 +14,7 @@ namespace DiviniumShardana.Inventory
         InvalidTarget,
         TargetAtFullHealth,
         TargetDefeated,
+        NoRemovableStatus,
         MaximumLevel,
         RestrictedTarget,
         UnsupportedEffect
@@ -135,6 +137,14 @@ namespace DiviniumShardana.Inventory
                         ? ExplorationItemUseResult.MaximumLevel
                         : ExplorationItemUseResult.Success;
 
+                case ConsumableEffectKind.RemoveOneCommonStatus:
+                case ConsumableEffectKind.RemoveAllCommonStatuses:
+                    return party.CountPersistentStatuses(
+                            member.characterId,
+                            StatusDispelGroup.Common) > 0
+                        ? ExplorationItemUseResult.Success
+                        : ExplorationItemUseResult.NoRemovableStatus;
+
                 default:
                     return ExplorationItemUseResult.UnsupportedEffect;
             }
@@ -181,6 +191,18 @@ namespace DiviniumShardana.Inventory
                     return party.TryGainLevels(
                         member.characterId,
                         Mathf.Max(1, Mathf.RoundToInt(item.EffectValue)));
+
+                case ConsumableEffectKind.RemoveOneCommonStatus:
+                    return party.RemovePersistentStatuses(
+                            member.characterId,
+                            StatusDispelGroup.Common,
+                            false) > 0;
+
+                case ConsumableEffectKind.RemoveAllCommonStatuses:
+                    return party.RemovePersistentStatuses(
+                            member.characterId,
+                            StatusDispelGroup.Common,
+                            true) > 0;
 
                 default:
                     return false;

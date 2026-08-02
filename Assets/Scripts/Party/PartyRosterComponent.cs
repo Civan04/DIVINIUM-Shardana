@@ -13,12 +13,15 @@ namespace DiviniumShardana.Party
         [SerializeField] private CharacterCatalog characterCatalog;
         [SerializeField] private ItemCatalog itemCatalog;
         [SerializeField] private CombatBalanceProfile balanceProfile;
+        [SerializeField] private CombatContentCatalog combatContentCatalog;
         [SerializeField] private List<string> startingParty = new List<string> { "kaelo", "jonah" };
         [SerializeField] private List<PartyMemberSaveData> members = new List<PartyMemberSaveData>();
         [SerializeField] private List<string> activeCharacterIds = new List<string>();
 
         public CharacterCatalog CharacterCatalog => characterCatalog;
         public ItemCatalog ItemCatalog => itemCatalog;
+        public CombatContentCatalog CombatContentCatalog =>
+            combatContentCatalog;
         public IReadOnlyList<PartyMemberSaveData> Members => members;
         public IReadOnlyList<string> ActiveCharacterIds => activeCharacterIds;
         public int MaximumLevel => balanceProfile != null ? balanceProfile.MaximumLevel : 30;
@@ -28,6 +31,17 @@ namespace DiviniumShardana.Party
 
         private void Awake()
         {
+            if (combatContentCatalog == null)
+            {
+                CombatController combatController =
+                    FindFirstObjectByType<CombatController>(
+                        FindObjectsInactive.Include);
+                combatContentCatalog =
+                    combatController != null
+                        ? combatController.ContentCatalog
+                        : null;
+            }
+
             if (members == null || members.Count == 0)
             {
                 InitializeStartingParty();
@@ -50,6 +64,20 @@ namespace DiviniumShardana.Party
             startingParty = configuredStartingParty != null
                 ? new List<string>(configuredStartingParty)
                 : new List<string>();
+        }
+
+        public void ConfigureCombatContentCatalog(
+            CombatContentCatalog configuredCombatContentCatalog)
+        {
+            combatContentCatalog = configuredCombatContentCatalog;
+            if (members == null)
+            {
+                return;
+            }
+            for (int i = 0; i < members.Count; i++)
+            {
+                NormalizePersistentStatuses(members[i]);
+            }
         }
 
         public void CaptureSave(GameSaveData saveData)
@@ -114,6 +142,132 @@ namespace DiviniumShardana.Party
             return itemCatalog != null
                 ? itemCatalog.Find<TalismanDefinition>(talismanId)
                 : null;
+        }
+
+        public StatusDefinition FindStatusDefinition(string statusId)
+        {
+            return combatContentCatalog != null
+                ? combatContentCatalog.FindStatus(statusId)
+                : null;
+        }
+
+        public IReadOnlyList<PartyStatusSaveData> GetPersistentStatuses(
+            string characterId)
+        {
+            PartyMemberSaveData member = FindMember(characterId);
+            return member?.statuses != null
+                ? member.statuses
+                : Array.Empty<PartyStatusSaveData>();
+        }
+
+        public int CountPersistentStatuses(
+            string characterId,
+            StatusDispelGroup group)
+        {
+            PartyMemberSaveData member = FindMember(characterId);
+            if (member?.statuses == null)
+            {
+                return 0;
+            }
+
+            int count = 0;
+            for (int i = 0; i < member.statuses.Count; i++)
+            {
+                StatusDefinition definition =
+                    FindStatusDefinition(member.statuses[i]?.statusId);
+                if (definition != null &&
+                    definition.DispelGroup == group)
+                {
+                    count++;
+                }
+            }
+            return count;
+        }
+
+        public bool ReplacePersistentStatuses(
+            string characterId,
+            IReadOnlyList<PartyStatusSaveData> statuses)
+        {
+            PartyMemberSaveData member = FindMember(characterId);
+            if (member == null)
+            {
+                return false;
+            }
+
+            member.statuses = CloneStatuses(statuses);
+            NormalizePersistentStatuses(member);
+            Changed?.Invoke();
+            return true;
+        }
+
+        public int RemovePersistentStatuses(
+            string characterId,
+            StatusDispelGroup group,
+            bool removeAll)
+        {
+            PartyMemberSaveData member = FindMember(characterId);
+            if (member?.statuses == null)
+            {
+                return 0;
+            }
+
+            int removed = 0;
+            for (int i = member.statuses.Count - 1; i >= 0; i--)
+            {
+                StatusDefinition definition =
+                    FindStatusDefinition(member.statuses[i]?.statusId);
+                if (definition == null ||
+                    definition.DispelGroup != group)
+                {
+                    continue;
+                }
+
+                member.statuses.RemoveAt(i);
+                removed++;
+                if (!removeAll)
+                {
+                    break;
+                }
+            }
+
+            if (removed > 0)
+            {
+                Changed?.Invoke();
+            }
+            return removed;
+        }
+
+        public int ClearPersistentStatuses(string characterId)
+        {
+            PartyMemberSaveData member = FindMember(characterId);
+            int removed = member?.statuses?.Count ?? 0;
+            if (removed <= 0)
+            {
+                return 0;
+            }
+
+            member.statuses.Clear();
+            Changed?.Invoke();
+            return removed;
+        }
+
+        public bool ApplyCombatState(
+            string characterId,
+            int health,
+            IReadOnlyList<PartyStatusSaveData> statuses)
+        {
+            PartyMemberSaveData member = FindMember(characterId);
+            if (member == null)
+            {
+                return false;
+            }
+
+            member.currentHealth =
+                Mathf.Clamp(health, 0, GetMaximumHealth(member));
+            member.statuses = CloneStatuses(statuses);
+            NormalizePersistentStatuses(member);
+            Changed?.Invoke();
+            return true;
         }
 
         public bool Recruit(string characterId, int requestedLevel = 1, bool addToActiveParty = true)
@@ -511,6 +665,7 @@ namespace DiviniumShardana.Party
                     member.equippedTalismanId = string.Empty;
                 }
                 member.currentHealth = Mathf.Clamp(member.currentHealth, 0, GetMaximumHealth(member));
+                NormalizePersistentStatuses(member);
             }
 
             var activeIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -561,10 +716,79 @@ namespace DiviniumShardana.Party
                     currentHealth = member.currentHealth,
                     isAvailable = member.isAvailable,
                     activeSlotIndex = member.activeSlotIndex,
-                    equippedTalismanId = member.equippedTalismanId
+                    equippedTalismanId = member.equippedTalismanId,
+                    statuses = CloneStatuses(member.statuses)
                 });
             }
             return clone;
+        }
+
+        private static List<PartyStatusSaveData> CloneStatuses(
+            IReadOnlyList<PartyStatusSaveData> source)
+        {
+            var clone = new List<PartyStatusSaveData>();
+            if (source == null)
+            {
+                return clone;
+            }
+
+            for (int i = 0; i < source.Count; i++)
+            {
+                PartyStatusSaveData status = source[i];
+                if (status == null)
+                {
+                    continue;
+                }
+                clone.Add(new PartyStatusSaveData
+                {
+                    statusId = status.statusId,
+                    strength = status.strength,
+                    remainingRounds = status.remainingRounds
+                });
+            }
+            return clone;
+        }
+
+        private void NormalizePersistentStatuses(
+            PartyMemberSaveData member)
+        {
+            if (member == null)
+            {
+                return;
+            }
+
+            member.statuses ??= new List<PartyStatusSaveData>();
+            var knownStatuses =
+                new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            for (int i = 0; i < member.statuses.Count; i++)
+            {
+                PartyStatusSaveData status = member.statuses[i];
+                string statusId =
+                    status?.statusId?.Trim().ToLowerInvariant();
+                StatusDefinition definition =
+                    FindStatusDefinition(statusId);
+                if (status == null ||
+                    string.IsNullOrEmpty(statusId) ||
+                    !knownStatuses.Add(statusId) ||
+                    (combatContentCatalog != null &&
+                     (definition == null ||
+                      definition.Persistence !=
+                      StatusPersistence.BetweenBattles)))
+                {
+                    member.statuses.RemoveAt(i--);
+                    continue;
+                }
+
+                status.statusId = statusId;
+                if (Mathf.Approximately(status.strength, 0f))
+                {
+                    status.strength = 1f;
+                }
+                status.remainingRounds =
+                    status.remainingRounds == 0
+                        ? 1
+                        : Mathf.Max(-1, status.remainingRounds);
+            }
         }
 
         private static bool ContainsId(List<string> ids, string value)

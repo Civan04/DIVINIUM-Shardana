@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c78f6046250c1535e9256048b1f259ff, type: 3}
+  m_Name: PrototypeRouteOpening
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Story.StorySequenceDefinition
+  sequenceId: prototype_route_opening
+  displayName:
+    tableName: UI_Story
+    entryKey: prototype.sequence.name
+    englishFallback: the sealed memory
+    italianFallback: la memoria sigillata
+  prerequisites:
+    matchMode: 0
+    conditions: []
+  repeatable: 0
+  slideshow: {fileID: 11400000, guid: 22272552d7c2eb04887378e8a5bd21f6, type: 2}
+  unlockFlags:
+  - prototype.story.route_open
+  questEffects: []
+  beginStoryDayId: prototype_day_02
+  setTimeOfDayPhase: 1
+  timeOfDayPhase: 3
+  weatherEffect: 0
+  weatherId: 
+  nextSequenceId: 
+  autoSaveOnComplete: 0
+  destinationSceneName: 
+  destinationArrivalId: 
+  saveBeforeSceneTransition: 1

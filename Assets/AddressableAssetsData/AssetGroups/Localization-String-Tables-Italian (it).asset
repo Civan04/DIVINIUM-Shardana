@@ -21,6 +21,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-it
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2c7cf848885b9f184a059e470f71b268
+    m_Address: UI_GameOver_it
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-it
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 32cf57d04c34a4109bfb048f8daf473a
     m_Address: Dialogue_it
     m_ReadOnly: 1
@@ -75,8 +81,26 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-it
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9c5a6c51fb760742ca974716ba8a21f0
+    m_Address: UI_Checkpoint_it
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-it
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b074de0c252ed26ce842576cce651a81
+    m_Address: UI_Story_it
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-it
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b8d026d4f2bf29dcfaa008db902cde21
     m_Address: GameData_it
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-it
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cc73a1762959e9b1bbf64d1670d2661b
+    m_Address: UI_Exploration_it
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-it

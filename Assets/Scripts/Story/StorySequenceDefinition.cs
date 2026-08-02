@@ -1,0 +1,217 @@
+using System;
+using System.Collections.Generic;
+using DiviniumShardana.GameData;
+using DiviniumShardana.SaveSystem;
+using DiviniumShardana.World;
+using UnityEngine;
+
+namespace DiviniumShardana.Story
+{
+    public enum StoryWeatherEffect
+    {
+        NoChange,
+        SetOverride,
+        ClearOverride
+    }
+
+    [Serializable]
+    public sealed class StoryQuestStateEffect
+    {
+        [SerializeField] private string questId;
+        [SerializeField] private QuestSaveState state =
+            QuestSaveState.Active;
+
+        public string QuestId => questId;
+        public QuestSaveState State => state;
+
+        public void Configure(
+            string configuredQuestId,
+            QuestSaveState configuredState)
+        {
+            questId = NormalizeId(configuredQuestId);
+            state = configuredState;
+        }
+
+        private void OnValidate()
+        {
+            questId = NormalizeId(questId);
+        }
+
+        private static string NormalizeId(string value)
+        {
+            return value?.Trim().ToLowerInvariant();
+        }
+    }
+
+    [CreateAssetMenu(
+        menuName = "DIVINIUM/Story/Sequence",
+        fileName = "StorySequence")]
+    public sealed class StorySequenceDefinition : ScriptableObject
+    {
+        [SerializeField] private string sequenceId;
+        [SerializeField] private LocalizedGameText displayName =
+            new LocalizedGameText();
+        [SerializeField] private StoryConditionSet prerequisites =
+            new StoryConditionSet();
+        [SerializeField] private bool repeatable;
+        [SerializeField] private NarrativeSlideshowDefinition slideshow;
+
+        [Header("Completion Effects")]
+        [SerializeField] private List<string> unlockFlags =
+            new List<string>();
+        [SerializeField] private List<StoryQuestStateEffect> questEffects =
+            new List<StoryQuestStateEffect>();
+        [SerializeField] private string beginStoryDayId;
+        [SerializeField] private bool setTimeOfDayPhase;
+        [SerializeField] private TimeOfDayPhase timeOfDayPhase =
+            TimeOfDayPhase.Morning;
+        [SerializeField] private StoryWeatherEffect weatherEffect;
+        [SerializeField] private string weatherId;
+        [SerializeField] private string nextSequenceId;
+        [SerializeField] private bool autoSaveOnComplete;
+
+        [Header("Optional Scene Transition")]
+        [SerializeField] private string destinationSceneName;
+        [SerializeField] private string destinationArrivalId;
+        [SerializeField] private bool saveBeforeSceneTransition = true;
+
+        public string SequenceId => sequenceId;
+        public LocalizedGameText DisplayName => displayName;
+        public StoryConditionSet Prerequisites => prerequisites;
+        public bool Repeatable => repeatable;
+        public NarrativeSlideshowDefinition Slideshow => slideshow;
+        public IReadOnlyList<string> UnlockFlags => unlockFlags;
+        public IReadOnlyList<StoryQuestStateEffect> QuestEffects =>
+            questEffects;
+        public string BeginStoryDayId => beginStoryDayId;
+        public bool SetTimeOfDayPhase => setTimeOfDayPhase;
+        public TimeOfDayPhase TimeOfDayPhase => timeOfDayPhase;
+        public StoryWeatherEffect WeatherEffect => weatherEffect;
+        public string WeatherId => weatherId;
+        public string NextSequenceId => nextSequenceId;
+        public bool AutoSaveOnComplete => autoSaveOnComplete;
+        public string DestinationSceneName => destinationSceneName;
+        public string DestinationArrivalId => destinationArrivalId;
+        public bool SaveBeforeSceneTransition =>
+            saveBeforeSceneTransition;
+        public bool HasSceneTransition =>
+            !string.IsNullOrWhiteSpace(destinationSceneName);
+
+        public void Configure(
+            string configuredSequenceId,
+            LocalizedGameText configuredDisplayName,
+            StoryConditionSet configuredPrerequisites,
+            bool configuredRepeatable,
+            NarrativeSlideshowDefinition configuredSlideshow,
+            IReadOnlyList<string> configuredUnlockFlags,
+            IReadOnlyList<StoryQuestStateEffect>
+                configuredQuestEffects,
+            string configuredBeginStoryDayId,
+            bool configuredSetTimeOfDayPhase,
+            TimeOfDayPhase configuredTimeOfDayPhase,
+            StoryWeatherEffect configuredWeatherEffect,
+            string configuredWeatherId,
+            string configuredNextSequenceId,
+            bool configuredAutoSaveOnComplete,
+            string configuredDestinationSceneName = "",
+            string configuredDestinationArrivalId = "",
+            bool configuredSaveBeforeSceneTransition = true)
+        {
+            sequenceId = NormalizeId(configuredSequenceId);
+            displayName = configuredDisplayName ??
+                new LocalizedGameText();
+            prerequisites = configuredPrerequisites ??
+                new StoryConditionSet();
+            repeatable = configuredRepeatable;
+            slideshow = configuredSlideshow;
+            unlockFlags = NormalizeIds(configuredUnlockFlags);
+            questEffects = configuredQuestEffects != null
+                ? new List<StoryQuestStateEffect>(
+                    configuredQuestEffects)
+                : new List<StoryQuestStateEffect>();
+            beginStoryDayId = NormalizeId(
+                configuredBeginStoryDayId);
+            setTimeOfDayPhase = configuredSetTimeOfDayPhase;
+            timeOfDayPhase = configuredTimeOfDayPhase;
+            weatherEffect = configuredWeatherEffect;
+            weatherId = NormalizeId(configuredWeatherId);
+            nextSequenceId = NormalizeId(
+                configuredNextSequenceId);
+            autoSaveOnComplete = configuredAutoSaveOnComplete;
+            destinationSceneName =
+                configuredDestinationSceneName?.Trim();
+            destinationArrivalId = NormalizeId(
+                configuredDestinationArrivalId);
+            saveBeforeSceneTransition =
+                configuredSaveBeforeSceneTransition;
+        }
+
+        public bool IsValid(out string error)
+        {
+            if (string.IsNullOrWhiteSpace(sequenceId))
+            {
+                error = "Story sequence ID is empty.";
+                return false;
+            }
+            if (slideshow != null && !slideshow.IsValid(out error))
+            {
+                return false;
+            }
+            if (weatherEffect == StoryWeatherEffect.SetOverride &&
+                string.IsNullOrWhiteSpace(weatherId))
+            {
+                error = "A weather override effect requires a weather ID.";
+                return false;
+            }
+            if (HasSceneTransition &&
+                string.IsNullOrWhiteSpace(destinationArrivalId))
+            {
+                error = "A scene transition requires an arrival ID.";
+                return false;
+            }
+            error = string.Empty;
+            return true;
+        }
+
+        private static List<string> NormalizeIds(
+            IReadOnlyList<string> values)
+        {
+            var result = new List<string>();
+            var known = new HashSet<string>(
+                StringComparer.OrdinalIgnoreCase);
+            if (values != null)
+            {
+                for (int i = 0; i < values.Count; i++)
+                {
+                    string value = NormalizeId(values[i]);
+                    if (!string.IsNullOrEmpty(value) &&
+                        known.Add(value))
+                    {
+                        result.Add(value);
+                    }
+                }
+            }
+            result.Sort(StringComparer.Ordinal);
+            return result;
+        }
+
+        private static string NormalizeId(string value)
+        {
+            return value?.Trim().ToLowerInvariant();
+        }
+
+        private void OnValidate()
+        {
+            sequenceId = NormalizeId(sequenceId);
+            displayName ??= new LocalizedGameText();
+            prerequisites ??= new StoryConditionSet();
+            unlockFlags = NormalizeIds(unlockFlags);
+            questEffects ??= new List<StoryQuestStateEffect>();
+            beginStoryDayId = NormalizeId(beginStoryDayId);
+            weatherId = NormalizeId(weatherId);
+            nextSequenceId = NormalizeId(nextSequenceId);
+            destinationSceneName = destinationSceneName?.Trim();
+            destinationArrivalId = NormalizeId(destinationArrivalId);
+        }
+    }
+}

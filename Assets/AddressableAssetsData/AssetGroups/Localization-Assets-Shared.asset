@@ -20,6 +20,11 @@ MonoBehaviour:
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 06d7631db6ac24430a1b8f3dfef72a58
+    m_Address: Assets/Localization/Tables/UI_Story/UI_Story Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 2232716b354ecf0898cb7737e2c6ce3e
     m_Address: Assets/Localization/Tables/UI_Inn/UI_Inn Shared Data.asset
     m_ReadOnly: 1
@@ -72,6 +77,21 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d49d66603a2424a798d3776394a11717
     m_Address: Assets/Localization/Tables/UI_Shop/UI_Shop Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d666c5ea87fc48f888d459f2b5535eca
+    m_Address: Assets/Localization/Tables/UI_GameOver/UI_GameOver Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e30495f2059e7da5aa2d8b476ff43d3c
+    m_Address: Assets/Localization/Tables/UI_Checkpoint/UI_Checkpoint Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fd7b3a1c7185bf217beadf154de5f8ab
+    m_Address: Assets/Localization/Tables/UI_Exploration/UI_Exploration Shared Data.asset
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

@@ -1026,7 +1026,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1347314334011401
-    m_Localized: Follow the Guide Beacon's directions and examine the memory held by the Shard Console.
+    m_Localized: Follow the Guide Beacon's directions and examine the memory held
+      by the Shard Console.
     m_Metadata:
       m_Items: []
   - m_Id: 1347314334011402
@@ -1035,6 +1036,10 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1347314334011403
     m_Localized: Complete the Shard Console dialogue.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2430273778585600
+    m_Localized: Cheat Room Threshold
     m_Metadata:
       m_Items: []
   references:

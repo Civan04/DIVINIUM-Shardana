@@ -1,0 +1,528 @@
+using System;
+using System.Collections;
+using DiviniumShardana.Audio;
+using DiviniumShardana.Gameplay;
+using DiviniumShardana.SaveSystem;
+using DiviniumShardana.UI;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Controls;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
+
+namespace DiviniumShardana.Story
+{
+    [DisallowMultipleComponent]
+    public sealed class NarrativeSlideshowController : MonoBehaviour
+    {
+        private const string PrefabResourcePath =
+            "UI/NarrativeSlideshow";
+
+        private static NarrativeSlideshowController instance;
+
+        [SerializeField] private NarrativeSlideshowView sceneView;
+        [SerializeField, Min(0f)] private float fadeDuration = 0.28f;
+        [SerializeField, Min(0f)] private float initialInputDelay = 0.18f;
+
+        private NarrativeSlideshowDefinition activeSlideshow;
+        private GameSaveSession saveSession;
+        private Coroutine transitionRoutine;
+        private Action completionCallback;
+        private string chapterTitle = string.Empty;
+        private int slideIndex;
+        private int lastActionFrame = -1;
+        private float slideStartedAt;
+        private float inputAllowedAt;
+        private bool inputArmed;
+        private bool changingSlide;
+        private bool buttonsWired;
+
+        public static bool IsPlaying =>
+            instance != null && instance.activeSlideshow != null;
+        public NarrativeSlideshowDefinition ActiveSlideshow =>
+            activeSlideshow;
+        public int SlideIndex => slideIndex;
+        public NarrativeSlideshowView View => sceneView;
+
+        [RuntimeInitializeOnLoadMethod(
+            RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetState()
+        {
+            instance = null;
+        }
+
+        public static bool Play(
+            NarrativeSlideshowDefinition slideshow,
+            string configuredChapterTitle,
+            Action onCompleted)
+        {
+            string validationError = slideshow == null
+                ? "Slideshow is missing."
+                : string.Empty;
+            if (slideshow == null ||
+                !slideshow.IsValid(out validationError))
+            {
+                Debug.LogError(
+                    "Cannot play narrative slideshow: " +
+                    validationError,
+                    slideshow);
+                return false;
+            }
+
+            NarrativeSlideshowController controller =
+                EnsureInstance();
+            return controller != null &&
+                controller.Begin(
+                    slideshow,
+                    configuredChapterTitle,
+                    onCompleted);
+        }
+
+        private static NarrativeSlideshowController EnsureInstance()
+        {
+            if (instance != null)
+            {
+                return instance;
+            }
+
+            instance = FindFirstObjectByType<
+                NarrativeSlideshowController>(
+                    FindObjectsInactive.Include);
+            if (instance != null)
+            {
+                return instance;
+            }
+
+            GameObject prefab = Resources.Load<GameObject>(
+                PrefabResourcePath);
+            if (prefab == null ||
+                prefab.GetComponent<
+                    NarrativeSlideshowController>() == null)
+            {
+                Debug.LogError(
+                    "Narrative slideshow prefab is missing from Resources/" +
+                    PrefabResourcePath + ".");
+                return null;
+            }
+
+            GameObject root = Instantiate(prefab);
+            root.name = "Narrative Slideshow";
+            instance = root.GetComponent<
+                NarrativeSlideshowController>();
+            return instance;
+        }
+
+        private void Awake()
+        {
+            if (instance != null && instance != this)
+            {
+                Destroy(gameObject);
+                return;
+            }
+
+            instance = this;
+            DontDestroyOnLoad(gameObject);
+            if (sceneView == null)
+            {
+                sceneView = GetComponentInChildren<
+                    NarrativeSlideshowView>(true);
+            }
+            if (sceneView == null || !sceneView.HasCoreReferences)
+            {
+                Debug.LogError(
+                    "NarrativeSlideshowController requires a configured view.",
+                    this);
+                enabled = false;
+                return;
+            }
+
+            WireButtons();
+            sceneView.SetVisibleImmediate(false);
+        }
+
+        private void OnEnable()
+        {
+            LocalizationSettings.SelectedLocaleChanged +=
+                HandleLocaleChanged;
+        }
+
+        private void OnDisable()
+        {
+            LocalizationSettings.SelectedLocaleChanged -=
+                HandleLocaleChanged;
+            if (activeSlideshow != null)
+            {
+                Close(false);
+            }
+        }
+
+        private void OnDestroy()
+        {
+            GameplayTimeCoordinator.Resume(this);
+            CursorStateCoordinator.Release(this);
+            saveSession?.ResumeSaving(this);
+            if (instance == this)
+            {
+                instance = null;
+            }
+        }
+
+        private void Update()
+        {
+            if (activeSlideshow == null || changingSlide)
+            {
+                return;
+            }
+
+            if (!inputArmed)
+            {
+                inputArmed = Time.unscaledTime >= inputAllowedAt &&
+                    !AnyButtonIsPressed();
+            }
+
+            NarrativeSlide slide = CurrentSlide;
+            if (slide != null && slide.AutoAdvanceDelay > 0f &&
+                Time.unscaledTime - slideStartedAt >=
+                    Mathf.Max(
+                        slide.MinimumDuration,
+                        slide.AutoAdvanceDelay))
+            {
+                Advance();
+                return;
+            }
+
+            if (inputArmed && AnyButtonWasPressedThisFrame())
+            {
+                Advance();
+            }
+        }
+
+        public void Configure(
+            NarrativeSlideshowView configuredView,
+            float configuredFadeDuration = 0.28f,
+            float configuredInitialInputDelay = 0.18f)
+        {
+            sceneView = configuredView;
+            fadeDuration = Mathf.Max(0f, configuredFadeDuration);
+            initialInputDelay = Mathf.Max(
+                0f,
+                configuredInitialInputDelay);
+        }
+
+        public void Advance()
+        {
+            if (activeSlideshow == null || changingSlide ||
+                lastActionFrame == Time.frameCount)
+            {
+                return;
+            }
+
+            NarrativeSlide slide = CurrentSlide;
+            if (slide != null &&
+                Time.unscaledTime - slideStartedAt <
+                    slide.MinimumDuration)
+            {
+                return;
+            }
+
+            lastActionFrame = Time.frameCount;
+            UIAudioService.Play(UISound.Submit);
+            if (slideIndex + 1 >= activeSlideshow.Slides.Count)
+            {
+                Finish();
+                return;
+            }
+
+            StartTransition(ChangeSlideRoutine(slideIndex + 1));
+        }
+
+        public void Skip()
+        {
+            if (activeSlideshow == null ||
+                !activeSlideshow.Skippable ||
+                changingSlide ||
+                lastActionFrame == Time.frameCount)
+            {
+                return;
+            }
+
+            lastActionFrame = Time.frameCount;
+            UIAudioService.Play(UISound.Back);
+            Finish();
+        }
+
+        private bool Begin(
+            NarrativeSlideshowDefinition slideshow,
+            string configuredChapterTitle,
+            Action onCompleted)
+        {
+            if (!enabled || activeSlideshow != null ||
+                LoadingScreen.IsLoading)
+            {
+                return false;
+            }
+
+            activeSlideshow = slideshow;
+            completionCallback = onCompleted;
+            chapterTitle = configuredChapterTitle ?? string.Empty;
+            slideIndex = 0;
+            inputAllowedAt = Time.unscaledTime + initialInputDelay;
+            inputArmed = false;
+            lastActionFrame = Time.frameCount;
+            saveSession = FindFirstObjectByType<GameSaveSession>(
+                FindObjectsInactive.Include);
+            saveSession?.SuspendSaving(this);
+            GameplayTimeCoordinator.Pause(this);
+            CursorStateCoordinator.RequestVisible(this);
+
+            sceneView.SetVisibleImmediate(true);
+            sceneView.rootGroup.alpha = 0f;
+            sceneView.slideGroup.alpha = 1f;
+            sceneView.skipButton.gameObject.SetActive(
+                slideshow.Skippable);
+            RefreshLocalizedContent();
+            RenderCurrentSlide();
+            Select(sceneView.continueButton.gameObject);
+            StartTransition(FadeInRoutine());
+            return true;
+        }
+
+        private void Finish()
+        {
+            StartTransition(FinishRoutine());
+        }
+
+        private IEnumerator FinishRoutine()
+        {
+            changingSlide = true;
+            yield return FadeCanvasRoutine(
+                sceneView.rootGroup,
+                sceneView.rootGroup.alpha,
+                0f);
+            transitionRoutine = null;
+            Close(true);
+        }
+
+        private IEnumerator FadeInRoutine()
+        {
+            yield return FadeCanvasRoutine(
+                sceneView.rootGroup,
+                0f,
+                1f);
+            changingSlide = false;
+            transitionRoutine = null;
+        }
+
+        private IEnumerator ChangeSlideRoutine(int nextIndex)
+        {
+            changingSlide = true;
+            yield return FadeCanvasRoutine(
+                sceneView.slideGroup,
+                sceneView.slideGroup.alpha,
+                0f);
+            slideIndex = nextIndex;
+            RenderCurrentSlide();
+            yield return FadeCanvasRoutine(
+                sceneView.slideGroup,
+                0f,
+                1f);
+            changingSlide = false;
+            transitionRoutine = null;
+            Select(sceneView.continueButton.gameObject);
+        }
+
+        private IEnumerator FadeCanvasRoutine(
+            CanvasGroup group,
+            float from,
+            float to)
+        {
+            float duration = Mathf.Max(0f, fadeDuration);
+            if (duration <= 0f)
+            {
+                group.alpha = to;
+            }
+            else
+            {
+                float elapsed = 0f;
+                group.alpha = from;
+                while (elapsed < duration)
+                {
+                    elapsed += Time.unscaledDeltaTime;
+                    group.alpha = Mathf.Lerp(
+                        from,
+                        to,
+                        Mathf.Clamp01(elapsed / duration));
+                    yield return null;
+                }
+                group.alpha = to;
+            }
+
+        }
+
+        private void Close(bool invokeCompletion)
+        {
+            if (transitionRoutine != null)
+            {
+                StopCoroutine(transitionRoutine);
+                transitionRoutine = null;
+            }
+
+            Action callback = invokeCompletion
+                ? completionCallback
+                : null;
+            activeSlideshow = null;
+            completionCallback = null;
+            chapterTitle = string.Empty;
+            changingSlide = false;
+            sceneView?.SetVisibleImmediate(false);
+            GameplayTimeCoordinator.Resume(this);
+            CursorStateCoordinator.Release(this);
+            saveSession?.ResumeSaving(this);
+            saveSession = null;
+            callback?.Invoke();
+        }
+
+        private NarrativeSlide CurrentSlide =>
+            activeSlideshow != null &&
+            slideIndex >= 0 &&
+            slideIndex < activeSlideshow.Slides.Count
+                ? activeSlideshow.Slides[slideIndex]
+                : null;
+
+        private void RenderCurrentSlide(bool resetTiming = true)
+        {
+            NarrativeSlide slide = CurrentSlide;
+            if (slide == null)
+            {
+                return;
+            }
+
+            sceneView.backgroundImage.sprite = slide.Image;
+            sceneView.backgroundImage.enabled = slide.Image != null;
+            sceneView.chapterText.text = chapterTitle;
+            sceneView.titleText.text = slide.Title?.Resolve() ??
+                string.Empty;
+            sceneView.bodyText.text = slide.Body?.Resolve() ??
+                string.Empty;
+            sceneView.progressText.text =
+                (slideIndex + 1) + " / " +
+                activeSlideshow.Slides.Count;
+            sceneView.continueLabel.text =
+                slideIndex + 1 >= activeSlideshow.Slides.Count
+                    ? StoryLocalization.Get(
+                        "slideshow.finish",
+                        "Continue",
+                        "Continua")
+                    : StoryLocalization.Get(
+                        "slideshow.continue",
+                        "Next",
+                        "Avanti");
+            if (resetTiming)
+            {
+                slideStartedAt = Time.unscaledTime;
+                inputAllowedAt = Mathf.Max(
+                    inputAllowedAt,
+                    Time.unscaledTime + 0.08f);
+            }
+        }
+
+        private void RefreshLocalizedContent()
+        {
+            if (sceneView == null)
+            {
+                return;
+            }
+            sceneView.skipLabel.text = StoryLocalization.Get(
+                "slideshow.skip",
+                "Skip",
+                "Salta");
+            RenderCurrentSlide(false);
+        }
+
+        private void HandleLocaleChanged(Locale locale)
+        {
+            if (activeSlideshow != null)
+            {
+                RefreshLocalizedContent();
+            }
+        }
+
+        private void WireButtons()
+        {
+            if (buttonsWired || sceneView == null)
+            {
+                return;
+            }
+            buttonsWired = true;
+            sceneView.continueButton.onClick.AddListener(Advance);
+            sceneView.skipButton.onClick.AddListener(Skip);
+        }
+
+        private void StartTransition(IEnumerator routine)
+        {
+            if (transitionRoutine != null)
+            {
+                StopCoroutine(transitionRoutine);
+            }
+            changingSlide = true;
+            transitionRoutine = StartCoroutine(routine);
+        }
+
+        private static void Select(GameObject target)
+        {
+            if (target != null && EventSystem.current != null)
+            {
+                EventSystem.current.SetSelectedGameObject(target);
+            }
+        }
+
+        private static bool AnyButtonWasPressedThisFrame()
+        {
+            for (int deviceIndex = 0;
+                 deviceIndex < InputSystem.devices.Count;
+                 deviceIndex++)
+            {
+                InputDevice device = InputSystem.devices[deviceIndex];
+                for (int controlIndex = 0;
+                     controlIndex < device.allControls.Count;
+                     controlIndex++)
+                {
+                    if (device.allControls[controlIndex] is
+                            ButtonControl button &&
+                        !button.noisy &&
+                        !button.synthetic &&
+                        button.wasPressedThisFrame)
+                    {
+                        return true;
+                    }
+                }
+            }
+            return false;
+        }
+
+        private static bool AnyButtonIsPressed()
+        {
+            for (int deviceIndex = 0;
+                 deviceIndex < InputSystem.devices.Count;
+                 deviceIndex++)
+            {
+                InputDevice device = InputSystem.devices[deviceIndex];
+                for (int controlIndex = 0;
+                     controlIndex < device.allControls.Count;
+                     controlIndex++)
+                {
+                    if (device.allControls[controlIndex] is
+                            ButtonControl button &&
+                        !button.noisy &&
+                        !button.synthetic &&
+                        button.isPressed)
+                    {
+                        return true;
+                    }
+                }
+            }
+            return false;
+        }
+    }
+}

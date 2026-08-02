@@ -643,6 +643,42 @@ MonoBehaviour:
     m_Key: map.fast_travel.unavailable
     m_Metadata:
       m_Items: []
+  - m_Id: 2431179521757184
+    m_Key: inventory.no_removable_status
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2431179580477440
+    m_Key: party.status.ko
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2431179580477441
+    m_Key: party.conditions
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3163012769222656
+    m_Key: marker.memory_stone.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3163012773416960
+    m_Key: marker.memory_stone.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3163012773416961
+    m_Key: marker.route_rest_site.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3163012773416962
+    m_Key: marker.route_rest_site.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3163012773416963
+    m_Key: marker.route_shortcut.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3163012773416964
+    m_Key: marker.route_shortcut.description
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

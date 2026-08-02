@@ -101,3 +101,69 @@ MonoBehaviour:
     useCustomFastTravelArrival: 1
     fastTravelArrivalPosition: {x: 4.2, y: 0, z: 6}
     fastTravelArrivalYaw: 90
+  - markerId: memory_stone
+    displayName:
+      tableName: UI_GameMenu
+      entryKey: marker.memory_stone.name
+      englishFallback: Memory Stone
+      italianFallback: Pietra della memoria
+    description:
+      tableName: UI_GameMenu
+      entryKey: marker.memory_stone.description
+      englishFallback: A weathered inscription found along the prototype route.
+      italianFallback: Un'iscrizione consunta trovata lungo il percorso prototipo.
+    worldPosition: {x: -9, y: 0.8, z: -5}
+    category: 0
+    icon: {fileID: 0}
+    color: {r: 0.06, g: 0.68, b: 0.68, a: 1}
+    visibleBeforeDiscovered: 0
+    showOnMinimap: 1
+    showOnFullMap: 1
+    fastTravelPoint: 0
+    useCustomFastTravelArrival: 0
+    fastTravelArrivalPosition: {x: 0, y: 0, z: 0}
+    fastTravelArrivalYaw: 0
+  - markerId: route_rest_site
+    displayName:
+      tableName: UI_GameMenu
+      entryKey: marker.route_rest_site.name
+      englishFallback: Route Rest Site
+      italianFallback: Luogo di sosta
+    description:
+      tableName: UI_GameMenu
+      entryKey: marker.route_rest_site.description
+      englishFallback: A safe place where the active Party can recover.
+      italianFallback: Un luogo sicuro dove il Party attivo puo recuperare.
+    worldPosition: {x: -9, y: 0.4, z: 2}
+    category: 1
+    icon: {fileID: 0}
+    color: {r: 0.82, g: 0.5, b: 0.12, a: 1}
+    visibleBeforeDiscovered: 0
+    showOnMinimap: 1
+    showOnFullMap: 1
+    fastTravelPoint: 0
+    useCustomFastTravelArrival: 0
+    fastTravelArrivalPosition: {x: 0, y: 0, z: 0}
+    fastTravelArrivalYaw: 0
+  - markerId: route_shortcut
+    displayName:
+      tableName: UI_GameMenu
+      entryKey: marker.route_shortcut.name
+      englishFallback: Maintenance Shortcut
+      italianFallback: Scorciatoia di manutenzione
+    description:
+      tableName: UI_GameMenu
+      entryKey: marker.route_shortcut.description
+      englishFallback: A gate that permanently opens a shorter passage.
+      italianFallback: Un cancello che apre permanentemente un passaggio piu breve.
+    worldPosition: {x: 9, y: 1, z: -1}
+    category: 0
+    icon: {fileID: 0}
+    color: {r: 0.78, g: 0.63, b: 0.36, a: 1}
+    visibleBeforeDiscovered: 0
+    showOnMinimap: 1
+    showOnFullMap: 1
+    fastTravelPoint: 0
+    useCustomFastTravelArrival: 0
+    fastTravelArrivalPosition: {x: 0, y: 0, z: 0}
+    fastTravelArrivalYaw: 0

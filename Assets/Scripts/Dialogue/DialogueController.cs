@@ -7,6 +7,7 @@ using DiviniumShardana.Gameplay;
 using DiviniumShardana.Party;
 using DiviniumShardana.Quests;
 using DiviniumShardana.SaveSystem;
+using DiviniumShardana.Story;
 using DiviniumShardana.UI;
 using DiviniumShardana.World;
 using UnityEngine;
@@ -226,6 +227,7 @@ namespace DiviniumShardana.Dialogue
                 dialogue == null ||
                 activeDialogue != null ||
                 CombatController.IsCombatActive ||
+                NarrativeSlideshowController.IsPlaying ||
                 LoadingScreen.IsLoading)
             {
                 return false;
@@ -739,6 +741,9 @@ namespace DiviniumShardana.Dialogue
                     }
                     environment.ClearWeatherOverride();
                     return true;
+                case DialogueEventType.BeginStorySequence:
+                    return StoryFlowController.TryStartSequence(
+                        dialogueEvent.key);
                 default:
                     return false;
             }
@@ -846,7 +851,8 @@ namespace DiviniumShardana.Dialogue
         {
             if (CombatController.IsCombatActive ||
                 LoadingScreen.IsLoading ||
-                CheatConsole.IsOpen)
+                CheatConsole.IsOpen ||
+                NarrativeSlideshowController.IsPlaying)
             {
                 return true;
             }
@@ -887,7 +893,9 @@ namespace DiviniumShardana.Dialogue
 
         private bool CanAcceptWorldInteraction()
         {
-            if (activeDialogue != null || CombatController.IsCombatActive)
+            if (activeDialogue != null ||
+                CombatController.IsCombatActive ||
+                NarrativeSlideshowController.IsPlaying)
             {
                 return false;
             }

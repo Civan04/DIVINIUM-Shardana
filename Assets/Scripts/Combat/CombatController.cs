@@ -56,6 +56,7 @@ namespace DiviniumShardana.Combat
         [SerializeField] private QuestLogSaveComponent questLog;
         [SerializeField] private QuestRewardCoordinator questRewards;
         [SerializeField] private GameSaveSession saveSession;
+        [SerializeField] private GameOverController gameOver;
 
         [Header("Presentation")]
         [SerializeField, Min(0f)] private float actionPresentationDelay = 0.42f;
@@ -165,7 +166,8 @@ namespace DiviniumShardana.Combat
             InventorySaveComponent configuredInventory = null,
             QuestLogSaveComponent configuredQuestLog = null,
             QuestRewardCoordinator configuredQuestRewards = null,
-            GameSaveSession configuredSaveSession = null)
+            GameSaveSession configuredSaveSession = null,
+            GameOverController configuredGameOver = null)
         {
             sceneView = configuredView;
             balanceProfile = configuredBalance;
@@ -175,6 +177,13 @@ namespace DiviniumShardana.Combat
             questLog = configuredQuestLog;
             questRewards = configuredQuestRewards;
             saveSession = configuredSaveSession;
+            gameOver = configuredGameOver;
+        }
+
+        public void ConfigureGameOver(
+            GameOverController configuredGameOver)
+        {
+            gameOver = configuredGameOver;
         }
 
         private void Awake()
@@ -199,6 +208,8 @@ namespace DiviniumShardana.Combat
             questRewards ??= FindFirstObjectByType<QuestRewardCoordinator>(
                 FindObjectsInactive.Include);
             saveSession ??= FindFirstObjectByType<GameSaveSession>(
+                FindObjectsInactive.Include);
+            gameOver ??= FindFirstObjectByType<GameOverController>(
                 FindObjectsInactive.Include);
             EnsureEventSystem();
 
@@ -390,7 +401,23 @@ namespace DiviniumShardana.Combat
         {
             if (selectionMode == SelectionMode.Result)
             {
-                CloseCombat(true);
+                bool defeated =
+                    session != null &&
+                    session.Outcome == CombatOutcome.Defeat;
+                CloseCombat(!defeated);
+                if (defeated)
+                {
+                    if (gameOver != null)
+                    {
+                        gameOver.ShowPrepared();
+                    }
+                    else
+                    {
+                        Debug.LogError(
+                            "Combat defeat requires a GameOverController.",
+                            this);
+                    }
+                }
             }
         }
 
@@ -422,7 +449,8 @@ namespace DiviniumShardana.Combat
                 }
 
                 CombatStatBlock stats = party.CalculateEffectiveStats(member);
-                combatants.Add(CombatantState.CreatePartyMember(
+                CombatantState combatant =
+                    CombatantState.CreatePartyMember(
                     "party." + i + "." + definition.CharacterId,
                     i,
                     definition,
@@ -433,7 +461,37 @@ namespace DiviniumShardana.Combat
                     balanceProfile.MaximumEnergy,
                     member.equippedTalismanId,
                     party.FindTalismanDefinition(
-                        member.equippedTalismanId)));
+                        member.equippedTalismanId));
+                IReadOnlyList<PartyStatusSaveData> persistentStatuses =
+                    party.GetPersistentStatuses(member.characterId);
+                for (int statusIndex = 0;
+                     statusIndex < persistentStatuses.Count;
+                     statusIndex++)
+                {
+                    PartyStatusSaveData savedStatus =
+                        persistentStatuses[statusIndex];
+                    StatusDefinition statusDefinition =
+                        contentCatalog?.FindStatus(savedStatus.statusId) ??
+                        party.FindStatusDefinition(savedStatus.statusId);
+                    if (statusDefinition == null ||
+                        statusDefinition.Persistence !=
+                        StatusPersistence.BetweenBattles)
+                    {
+                        continue;
+                    }
+
+                    int duration =
+                        savedStatus.remainingRounds > 0
+                            ? savedStatus.remainingRounds
+                            : statusDefinition.DefaultDurationRounds;
+                    combatant.AddStatus(
+                        statusDefinition,
+                        savedStatus.strength,
+                        duration,
+                        0,
+                        "persistent." + statusDefinition.StatusId);
+                }
+                combatants.Add(combatant);
             }
             return combatants;
         }
@@ -1098,6 +1156,10 @@ namespace DiviniumShardana.Combat
             }
 
             selectionMode = SelectionMode.Result;
+            if (session.Outcome == CombatOutcome.Defeat)
+            {
+                gameOver?.PrepareForDefeat();
+            }
             CommitOutcome();
             sceneView.selectionRoot.SetActive(false);
             sceneView.timelineRoot.SetActive(false);
@@ -1130,8 +1192,8 @@ namespace DiviniumShardana.Combat
                         "Sconfitta");
                     sceneView.resultBodyText.text = Localize(
                         "result.defeat_body",
-                        "The training trial ended. The pre-battle party state was restored.",
-                        "La prova di addestramento e terminata. Lo stato del party precedente alla battaglia e stato ripristinato.");
+                        "The party has fallen. Continue to choose where the journey will resume.",
+                        "Il party e caduto. Continua per scegliere da dove riprendere il viaggio.");
                     break;
             }
 
@@ -1157,7 +1219,28 @@ namespace DiviniumShardana.Combat
                 questLog,
                 questRewards,
                 saveSession);
+            NotifyEncounterSource();
             AppendRewardLog(committedResult);
+        }
+
+        private void NotifyEncounterSource()
+        {
+            if (encounterSource == null || committedResult == null)
+            {
+                return;
+            }
+
+            MonoBehaviour[] behaviours =
+                encounterSource.GetComponents<MonoBehaviour>();
+            for (int i = 0; i < behaviours.Length; i++)
+            {
+                if (behaviours[i] is ICombatEncounterCompletionHandler handler)
+                {
+                    handler.OnCombatEncounterCompleted(
+                        activeEncounter,
+                        committedResult);
+                }
+            }
         }
 
         private string BuildVictorySummary()

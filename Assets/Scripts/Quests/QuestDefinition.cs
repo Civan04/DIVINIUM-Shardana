@@ -17,7 +17,8 @@ namespace DiviniumShardana.Quests
         DefeatEnemy,
         ObtainItem,
         CompleteEncounter,
-        CompleteDialogue
+        CompleteDialogue,
+        CompleteStorySequence
     }
 
     [Serializable]

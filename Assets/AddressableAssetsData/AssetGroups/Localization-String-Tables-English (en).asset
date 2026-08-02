@@ -27,6 +27,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-en
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1946d8e6c5e2c2c40a849f3e2b53b2e4
+    m_Address: UI_Checkpoint_en
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 33e0944335aeee216976f8bfe5b10572
     m_Address: UI_Shop_en
     m_ReadOnly: 1
@@ -45,6 +51,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-en
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9472597a558922b9ea5f51e4e30df85b
+    m_Address: UI_GameOver_en
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 9e1ab286f5c898bf7a74da399b7dc07e
     m_Address: UI_World_en
     m_ReadOnly: 1
@@ -57,6 +69,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-en
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ceca1f91681fb2854a2fbb820174319b
+    m_Address: UI_Story_en
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d20f85b777655b1bcab8e7106becde05
     m_Address: UI_Dialogue_en
     m_ReadOnly: 1
@@ -65,6 +83,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d56366027e9fdffb0b4dae7e1e449942
     m_Address: UI_Settings_en
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: dcfcbabe600690a2abbc62ac367e1e1f
+    m_Address: UI_Exploration_en
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en

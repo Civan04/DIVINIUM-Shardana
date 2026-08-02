@@ -27,6 +27,7 @@ MonoBehaviour:
   defaultDurationRounds: 1
   stackPolicy: 0
   dispelGroup: 2
+  persistence: 0
   bossConversionStatusId: off_balance
   effects:
   - effectKind: 10

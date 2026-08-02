@@ -408,7 +408,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 365629249392693
-    m_Localized: Questo effetto richiede il futuro sistema persistente degli status.
+    m_Localized: Questo effetto non puo essere usato durante l'esplorazione.
     m_Metadata:
       m_Items: []
   - m_Id: 365629249392694
@@ -645,6 +645,42 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 2243276761960452
     m_Localized: "Il viaggio rapido non \xE8 disponibile."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2431179521757184
+    m_Localized: Il membro selezionato non ha status comuni rimovibili.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2431179580477440
+    m_Localized: KO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2431179580477441
+    m_Localized: Condizioni
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3163012769222656
+    m_Localized: Pietra della memoria
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3163012773416960
+    m_Localized: Un'iscrizione consunta trovata lungo il percorso prototipo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3163012773416961
+    m_Localized: Luogo di sosta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3163012773416962
+    m_Localized: Un luogo sicuro dove il Party attivo puo recuperare.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3163012773416963
+    m_Localized: Scorciatoia di manutenzione
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3163012773416964
+    m_Localized: Un cancello che apre permanentemente un passaggio piu breve.
     m_Metadata:
       m_Items: []
   references:

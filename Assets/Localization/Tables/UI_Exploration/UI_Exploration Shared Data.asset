@@ -1,0 +1,144 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: UI_Exploration Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: UI_Exploration
+  m_TableCollectionNameGuidString: fd7b3a1c7185bf217beadf154de5f8ab
+  m_Entries:
+  - m_Id: 688361472
+    m_Key: pickup.collect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 709332992
+    m_Key: pickup.unavailable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 713527296
+    m_Key: pickup.inventory_full
+    m_Metadata:
+      m_Items: []
+  - m_Id: 713527297
+    m_Key: pickup.failed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 713527298
+    m_Key: pickup.bronze_name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 713527299
+    m_Key: pickup.collected_item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 713527300
+    m_Key: pickup.collected_bronze
+    m_Metadata:
+      m_Items: []
+  - m_Id: 713527301
+    m_Key: encounter.engage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 713527302
+    m_Key: encounter.unavailable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 721994031534080
+    m_Key: poi.inspect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 721994073477120
+    m_Key: poi.unavailable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 721994073477121
+    m_Key: poi.discovered
+    m_Metadata:
+      m_Items: []
+  - m_Id: 721994073477122
+    m_Key: poi.inspected
+    m_Metadata:
+      m_Items: []
+  - m_Id: 721994073477123
+    m_Key: shortcut.open
+    m_Metadata:
+      m_Items: []
+  - m_Id: 721994073477124
+    m_Key: shortcut.unavailable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 721994073477125
+    m_Key: shortcut.already_open
+    m_Metadata:
+      m_Items: []
+  - m_Id: 721994073477126
+    m_Key: shortcut.opened
+    m_Metadata:
+      m_Items: []
+  - m_Id: 721994073477127
+    m_Key: rest_site.rest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 721994073477128
+    m_Key: rest_site.recovered
+    m_Metadata:
+      m_Items: []
+  - m_Id: 721994073477129
+    m_Key: rest_site.already_full
+    m_Metadata:
+      m_Items: []
+  - m_Id: 721994073477130
+    m_Key: rest_site.no_party
+    m_Metadata:
+      m_Items: []
+  - m_Id: 721994073477131
+    m_Key: rest_site.unavailable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 721994073477132
+    m_Key: party_comment.format
+    m_Metadata:
+      m_Items: []
+  - m_Id: 721994073477133
+    m_Key: poi.prototype_memory_stone.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 721994073477134
+    m_Key: poi.prototype_memory_stone.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 721994073477135
+    m_Key: shortcut.prototype_route_gate.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 721994073477136
+    m_Key: rest_site.prototype_route.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 721994073477137
+    m_Key: party_comment.prototype_jonah.speaker
+    m_Metadata:
+      m_Items: []
+  - m_Id: 721994073477138
+    m_Key: party_comment.prototype_jonah.memory_stone
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 5254404052779008000
+  references:
+    version: 2
+    RefIds:
+    - rid: 5254404052779008000
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1785491217101

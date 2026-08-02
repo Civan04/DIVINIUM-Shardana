@@ -23,7 +23,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 566726656
-    m_Localized: The party is already at full health.
+    m_Localized: The party does not need to recover.
     m_Metadata:
       m_Items: []
   - m_Id: 566726658
@@ -43,11 +43,13 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 894085947166721
-    m_Localized: The party rested at {0} for {1} Bronze. All HP were restored.
+    m_Localized: The party rested at {0} for {1} Bronze. HP and conditions were fully
+      restored.
     m_Metadata:
       m_Items: []
   - m_Id: 894085947166722
-    m_Localized: The party rested at {0} free of charge. All HP were restored.
+    m_Localized: The party rested at {0} free of charge. HP and conditions were fully
+      restored.
     m_Metadata:
       m_Items: []
   - m_Id: 894085947166723

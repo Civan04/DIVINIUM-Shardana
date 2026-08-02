@@ -242,7 +242,8 @@ namespace DiviniumShardana.UI
             if (sceneView == null ||
                 !sceneView.HasCoreReferences ||
                 CombatController.IsCombatActive ||
-                ShopController.IsOpen)
+                ShopController.IsOpen ||
+                GameOverController.IsOpen)
             {
                 return;
             }

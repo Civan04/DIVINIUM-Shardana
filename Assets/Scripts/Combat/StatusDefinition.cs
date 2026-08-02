@@ -14,6 +14,7 @@ namespace DiviniumShardana.Combat
         [SerializeField, Min(0)] private int defaultDurationRounds;
         [SerializeField] private StatusStackPolicy stackPolicy = StatusStackPolicy.RefreshAndKeepStrongest;
         [SerializeField] private StatusDispelGroup dispelGroup;
+        [SerializeField] private StatusPersistence persistence;
         [SerializeField] private string bossConversionStatusId;
         [SerializeField] private List<StatusEffectProfile> effects =
             new List<StatusEffectProfile>();
@@ -26,6 +27,7 @@ namespace DiviniumShardana.Combat
         public int DefaultDurationRounds => defaultDurationRounds;
         public StatusStackPolicy StackPolicy => stackPolicy;
         public StatusDispelGroup DispelGroup => dispelGroup;
+        public StatusPersistence Persistence => persistence;
         public string BossConversionStatusId => bossConversionStatusId;
         public IReadOnlyList<StatusEffectProfile> Effects => effects;
         public Sprite Icon => icon;
@@ -42,7 +44,9 @@ namespace DiviniumShardana.Combat
             string configuredBossConversion = "",
             IReadOnlyList<StatusEffectProfile> configuredEffects = null,
             StatusStackPolicy configuredStackPolicy =
-                StatusStackPolicy.RefreshAndKeepStrongest)
+                StatusStackPolicy.RefreshAndKeepStrongest,
+            StatusPersistence configuredPersistence =
+                StatusPersistence.CombatOnly)
         {
             statusId = configuredId;
             displayName.Configure("status." + configuredId + ".name", englishName, italianName);
@@ -51,6 +55,7 @@ namespace DiviniumShardana.Combat
             defaultDurationRounds = Mathf.Max(0, configuredDuration);
             stackPolicy = configuredStackPolicy;
             dispelGroup = configuredDispelGroup;
+            persistence = configuredPersistence;
             bossConversionStatusId = configuredBossConversion;
             effects = configuredEffects != null
                 ? new List<StatusEffectProfile>(configuredEffects)

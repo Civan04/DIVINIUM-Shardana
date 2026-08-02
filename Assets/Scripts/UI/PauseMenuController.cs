@@ -108,7 +108,8 @@ namespace DiviniumShardana.UI
 
         private void Update()
         {
-            if (CheatConsole.IsOpen)
+            if (CheatConsole.IsOpen ||
+                GameOverController.IsOpen)
             {
                 return;
             }
@@ -161,7 +162,9 @@ namespace DiviniumShardana.UI
 
         public void OpenPauseMenu()
         {
-            if (CombatController.IsCombatActive || ShopController.IsOpen)
+            if (CombatController.IsCombatActive ||
+                ShopController.IsOpen ||
+                GameOverController.IsOpen)
             {
                 return;
             }

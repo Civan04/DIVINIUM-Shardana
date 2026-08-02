@@ -31,6 +31,11 @@ namespace DiviniumShardana.SaveSystem
             saveData.player.maxMana = Mathf.Max(0, maxMana);
             saveData.player.position = new SerializableVector3(transform.position);
             saveData.player.rotationY = transform.eulerAngles.y;
+            checkpointId =
+                saveData.checkpoint != null &&
+                saveData.checkpoint.IsValid
+                    ? saveData.checkpoint.checkpointId
+                    : checkpointId;
             saveData.player.checkpointId = checkpointId;
         }
 
@@ -49,7 +54,11 @@ namespace DiviniumShardana.SaveSystem
             currentHealth = Mathf.Clamp(saveData.player.currentHealth, 0, maxHealth);
             maxMana = Mathf.Max(0, saveData.player.maxMana);
             currentMana = Mathf.Clamp(saveData.player.currentMana, 0, maxMana);
-            checkpointId = saveData.player.checkpointId;
+            checkpointId =
+                saveData.checkpoint != null &&
+                saveData.checkpoint.IsValid
+                    ? saveData.checkpoint.checkpointId
+                    : saveData.player.checkpointId;
             CharacterController characterController = GetComponent<CharacterController>();
             bool controllerWasEnabled = characterController != null && characterController.enabled;
             if (controllerWasEnabled)

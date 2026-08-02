@@ -121,7 +121,9 @@ namespace DiviniumShardana.Editor
                     "Game Menu fast travel references are incomplete.");
                 Require(area != null && player != null,
                     "Map area or player is unavailable.");
-                Require(area.Markers.Count == 3,
+                Require(
+                    area.Markers.Count >= 3 &&
+                    CountFastTravelDestinations(area) == 3,
                     "Prototype fast travel destinations are incomplete.");
 
                 frame = 0;
@@ -278,6 +280,22 @@ namespace DiviniumShardana.Editor
             }
             throw new InvalidOperationException(
                 "Marker '" + markerId + "' is missing.");
+        }
+
+        private static int CountFastTravelDestinations(
+            MapAreaDefinition mapArea)
+        {
+            int count = 0;
+            IReadOnlyList<MapMarkerDefinition> markers =
+                mapArea.Markers;
+            for (int i = 0; i < markers.Count; i++)
+            {
+                if (markers[i]?.FastTravelPoint == true)
+                {
+                    count++;
+                }
+            }
+            return count;
         }
 
         private static void Teleport(Vector3 position)

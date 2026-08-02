@@ -1322,14 +1322,14 @@ namespace DiviniumShardana.Editor
                         "Rest at the inn - Free",
                         "Riposa alla locanda - Gratis"),
                     ["feedback.rested_paid"] = Pair(
-                        "The party rested at {0} for {1} Bronze. All HP were restored.",
-                        "Il party ha riposato a {0} per {1} Bronzo. Tutti gli HP sono stati ripristinati."),
+                        "The party rested at {0} for {1} Bronze. HP and conditions were fully restored.",
+                        "Il party ha riposato a {0} per {1} Bronzo. Gli HP e le condizioni sono stati ripristinati completamente."),
                     ["feedback.rested_free"] = Pair(
-                        "The party rested at {0} free of charge. All HP were restored.",
-                        "Il party ha riposato gratuitamente a {0}. Tutti gli HP sono stati ripristinati."),
+                        "The party rested at {0} free of charge. HP and conditions were fully restored.",
+                        "Il party ha riposato gratuitamente a {0}. Gli HP e le condizioni sono stati ripristinati completamente."),
                     ["feedback.already_full"] = Pair(
-                        "The party is already at full health.",
-                        "Il party ha gia tutti gli HP."),
+                        "The party does not need to recover.",
+                        "Il party non ha bisogno di cure."),
                     ["feedback.insufficient_bronze"] = Pair(
                         "You need {0} Bronze to rest at {1}.",
                         "Servono {0} Bronzo per riposare a {1}."),

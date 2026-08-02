@@ -23,7 +23,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 566726656
-    m_Localized: Il party ha gia tutti gli HP.
+    m_Localized: Il party non ha bisogno di cure.
     m_Metadata:
       m_Items: []
   - m_Id: 566726658
@@ -43,13 +43,13 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 894085947166721
-    m_Localized: Il party ha riposato a {0} per {1} Bronzo. Tutti gli HP sono stati
-      ripristinati.
+    m_Localized: Il party ha riposato a {0} per {1} Bronzo. Gli HP e le condizioni
+      sono stati ripristinati completamente.
     m_Metadata:
       m_Items: []
   - m_Id: 894085947166722
-    m_Localized: Il party ha riposato gratuitamente a {0}. Tutti gli HP sono stati
-      ripristinati.
+    m_Localized: Il party ha riposato gratuitamente a {0}. Gli HP e le condizioni
+      sono stati ripristinati completamente.
     m_Metadata:
       m_Items: []
   - m_Id: 894085947166723

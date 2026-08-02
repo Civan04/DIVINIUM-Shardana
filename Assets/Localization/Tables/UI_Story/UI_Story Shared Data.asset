@@ -1,0 +1,124 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: UI_Story Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: UI_Story
+  m_TableCollectionNameGuidString: 06d7631db6ac24430a1b8f3dfef72a58
+  m_Entries:
+  - m_Id: 478646272
+    m_Key: slideshow.continue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 499617792
+    m_Key: slideshow.finish
+    m_Metadata:
+      m_Items: []
+  - m_Id: 503812096
+    m_Key: slideshow.skip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 503812097
+    m_Key: sequence.begin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 503812098
+    m_Key: sequence.unavailable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 503812099
+    m_Key: gate.inspect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 503812100
+    m_Key: gate.locked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 503812101
+    m_Key: exit.travel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 503812102
+    m_Key: exit.inspect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 503812103
+    m_Key: exit.locked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 503812104
+    m_Key: exit.unavailable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 503812105
+    m_Key: exit.loading
+    m_Metadata:
+      m_Items: []
+  - m_Id: 503812106
+    m_Key: prototype.chapter.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 503812107
+    m_Key: prototype.chapter.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 503812108
+    m_Key: prototype.sequence.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 503812109
+    m_Key: prototype.slide.first.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 503812110
+    m_Key: prototype.slide.first.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 503812111
+    m_Key: prototype.slide.second.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 503812112
+    m_Key: prototype.slide.second.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 503812113
+    m_Key: prototype.gate.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 503812114
+    m_Key: prototype.gate.locked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 503812115
+    m_Key: prototype.exit.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 503812116
+    m_Key: prototype.exit.locked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 503812117
+    m_Key: prototype.arrival.location
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 3316997943204511744
+  references:
+    version: 2
+    RefIds:
+    - rid: 3316997943204511744
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1785687258622

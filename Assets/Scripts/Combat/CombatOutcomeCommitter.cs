@@ -78,7 +78,7 @@ namespace DiviniumShardana.Combat
                 return result;
             }
 
-            PersistPartyHealth(session, party);
+            PersistPartyState(session, party);
             if (session.Outcome == CombatOutcome.Escaped)
             {
                 result.BronzeLost = ApplyEscapePenalty(inventory);
@@ -112,7 +112,7 @@ namespace DiviniumShardana.Combat
             return result;
         }
 
-        private static void PersistPartyHealth(
+        private static void PersistPartyState(
             CombatSession session,
             PartyRosterComponent party)
         {
@@ -121,9 +121,37 @@ namespace DiviniumShardana.Combat
                  memberIndex++)
             {
                 CombatantState combatant = session.Party[memberIndex];
-                party.SetCurrentHealth(
+                var persistentStatuses =
+                    new List<PartyStatusSaveData>();
+                for (int statusIndex = 0;
+                     statusIndex < combatant.Statuses.Count;
+                     statusIndex++)
+                {
+                    CombatStatusState status =
+                        combatant.Statuses[statusIndex];
+                    if (status?.Definition == null ||
+                        status.Definition.Persistence !=
+                        StatusPersistence.BetweenBattles)
+                    {
+                        continue;
+                    }
+
+                    persistentStatuses.Add(new PartyStatusSaveData
+                    {
+                        statusId = status.Definition.StatusId,
+                        strength = status.Strength,
+                        remainingRounds = status.ExpiresByRound
+                            ? Mathf.Max(1, status.RemainingRounds)
+                            : -1
+                    });
+                }
+
+                party.ApplyCombatState(
                     combatant.DefinitionId,
-                    combatant.CurrentHealth);
+                    combatant.IsDefeated
+                        ? 1
+                        : combatant.CurrentHealth,
+                    persistentStatuses);
             }
         }
 

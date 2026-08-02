@@ -38,7 +38,8 @@ namespace DiviniumShardana.Dialogue
         SetPartyMemberAvailability,
         BeginStoryDay,
         SetWeatherOverride,
-        ClearWeatherOverride
+        ClearWeatherOverride,
+        BeginStorySequence
     }
 
     [Serializable]

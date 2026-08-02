@@ -1401,7 +1401,8 @@ namespace DiviniumShardana.UI
             SetText(
                 activeView.inventoryTargetHealthText,
                 Localize("inventory.level_short", "LV", "LIV") + " " + member.level +
-                " | HP " + member.currentHealth + " / " + party.GetMaximumHealth(member));
+                " | HP " + member.currentHealth + " / " + party.GetMaximumHealth(member) +
+                BuildConditionSuffix(member, false, 1));
         }
 
         private void UseSelectedInventoryItem()
@@ -1721,6 +1722,11 @@ namespace DiviniumShardana.UI
                         "inventory.target_defeated",
                         "Healing items cannot revive a defeated member.",
                         "Gli oggetti curativi non possono rianimare un membro sconfitto.");
+                case ExplorationItemUseResult.NoRemovableStatus:
+                    return Localize(
+                        "inventory.no_removable_status",
+                        "The selected member has no removable common status.",
+                        "Il membro selezionato non ha status comuni rimovibili.");
                 case ExplorationItemUseResult.MaximumLevel:
                     return Localize(
                         "inventory.maximum_level",
@@ -1734,8 +1740,8 @@ namespace DiviniumShardana.UI
                 case ExplorationItemUseResult.UnsupportedEffect:
                     return Localize(
                         "inventory.effect_not_available",
-                        "This effect requires the future persistent status system.",
-                        "Questo effetto richiede il futuro sistema persistente degli status.");
+                        "This effect cannot be used while exploring.",
+                        "Questo effetto non puo essere usato durante l'esplorazione.");
                 default:
                     return Localize(
                         "inventory.invalid_target",
@@ -1900,7 +1906,9 @@ namespace DiviniumShardana.UI
                     ResolveCharacterName(member.characterId),
                     ResolveCharacterRole(definition),
                     Localize("party.level_short", "LV", "LIV") + " " + member.level,
-                    member.currentHealth + " / " + maximumHealth,
+                    member.currentHealth <= 0
+                        ? "KO | 0 / " + maximumHealth
+                        : member.currentHealth + " / " + maximumHealth,
                     maximumHealth > 0 ? member.currentHealth / (float)maximumHealth : 0f,
                     definition.Portrait,
                     selectedPartySlotIndex == slotIndex);
@@ -1932,14 +1940,16 @@ namespace DiviniumShardana.UI
             CharacterDefinition definition)
         {
             bool active = member.activeSlotIndex >= 0;
+            string deploymentStatus = active
+                ? Localize("party.status.active", "ACTIVE", "ATTIVO") +
+                    " " + (member.activeSlotIndex + 1)
+                : Localize("party.status.reserve", "RESERVE", "RISERVA");
             item.Apply(
                 ResolveCharacterName(member.characterId),
                 ResolveCharacterRole(definition),
                 Localize("party.level_short", "LV", "LIV") + " " + member.level,
-                active
-                    ? Localize("party.status.active", "ACTIVE", "ATTIVO") +
-                        " " + (member.activeSlotIndex + 1)
-                    : Localize("party.status.reserve", "RESERVE", "RISERVA"),
+                deploymentStatus +
+                    BuildConditionSuffix(member, false, 1),
                 definition?.Portrait,
                 string.Equals(
                     selectedPartyCharacterId,
@@ -2011,12 +2021,16 @@ namespace DiviniumShardana.UI
             SetText(
                 activeView.partyLevelText,
                 Localize("party.level", "Level", "Livello") + " " + member.level);
+            string activeState = member.activeSlotIndex >= 0
+                ? Localize("party.active_slot", "Active slot", "Slot attivo") +
+                    " " + (member.activeSlotIndex + 1)
+                : Localize(
+                    "party.reserve_member",
+                    "Reserve member",
+                    "Membro di riserva");
             SetText(
                 activeView.partyActiveStateText,
-                member.activeSlotIndex >= 0
-                    ? Localize("party.active_slot", "Active slot", "Slot attivo") +
-                        " " + (member.activeSlotIndex + 1)
-                    : Localize("party.reserve_member", "Reserve member", "Membro di riserva"));
+                activeState + BuildConditionSuffix(member, true, 3));
             SetText(activeView.partyDescriptionText, definition.Description?.Resolve());
 
             int maximumHealth = party.GetMaximumHealth(member);
@@ -2046,6 +2060,71 @@ namespace DiviniumShardana.UI
             PopulatePartyTalismanOptions(member);
             RefreshPartyCompositionAction(member);
             SetText(activeView.partyFeedbackText, partyActionFeedback);
+        }
+
+        private string BuildConditionSuffix(
+            PartyMemberSaveData member,
+            bool includeLabel,
+            int maximumVisibleConditions)
+        {
+            if (member == null)
+            {
+                return string.Empty;
+            }
+
+            var conditions = new List<string>();
+            if (member.currentHealth <= 0)
+            {
+                conditions.Add(
+                    Localize("party.status.ko", "KO", "KO"));
+            }
+
+            if (member.statuses != null)
+            {
+                for (int i = 0; i < member.statuses.Count; i++)
+                {
+                    PartyStatusSaveData savedStatus = member.statuses[i];
+                    if (savedStatus == null ||
+                        string.IsNullOrWhiteSpace(savedStatus.statusId))
+                    {
+                        continue;
+                    }
+
+                    StatusDefinition definition =
+                        party.FindStatusDefinition(savedStatus.statusId);
+                    string statusName =
+                        definition?.DisplayName?.Resolve();
+                    conditions.Add(
+                        string.IsNullOrWhiteSpace(statusName)
+                            ? HumanizeId(savedStatus.statusId)
+                            : statusName);
+                }
+            }
+
+            if (conditions.Count == 0)
+            {
+                return string.Empty;
+            }
+
+            string prefix = includeLabel
+                ? Localize(
+                    "party.conditions",
+                    "Conditions",
+                    "Condizioni") + ": "
+                : string.Empty;
+            int visibleCount = Mathf.Clamp(
+                maximumVisibleConditions,
+                1,
+                conditions.Count);
+            string summary = string.Join(
+                ", ",
+                conditions.GetRange(0, visibleCount));
+            if (visibleCount < conditions.Count)
+            {
+                summary += ", +" +
+                    (conditions.Count - visibleCount);
+            }
+            return " | " + prefix + summary;
         }
 
         private void RebuildPartyStats(CombatStatBlock stats)

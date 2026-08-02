@@ -182,6 +182,12 @@ namespace DiviniumShardana.Combat
         Unique
     }
 
+    public enum StatusPersistence
+    {
+        CombatOnly,
+        BetweenBattles
+    }
+
     public enum StatusEffectKind
     {
         AttackPercent,

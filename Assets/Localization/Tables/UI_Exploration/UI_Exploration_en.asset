@@ -1,0 +1,139 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: UI_Exploration_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: fd7b3a1c7185bf217beadf154de5f8ab, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 688361472
+    m_Localized: Collect {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 709332992
+    m_Localized: This pickup is no longer available.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 713527296
+    m_Localized: There is not enough inventory space.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 713527297
+    m_Localized: The pickup could not be collected.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 713527298
+    m_Localized: Bronze cache
+    m_Metadata:
+      m_Items: []
+  - m_Id: 713527299
+    m_Localized: Collected {0} x{1}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 713527300
+    m_Localized: Found {0} Bronze.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 713527301
+    m_Localized: Engage {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 713527302
+    m_Localized: The enemy cannot be engaged right now.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 721994031534080
+    m_Localized: Inspect {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 721994073477120
+    m_Localized: This point of interest cannot be examined.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 721994073477121
+    m_Localized: 'Point of interest discovered: {0}. {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 721994073477122
+    m_Localized: '{0}: {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 721994073477123
+    m_Localized: Open {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 721994073477124
+    m_Localized: This shortcut cannot be opened.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 721994073477125
+    m_Localized: The shortcut is already open.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 721994073477126
+    m_Localized: 'Shortcut opened: {0}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 721994073477127
+    m_Localized: Rest at {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 721994073477128
+    m_Localized: The party rested at {0}. HP and conditions were fully restored.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 721994073477129
+    m_Localized: The party does not need to recover.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 721994073477130
+    m_Localized: There is no active party to recover.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 721994073477131
+    m_Localized: This rest site is unavailable.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 721994073477132
+    m_Localized: '{0}: {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 721994073477133
+    m_Localized: Weathered Memory Stone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 721994073477134
+    m_Localized: Most of the inscription was removed, but one name resisted the chisel.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 721994073477135
+    m_Localized: Maintenance Gate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 721994073477136
+    m_Localized: Route Rest Site
+    m_Metadata:
+      m_Items: []
+  - m_Id: 721994073477137
+    m_Localized: Jonah
+    m_Metadata:
+      m_Items: []
+  - m_Id: 721994073477138
+    m_Localized: Even here, someone tried to erase a name instead of answering it.
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

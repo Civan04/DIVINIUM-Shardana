@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using DiviniumShardana.Party;
 using DiviniumShardana.SaveSystem;
 using UnityEngine;
@@ -20,6 +19,7 @@ namespace DiviniumShardana.World
         public InnRestStatus Status { get; internal set; }
         public int RestoredHealth { get; internal set; }
         public int RestoredMembers { get; internal set; }
+        public int RemovedStatuses { get; internal set; }
         public int RequiredPrice { get; internal set; }
         public int PricePaid { get; internal set; }
         public bool WasFree { get; internal set; }
@@ -84,33 +84,15 @@ namespace DiviniumShardana.World
                 return result;
             }
 
-            int validMembers = 0;
-            var woundedMembers = new List<PartyMemberSaveData>();
-            for (int i = 0; i < party.ActiveCharacterIds.Count; i++)
-            {
-                PartyMemberSaveData member =
-                    party.FindMember(party.ActiveCharacterIds[i]);
-                if (member == null || !member.isAvailable)
-                {
-                    continue;
-                }
-
-                validMembers++;
-                int maximumHealth = party.GetMaximumHealth(member);
-                if (member.currentHealth >= maximumHealth)
-                {
-                    continue;
-                }
-                woundedMembers.Add(member);
-            }
-
-            if (validMembers == 0)
+            PartyRecoveryPreview preview =
+                PartyRecoveryUtility.EvaluateActiveParty(party);
+            if (!preview.HasActiveParty)
             {
                 result.Status = InnRestStatus.PartyUnavailable;
                 return result;
             }
 
-            if (woundedMembers.Count == 0)
+            if (!preview.NeedsRecovery)
             {
                 result.Status = InnRestStatus.AlreadyRested;
                 RestCompleted?.Invoke(city, result);
@@ -125,22 +107,11 @@ namespace DiviniumShardana.World
             }
             result.PricePaid = result.RequiredPrice;
 
-            for (int i = 0; i < woundedMembers.Count; i++)
-            {
-                PartyMemberSaveData member = woundedMembers[i];
-                int maximumHealth = party.GetMaximumHealth(member);
-                int restored =
-                    Mathf.Max(0, maximumHealth - member.currentHealth);
-                if (restored <= 0 ||
-                    !party.SetCurrentHealth(
-                        member.characterId,
-                        maximumHealth))
-                {
-                    continue;
-                }
-                result.RestoredHealth += restored;
-                result.RestoredMembers++;
-            }
+            PartyRecoveryResult recovery =
+                PartyRecoveryUtility.RecoverActiveParty(party);
+            result.RestoredHealth = recovery.RestoredHealth;
+            result.RemovedStatuses = recovery.RemovedStatuses;
+            result.RestoredMembers = recovery.RestoredMembers;
 
             result.Status = InnRestStatus.Rested;
             RestCompleted?.Invoke(city, result);
