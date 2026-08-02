@@ -117,7 +117,8 @@ namespace DiviniumShardana.Editor
                 arrivalPoint = Find<SceneArrivalPoint>();
                 sequenceInteractable = Find<
                     StorySequenceInteractable>();
-                gate = Find<StoryRouteGateInteractable>();
+                gate = GameObject.Find("Prototype Story Route Gate")
+                    ?.GetComponent<StoryRouteGateInteractable>();
                 sceneExit = Find<StorySceneExitInteractable>();
                 dialogue = Find<DialogueController>();
 
@@ -247,10 +248,6 @@ namespace DiviniumShardana.Editor
                         FindObjectsSortMode.None).Length == 1 &&
                 UnityEngine.Object.FindObjectsByType<
                     StorySequenceInteractable>(
-                        FindObjectsInactive.Include,
-                        FindObjectsSortMode.None).Length == 1 &&
-                UnityEngine.Object.FindObjectsByType<
-                    StoryRouteGateInteractable>(
                         FindObjectsInactive.Include,
                         FindObjectsSortMode.None).Length == 1 &&
                 UnityEngine.Object.FindObjectsByType<

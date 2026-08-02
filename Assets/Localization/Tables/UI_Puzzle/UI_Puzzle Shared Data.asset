@@ -1,0 +1,116 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: UI_Puzzle Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: UI_Puzzle
+  m_TableCollectionNameGuidString: 63c65d730ef85a78b8d714dd29409704
+  m_Entries:
+  - m_Id: 621252608
+    m_Key: puzzle.unavailable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 646418432
+    m_Key: puzzle.already_solved
+    m_Metadata:
+      m_Items: []
+  - m_Id: 646418433
+    m_Key: puzzle.adjusted
+    m_Metadata:
+      m_Items: []
+  - m_Id: 646418434
+    m_Key: puzzle.sequence_mistake
+    m_Metadata:
+      m_Items: []
+  - m_Id: 650612736
+    m_Key: puzzle.sequence_progress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 650612737
+    m_Key: puzzle.solved
+    m_Metadata:
+      m_Items: []
+  - m_Id: 650612738
+    m_Key: mechanism.press
+    m_Metadata:
+      m_Items: []
+  - m_Id: 650612739
+    m_Key: mechanism.adjust
+    m_Metadata:
+      m_Items: []
+  - m_Id: 650612740
+    m_Key: mechanism.valve_a.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 650612741
+    m_Key: mechanism.valve_b.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 650612742
+    m_Key: mechanism.valve_c.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 650612743
+    m_Key: mechanism.seal_a.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 650612744
+    m_Key: mechanism.seal_b.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 650612745
+    m_Key: mechanism.seal_c.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 650612746
+    m_Key: puzzle.prototype_hydraulic_balance.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 650612747
+    m_Key: puzzle.prototype_hydraulic_balance.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 650612748
+    m_Key: puzzle.prototype_hydraulic_balance.success
+    m_Metadata:
+      m_Items: []
+  - m_Id: 650612749
+    m_Key: puzzle.prototype_hydraulic_balance.mistake
+    m_Metadata:
+      m_Items: []
+  - m_Id: 650612750
+    m_Key: puzzle.prototype_seal_sequence.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 650612751
+    m_Key: puzzle.prototype_seal_sequence.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 650612752
+    m_Key: puzzle.prototype_seal_sequence.success
+    m_Metadata:
+      m_Items: []
+  - m_Id: 650612753
+    m_Key: puzzle.prototype_seal_sequence.mistake
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 3316997944000380928
+  references:
+    version: 2
+    RefIds:
+    - rid: 3316997944000380928
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1785690294042

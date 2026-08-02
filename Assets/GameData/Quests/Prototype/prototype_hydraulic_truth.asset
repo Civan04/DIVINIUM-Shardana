@@ -1,0 +1,91 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5268d6f1ebba1b5a8834c671cde735e, type: 3}
+  m_Name: prototype_hydraulic_truth
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Quests.QuestDefinition
+  questId: prototype_hydraulic_truth
+  category: 1
+  displayName:
+    tableName: GameData
+    entryKey: quest.prototype_hydraulic_truth.name
+    englishFallback: What the Water Remembers
+    italianFallback: Cio che l'acqua ricorda
+  description:
+    tableName: GameData
+    entryKey: quest.prototype_hydraulic_truth.description
+    englishFallback: Restore the hydraulic chamber, gather its traces and determine
+      what the keepers were preserving.
+    italianFallback: Ripristina la camera idraulica, raccogli le sue tracce e scopri
+      cosa preservavano i custodi.
+  locationName:
+    tableName: GameData
+    entryKey: quest.prototype_hydraulic_truth.location
+    englishFallback: Prototype hydraulic chamber
+    italianFallback: Camera idraulica prototipo
+  expectedLevel: 2
+  autoCompleteWhenObjectivesComplete: 1
+  objectives:
+  - objectiveId: restore_channels
+    description:
+      tableName: GameData
+      entryKey: quest.objective.restore_channels.description
+      englishFallback: Balance the sluice channels
+      italianFallback: Equilibra i canali della chiusa
+    requiredAmount: 1
+    mapMarkerId: 
+    objectiveKind: 6
+    targetId: prototype_hydraulic_balance
+  - objectiveId: find_geometry
+    description:
+      tableName: GameData
+      entryKey: quest.objective.find_geometry.description
+      englishFallback: Examine the carved basin
+      italianFallback: Esamina la vasca incisa
+    requiredAmount: 1
+    mapMarkerId: 
+    objectiveKind: 7
+    targetId: prototype_hydraulic_investigation.channel_geometry
+  - objectiveId: find_sequence
+    description:
+      tableName: GameData
+      entryKey: quest.objective.find_sequence.description
+      englishFallback: Read the worn seals
+      italianFallback: Leggi i sigilli usurati
+    requiredAmount: 1
+    mapMarkerId: 
+    objectiveKind: 7
+    targetId: prototype_hydraulic_investigation.worn_sequence
+  - objectiveId: find_record
+    description:
+      tableName: GameData
+      entryKey: quest.objective.find_record.description
+      englishFallback: Recover the sluice record
+      italianFallback: Recupera il registro della chiusa
+    requiredAmount: 1
+    mapMarkerId: 
+    objectiveKind: 7
+    targetId: prototype_hydraulic_investigation.sluice_record
+  - objectiveId: close_case
+    description:
+      tableName: GameData
+      entryKey: quest.objective.close_case.description
+      englishFallback: Test the final deduction
+      italianFallback: Verifica la deduzione finale
+    requiredAmount: 1
+    mapMarkerId: 
+    objectiveKind: 8
+    targetId: prototype_hydraulic_investigation
+  rewards:
+    fixedExperience: 0
+    expectedLevelExperienceFraction: 0.08
+    bronze: 30
+    items: []

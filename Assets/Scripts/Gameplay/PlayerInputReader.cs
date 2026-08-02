@@ -1,3 +1,4 @@
+using DiviniumShardana.Investigation;
 using DiviniumShardana.UI;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -24,6 +25,7 @@ namespace DiviniumShardana.Gameplay
         public bool OpenGameMenuPressedThisFrame => CanReadGameplayInput && OpenGameMenuTogglePressedThisFrame;
         public bool OpenGameMenuTogglePressedThisFrame =>
             !CheatConsole.IsOpen &&
+            !InvestigationController.IsOpen &&
             !LoadingScreen.IsLoading &&
             openGameMenuAction != null &&
             openGameMenuAction.WasPressedThisFrame();

@@ -1,0 +1,79 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22d806f4103facefcb9c3ca60ad714dc, type: 3}
+  m_Name: PrototypeSealSequence
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Puzzles.PuzzleDefinition
+  puzzleId: prototype_seal_sequence
+  displayName:
+    tableName: UI_Puzzle
+    entryKey: puzzle.prototype_seal_sequence.name
+    englishFallback: The Three Seals
+    italianFallback: I tre sigilli
+  description:
+    tableName: UI_Puzzle
+    entryKey: puzzle.prototype_seal_sequence.description
+    englishFallback: Read the wear on the stone and press the seals in the order
+      once used by the keepers.
+    italianFallback: Leggi l'usura della pietra e premi i sigilli nell'ordine usato
+      dai custodi.
+  solutionMode: 1
+  mechanisms:
+  - mechanismId: seal_a
+    displayName:
+      tableName: UI_Puzzle
+      entryKey: mechanism.seal_a.name
+      englishFallback: seal A
+      italianFallback: sigillo A
+    minimumValue: 0
+    maximumValue: 0
+    initialValue: 0
+    solutionValue: 0
+  - mechanismId: seal_b
+    displayName:
+      tableName: UI_Puzzle
+      entryKey: mechanism.seal_b.name
+      englishFallback: seal B
+      italianFallback: sigillo B
+    minimumValue: 0
+    maximumValue: 0
+    initialValue: 0
+    solutionValue: 0
+  - mechanismId: seal_c
+    displayName:
+      tableName: UI_Puzzle
+      entryKey: mechanism.seal_c.name
+      englishFallback: seal C
+      italianFallback: sigillo C
+    minimumValue: 0
+    maximumValue: 0
+    initialValue: 0
+    solutionValue: 0
+  orderedSequence:
+  - seal_b
+  - seal_a
+  - seal_c
+  resetSequenceOnMistake: 1
+  persistPartialProgress: 1
+  successFeedback:
+    tableName: UI_Puzzle
+    entryKey: puzzle.prototype_seal_sequence.success
+    englishFallback: The three seals remain lit.
+    italianFallback: I tre sigilli rimangono accesi.
+  mistakeFeedback:
+    tableName: UI_Puzzle
+    entryKey: puzzle.prototype_seal_sequence.mistake
+    englishFallback: The pattern fades. The sequence must begin again.
+    italianFallback: Il disegno svanisce. La sequenza deve ricominciare.
+  unlockFlags:
+  - prototype.puzzle.sequence_solved
+  startStorySequenceId: 
+  autoSaveOnComplete: 1

@@ -50,6 +50,11 @@ MonoBehaviour:
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 63c65d730ef85a78b8d714dd29409704
+    m_Address: Assets/Localization/Tables/UI_Puzzle/UI_Puzzle Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 63e31d539cd10e43085e7cad3b89dd5d
     m_Address: Assets/Localization/Tables/UI_Settings/UI_Settings Shared Data.asset
     m_ReadOnly: 1
@@ -57,6 +62,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 817ae5ba705b5af46b7a83d5dddc609a
     m_Address: Assets/Localization/Tables/UI_Combat/UI_Combat Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9b4f21e7799e0b7fb8a1bc68f5362fba
+    m_Address: Assets/Localization/Tables/UI_Investigation/UI_Investigation Shared
+      Data.asset
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

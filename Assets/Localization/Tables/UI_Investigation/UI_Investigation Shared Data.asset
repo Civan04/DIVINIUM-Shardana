@@ -1,0 +1,204 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: UI_Investigation Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: UI_Investigation
+  m_TableCollectionNameGuidString: 9b4f21e7799e0b7fb8a1bc68f5362fba
+  m_Entries:
+  - m_Id: 180850688
+    m_Key: board.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850689
+    m_Key: board.clues
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850690
+    m_Key: board.clue_detail
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850691
+    m_Key: board.hypotheses
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850692
+    m_Key: board.hypothesis_help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850693
+    m_Key: board.review_help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850694
+    m_Key: board.close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850695
+    m_Key: board.inspect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850696
+    m_Key: board.unavailable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850697
+    m_Key: case.open
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850698
+    m_Key: case.completed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850699
+    m_Key: clue.unknown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850700
+    m_Key: clue.searching
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850701
+    m_Key: clue.found
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850702
+    m_Key: clue.source
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850703
+    m_Key: clue.source_unknown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850704
+    m_Key: clue.detail_unknown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850705
+    m_Key: clue.inspect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850706
+    m_Key: clue.unavailable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850707
+    m_Key: clue.discovered
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850708
+    m_Key: hypothesis.confirmed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850709
+    m_Key: hypothesis.dismissed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850710
+    m_Key: hypothesis.rejected
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850711
+    m_Key: hypothesis.ready
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850712
+    m_Key: hypothesis.locked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850713
+    m_Key: case.prototype_hydraulic_investigation.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850714
+    m_Key: case.prototype_hydraulic_investigation.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850715
+    m_Key: clue.channel_geometry.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850716
+    m_Key: clue.channel_geometry.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850717
+    m_Key: clue.channel_geometry.source
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850718
+    m_Key: clue.worn_sequence.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850719
+    m_Key: clue.worn_sequence.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850720
+    m_Key: clue.worn_sequence.source
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850721
+    m_Key: clue.sluice_record.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850722
+    m_Key: clue.sluice_record.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850723
+    m_Key: clue.sluice_record.source
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850724
+    m_Key: hypothesis.ceremonial_command.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850725
+    m_Key: hypothesis.ceremonial_command.statement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850726
+    m_Key: hypothesis.ceremonial_command.feedback
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850727
+    m_Key: hypothesis.geometry_not_command.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850728
+    m_Key: hypothesis.geometry_not_command.statement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850729
+    m_Key: hypothesis.geometry_not_command.feedback
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850730
+    m_Key: gate.investigation.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850731
+    m_Key: gate.investigation.locked
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 3316997944000380929
+  references:
+    version: 2
+    RefIds:
+    - rid: 3316997944000380929
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1785690294225

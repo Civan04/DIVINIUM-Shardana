@@ -4,6 +4,7 @@ using System.Text;
 using DiviniumShardana.Audio;
 using DiviniumShardana.Combat;
 using DiviniumShardana.Gameplay;
+using DiviniumShardana.Investigation;
 using DiviniumShardana.Party;
 using DiviniumShardana.Quests;
 using DiviniumShardana.SaveSystem;
@@ -227,6 +228,7 @@ namespace DiviniumShardana.Dialogue
                 dialogue == null ||
                 activeDialogue != null ||
                 CombatController.IsCombatActive ||
+                InvestigationController.IsOpen ||
                 NarrativeSlideshowController.IsPlaying ||
                 LoadingScreen.IsLoading)
             {
@@ -744,6 +746,35 @@ namespace DiviniumShardana.Dialogue
                 case DialogueEventType.BeginStorySequence:
                     return StoryFlowController.TryStartSequence(
                         dialogueEvent.key);
+                case DialogueEventType.DiscoverInvestigationClue:
+                    InvestigationStateSaveComponent investigation =
+                        FindFirstObjectByType<
+                            InvestigationStateSaveComponent>(
+                                FindObjectsInactive.Include);
+                    if (investigation == null ||
+                        string.IsNullOrWhiteSpace(dialogueEvent.key) ||
+                        string.IsNullOrWhiteSpace(dialogueEvent.value))
+                    {
+                        return false;
+                    }
+                    bool discovered = investigation.DiscoverClue(
+                        dialogueEvent.key,
+                        dialogueEvent.value);
+                    if (discovered)
+                    {
+                        FindFirstObjectByType<QuestLogSaveComponent>(
+                            FindObjectsInactive.Include)
+                            ?.ApplyObjectiveEvent(
+                                QuestObjectiveKind.DiscoverClue,
+                                WorldClueInteractable
+                                    .BuildObjectiveTarget(
+                                        dialogueEvent.key,
+                                        dialogueEvent.value));
+                    }
+                    return discovered ||
+                        investigation.IsClueDiscovered(
+                            dialogueEvent.key,
+                            dialogueEvent.value);
                 default:
                     return false;
             }
@@ -895,6 +926,7 @@ namespace DiviniumShardana.Dialogue
         {
             if (activeDialogue != null ||
                 CombatController.IsCombatActive ||
+                InvestigationController.IsOpen ||
                 NarrativeSlideshowController.IsPlaying)
             {
                 return false;

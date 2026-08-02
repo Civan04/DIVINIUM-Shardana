@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
 using DiviniumShardana.Dialogue;
+using DiviniumShardana.Investigation;
 using DiviniumShardana.Party;
+using DiviniumShardana.Puzzles;
 using DiviniumShardana.SaveSystem;
 using DiviniumShardana.World;
 using UnityEngine;
@@ -19,7 +21,10 @@ namespace DiviniumShardana.Story
         ShortcutUnlocked,
         EncounterDefeated,
         PartyMemberAvailable,
-        PartyMemberActive
+        PartyMemberActive,
+        PuzzleSolved,
+        ClueDiscovered,
+        InvestigationCompleted
     }
 
     public enum StoryConditionMatchMode
@@ -107,7 +112,9 @@ namespace DiviniumShardana.Story
             DialogueSaveComponent dialogue,
             StoryFlowStateSaveComponent story,
             ExplorationStateSaveComponent exploration,
-            PartyRosterComponent party)
+            PartyRosterComponent party,
+            PuzzleStateSaveComponent puzzles,
+            InvestigationStateSaveComponent investigations)
         {
             Progress = progress;
             Quests = quests;
@@ -115,6 +122,8 @@ namespace DiviniumShardana.Story
             Story = story;
             Exploration = exploration;
             Party = party;
+            Puzzles = puzzles;
+            Investigations = investigations;
         }
 
         public GameProgressSaveComponent Progress { get; }
@@ -123,6 +132,8 @@ namespace DiviniumShardana.Story
         public StoryFlowStateSaveComponent Story { get; }
         public ExplorationStateSaveComponent Exploration { get; }
         public PartyRosterComponent Party { get; }
+        public PuzzleStateSaveComponent Puzzles { get; }
+        public InvestigationStateSaveComponent Investigations { get; }
 
         public static StoryConditionContext ResolveScene()
         {
@@ -132,7 +143,9 @@ namespace DiviniumShardana.Story
                 Find<DialogueSaveComponent>(),
                 Find<StoryFlowStateSaveComponent>(),
                 Find<ExplorationStateSaveComponent>(),
-                Find<PartyRosterComponent>());
+                Find<PartyRosterComponent>(),
+                Find<PuzzleStateSaveComponent>(),
+                Find<InvestigationStateSaveComponent>());
         }
 
         private static T Find<T>() where T : UnityEngine.Object
@@ -213,6 +226,15 @@ namespace DiviniumShardana.Story
                         ?.isAvailable == true,
                 StoryConditionKind.PartyMemberActive =>
                     IsPartyMemberActive(context.Party, condition.Key),
+                StoryConditionKind.PuzzleSolved =>
+                    context.Puzzles?.IsPuzzleSolved(condition.Key) == true,
+                StoryConditionKind.ClueDiscovered =>
+                    context.Investigations?.IsClueDiscovered(
+                        condition.Key,
+                        condition.SecondaryKey) == true,
+                StoryConditionKind.InvestigationCompleted =>
+                    context.Investigations?.IsCaseCompleted(
+                        condition.Key) == true,
                 _ => false
             };
             return condition.Negate ? !value : value;

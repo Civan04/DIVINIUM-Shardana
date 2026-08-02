@@ -39,7 +39,8 @@ namespace DiviniumShardana.Dialogue
         BeginStoryDay,
         SetWeatherOverride,
         ClearWeatherOverride,
-        BeginStorySequence
+        BeginStorySequence,
+        DiscoverInvestigationClue
     }
 
     [Serializable]
@@ -232,6 +233,14 @@ namespace DiviniumShardana.Dialogue
                 {
                     error = "Quest objective event " + (i + 1) +
                         " on " + owner + " requires an objective ID.";
+                    return false;
+                }
+                if (dialogueEvent.type ==
+                        DialogueEventType.DiscoverInvestigationClue &&
+                    string.IsNullOrWhiteSpace(dialogueEvent.value))
+                {
+                    error = "Investigation clue event " + (i + 1) +
+                        " on " + owner + " requires a clue ID.";
                     return false;
                 }
                 if (dialogueEvent.type ==

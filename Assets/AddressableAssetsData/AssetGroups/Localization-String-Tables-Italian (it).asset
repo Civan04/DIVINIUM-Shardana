@@ -69,8 +69,20 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-it
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 738f08721be37d2858dad2c0a8f0165e
+    m_Address: UI_Investigation_it
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-it
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 73e1e6a8e9638d904b4d383cd3deb972
     m_Address: UI_MainMenu_it
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-it
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 844ae04db8b742b4186aba8aa2e23d89
+    m_Address: UI_Puzzle_it
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-it

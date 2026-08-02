@@ -1,0 +1,133 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4809356c9baa41d268ad30792d60bdc5, type: 3}
+  m_Name: PrototypeHydraulicInvestigation
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Investigation.InvestigationCaseDefinition
+  caseId: prototype_hydraulic_investigation
+  displayName:
+    tableName: UI_Investigation
+    entryKey: case.prototype_hydraulic_investigation.name
+    englishFallback: The Keepers' Pattern
+    italianFallback: Il disegno dei custodi
+  description:
+    tableName: UI_Investigation
+    entryKey: case.prototype_hydraulic_investigation.description
+    englishFallback: Reconstruct why the keepers carved channels and seals into the
+      old hydraulic chamber.
+    italianFallback: Ricostruisci perche i custodi incisero canali e sigilli nella
+      vecchia camera idraulica.
+  clues:
+  - clueId: channel_geometry
+    displayName:
+      tableName: UI_Investigation
+      entryKey: clue.channel_geometry.name
+      englishFallback: Channel geometry
+      italianFallback: Geometria dei canali
+    description:
+      tableName: UI_Investigation
+      entryKey: clue.channel_geometry.description
+      englishFallback: The channels narrow toward the center. Their shape regulates
+        pressure rather than marking rank.
+      italianFallback: I canali si restringono verso il centro. La loro forma regola
+        la pressione, non indica un rango.
+    source:
+      tableName: UI_Investigation
+      entryKey: clue.channel_geometry.source
+      englishFallback: Carved basin
+      italianFallback: Vasca incisa
+  - clueId: worn_sequence
+    displayName:
+      tableName: UI_Investigation
+      entryKey: clue.worn_sequence.name
+      englishFallback: Worn seal sequence
+      italianFallback: Sequenza dei sigilli usurati
+    description:
+      tableName: UI_Investigation
+      entryKey: clue.worn_sequence.description
+      englishFallback: The second seal is deeply worn, followed by the first and
+        then the third.
+      italianFallback: Il secondo sigillo e molto usurato, seguito dal primo e poi
+        dal terzo.
+    source:
+      tableName: UI_Investigation
+      entryKey: clue.worn_sequence.source
+      englishFallback: Keeper's plinth
+      italianFallback: Basamento del custode
+  - clueId: sluice_record
+    displayName:
+      tableName: UI_Investigation
+      entryKey: clue.sluice_record.name
+      englishFallback: Sluice maintenance record
+      italianFallback: Registro di manutenzione della chiusa
+    description:
+      tableName: UI_Investigation
+      entryKey: clue.sluice_record.description
+      englishFallback: 'A scratched note records three valve positions: high, middle,
+        high.'
+      italianFallback: 'Una nota incisa registra tre posizioni: alta, media, alta.'
+    source:
+      tableName: UI_Investigation
+      entryKey: clue.sluice_record.source
+      englishFallback: Opened sluice chamber
+      italianFallback: Camera della chiusa aperta
+  hypotheses:
+  - hypothesisId: ceremonial_command
+    displayName:
+      tableName: UI_Investigation
+      entryKey: hypothesis.ceremonial_command.name
+      englishFallback: A ceremonial command
+      italianFallback: Un comando cerimoniale
+    statement:
+      tableName: UI_Investigation
+      entryKey: hypothesis.ceremonial_command.statement
+      englishFallback: The marks establish a sacred hierarchy among the keepers.
+      italianFallback: I segni stabiliscono una gerarchia sacra tra i custodi.
+    resultFeedback:
+      tableName: UI_Investigation
+      entryKey: hypothesis.ceremonial_command.feedback
+      englishFallback: The wear and channel depth contradict a purely ceremonial
+        use.
+      italianFallback: L'usura e la profondita dei canali contraddicono un uso soltanto
+        cerimoniale.
+    requiredClueIds:
+    - channel_geometry
+    - worn_sequence
+    correct: 0
+  - hypothesisId: geometry_not_command
+    displayName:
+      tableName: UI_Investigation
+      entryKey: hypothesis.geometry_not_command.name
+      englishFallback: Geometry, not command
+      italianFallback: Geometria, non comando
+    statement:
+      tableName: UI_Investigation
+      entryKey: hypothesis.geometry_not_command.statement
+      englishFallback: 'The sequence is a maintenance procedure: geometry controls
+        the flow and the seals preserve its operating order.'
+      italianFallback: 'La sequenza e una procedura di manutenzione: la geometria
+        controlla il flusso e i sigilli ne conservano l''ordine operativo.'
+    resultFeedback:
+      tableName: UI_Investigation
+      entryKey: hypothesis.geometry_not_command.feedback
+      englishFallback: The evidence agrees. The keepers recorded a hydraulic procedure,
+        not a ritual command.
+      italianFallback: Gli indizi concordano. I custodi registrarono una procedura
+        idraulica, non un comando rituale.
+    requiredClueIds:
+    - channel_geometry
+    - worn_sequence
+    - sluice_record
+    correct: 1
+  unlockFlags:
+  - prototype.investigation.hydraulic_truth
+  startStorySequenceId: 
+  autoSaveOnComplete: 1

@@ -69,6 +69,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-en
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cd1cac405d23f02c2a4a84002715445b
+    m_Address: UI_Investigation_en
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: ceca1f91681fb2854a2fbb820174319b
     m_Address: UI_Story_en
     m_ReadOnly: 1
@@ -83,6 +89,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d56366027e9fdffb0b4dae7e1e449942
     m_Address: UI_Settings_en
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d966fee2dd9bade42a6d859764b059be
+    m_Address: UI_Puzzle_en
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en

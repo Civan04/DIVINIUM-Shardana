@@ -6,6 +6,7 @@ using DiviniumShardana.Combat;
 using DiviniumShardana.Dialogue;
 using DiviniumShardana.Economy;
 using DiviniumShardana.Gameplay;
+using DiviniumShardana.Investigation;
 using DiviniumShardana.SaveSystem;
 using UnityEngine;
 using UnityEngine.Audio;
@@ -118,6 +119,10 @@ namespace DiviniumShardana.UI
 
             if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
             {
+                if (InvestigationController.TryHandleBackInput())
+                {
+                    return;
+                }
                 if (ShopController.TryHandleBackInput())
                 {
                     return;

@@ -18,7 +18,10 @@ namespace DiviniumShardana.Quests
         ObtainItem,
         CompleteEncounter,
         CompleteDialogue,
-        CompleteStorySequence
+        CompleteStorySequence,
+        SolvePuzzle,
+        DiscoverClue,
+        CompleteInvestigation
     }
 
     [Serializable]

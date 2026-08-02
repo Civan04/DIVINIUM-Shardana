@@ -1,0 +1,207 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: UI_Investigation_it
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: it
+  m_SharedData: {fileID: 11400000, guid: 9b4f21e7799e0b7fb8a1bc68f5362fba, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 180850688
+    m_Localized: Indagine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850689
+    m_Localized: Indizi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850690
+    m_Localized: Scheda indizio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850691
+    m_Localized: Deduzioni
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850692
+    m_Localized: Raccogli gli indizi richiesti prima di verificare una deduzione.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850693
+    m_Localized: Rivedi gli indizi raccolti per questo caso.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850694
+    m_Localized: Chiudi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850695
+    m_Localized: Esamina {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850696
+    m_Localized: Non puoi consultare l'indagine in questo momento.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850697
+    m_Localized: CASO APERTO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850698
+    m_Localized: CASO CHIUSO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850699
+    m_Localized: Indizio sconosciuto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850700
+    m_Localized: Non ancora scoperto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850701
+    m_Localized: TROVATO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850702
+    m_Localized: 'Fonte: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850703
+    m_Localized: Fonte non disponibile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850704
+    m_Localized: Esplora l'area e interagisci con cio che potrebbe conservare una
+      traccia.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850705
+    m_Localized: Esamina {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850706
+    m_Localized: Qui non c'e altro da scoprire.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850707
+    m_Localized: 'Indizio aggiunto: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850708
+    m_Localized: CONFERMATA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850709
+    m_Localized: SCARTATA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850710
+    m_Localized: RESPINTA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850711
+    m_Localized: VERIFICA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850712
+    m_Localized: SERVONO INDIZI
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850713
+    m_Localized: Il disegno dei custodi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850714
+    m_Localized: Ricostruisci perche i custodi incisero canali e sigilli nella vecchia
+      camera idraulica.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850715
+    m_Localized: Geometria dei canali
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850716
+    m_Localized: I canali si restringono verso il centro. La loro forma regola la
+      pressione, non indica un rango.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850717
+    m_Localized: Vasca incisa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850718
+    m_Localized: Sequenza dei sigilli usurati
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850719
+    m_Localized: Il secondo sigillo e molto usurato, seguito dal primo e poi dal
+      terzo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850720
+    m_Localized: Basamento del custode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850721
+    m_Localized: Registro di manutenzione della chiusa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850722
+    m_Localized: 'Una nota incisa registra tre posizioni: alta, media, alta.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850723
+    m_Localized: Camera della chiusa aperta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850724
+    m_Localized: Un comando cerimoniale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850725
+    m_Localized: I segni stabiliscono una gerarchia sacra tra i custodi.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850726
+    m_Localized: L'usura e la profondita dei canali contraddicono un uso soltanto
+      cerimoniale.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850727
+    m_Localized: Geometria, non comando
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850728
+    m_Localized: 'La sequenza e una procedura di manutenzione: la geometria controlla
+      il flusso e i sigilli ne conservano l''ordine operativo.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850729
+    m_Localized: Gli indizi concordano. I custodi registrarono una procedura idraulica,
+      non un comando rituale.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850730
+    m_Localized: archivio dei custodi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180850731
+    m_Localized: L'archivio risponde soltanto a una conclusione sostenuta da ogni
+      traccia.
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

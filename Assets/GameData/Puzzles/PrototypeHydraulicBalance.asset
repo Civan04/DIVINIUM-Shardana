@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22d806f4103facefcb9c3ca60ad714dc, type: 3}
+  m_Name: PrototypeHydraulicBalance
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Puzzles.PuzzleDefinition
+  puzzleId: prototype_hydraulic_balance
+  displayName:
+    tableName: UI_Puzzle
+    entryKey: puzzle.prototype_hydraulic_balance.name
+    englishFallback: The Balanced Channels
+    italianFallback: I canali in equilibrio
+  description:
+    tableName: UI_Puzzle
+    entryKey: puzzle.prototype_hydraulic_balance.description
+    englishFallback: Align the three sluice valves until the carved channels carry
+      an even flow.
+    italianFallback: Allinea le tre valvole finche i canali incisi trasportano un
+      flusso equilibrato.
+  solutionMode: 0
+  mechanisms:
+  - mechanismId: valve_a
+    displayName:
+      tableName: UI_Puzzle
+      entryKey: mechanism.valve_a.name
+      englishFallback: western valve
+      italianFallback: valvola occidentale
+    minimumValue: 0
+    maximumValue: 2
+    initialValue: 0
+    solutionValue: 2
+  - mechanismId: valve_b
+    displayName:
+      tableName: UI_Puzzle
+      entryKey: mechanism.valve_b.name
+      englishFallback: central valve
+      italianFallback: valvola centrale
+    minimumValue: 0
+    maximumValue: 2
+    initialValue: 0
+    solutionValue: 1
+  - mechanismId: valve_c
+    displayName:
+      tableName: UI_Puzzle
+      entryKey: mechanism.valve_c.name
+      englishFallback: eastern valve
+      italianFallback: valvola orientale
+    minimumValue: 0
+    maximumValue: 2
+    initialValue: 0
+    solutionValue: 2
+  orderedSequence: []
+  resetSequenceOnMistake: 1
+  persistPartialProgress: 1
+  successFeedback:
+    tableName: UI_Puzzle
+    entryKey: puzzle.prototype_hydraulic_balance.success
+    englishFallback: The channels answer in unison. The sluice opens.
+    italianFallback: I canali rispondono all'unisono. La chiusa si apre.
+  mistakeFeedback:
+    tableName: UI_Puzzle
+    entryKey: puzzle.prototype_hydraulic_balance.mistake
+    englishFallback: The water recoils through the wrong channel.
+    italianFallback: L'acqua rifluisce nel canale errato.
+  unlockFlags:
+  - prototype.puzzle.hydraulic_solved
+  startStorySequenceId: 
+  autoSaveOnComplete: 1

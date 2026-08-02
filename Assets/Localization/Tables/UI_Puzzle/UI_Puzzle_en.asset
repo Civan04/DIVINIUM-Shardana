@@ -1,0 +1,112 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: UI_Puzzle_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: 63c65d730ef85a78b8d714dd29409704, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 621252608
+    m_Localized: This mechanism is unavailable.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 646418432
+    m_Localized: The mechanism has already settled.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 646418433
+    m_Localized: '{0}: position {1}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 646418434
+    m_Localized: The sequence breaks and resets.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 650612736
+    m_Localized: Sequence {0} of {1}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 650612737
+    m_Localized: Puzzle solved.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 650612738
+    m_Localized: Press {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 650612739
+    m_Localized: Adjust {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 650612740
+    m_Localized: western valve
+    m_Metadata:
+      m_Items: []
+  - m_Id: 650612741
+    m_Localized: central valve
+    m_Metadata:
+      m_Items: []
+  - m_Id: 650612742
+    m_Localized: eastern valve
+    m_Metadata:
+      m_Items: []
+  - m_Id: 650612743
+    m_Localized: seal A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 650612744
+    m_Localized: seal B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 650612745
+    m_Localized: seal C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 650612746
+    m_Localized: The Balanced Channels
+    m_Metadata:
+      m_Items: []
+  - m_Id: 650612747
+    m_Localized: Align the three sluice valves until the carved channels carry an
+      even flow.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 650612748
+    m_Localized: The channels answer in unison. The sluice opens.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 650612749
+    m_Localized: The water recoils through the wrong channel.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 650612750
+    m_Localized: The Three Seals
+    m_Metadata:
+      m_Items: []
+  - m_Id: 650612751
+    m_Localized: Read the wear on the stone and press the seals in their old order.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 650612752
+    m_Localized: The three seals remain lit.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 650612753
+    m_Localized: The pattern fades. The sequence must begin again.
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

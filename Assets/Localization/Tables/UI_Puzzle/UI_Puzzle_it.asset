@@ -1,0 +1,112 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: UI_Puzzle_it
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: it
+  m_SharedData: {fileID: 11400000, guid: 63c65d730ef85a78b8d714dd29409704, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 621252608
+    m_Localized: Questo meccanismo non e disponibile.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 646418432
+    m_Localized: Il meccanismo si e gia stabilizzato.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 646418433
+    m_Localized: '{0}: posizione {1}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 646418434
+    m_Localized: La sequenza si interrompe e si azzera.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 650612736
+    m_Localized: Sequenza {0} di {1}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 650612737
+    m_Localized: Enigma risolto.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 650612738
+    m_Localized: Premi {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 650612739
+    m_Localized: Regola {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 650612740
+    m_Localized: valvola occidentale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 650612741
+    m_Localized: valvola centrale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 650612742
+    m_Localized: valvola orientale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 650612743
+    m_Localized: sigillo A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 650612744
+    m_Localized: sigillo B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 650612745
+    m_Localized: sigillo C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 650612746
+    m_Localized: I canali in equilibrio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 650612747
+    m_Localized: Allinea le tre valvole finche i canali incisi trasportano un flusso
+      equilibrato.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 650612748
+    m_Localized: I canali rispondono all'unisono. La chiusa si apre.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 650612749
+    m_Localized: L'acqua rifluisce nel canale errato.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 650612750
+    m_Localized: I tre sigilli
+    m_Metadata:
+      m_Items: []
+  - m_Id: 650612751
+    m_Localized: Leggi l'usura della pietra e premi i sigilli nel loro antico ordine.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 650612752
+    m_Localized: I tre sigilli rimangono accesi.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 650612753
+    m_Localized: Il disegno svanisce. La sequenza deve ricominciare.
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []
