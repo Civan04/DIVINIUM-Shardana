@@ -333,7 +333,7 @@ namespace DiviniumShardana.Editor
                 visual.gameObject.activeSelf &&
                 collider.enabled,
                 "Escaping incorrectly removed the world enemy.");
-            combat.ContinueAfterResult();
+            combat.ContinueAfterResultImmediate();
 
             Require(
                 string.IsNullOrEmpty(enemy.Interact(null)) &&
@@ -348,7 +348,7 @@ namespace DiviniumShardana.Editor
                 !visual.gameObject.activeSelf &&
                 !collider.enabled,
                 "Victory did not persistently remove the world enemy.");
-            combat.ContinueAfterResult();
+            combat.ContinueAfterResultImmediate();
 
             var captured = new GameSaveData();
             state.CaptureSave(captured);

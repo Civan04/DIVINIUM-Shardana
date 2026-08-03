@@ -78,6 +78,7 @@ namespace DiviniumShardana.Combat
         private TechniqueDefinition pendingTechnique;
         private ConsumableItemDefinition pendingItem;
         private Coroutine resolutionCoroutine;
+        private Coroutine closingCoroutine;
         private bool outcomeCommitted;
         private int resolvedTimelineCount;
         private int lastUiScreenWidth = -1;
@@ -399,26 +400,58 @@ namespace DiviniumShardana.Combat
 
         public void ContinueAfterResult()
         {
-            if (selectionMode == SelectionMode.Result)
+            if (selectionMode == SelectionMode.Result &&
+                closingCoroutine == null)
             {
                 bool defeated =
                     session != null &&
                     session.Outcome == CombatOutcome.Defeat;
-                CloseCombat(!defeated);
-                if (defeated)
-                {
-                    if (gameOver != null)
-                    {
-                        gameOver.ShowPrepared();
-                    }
-                    else
-                    {
-                        Debug.LogError(
-                            "Combat defeat requires a GameOverController.",
-                            this);
-                    }
-                }
+                closingCoroutine = StartCoroutine(
+                    CloseAfterResultRoutine(defeated));
             }
+        }
+
+        public void ContinueAfterResultImmediate()
+        {
+            if (selectionMode != SelectionMode.Result)
+            {
+                return;
+            }
+
+            bool defeated =
+                session != null &&
+                session.Outcome == CombatOutcome.Defeat;
+            CompleteResultClose(defeated);
+        }
+
+        private IEnumerator CloseAfterResultRoutine(bool defeated)
+        {
+            if (sceneView?.presentationPlayer != null)
+            {
+                yield return sceneView.presentationPlayer.PlayClosing();
+            }
+
+            closingCoroutine = null;
+            CompleteResultClose(defeated);
+        }
+
+        private void CompleteResultClose(bool defeated)
+        {
+            CloseCombat(!defeated);
+            if (!defeated)
+            {
+                return;
+            }
+
+            if (gameOver != null)
+            {
+                gameOver.ShowPrepared();
+                return;
+            }
+
+            Debug.LogError(
+                "Combat defeat requires a GameOverController.",
+                this);
         }
 
         private void BindInterface()
@@ -1522,6 +1555,11 @@ namespace DiviniumShardana.Combat
 
         private void CloseCombat(bool playSound)
         {
+            if (closingCoroutine != null)
+            {
+                StopCoroutine(closingCoroutine);
+                closingCoroutine = null;
+            }
             if (resolutionCoroutine != null)
             {
                 StopCoroutine(resolutionCoroutine);

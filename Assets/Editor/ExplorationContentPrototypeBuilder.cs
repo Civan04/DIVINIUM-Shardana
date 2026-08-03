@@ -52,7 +52,7 @@ namespace DiviniumShardana.Editor
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
             Debug.Log(
-                "Exploration pickup and visible enemy rebuilt in Gameplay.");
+                "Exploration pickup and advanced world enemies rebuilt in Gameplay.");
         }
 
         public static void RebuildFromCommandLine()
@@ -111,6 +111,9 @@ namespace DiviniumShardana.Editor
                 throw new MissingReferenceException(
                     "The mixed_resonance_trial encounter is missing.");
             }
+            EncounterDefinition respawningEncounter =
+                combat.ContentCatalog?.FindEncounter(
+                    "veins_pressure_trial") ?? encounter;
 
             ExplorationStateSaveComponent state =
                 saveSession.GetComponent<ExplorationStateSaveComponent>();
@@ -131,10 +134,18 @@ namespace DiviniumShardana.Editor
                 encounter,
                 enemyMaterial,
                 enemyAccentMaterial);
+            WorldEncounterActor respawningEnemy =
+                FindOrCreateRespawningEnemy(
+                    state,
+                    combat,
+                    respawningEncounter,
+                    enemyMaterial,
+                    enemyAccentMaterial);
 
             EditorUtility.SetDirty(state);
             EditorUtility.SetDirty(pickup);
             EditorUtility.SetDirty(enemy);
+            EditorUtility.SetDirty(respawningEnemy);
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);
         }
@@ -280,7 +291,190 @@ namespace DiviniumShardana.Editor
                 combat,
                 root.transform,
                 visual);
+
+            WorldEnemyPatrolRoute route = FindOrCreatePatrolRoute(
+                "Prototype Visible Enemy Patrol Route",
+                root.transform.position,
+                WorldEnemyPatrolMode.Loop,
+                new[]
+                {
+                    Vector3.zero,
+                    new Vector3(0f, 0f, -4f),
+                    new Vector3(2f, 0f, -4f),
+                    new Vector3(2f, 0f, 0f)
+                });
+            WorldEnemyController controller =
+                root.GetComponent<WorldEnemyController>();
+            if (controller == null)
+            {
+                controller = root.AddComponent<WorldEnemyController>();
+            }
+            controller.Configure(
+                actor,
+                route,
+                1.45f,
+                3.65f,
+                6.5f,
+                115f,
+                0.22f,
+                10f,
+                1.35f,
+                1.3f,
+                0.5f,
+                true);
+            EditorUtility.SetDirty(route);
+            EditorUtility.SetDirty(controller);
             return actor;
+        }
+
+        private static WorldEncounterActor FindOrCreateRespawningEnemy(
+            ExplorationStateSaveComponent state,
+            CombatController combat,
+            EncounterDefinition encounter,
+            Material bodyMaterial,
+            Material accentMaterial)
+        {
+            GameObject root = GameObject.Find(
+                "Prototype Respawning Enemy");
+            if (root == null)
+            {
+                root = new GameObject("Prototype Respawning Enemy");
+                root.transform.position = new Vector3(-8f, 0f, 5f);
+                root.transform.rotation =
+                    Quaternion.Euler(0f, 90f, 0f);
+            }
+
+            BoxCollider interactionCollider =
+                root.GetComponent<BoxCollider>();
+            if (interactionCollider == null)
+            {
+                interactionCollider = root.AddComponent<BoxCollider>();
+            }
+            interactionCollider.isTrigger = true;
+            interactionCollider.center = new Vector3(0f, 0.9f, 0f);
+            interactionCollider.size = new Vector3(1.5f, 1.9f, 1.5f);
+
+            Transform visual = FindOrCreateEmpty(
+                root.transform,
+                "Enemy Visual");
+            visual.localPosition = Vector3.zero;
+
+            Transform body = FindOrCreatePrimitive(
+                visual,
+                "Enemy Body",
+                PrimitiveType.Capsule);
+            body.localPosition = new Vector3(0f, 0.78f, 0f);
+            body.localRotation = Quaternion.identity;
+            body.localScale = new Vector3(0.46f, 0.68f, 0.46f);
+            SetMaterial(body, bodyMaterial);
+
+            Transform crest = FindOrCreatePrimitive(
+                visual,
+                "Enemy Crest",
+                PrimitiveType.Cube);
+            crest.localPosition = new Vector3(0f, 1.5f, 0f);
+            crest.localRotation = Quaternion.Euler(45f, 45f, 0f);
+            crest.localScale = new Vector3(0.28f, 0.28f, 0.28f);
+            SetMaterial(crest, accentMaterial);
+
+            Transform eye = FindOrCreatePrimitive(
+                visual,
+                "Enemy Eye",
+                PrimitiveType.Sphere);
+            eye.localPosition = new Vector3(0f, 1.2f, 0.44f);
+            eye.localRotation = Quaternion.identity;
+            eye.localScale = new Vector3(0.16f, 0.1f, 0.08f);
+            SetMaterial(eye, accentMaterial);
+
+            WorldEncounterActor actor =
+                root.GetComponent<WorldEncounterActor>();
+            if (actor == null)
+            {
+                actor = root.AddComponent<WorldEncounterActor>();
+            }
+            actor.Configure(
+                "cheat_room_respawning_enemy",
+                encounter,
+                WorldEncounterTriggerMode.Contact,
+                false,
+                state,
+                combat,
+                root.transform,
+                visual,
+                WorldEncounterRespawnMode.Timed,
+                8f);
+
+            WorldEnemyPatrolRoute route = FindOrCreatePatrolRoute(
+                "Prototype Respawning Enemy Patrol Route",
+                root.transform.position,
+                WorldEnemyPatrolMode.PingPong,
+                new[]
+                {
+                    Vector3.zero,
+                    new Vector3(0f, 0f, -4f),
+                    new Vector3(-2f, 0f, -4f),
+                    new Vector3(-2f, 0f, 0f)
+                });
+            WorldEnemyController controller =
+                root.GetComponent<WorldEnemyController>();
+            if (controller == null)
+            {
+                controller = root.AddComponent<WorldEnemyController>();
+            }
+            controller.Configure(
+                actor,
+                route,
+                1.8f,
+                4.1f,
+                7.2f,
+                125f,
+                0.12f,
+                12f,
+                1.7f,
+                1.25f,
+                0.3f,
+                true);
+            EditorUtility.SetDirty(route);
+            EditorUtility.SetDirty(controller);
+            return actor;
+        }
+
+        private static WorldEnemyPatrolRoute FindOrCreatePatrolRoute(
+            string routeName,
+            Vector3 origin,
+            WorldEnemyPatrolMode mode,
+            IReadOnlyList<Vector3> waypointOffsets)
+        {
+            GameObject routeRoot = GameObject.Find(routeName);
+            if (routeRoot == null)
+            {
+                routeRoot = new GameObject(routeName);
+            }
+
+            var waypoints = new List<Transform>();
+            for (int i = 0; i < waypointOffsets.Count; i++)
+            {
+                string waypointName = "Waypoint " + (i + 1);
+                Transform waypoint = routeRoot.transform.Find(
+                    waypointName);
+                if (waypoint == null)
+                {
+                    var waypointObject = new GameObject(waypointName);
+                    waypoint = waypointObject.transform;
+                    waypoint.SetParent(routeRoot.transform, true);
+                }
+                waypoint.position = origin + waypointOffsets[i];
+                waypoints.Add(waypoint);
+            }
+
+            WorldEnemyPatrolRoute route =
+                routeRoot.GetComponent<WorldEnemyPatrolRoute>();
+            if (route == null)
+            {
+                route = routeRoot.AddComponent<WorldEnemyPatrolRoute>();
+            }
+            route.Configure(mode, waypoints);
+            return route;
         }
 
         private static Transform FindOrCreateEmpty(

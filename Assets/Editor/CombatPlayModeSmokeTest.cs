@@ -43,6 +43,7 @@ namespace DiviniumShardana.Editor
         private static int originalScreenHeight;
         private static int frame;
         private static int attackRoundCount;
+        private static float transitionDeadline;
         private static TestPhase phase;
         private static readonly Dictionary<string, int>
             initialCombatantCardIds =
@@ -160,8 +161,7 @@ namespace DiviniumShardana.Editor
                 Require(inventory != null, "InventorySaveComponent is missing.");
                 Require(questLog != null, "QuestLogSaveComponent is missing.");
 
-                controller.ActionPresentationDelay =
-                    Application.isBatchMode ? 0.01f : 0.36f;
+                controller.ActionPresentationDelay = 0.36f;
                 SetLocale("en");
                 PreparePersistentState();
                 frame = 0;
@@ -220,6 +220,7 @@ namespace DiviniumShardana.Editor
                             StartEnglishCombat();
                             ValidateOpenCombat();
                             frame = 0;
+                            transitionDeadline = Time.unscaledTime + 2f;
                             phase = TestPhase.WaitOpening16By9;
                         }
                         break;
@@ -227,6 +228,10 @@ namespace DiviniumShardana.Editor
                     case TestPhase.WaitOpening16By9:
                         if (!view.presentationPlayer.IsOpening)
                         {
+                            if (Application.isBatchMode)
+                            {
+                                controller.ActionPresentationDelay = 0.01f;
+                            }
                             ValidateResponsiveLayout();
                             RequestScreenshot("Combat_16x9.png");
                             frame = 0;
@@ -234,7 +239,7 @@ namespace DiviniumShardana.Editor
                             break;
                         }
                         Require(
-                            ++frame < 90,
+                            Time.unscaledTime < transitionDeadline,
                             "Combat opening transition did not finish.");
                         break;
 
@@ -365,6 +370,21 @@ namespace DiviniumShardana.Editor
                         TickAttackRounds();
                         break;
 
+                    case TestPhase.WaitVictoryClose:
+                        if (!CombatController.IsCombatActive &&
+                            !view.root.activeSelf &&
+                            Time.timeScale > 0f)
+                        {
+                            SetLocale("it");
+                            frame = 0;
+                            phase = TestPhase.StartItalianCombat;
+                            break;
+                        }
+                        Require(
+                            Time.unscaledTime < transitionDeadline,
+                            "Combat closing transition did not return to exploration.");
+                        break;
+
                     case TestPhase.StartItalianCombat:
                         if (++frame >= 4)
                         {
@@ -380,8 +400,23 @@ namespace DiviniumShardana.Editor
                             controller.CurrentSelectionMode == "Result")
                         {
                             ValidateItalianEscape();
-                            Complete();
+                            view.resultContinueButton.onClick.Invoke();
+                            frame = 0;
+                            transitionDeadline = Time.unscaledTime + 2f;
+                            phase = TestPhase.WaitItalianClose;
                         }
+                        break;
+
+                    case TestPhase.WaitItalianClose:
+                        if (!CombatController.IsCombatActive &&
+                            Time.timeScale > 0f)
+                        {
+                            Complete();
+                            break;
+                        }
+                        Require(
+                            Time.unscaledTime < transitionDeadline,
+                            "Italian Escape closing transition did not finish.");
                         break;
                 }
             }
@@ -425,7 +460,7 @@ namespace DiviniumShardana.Editor
             Require(
                 Mathf.Approximately(
                     view.presentationPlayer.CombatCanvasAlpha,
-                    1f),
+                    view.presentationPlayer.IsOpening ? 0f : 1f),
                 "Combat opening transition exposed the world canvas.");
             Require(
                 ActiveOptions().Length == 7 &&
@@ -561,14 +596,9 @@ namespace DiviniumShardana.Editor
                 Debug.Log("Combat smoke: victory reached.");
                 ValidateVictory();
                 view.resultContinueButton.onClick.Invoke();
-                Require(
-                    !CombatController.IsCombatActive &&
-                    !view.root.activeSelf &&
-                    Time.timeScale > 0f,
-                    "Combat did not return cleanly to exploration.");
-                SetLocale("it");
                 frame = 0;
-                phase = TestPhase.StartItalianCombat;
+                transitionDeadline = Time.unscaledTime + 2f;
+                phase = TestPhase.WaitVictoryClose;
                 return;
             }
 
@@ -667,11 +697,6 @@ namespace DiviniumShardana.Editor
                 inventory.Bronze == 36 &&
                 controller.LastOutcomeResult.BronzeLost == 4,
                 "Escape did not apply the canonical ten-percent Bronze penalty.");
-            view.resultContinueButton.onClick.Invoke();
-            Require(
-                !CombatController.IsCombatActive &&
-                Time.timeScale > 0f,
-                "Escape did not resume exploration.");
         }
 
         private static bool IsPlanningRound(int round)
@@ -1067,8 +1092,10 @@ namespace DiviniumShardana.Editor
             WaitFirstRound,
             WaitItemRound,
             FinishBattle,
+            WaitVictoryClose,
             StartItalianCombat,
-            WaitItalianEscape
+            WaitItalianEscape,
+            WaitItalianClose
         }
     }
 }

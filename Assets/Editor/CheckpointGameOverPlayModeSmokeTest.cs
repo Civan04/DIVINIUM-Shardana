@@ -370,7 +370,7 @@ namespace DiviniumShardana.Editor
             Require(
                 combat.CurrentSelectionMode == "Result",
                 "Combat did not enter the defeat result state.");
-            combat.ContinueAfterResult();
+            combat.ContinueAfterResultImmediate();
             Require(
                 !CombatController.IsCombatActive,
                 "Combat remained active after opening Game Over.");

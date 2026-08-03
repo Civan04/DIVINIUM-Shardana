@@ -68,6 +68,7 @@ namespace DiviniumShardana.Combat
 
         public bool IsPresenting { get; private set; }
         public bool IsOpening { get; private set; }
+        public bool IsClosing { get; private set; }
         public int ActiveFloatingTextCount => floatingTexts.Count;
         public int PresentedCueCount => presentedCueCount;
         public int SpawnedFloatingTextCount => spawnedFloatingTextCount;
@@ -101,14 +102,43 @@ namespace DiviniumShardana.Combat
             gameObject.SetActive(true);
 
             bool immediate = immediateOpening || ReduceMotionEnabled;
-            combatCanvasGroup.alpha = 1f;
+            combatCanvasGroup.interactable = immediate;
+            combatCanvasGroup.blocksRaycasts = immediate;
+            combatCanvasGroup.alpha = immediate ? 1f : 0f;
             IsOpening = !immediate;
+            IsClosing = false;
             openingCurtain.gameObject.SetActive(!immediate);
-            openingCurtain.alpha = immediate ? 0f : 1f;
+            openingCurtain.ignoreParentGroups = !immediate;
+            openingCurtain.alpha = 0f;
             if (!immediate)
             {
                 StartCoroutine(AnimateOpening());
             }
+        }
+
+        public IEnumerator PlayClosing()
+        {
+            if (ReduceMotionEnabled || openingDuration <= 0f)
+            {
+                yield break;
+            }
+
+            StopAllCoroutines();
+            IsOpening = false;
+            IsPresenting = false;
+            IsClosing = true;
+            combatCanvasGroup.interactable = false;
+            combatCanvasGroup.blocksRaycasts = false;
+            combatCanvasGroup.alpha = 1f;
+            openingCurtain.ignoreParentGroups = true;
+            openingCurtain.gameObject.SetActive(true);
+            openingCurtain.alpha = 0f;
+
+            yield return AnimateCurtain(0f, 1f);
+            combatCanvasGroup.alpha = 0f;
+            yield return AnimateCurtain(1f, 0f);
+
+            IsClosing = false;
         }
 
         public IEnumerator PlayAction(
@@ -187,13 +217,17 @@ namespace DiviniumShardana.Combat
             StopAllCoroutines();
             IsPresenting = false;
             IsOpening = false;
+            IsClosing = false;
             if (combatCanvasGroup != null)
             {
                 combatCanvasGroup.alpha = 1f;
+                combatCanvasGroup.interactable = true;
+                combatCanvasGroup.blocksRaycasts = true;
             }
             if (openingCurtain != null)
             {
                 openingCurtain.alpha = 0f;
+                openingCurtain.ignoreParentGroups = false;
                 openingCurtain.gameObject.SetActive(false);
             }
 
@@ -287,6 +321,19 @@ namespace DiviniumShardana.Combat
 
         private IEnumerator AnimateOpening()
         {
+            yield return AnimateCurtain(0f, 1f);
+            combatCanvasGroup.alpha = 1f;
+            yield return AnimateCurtain(1f, 0f);
+
+            openingCurtain.ignoreParentGroups = false;
+            openingCurtain.gameObject.SetActive(false);
+            combatCanvasGroup.interactable = true;
+            combatCanvasGroup.blocksRaycasts = true;
+            IsOpening = false;
+        }
+
+        private IEnumerator AnimateCurtain(float from, float to)
+        {
             float elapsed = 0f;
             while (elapsed < openingDuration)
             {
@@ -296,12 +343,10 @@ namespace DiviniumShardana.Combat
                     : 1f;
                 float eased =
                     progress * progress * (3f - 2f * progress);
-                openingCurtain.alpha = 1f - eased;
+                openingCurtain.alpha = Mathf.Lerp(from, to, eased);
                 yield return null;
             }
-            openingCurtain.alpha = 0f;
-            openingCurtain.gameObject.SetActive(false);
-            IsOpening = false;
+            openingCurtain.alpha = to;
         }
 
         private IEnumerator AnimateCue(

@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using DiviniumShardana.Combat;
 using DiviniumShardana.Gameplay;
 using UnityEngine;
@@ -11,6 +12,12 @@ namespace DiviniumShardana.World
         Contact
     }
 
+    public enum WorldEncounterRespawnMode
+    {
+        None,
+        Timed
+    }
+
     [DisallowMultipleComponent]
     public sealed class WorldEncounterActor :
         MonoBehaviour,
@@ -21,6 +28,8 @@ namespace DiviniumShardana.World
         [SerializeField] private EncounterDefinition encounter;
         [SerializeField] private WorldEncounterTriggerMode triggerMode;
         [SerializeField] private bool persistVictory = true;
+        [SerializeField] private WorldEncounterRespawnMode respawnMode;
+        [SerializeField, Min(0f)] private float respawnDelay = 20f;
         [SerializeField] private ExplorationStateSaveComponent state;
         [SerializeField] private CombatController combat;
         [SerializeField] private Transform interactionPoint;
@@ -33,11 +42,16 @@ namespace DiviniumShardana.World
         private float animationTime;
         private bool engaged;
         private bool defeatedThisSession;
+        private bool lastAvailable;
+        private Coroutine respawnCoroutine;
 
         public string WorldEncounterId => worldEncounterId;
         public EncounterDefinition Encounter => encounter;
         public WorldEncounterTriggerMode TriggerMode => triggerMode;
         public bool PersistVictory => persistVictory;
+        public WorldEncounterRespawnMode RespawnMode => respawnMode;
+        public float RespawnDelay => respawnDelay;
+        public bool IsEngaged => engaged;
         public bool IsDefeated
         {
             get
@@ -51,6 +65,16 @@ namespace DiviniumShardana.World
         }
         public Transform InteractionTransform =>
             interactionPoint != null ? interactionPoint : transform;
+        public bool CanBeginEncounter =>
+            enabled &&
+            gameObject.activeInHierarchy &&
+            !engaged &&
+            !IsDefeated &&
+            encounter != null &&
+            ResolveCombat() != null &&
+            CombatController.CanStartFromInteraction;
+        public event Action AvailabilityChanged;
+        public event Action Respawned;
 
         private void Awake()
         {
@@ -100,13 +124,21 @@ namespace DiviniumShardana.World
             ExplorationStateSaveComponent configuredState,
             CombatController configuredCombat,
             Transform configuredInteractionPoint = null,
-            Transform configuredVisualRoot = null)
+            Transform configuredVisualRoot = null,
+            WorldEncounterRespawnMode configuredRespawnMode =
+                WorldEncounterRespawnMode.None,
+            float configuredRespawnDelay = 20f)
         {
             worldEncounterId = NormalizeId(
                 configuredWorldEncounterId);
             encounter = configuredEncounter;
             triggerMode = configuredTriggerMode;
-            persistVictory = configuredPersistVictory;
+            respawnMode = configuredRespawnMode;
+            persistVictory = configuredRespawnMode ==
+                WorldEncounterRespawnMode.Timed
+                    ? false
+                    : configuredPersistVictory;
+            respawnDelay = Mathf.Max(0f, configuredRespawnDelay);
             state = configuredState;
             combat = configuredCombat;
             interactionPoint = configuredInteractionPoint;
@@ -164,6 +196,17 @@ namespace DiviniumShardana.World
                 {
                     defeatedThisSession = true;
                 }
+
+                if (respawnMode == WorldEncounterRespawnMode.Timed &&
+                    !persistVictory)
+                {
+                    if (respawnCoroutine != null)
+                    {
+                        StopCoroutine(respawnCoroutine);
+                    }
+                    respawnCoroutine = StartCoroutine(
+                        RespawnAfterDelay());
+                }
             }
             RefreshAvailability();
         }
@@ -179,7 +222,7 @@ namespace DiviniumShardana.World
             BeginEncounter();
         }
 
-        private bool BeginEncounter()
+        public bool TryBeginEncounter()
         {
             if (!CanBeginEncounter)
             {
@@ -198,14 +241,10 @@ namespace DiviniumShardana.World
             return true;
         }
 
-        private bool CanBeginEncounter =>
-            enabled &&
-            gameObject.activeInHierarchy &&
-            !engaged &&
-            !IsDefeated &&
-            encounter != null &&
-            ResolveCombat() != null &&
-            CombatController.CanStartFromInteraction;
+        private bool BeginEncounter()
+        {
+            return TryBeginEncounter();
+        }
 
         private void ResolveReferences()
         {
@@ -253,6 +292,30 @@ namespace DiviniumShardana.World
                         available && !engaged;
                 }
             }
+
+            bool currentlyAvailable = available && !engaged;
+            if (currentlyAvailable != lastAvailable)
+            {
+                lastAvailable = currentlyAvailable;
+                AvailabilityChanged?.Invoke();
+            }
+        }
+
+        private IEnumerator RespawnAfterDelay()
+        {
+            if (respawnDelay > 0f)
+            {
+                yield return new WaitForSeconds(respawnDelay);
+            }
+            else
+            {
+                yield return null;
+            }
+
+            respawnCoroutine = null;
+            defeatedThisSession = false;
+            RefreshAvailability();
+            Respawned?.Invoke();
         }
 
         private static string NormalizeId(string value)
@@ -263,6 +326,11 @@ namespace DiviniumShardana.World
         private void OnValidate()
         {
             worldEncounterId = NormalizeId(worldEncounterId);
+            respawnDelay = Mathf.Max(0f, respawnDelay);
+            if (respawnMode == WorldEncounterRespawnMode.Timed)
+            {
+                persistVictory = false;
+            }
         }
     }
 }
