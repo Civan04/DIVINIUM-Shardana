@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22d806f4103facefcb9c3ca60ad714dc, type: 3}
+  m_Name: gf01_veins_flow
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Puzzles.PuzzleDefinition
+  puzzleId: gf01_veins_flow
+  displayName:
+    tableName: UI_Puzzle
+    entryKey: puzzle.gf01_veins_flow.name
+    englishFallback: The Three Currents
+    italianFallback: Le tre correnti
+  description:
+    tableName: UI_Puzzle
+    entryKey: puzzle.gf01_veins_flow.description
+    englishFallback: Turn the channel discs until the pressure crosses all three
+      branches.
+    italianFallback: "Ruota i dischi dei canali finch\xE9 la pressione attraversa
+      tutti e tre i rami."
+  solutionMode: 0
+  mechanisms:
+  - mechanismId: western_current
+    displayName:
+      tableName: UI_Puzzle
+      entryKey: mechanism.western_current.name
+      englishFallback: Western Current
+      italianFallback: Corrente occidentale
+    minimumValue: 0
+    maximumValue: 2
+    initialValue: 0
+    solutionValue: 1
+  - mechanismId: central_current
+    displayName:
+      tableName: UI_Puzzle
+      entryKey: mechanism.central_current.name
+      englishFallback: Central Current
+      italianFallback: Corrente centrale
+    minimumValue: 0
+    maximumValue: 2
+    initialValue: 0
+    solutionValue: 2
+  - mechanismId: eastern_current
+    displayName:
+      tableName: UI_Puzzle
+      entryKey: mechanism.eastern_current.name
+      englishFallback: Eastern Current
+      italianFallback: Corrente orientale
+    minimumValue: 0
+    maximumValue: 2
+    initialValue: 0
+    solutionValue: 1
+  orderedSequence: []
+  resetSequenceOnMistake: 1
+  persistPartialProgress: 1
+  successFeedback:
+    tableName: UI_Puzzle
+    entryKey: puzzle.gf01_veins_flow.success
+    englishFallback: The three currents meet. The final channel opens.
+    italianFallback: Le tre correnti si incontrano. Il canale finale si apre.
+  mistakeFeedback:
+    tableName: UI_Puzzle
+    entryKey: puzzle.gf01_veins_flow.mistake
+    englishFallback: The pressure disperses before reaching the gate.
+    italianFallback: La pressione si disperde prima di raggiungere la paratia.
+  unlockFlags: []
+  startStorySequenceId: 
+  autoSaveOnComplete: 1

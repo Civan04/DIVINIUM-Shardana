@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b31aa69d4e571759b3c16d36b4f0a07, type: 3}
+  m_Name: gf01_ordeal
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Combat.EncounterDefinition
+  encounterId: gf01_ordeal
+  displayName:
+    tableName: GameData
+    entryKey: encounter.gf01_ordeal.name
+    englishFallback: The Ordeal
+    italianFallback: L'Ordalia
+  description:
+    tableName: GameData
+    entryKey: encounter.gf01_ordeal.description
+    englishFallback: Kaelo faces the Ordeal Warrior in the fixed ritual arena.
+    italianFallback: Kaelo affronta il Guerriero dell'Ordalia nell'arena rituale.
+  fieldConditionName:
+    tableName: GameData
+    entryKey: encounter.gf01_ordeal.field
+    englishFallback: Ritual Stone
+    italianFallback: Pietra rituale
+  enemies:
+  - enemy: {fileID: 11400000, guid: f6f513ea35b5a4db09910e15bd6a44fd, type: 2}
+    count: 1
+  escapeAllowed: 0
+  escapeChance: 0
+  itemRewards: []
+  deterministicSeed: 1101

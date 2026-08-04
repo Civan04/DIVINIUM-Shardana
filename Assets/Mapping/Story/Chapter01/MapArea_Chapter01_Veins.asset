@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd78503b41f4859689b7518b6545aa54, type: 3}
+  m_Name: MapArea_Chapter01_Veins
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Mapping.MapAreaDefinition
+  areaId: chapter01_veins
+  displayName:
+    tableName: UI_GameMenu
+    entryKey: map.chapter01_veins.name
+    englishFallback: Veins of Atlantis
+    italianFallback: Vene di Atlantide
+  description:
+    tableName: UI_GameMenu
+    entryKey: map.chapter01_veins.description
+    englishFallback: Deep channels that carry water and pressure beneath the city.
+    italianFallback: "Canali profondi che portano acqua e pressione sotto la citt\xE0."
+  worldBounds:
+    m_Center: {x: 0, y: 0, z: 0}
+    m_Extent: {x: 10, y: 4, z: 24}
+  minimapOrthographicSize: 8
+  mapCameraHeight: 32
+  revealRadius: 5.5
+  fogResolution: 128
+  cameraBackground: {r: 0.008, g: 0.025, b: 0.05, a: 1}
+  markers: []

@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c78f6046250c1535e9256048b1f259ff, type: 3}
+  m_Name: CellsDeparture
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Story.StorySequenceDefinition
+  sequenceId: gf01_cells_to_arena
+  displayName:
+    tableName: UI_Story
+    entryKey: gf01.sequence.gf01_cells_to_arena.name
+    englishFallback: the door of the Nameless
+    italianFallback: la porta dei Senza Nome
+  prerequisites:
+    matchMode: 0
+    conditions:
+    - kind: 4
+      key: gf01_prologue
+      secondaryKey: 
+      questState: 2
+      negate: 0
+    - kind: 5
+      key: gf01_cell_wall
+      secondaryKey: 
+      questState: 2
+      negate: 0
+    - kind: 5
+      key: gf01_cell_bowl
+      secondaryKey: 
+      questState: 2
+      negate: 0
+    - kind: 5
+      key: gf01_cell_chains
+      secondaryKey: 
+      questState: 2
+      negate: 0
+    - kind: 5
+      key: gf01_neighboring_cell
+      secondaryKey: 
+      questState: 2
+      negate: 0
+  repeatable: 0
+  slideshow: {fileID: 11400000, guid: 061560d87e22ba005807702bcb4eb260, type: 2}
+  unlockFlags: []
+  questEffects: []
+  beginStoryDayId: 
+  setTimeOfDayPhase: 0
+  timeOfDayPhase: 4
+  weatherEffect: 0
+  weatherId: 
+  nextSequenceId: 
+  autoSaveOnComplete: 1
+  destinationSceneName: Chapter01_Arena
+  destinationArrivalId: arena_entry
+  saveBeforeSceneTransition: 1

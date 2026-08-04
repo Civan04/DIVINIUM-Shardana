@@ -1,21 +1,51 @@
+using System;
+using System.Collections.Generic;
 using DiviniumShardana.Gameplay;
+using DiviniumShardana.Story;
 using UnityEngine;
 
 namespace DiviniumShardana.Dialogue
 {
+    [Serializable]
+    public sealed class ConditionalDialogueVariant
+    {
+        [SerializeField] private DialogueAsset dialogue;
+        [SerializeField] private StoryConditionSet conditions =
+            new StoryConditionSet();
+
+        public DialogueAsset Dialogue => dialogue;
+        public StoryConditionSet Conditions => conditions;
+
+        public void Configure(
+            DialogueAsset configuredDialogue,
+            StoryConditionSet configuredConditions)
+        {
+            dialogue = configuredDialogue;
+            conditions = configuredConditions ??
+                new StoryConditionSet();
+        }
+    }
+
     [DisallowMultipleComponent]
     public sealed class NpcDialogueInteractable : MonoBehaviour, IInteractable
     {
         [SerializeField] private DialogueAsset dialogue;
+        [SerializeField] private List<ConditionalDialogueVariant> variants =
+            new List<ConditionalDialogueVariant>();
         [SerializeField] private Transform interactionPoint;
         [SerializeField] private LocalizedDialogueText prompt = new LocalizedDialogueText();
 
         public Transform InteractionTransform => interactionPoint != null ? interactionPoint : transform;
-        public DialogueAsset Dialogue => dialogue;
+        public DialogueAsset Dialogue => ResolveDialogue();
+        public DialogueAsset DefaultDialogue => dialogue;
+        public IReadOnlyList<ConditionalDialogueVariant> Variants => variants;
 
         public bool CanInteract(GameObject interactor)
         {
-            return enabled && gameObject.activeInHierarchy && dialogue != null && DialogueController.CanStartFromInteraction;
+            return enabled &&
+                gameObject.activeInHierarchy &&
+                ResolveDialogue() != null &&
+                DialogueController.CanStartFromInteraction;
         }
 
         public string GetPrompt()
@@ -28,7 +58,13 @@ namespace DiviniumShardana.Dialogue
 
         public string Interact(GameObject interactor)
         {
-            DialogueController.TryStartDialogue(dialogue, gameObject);
+            DialogueAsset resolvedDialogue = ResolveDialogue();
+            if (resolvedDialogue != null)
+            {
+                DialogueController.TryStartDialogue(
+                    resolvedDialogue,
+                    gameObject);
+            }
             return string.Empty;
         }
 
@@ -40,6 +76,43 @@ namespace DiviniumShardana.Dialogue
             {
                 prompt = interactionPrompt;
             }
+        }
+
+        public void ConfigureVariants(
+            IReadOnlyList<ConditionalDialogueVariant>
+                configuredVariants)
+        {
+            variants = configuredVariants != null
+                ? new List<ConditionalDialogueVariant>(
+                    configuredVariants)
+                : new List<ConditionalDialogueVariant>();
+        }
+
+        public DialogueAsset ResolveDialogue()
+        {
+            if (variants != null && variants.Count > 0)
+            {
+                StoryConditionContext context =
+                    StoryConditionContext.ResolveScene();
+                for (int i = 0; i < variants.Count; i++)
+                {
+                    ConditionalDialogueVariant variant = variants[i];
+                    if (variant?.Dialogue != null &&
+                        StoryConditionEvaluator.Evaluate(
+                            variant.Conditions,
+                            context))
+                    {
+                        return variant.Dialogue;
+                    }
+                }
+            }
+            return dialogue;
+        }
+
+        private void OnValidate()
+        {
+            variants ??= new List<ConditionalDialogueVariant>();
+            prompt ??= new LocalizedDialogueText();
         }
     }
 }

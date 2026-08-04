@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b31aa69d4e571759b3c16d36b4f0a07, type: 3}
+  m_Name: gf01_veins_patrol
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Combat.EncounterDefinition
+  encounterId: gf01_veins_patrol
+  displayName:
+    tableName: GameData
+    entryKey: encounter.gf01_veins_patrol.name
+    englishFallback: Veins Patrol
+    italianFallback: Pattuglia delle Vene
+  description:
+    tableName: GameData
+    entryKey: encounter.gf01_veins_patrol.description
+    englishFallback: A human guard advances beside an angelic pressure construct.
+    italianFallback: Una guardia umana avanza accanto a un costrutto angelico di
+      pressione.
+  fieldConditionName:
+    tableName: GameData
+    entryKey: encounter.gf01_veins_patrol.field
+    englishFallback: Deep Pressure
+    italianFallback: Pressione profonda
+  enemies:
+  - enemy: {fileID: 11400000, guid: ca8dc3b0b0324db3e8a618b16a208371, type: 2}
+    count: 1
+  - enemy: {fileID: 11400000, guid: 571d7f19cf184ae488752ab155634af8, type: 2}
+    count: 1
+  escapeAllowed: 1
+  escapeChance: 0.7
+  itemRewards: []
+  deterministicSeed: 1102

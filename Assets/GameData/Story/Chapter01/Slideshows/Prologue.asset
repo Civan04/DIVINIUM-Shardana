@@ -1,0 +1,203 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9be863a1bf65c794684bb72cc5639558, type: 3}
+  m_Name: Prologue
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Story.NarrativeSlideshowDefinition
+  slideshowId: gf01_prologue_fable
+  skippable: 1
+  slides:
+  - image: {fileID: 21300000, guid: 2aa655a2837f1e56bac99dcb7b244682, type: 3}
+    title:
+      tableName: UI_Story
+      entryKey: gf01.prologue.1.title
+      englishFallback: The Long Sleep
+      italianFallback: Il lungo sonno
+    body:
+      tableName: UI_Story
+      entryKey: gf01.prologue.1.body
+      englishFallback: When the two brothers fell into their long sleep, the war
+        did not end. Others carried on their words.
+      italianFallback: "Quando i due fratelli entrarono nel loro lungo sonno, la
+        guerra non fin\xEC. Altri raccolsero le loro parole."
+    minimumDuration: 0.15
+    autoAdvanceDelay: 0
+  - image: {fileID: 21300000, guid: 2aa655a2837f1e56bac99dcb7b244682, type: 3}
+    title:
+      tableName: UI_Story
+      entryKey: gf01.prologue.2.title
+      englishFallback: Protection
+      italianFallback: Protezione
+    body:
+      tableName: UI_Story
+      entryKey: gf01.prologue.2.body
+      englishFallback: 'Those who came from the light said: ''Humankind must be protected.''
+        But they could not agree on what protection meant.'
+      italianFallback: 'Coloro che venivano dalla luce dissero: ''Gli uomini devono
+        essere protetti.'' Ma non seppero accordarsi su cosa significasse proteggerli.'
+    minimumDuration: 0.15
+    autoAdvanceDelay: 0
+  - image: {fileID: 21300000, guid: 2aa655a2837f1e56bac99dcb7b244682, type: 3}
+    title:
+      tableName: UI_Story
+      entryKey: gf01.prologue.3.title
+      englishFallback: Answers of Light
+      italianFallback: Le risposte della luce
+    body:
+      tableName: UI_Story
+      entryKey: gf01.prologue.3.body
+      englishFallback: One wished to give them laws. One wished to show them the
+        truth. One wished to preserve the peace. Another wished to decide who deserved
+        to be saved.
+      italianFallback: "Uno voleva dare loro una legge. Uno voleva mostrare loro
+        la verit\xE0. Uno voleva custodire la pace. Un altro voleva decidere chi
+        meritasse di essere salvato."
+    minimumDuration: 0.15
+    autoAdvanceDelay: 0
+  - image: {fileID: 21300000, guid: 2aa655a2837f1e56bac99dcb7b244682, type: 3}
+    title:
+      tableName: UI_Story
+      entryKey: gf01.prologue.4.title
+      englishFallback: Freedom
+      italianFallback: Liberta
+    body:
+      tableName: UI_Story
+      entryKey: gf01.prologue.4.body
+      englishFallback: 'Those who came from the abyss said: ''Humankind must be free.''
+        But they could not agree on what freedom meant.'
+      italianFallback: 'Coloro che venivano dall''abisso dissero: ''Gli uomini devono
+        essere liberi.'' Ma non seppero accordarsi su cosa significasse liberarli.'
+    minimumDuration: 0.15
+    autoAdvanceDelay: 0
+  - image: {fileID: 21300000, guid: 2aa655a2837f1e56bac99dcb7b244682, type: 3}
+    title:
+      tableName: UI_Story
+      entryKey: gf01.prologue.5.title
+      englishFallback: Answers of the Abyss
+      italianFallback: Le risposte dell'abisso
+    body:
+      tableName: UI_Story
+      entryKey: gf01.prologue.5.body
+      englishFallback: One wished to break every law. One wished to take what others
+        possessed. One wished to devour whatever they desired. Another wished to
+        destroy what they could never have.
+      italianFallback: "Uno voleva spezzare ogni legge. Uno voleva prendere ci\xF2
+        che gli altri possedevano. Uno voleva divorare ci\xF2 che desiderava. Un
+        altro voleva distruggere ci\xF2 che non poteva avere."
+    minimumDuration: 0.15
+    autoAdvanceDelay: 0
+  - image: {fileID: 21300000, guid: 2aa655a2837f1e56bac99dcb7b244682, type: 3}
+    title:
+      tableName: UI_Story
+      entryKey: gf01.prologue.6.title
+      englishFallback: Walls and Passages
+      italianFallback: Mura e varchi
+    body:
+      tableName: UI_Story
+      entryKey: gf01.prologue.6.body
+      englishFallback: Some built walls. Others opened passages. Some offered safety.
+        Others promised freedom.
+      italianFallback: "Gli uni costruirono mura. Gli altri aprirono varchi. Gli
+        uni offrirono sicurezza. Gli altri promisero libert\xE0."
+    minimumDuration: 0.15
+    autoAdvanceDelay: 0
+  - image: {fileID: 21300000, guid: 2aa655a2837f1e56bac99dcb7b244682, type: 3}
+    title:
+      tableName: UI_Story
+      entryKey: gf01.prologue.7.title
+      englishFallback: For Humankind
+      italianFallback: Per gli uomini
+    body:
+      tableName: UI_Story
+      entryKey: gf01.prologue.7.body
+      englishFallback: 'Both sides said: ''We do this for humankind.'' And perhaps,
+        at least in the beginning, some of them truly believed it.'
+      italianFallback: 'Entrambi dissero: ''Lo facciamo per gli uomini.'' E forse,
+        almeno all''inizio, alcuni di loro lo credevano davvero.'
+    minimumDuration: 0.15
+    autoAdvanceDelay: 0
+  - image: {fileID: 21300000, guid: 2aa655a2837f1e56bac99dcb7b244682, type: 3}
+    title:
+      tableName: UI_Story
+      entryKey: gf01.prologue.8.title
+      englishFallback: The Unasked Question
+      italianFallback: La domanda mai posta
+    body:
+      tableName: UI_Story
+      entryKey: gf01.prologue.8.body
+      englishFallback: But no one asked humankind what kind of life they desired.
+        The immortals knew many answers. They did not know that question.
+      italianFallback: "Ma nessuno domand\xF2 agli uomini quale vita desiderassero.
+        Gli immortali conoscevano molte risposte. Non conoscevano quella domanda."
+    minimumDuration: 0.15
+    autoAdvanceDelay: 0
+  - image: {fileID: 21300000, guid: 2aa655a2837f1e56bac99dcb7b244682, type: 3}
+    title:
+      tableName: UI_Story
+      entryKey: gf01.prologue.9.title
+      englishFallback: Perfect Cities
+      italianFallback: Citta perfette
+    body:
+      tableName: UI_Story
+      entryKey: gf01.prologue.9.body
+      englishFallback: And so there arose cities without hunger, laws without disorder,
+        and homes protected from fear. And every gift carried a price.
+      italianFallback: "Cos\xEC nacquero citt\xE0 senza fame, leggi senza disordine
+        e case protette dalla paura. E ogni dono ebbe il suo prezzo."
+    minimumDuration: 0.15
+    autoAdvanceDelay: 0
+  - image: {fileID: 21300000, guid: 2aa655a2837f1e56bac99dcb7b244682, type: 3}
+    title:
+      tableName: UI_Story
+      entryKey: gf01.prologue.10.title
+      englishFallback: The Price of Peace
+      italianFallback: Il prezzo della pace
+    body:
+      tableName: UI_Story
+      entryKey: gf01.prologue.10.body
+      englishFallback: For every wall leaves someone outside. Every law chooses who
+        must obey. Every peace asks someone to remain silent.
+      italianFallback: "Perch\xE9 ogni muro lascia qualcuno fuori. Ogni legge sceglie
+        chi deve obbedire. Ogni pace chiede a qualcuno di restare in silenzio."
+    minimumDuration: 0.15
+    autoAdvanceDelay: 0
+  - image: {fileID: 21300000, guid: 2aa655a2837f1e56bac99dcb7b244682, type: 3}
+    title:
+      tableName: UI_Story
+      entryKey: gf01.prologue.11.title
+      englishFallback: Those Who Paid
+      italianFallback: Coloro che pagarono
+    body:
+      tableName: UI_Story
+      entryKey: gf01.prologue.11.body
+      englishFallback: And while the immortals argued over who was right, it was
+        humankind who paid the price of their answers.
+      italianFallback: E mentre gli immortali discutevano su chi avesse ragione,
+        furono gli uomini a pagare il prezzo delle loro risposte.
+    minimumDuration: 0.15
+    autoAdvanceDelay: 0
+  - image: {fileID: 21300000, guid: 2aa655a2837f1e56bac99dcb7b244682, type: 3}
+    title:
+      tableName: UI_Story
+      entryKey: gf01.prologue.12.title
+      englishFallback: The First Tremor
+      italianFallback: Il primo tremore
+    body:
+      tableName: UI_Story
+      entryKey: gf01.prologue.12.body
+      englishFallback: It is said that, sometimes, the one chosen as the price asks
+        who decided the value of their life. And that, from such a question, even
+        the most perfect cities begin to tremble.
+      italianFallback: "Si dice che, a volte, colui che \xE8 stato scelto come prezzo
+        domandi chi abbia deciso il valore della sua vita. E che da quella domanda
+        anche le citt\xE0 pi\xF9 perfette comincino a tremare."
+    minimumDuration: 0.15
+    autoAdvanceDelay: 0

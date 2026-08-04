@@ -11,6 +11,18 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Gameplay.unity
     guid: 7d8514b1a1aee37148d1815370e4b670
+  - enabled: 1
+    path: Assets/Scenes/Story/Chapter01/Chapter01_Cells.unity
+    guid: 7e0388aaba9e6c798a5d3c3e454f42a7
+  - enabled: 1
+    path: Assets/Scenes/Story/Chapter01/Chapter01_Arena.unity
+    guid: 55aac1bed9b985b38a45cfcd6d15adca
+  - enabled: 1
+    path: Assets/Scenes/Story/Chapter01/Chapter01_Veins.unity
+    guid: c6bca1901cd5aaeca886ba1f15e9cc07
+  - enabled: 1
+    path: Assets/Scenes/Story/Chapter01/Chapter01_SaDomu.unity
+    guid: 8d019330a796dd01397a966aebc8bbba
   m_configObjects:
     com.unity.addressableassets: {fileID: 11400000, guid: faaadeb19e74b90ea91d541eedf08588, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

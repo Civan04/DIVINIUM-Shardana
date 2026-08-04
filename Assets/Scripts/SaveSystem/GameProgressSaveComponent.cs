@@ -6,6 +6,13 @@ namespace DiviniumShardana.SaveSystem
 {
     public static class GameProgressFlags
     {
+        public const string PactActive = "GF01_PACT_ACTIVE";
+        public const string JonahJoined = "GF01_JONAH_JOINED";
+        public const string VeinsCleared = "GF01_VEINS_CLEARED";
+        public const string LogoShown = "GF01_LOGO_SHOWN";
+        public const string SaDomuFound = "GF01_SA_DOMU_FOUND";
+        public const string SalinasRouteOpen =
+            "GF01_SALINAS_ROUTE_OPEN";
         public const string SalinasAllied = "GF02_SALINAS_ALLIED";
         public const string DonigalaAllied = "GF03_DONIGALA_ALLIED";
         public const string FastTravelUnlocked =

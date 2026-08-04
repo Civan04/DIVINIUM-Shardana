@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd78503b41f4859689b7518b6545aa54, type: 3}
+  m_Name: MapArea_Chapter01_SaDomu
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Mapping.MapAreaDefinition
+  areaId: chapter01_sa_domu
+  displayName:
+    tableName: UI_GameMenu
+    entryKey: map.chapter01_sa_domu.name
+    englishFallback: Sa domu de Mari Ermi
+    italianFallback: Sa domu de Mari Ermi
+  description:
+    tableName: UI_GameMenu
+    entryKey: map.chapter01_sa_domu.description
+    englishFallback: An abandoned fisher house that asks no price for staying.
+    italianFallback: Una casa di pescatori abbandonata che non chiede un prezzo per
+      restare.
+  worldBounds:
+    m_Center: {x: 0, y: 0, z: 0}
+    m_Extent: {x: 16, y: 4, z: 13}
+  minimapOrthographicSize: 9
+  mapCameraHeight: 32
+  revealRadius: 5.5
+  fogResolution: 128
+  cameraBackground: {r: 0.025, g: 0.055, b: 0.065, a: 1}
+  markers: []

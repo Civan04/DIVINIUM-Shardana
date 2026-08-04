@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c78f6046250c1535e9256048b1f259ff, type: 3}
+  m_Name: VeinsExit
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Story.StorySequenceDefinition
+  sequenceId: gf01_veins_exit
+  displayName:
+    tableName: UI_Story
+    entryKey: gf01.sequence.gf01_veins_exit.name
+    englishFallback: the mouths of the Veins
+    italianFallback: le Bocche delle Vene
+  prerequisites:
+    matchMode: 0
+    conditions:
+    - kind: 0
+      key: gf01_jonah_joined
+      secondaryKey: 
+      questState: 2
+      negate: 0
+    - kind: 7
+      key: gf01_veins_patrol
+      secondaryKey: 
+      questState: 2
+      negate: 0
+    - kind: 10
+      key: gf01_veins_flow
+      secondaryKey: 
+      questState: 2
+      negate: 0
+  repeatable: 0
+  slideshow: {fileID: 11400000, guid: 2a5d71f6a5640ac12b015ee8bf403e01, type: 2}
+  unlockFlags:
+  - gf01_logo_shown
+  - gf01_veins_cleared
+  questEffects: []
+  beginStoryDayId: 
+  setTimeOfDayPhase: 1
+  timeOfDayPhase: 0
+  weatherEffect: 0
+  weatherId: 
+  nextSequenceId: 
+  autoSaveOnComplete: 1
+  destinationSceneName: Chapter01_SaDomu
+  destinationArrivalId: sa_domu_entry
+  saveBeforeSceneTransition: 1

@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd78503b41f4859689b7518b6545aa54, type: 3}
+  m_Name: MapArea_Chapter01_Arena
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Mapping.MapAreaDefinition
+  areaId: chapter01_arena
+  displayName:
+    tableName: UI_GameMenu
+    entryKey: map.chapter01_arena.name
+    englishFallback: Arena of the Ordeal
+    italianFallback: Arena dell'Ordalia
+  description:
+    tableName: UI_GameMenu
+    entryKey: map.chapter01_arena.description
+    englishFallback: The ritual ground where a human life becomes public order.
+    italianFallback: Il luogo rituale in cui una vita umana diventa ordine pubblico.
+  worldBounds:
+    m_Center: {x: 0, y: 0, z: 0}
+    m_Extent: {x: 12, y: 4, z: 12}
+  minimapOrthographicSize: 8
+  mapCameraHeight: 32
+  revealRadius: 5.5
+  fogResolution: 128
+  cameraBackground: {r: 0.035, g: 0.025, b: 0.02, a: 1}
+  markers: []

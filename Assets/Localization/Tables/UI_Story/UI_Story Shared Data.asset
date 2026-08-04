@@ -111,6 +111,182 @@ MonoBehaviour:
     m_Key: prototype.arrival.location
     m_Metadata:
       m_Items: []
+  - m_Id: 262328902193152
+    m_Key: gf01.chapter.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 262328931553280
+    m_Key: gf01.chapter.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 262328931553281
+    m_Key: gf01.sequence.gf01_prologue.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 262328931553282
+    m_Key: gf01.sequence.gf01_cells_to_arena.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 262328931553283
+    m_Key: gf01.sequence.gf01_arena_pact_and_fall.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 262328931553284
+    m_Key: gf01.sequence.gf01_veins_exit.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 262328931553285
+    m_Key: location.cells_start
+    m_Metadata:
+      m_Items: []
+  - m_Id: 262328931553286
+    m_Key: location.arena_entry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 262328931553287
+    m_Key: location.veins_entry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 262328931553288
+    m_Key: location.sa_domu_entry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 264489769865216
+    m_Key: gf01.prologue.1.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 264490172518400
+    m_Key: gf01.prologue.1.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 264490172518401
+    m_Key: gf01.prologue.2.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 264490172518402
+    m_Key: gf01.prologue.2.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 264490172518403
+    m_Key: gf01.prologue.3.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 264490172518404
+    m_Key: gf01.prologue.3.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 264490172518405
+    m_Key: gf01.prologue.4.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 264490172518406
+    m_Key: gf01.prologue.4.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 264490172518407
+    m_Key: gf01.prologue.5.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 264490172518408
+    m_Key: gf01.prologue.5.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 264490172518409
+    m_Key: gf01.prologue.6.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 264490172518410
+    m_Key: gf01.prologue.6.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 264490172518411
+    m_Key: gf01.prologue.7.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 264490172518412
+    m_Key: gf01.prologue.7.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 264490172518413
+    m_Key: gf01.prologue.8.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 264490172518414
+    m_Key: gf01.prologue.8.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 264490172518415
+    m_Key: gf01.prologue.9.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 264490172518416
+    m_Key: gf01.prologue.9.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 264490172518417
+    m_Key: gf01.prologue.10.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 264490172518418
+    m_Key: gf01.prologue.10.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 264490172518419
+    m_Key: gf01.prologue.11.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 264490172518420
+    m_Key: gf01.prologue.11.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 264490172518421
+    m_Key: gf01.prologue.12.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 264490172518422
+    m_Key: gf01.prologue.12.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 264490172518423
+    m_Key: gf01.cells_departure.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 264490172518424
+    m_Key: gf01.cells_departure.title.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 264490172518425
+    m_Key: gf01.pact.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 264490172518426
+    m_Key: gf01.pact.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 264490172518427
+    m_Key: gf01.arena_fall.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 264490172518428
+    m_Key: gf01.arena_fall.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 264490172518429
+    m_Key: gf01.veins_exit.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 264490172518430
+    m_Key: gf01.veins_exit.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 264490172518431
+    m_Key: gf01.logo.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 264490172518432
+    m_Key: gf01.logo.body
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

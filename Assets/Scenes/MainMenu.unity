@@ -5085,11 +5085,9 @@ MonoBehaviour:
   - valueText: {fileID: 0}
     rebindButton: {fileID: 0}
   controllerMoveButton: {fileID: 0}
-  controllerLookButton: {fileID: 0}
   controllerResetButton: {fileID: 0}
   controllerCancelButton: {fileID: 0}
   controllerMoveValueText: {fileID: 0}
-  controllerLookValueText: {fileID: 0}
   controllerResetValueText: {fileID: 0}
   controllerCancelValueText: {fileID: 0}
   controllerBindingRows:
@@ -5106,12 +5104,10 @@ MonoBehaviour:
   - valueText: {fileID: 0}
     rebindButton: {fileID: 0}
   textScaleButton: {fileID: 0}
-  inputSensitivityButton: {fileID: 0}
   highContrastButton: {fileID: 0}
   reduceMotionButton: {fileID: 0}
   subtitlesButton: {fileID: 0}
   textScaleValueText: {fileID: 0}
-  inputSensitivityValueText: {fileID: 0}
   highContrastValueText: {fileID: 0}
   reduceMotionValueText: {fileID: 0}
   subtitlesValueText: {fileID: 0}
@@ -5825,9 +5821,9 @@ MonoBehaviour:
   exitGameRequested:
     m_PersistentCalls:
       m_Calls: []
-  newGameSceneName: Gameplay
-  loadGameSceneName: Gameplay
-  defaultLocationName: Prologue
+  newGameSceneName: Chapter01_Cells
+  loadGameSceneName: Chapter01_Cells
+  defaultLocationName: Cells of the Nameless
   sceneView: {fileID: 1468965956}
   usePanelTransitions: 0
   panelTransitionDuration: 0.12

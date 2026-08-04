@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9be863a1bf65c794684bb72cc5639558, type: 3}
+  m_Name: VeinsExit
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Story.NarrativeSlideshowDefinition
+  slideshowId: gf01_veins_exit
+  skippable: 1
+  slides:
+  - image: {fileID: 21300000, guid: 2aa655a2837f1e56bac99dcb7b244682, type: 3}
+    title:
+      tableName: UI_Story
+      entryKey: gf01.veins_exit.title
+      englishFallback: Beyond the Vein Mouths
+      italianFallback: Oltre le Bocche delle Vene
+    body:
+      tableName: UI_Story
+      entryKey: gf01.veins_exit.body
+      englishFallback: The final dam opens. Kaelo and Jonah reach the coast at dawn
+        and see Atlantis from beyond its walls.
+      italianFallback: La diga finale si apre. Kaelo e Jonah raggiungono la costa
+        all'alba e vedono Atlantide oltre le sue mura.
+    minimumDuration: 0.15
+    autoAdvanceDelay: 0
+  - image: {fileID: 21300000, guid: 2aa655a2837f1e56bac99dcb7b244682, type: 3}
+    title:
+      tableName: UI_Story
+      entryKey: gf01.logo.title
+      englishFallback: 'DIVINIUM: SHARDANA'
+      italianFallback: 'DIVINIUM: SHARDANA'
+    body:
+      tableName: UI_Story
+      entryKey: gf01.logo.body
+      englishFallback: A first act of freedom begins beyond the perfect city.
+      italianFallback: "Un primo atto di libert\xE0 comincia oltre la citt\xE0 perfetta."
+    minimumDuration: 0.15
+    autoAdvanceDelay: 0

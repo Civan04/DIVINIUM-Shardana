@@ -1,0 +1,100 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e8c89de5bc410d77b496fd039e7ff00, type: 3}
+  m_Name: SaDomuEvening
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Dialogue.DialogueAsset
+  conversationId: gf01_sa_domu_evening
+  presentationMode: 0
+  protagonistProfile: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
+  visualNovelBackground: {fileID: 0}
+  startNodeId: start
+  nodes:
+  - nodeId: start
+    type: 0
+    speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: gf01.sa_domu.evening.01
+      englishFallback: Atlantis gave you a place only after deciding what your life
+        was worth.
+      italianFallback: Atlantide ti ha dato un posto solo dopo aver deciso quanto
+        valeva la tua vita.
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    autoAdvanceDelay: 2.2
+    nextNodeId: second
+    choices: []
+    events: []
+  - nodeId: second
+    type: 0
+    speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: gf01.sa_domu.evening.02
+      englishFallback: This house is smaller, colder and ours only because we chose
+        to remain.
+      italianFallback: "Questa casa \xE8 pi\xF9 piccola, pi\xF9 fredda ed \xE8 nostra
+        solo perch\xE9 abbiamo scelto di restare."
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    autoAdvanceDelay: 2.2
+    nextNodeId: third
+    choices: []
+    events: []
+  - nodeId: third
+    type: 0
+    speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: gf01.sa_domu.evening.03
+      englishFallback: At first light the flock should move. The road to Salinas
+        will be open.
+      italianFallback: "Alla prima luce il gregge dovrebbe muoversi. La strada per
+        Salinas sar\xE0 aperta."
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    autoAdvanceDelay: 2.2
+    nextNodeId: end
+    choices: []
+    events: []
+  - nodeId: end
+    type: 3
+    speaker: {fileID: 0}
+    text:
+      tableName: Dialogue
+      entryKey: 
+      englishFallback: 
+      italianFallback: 
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    autoAdvanceDelay: 2
+    nextNodeId: 
+    choices: []
+    events:
+    - eventId: gf01.sa_domu_found
+      execution: 1
+      type: 1
+      key: GF01_SA_DOMU_FOUND
+      value: 
+      amount: 1
+      questState: 1
+    - eventId: gf01.salinas_route_open
+      execution: 1
+      type: 1
+      key: GF01_SALINAS_ROUTE_OPEN
+      value: 
+      amount: 1
+      questState: 1
