@@ -24,6 +24,7 @@ namespace DiviniumShardana.Combat
         [SerializeField] private string requiredProgressFlag;
         [SerializeField] private string requiredObservedTechniqueId;
         [SerializeField] private string skipIfProgressFlag;
+        [SerializeField] private bool fullyRecoverPartyOnCompletion;
 
         public string SequenceId => sequenceId;
         public CombatNarrativeFlow Flow => flow;
@@ -36,6 +37,8 @@ namespace DiviniumShardana.Combat
         public string RequiredObservedTechniqueId =>
             requiredObservedTechniqueId;
         public string SkipIfProgressFlag => skipIfProgressFlag;
+        public bool FullyRecoverPartyOnCompletion =>
+            fullyRecoverPartyOnCompletion;
 
         public void Configure(
             string configuredSequenceId,
@@ -46,7 +49,8 @@ namespace DiviniumShardana.Combat
             float configuredHealthThreshold = 0.5f,
             string configuredRequiredProgressFlag = "",
             string configuredRequiredObservedTechniqueId = "",
-            string configuredSkipIfProgressFlag = "")
+            string configuredSkipIfProgressFlag = "",
+            bool configuredFullyRecoverPartyOnCompletion = false)
         {
             sequenceId = NormalizeId(configuredSequenceId);
             flow = configuredFlow;
@@ -64,6 +68,8 @@ namespace DiviniumShardana.Combat
                 configuredRequiredObservedTechniqueId);
             skipIfProgressFlag =
                 configuredSkipIfProgressFlag?.Trim();
+            fullyRecoverPartyOnCompletion =
+                configuredFullyRecoverPartyOnCompletion;
         }
 
         internal void Normalize()
@@ -165,7 +171,8 @@ namespace DiviniumShardana.Combat
 
             request = new CombatNarrativeRequest(
                 beat.SequenceId,
-                beat.Flow);
+                beat.Flow,
+                beat.FullyRecoverPartyOnCompletion);
             if (!request.IsValid)
             {
                 return false;

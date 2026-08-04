@@ -4,6 +4,7 @@ using DiviniumShardana.Combat;
 using DiviniumShardana.Dialogue;
 using DiviniumShardana.Gameplay;
 using DiviniumShardana.Mapping;
+using DiviniumShardana.Party;
 using DiviniumShardana.Puzzles;
 using DiviniumShardana.Quests;
 using DiviniumShardana.SaveSystem;
@@ -497,6 +498,9 @@ namespace DiviniumShardana.Editor
         {
             CombatOutcomeCommitResult result =
                 arenaCombat.LastOutcomeResult;
+            PartyRosterComponent party =
+                FindOne<PartyRosterComponent>();
+            PartyMemberSaveData kaelo = party?.FindMember("kaelo");
             Require(!CombatController.IsCombatActive &&
                     result != null &&
                     result.Outcome == CombatOutcome.Scripted &&
@@ -510,6 +514,12 @@ namespace DiviniumShardana.Editor
                     ordealActor.IsDefeated,
                 "The scripted Ordeal did not persist encounter and " +
                 "quest completion.");
+            Require(kaelo != null &&
+                    kaelo.currentHealth ==
+                    party.GetMaximumHealth(kaelo) &&
+                    (kaelo.statuses == null ||
+                     kaelo.statuses.Count == 0),
+                "Kaelo was not fully recovered after the Ordeal.");
         }
 
         private static void WaitForVeinsReturn()
@@ -718,7 +728,8 @@ namespace DiviniumShardana.Editor
                     fall.ActorDefinitionId == "ordeal_warrior" &&
                     fall.RequiredObservedTechniqueId ==
                     ChapterOneContentBuilder
-                        .EyeOfTheAbyssTechniqueId,
+                        .EyeOfTheAbyssTechniqueId &&
+                    fall.FullyRecoverPartyOnCompletion,
                 "The Arena fall beat has invalid trigger settings.");
             Require(FindAll<StorySequenceInteractable>().Length == 0,
                 "Arena narrative beats must not require a world interaction.");

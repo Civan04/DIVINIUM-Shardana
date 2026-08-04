@@ -10183,6 +10183,7 @@ MonoBehaviour:
     requiredProgressFlag: 
     requiredObservedTechniqueId: 
     skipIfProgressFlag: GF01_PACT_ACTIVE
+    fullyRecoverPartyOnCompletion: 0
   - sequenceId: gf01_arena_pact_and_fall
     flow: 1
     triggerKind: 1
@@ -10192,6 +10193,7 @@ MonoBehaviour:
     requiredProgressFlag: GF01_PACT_ACTIVE
     requiredObservedTechniqueId: kaelo.eye_of_the_abyss
     skipIfProgressFlag: 
+    fullyRecoverPartyOnCompletion: 1
 --- !u!114 &2012171225
 MonoBehaviour:
   m_ObjectHideFlags: 0

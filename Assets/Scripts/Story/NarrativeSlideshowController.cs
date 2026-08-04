@@ -8,6 +8,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
+using UnityEngine.InputSystem.UI;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
 
@@ -44,6 +45,7 @@ namespace DiviniumShardana.Story
             activeSlideshow;
         public int SlideIndex => slideIndex;
         public NarrativeSlideshowView View => sceneView;
+        public bool IsTransitioning => changingSlide;
 
         [RuntimeInitializeOnLoadMethod(
             RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -170,7 +172,13 @@ namespace DiviniumShardana.Story
 
         private void Update()
         {
-            if (activeSlideshow == null || changingSlide)
+            if (activeSlideshow == null)
+            {
+                return;
+            }
+
+            RefreshButtonInteractivity();
+            if (changingSlide)
             {
                 return;
             }
@@ -178,7 +186,7 @@ namespace DiviniumShardana.Story
             if (!inputArmed)
             {
                 inputArmed = Time.unscaledTime >= inputAllowedAt &&
-                    !AnyButtonIsPressed();
+                    !AnyNonPointerButtonIsPressed();
             }
 
             NarrativeSlide slide = CurrentSlide;
@@ -192,7 +200,13 @@ namespace DiviniumShardana.Story
                 return;
             }
 
-            if (inputArmed && AnyButtonWasPressedThisFrame())
+            if (inputArmed && TryHandleSelectedButtonSubmit())
+            {
+                return;
+            }
+
+            if (inputArmed &&
+                AnyNonPointerButtonWasPressedThisFrame())
             {
                 Advance();
             }
@@ -285,6 +299,7 @@ namespace DiviniumShardana.Story
             RenderCurrentSlide();
             Select(sceneView.continueButton.gameObject);
             StartTransition(FadeInRoutine());
+            RefreshButtonInteractivity();
             return true;
         }
 
@@ -312,6 +327,7 @@ namespace DiviniumShardana.Story
                 1f);
             changingSlide = false;
             transitionRoutine = null;
+            RefreshButtonInteractivity();
         }
 
         private IEnumerator ChangeSlideRoutine(int nextIndex)
@@ -329,6 +345,7 @@ namespace DiviniumShardana.Story
                 1f);
             changingSlide = false;
             transitionRoutine = null;
+            RefreshButtonInteractivity();
             Select(sceneView.continueButton.gameObject);
         }
 
@@ -375,6 +392,7 @@ namespace DiviniumShardana.Story
             completionCallback = null;
             chapterTitle = string.Empty;
             changingSlide = false;
+            RefreshButtonInteractivity();
             sceneView?.SetVisibleImmediate(false);
             GameplayTimeCoordinator.Resume(this);
             CursorStateCoordinator.Release(this);
@@ -421,10 +439,11 @@ namespace DiviniumShardana.Story
             if (resetTiming)
             {
                 slideStartedAt = Time.unscaledTime;
-                inputAllowedAt = Mathf.Max(
-                    inputAllowedAt,
-                    Time.unscaledTime + 0.08f);
+                inputAllowedAt = Time.unscaledTime +
+                    initialInputDelay;
+                inputArmed = false;
             }
+            RefreshButtonInteractivity();
         }
 
         private void RefreshLocalizedContent()
@@ -466,7 +485,33 @@ namespace DiviniumShardana.Story
                 StopCoroutine(transitionRoutine);
             }
             changingSlide = true;
+            RefreshButtonInteractivity();
             transitionRoutine = StartCoroutine(routine);
+        }
+
+        private void RefreshButtonInteractivity()
+        {
+            if (sceneView == null)
+            {
+                return;
+            }
+
+            NarrativeSlide slide = CurrentSlide;
+            bool canInteract = activeSlideshow != null &&
+                !changingSlide;
+            if (sceneView.continueButton != null)
+            {
+                sceneView.continueButton.interactable =
+                    canInteract &&
+                    slide != null &&
+                    Time.unscaledTime - slideStartedAt >=
+                    slide.MinimumDuration;
+            }
+            if (sceneView.skipButton != null)
+            {
+                sceneView.skipButton.interactable =
+                    canInteract && activeSlideshow.Skippable;
+            }
         }
 
         private static void Select(GameObject target)
@@ -477,13 +522,45 @@ namespace DiviniumShardana.Story
             }
         }
 
-        private static bool AnyButtonWasPressedThisFrame()
+        private bool TryHandleSelectedButtonSubmit()
+        {
+            EventSystem eventSystem = EventSystem.current;
+            InputSystemUIInputModule inputModule =
+                eventSystem?.currentInputModule as
+                    InputSystemUIInputModule;
+            InputAction submitAction = inputModule?.submit?.action;
+            if (submitAction == null ||
+                !submitAction.WasPressedThisFrame())
+            {
+                return false;
+            }
+
+            GameObject selected =
+                eventSystem.currentSelectedGameObject;
+            if (selected == sceneView.skipButton.gameObject)
+            {
+                Skip();
+                return true;
+            }
+            if (selected == sceneView.continueButton.gameObject)
+            {
+                Advance();
+                return true;
+            }
+            return false;
+        }
+
+        private static bool AnyNonPointerButtonWasPressedThisFrame()
         {
             for (int deviceIndex = 0;
                  deviceIndex < InputSystem.devices.Count;
-                 deviceIndex++)
+                deviceIndex++)
             {
                 InputDevice device = InputSystem.devices[deviceIndex];
+                if (device is Pointer)
+                {
+                    continue;
+                }
                 for (int controlIndex = 0;
                      controlIndex < device.allControls.Count;
                      controlIndex++)
@@ -501,13 +578,17 @@ namespace DiviniumShardana.Story
             return false;
         }
 
-        private static bool AnyButtonIsPressed()
+        private static bool AnyNonPointerButtonIsPressed()
         {
             for (int deviceIndex = 0;
                  deviceIndex < InputSystem.devices.Count;
-                 deviceIndex++)
+                deviceIndex++)
             {
                 InputDevice device = InputSystem.devices[deviceIndex];
+                if (device is Pointer)
+                {
+                    continue;
+                }
                 for (int controlIndex = 0;
                      controlIndex < device.allControls.Count;
                      controlIndex++)

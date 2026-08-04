@@ -10,14 +10,18 @@ namespace DiviniumShardana.Combat
     {
         public CombatNarrativeRequest(
             string sequenceId,
-            CombatNarrativeFlow flow)
+            CombatNarrativeFlow flow,
+            bool fullyRecoverPartyOnCompletion = false)
         {
             SequenceId = sequenceId;
             Flow = flow;
+            FullyRecoverPartyOnCompletion =
+                fullyRecoverPartyOnCompletion;
         }
 
         public string SequenceId { get; }
         public CombatNarrativeFlow Flow { get; }
+        public bool FullyRecoverPartyOnCompletion { get; }
         public bool IsValid =>
             !string.IsNullOrWhiteSpace(SequenceId);
     }

@@ -1381,6 +1381,11 @@ namespace DiviniumShardana.Combat
                 yield break;
             }
 
+            if (request.FullyRecoverPartyOnCompletion)
+            {
+                session.FullyRecoverParty();
+            }
+
             CommitOutcome();
             resolutionCoroutine = null;
             CloseCombat(false);

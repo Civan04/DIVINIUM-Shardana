@@ -206,6 +206,14 @@ namespace DiviniumShardana.Editor
                         }
                         break;
                     case 2:
+                        if (slideshow.IsTransitioning)
+                        {
+                            Require(
+                                !slideshow.View.continueButton.interactable &&
+                                !slideshow.View.skipButton.interactable,
+                                "Narrative buttons remained active during " +
+                                "the slide transition.");
+                        }
                         if (slideshow.SlideIndex == 1 &&
                             Time.unscaledTime - phaseStartedAt >= 0.6f)
                         {
@@ -404,6 +412,13 @@ namespace DiviniumShardana.Editor
                     "A Name Beneath the Stone" &&
                 slideshow.View.backgroundImage.sprite != null,
                 "The first narrative slide is incorrect.");
+            if (Time.unscaledTime - phaseStartedAt >= 0.35f)
+            {
+                Require(
+                    slideshow.View.continueButton.interactable &&
+                    slideshow.View.skipButton.interactable,
+                    "Narrative buttons did not activate after the fade.");
+            }
             if (!screenshotRequested &&
                 Time.unscaledTime - phaseStartedAt >= 0.3f)
             {

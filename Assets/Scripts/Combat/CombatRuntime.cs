@@ -912,6 +912,13 @@ namespace DiviniumShardana.Combat
             CurrentHealth = Mathf.Clamp(health, 0, MaximumHealth);
         }
 
+        public void FullyRecoverAfterBattle()
+        {
+            CurrentHealth = MaximumHealth;
+            statuses.Clear();
+            ClearBarrier();
+        }
+
         private CombatModifierState FindModifier(
             CombatModifierKind kind,
             string sourceRuntimeId)
@@ -1433,6 +1440,14 @@ namespace DiviniumShardana.Combat
             Outcome = CombatOutcome.Scripted;
             Phase = CombatPhase.Scripted;
             return true;
+        }
+
+        public void FullyRecoverParty()
+        {
+            for (int i = 0; i < party.Count; i++)
+            {
+                party[i]?.FullyRecoverAfterBattle();
+            }
         }
 
         public bool IsTechniqueAvailable(

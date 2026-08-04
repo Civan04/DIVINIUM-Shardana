@@ -1589,7 +1589,9 @@ namespace DiviniumShardana.Editor
                 "ordeal_warrior",
                 0.5f,
                 GameProgressFlags.PactActive,
-                EyeOfTheAbyssTechniqueId);
+                EyeOfTheAbyssTechniqueId,
+                string.Empty,
+                true);
             CombatNarrativeDirector narrativeDirector =
                 ordealActor.gameObject.AddComponent<
                     CombatNarrativeDirector>();
