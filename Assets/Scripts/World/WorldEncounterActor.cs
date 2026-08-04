@@ -184,7 +184,8 @@ namespace DiviniumShardana.World
             }
 
             engaged = false;
-            if (result.Outcome == CombatOutcome.Victory)
+            if (result.Outcome == CombatOutcome.Victory ||
+                result.Outcome == CombatOutcome.Scripted)
             {
                 ExplorationStateSaveComponent resolvedState =
                     persistVictory ? ResolveState() : null;

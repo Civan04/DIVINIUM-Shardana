@@ -9,6 +9,7 @@ using DiviniumShardana.Inventory;
 using DiviniumShardana.Party;
 using DiviniumShardana.Quests;
 using DiviniumShardana.SaveSystem;
+using DiviniumShardana.Story;
 using DiviniumShardana.UI;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -56,6 +57,7 @@ namespace DiviniumShardana.Combat
         [SerializeField] private QuestLogSaveComponent questLog;
         [SerializeField] private QuestRewardCoordinator questRewards;
         [SerializeField] private GameSaveSession saveSession;
+        [SerializeField] private GameProgressSaveComponent progress;
         [SerializeField] private GameOverController gameOver;
 
         [Header("Presentation")]
@@ -68,6 +70,8 @@ namespace DiviniumShardana.Combat
         private readonly List<CombatTimelineItemView> timelineItems =
             new List<CombatTimelineItemView>();
         private readonly List<string> logLines = new List<string>();
+        private readonly List<ICombatNarrativeHandler> narrativeHandlers =
+            new List<ICombatNarrativeHandler>();
 
         private CombatSession session;
         private CombatOutcomeCommitResult committedResult;
@@ -168,7 +172,8 @@ namespace DiviniumShardana.Combat
             QuestLogSaveComponent configuredQuestLog = null,
             QuestRewardCoordinator configuredQuestRewards = null,
             GameSaveSession configuredSaveSession = null,
-            GameOverController configuredGameOver = null)
+            GameOverController configuredGameOver = null,
+            GameProgressSaveComponent configuredProgress = null)
         {
             sceneView = configuredView;
             balanceProfile = configuredBalance;
@@ -179,6 +184,7 @@ namespace DiviniumShardana.Combat
             questRewards = configuredQuestRewards;
             saveSession = configuredSaveSession;
             gameOver = configuredGameOver;
+            progress = configuredProgress;
         }
 
         public void ConfigureGameOver(
@@ -210,6 +216,9 @@ namespace DiviniumShardana.Combat
                 FindObjectsInactive.Include);
             saveSession ??= FindFirstObjectByType<GameSaveSession>(
                 FindObjectsInactive.Include);
+            progress ??= FindFirstObjectByType<
+                GameProgressSaveComponent>(
+                    FindObjectsInactive.Include);
             gameOver ??= FindFirstObjectByType<GameOverController>(
                 FindObjectsInactive.Include);
             EnsureEventSystem();
@@ -322,10 +331,13 @@ namespace DiviniumShardana.Combat
             session = new CombatSession(
                 balanceProfile,
                 encounter.DeterministicSeed,
-                contentCatalog);
+                contentCatalog,
+                IsTechniqueUnlocked);
             session.Start(encounter, partyCombatants, enemyCombatants);
             activeEncounter = encounter;
             encounterSource = source;
+            CollectNarrativeHandlers();
+            NotifyNarrativeEncounterStarted();
             selectionMode = SelectionMode.None;
             outcomeCommitted = false;
             committedResult = null;
@@ -583,6 +595,14 @@ namespace DiviniumShardana.Combat
                 return;
             }
 
+            if (TryGetRequiredTechniqueId(
+                    actor,
+                    out _))
+            {
+                ShowTechniques(actor);
+                return;
+            }
+
             selectionMode = SelectionMode.Commands;
             pendingTechnique = null;
             pendingItem = null;
@@ -747,6 +767,9 @@ namespace DiviniumShardana.Combat
 
         private void ShowTechniques(CombatantState actor)
         {
+            bool techniqueRequired = TryGetRequiredTechniqueId(
+                actor,
+                out string requiredTechniqueId);
             selectionMode = SelectionMode.Techniques;
             SetSelectionState(
                 Localize(
@@ -755,9 +778,15 @@ namespace DiviniumShardana.Combat
                     "{0}: Tecniche",
                     actor.DisplayName),
                 Localize(
-                    "selection.choose_technique",
-                    "Choose a Technique.",
-                    "Scegli una Tecnica."),
+                    techniqueRequired
+                        ? "selection.required_technique"
+                        : "selection.choose_technique",
+                    techniqueRequired
+                        ? "Use the newly awakened Technique."
+                        : "Choose a Technique.",
+                    techniqueRequired
+                        ? "Usa la Tecnica appena risvegliata."
+                        : "Scegli una Tecnica."),
                 Localize(
                     "help.technique_list",
                     "Energy is battle-only and resets after combat.",
@@ -772,10 +801,14 @@ namespace DiviniumShardana.Combat
                 for (int i = 0; i < techniques.Count; i++)
                 {
                     TechniqueDefinition technique = techniques[i];
-                    if (technique == null ||
-                        technique.UnlockLevel > actor.Level ||
-                        (!technique.HasDirectDamage &&
-                         !technique.HasResolvableEffects))
+                    if (!session.IsTechniqueAvailable(
+                            actor,
+                            technique) ||
+                        techniqueRequired &&
+                        !string.Equals(
+                            technique.TechniqueId,
+                            requiredTechniqueId,
+                            StringComparison.OrdinalIgnoreCase))
                     {
                         continue;
                     }
@@ -1153,6 +1186,16 @@ namespace DiviniumShardana.Combat
                     ResolveActionLabel(action),
                     ResolveFeedbackText,
                     actionPresentationDelay);
+                bool encounterCompletedByNarrative = false;
+                yield return HandleNarrativeAfterAction(
+                    action,
+                    resolution,
+                    completed =>
+                        encounterCompletedByNarrative = completed);
+                if (encounterCompletedByNarrative || session == null)
+                {
+                    yield break;
+                }
                 if (session.Outcome != CombatOutcome.None)
                 {
                     resolutionCoroutine = null;
@@ -1274,6 +1317,176 @@ namespace DiviniumShardana.Combat
                         committedResult);
                 }
             }
+        }
+
+        private IEnumerator HandleNarrativeAfterAction(
+            CombatActionSelection action,
+            CombatActionResolution resolution,
+            Action<bool> setEncounterCompleted)
+        {
+            setEncounterCompleted?.Invoke(false);
+            if (!TryGetNarrativeRequest(
+                    action,
+                    resolution,
+                    out ICombatNarrativeHandler handler,
+                    out CombatNarrativeRequest request))
+            {
+                yield break;
+            }
+
+            StoryFlowController story =
+                StoryFlowController.Instance ??
+                FindFirstObjectByType<StoryFlowController>(
+                    FindObjectsInactive.Include);
+            if (story == null)
+            {
+                Debug.LogError(
+                    "A combat narrative beat requires a StoryFlowController.",
+                    this);
+                handler.OnCombatNarrativeFinished(request, false);
+                yield break;
+            }
+
+            if (request.Flow == CombatNarrativeFlow.ResumeCombat)
+            {
+                if (!story.TryBeginSequence(request.SequenceId))
+                {
+                    Debug.LogError(
+                        "Combat could not start story sequence '" +
+                        request.SequenceId + "'.",
+                        this);
+                    handler.OnCombatNarrativeFinished(request, false);
+                    yield break;
+                }
+
+                while (story.HasActiveSequence ||
+                       NarrativeSlideshowController.IsPlaying)
+                {
+                    yield return null;
+                }
+
+                bool sequenceCompleted =
+                    story.State?.IsSequenceCompleted(
+                        request.SequenceId) == true;
+                handler.OnCombatNarrativeFinished(
+                    request,
+                    sequenceCompleted);
+                RefreshAllState();
+                yield break;
+            }
+
+            if (!session.CompleteScriptedEncounter())
+            {
+                handler.OnCombatNarrativeFinished(request, false);
+                yield break;
+            }
+
+            CommitOutcome();
+            resolutionCoroutine = null;
+            CloseCombat(false);
+            bool sequenceStarted =
+                story.TryBeginSequence(request.SequenceId);
+            handler.OnCombatNarrativeFinished(
+                request,
+                sequenceStarted);
+            if (!sequenceStarted)
+            {
+                Debug.LogError(
+                    "The scripted encounter ended, but story sequence '" +
+                    request.SequenceId + "' could not start.",
+                    this);
+            }
+            setEncounterCompleted?.Invoke(true);
+        }
+
+        private bool TryGetNarrativeRequest(
+            CombatActionSelection action,
+            CombatActionResolution resolution,
+            out ICombatNarrativeHandler handler,
+            out CombatNarrativeRequest request)
+        {
+            for (int i = 0; i < narrativeHandlers.Count; i++)
+            {
+                ICombatNarrativeHandler candidate =
+                    narrativeHandlers[i];
+                if (candidate != null &&
+                    candidate.TryCreateNarrativeRequest(
+                        activeEncounter,
+                        session,
+                        action,
+                        resolution,
+                        out request))
+                {
+                    handler = candidate;
+                    return true;
+                }
+            }
+
+            handler = null;
+            request = default;
+            return false;
+        }
+
+        private bool TryGetRequiredTechniqueId(
+            CombatantState actor,
+            out string techniqueId)
+        {
+            for (int i = 0; i < narrativeHandlers.Count; i++)
+            {
+                ICombatNarrativeHandler handler =
+                    narrativeHandlers[i];
+                if (handler != null &&
+                    handler.TryGetRequiredTechniqueId(
+                        activeEncounter,
+                        session,
+                        actor,
+                        out techniqueId))
+                {
+                    return true;
+                }
+            }
+
+            techniqueId = string.Empty;
+            return false;
+        }
+
+        private void CollectNarrativeHandlers()
+        {
+            narrativeHandlers.Clear();
+            if (encounterSource == null)
+            {
+                return;
+            }
+
+            MonoBehaviour[] behaviours =
+                encounterSource.GetComponents<MonoBehaviour>();
+            for (int i = 0; i < behaviours.Length; i++)
+            {
+                if (behaviours[i] is ICombatNarrativeHandler handler)
+                {
+                    narrativeHandlers.Add(handler);
+                }
+            }
+        }
+
+        private void NotifyNarrativeEncounterStarted()
+        {
+            for (int i = 0; i < narrativeHandlers.Count; i++)
+            {
+                narrativeHandlers[i].OnCombatEncounterStarted(
+                    activeEncounter,
+                    session);
+            }
+        }
+
+        private bool IsTechniqueUnlocked(
+            TechniqueDefinition technique)
+        {
+            return technique != null &&
+                (string.IsNullOrWhiteSpace(
+                     technique.RequiredProgressFlag) ||
+                 progress?.HasFlag(
+                     technique.RequiredProgressFlag) == true);
         }
 
         private string BuildVictorySummary()
@@ -1577,6 +1790,7 @@ namespace DiviniumShardana.Combat
             pendingItem = null;
             selectionMode = SelectionMode.None;
             outcomeCommitted = false;
+            narrativeHandlers.Clear();
             lastUiScreenWidth = -1;
             lastUiScreenHeight = -1;
             ClearOptions();
@@ -2777,10 +2991,9 @@ namespace DiviniumShardana.Combat
             for (int i = 0; i < techniques.Count; i++)
             {
                 TechniqueDefinition technique = techniques[i];
-                if (technique != null &&
-                    technique.UnlockLevel <= actor.Level &&
-                    (technique.HasDirectDamage ||
-                     technique.HasResolvableEffects))
+                if (session.IsTechniqueAvailable(
+                        actor,
+                        technique))
                 {
                     return true;
                 }

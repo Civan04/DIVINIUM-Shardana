@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9be863a1bf65c794684bb72cc5639558, type: 3}
+  m_Name: ArenaPact
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Story.NarrativeSlideshowDefinition
+  slideshowId: gf01_arena_pact
+  skippable: 1
+  slides:
+  - image: {fileID: 21300000, guid: 2aa655a2837f1e56bac99dcb7b244682, type: 3}
+    title:
+      tableName: UI_Story
+      entryKey: gf01.pact.title
+      englishFallback: A Voice Without a Name
+      italianFallback: Una voce senza nome
+    body:
+      tableName: UI_Story
+      entryKey: gf01.pact.body
+      englishFallback: At the edge of defeat, an anonymous presence offers Kaelo
+        a Pact. Abyssal Sight opens before its identity is revealed.
+      italianFallback: "Sul limite della sconfitta, una presenza anonima offre a
+        Kaelo un Patto. La Vista Abissale si apre prima che la sua identit\xE0 venga
+        rivelata."
+    minimumDuration: 0.15
+    autoAdvanceDelay: 0

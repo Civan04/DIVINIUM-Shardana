@@ -79,6 +79,18 @@ namespace DiviniumShardana.Combat
             }
 
             PersistPartyState(session, party);
+            if (session.Outcome == CombatOutcome.Scripted)
+            {
+                ApplyScriptedEncounterProgress(
+                    encounter,
+                    questLog,
+                    result);
+                ClaimPendingQuestRewards(
+                    questRewards,
+                    result);
+                PersistSave(result, saveSession);
+                return result;
+            }
             if (session.Outcome == CombatOutcome.Escaped)
             {
                 result.BronzeLost = ApplyEscapePenalty(inventory);
@@ -95,17 +107,7 @@ namespace DiviniumShardana.Combat
                 questLog,
                 result);
 
-            if (questRewards != null)
-            {
-                IReadOnlyList<QuestRewardGrantResult> granted =
-                    questRewards.ClaimPendingRewards(false);
-                for (int rewardIndex = 0;
-                     rewardIndex < granted.Count;
-                     rewardIndex++)
-                {
-                    result.QuestRewards.Add(granted[rewardIndex]);
-                }
-            }
+            ClaimPendingQuestRewards(questRewards, result);
 
             RefreshFinalMemberLevels(result, party);
             PersistSave(result, saveSession);
@@ -308,6 +310,44 @@ namespace DiviniumShardana.Combat
                         QuestObjectiveKind.CompleteEncounter,
                         encounter.EncounterId),
                     result);
+            }
+        }
+
+        private static void ApplyScriptedEncounterProgress(
+            EncounterDefinition encounter,
+            QuestLogSaveComponent questLog,
+            CombatOutcomeCommitResult result)
+        {
+            if (encounter == null ||
+                questLog == null ||
+                string.IsNullOrWhiteSpace(encounter.EncounterId))
+            {
+                return;
+            }
+
+            AddQuestChanges(
+                questLog.ApplyObjectiveEvent(
+                    QuestObjectiveKind.CompleteEncounter,
+                    encounter.EncounterId),
+                result);
+        }
+
+        private static void ClaimPendingQuestRewards(
+            QuestRewardCoordinator questRewards,
+            CombatOutcomeCommitResult result)
+        {
+            if (questRewards == null)
+            {
+                return;
+            }
+
+            IReadOnlyList<QuestRewardGrantResult> granted =
+                questRewards.ClaimPendingRewards(false);
+            for (int rewardIndex = 0;
+                 rewardIndex < granted.Count;
+                 rewardIndex++)
+            {
+                result.QuestRewards.Add(granted[rewardIndex]);
             }
         }
 

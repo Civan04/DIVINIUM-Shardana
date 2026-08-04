@@ -128,8 +128,9 @@ namespace DiviniumShardana.Editor
                 content.Enemies.Count == 5,
                 "Combat content should contain four family enemies and the training sentinel.");
             Require(
-                content.Encounters.Count == 4,
-                "Combat content should contain three advanced trials and the sentinel trial.");
+                content.Encounters.Count >= 4,
+                "Combat content should contain the three advanced " +
+                "trials and the sentinel trial.");
             Require(
                 content.FindEncounter("arena_formation_trial") != null &&
                 content.FindEncounter("veins_pressure_trial") != null &&

@@ -78,8 +78,8 @@ MonoBehaviour:
     description:
       tableName: GameData
       entryKey: quest.objective.gf01_defeat_ordeal.description
-      englishFallback: Defeat the Ordeal Warrior.
-      italianFallback: Sconfiggi il Guerriero dell'Ordalia.
+      englishFallback: Survive the Ordeal Warrior's trial.
+      italianFallback: Sopravvivi alla prova del Guerriero dell'Ordalia.
     requiredAmount: 1
     mapMarkerId: 
     objectiveKind: 3

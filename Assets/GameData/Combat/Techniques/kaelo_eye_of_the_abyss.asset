@@ -26,6 +26,7 @@ MonoBehaviour:
     italianFallback: Rivela tipo, resistenze e intenzione, poi applica Marchio Abissale
       per tre round. Il prossimo attacco di Kaelo non manca.
   unlockLevel: 1
+  requiredProgressFlag: GF01_PACT_ACTIVE
   energyCost: 25
   initiativePriority: 0
   target: 3

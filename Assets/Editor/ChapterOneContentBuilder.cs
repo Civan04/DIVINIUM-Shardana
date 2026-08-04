@@ -28,7 +28,8 @@ namespace DiviniumShardana.Editor
         public const string QuestId = "gf01_escape_from_atlantis";
         public const string PrologueSequenceId = "gf01_prologue";
         public const string CellsSequenceId = "gf01_cells_to_arena";
-        public const string PactSequenceId =
+        public const string PactSequenceId = "gf01_arena_pact";
+        public const string ArenaFallSequenceId =
             "gf01_arena_pact_and_fall";
         public const string VeinsExitSequenceId = "gf01_veins_exit";
         public const string OrdealEncounterId = "gf01_ordeal";
@@ -38,6 +39,8 @@ namespace DiviniumShardana.Editor
             "gf01_jonah_introduction";
         public const string SaDomuEveningDialogueId =
             "gf01_sa_domu_evening";
+        public const string EyeOfTheAbyssTechniqueId =
+            "kaelo.eye_of_the_abyss";
 
         public const string CellsSceneName = "Chapter01_Cells";
         public const string ArenaSceneName = "Chapter01_Arena";
@@ -117,7 +120,8 @@ namespace DiviniumShardana.Editor
             public StoryChapterDefinition chapter;
             public StorySequenceDefinition prologue;
             public StorySequenceDefinition cellsDeparture;
-            public StorySequenceDefinition pactAndFall;
+            public StorySequenceDefinition pact;
+            public StorySequenceDefinition arenaFall;
             public StorySequenceDefinition veinsExit;
             public QuestDefinition quest;
             public EncounterDefinition ordealEncounter;
@@ -323,6 +327,8 @@ namespace DiviniumShardana.Editor
                     "La serratura cede solo quando arrivano le guardie. Kaelo viene condotto dalle celle verso l'Arena.");
             NarrativeSlideshowDefinition pactSlides =
                 CreateOrUpdatePactSlideshow(background);
+            NarrativeSlideshowDefinition arenaFallSlides =
+                CreateOrUpdateArenaFallSlideshow(background);
             NarrativeSlideshowDefinition exitSlides =
                 CreateOrUpdateVeinsExitSlideshow(background);
 
@@ -368,16 +374,33 @@ namespace DiviniumShardana.Editor
                 ArenaSceneName,
                 "arena_entry");
             StorySequenceDefinition pact = CreateOrUpdateSequence(
-                SequenceFolder + "/ArenaPactAndFall.asset",
+                SequenceFolder + "/ArenaPact.asset",
                 PactSequenceId,
-                "the pact beneath the Arena",
-                "il Patto sotto l'Arena",
+                "the anonymous Pact",
+                "il Patto anonimo",
+                new StoryConditionSet(),
+                pactSlides,
+                new[] { GameProgressFlags.PactActive },
+                string.Empty,
+                false,
+                TimeOfDayPhase.Night,
+                string.Empty,
+                string.Empty,
+                false);
+            StorySequenceDefinition arenaFall = CreateOrUpdateSequence(
+                SequenceFolder + "/ArenaPactAndFall.asset",
+                ArenaFallSequenceId,
+                "the breach beneath the Arena",
+                "il varco sotto l'Arena",
                 Conditions(
+                    Condition(
+                        StoryConditionKind.ProgressFlag,
+                        GameProgressFlags.PactActive),
                     Condition(
                         StoryConditionKind.EncounterDefeated,
                         "gf01_arena_ordeal")),
-                pactSlides,
-                new[] { GameProgressFlags.PactActive },
+                arenaFallSlides,
+                Array.Empty<string>(),
                 string.Empty,
                 false,
                 TimeOfDayPhase.Night,
@@ -423,7 +446,14 @@ namespace DiviniumShardana.Editor
                     "gf01.chapter.description",
                     "Kaelo escapes the price chosen for him and reaches the first home he can choose.",
                     "Kaelo fugge dal prezzo scelto per lui e raggiunge la prima casa che può scegliere."),
-                new[] { prologue, cellsDeparture, pact, veinsExit });
+                new[]
+                {
+                    prologue,
+                    cellsDeparture,
+                    pact,
+                    arenaFall,
+                    veinsExit
+                });
             EditorUtility.SetDirty(chapter);
 
             return new ContentData
@@ -431,7 +461,8 @@ namespace DiviniumShardana.Editor
                 chapter = chapter,
                 prologue = prologue,
                 cellsDeparture = cellsDeparture,
-                pactAndFall = pact,
+                pact = pact,
+                arenaFall = arenaFall,
                 veinsExit = veinsExit,
                 quest = quest,
                 ordealEncounter = ordeal,
@@ -535,8 +566,8 @@ namespace DiviniumShardana.Editor
                     "gf01_neighboring_cell"),
                 Objective(
                     "gf01_defeat_ordeal",
-                    "Defeat the Ordeal Warrior.",
-                    "Sconfiggi il Guerriero dell'Ordalia.",
+                    "Survive the Ordeal Warrior's trial.",
+                    "Sopravvivi alla prova del Guerriero dell'Ordalia.",
                     QuestObjectiveKind.CompleteEncounter,
                     OrdealEncounterId),
                 Objective(
@@ -544,7 +575,7 @@ namespace DiviniumShardana.Editor
                     "Survive the Arena and witness the anonymous Pact.",
                     "Sopravvivi all'Arena e assisti al Patto anonimo.",
                     QuestObjectiveKind.CompleteStorySequence,
-                    PactSequenceId),
+                    ArenaFallSequenceId),
                 Objective(
                     "gf01_meet_jonah",
                     "Meet the prisoner who escaped into the Veins.",
@@ -941,6 +972,20 @@ namespace DiviniumShardana.Editor
                     "At the edge of defeat, an anonymous presence offers Kaelo a Pact. Abyssal Sight opens before its identity is revealed.",
                     "Sul limite della sconfitta, una presenza anonima offre a Kaelo un Patto. La Vista Abissale si apre prima che la sua identità venga rivelata."),
                 0.15f);
+            NarrativeSlideshowDefinition slideshow =
+                LoadOrCreateAsset<NarrativeSlideshowDefinition>(
+                    SlideshowFolder + "/ArenaPact.asset");
+            slideshow.Configure(
+                "gf01_arena_pact",
+                true,
+                new[] { pact });
+            EditorUtility.SetDirty(slideshow);
+            return slideshow;
+        }
+
+        private static NarrativeSlideshowDefinition
+            CreateOrUpdateArenaFallSlideshow(Sprite background)
+        {
             var fall = new NarrativeSlide();
             fall.Configure(
                 background,
@@ -957,9 +1002,9 @@ namespace DiviniumShardana.Editor
                 LoadOrCreateAsset<NarrativeSlideshowDefinition>(
                     SlideshowFolder + "/ArenaPactAndFall.asset");
             slideshow.Configure(
-                "gf01_arena_pact_and_fall",
+                "gf01_arena_fall",
                 true,
-                new[] { pact, fall });
+                new[] { fall });
             EditorUtility.SetDirty(slideshow);
             return slideshow;
         }
@@ -1044,7 +1089,8 @@ namespace DiviniumShardana.Editor
             bool setPhase,
             TimeOfDayPhase phase,
             string destinationScene,
-            string destinationArrival)
+            string destinationArrival,
+            bool autoSaveOnComplete = true)
         {
             StorySequenceDefinition sequence =
                 LoadOrCreateAsset<StorySequenceDefinition>(path);
@@ -1065,7 +1111,7 @@ namespace DiviniumShardana.Editor
                 StoryWeatherEffect.NoChange,
                 string.Empty,
                 string.Empty,
-                true,
+                autoSaveOnComplete,
                 destinationScene,
                 destinationArrival,
                 true);
@@ -1514,7 +1560,7 @@ namespace DiviniumShardana.Editor
                 "Arena dell'Ordalia",
                 new Vector3(0f, 0f, -8f),
                 0f);
-            CreateWorldEncounter(
+            WorldEncounterActor ordealActor = CreateWorldEncounter(
                 context,
                 world,
                 "Ordeal Warrior",
@@ -1523,14 +1569,35 @@ namespace DiviniumShardana.Editor
                 new Vector3(0f, 0f, 0.5f),
                 materials.enemy,
                 materials.accent);
-            CreateSequenceInteractable(
-                context,
-                world,
-                "Broken Ritual Stone",
-                data.pactAndFall,
-                new Vector3(0f, 0f, 5.2f),
-                materials.abyss,
-                PrimitiveType.Cylinder);
+            var pactBeat = new CombatNarrativeBeat();
+            pactBeat.Configure(
+                PactSequenceId,
+                CombatNarrativeFlow.ResumeCombat,
+                CombatNarrativeTriggerKind.CombatantHealthAtOrBelow,
+                CombatSide.Party,
+                "kaelo",
+                0.5f,
+                string.Empty,
+                string.Empty,
+                GameProgressFlags.PactActive);
+            var fallBeat = new CombatNarrativeBeat();
+            fallBeat.Configure(
+                ArenaFallSequenceId,
+                CombatNarrativeFlow.CompleteEncounter,
+                CombatNarrativeTriggerKind.OffensiveAction,
+                CombatSide.Enemy,
+                "ordeal_warrior",
+                0.5f,
+                GameProgressFlags.PactActive,
+                EyeOfTheAbyssTechniqueId);
+            CombatNarrativeDirector narrativeDirector =
+                ordealActor.gameObject.AddComponent<
+                    CombatNarrativeDirector>();
+            narrativeDirector.Configure(
+                data.ordealEncounter,
+                new[] { pactBeat, fallBeat },
+                context.progress);
+            EditorUtility.SetDirty(narrativeDirector);
 
             data.arenaMap.SetMarkers(new[]
             {
@@ -2818,6 +2885,12 @@ namespace DiviniumShardana.Editor
                 "gf01.prompt.talk_jonah",
                 "Talk to Jonah",
                 "Parla con Jonah");
+            AddPair(
+                tables,
+                "UI_Combat",
+                "selection.required_technique",
+                "Use the newly awakened Technique.",
+                "Usa la Tecnica appena risvegliata.");
             AddPair(
                 tables,
                 "UI_Story",

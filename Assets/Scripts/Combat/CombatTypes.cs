@@ -52,7 +52,8 @@ namespace DiviniumShardana.Combat
         Resolving,
         Victory,
         Defeat,
-        Escaped
+        Escaped,
+        Scripted
     }
 
     public enum CombatCommandType
@@ -71,7 +72,8 @@ namespace DiviniumShardana.Combat
         None,
         Victory,
         Defeat,
-        Escaped
+        Escaped,
+        Scripted
     }
 
     public enum CombatEventKind

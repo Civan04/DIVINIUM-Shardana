@@ -1141,6 +1141,8 @@ namespace DiviniumShardana.Combat
         private readonly CombatBalanceProfile balance;
         private readonly CombatContentCatalog content;
         private readonly System.Random random;
+        private readonly Func<TechniqueDefinition, bool>
+            techniqueAvailability;
         private readonly List<CombatantState> party = new List<CombatantState>();
         private readonly List<CombatantState> enemies = new List<CombatantState>();
         private readonly List<CombatActionSelection> playerActions =
@@ -1152,13 +1154,16 @@ namespace DiviniumShardana.Combat
         public CombatSession(
             CombatBalanceProfile balanceProfile,
             int deterministicSeed,
-            CombatContentCatalog contentCatalog = null)
+            CombatContentCatalog contentCatalog = null,
+            Func<TechniqueDefinition, bool>
+                configuredTechniqueAvailability = null)
         {
             balance = balanceProfile != null
                 ? balanceProfile
                 : throw new ArgumentNullException(nameof(balanceProfile));
             content = contentCatalog;
             random = new System.Random(deterministicSeed);
+            techniqueAvailability = configuredTechniqueAvailability;
         }
 
         public EncounterDefinition Encounter { get; private set; }
@@ -1416,6 +1421,34 @@ namespace DiviniumShardana.Combat
             }
         }
 
+        public bool CompleteScriptedEncounter()
+        {
+            if ((Outcome != CombatOutcome.None &&
+                 Outcome != CombatOutcome.Defeat) ||
+                Phase == CombatPhase.Inactive)
+            {
+                return false;
+            }
+
+            Outcome = CombatOutcome.Scripted;
+            Phase = CombatPhase.Scripted;
+            return true;
+        }
+
+        public bool IsTechniqueAvailable(
+            CombatantState actor,
+            TechniqueDefinition technique)
+        {
+            return actor != null &&
+                technique != null &&
+                technique.UnlockLevel <= actor.Level &&
+                ActorHasTechnique(actor, technique) &&
+                (technique.HasDirectDamage ||
+                 technique.HasResolvableEffects) &&
+                (techniqueAvailability == null ||
+                 techniqueAvailability(technique));
+        }
+
         public CombatActionResolution ResolveAction(CombatActionSelection action)
         {
             var resolution = new CombatActionResolution();
@@ -1597,11 +1630,7 @@ namespace DiviniumShardana.Combat
                     return ValidateItemTarget(action, out validationError);
 
                 case CombatCommandType.Technique:
-                    if (action.Technique == null ||
-                        action.Technique.UnlockLevel > actor.Level ||
-                        !ActorHasTechnique(actor, action.Technique) ||
-                        (!action.Technique.HasDirectDamage &&
-                         !action.Technique.HasResolvableEffects))
+                    if (!IsTechniqueAvailable(actor, action.Technique))
                     {
                         validationError = "technique_unavailable";
                         return false;

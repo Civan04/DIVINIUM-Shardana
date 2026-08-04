@@ -40,6 +40,7 @@ namespace DiviniumShardana.UI
         [SerializeField] private QuestLogSaveComponent questLog;
         [SerializeField] private InventorySaveComponent inventory;
         [SerializeField] private PartyRosterComponent party;
+        [SerializeField] private GameProgressSaveComponent progress;
 
         [Header("Available Tabs")]
         [SerializeField] private bool missionsAvailable;
@@ -134,6 +135,9 @@ namespace DiviniumShardana.UI
             questLog ??= FindFirstObjectByType<QuestLogSaveComponent>(FindObjectsInactive.Include);
             inventory ??= FindFirstObjectByType<InventorySaveComponent>(FindObjectsInactive.Include);
             party ??= FindFirstObjectByType<PartyRosterComponent>(FindObjectsInactive.Include);
+            progress ??= FindFirstObjectByType<
+                GameProgressSaveComponent>(
+                    FindObjectsInactive.Include);
             EnsureEventSystem();
 
             if (activeView == null || !activeView.HasCoreReferences())
@@ -2166,7 +2170,8 @@ namespace DiviniumShardana.UI
             for (int i = 0; i < definition.Techniques.Count; i++)
             {
                 TechniqueDefinition technique = definition.Techniques[i];
-                if (technique == null)
+                if (technique == null ||
+                    !IsTechniqueProgressUnlocked(technique))
                 {
                     continue;
                 }
@@ -2201,7 +2206,22 @@ namespace DiviniumShardana.UI
                     builder.Append(technique.UnlockLevel);
                 }
             }
-            return builder.ToString();
+            return builder.Length > 0
+                ? builder.ToString()
+                : Localize(
+                    "party.no_techniques",
+                    "No techniques available.",
+                    "Nessuna tecnica disponibile.");
+        }
+
+        private bool IsTechniqueProgressUnlocked(
+            TechniqueDefinition technique)
+        {
+            return technique != null &&
+                (string.IsNullOrWhiteSpace(
+                     technique.RequiredProgressFlag) ||
+                 progress?.HasFlag(
+                     technique.RequiredProgressFlag) == true);
         }
 
         private void PopulatePartyTalismanOptions(PartyMemberSaveData member)

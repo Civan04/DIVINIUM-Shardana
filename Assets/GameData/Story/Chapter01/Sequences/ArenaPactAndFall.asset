@@ -16,11 +16,16 @@ MonoBehaviour:
   displayName:
     tableName: UI_Story
     entryKey: gf01.sequence.gf01_arena_pact_and_fall.name
-    englishFallback: the pact beneath the Arena
-    italianFallback: il Patto sotto l'Arena
+    englishFallback: the breach beneath the Arena
+    italianFallback: il varco sotto l'Arena
   prerequisites:
     matchMode: 0
     conditions:
+    - kind: 0
+      key: gf01_pact_active
+      secondaryKey: 
+      questState: 2
+      negate: 0
     - kind: 7
       key: gf01_arena_ordeal
       secondaryKey: 
@@ -28,8 +33,7 @@ MonoBehaviour:
       negate: 0
   repeatable: 0
   slideshow: {fileID: 11400000, guid: b9886ccb4d5cf543f88dfb5665b91a53, type: 2}
-  unlockFlags:
-  - gf01_pact_active
+  unlockFlags: []
   questEffects: []
   beginStoryDayId: 
   setTimeOfDayPhase: 0

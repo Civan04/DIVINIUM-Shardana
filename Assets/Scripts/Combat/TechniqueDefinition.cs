@@ -11,6 +11,7 @@ namespace DiviniumShardana.Combat
         [SerializeField] private LocalizedGameText displayName = new LocalizedGameText();
         [SerializeField] private LocalizedGameText description = new LocalizedGameText();
         [SerializeField, Range(1, 30)] private int unlockLevel = 1;
+        [SerializeField] private string requiredProgressFlag;
         [SerializeField, Range(0, 100)] private int energyCost = 25;
         [SerializeField] private int initiativePriority;
         [SerializeField] private TechniqueTarget target = TechniqueTarget.SingleEnemy;
@@ -25,6 +26,7 @@ namespace DiviniumShardana.Combat
         public LocalizedGameText DisplayName => displayName;
         public LocalizedGameText Description => description;
         public int UnlockLevel => unlockLevel;
+        public string RequiredProgressFlag => requiredProgressFlag;
         public int EnergyCost => energyCost;
         public int InitiativePriority => initiativePriority;
         public TechniqueTarget Target => target;
@@ -49,12 +51,14 @@ namespace DiviniumShardana.Combat
             IReadOnlyList<TechniqueHitProfile> configuredHits,
             IReadOnlyList<TechniqueEffectProfile> configuredEffects = null,
             bool configuredAllowSelfTarget = true,
-            bool configuredOncePerBattle = false)
+            bool configuredOncePerBattle = false,
+            string configuredRequiredProgressFlag = "")
         {
             techniqueId = configuredId;
             displayName.Configure("technique." + configuredId + ".name", englishName, italianName);
             description.Configure("technique." + configuredId + ".description", englishDescription, italianDescription);
             unlockLevel = Mathf.Clamp(configuredUnlockLevel, 1, 30);
+            requiredProgressFlag = configuredRequiredProgressFlag?.Trim();
             energyCost = Mathf.Clamp(configuredEnergyCost, 0, 100);
             initiativePriority = configuredPriority;
             target = configuredTarget;
@@ -71,6 +75,7 @@ namespace DiviniumShardana.Combat
         private void OnValidate()
         {
             techniqueId = techniqueId?.Trim();
+            requiredProgressFlag = requiredProgressFlag?.Trim();
             unlockLevel = Mathf.Clamp(unlockLevel, 1, 30);
             energyCost = Mathf.Clamp(energyCost, 0, 100);
             hits ??= new List<TechniqueHitProfile>();

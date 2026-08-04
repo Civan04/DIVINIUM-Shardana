@@ -8,6 +8,7 @@ using DiviniumShardana.Puzzles;
 using DiviniumShardana.Quests;
 using DiviniumShardana.SaveSystem;
 using DiviniumShardana.Story;
+using DiviniumShardana.UI;
 using DiviniumShardana.World;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -48,12 +49,17 @@ namespace DiviniumShardana.Editor
             "gf01_escape_from_atlantis.asset";
         private const string OrdealPath =
             "Assets/GameData/Combat/Encounters/gf01_ordeal.asset";
+        private const string OrdealWarriorPath =
+            "Assets/GameData/Combat/Enemies/ordeal_warrior.asset";
         private const string VeinsEncounterPath =
             "Assets/GameData/Combat/Encounters/" +
             "gf01_veins_patrol.asset";
         private const string PuzzlePath =
             "Assets/GameData/Puzzles/Chapter01/" +
             "gf01_veins_flow.asset";
+        private const string EyeTechniquePath =
+            "Assets/GameData/Combat/Techniques/" +
+            "kaelo_eye_of_the_abyss.asset";
         private const string JonahRepeatDialogueId =
             "gf01_jonah_veins_repeat";
         private const string SaDomuRepeatDialogueId =
@@ -66,9 +72,14 @@ namespace DiviniumShardana.Editor
         private static GameProgressSaveComponent progress;
         private static NpcDialogueInteractable jonah;
         private static PlayerMotor arenaPlayer;
+        private static CombatController arenaCombat;
+        private static CombatView arenaCombatView;
+        private static WorldEncounterActor ordealActor;
+        private static TechniqueDefinition eyeTechnique;
         private static float arenaArrivalHeight;
         private static int frame;
         private static double arenaLoadDeadline;
+        private static float narrativeDeadline;
         private static RuntimePhase runtimePhase;
 
         static ChapterOneContentPlayModeSmokeTest()
@@ -213,17 +224,30 @@ namespace DiviniumShardana.Editor
             }
             try
             {
-                if (runtimePhase == RuntimePhase.VeinsValidation)
+                switch (runtimePhase)
                 {
-                    ValidateVeinsRuntime();
-                    return;
+                    case RuntimePhase.VeinsValidation:
+                        ValidateVeinsRuntime();
+                        break;
+                    case RuntimePhase.ArenaLoading:
+                        WaitForArenaLoad();
+                        break;
+                    case RuntimePhase.ArenaGrounding:
+                        ValidateArenaGrounding();
+                        break;
+                    case RuntimePhase.WaitPact:
+                        WaitForPactSequence();
+                        break;
+                    case RuntimePhase.WaitRequiredTechnique:
+                        WaitForRequiredTechnique();
+                        break;
+                    case RuntimePhase.WaitArenaFall:
+                        WaitForArenaFall();
+                        break;
+                    case RuntimePhase.WaitVeinsReturn:
+                        WaitForVeinsReturn();
+                        break;
                 }
-                if (runtimePhase == RuntimePhase.ArenaLoading)
-                {
-                    WaitForArenaLoad();
-                    return;
-                }
-                ValidateArenaGrounding();
             }
             catch (Exception exception)
             {
@@ -250,6 +274,14 @@ namespace DiviniumShardana.Editor
 
         private static void BeginArenaGroundValidation()
         {
+            GameSaveSession.QueueRestoreForNextScene(
+                new GameSaveData
+                {
+                    slotIndex = -1,
+                    sceneName =
+                        ChapterOneContentBuilder.ArenaSceneName,
+                    location = "Chapter I Arena Smoke"
+                });
             SceneManager.LoadSceneAsync(
                 ChapterOneContentBuilder.ArenaSceneName,
                 LoadSceneMode.Single);
@@ -319,6 +351,188 @@ namespace DiviniumShardana.Editor
                 "The player fell or was displaced from arena_entry. " +
                 "Current Y: " +
                 arenaPlayer.transform.position.y.ToString("0.00"));
+            BeginArenaNarrativeRuntime();
+        }
+
+        private static void BeginArenaNarrativeRuntime()
+        {
+            ordealActor = FindOne<WorldEncounterActor>();
+            CombatNarrativeDirector director =
+                ordealActor?.GetComponent<CombatNarrativeDirector>();
+            arenaCombat = FindOne<CombatController>();
+            arenaCombatView = arenaCombat?.View;
+            eyeTechnique = RequireAsset<TechniqueDefinition>(
+                EyeTechniquePath);
+            progress = FindOne<GameProgressSaveComponent>();
+            Require(ordealActor != null &&
+                    director != null &&
+                    arenaCombat != null &&
+                    arenaCombatView != null &&
+                    progress != null,
+                "Arena narrative runtime references are missing.");
+            Require(!progress.HasFlag(GameProgressFlags.PactActive),
+                "Arena smoke state already contains the Pact flag.");
+            arenaCombat.ActionPresentationDelay = 0.01f;
+            Require(ordealActor.TryBeginEncounter(),
+                "The Ordeal encounter could not start in Play Mode.");
+
+            CombatSession session = arenaCombat.Session;
+            CombatantState kaelo = session?.Party.Count == 1
+                ? session.Party[0]
+                : null;
+            Require(kaelo != null && session.Enemies.Count == 1,
+                "The Ordeal must remain a one-versus-one encounter.");
+            Require(!session.IsTechniqueAvailable(
+                    kaelo,
+                    eyeTechnique),
+                "Eye of the Abyss is available before the Pact.");
+
+            int targetHealth = Mathf.Max(
+                1,
+                Mathf.FloorToInt(kaelo.MaximumHealth * 0.5f));
+            kaelo.ApplyDamage(
+                Mathf.Max(0, kaelo.CurrentHealth - targetHealth));
+            ClickCombatOption("Defend", "Difendi");
+            Require(session.Phase == CombatPhase.RoundPreview,
+                "The Ordeal tutorial did not reach round preview.");
+            arenaCombatView.confirmButton.onClick.Invoke();
+            runtimePhase = RuntimePhase.WaitPact;
+            narrativeDeadline = Time.unscaledTime + 10f;
+            frame = 0;
+        }
+
+        private static void WaitForPactSequence()
+        {
+            Require(Time.unscaledTime < narrativeDeadline,
+                "The Pact sequence did not start in time.");
+            if (!NarrativeSlideshowController.IsPlaying)
+            {
+                return;
+            }
+
+            NarrativeSlideshowController slideshow =
+                FindOne<NarrativeSlideshowController>();
+            Require(slideshow?.ActiveSlideshow?.SlideshowId ==
+                    "gf01_arena_pact" &&
+                    CombatController.IsCombatActive,
+                "The Pact did not interrupt the active combat.");
+            slideshow.Advance();
+            runtimePhase = RuntimePhase.WaitRequiredTechnique;
+            narrativeDeadline = Time.unscaledTime + 10f;
+        }
+
+        private static void WaitForRequiredTechnique()
+        {
+            Require(Time.unscaledTime < narrativeDeadline,
+                "Combat did not resume with Eye of the Abyss.");
+            if (NarrativeSlideshowController.IsPlaying)
+            {
+                FindOne<NarrativeSlideshowController>()?.Advance();
+                return;
+            }
+            if (arenaCombat?.Session?.Phase !=
+                    CombatPhase.PlayerSelection ||
+                arenaCombat.CurrentSelectionMode != "Techniques" ||
+                arenaCombatView.presentationPlayer.IsPresenting)
+            {
+                return;
+            }
+
+            CombatantState kaelo = arenaCombat.Session.Party[0];
+            Require(progress.HasFlag(GameProgressFlags.PactActive) &&
+                    arenaCombat.Session.IsTechniqueAvailable(
+                        kaelo,
+                        eyeTechnique),
+                "The Pact did not unlock Eye of the Abyss.");
+            ClickCombatOption(
+                eyeTechnique.DisplayName.Resolve());
+            ClickFirstCombatOption();
+            Require(arenaCombat.Session.Phase ==
+                    CombatPhase.RoundPreview,
+                "Eye of the Abyss did not reach round preview.");
+            arenaCombatView.confirmButton.onClick.Invoke();
+            runtimePhase = RuntimePhase.WaitArenaFall;
+            narrativeDeadline = Time.unscaledTime + 15f;
+        }
+
+        private static void WaitForArenaFall()
+        {
+            Require(Time.unscaledTime < narrativeDeadline,
+                "The scripted Arena fall did not occur in time.");
+            if (NarrativeSlideshowController.IsPlaying)
+            {
+                NarrativeSlideshowController slideshow =
+                    FindOne<NarrativeSlideshowController>();
+                Require(slideshow?.ActiveSlideshow?.SlideshowId ==
+                        "gf01_arena_fall",
+                    "An unexpected slideshow replaced the Arena fall.");
+                ValidateScriptedOrdealOutcome();
+                slideshow.Advance();
+                runtimePhase = RuntimePhase.WaitVeinsReturn;
+                arenaLoadDeadline =
+                    EditorApplication.timeSinceStartup + 12d;
+                return;
+            }
+
+            CombatSession session = arenaCombat?.Session;
+            if (session == null)
+            {
+                return;
+            }
+            Require(session.Outcome == CombatOutcome.None,
+                "The Ordeal reached a normal combat result instead of " +
+                "the scripted fall.");
+            if (session.Phase == CombatPhase.PlayerSelection &&
+                arenaCombat.CurrentSelectionMode == "Commands" &&
+                !arenaCombatView.presentationPlayer.IsPresenting)
+            {
+                ClickCombatOption("Defend", "Difendi");
+                Require(session.Phase == CombatPhase.RoundPreview,
+                    "The fallback Ordeal round is incomplete.");
+                arenaCombatView.confirmButton.onClick.Invoke();
+            }
+        }
+
+        private static void ValidateScriptedOrdealOutcome()
+        {
+            CombatOutcomeCommitResult result =
+                arenaCombat.LastOutcomeResult;
+            Require(!CombatController.IsCombatActive &&
+                    result != null &&
+                    result.Outcome == CombatOutcome.Scripted &&
+                    result.BronzeGained == 0 &&
+                    result.Members.Count == 0 &&
+                    result.Items.Count == 0,
+                "The scripted Ordeal granted normal victory rewards.");
+            Require(ContainsQuestChange(
+                    result.QuestProgress,
+                    "gf01_defeat_ordeal") &&
+                    ordealActor.IsDefeated,
+                "The scripted Ordeal did not persist encounter and " +
+                "quest completion.");
+        }
+
+        private static void WaitForVeinsReturn()
+        {
+            if (NarrativeSlideshowController.IsPlaying)
+            {
+                FindOne<NarrativeSlideshowController>()?.Advance();
+                return;
+            }
+            Require(
+                EditorApplication.timeSinceStartup <
+                arenaLoadDeadline,
+                "The Arena fall did not load the Veins.");
+            if (SceneManager.GetActiveScene().name !=
+                    ChapterOneContentBuilder.VeinsSceneName ||
+                LoadingScreen.IsLoading)
+            {
+                return;
+            }
+
+            Require(FindOne<SceneArrivalPoint>()?.ArrivalId ==
+                    "veins_entry",
+                "The Arena fall reached the wrong Veins arrival.");
             Complete();
         }
 
@@ -330,8 +544,8 @@ namespace DiviniumShardana.Editor
                     ChapterOneContentBuilder.ChapterId,
                 "Chapter I has an unexpected ID.");
             Require(chapter.ChapterNumber == 1 &&
-                    chapter.Sequences.Count == 4,
-                "Chapter I must contain its four opening sequences.");
+                    chapter.Sequences.Count == 5,
+                "Chapter I must contain its five opening sequences.");
             Require(chapter.IsValid(out string chapterError),
                 "Chapter I is invalid: " + chapterError);
 
@@ -342,7 +556,7 @@ namespace DiviniumShardana.Editor
                 "arena_entry");
             ValidateSequenceTransition(
                 chapter,
-                ChapterOneContentBuilder.PactSequenceId,
+                ChapterOneContentBuilder.ArenaFallSequenceId,
                 ChapterOneContentBuilder.VeinsSceneName,
                 "veins_entry");
             ValidateSequenceTransition(
@@ -355,6 +569,15 @@ namespace DiviniumShardana.Editor
                 ChapterOneContentBuilder.PrologueSequenceId);
             Require(prologue?.Slideshow?.Slides.Count == 12,
                 "The canonical prologue must contain twelve slides.");
+            StorySequenceDefinition pact = chapter.FindSequence(
+                ChapterOneContentBuilder.PactSequenceId);
+            Require(pact != null &&
+                    !pact.HasSceneTransition &&
+                    pact.Slideshow?.Slides.Count == 1 &&
+                    ContainsId(
+                        pact.UnlockFlags,
+                        GameProgressFlags.PactActive),
+                "The in-combat Pact sequence is not configured correctly.");
 
             QuestDefinition quest = RequireAsset<QuestDefinition>(
                 QuestPath);
@@ -372,13 +595,31 @@ namespace DiviniumShardana.Editor
                     .JonahIntroductionDialogueId &&
                 quest.FindObjective("gf01_balance_flows")
                     ?.TargetId ==
-                ChapterOneContentBuilder.VeinsPuzzleId,
+                ChapterOneContentBuilder.VeinsPuzzleId &&
+                quest.FindObjective("gf01_accept_pact")
+                    ?.TargetId ==
+                ChapterOneContentBuilder.ArenaFallSequenceId,
                 "Chapter I quest targets are not wired correctly.");
+
+            TechniqueDefinition eye = RequireAsset<
+                TechniqueDefinition>(EyeTechniquePath);
+            Require(eye.TechniqueId ==
+                    ChapterOneContentBuilder
+                        .EyeOfTheAbyssTechniqueId &&
+                    string.Equals(
+                        eye.RequiredProgressFlag,
+                        GameProgressFlags.PactActive,
+                        StringComparison.OrdinalIgnoreCase),
+                "Eye of the Abyss must unlock through the Pact flag.");
 
             ValidateEncounter(
                 RequireAsset<EncounterDefinition>(OrdealPath),
                 ChapterOneContentBuilder.OrdealEncounterId,
                 1);
+            Require(RequireAsset<EnemyDefinition>(
+                        OrdealWarriorPath).Stats.maxHealth >= 180,
+                "The Ordeal Warrior can be defeated before the Pact " +
+                "tutorial reaches its Health threshold.");
             ValidateEncounter(
                 RequireAsset<EncounterDefinition>(VeinsEncounterPath),
                 ChapterOneContentBuilder.VeinsEncounterId,
@@ -447,9 +688,40 @@ namespace DiviniumShardana.Editor
                     encounter.Encounter?.EncounterId ==
                     ChapterOneContentBuilder.OrdealEncounterId,
                 "Arena Ordeal encounter is not wired correctly.");
-            Require(FindSequenceInteractable(
-                        ChapterOneContentBuilder.PactSequenceId) != null,
-                "Arena has no Pact and fall sequence.");
+            CombatNarrativeDirector director =
+                encounter.GetComponent<CombatNarrativeDirector>();
+            Require(director != null &&
+                    director.Encounter == encounter.Encounter &&
+                    director.Beats.Count == 2,
+                "Arena has no two-stage combat narrative director.");
+            CombatNarrativeBeat pact = director.Beats[0];
+            CombatNarrativeBeat fall = director.Beats[1];
+            Require(pact.SequenceId ==
+                    ChapterOneContentBuilder.PactSequenceId &&
+                    pact.Flow == CombatNarrativeFlow.ResumeCombat &&
+                    pact.TriggerKind ==
+                    CombatNarrativeTriggerKind
+                        .CombatantHealthAtOrBelow &&
+                    pact.ActorSide == CombatSide.Party &&
+                    pact.ActorDefinitionId == "kaelo" &&
+                    Mathf.Approximately(
+                        pact.HealthThreshold,
+                        0.5f),
+                "The Arena Pact beat has invalid trigger settings.");
+            Require(fall.SequenceId ==
+                    ChapterOneContentBuilder.ArenaFallSequenceId &&
+                    fall.Flow ==
+                    CombatNarrativeFlow.CompleteEncounter &&
+                    fall.TriggerKind ==
+                    CombatNarrativeTriggerKind.OffensiveAction &&
+                    fall.ActorSide == CombatSide.Enemy &&
+                    fall.ActorDefinitionId == "ordeal_warrior" &&
+                    fall.RequiredObservedTechniqueId ==
+                    ChapterOneContentBuilder
+                        .EyeOfTheAbyssTechniqueId,
+                "The Arena fall beat has invalid trigger settings.");
+            Require(FindAll<StorySequenceInteractable>().Length == 0,
+                "Arena narrative beats must not require a world interaction.");
         }
 
         private static void ValidateVeinsScene()
@@ -769,6 +1041,72 @@ namespace DiviniumShardana.Editor
                 FindObjectsSortMode.None);
         }
 
+        private static void ClickCombatOption(
+            params string[] expectedTitles)
+        {
+            CombatOptionButtonView[] options =
+                FindAll<CombatOptionButtonView>();
+            for (int i = 0; i < options.Length; i++)
+            {
+                CombatOptionButtonView option = options[i];
+                if (!IsVisibleCombatOption(option))
+                {
+                    continue;
+                }
+                for (int titleIndex = 0;
+                    titleIndex < expectedTitles.Length;
+                    titleIndex++)
+                {
+                    if (!string.Equals(
+                            option.Title,
+                            expectedTitles[titleIndex],
+                            StringComparison.OrdinalIgnoreCase))
+                    {
+                        continue;
+                    }
+
+                    Require(option.Button.interactable,
+                        "Combat option is disabled: " + option.Title);
+                    option.Button.onClick.Invoke();
+                    return;
+                }
+            }
+
+            throw new InvalidOperationException(
+                "Visible combat option not found: " +
+                string.Join(", ", expectedTitles));
+        }
+
+        private static void ClickFirstCombatOption()
+        {
+            CombatOptionButtonView[] options =
+                FindAll<CombatOptionButtonView>();
+            for (int i = 0; i < options.Length; i++)
+            {
+                CombatOptionButtonView option = options[i];
+                if (!IsVisibleCombatOption(option) ||
+                    !option.Button.interactable)
+                {
+                    continue;
+                }
+
+                option.Button.onClick.Invoke();
+                return;
+            }
+
+            throw new InvalidOperationException(
+                "No visible combat option is available.");
+        }
+
+        private static bool IsVisibleCombatOption(
+            CombatOptionButtonView option)
+        {
+            return option != null &&
+                option != arenaCombatView?.optionTemplate &&
+                option.gameObject.activeInHierarchy &&
+                option.Button != null;
+        }
+
         private static void Complete()
         {
             EditorApplication.update -= Tick;
@@ -802,6 +1140,49 @@ namespace DiviniumShardana.Editor
             }
         }
 
+        private static bool ContainsId(
+            IReadOnlyList<string> values,
+            string expected)
+        {
+            if (values == null)
+            {
+                return false;
+            }
+            for (int i = 0; i < values.Count; i++)
+            {
+                if (string.Equals(
+                        values[i],
+                        expected,
+                        StringComparison.OrdinalIgnoreCase))
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        private static bool ContainsQuestChange(
+            IReadOnlyList<QuestObjectiveProgressChange> changes,
+            string objectiveId)
+        {
+            if (changes == null)
+            {
+                return false;
+            }
+            for (int i = 0; i < changes.Count; i++)
+            {
+                if (string.Equals(
+                        changes[i]?.ObjectiveId,
+                        objectiveId,
+                        StringComparison.OrdinalIgnoreCase) &&
+                    changes[i].ObjectiveCompleted)
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
         private static void Finish(int exitCode, string message)
         {
             EditorApplication.update -= Tick;
@@ -830,7 +1211,11 @@ namespace DiviniumShardana.Editor
         {
             VeinsValidation,
             ArenaLoading,
-            ArenaGrounding
+            ArenaGrounding,
+            WaitPact,
+            WaitRequiredTechnique,
+            WaitArenaFall,
+            WaitVeinsReturn
         }
     }
 }
