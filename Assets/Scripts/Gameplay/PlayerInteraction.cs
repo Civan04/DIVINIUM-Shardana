@@ -41,7 +41,14 @@ namespace DiviniumShardana.Gameplay
                 return;
             }
 
-            promptView?.SetPrompt(input != null ? input.GetInteractBindingDisplayString() : "E", currentTarget.GetPrompt());
+            promptView?.SetPrompt(
+                input != null
+                    ? input.GetInteractBindingPath()
+                    : "<Keyboard>/e",
+                input != null
+                    ? input.GetInteractBindingDisplayString()
+                    : "E",
+                currentTarget.GetPrompt());
             if (input != null && input.InteractPressedThisFrame)
             {
                 TryInteract();

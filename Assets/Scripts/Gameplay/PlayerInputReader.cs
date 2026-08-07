@@ -36,13 +36,13 @@ namespace DiviniumShardana.Gameplay
         private void OnEnable()
         {
             ResolveActions();
-            SubscribeToDeviceTracking(true);
+            InputSystem.onActionChange += HandleInputActionChange;
             playerMap?.Enable();
         }
 
         private void OnDisable()
         {
-            SubscribeToDeviceTracking(false);
+            InputSystem.onActionChange -= HandleInputActionChange;
             playerMap?.Disable();
         }
 
@@ -66,6 +66,29 @@ namespace DiviniumShardana.Gameplay
             return lastInputWasGamepad ? "Y" : "E";
         }
 
+        public string GetInteractBindingPath()
+        {
+            if (interactAction == null)
+            {
+                return lastInputWasGamepad
+                    ? "<Gamepad>/buttonNorth"
+                    : "<Keyboard>/e";
+            }
+
+            int bindingIndex = FindInteractBindingIndex();
+            if (bindingIndex < 0)
+            {
+                return lastInputWasGamepad
+                    ? "<Gamepad>/buttonNorth"
+                    : "<Keyboard>/e";
+            }
+
+            InputBinding binding = interactAction.bindings[bindingIndex];
+            return string.IsNullOrEmpty(binding.effectivePath)
+                ? binding.path
+                : binding.effectivePath;
+        }
+
         private void ResolveActions()
         {
             InputActionAsset source = inputActions != null ? inputActions : InputSystem.actions;
@@ -82,36 +105,49 @@ namespace DiviniumShardana.Gameplay
             openGameMenuAction = playerMap.FindAction("OpenGameMenu", false);
         }
 
-        private void SubscribeToDeviceTracking(bool subscribe)
+        private int FindInteractBindingIndex()
         {
-            TrackAction(moveAction, subscribe);
-            TrackAction(sprintAction, subscribe);
-            TrackAction(interactAction, subscribe);
-            TrackAction(openGameMenuAction, subscribe);
+            if (interactAction == null)
+            {
+                return -1;
+            }
+
+            string group = lastInputWasGamepad
+                ? "Gamepad"
+                : "Keyboard&Mouse";
+            for (int i = 0; i < interactAction.bindings.Count; i++)
+            {
+                InputBinding binding = interactAction.bindings[i];
+                if (!binding.isComposite && !binding.isPartOfComposite &&
+                    !string.IsNullOrEmpty(binding.groups) &&
+                    binding.groups.Contains(group))
+                {
+                    return i;
+                }
+            }
+
+            return -1;
         }
 
-        private void TrackAction(InputAction action, bool subscribe)
+        private void HandleInputActionChange(
+            object actionOrMap,
+            InputActionChange change)
         {
-            if (action == null)
+            if (change != InputActionChange.ActionPerformed ||
+                !(actionOrMap is InputAction action) ||
+                action.activeControl == null)
             {
                 return;
             }
 
-            if (subscribe)
+            InputDevice device = action.activeControl.device;
+            if (device is Gamepad)
             {
-                action.performed += HandleInputPerformed;
+                lastInputWasGamepad = true;
             }
-            else
+            else if (device is Keyboard || device is Mouse)
             {
-                action.performed -= HandleInputPerformed;
-            }
-        }
-
-        private void HandleInputPerformed(InputAction.CallbackContext context)
-        {
-            if (context.control != null)
-            {
-                lastInputWasGamepad = context.control.device is Gamepad;
+                lastInputWasGamepad = false;
             }
         }
     }

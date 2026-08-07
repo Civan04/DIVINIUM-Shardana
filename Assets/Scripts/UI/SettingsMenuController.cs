@@ -980,7 +980,15 @@ namespace DiviniumShardana.UI
 
         private void RefreshControllerControls()
         {
-            SetText(view.controllerMoveValueText, PathToDisplay(ControllerMoveOptions[Mathf.Clamp(draft.controllerMoveIndex, 0, ControllerMoveOptions.Length - 1)]));
+            string movePath = ControllerMoveOptions[Mathf.Clamp(
+                draft.controllerMoveIndex,
+                0,
+                ControllerMoveOptions.Length - 1)];
+            SetBindingDisplay(
+                view.controllerMoveButton,
+                view.controllerMoveValueText,
+                movePath,
+                PathToDisplay(movePath));
             SetText(view.controllerResetValueText, Localize("Reset", "Ripristina"));
             SetText(view.controllerCancelValueText, Localize("Cancel", "Annulla"));
             RefreshBindingRows(view.controllerBindingRows, draft.controllerBindings, BindingDevice.Controller);
@@ -990,15 +998,55 @@ namespace DiviniumShardana.UI
         {
             for (int i = 0; rows != null && bindings != null && i < rows.Length && i < bindings.Length; i++)
             {
-                if (rows[i]?.valueText == null)
+                MainMenuBindingRowView row = rows[i];
+                if (row?.valueText == null)
                 {
                     continue;
                 }
 
-                rows[i].valueText.text = pendingRebindDevice == device && pendingRebindIndex == i
-                    ? Localize("Press an input...", "Premi un input...")
-                    : PathToDisplay(bindings[i]);
+                if (pendingRebindDevice == device && pendingRebindIndex == i)
+                {
+                    InputGlyphDisplay pendingDisplay = row.rebindButton != null
+                        ? row.rebindButton.GetComponent<InputGlyphDisplay>()
+                        : null;
+                    string pendingText = Localize(
+                        "Press an input...",
+                        "Premi un input...");
+                    if (pendingDisplay != null)
+                    {
+                        pendingDisplay.ShowFallback(pendingText);
+                    }
+                    else
+                    {
+                        row.valueText.text = pendingText;
+                    }
+                    continue;
+                }
+
+                SetBindingDisplay(
+                    row.rebindButton,
+                    row.valueText,
+                    bindings[i],
+                    PathToDisplay(bindings[i]));
             }
+        }
+
+        private static void SetBindingDisplay(
+            Button button,
+            Text valueText,
+            string controlPath,
+            string fallback)
+        {
+            InputGlyphDisplay glyphDisplay = button != null
+                ? button.GetComponent<InputGlyphDisplay>()
+                : null;
+            if (glyphDisplay != null)
+            {
+                glyphDisplay.SetControlPath(controlPath, fallback);
+                return;
+            }
+
+            SetText(valueText, fallback);
         }
 
         private void RefreshAccessibilityControls()

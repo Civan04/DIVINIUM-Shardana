@@ -160,6 +160,7 @@ namespace DiviniumShardana.Editor
         private static void TestSettingsFlow(SettingsMenuView settingsView)
         {
             RequireSettingsVisualIdentity(settingsView);
+            RequireInputGlyphDisplays(settingsView);
             RequireNoLegacyUiVolumeRows(settingsView);
             RequireScrollableLayout(settingsView);
             SerializedProperty references = new SerializedObject(settingsView).FindProperty("references");
@@ -184,6 +185,7 @@ namespace DiviniumShardana.Editor
 
             VerifyGameplaySettings(references);
             VerifyKeyboardScrolling(settingsView, references);
+            VerifyControllerGlyphs(settingsView, references);
 
             string originalLanguage = SessionState.GetString(LanguageKey, "en");
             Button english = GetObject<Button>(references, "englishButton");
@@ -193,6 +195,25 @@ namespace DiviniumShardana.Editor
 
             GetObject<Button>(references, "hubBackButton").onClick.Invoke();
             Require(!root.gameObject.activeSelf, "Settings root did not close.");
+        }
+
+        private static void RequireInputGlyphDisplays(
+            SettingsMenuView settingsView)
+        {
+            InputGlyphDisplay[] displays = settingsView
+                .GetComponentsInChildren<InputGlyphDisplay>(true);
+            Require(displays.Length == 17,
+                "Shared settings must configure glyphs for every binding and controller movement row.");
+            for (int i = 0; i < displays.Length; i++)
+            {
+                Require(displays[i].Catalog != null &&
+                    displays[i].IconImage != null &&
+                    displays[i].FallbackText != null,
+                    "A shared settings input glyph is incomplete.");
+                Require(displays[i].IconImage.transform.parent ==
+                    displays[i].FallbackText.transform,
+                    "An input glyph is not aligned with its binding value.");
+            }
         }
 
         private static void RequireScrollableLayout(SettingsMenuView settingsView)
@@ -370,6 +391,35 @@ namespace DiviniumShardana.Editor
             }
 
             GetObject<Button>(keyboardPage, "backButton").onClick.Invoke();
+        }
+
+        private static void VerifyControllerGlyphs(
+            SettingsMenuView settingsView,
+            SerializedProperty references)
+        {
+            GetObject<Button>(references, "controllerCategoryButton")
+                .onClick.Invoke();
+            SerializedProperty controllerPage =
+                references.FindPropertyRelative("controllerPage");
+            CanvasGroup controllerGroup =
+                GetObject<CanvasGroup>(controllerPage, "group");
+            InputGlyphDisplay[] displays = controllerGroup
+                .GetComponentsInChildren<InputGlyphDisplay>(true);
+            Require(displays.Length == 7,
+                "Controller settings must show movement and six binding glyphs.");
+
+            if (SystemInfo.graphicsDeviceType != GraphicsDeviceType.Null)
+            {
+                string context = settingsView
+                    .GetComponentInParent<PauseMenuView>(true) != null
+                    ? "Settings_Controller_Pause"
+                    : "Settings_Controller_Main";
+                CaptureLayout(settingsView, context, 1280, 720);
+                CaptureLayout(settingsView, context, 1720, 720);
+                CaptureLayout(settingsView, context, 800, 600);
+            }
+
+            GetObject<Button>(controllerPage, "backButton").onClick.Invoke();
         }
 
         private static void CaptureLayout(

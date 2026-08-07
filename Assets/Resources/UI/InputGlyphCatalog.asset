@@ -1,0 +1,269 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de60238f32770f80f93b3e8310f97184, type: 3}
+  m_Name: InputGlyphCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.UI.InputGlyphCatalog
+  glyphs:
+  - glyphName: +
+    sprite: {fileID: -1428079781, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: '-'
+    sprite: {fileID: -1448324343, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: 0
+    sprite: {fileID: 1856912378, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: 1
+    sprite: {fileID: -1196241393, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: 2
+    sprite: {fileID: 13857534, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: 3
+    sprite: {fileID: -151394201, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: 4
+    sprite: {fileID: -534860179, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: 5
+    sprite: {fileID: -205535307, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: 6
+    sprite: {fileID: -1950280497, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: 7
+    sprite: {fileID: -733253460, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: 8
+    sprite: {fileID: 878632694, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: 9
+    sprite: {fileID: 1528900021, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: ;
+    sprite: {fileID: -194316734, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: '['
+    sprite: {fileID: -277858414, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: ']'
+    sprite: {fileID: -780380530, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: a
+    sprite: {fileID: 493669154, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: alt
+    sprite: {fileID: -1497371589, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: asterisk
+    sprite: {fileID: -419546561, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: b
+    sprite: {fileID: -1182562039, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: backspace
+    sprite: {fileID: -1575103291, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: c
+    sprite: {fileID: 60565751, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: capslock
+    sprite: {fileID: 1182758863, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: check
+    sprite: {fileID: 1728648852, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: ctrl
+    sprite: {fileID: 903176140, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: d
+    sprite: {fileID: -948022478, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: dd
+    sprite: {fileID: 1938816488, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: del
+    sprite: {fileID: -39098185, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: dl
+    sprite: {fileID: 1163955591, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: dpad
+    sprite: {fileID: -1544928551, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: dr
+    sprite: {fileID: 324559572, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: du
+    sprite: {fileID: 816383215, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: e
+    sprite: {fileID: -1350719223, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: end
+    sprite: {fileID: 813875268, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: enter
+    sprite: {fileID: 176924562, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: esc
+    sprite: {fileID: -412285690, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: f
+    sprite: {fileID: -1569355150, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: f1
+    sprite: {fileID: -654654946, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: f10
+    sprite: {fileID: 1529658877, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: f11
+    sprite: {fileID: 721812746, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: f12
+    sprite: {fileID: -394382687, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: f2
+    sprite: {fileID: -648552048, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: f3
+    sprite: {fileID: -2028468157, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: f4
+    sprite: {fileID: 1197226507, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: f5
+    sprite: {fileID: 957541800, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: f6
+    sprite: {fileID: 2110895673, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: f7
+    sprite: {fileID: -1355069126, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: f8
+    sprite: {fileID: -453952046, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: f9
+    sprite: {fileID: 493327737, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: fe
+    sprite: {fileID: 700977886, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: fn
+    sprite: {fileID: -1820918400, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: fs
+    sprite: {fileID: -1868531661, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: fw
+    sprite: {fileID: 2062424840, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: g
+    sprite: {fileID: -670361210, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: h
+    sprite: {fileID: 778978904, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: help
+    sprite: {fileID: 1719776469, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: home
+    sprite: {fileID: -1674333899, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: i
+    sprite: {fileID: 1195002773, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: ins
+    sprite: {fileID: 996547367, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: j
+    sprite: {fileID: -1555533735, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: jl
+    sprite: {fileID: 1870678892, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: jlclick
+    sprite: {fileID: 1629800253, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: jr
+    sprite: {fileID: -701719954, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: jrclick
+    sprite: {fileID: 330330714, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: k
+    sprite: {fileID: 1072175574, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: kd
+    sprite: {fileID: 1417899122, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: kl
+    sprite: {fileID: -1168350241, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: kr
+    sprite: {fileID: -847874166, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: ku
+    sprite: {fileID: 131068488, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: l
+    sprite: {fileID: -202709270, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: lb
+    sprite: {fileID: -341555778, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: less
+    sprite: {fileID: 733124704, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: lt
+    sprite: {fileID: 1053706052, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: m
+    sprite: {fileID: -1703588117, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: mac
+    sprite: {fileID: -2109163400, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: ml
+    sprite: {fileID: 1001978047, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: mm
+    sprite: {fileID: -2055251995, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: more
+    sprite: {fileID: -1520133726, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: mouse
+    sprite: {fileID: 771901932, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: mr
+    sprite: {fileID: 1875024376, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: n
+    sprite: {fileID: 476792018, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: n+
+    sprite: {fileID: 1590163395, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: n-
+    sprite: {fileID: 1106517723, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: na
+    sprite: {fileID: 990436079, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: nb
+    sprite: {fileID: 70220965, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: nhome
+    sprite: {fileID: -851326704, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: ns
+    sprite: {fileID: 2091300095, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: numlock
+    sprite: {fileID: 701019535, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: nx
+    sprite: {fileID: 395505231, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: ny
+    sprite: {fileID: -138487441, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: o
+    sprite: {fileID: -346547585, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: p
+    sprite: {fileID: -2097954319, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: pagedown
+    sprite: {fileID: -803460426, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: pageup
+    sprite: {fileID: 2130615593, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: pmenu
+    sprite: {fileID: 1155122153, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: po
+    sprite: {fileID: -390365173, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: prtscrn
+    sprite: {fileID: -286661832, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: ps
+    sprite: {fileID: 1084292842, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: pshare
+    sprite: {fileID: 2575959, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: pt
+    sprite: {fileID: -113176253, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: px
+    sprite: {fileID: 461571114, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: q
+    sprite: {fileID: 182514567, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: quote
+    sprite: {fileID: 1369168740, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: r
+    sprite: {fileID: 963395442, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: rb
+    sprite: {fileID: -861279469, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: rt
+    sprite: {fileID: 1326238866, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: s
+    sprite: {fileID: 1766541742, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: share
+    sprite: {fileID: 386449848, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: shift
+    sprite: {fileID: -2120801154, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: slash
+    sprite: {fileID: -724401109, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: space
+    sprite: {fileID: -1476951808, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: star
+    sprite: {fileID: 1699070962, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: t
+    sprite: {fileID: 1129167679, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: tab
+    sprite: {fileID: 17416562, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: u
+    sprite: {fileID: 1465294413, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: v
+    sprite: {fileID: -1333811728, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: w
+    sprite: {fileID: 405151817, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: win
+    sprite: {fileID: 1590541087, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: x
+    sprite: {fileID: 801240903, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: xa
+    sprite: {fileID: -725581648, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: xb
+    sprite: {fileID: -666183619, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: xmenu
+    sprite: {fileID: -1933189102, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: xwin
+    sprite: {fileID: -132241201, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: xx
+    sprite: {fileID: 1909580812, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: xy
+    sprite: {fileID: 788321507, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: y
+    sprite: {fileID: 45580367, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: z
+    sprite: {fileID: -122979845, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}
+  - glyphName: ~
+    sprite: {fileID: 251480414, guid: 069a00c4a21d8654bbe27600f3ba7103, type: 3}

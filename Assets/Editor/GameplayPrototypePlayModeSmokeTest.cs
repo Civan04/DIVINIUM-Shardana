@@ -250,6 +250,24 @@ namespace DiviniumShardana.Editor
             Require(scaler != null && scaler.uiScaleMode == CanvasScaler.ScaleMode.ScaleWithScreenSize,
                 "Gameplay HUD is not configured for responsive scaling.");
             Require(scaler.referenceResolution == new Vector2(1920f, 1080f), "Gameplay HUD reference resolution is unexpected.");
+            Require(view.BindingIcon != null &&
+                view.InputGlyphCatalog != null,
+                "Gameplay interaction HUD has no input glyph references.");
+
+            view.SetPrompt("<Keyboard>/e", "E", "Interact");
+            Require(view.BindingIcon.gameObject.activeSelf &&
+                view.BindingIcon.sprite != null &&
+                view.BindingIcon.sprite.name == "e",
+                "Keyboard interaction glyph did not render.");
+            view.SetPrompt(
+                "<Gamepad>/buttonNorth",
+                "Y",
+                "Interact");
+            Require(view.BindingIcon.gameObject.activeSelf &&
+                view.BindingIcon.sprite != null &&
+                view.BindingIcon.sprite.name == "xy",
+                "Controller interaction glyph did not render.");
+            view.HidePrompt();
         }
 
         private static bool HasBinding(InputAction action, string path)
