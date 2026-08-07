@@ -427,7 +427,10 @@ namespace DiviniumShardana.Editor
 
                     case TestPhase.WaitItalianClose:
                         if (!CombatController.IsCombatActive &&
-                            Time.timeScale > 0f)
+                            Time.timeScale > 0f &&
+                            controller.MusicPlayer != null &&
+                            !controller.MusicPlayer.IsPlaying &&
+                            !controller.MusicPlayer.IsStopping)
                         {
                             Complete();
                             break;
@@ -475,6 +478,7 @@ namespace DiviniumShardana.Editor
                 view.presentationPlayer != null &&
                 view.presentationPlayer.HasCoreReferences,
                 "Combat presentation references are incomplete.");
+            ValidateBattleMusicPlaying();
             Require(
                 Mathf.Approximately(
                     view.presentationPlayer.PresentationSpeedMultiplier,
@@ -677,6 +681,7 @@ namespace DiviniumShardana.Editor
         private static void ValidateVictory()
         {
             Require(view.resultRoot.activeSelf, "Victory result is hidden.");
+            ValidateBattleMusicStopping();
             Require(
                 view.resultTitleText.text == "Victory",
                 "English Victory title is incorrect.");
@@ -727,6 +732,7 @@ namespace DiviniumShardana.Editor
                 interactable.CanInteract(null),
                 "Combat Trial Console did not reactivate after victory.");
             interactable.Interact(null);
+            ValidateBattleMusicPlaying();
             Require(
                 view.encounterTitleText.text == "Prova delle Sentinelle" &&
                 FindOption("Attacca") != null,
@@ -741,6 +747,7 @@ namespace DiviniumShardana.Editor
 
         private static void ValidateItalianEscape()
         {
+            ValidateBattleMusicStopping();
             Require(
                 view.resultTitleText.text == "Fuga riuscita",
                 "Italian Escape result is incorrect.");
@@ -748,6 +755,38 @@ namespace DiviniumShardana.Editor
                 inventory.Bronze == 36 &&
                 controller.LastOutcomeResult.BronzeLost == 4,
                 "Escape did not apply the canonical ten-percent Bronze penalty.");
+        }
+
+        private static void ValidateBattleMusicPlaying()
+        {
+            CombatMusicPlayer music = controller.MusicPlayer;
+            Require(
+                music != null &&
+                music.AudioSource != null &&
+                music.GenericBattleClip != null,
+                "Generic battle music references are incomplete.");
+            Require(
+                music.CurrentClip == music.GenericBattleClip &&
+                music.IsPlaying &&
+                !music.IsStopping,
+                "Generic battle music did not start with the encounter.");
+            Require(
+                music.MusicMixerGroup != null &&
+                music.MusicMixerGroup.name == "Music" &&
+                music.AudioSource.outputAudioMixerGroup ==
+                    music.MusicMixerGroup &&
+                music.AudioSource.loop &&
+                music.AudioSource.ignoreListenerPause,
+                "Battle music is not routed or configured correctly.");
+        }
+
+        private static void ValidateBattleMusicStopping()
+        {
+            CombatMusicPlayer music = controller.MusicPlayer;
+            Require(
+                music != null &&
+                (music.IsStopping || !music.IsPlaying),
+                "Battle music did not begin stopping at combat outcome.");
         }
 
         private static bool IsPlanningRound(int round)

@@ -61,6 +61,9 @@ namespace DiviniumShardana.Combat
         [SerializeField] private GameProgressSaveComponent progress;
         [SerializeField] private GameOverController gameOver;
 
+        [Header("Audio")]
+        [SerializeField] private CombatMusicPlayer musicPlayer;
+
         [Header("Presentation")]
         [SerializeField, Min(0f)] private float actionPresentationDelay = 0.42f;
 
@@ -111,6 +114,7 @@ namespace DiviniumShardana.Combat
         public CombatOutcomeCommitResult LastOutcomeResult => committedResult;
         public CombatContentCatalog ContentCatalog => contentCatalog;
         public CombatView View => sceneView;
+        public CombatMusicPlayer MusicPlayer => musicPlayer;
         public string CurrentSelectionMode => selectionMode.ToString();
         public float ActionPresentationDelay
         {
@@ -176,7 +180,8 @@ namespace DiviniumShardana.Combat
             QuestRewardCoordinator configuredQuestRewards = null,
             GameSaveSession configuredSaveSession = null,
             GameOverController configuredGameOver = null,
-            GameProgressSaveComponent configuredProgress = null)
+            GameProgressSaveComponent configuredProgress = null,
+            CombatMusicPlayer configuredMusicPlayer = null)
         {
             sceneView = configuredView;
             balanceProfile = configuredBalance;
@@ -188,12 +193,19 @@ namespace DiviniumShardana.Combat
             saveSession = configuredSaveSession;
             gameOver = configuredGameOver;
             progress = configuredProgress;
+            musicPlayer = configuredMusicPlayer;
         }
 
         public void ConfigureGameOver(
             GameOverController configuredGameOver)
         {
             gameOver = configuredGameOver;
+        }
+
+        public void ConfigureMusicPlayer(
+            CombatMusicPlayer configuredMusicPlayer)
+        {
+            musicPlayer = configuredMusicPlayer;
         }
 
         private void Awake()
@@ -224,6 +236,7 @@ namespace DiviniumShardana.Combat
                     FindObjectsInactive.Include);
             gameOver ??= FindFirstObjectByType<GameOverController>(
                 FindObjectsInactive.Include);
+            musicPlayer ??= GetComponent<CombatMusicPlayer>();
             EnsureEventSystem();
 
             if (sceneView == null || !sceneView.HasCoreReferences)
@@ -350,6 +363,7 @@ namespace DiviniumShardana.Combat
 
             GameplayTimeCoordinator.Pause(this);
             CursorStateCoordinator.RequestVisible(this);
+            musicPlayer?.PlayEncounter(encounter);
             sceneView.SetVisibleImmediate(true);
             sceneView.resultRoot.SetActive(false);
             sceneView.selectionRoot.SetActive(true);
@@ -1318,6 +1332,7 @@ namespace DiviniumShardana.Combat
             }
 
             selectionMode = SelectionMode.Result;
+            musicPlayer?.Stop();
             if (session.Outcome == CombatOutcome.Defeat)
             {
                 gameOver?.PrepareForDefeat();
@@ -1869,6 +1884,8 @@ namespace DiviniumShardana.Combat
                 StopCoroutine(resolutionCoroutine);
                 resolutionCoroutine = null;
             }
+
+            musicPlayer?.Stop();
 
             sceneView?.presentationPlayer?.ResetImmediate(combatantCards);
             sceneView?.SetVisibleImmediate(false);

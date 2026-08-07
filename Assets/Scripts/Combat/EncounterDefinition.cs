@@ -5,6 +5,13 @@ using UnityEngine;
 
 namespace DiviniumShardana.Combat
 {
+    public enum EncounterMusicMode
+    {
+        Generic,
+        Silent,
+        Override
+    }
+
     [Serializable]
     public sealed class EncounterEnemyEntry
     {
@@ -53,6 +60,11 @@ namespace DiviniumShardana.Combat
             new List<EncounterItemReward>();
         [SerializeField] private int deterministicSeed = 1701;
 
+        [Header("Music")]
+        [SerializeField] private EncounterMusicMode musicMode =
+            EncounterMusicMode.Generic;
+        [SerializeField] private AudioClip battleMusicOverride;
+
         public string EncounterId => encounterId;
         public LocalizedGameText DisplayName => displayName;
         public LocalizedGameText Description => description;
@@ -62,6 +74,8 @@ namespace DiviniumShardana.Combat
         public float EscapeChance => escapeChance;
         public IReadOnlyList<EncounterItemReward> ItemRewards => itemRewards;
         public int DeterministicSeed => deterministicSeed;
+        public EncounterMusicMode MusicMode => musicMode;
+        public AudioClip BattleMusicOverride => battleMusicOverride;
 
         public int TotalEnemyCount
         {
@@ -91,7 +105,10 @@ namespace DiviniumShardana.Combat
             bool configuredEscapeAllowed,
             float configuredEscapeChance,
             IReadOnlyList<EncounterItemReward> configuredRewards,
-            int configuredSeed)
+            int configuredSeed,
+            EncounterMusicMode configuredMusicMode =
+                EncounterMusicMode.Generic,
+            AudioClip configuredMusicOverride = null)
         {
             encounterId = configuredId;
             displayName.Configure(
@@ -115,6 +132,23 @@ namespace DiviniumShardana.Combat
                 ? new List<EncounterItemReward>(configuredRewards)
                 : new List<EncounterItemReward>();
             deterministicSeed = configuredSeed;
+            musicMode = configuredMusicMode;
+            battleMusicOverride = configuredMusicOverride;
+        }
+
+        public AudioClip ResolveBattleMusic(AudioClip genericBattleClip)
+        {
+            switch (musicMode)
+            {
+                case EncounterMusicMode.Silent:
+                    return null;
+                case EncounterMusicMode.Override:
+                    return battleMusicOverride != null
+                        ? battleMusicOverride
+                        : genericBattleClip;
+                default:
+                    return genericBattleClip;
+            }
         }
 
         public bool IsValid(out string error)
