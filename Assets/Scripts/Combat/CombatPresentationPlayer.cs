@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using DiviniumShardana.Settings;
 using UnityEngine;
 
 namespace DiviniumShardana.Combat
@@ -8,9 +9,6 @@ namespace DiviniumShardana.Combat
     [DisallowMultipleComponent]
     public sealed class CombatPresentationPlayer : MonoBehaviour
     {
-        private const string ReduceMotionPreference =
-            "divinium.settings.accessibility.reduce_motion";
-
         [Header("Scene-Driven References")]
         [SerializeField] private CanvasGroup combatCanvasGroup;
         [SerializeField] private CanvasGroup openingCurtain;
@@ -719,6 +717,6 @@ namespace DiviniumShardana.Combat
         }
 
         private static bool ReduceMotionEnabled =>
-            PlayerPrefs.GetInt(ReduceMotionPreference, 0) == 1;
+            GameSettingsStore.ReduceMotion;
     }
 }

@@ -4,6 +4,7 @@ using System.Text;
 using DiviniumShardana.Audio;
 using DiviniumShardana.Combat;
 using DiviniumShardana.Gameplay;
+using DiviniumShardana.Settings;
 using DiviniumShardana.Investigation;
 using DiviniumShardana.Party;
 using DiviniumShardana.Quests;
@@ -23,7 +24,6 @@ namespace DiviniumShardana.Dialogue
     [DisallowMultipleComponent]
     public sealed class DialogueController : MonoBehaviour
     {
-        private const string AutoAdvancePreferenceKey = "divinium.settings.game.auto_advance";
         private const int MaximumAutomaticNodeHops = 100;
 
         private sealed class LogEntry
@@ -259,7 +259,7 @@ namespace DiviniumShardana.Dialogue
             waitingForChoice = false;
             lineComplete = false;
             logOpen = false;
-            autoPlayEnabled = PlayerPrefs.GetInt(AutoAdvancePreferenceKey, 0) == 1;
+            autoPlayEnabled = GameSettingsStore.AutoAdvanceDialogues;
             fastForwardEnabled = false;
             inputAllowedAt = Time.unscaledTime + initialInputDelay;
             inputArmed = false;

@@ -3,6 +3,7 @@ using System.IO;
 using DiviniumShardana.Dialogue;
 using DiviniumShardana.Gameplay;
 using DiviniumShardana.SaveSystem;
+using DiviniumShardana.Settings;
 using DiviniumShardana.UI;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -19,7 +20,8 @@ namespace DiviniumShardana.Editor
         private const string RunningKey = "divinium.dialogue_smoke.running";
         private const string ErrorKey = "divinium.dialogue_smoke.error";
         private const string GameplayScenePath = "Assets/Scenes/Gameplay.unity";
-        private const string AutoAdvanceKey = "divinium.settings.game.auto_advance";
+        private const string AutoAdvanceKey =
+            GameSettingsKeys.AutoAdvanceDialogues;
 
         private static DialogueController controller;
         private static DialogueSaveComponent saveState;

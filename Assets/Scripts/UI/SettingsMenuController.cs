@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using DiviniumShardana.Audio;
+using DiviniumShardana.Settings;
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.EventSystems;
@@ -365,7 +366,6 @@ namespace DiviniumShardana.UI
 
     internal sealed class SettingsMenuController : IDisposable
     {
-        private const string SettingsPrefix = "divinium.settings.";
         private const float DisplayConfirmationSeconds = 10f;
 
         private static readonly string[] ShadowQualityEnglish = { "Low", "Medium", "High", "Ultra" };
@@ -417,9 +417,9 @@ namespace DiviniumShardana.UI
         private readonly List<AudioOutputDeviceInfo> audioDevices = new List<AudioOutputDeviceInfo>();
         private readonly IAudioOutputDeviceProvider audioOutputProvider;
 
-        private SettingsData saved;
-        private SettingsData draft;
-        private SettingsData displayRollback;
+        private GameSettingsData saved;
+        private GameSettingsData draft;
+        private GameSettingsData displayRollback;
         private SharedSettingsPage? activePage;
         private SharedSettingsPage? pendingBackPage;
         private CanvasGroup unsavedReturnGroup;
@@ -991,7 +991,7 @@ namespace DiviniumShardana.UI
             }
         }
 
-        private static void CopyPage(SettingsData source, SettingsData target, SharedSettingsPage page)
+        private static void CopyPage(GameSettingsData source, GameSettingsData target, SharedSettingsPage page)
         {
             switch (page)
             {
@@ -1037,7 +1037,7 @@ namespace DiviniumShardana.UI
             }
         }
 
-        private void ApplyAll(SettingsData settings)
+        private void ApplyAll(GameSettingsData settings)
         {
             ApplyPageSettings(settings, SharedSettingsPage.Audio);
             ApplyPageSettings(settings, SharedSettingsPage.Graphics);
@@ -1047,7 +1047,7 @@ namespace DiviniumShardana.UI
             ApplyPageSettings(settings, SharedSettingsPage.Accessibility);
         }
 
-        private void ApplyPageSettings(SettingsData settings, SharedSettingsPage page)
+        private void ApplyPageSettings(GameSettingsData settings, SharedSettingsPage page)
         {
             switch (page)
             {
@@ -1085,7 +1085,7 @@ namespace DiviniumShardana.UI
             }
         }
 
-        private void ApplyAudioOutput(SettingsData settings)
+        private void ApplyAudioOutput(GameSettingsData settings)
         {
             RefreshAudioDevices();
             ResolveAudioSelection(settings);
@@ -1096,7 +1096,7 @@ namespace DiviniumShardana.UI
             }
         }
 
-        private static void ApplyGraphics(SettingsData settings)
+        private static void ApplyGraphics(GameSettingsData settings)
         {
             string[] qualityNames = QualitySettings.names;
             if (qualityNames != null && qualityNames.Length > 0)
@@ -1122,7 +1122,7 @@ namespace DiviniumShardana.UI
             }
         }
 
-        private void ApplyDisplay(SettingsData settings)
+        private void ApplyDisplay(GameSettingsData settings)
         {
             RefreshDisplayOptions();
             ClampSettings(settings);
@@ -1141,7 +1141,7 @@ namespace DiviniumShardana.UI
             Application.targetFrameRate = settings.vsync ? -1 : FpsValues[settings.fpsCapIndex];
         }
 
-        private static void ApplyBindingOverrides(SettingsData settings, BindingDevice device)
+        private static void ApplyBindingOverrides(GameSettingsData settings, BindingDevice device)
         {
             if (InputSystem.actions == null)
             {
@@ -1350,72 +1350,47 @@ namespace DiviniumShardana.UI
                 "Mantenere queste impostazioni display? Ripristino tra " + seconds + " secondi.");
         }
 
-        private SettingsData LoadSettings()
+        private GameSettingsData LoadSettings()
         {
-            SettingsData settings = new SettingsData
+            GameSettingsData defaults = new GameSettingsData
             {
-                masterVolume = PlayerPrefs.GetFloat(SettingsPrefix + "audio.master", AudioListener.volume > 0f ? AudioListener.volume : 1f),
-                musicVolume = PlayerPrefs.GetFloat(SettingsPrefix + "audio.music", 1f),
-                sfxVolume = PlayerPrefs.GetFloat(SettingsPrefix + "audio.sfx", 1f),
-                uiVolume = PlayerPrefs.GetFloat(SettingsPrefix + "audio.ui", 1f),
-                audioOutputIndex = PlayerPrefs.GetInt(SettingsPrefix + "audio.output", 0),
-                audioOutputDeviceId = PlayerPrefs.GetString(SettingsPrefix + "audio.output_device_id", string.Empty),
-                autoAdvanceDialogues = PlayerPrefs.GetInt(SettingsPrefix + "game.auto_advance", 0) == 1,
-                qualityIndex = PlayerPrefs.GetInt(SettingsPrefix + "graphics.quality", QualitySettings.GetQualityLevel()),
-                renderScale = PlayerPrefs.GetFloat(SettingsPrefix + "graphics.render_scale", GetCurrentRenderScale()),
-                shadowQualityIndex = PlayerPrefs.GetInt(SettingsPrefix + "graphics.shadow_quality", FromShadowResolution(QualitySettings.shadowResolution)),
-                shadowsEnabled = PlayerPrefs.GetInt(SettingsPrefix + "graphics.shadows", QualitySettings.shadows == UnityEngine.ShadowQuality.Disable ? 0 : 1) == 1,
-                anisotropicFiltering = PlayerPrefs.GetInt(SettingsPrefix + "graphics.anisotropic", QualitySettings.anisotropicFiltering == AnisotropicFiltering.Disable ? 0 : 1) == 1,
-                antiAliasing = PlayerPrefs.GetInt(SettingsPrefix + "graphics.antialiasing", QualitySettings.antiAliasing > 0 ? 1 : 0) == 1,
-                resolutionIndex = PlayerPrefs.GetInt(SettingsPrefix + "display.resolution", FindCurrentResolutionIndex()),
-                displayIndex = PlayerPrefs.GetInt(SettingsPrefix + "display.monitor", 0),
-                screenModeIndex = PlayerPrefs.GetInt(SettingsPrefix + "display.mode", FindCurrentScreenModeIndex()),
-                vsync = PlayerPrefs.GetInt(SettingsPrefix + "display.vsync", QualitySettings.vSyncCount > 0 ? 1 : 0) == 1,
-                fpsCapIndex = PlayerPrefs.GetInt(SettingsPrefix + "display.fps", FindCurrentFpsIndex()),
-                controllerMoveIndex = PlayerPrefs.GetInt(SettingsPrefix + "bindings.controller.move", 0),
-                textScaleIndex = PlayerPrefs.GetInt(SettingsPrefix + "accessibility.text_scale", 1),
-                highContrast = PlayerPrefs.GetInt(SettingsPrefix + "accessibility.high_contrast", 0) == 1,
-                reduceMotion = PlayerPrefs.GetInt(SettingsPrefix + "accessibility.reduce_motion", 0) == 1,
-                subtitles = PlayerPrefs.GetInt(SettingsPrefix + "accessibility.subtitles", 1) == 1,
-                keyboardBindings = LoadBindings(KeyboardBindings, BindingDevice.Keyboard),
-                controllerBindings = LoadBindings(ControllerBindings, BindingDevice.Controller)
+                masterVolume = AudioListener.volume > 0f
+                    ? AudioListener.volume
+                    : 1f,
+                qualityIndex = QualitySettings.GetQualityLevel(),
+                renderScale = GetCurrentRenderScale(),
+                shadowQualityIndex = FromShadowResolution(
+                    QualitySettings.shadowResolution),
+                shadowsEnabled = QualitySettings.shadows !=
+                    UnityEngine.ShadowQuality.Disable,
+                anisotropicFiltering = QualitySettings.anisotropicFiltering !=
+                    AnisotropicFiltering.Disable,
+                antiAliasing = QualitySettings.antiAliasing > 0,
+                resolutionIndex = FindCurrentResolutionIndex(),
+                screenModeIndex = FindCurrentScreenModeIndex(),
+                vsync = QualitySettings.vSyncCount > 0,
+                fpsCapIndex = FindCurrentFpsIndex(),
+                keyboardBindings = LoadBindings(
+                    KeyboardBindings,
+                    BindingDevice.Keyboard),
+                controllerBindings = LoadBindings(
+                    ControllerBindings,
+                    BindingDevice.Controller)
             };
+            GameSettingsData settings = GameSettingsStore.Load(defaults);
             ClampSettings(settings);
             return settings;
         }
 
-        private void SaveSettings(SettingsData settings)
+        private void SaveSettings(GameSettingsData settings)
         {
             ClampSettings(settings);
-            PlayerPrefs.SetFloat(SettingsPrefix + "audio.master", settings.masterVolume);
-            PlayerPrefs.SetFloat(SettingsPrefix + "audio.music", settings.musicVolume);
-            PlayerPrefs.SetFloat(SettingsPrefix + "audio.sfx", settings.sfxVolume);
-            PlayerPrefs.SetFloat(SettingsPrefix + "audio.ui", settings.uiVolume);
-            PlayerPrefs.SetInt(SettingsPrefix + "audio.output", settings.audioOutputIndex);
-            PlayerPrefs.SetString(SettingsPrefix + "audio.output_device_id", settings.audioOutputDeviceId ?? string.Empty);
-            PlayerPrefs.SetInt(SettingsPrefix + "game.auto_advance", settings.autoAdvanceDialogues ? 1 : 0);
-            PlayerPrefs.SetInt(SettingsPrefix + "graphics.quality", settings.qualityIndex);
-            PlayerPrefs.SetFloat(SettingsPrefix + "graphics.render_scale", settings.renderScale);
-            PlayerPrefs.SetInt(SettingsPrefix + "graphics.shadow_quality", settings.shadowQualityIndex);
-            PlayerPrefs.SetInt(SettingsPrefix + "graphics.shadows", settings.shadowsEnabled ? 1 : 0);
-            PlayerPrefs.SetInt(SettingsPrefix + "graphics.anisotropic", settings.anisotropicFiltering ? 1 : 0);
-            PlayerPrefs.SetInt(SettingsPrefix + "graphics.antialiasing", settings.antiAliasing ? 1 : 0);
-            PlayerPrefs.SetInt(SettingsPrefix + "display.resolution", settings.resolutionIndex);
-            PlayerPrefs.SetInt(SettingsPrefix + "display.monitor", settings.displayIndex);
-            PlayerPrefs.SetInt(SettingsPrefix + "display.mode", settings.screenModeIndex);
-            PlayerPrefs.SetInt(SettingsPrefix + "display.vsync", settings.vsync ? 1 : 0);
-            PlayerPrefs.SetInt(SettingsPrefix + "display.fps", settings.fpsCapIndex);
-            PlayerPrefs.SetInt(SettingsPrefix + "bindings.controller.move", settings.controllerMoveIndex);
-            PlayerPrefs.SetInt(SettingsPrefix + "accessibility.text_scale", settings.textScaleIndex);
-            PlayerPrefs.SetInt(SettingsPrefix + "accessibility.high_contrast", settings.highContrast ? 1 : 0);
-            PlayerPrefs.SetInt(SettingsPrefix + "accessibility.reduce_motion", settings.reduceMotion ? 1 : 0);
-            PlayerPrefs.SetInt(SettingsPrefix + "accessibility.subtitles", settings.subtitles ? 1 : 0);
             SaveBindings(KeyboardBindings, BindingDevice.Keyboard, settings.keyboardBindings);
             SaveBindings(ControllerBindings, BindingDevice.Controller, settings.controllerBindings);
-            PlayerPrefs.Save();
+            GameSettingsStore.Save(settings);
         }
 
-        private void ClampSettings(SettingsData settings)
+        private void ClampSettings(GameSettingsData settings)
         {
             settings.masterVolume = Mathf.Clamp01(settings.masterVolume);
             settings.musicVolume = Mathf.Clamp01(settings.musicVolume);
@@ -1440,7 +1415,10 @@ namespace DiviniumShardana.UI
             string[] result = new string[definitions.Length];
             for (int i = 0; i < definitions.Length; i++)
             {
-                result[i] = PlayerPrefs.GetString(GetBindingKey(device, definitions[i]), definitions[i].defaultPath);
+                result[i] = GameSettingsStore.LoadBinding(
+                    ToSettingsDevice(device),
+                    definitions[i].id,
+                    definitions[i].defaultPath);
             }
             return result;
         }
@@ -1449,7 +1427,10 @@ namespace DiviniumShardana.UI
         {
             for (int i = 0; i < definitions.Length && i < bindings.Length; i++)
             {
-                PlayerPrefs.SetString(GetBindingKey(device, definitions[i]), bindings[i]);
+                GameSettingsStore.SaveBinding(
+                    ToSettingsDevice(device),
+                    definitions[i].id,
+                    bindings[i]);
             }
         }
 
@@ -1470,9 +1451,11 @@ namespace DiviniumShardana.UI
             }
         }
 
-        private static string GetBindingKey(BindingDevice device, BindingDefinition definition)
+        private static GameSettingsInputDevice ToSettingsDevice(BindingDevice device)
         {
-            return SettingsPrefix + "bindings." + (device == BindingDevice.Keyboard ? "keyboard." : "controller.") + definition.id;
+            return device == BindingDevice.Keyboard
+                ? GameSettingsInputDevice.Keyboard
+                : GameSettingsInputDevice.Controller;
         }
 
         private void RefreshAudioDevices()
@@ -1516,7 +1499,7 @@ namespace DiviniumShardana.UI
             return GetAudioDevice(index)?.id ?? string.Empty;
         }
 
-        private void ResolveAudioSelection(SettingsData settings)
+        private void ResolveAudioSelection(GameSettingsData settings)
         {
             if (audioDevices.Count == 0)
             {
@@ -1822,67 +1805,6 @@ namespace DiviniumShardana.UI
                 this.actionName = actionName;
                 this.partName = partName;
                 this.defaultPath = defaultPath;
-            }
-        }
-
-        private sealed class SettingsData
-        {
-            public float masterVolume;
-            public float musicVolume;
-            public float sfxVolume;
-            public float uiVolume;
-            public int audioOutputIndex;
-            public string audioOutputDeviceId;
-            public bool autoAdvanceDialogues;
-            public int qualityIndex;
-            public float renderScale;
-            public int shadowQualityIndex;
-            public bool shadowsEnabled;
-            public bool anisotropicFiltering;
-            public bool antiAliasing;
-            public int resolutionIndex;
-            public int displayIndex;
-            public int screenModeIndex;
-            public bool vsync;
-            public int fpsCapIndex;
-            public int controllerMoveIndex;
-            public int textScaleIndex;
-            public bool highContrast;
-            public bool reduceMotion;
-            public bool subtitles;
-            public string[] keyboardBindings;
-            public string[] controllerBindings;
-
-            public SettingsData Clone()
-            {
-                return new SettingsData
-                {
-                    masterVolume = masterVolume,
-                    musicVolume = musicVolume,
-                    sfxVolume = sfxVolume,
-                    uiVolume = uiVolume,
-                    audioOutputIndex = audioOutputIndex,
-                    audioOutputDeviceId = audioOutputDeviceId,
-                    autoAdvanceDialogues = autoAdvanceDialogues,
-                    qualityIndex = qualityIndex,
-                    renderScale = renderScale,
-                    shadowQualityIndex = shadowQualityIndex,
-                    shadowsEnabled = shadowsEnabled,
-                    anisotropicFiltering = anisotropicFiltering,
-                    antiAliasing = antiAliasing,
-                    resolutionIndex = resolutionIndex,
-                    displayIndex = displayIndex,
-                    screenModeIndex = screenModeIndex,
-                    vsync = vsync,
-                    fpsCapIndex = fpsCapIndex,
-                    controllerMoveIndex = controllerMoveIndex,
-                    textScaleIndex = textScaleIndex,
-                    highContrast = highContrast,
-                    reduceMotion = reduceMotion,
-                    subtitles = subtitles,
-                    keyboardBindings = keyboardBindings != null ? (string[])keyboardBindings.Clone() : Array.Empty<string>(),
-                    controllerBindings = controllerBindings != null ? (string[])controllerBindings.Clone() : Array.Empty<string>()
-                };
             }
         }
 
