@@ -2,9 +2,11 @@ using System;
 using System.IO;
 using System.Reflection;
 using DiviniumShardana.Dialogue;
+using DiviniumShardana.GameData;
 using DiviniumShardana.Gameplay;
 using DiviniumShardana.Mapping;
 using DiviniumShardana.SaveSystem;
+using DiviniumShardana.Settings;
 using DiviniumShardana.Story;
 using DiviniumShardana.UI;
 using DiviniumShardana.World;
@@ -44,11 +46,18 @@ namespace DiviniumShardana.Editor
         private static StorySceneExitInteractable sceneExit;
         private static DialogueController dialogue;
         private static NarrativeSlideshowController slideshow;
+        private static NarrativeSlideshowDefinition automaticSlideshow;
         private static Locale originalLocale;
         private static int phase;
         private static int frame;
         private static float phaseStartedAt;
         private static bool screenshotRequested;
+        private static bool automaticSlideshowCompleted;
+        private static bool automaticSecondSlideSeen;
+        private static bool hadNarrativeAutoAdvancePreference;
+        private static bool hadAutoAdvanceDelayPreference;
+        private static int originalNarrativeAutoAdvancePreference;
+        private static int originalAutoAdvanceDelayPreference;
 
         static StoryFlowPlayModeSmokeTest()
         {
@@ -106,6 +115,17 @@ namespace DiviniumShardana.Editor
                 LocalizationSettings.InitializationOperation
                     .WaitForCompletion();
                 originalLocale = LocalizationSettings.SelectedLocale;
+                hadNarrativeAutoAdvancePreference = PlayerPrefs.HasKey(
+                    GameSettingsKeys.AutoAdvanceNarrativeSequences);
+                hadAutoAdvanceDelayPreference = PlayerPrefs.HasKey(
+                    GameSettingsKeys.AutoAdvanceDelay);
+                originalNarrativeAutoAdvancePreference =
+                    PlayerPrefs.GetInt(
+                        GameSettingsKeys.AutoAdvanceNarrativeSequences,
+                        0);
+                originalAutoAdvanceDelayPreference = PlayerPrefs.GetInt(
+                    GameSettingsKeys.AutoAdvanceDelay,
+                    1);
 
                 saveSession = Find<GameSaveSession>();
                 state = Find<StoryFlowStateSaveComponent>();
@@ -234,6 +254,22 @@ namespace DiviniumShardana.Editor
                             Time.unscaledTime - phaseStartedAt >= 1.5f)
                         {
                             ValidateLoadedArrival();
+                            BeginAutomaticSlideshowTest();
+                            MoveToPhase(5);
+                        }
+                        break;
+                    case 5:
+                        if (NarrativeSlideshowController.IsPlaying &&
+                            slideshow != null &&
+                            slideshow.SlideIndex == 1)
+                        {
+                            automaticSecondSlideSeen = true;
+                        }
+                        if (automaticSlideshowCompleted &&
+                            !NarrativeSlideshowController.IsPlaying)
+                        {
+                            Require(automaticSecondSlideSeen,
+                                "Automatic narrative advancement skipped the second slide.");
                             Complete();
                         }
                         break;
@@ -633,6 +669,54 @@ namespace DiviniumShardana.Editor
             saveSession.enabled = false;
         }
 
+        private static void BeginAutomaticSlideshowTest()
+        {
+            PlayerPrefs.SetInt(
+                GameSettingsKeys.AutoAdvanceNarrativeSequences,
+                1);
+            PlayerPrefs.SetInt(GameSettingsKeys.AutoAdvanceDelay, 0);
+
+            NarrativeSlide first = CreateAutomaticTestSlide(
+                "Automatic One");
+            NarrativeSlide second = CreateAutomaticTestSlide(
+                "Automatic Two");
+            automaticSlideshow = ScriptableObject.CreateInstance<
+                NarrativeSlideshowDefinition>();
+            automaticSlideshow.Configure(
+                "settings_auto_advance_smoke",
+                true,
+                new[] { first, second });
+            automaticSlideshowCompleted = false;
+            automaticSecondSlideSeen = false;
+
+            Require(
+                NarrativeSlideshowController.Play(
+                    automaticSlideshow,
+                    "Settings Smoke",
+                    () => automaticSlideshowCompleted = true),
+                "Could not start the automatic narrative settings test.");
+            slideshow = Find<NarrativeSlideshowController>();
+            Require(slideshow != null && slideshow.IsAutoAdvanceEnabled,
+                "Narrative auto advance setting was not applied.");
+            slideshow.Configure(slideshow.View, 0f, 0f, 0.12f);
+        }
+
+        private static NarrativeSlide CreateAutomaticTestSlide(
+            string fallback)
+        {
+            var title = new LocalizedGameText();
+            title.Configure(string.Empty, fallback, fallback, string.Empty);
+            var body = new LocalizedGameText();
+            body.Configure(
+                string.Empty,
+                "Automatic narrative settings test.",
+                "Test automatico delle impostazioni narrative.",
+                string.Empty);
+            var slide = new NarrativeSlide();
+            slide.Configure(null, title, body, 0.25f, 0f);
+            return slide;
+        }
+
         private static bool HasCustomValue(
             GameSaveData data,
             string key,
@@ -712,6 +796,20 @@ namespace DiviniumShardana.Editor
 
         private static void Cleanup()
         {
+            RestorePreference(
+                GameSettingsKeys.AutoAdvanceNarrativeSequences,
+                hadNarrativeAutoAdvancePreference,
+                originalNarrativeAutoAdvancePreference);
+            RestorePreference(
+                GameSettingsKeys.AutoAdvanceDelay,
+                hadAutoAdvanceDelayPreference,
+                originalAutoAdvanceDelayPreference);
+            PlayerPrefs.Save();
+            if (automaticSlideshow != null)
+            {
+                UnityEngine.Object.Destroy(automaticSlideshow);
+                automaticSlideshow = null;
+            }
             if (originalLocale != null)
             {
                 LocalizationSettings.SelectedLocale = originalLocale;
@@ -726,6 +824,21 @@ namespace DiviniumShardana.Editor
                 saveGuard = null;
             }
             GameplayTimeCoordinator.ResetForSceneLoad(1f);
+        }
+
+        private static void RestorePreference(
+            string key,
+            bool existed,
+            int value)
+        {
+            if (existed)
+            {
+                PlayerPrefs.SetInt(key, value);
+            }
+            else
+            {
+                PlayerPrefs.DeleteKey(key);
+            }
         }
 
         private static void Finish(int exitCode, string message)

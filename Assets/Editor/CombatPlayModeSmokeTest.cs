@@ -6,6 +6,7 @@ using DiviniumShardana.Combat;
 using DiviniumShardana.Party;
 using DiviniumShardana.Quests;
 using DiviniumShardana.SaveSystem;
+using DiviniumShardana.Settings;
 using DiviniumShardana.UI;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -41,6 +42,10 @@ namespace DiviniumShardana.Editor
         private static int originalGameViewSizeIndex = -1;
         private static int originalScreenWidth;
         private static int originalScreenHeight;
+        private static bool hadRememberCommandsPreference;
+        private static int originalRememberCommandsPreference;
+        private static bool hadCombatSpeedPreference;
+        private static int originalCombatSpeedPreference;
         private static int frame;
         private static int attackRoundCount;
         private static float transitionDeadline;
@@ -115,6 +120,7 @@ namespace DiviniumShardana.Editor
                 originalScreenWidth = Screen.width;
                 originalScreenHeight = Screen.height;
                 CaptureGameViewSettings();
+                PrepareCombatSettings();
 
                 controller =
                     UnityEngine.Object.FindFirstObjectByType<CombatController>(
@@ -345,10 +351,17 @@ namespace DiviniumShardana.Editor
                         break;
 
                     case TestPhase.WaitFirstRound:
-                        if (IsPlanningRound(2))
+                        if (IsPreviewRound(2))
                         {
                             Debug.Log("Combat smoke: first round resolved.");
                             ValidatePresentationAfterFirstRound();
+                            ValidateRememberedRoundPlan();
+                            controller.UndoLastAction();
+                            controller.UndoLastAction();
+                            Require(
+                                controller.Session.PlayerActions.Count == 0 &&
+                                controller.CurrentSelectionMode == "Commands",
+                                "Remembered commands could not be cleared for replanning.");
                             PlanItemRound();
                             phase = TestPhase.WaitItemRound;
                         }
@@ -358,6 +371,11 @@ namespace DiviniumShardana.Editor
                         if (IsPlanningRound(3))
                         {
                             Debug.Log("Combat smoke: Bag round resolved.");
+                            Require(
+                                controller.Session.PlayerActions.Count == 1 &&
+                                controller.Session.PlayerActions[0].Command ==
+                                CombatCommandType.Attack,
+                                "Items should not be repeated with remembered combat commands.");
                             Require(
                                 inventory.GetQuantity("linen_bandage") == 2,
                                 "The combat Bag action did not consume one Linen Bandage.");
@@ -457,6 +475,14 @@ namespace DiviniumShardana.Editor
                 view.presentationPlayer != null &&
                 view.presentationPlayer.HasCoreReferences,
                 "Combat presentation references are incomplete.");
+            Require(
+                Mathf.Approximately(
+                    view.presentationPlayer.PresentationSpeedMultiplier,
+                    1.5f) &&
+                Mathf.Approximately(
+                    view.presentationPlayer.GetEffectiveDuration(0.36f),
+                    0.24f),
+                "Combat presentation speed is not applied to visual timing.");
             Require(
                 Mathf.Approximately(
                     view.presentationPlayer.CombatCanvasAlpha,
@@ -566,6 +592,18 @@ namespace DiviniumShardana.Editor
                 "Combat events did not produce presentation feedback.");
         }
 
+        private static void ValidateRememberedRoundPlan()
+        {
+            Require(
+                controller.Session.PlayerActions.Count == 2 &&
+                controller.Session.PlayerActions[0].Command ==
+                    CombatCommandType.Attack &&
+                controller.Session.PlayerActions[1].Command ==
+                    CombatCommandType.Defend &&
+                view.confirmButton.interactable,
+                "The previous valid combat plan was not restored for review.");
+        }
+
         private static void PlanItemRound()
         {
             ClickOption("Attack");
@@ -602,9 +640,22 @@ namespace DiviniumShardana.Editor
                 return;
             }
 
+            if (view.presentationPlayer.IsPresenting)
+            {
+                return;
+            }
+
+            if (controller.Session.Phase == CombatPhase.RoundPreview &&
+                controller.CurrentSelectionMode == "Preview")
+            {
+                Require(
+                    ++attackRoundCount <= 8,
+                    "The balanced prototype encounter did not finish within eight attack rounds.");
+                view.confirmButton.onClick.Invoke();
+                return;
+            }
             if (controller.Session.Phase != CombatPhase.PlayerSelection ||
-                controller.CurrentSelectionMode != "Commands" ||
-                view.presentationPlayer.IsPresenting)
+                controller.CurrentSelectionMode != "Commands")
             {
                 return;
             }
@@ -707,6 +758,37 @@ namespace DiviniumShardana.Editor
                 controller.Session.RoundNumber == round &&
                 controller.CurrentSelectionMode == "Commands" &&
                 !view.presentationPlayer.IsPresenting;
+        }
+
+        private static bool IsPreviewRound(int round)
+        {
+            return controller.Session != null &&
+                controller.Session.Outcome == CombatOutcome.None &&
+                controller.Session.Phase == CombatPhase.RoundPreview &&
+                controller.Session.RoundNumber == round &&
+                controller.CurrentSelectionMode == "Preview" &&
+                !view.presentationPlayer.IsPresenting;
+        }
+
+        private static void PrepareCombatSettings()
+        {
+            hadRememberCommandsPreference = PlayerPrefs.HasKey(
+                GameSettingsKeys.RememberPreviousCombatCommands);
+            originalRememberCommandsPreference = PlayerPrefs.GetInt(
+                GameSettingsKeys.RememberPreviousCombatCommands,
+                0);
+            hadCombatSpeedPreference = PlayerPrefs.HasKey(
+                GameSettingsKeys.CombatPresentationSpeed);
+            originalCombatSpeedPreference = PlayerPrefs.GetInt(
+                GameSettingsKeys.CombatPresentationSpeed,
+                1);
+            PlayerPrefs.SetInt(
+                GameSettingsKeys.RememberPreviousCombatCommands,
+                1);
+            PlayerPrefs.SetInt(
+                GameSettingsKeys.CombatPresentationSpeed,
+                2);
+            PlayerPrefs.Save();
         }
 
         private static CombatOptionButtonView FindOption(string title)
@@ -1043,7 +1125,31 @@ namespace DiviniumShardana.Editor
             {
                 LocalizationSettings.SelectedLocale = originalLocale;
             }
+            RestoreIntPreference(
+                GameSettingsKeys.RememberPreviousCombatCommands,
+                hadRememberCommandsPreference,
+                originalRememberCommandsPreference);
+            RestoreIntPreference(
+                GameSettingsKeys.CombatPresentationSpeed,
+                hadCombatSpeedPreference,
+                originalCombatSpeedPreference);
+            PlayerPrefs.Save();
             RestoreResolution();
+        }
+
+        private static void RestoreIntPreference(
+            string key,
+            bool existed,
+            int value)
+        {
+            if (existed)
+            {
+                PlayerPrefs.SetInt(key, value);
+            }
+            else
+            {
+                PlayerPrefs.DeleteKey(key);
+            }
         }
 
         private static void Require(bool condition, string message)

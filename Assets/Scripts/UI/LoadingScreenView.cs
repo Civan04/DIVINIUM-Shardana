@@ -12,6 +12,9 @@ namespace DiviniumShardana.UI
         [SerializeField] private Text progressText;
         [SerializeField] private Text tipText;
         [SerializeField] private RectTransform progressFill;
+        [SerializeField] private CanvasGroup contentGroup;
+        [SerializeField] private Image spiralImage;
+        [SerializeField] private CanvasGroup spiralGroup;
 
         public Canvas Canvas => canvas;
         public CanvasGroup CanvasGroup => canvasGroup;
@@ -19,10 +22,17 @@ namespace DiviniumShardana.UI
         public Text ProgressText => progressText;
         public Text TipText => tipText;
         public RectTransform ProgressFill => progressFill;
+        public CanvasGroup ContentGroup => contentGroup;
+        public Image SpiralImage => spiralImage;
+        public CanvasGroup SpiralGroup => spiralGroup;
+        public RectTransform SpiralTransform => spiralImage != null
+            ? spiralImage.rectTransform
+            : null;
 
         public bool HasCoreReferences =>
             canvas != null && canvasGroup != null && titleText != null && progressText != null &&
-            tipText != null && progressFill != null;
+            tipText != null && progressFill != null && contentGroup != null &&
+            spiralImage != null && spiralGroup != null;
 
         public void Configure(
             Canvas configuredCanvas,
@@ -30,7 +40,10 @@ namespace DiviniumShardana.UI
             Text configuredTitleText,
             Text configuredProgressText,
             Text configuredTipText,
-            RectTransform configuredProgressFill)
+            RectTransform configuredProgressFill,
+            CanvasGroup configuredContentGroup,
+            Image configuredSpiralImage,
+            CanvasGroup configuredSpiralGroup)
         {
             canvas = configuredCanvas;
             canvasGroup = configuredCanvasGroup;
@@ -38,6 +51,9 @@ namespace DiviniumShardana.UI
             progressText = configuredProgressText;
             tipText = configuredTipText;
             progressFill = configuredProgressFill;
+            contentGroup = configuredContentGroup;
+            spiralImage = configuredSpiralImage;
+            spiralGroup = configuredSpiralGroup;
         }
 
         public void SetVisibleImmediate(bool visible)

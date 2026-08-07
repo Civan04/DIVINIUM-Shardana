@@ -1,8 +1,12 @@
 using System;
+using System.Collections;
+using System.IO;
+using DiviniumShardana.Settings;
 using DiviniumShardana.UI;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
 
 namespace DiviniumShardana.Editor
@@ -21,6 +25,11 @@ namespace DiviniumShardana.Editor
         private static double deadline;
         private static int loadingInstanceId;
         private static int cheatInstanceId;
+        private static Quaternion initialSpiralRotation;
+        private static bool spiralMotionObserved;
+        private static bool loadingLayoutCaptured;
+        private static bool preludeCaptured;
+        private static bool reduceMotion;
 
         static PersistentUiPlayModeSmokeTest()
         {
@@ -35,6 +44,9 @@ namespace DiviniumShardana.Editor
             ValidatePrefabs();
             SessionState.SetBool(RunningKey, true);
             SessionState.EraseString(ErrorKey);
+            spiralMotionObserved = false;
+            loadingLayoutCaptured = false;
+            preludeCaptured = false;
             EditorSceneManager.OpenScene(MainMenuScenePath);
             EditorApplication.EnterPlaymode();
         }
@@ -52,6 +64,20 @@ namespace DiviniumShardana.Editor
             LoadingScreenView loadingView = loadingPrefab != null ? loadingPrefab.GetComponentInChildren<LoadingScreenView>(true) : null;
             Require(loadingController != null && loadingView != null && loadingView.HasCoreReferences,
                 "LoadingScreen prefab is missing or incomplete.");
+            Require(loadingView.SpiralImage.sprite != null,
+                "LoadingScreen spiral sprite is missing.");
+            Transform[] loadingTransforms = loadingPrefab
+                .GetComponentsInChildren<Transform>(true);
+            int spiralCount = 0;
+            for (int i = 0; i < loadingTransforms.Length; i++)
+            {
+                if (loadingTransforms[i].name == "Spiral Indicator")
+                {
+                    spiralCount++;
+                }
+            }
+            Require(spiralCount == 1,
+                "LoadingScreen must contain exactly one spiral indicator.");
 
             GameObject cheatPrefab = Resources.Load<GameObject>(CheatResourcePath);
             CheatConsole cheatController = cheatPrefab != null ? cheatPrefab.GetComponent<CheatConsole>() : null;
@@ -100,15 +126,33 @@ namespace DiviniumShardana.Editor
                 Require(!CheatConsole.IsOpen && !cheatView.gameObject.activeSelf, "CheatConsole did not close completely.");
                 RequireCursorState(true, "Closing CheatConsole incorrectly hid the MainMenu cursor.");
 
-                LoadingScreen.LoadScene("Gameplay");
+                LoadingScreen.LoadScene(
+                    "Gameplay",
+                    LoadingTransitionStyle.NewGame);
                 LoadingScreen loading = UnityEngine.Object.FindFirstObjectByType<LoadingScreen>(FindObjectsInactive.Include);
                 Require(loading != null && LoadingScreen.IsLoading, "LoadingScreen did not start an asynchronous load.");
                 LoadingScreenView loadingView = loading.GetComponentInChildren<LoadingScreenView>(true);
                 Require(loadingView != null && loadingView.gameObject.activeInHierarchy, "LoadingScreen view did not open.");
+                Require(
+                    loading.ActiveTransitionStyle ==
+                    LoadingTransitionStyle.NewGame,
+                    "LoadingScreen did not enter its New Game presentation.");
+                Require(loadingView.SpiralImage.sprite != null &&
+                    loadingView.SpiralGroup.alpha >= 0f,
+                    "LoadingScreen spiral is not configured at runtime.");
                 Require(CursorStateCoordinator.IsHiddenForced, "LoadingScreen did not request priority cursor hiding.");
                 RequireCursorState(false, "LoadingScreen should hide the cursor even while MainMenu still exists.");
 
                 loadingInstanceId = loading.GetInstanceID();
+                initialSpiralRotation =
+                    loadingView.SpiralTransform.localRotation;
+                reduceMotion = GameSettingsStore.ReduceMotion;
+                if (!reduceMotion &&
+                    SystemInfo.graphicsDeviceType != GraphicsDeviceType.Null)
+                {
+                    loading.StartCoroutine(
+                        CapturePreludeAfterDelay(loadingView));
+                }
                 deadline = EditorApplication.timeSinceStartup + 30d;
                 EditorApplication.update -= WaitForSceneLoad;
                 EditorApplication.update += WaitForSceneLoad;
@@ -135,6 +179,7 @@ namespace DiviniumShardana.Editor
 
             if (SceneManager.GetActiveScene().name != "Gameplay" || LoadingScreen.IsLoading)
             {
+                ObserveLoadingPresentation();
                 return;
             }
 
@@ -160,6 +205,17 @@ namespace DiviniumShardana.Editor
                     "More than one CheatConsole controller exists.");
                 Require(!CursorStateCoordinator.IsHiddenForced, "LoadingScreen retained its hidden-cursor request after loading.");
                 RequireCursorState(false, "Gameplay should start with a hidden and locked cursor.");
+                Require(reduceMotion || spiralMotionObserved,
+                    "Loading spiral did not rotate while motion was enabled.");
+                Require(
+                    SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null ||
+                    loadingLayoutCaptured,
+                    "Loading layout screenshot was not captured.");
+                Require(
+                    reduceMotion ||
+                    SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null ||
+                    preludeCaptured,
+                    "New Game prelude screenshot was not captured.");
 
                 CheatConsole.ToggleConsole();
                 Require(CheatConsole.IsOpen && cheatView.gameObject.activeInHierarchy,
@@ -177,6 +233,168 @@ namespace DiviniumShardana.Editor
             }
 
             EditorApplication.ExitPlaymode();
+        }
+
+        private static void ObserveLoadingPresentation()
+        {
+            LoadingScreen loading = UnityEngine.Object
+                .FindFirstObjectByType<LoadingScreen>(
+                    FindObjectsInactive.Include);
+            if (loading == null)
+            {
+                return;
+            }
+
+            LoadingScreenView view = loading.GetComponentInChildren<
+                LoadingScreenView>(true);
+            if (view == null || !view.gameObject.activeInHierarchy)
+            {
+                return;
+            }
+
+            if (!reduceMotion && Quaternion.Angle(
+                    initialSpiralRotation,
+                    view.SpiralTransform.localRotation) > 0.5f)
+            {
+                spiralMotionObserved = true;
+            }
+
+            if (SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null)
+            {
+                return;
+            }
+
+            if (!preludeCaptured && !reduceMotion &&
+                view.SpiralGroup.alpha > 0.35f &&
+                view.ContentGroup.alpha < 0.15f)
+            {
+                CaptureLoadingLayout(
+                    view,
+                    "NewGamePrelude",
+                    1280,
+                    720);
+                preludeCaptured = true;
+            }
+
+            if (!loadingLayoutCaptured && view.ContentGroup.alpha > 0.99f &&
+                view.ProgressFill.anchorMax.x > 0.25f)
+            {
+                CaptureLoadingLayout(view, "Loading", 1280, 720);
+                CaptureLoadingLayout(view, "Loading", 800, 600);
+                loadingLayoutCaptured = true;
+            }
+        }
+
+        private static IEnumerator CapturePreludeAfterDelay(
+            LoadingScreenView view)
+        {
+            float deadline = Time.realtimeSinceStartup + 0.75f;
+            while (view != null && view.gameObject.activeInHierarchy &&
+                Time.realtimeSinceStartup < deadline)
+            {
+                if (view.SpiralGroup.alpha > 0.1f &&
+                    view.ContentGroup.alpha < 0.95f)
+                {
+                    CaptureLoadingLayout(
+                        view,
+                        "NewGamePrelude",
+                        1280,
+                        720);
+                    preludeCaptured = true;
+                    yield break;
+                }
+                yield return null;
+            }
+        }
+
+        private static void CaptureLoadingLayout(
+            LoadingScreenView view,
+            string phase,
+            int width,
+            int height)
+        {
+            Camera camera = Camera.main != null
+                ? Camera.main
+                : UnityEngine.Object.FindFirstObjectByType<Camera>();
+            Require(camera != null && view.Canvas != null,
+                "Loading screenshot has no camera or canvas.");
+
+            string path = Path.Combine(
+                Path.GetTempPath(),
+                "DiviniumLoading_" + phase + "_" + width + "x" +
+                height + ".png");
+            Canvas canvas = view.Canvas;
+            RenderMode previousMode = canvas.renderMode;
+            Camera previousWorldCamera = canvas.worldCamera;
+            float previousPlaneDistance = canvas.planeDistance;
+            RenderTexture previousTarget = camera.targetTexture;
+            RenderTexture previousActive = RenderTexture.active;
+            var renderTexture = new RenderTexture(
+                width,
+                height,
+                24,
+                RenderTextureFormat.ARGB32);
+            var texture = new Texture2D(
+                width,
+                height,
+                TextureFormat.RGB24,
+                false);
+            try
+            {
+                canvas.renderMode = RenderMode.ScreenSpaceCamera;
+                canvas.worldCamera = camera;
+                canvas.planeDistance = 1f;
+                camera.targetTexture = renderTexture;
+                Canvas.ForceUpdateCanvases();
+                camera.Render();
+                Canvas.ForceUpdateCanvases();
+                camera.Render();
+                RenderTexture.active = renderTexture;
+                texture.ReadPixels(
+                    new Rect(0f, 0f, width, height),
+                    0,
+                    0);
+                texture.Apply();
+                File.WriteAllBytes(path, texture.EncodeToPNG());
+                Require(ContainsLoadingPalette(texture),
+                    "Loading UI was blank at " + width + "x" + height + ".");
+            }
+            finally
+            {
+                canvas.renderMode = previousMode;
+                canvas.worldCamera = previousWorldCamera;
+                canvas.planeDistance = previousPlaneDistance;
+                camera.targetTexture = previousTarget;
+                RenderTexture.active = previousActive;
+                renderTexture.Release();
+                UnityEngine.Object.DestroyImmediate(renderTexture);
+                UnityEngine.Object.DestroyImmediate(texture);
+            }
+        }
+
+        private static bool ContainsLoadingPalette(Texture2D texture)
+        {
+            int blackSamples = 0;
+            int goldSamples = 0;
+            for (int y = 0; y < texture.height; y += 5)
+            {
+                for (int x = 0; x < texture.width; x += 5)
+                {
+                    Color pixel = texture.GetPixel(x, y);
+                    float luminance = pixel.r * 0.2126f +
+                        pixel.g * 0.7152f + pixel.b * 0.0722f;
+                    if (luminance < 0.04f)
+                    {
+                        blackSamples++;
+                    }
+                    if (pixel.r > 0.35f && pixel.r > pixel.g * 1.08f &&
+                        pixel.g > pixel.b * 1.2f)
+                    {
+                        goldSamples++;
+                    }
+                }
+            }
+            return blackSamples > 500 && goldSamples > 5;
         }
 
         private static void Fail(Exception exception)

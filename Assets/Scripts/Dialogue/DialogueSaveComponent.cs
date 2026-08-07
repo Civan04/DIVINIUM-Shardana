@@ -19,15 +19,19 @@ namespace DiviniumShardana.Dialogue
         private const string CompletedPrefix = "dialogue.completed.";
         private const string EventPrefix = "dialogue.event.";
         private const string ChoicePrefix = "dialogue.choice.";
+        private const string ReadLinePrefix = "dialogue.read.";
         private const string VariablePrefix = "dialogue.variable.";
 
         [SerializeField] private List<string> completedConversationIds = new List<string>();
         [SerializeField] private List<string> executedEventIds = new List<string>();
         [SerializeField] private List<DialogueChoiceRecord> choices = new List<DialogueChoiceRecord>();
+        [SerializeField] private List<string> readLineIds = new List<string>();
         [SerializeField] private List<SaveKeyValue> variables = new List<SaveKeyValue>();
 
         public bool HasCompleted(string conversationId) => completedConversationIds.Contains(conversationId);
         public bool HasExecutedEvent(string eventId) => executedEventIds.Contains(eventId);
+        public bool HasReadLine(string conversationId, string nodeId) =>
+            readLineIds.Contains(BuildReadLineId(conversationId, nodeId));
 
         public void MarkCompleted(string conversationId)
         {
@@ -37,6 +41,13 @@ namespace DiviniumShardana.Dialogue
         public void MarkEventExecuted(string eventId)
         {
             AddUnique(executedEventIds, eventId);
+        }
+
+        public void MarkLineRead(string conversationId, string nodeId)
+        {
+            AddUnique(
+                readLineIds,
+                BuildReadLineId(conversationId, nodeId));
         }
 
         public void RecordChoice(string conversationId, string nodeId, int choiceIndex)
@@ -83,6 +94,7 @@ namespace DiviniumShardana.Dialogue
 
             AddList(saveData.customData, CompletedPrefix, completedConversationIds);
             AddList(saveData.customData, EventPrefix, executedEventIds);
+            AddList(saveData.customData, ReadLinePrefix, readLineIds);
             for (int i = 0; i < choices.Count; i++)
             {
                 DialogueChoiceRecord choice = choices[i];
@@ -110,6 +122,7 @@ namespace DiviniumShardana.Dialogue
             completedConversationIds.Clear();
             executedEventIds.Clear();
             choices.Clear();
+            readLineIds.Clear();
             variables.Clear();
 
             if (saveData.customData == null)
@@ -136,6 +149,12 @@ namespace DiviniumShardana.Dialogue
                 else if (entry.key.StartsWith(ChoicePrefix, StringComparison.Ordinal))
                 {
                     RestoreChoice(entry);
+                }
+                else if (entry.key.StartsWith(ReadLinePrefix, StringComparison.Ordinal))
+                {
+                    AddUnique(
+                        readLineIds,
+                        entry.key.Substring(ReadLinePrefix.Length));
                 }
                 else if (entry.key.StartsWith(VariablePrefix, StringComparison.Ordinal))
                 {
@@ -184,12 +203,27 @@ namespace DiviniumShardana.Dialogue
             }
         }
 
+        private static string BuildReadLineId(
+            string conversationId,
+            string nodeId)
+        {
+            if (string.IsNullOrEmpty(conversationId) ||
+                string.IsNullOrEmpty(nodeId))
+            {
+                return string.Empty;
+            }
+
+            return Uri.EscapeDataString(conversationId) + "|" +
+                Uri.EscapeDataString(nodeId);
+        }
+
         private static bool IsDialogueData(SaveKeyValue entry)
         {
             return entry != null && !string.IsNullOrEmpty(entry.key) &&
                 (entry.key.StartsWith(CompletedPrefix, StringComparison.Ordinal) ||
                  entry.key.StartsWith(EventPrefix, StringComparison.Ordinal) ||
                  entry.key.StartsWith(ChoicePrefix, StringComparison.Ordinal) ||
+                 entry.key.StartsWith(ReadLinePrefix, StringComparison.Ordinal) ||
                  entry.key.StartsWith(VariablePrefix, StringComparison.Ordinal));
         }
     }

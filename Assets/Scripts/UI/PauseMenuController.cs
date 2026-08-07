@@ -1,5 +1,4 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using DiviniumShardana.Audio;
 using DiviniumShardana.Combat;
@@ -8,6 +7,7 @@ using DiviniumShardana.Economy;
 using DiviniumShardana.Gameplay;
 using DiviniumShardana.Investigation;
 using DiviniumShardana.SaveSystem;
+using DiviniumShardana.Settings;
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.EventSystems;
@@ -44,8 +44,8 @@ namespace DiviniumShardana.UI
         [SerializeField] private PauseMenuView sceneView;
 
         [Header("Panel Transitions")]
-        [SerializeField] private bool usePanelTransitions;
-        [SerializeField, Min(0f)] private float panelTransitionDuration = 0.12f;
+        [SerializeField] private bool usePanelTransitions = true;
+        [SerializeField, Min(0f)] private float panelTransitionDuration = 0.2f;
 
         [Header("Audio")]
         [SerializeField] private AudioMixer audioMixer;
@@ -53,21 +53,18 @@ namespace DiviniumShardana.UI
         [SerializeField] private string musicVolumeParameter = "MusicVolume";
         [SerializeField] private string sfxVolumeParameter = "SfxVolume";
         [SerializeField] private string uiVolumeParameter = "UIVolume";
-        [SerializeField] private string uiMixerGroupName = "UI";
-        [SerializeField] private AudioClip uiSubmitClip;
-        [SerializeField] private AudioClip uiBackClip;
-        [SerializeField] private AudioClip uiHoverClip;
-        [SerializeField] private AudioClip uiErrorClip;
+        [SerializeField] private UIAudioProfile uiAudioProfile;
 
-        private readonly Dictionary<CanvasGroup, Coroutine> groupTransitions = new Dictionary<CanvasGroup, Coroutine>();
         private readonly List<TextStyleBinding> textStyleBindings = new List<TextStyleBinding>();
         private readonly SaveSlotInfo[] saveSlots = new SaveSlotInfo[SaveSlotCount];
 
         private PauseMenuView activeView;
+        private PanelTransitionCoordinator panelTransitions;
         private GameSaveSession saveSession;
         private SettingsMenuController sharedSettingsController;
         private Action pendingConfirmationAction;
         private CanvasGroup confirmationReturnGroup;
+        private Selectable confirmationReturnSelection;
         private PausePanel activePanel;
         private PauseMenuLanguage language;
         private bool isPaused;
@@ -81,6 +78,11 @@ namespace DiviniumShardana.UI
 
         private void Awake()
         {
+            panelTransitions = new PanelTransitionCoordinator(
+                this,
+                () => usePanelTransitions,
+                () => panelTransitionDuration,
+                () => GameSettingsStore.ReduceMotion);
             language = LoadLanguage();
             SyncUnityLocale(language);
             LocalizationSettings.SelectedLocaleChanged += HandleUnityLocaleChanged;
@@ -105,6 +107,8 @@ namespace DiviniumShardana.UI
             CursorStateCoordinator.Release(this);
             LocalizationSettings.SelectedLocaleChanged -= HandleUnityLocaleChanged;
             sharedSettingsController?.Dispose();
+            panelTransitions?.Dispose();
+            panelTransitions = null;
         }
 
         private void Update()
@@ -117,7 +121,12 @@ namespace DiviniumShardana.UI
 
             sharedSettingsController?.Tick();
 
-            if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+            bool keyboardBackPressed = Keyboard.current != null &&
+                Keyboard.current.escapeKey.wasPressedThisFrame;
+            bool controllerBackPressed = isPaused &&
+                Gamepad.current != null &&
+                Gamepad.current.buttonEast.wasPressedThisFrame;
+            if (keyboardBackPressed || controllerBackPressed)
             {
                 if (InvestigationController.TryHandleBackInput())
                 {
@@ -256,7 +265,8 @@ namespace DiviniumShardana.UI
                 "Return",
                 "Torna",
                 ReturnToMainMenu,
-                activeView.mainGroup);
+                activeView.mainGroup,
+                activeView.returnToMainMenuButton);
         }
 
         public void RequestExitGame()
@@ -269,7 +279,8 @@ namespace DiviniumShardana.UI
                 "Exit",
                 "Esci",
                 ExitGame,
-                activeView.mainGroup);
+                activeView.mainGroup,
+                activeView.exitGameButton);
         }
 
         private void HandleEscapePressed()
@@ -280,7 +291,7 @@ namespace DiviniumShardana.UI
                 return;
             }
 
-            if (IsGroupVisible(activeView.confirmationGroup))
+            if (pendingConfirmationAction != null)
             {
                 CancelConfirmation();
                 return;
@@ -441,9 +452,15 @@ namespace DiviniumShardana.UI
             CursorStateCoordinator.Release(this);
         }
 
-        private void ShowConfirmation(string titleEnglish, string titleItalian, string bodyEnglish, string bodyItalian, string confirmEnglish, string confirmItalian, Action onConfirm, CanvasGroup panelToReplace = null)
+        private void ShowConfirmation(string titleEnglish, string titleItalian, string bodyEnglish, string bodyItalian, string confirmEnglish, string confirmItalian, Action onConfirm, CanvasGroup panelToReplace = null, Selectable selectionToRestore = null)
         {
             pendingConfirmationAction = onConfirm;
+            confirmationReturnSelection = selectionToRestore != null
+                ? selectionToRestore
+                : EventSystem.current != null &&
+                EventSystem.current.currentSelectedGameObject != null
+                    ? EventSystem.current.currentSelectedGameObject.GetComponent<Selectable>()
+                    : null;
             SetText(activeView.confirmationTitleText, Localize(titleEnglish, titleItalian));
             SetText(activeView.confirmationBodyText, Localize(bodyEnglish, bodyItalian));
             SetText(activeView.confirmationConfirmLabel, Localize(confirmEnglish, confirmItalian));
@@ -468,6 +485,7 @@ namespace DiviniumShardana.UI
             Action action = pendingConfirmationAction;
             pendingConfirmationAction = null;
             confirmationReturnGroup = null;
+            confirmationReturnSelection = null;
             ShowGroup(activeView.confirmationGroup, false);
             action?.Invoke();
         }
@@ -477,20 +495,34 @@ namespace DiviniumShardana.UI
             PlayUiBack();
             pendingConfirmationAction = null;
             CanvasGroup returnGroup = confirmationReturnGroup;
+            Selectable returnSelection = confirmationReturnSelection;
             confirmationReturnGroup = null;
+            confirmationReturnSelection = null;
             ShowGroup(activeView.confirmationGroup, false);
-            RestoreAfterConfirmationCancel(returnGroup);
+            RestoreAfterConfirmationCancel(returnGroup, returnSelection);
         }
 
-        private void RestoreAfterConfirmationCancel(CanvasGroup returnGroup)
+        private void RestoreAfterConfirmationCancel(
+            CanvasGroup returnGroup,
+            Selectable returnSelection)
         {
             if (returnGroup == null)
             {
-                SelectSelectable(activePanel == PausePanel.Main ? activeView.resumeButton : activeView.settingsButton);
+                SelectSelectable(returnSelection != null
+                    ? returnSelection
+                    : activePanel == PausePanel.Main
+                        ? activeView.resumeButton
+                        : activeView.settingsButton);
                 return;
             }
 
             ShowGroup(returnGroup, true);
+            if (returnSelection != null)
+            {
+                SelectSelectable(returnSelection);
+                return;
+            }
+
             if (returnGroup == activeView.loadGameGroup)
             {
                 SelectSelectable(GetFirstInteractableSaveSlotButton() != null ? GetFirstInteractableSaveSlotButton() : activeView.loadGameBackButton);
@@ -909,6 +941,22 @@ namespace DiviniumShardana.UI
                     return new LocalizationBinding(SettingsLocalizationTable, "settings.audio.output_device.label");
                 case "Auto Advance Dialogues":
                     return new LocalizationBinding(SettingsLocalizationTable, "settings.game.auto_advance.label");
+                case "Auto Advance Narrative Sequences":
+                    return new LocalizationBinding(SettingsLocalizationTable, "settings.game.narrative_auto_advance.label");
+                case "Automatically advances narrative slideshow panels after their reading delay.":
+                    return new LocalizationBinding(SettingsLocalizationTable, "settings.game.narrative_auto_advance.help");
+                case "Dialogue Text Speed":
+                    return new LocalizationBinding(SettingsLocalizationTable, "settings.game.dialogue_text_speed.label");
+                case "Changes how quickly dialogue text is revealed.":
+                    return new LocalizationBinding(SettingsLocalizationTable, "settings.game.dialogue_text_speed.help");
+                case "Auto Advance Delay":
+                    return new LocalizationBinding(SettingsLocalizationTable, "settings.game.auto_advance_delay.label");
+                case "Changes the wait before automatic dialogue and narrative advancement.":
+                    return new LocalizationBinding(SettingsLocalizationTable, "settings.game.auto_advance_delay.help");
+                case "Fast Forward Mode":
+                    return new LocalizationBinding(SettingsLocalizationTable, "settings.game.fast_forward_mode.label");
+                case "Chooses whether fast forward affects every dialogue line or only lines already read in this save.":
+                    return new LocalizationBinding(SettingsLocalizationTable, "settings.game.fast_forward_mode.help");
                 case "Graphics Quality":
                     return new LocalizationBinding(SettingsLocalizationTable, "settings.graphics.quality.label");
                 case "Rendering Scale":
@@ -1080,11 +1128,6 @@ namespace DiviniumShardana.UI
             ShowGroup(activeView.rootGroup, false);
         }
 
-        private bool IsGroupVisible(CanvasGroup group)
-        {
-            return group != null && group.gameObject.activeInHierarchy && group.alpha > 0.5f && group.blocksRaycasts;
-        }
-
         private void BindButton(Button button, UnityEngine.Events.UnityAction action)
         {
             if (button == null)
@@ -1155,66 +1198,13 @@ namespace DiviniumShardana.UI
 
         private void ShowGroup(CanvasGroup group, bool visible)
         {
-            if (group == null)
+            if (panelTransitions != null)
             {
+                panelTransitions.SetVisible(group, visible);
                 return;
             }
 
-            if (groupTransitions.TryGetValue(group, out Coroutine existing) && existing != null)
-            {
-                StopCoroutine(existing);
-                groupTransitions[group] = null;
-            }
-
-            if (visible)
-            {
-                group.gameObject.SetActive(true);
-            }
-
-            bool reduceMotion = sharedSettingsController != null && sharedSettingsController.ReduceMotion;
-            if (!Application.isPlaying || !usePanelTransitions || reduceMotion || panelTransitionDuration <= 0f)
-            {
-                SetGroupVisibleImmediate(group, visible);
-                return;
-            }
-
-            if (!visible && !group.gameObject.activeSelf)
-            {
-                SetGroupVisibleImmediate(group, false);
-                return;
-            }
-
-            group.blocksRaycasts = visible;
-            group.interactable = false;
-            groupTransitions[group] = StartCoroutine(FadeGroupRoutine(group, visible));
-        }
-
-        private static void SetGroupVisibleImmediate(CanvasGroup group, bool visible)
-        {
-            group.alpha = visible ? 1f : 0f;
-            group.interactable = visible;
-            group.blocksRaycasts = visible;
-            group.gameObject.SetActive(visible);
-        }
-
-        private IEnumerator FadeGroupRoutine(CanvasGroup group, bool visible)
-        {
-            float startAlpha = group.alpha;
-            float targetAlpha = visible ? 1f : 0f;
-            float elapsed = 0f;
-
-            while (elapsed < panelTransitionDuration)
-            {
-                elapsed += Time.unscaledDeltaTime;
-                group.alpha = Mathf.Lerp(startAlpha, targetAlpha, elapsed / panelTransitionDuration);
-                yield return null;
-            }
-
-            group.alpha = targetAlpha;
-            group.interactable = visible;
-            group.blocksRaycasts = visible;
-            group.gameObject.SetActive(visible);
-            groupTransitions[group] = null;
+            PanelTransitionCoordinator.SetVisibleImmediate(group, visible);
         }
 
         private void SelectSelectable(Selectable selectable)
@@ -1259,13 +1249,7 @@ namespace DiviniumShardana.UI
 
         private void ConfigureUiAudioService()
         {
-            UIAudioService.Configure(
-                audioMixer,
-                uiMixerGroupName,
-                uiSubmitClip,
-                uiBackClip,
-                uiHoverClip,
-                uiErrorClip);
+            UIAudioService.Configure(uiAudioProfile, audioMixer);
         }
 
         private void PlayUiSubmit()

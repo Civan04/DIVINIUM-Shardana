@@ -75,6 +75,14 @@ namespace DiviniumShardana.Combat
             combatCanvasGroup != null ? combatCanvasGroup.alpha : 0f;
         public float OpeningCurtainAlpha =>
             openingCurtain != null ? openingCurtain.alpha : 0f;
+        public float PresentationSpeedMultiplier =>
+            GameSettingsStore.CombatPresentationSpeedMultiplier;
+
+        public float GetEffectiveDuration(float configuredDuration)
+        {
+            return Mathf.Max(0f, configuredDuration) /
+                Mathf.Max(0.01f, PresentationSpeedMultiplier);
+        }
 
         public void Configure(
             CanvasGroup configuredCanvasGroup,
@@ -152,7 +160,7 @@ namespace DiviniumShardana.Combat
             CombatantCardView actor = FindCard(
                 cards,
                 action?.ActorRuntimeId);
-            float safeDuration = Mathf.Max(0f, duration);
+            float safeDuration = GetEffectiveDuration(duration);
             int eventCount = CountPresentableEvents(events);
             int stepCount = Mathf.Max(1, eventCount + 1);
             float stepDuration = safeDuration / stepCount;
@@ -199,7 +207,7 @@ namespace DiviniumShardana.Combat
             Canvas.ForceUpdateCanvases();
             int count = CountPresentableEvents(events);
             float stepDuration = count > 0
-                ? Mathf.Max(0f, duration) / count
+                ? GetEffectiveDuration(duration) / count
                 : 0f;
             yield return PresentEvents(
                 events,
@@ -332,12 +340,13 @@ namespace DiviniumShardana.Combat
 
         private IEnumerator AnimateCurtain(float from, float to)
         {
+            float duration = GetEffectiveDuration(openingDuration);
             float elapsed = 0f;
-            while (elapsed < openingDuration)
+            while (elapsed < duration)
             {
                 elapsed += Time.unscaledDeltaTime;
-                float progress = openingDuration > 0f
-                    ? Mathf.Clamp01(elapsed / openingDuration)
+                float progress = duration > 0f
+                    ? Mathf.Clamp01(elapsed / duration)
                     : 1f;
                 float eased =
                     progress * progress * (3f - 2f * progress);
@@ -547,7 +556,8 @@ namespace DiviniumShardana.Combat
             CombatFloatingTextView floating,
             Vector2 origin)
         {
-            float duration = Mathf.Max(0.1f, floatingTextDuration);
+            float duration = GetEffectiveDuration(
+                Mathf.Max(0.1f, floatingTextDuration));
             bool reduceMotion = ReduceMotionEnabled;
             float elapsed = 0f;
             while (floating != null && elapsed < duration)

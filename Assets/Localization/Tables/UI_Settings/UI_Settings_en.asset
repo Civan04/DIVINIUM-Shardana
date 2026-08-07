@@ -408,6 +408,58 @@ MonoBehaviour:
     m_Localized: Controls the overall volume of interface sounds.
     m_Metadata:
       m_Items: []
+  - m_Id: 13641932660510720
+    m_Localized: Auto Advance Narrative Sequences
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13641932685676544
+    m_Localized: Automatically advances narrative slideshow panels after their reading
+      delay.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13641932685676545
+    m_Localized: Dialogue Text Speed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13641932685676546
+    m_Localized: Changes how quickly dialogue text is revealed.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13641932685676547
+    m_Localized: Auto Advance Delay
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13641932685676548
+    m_Localized: Changes the wait before automatic dialogue and narrative advancement.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13641932685676549
+    m_Localized: Fast Forward Mode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13641932685676550
+    m_Localized: Chooses whether fast forward affects every dialogue line or only
+      lines already read in this save.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13683257300717568
+    m_Localized: Remember Previous Turn Commands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13683257330077696
+    m_Localized: Prefills valid Attack, Technique, Heal, Defend, and Dodge commands
+      from the previous turn. Items and Escape are never repeated.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13683257330077697
+    m_Localized: Combat Presentation Speed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13683257330077698
+    m_Localized: Changes the speed of combat transitions, action feedback, and visual
+      pauses without changing battle rules.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

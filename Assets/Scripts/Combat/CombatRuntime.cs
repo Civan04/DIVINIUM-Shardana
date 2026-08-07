@@ -1338,6 +1338,148 @@ namespace DiviniumShardana.Combat
             return true;
         }
 
+        public bool TryQueueRememberedPlayerAction(
+            CombatActionSelection previousAction,
+            out CombatActionSelection queuedAction)
+        {
+            queuedAction = null;
+            CombatantState actor = GetNextUnplannedPartyCombatant();
+            if (Phase != CombatPhase.PlayerSelection ||
+                previousAction == null ||
+                actor == null ||
+                !string.Equals(
+                    actor.RuntimeId,
+                    previousAction.ActorRuntimeId,
+                    StringComparison.OrdinalIgnoreCase) ||
+                !CanRemember(previousAction.Command))
+            {
+                return false;
+            }
+
+            CombatActionSelection exactCopy = CopyAction(previousAction);
+            if (TryQueuePlayerAction(exactCopy, out _))
+            {
+                queuedAction = exactCopy;
+                return true;
+            }
+
+            switch (previousAction.Command)
+            {
+                case CombatCommandType.Attack:
+                    return TryQueueRememberedTarget(
+                        previousAction,
+                        actor.Side == CombatSide.Party ? enemies : party,
+                        out queuedAction);
+                case CombatCommandType.Heal:
+                    return TryQueueRememberedTarget(
+                        previousAction,
+                        actor.Side == CombatSide.Party ? party : enemies,
+                        out queuedAction);
+                case CombatCommandType.Technique:
+                    return TryQueueRememberedTechniqueTarget(
+                        actor,
+                        previousAction,
+                        out queuedAction);
+                default:
+                    return false;
+            }
+        }
+
+        private bool TryQueueRememberedTechniqueTarget(
+            CombatantState actor,
+            CombatActionSelection previousAction,
+            out CombatActionSelection queuedAction)
+        {
+            queuedAction = null;
+            if (previousAction.Technique == null)
+            {
+                return false;
+            }
+
+            switch (previousAction.Technique.Target)
+            {
+                case TechniqueTarget.SingleAlly:
+                    return TryQueueRememberedTarget(
+                        previousAction,
+                        actor.Side == CombatSide.Party ? party : enemies,
+                        out queuedAction);
+                case TechniqueTarget.SingleEnemy:
+                    return TryQueueRememberedTarget(
+                        previousAction,
+                        actor.Side == CombatSide.Party ? enemies : party,
+                        out queuedAction);
+                case TechniqueTarget.AnyCombatant:
+                    if (TryQueueRememberedTarget(
+                            previousAction,
+                            party,
+                            out queuedAction))
+                    {
+                        return true;
+                    }
+                    return TryQueueRememberedTarget(
+                        previousAction,
+                        enemies,
+                        out queuedAction);
+                default:
+                    return false;
+            }
+        }
+
+        private bool TryQueueRememberedTarget(
+            CombatActionSelection previousAction,
+            IReadOnlyList<CombatantState> candidates,
+            out CombatActionSelection queuedAction)
+        {
+            queuedAction = null;
+            string previousTarget = previousAction.TargetRuntimeIds.Count > 0
+                ? previousAction.TargetRuntimeIds[0]
+                : string.Empty;
+            for (int i = 0; candidates != null && i < candidates.Count; i++)
+            {
+                CombatantState target = candidates[i];
+                if (target == null || string.Equals(
+                        target.RuntimeId,
+                        previousTarget,
+                        StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
+
+                var candidate = new CombatActionSelection(
+                    previousAction.ActorRuntimeId,
+                    previousAction.Command,
+                    new[] { target.RuntimeId },
+                    previousAction.Technique,
+                    previousAction.Item);
+                if (TryQueuePlayerAction(candidate, out _))
+                {
+                    queuedAction = candidate;
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        private static CombatActionSelection CopyAction(
+            CombatActionSelection source)
+        {
+            return new CombatActionSelection(
+                source.ActorRuntimeId,
+                source.Command,
+                source.TargetRuntimeIds,
+                source.Technique,
+                source.Item);
+        }
+
+        private static bool CanRemember(CombatCommandType command)
+        {
+            return command == CombatCommandType.Attack ||
+                command == CombatCommandType.Technique ||
+                command == CombatCommandType.Heal ||
+                command == CombatCommandType.Defend ||
+                command == CombatCommandType.Dodge;
+        }
+
         public bool UndoLastPlayerAction()
         {
             if (Phase != CombatPhase.PlayerSelection || playerActions.Count == 0)

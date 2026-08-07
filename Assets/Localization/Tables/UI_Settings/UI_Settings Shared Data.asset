@@ -395,6 +395,54 @@ MonoBehaviour:
     m_Key: settings.binding.controller.game_menu.help
     m_Metadata:
       m_Items: []
+  - m_Id: 13641932660510720
+    m_Key: settings.game.narrative_auto_advance.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13641932685676544
+    m_Key: settings.game.narrative_auto_advance.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13641932685676545
+    m_Key: settings.game.dialogue_text_speed.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13641932685676546
+    m_Key: settings.game.dialogue_text_speed.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13641932685676547
+    m_Key: settings.game.auto_advance_delay.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13641932685676548
+    m_Key: settings.game.auto_advance_delay.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13641932685676549
+    m_Key: settings.game.fast_forward_mode.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13641932685676550
+    m_Key: settings.game.fast_forward_mode.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13683257300717568
+    m_Key: settings.game.remember_combat_commands.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13683257330077696
+    m_Key: settings.game.remember_combat_commands.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13683257330077697
+    m_Key: settings.game.combat_presentation_speed.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13683257330077698
+    m_Key: settings.game.combat_presentation_speed.help
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -405,6 +405,59 @@ MonoBehaviour:
     m_Localized: Controlla il volume generale dei suoni dell'interfaccia.
     m_Metadata:
       m_Items: []
+  - m_Id: 13641932660510720
+    m_Localized: Avanzamento automatico sequenze narrative
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13641932685676544
+    m_Localized: Avanza automaticamente le schermate delle sequenze narrative dopo
+      il tempo di lettura.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13641932685676545
+    m_Localized: "Velocit\xE0 testo dialoghi"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13641932685676546
+    m_Localized: "Modifica la velocit\xE0 con cui viene mostrato il testo dei dialoghi."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13641932685676547
+    m_Localized: Ritardo avanzamento automatico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13641932685676548
+    m_Localized: Modifica l'attesa prima dell'avanzamento automatico di dialoghi
+      e sequenze narrative.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13641932685676549
+    m_Localized: "Modalit\xE0 avanzamento rapido"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13641932685676550
+    m_Localized: "Sceglie se l'avanzamento rapido agisce su tutte le battute o solo
+      su quelle gi\xE0 lette nel salvataggio."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13683257300717568
+    m_Localized: Ricorda comandi del turno precedente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13683257330077696
+    m_Localized: Precompila i comandi validi Attacco, Tecnica, Cura, Difendi e Schiva
+      del turno precedente. Oggetti e Fuga non vengono mai ripetuti.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13683257330077697
+    m_Localized: "Velocit\xE0 presentazione combattimento"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13683257330077698
+    m_Localized: "Modifica la velocit\xE0 di transizioni, feedback delle azioni e
+      pause visive senza cambiare le regole della battaglia."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

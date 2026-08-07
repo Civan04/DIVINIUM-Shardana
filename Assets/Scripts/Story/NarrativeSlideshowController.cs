@@ -3,6 +3,7 @@ using System.Collections;
 using DiviniumShardana.Audio;
 using DiviniumShardana.Gameplay;
 using DiviniumShardana.SaveSystem;
+using DiviniumShardana.Settings;
 using DiviniumShardana.UI;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -25,6 +26,7 @@ namespace DiviniumShardana.Story
         [SerializeField] private NarrativeSlideshowView sceneView;
         [SerializeField, Min(0f)] private float fadeDuration = 0.28f;
         [SerializeField, Min(0f)] private float initialInputDelay = 0.18f;
+        [SerializeField, Min(0f)] private float defaultAutoAdvanceDelay = 5f;
 
         private NarrativeSlideshowDefinition activeSlideshow;
         private GameSaveSession saveSession;
@@ -35,9 +37,11 @@ namespace DiviniumShardana.Story
         private int lastActionFrame = -1;
         private float slideStartedAt;
         private float inputAllowedAt;
+        private float autoAdvanceDelayMultiplier = 1f;
         private bool inputArmed;
         private bool changingSlide;
         private bool buttonsWired;
+        private bool autoAdvanceEnabled;
 
         public static bool IsPlaying =>
             instance != null && instance.activeSlideshow != null;
@@ -46,6 +50,7 @@ namespace DiviniumShardana.Story
         public int SlideIndex => slideIndex;
         public NarrativeSlideshowView View => sceneView;
         public bool IsTransitioning => changingSlide;
+        public bool IsAutoAdvanceEnabled => autoAdvanceEnabled;
 
         [RuntimeInitializeOnLoadMethod(
             RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -190,11 +195,17 @@ namespace DiviniumShardana.Story
             }
 
             NarrativeSlide slide = CurrentSlide;
-            if (slide != null && slide.AutoAdvanceDelay > 0f &&
+            float autoAdvanceDelay = slide != null &&
+                slide.AutoAdvanceDelay > 0f
+                    ? slide.AutoAdvanceDelay
+                    : defaultAutoAdvanceDelay;
+            if (autoAdvanceEnabled && slide != null &&
+                autoAdvanceDelay > 0f &&
                 Time.unscaledTime - slideStartedAt >=
                     Mathf.Max(
                         slide.MinimumDuration,
-                        slide.AutoAdvanceDelay))
+                        autoAdvanceDelay *
+                        autoAdvanceDelayMultiplier))
             {
                 Advance();
                 return;
@@ -215,13 +226,17 @@ namespace DiviniumShardana.Story
         public void Configure(
             NarrativeSlideshowView configuredView,
             float configuredFadeDuration = 0.28f,
-            float configuredInitialInputDelay = 0.18f)
+            float configuredInitialInputDelay = 0.18f,
+            float configuredDefaultAutoAdvanceDelay = 5f)
         {
             sceneView = configuredView;
             fadeDuration = Mathf.Max(0f, configuredFadeDuration);
             initialInputDelay = Mathf.Max(
                 0f,
                 configuredInitialInputDelay);
+            defaultAutoAdvanceDelay = Mathf.Max(
+                0f,
+                configuredDefaultAutoAdvanceDelay);
         }
 
         public void Advance()
@@ -280,6 +295,10 @@ namespace DiviniumShardana.Story
             activeSlideshow = slideshow;
             completionCallback = onCompleted;
             chapterTitle = configuredChapterTitle ?? string.Empty;
+            autoAdvanceEnabled =
+                GameSettingsStore.AutoAdvanceNarrativeSequences;
+            autoAdvanceDelayMultiplier =
+                GameSettingsStore.AutoAdvanceDelayMultiplier;
             slideIndex = 0;
             inputAllowedAt = Time.unscaledTime + initialInputDelay;
             inputArmed = false;
@@ -391,6 +410,7 @@ namespace DiviniumShardana.Story
             activeSlideshow = null;
             completionCallback = null;
             chapterTitle = string.Empty;
+            autoAdvanceEnabled = false;
             changingSlide = false;
             RefreshButtonInteractivity();
             sceneView?.SetVisibleImmediate(false);

@@ -24,6 +24,18 @@ namespace DiviniumShardana.Settings
 
         public const string AutoAdvanceDialogues =
             Prefix + "game.auto_advance";
+        public const string AutoAdvanceNarrativeSequences =
+            Prefix + "game.auto_advance_narrative";
+        public const string DialogueTextSpeed =
+            Prefix + "game.dialogue_text_speed";
+        public const string AutoAdvanceDelay =
+            Prefix + "game.auto_advance_delay";
+        public const string FastForwardMode =
+            Prefix + "game.fast_forward_mode";
+        public const string RememberPreviousCombatCommands =
+            Prefix + "game.remember_combat_commands";
+        public const string CombatPresentationSpeed =
+            Prefix + "game.combat_presentation_speed";
 
         public const string GraphicsQuality = Prefix + "graphics.quality";
         public const string RenderScale = Prefix + "graphics.render_scale";
@@ -66,7 +78,28 @@ namespace DiviniumShardana.Settings
 
     public static class GameSettingsStore
     {
-        public const int CurrentSchemaVersion = 1;
+        public const int CurrentSchemaVersion = 3;
+
+        private static readonly float[] DialogueTextSpeedMultipliers =
+        {
+            0.7f,
+            1f,
+            1.6f
+        };
+
+        private static readonly float[] AutoAdvanceDelayMultipliers =
+        {
+            0.65f,
+            1f,
+            1.5f
+        };
+
+        private static readonly float[] CombatPresentationSpeedMultipliers =
+        {
+            0.75f,
+            1f,
+            1.5f
+        };
 
         public static event Action<GameSettingsData> SettingsSaved;
 
@@ -77,8 +110,46 @@ namespace DiviniumShardana.Settings
             GameSettingsKeys.AutoAdvanceDialogues,
             false);
 
+        public static bool AutoAdvanceNarrativeSequences => ReadBool(
+            GameSettingsKeys.AutoAdvanceNarrativeSequences,
+            false);
+
+        public static float DialogueTextSpeedMultiplier =>
+            GetOptionMultiplier(
+                DialogueTextSpeedMultipliers,
+                PlayerPrefs.GetInt(
+                    GameSettingsKeys.DialogueTextSpeed,
+                    1));
+
+        public static float AutoAdvanceDelayMultiplier =>
+            GetOptionMultiplier(
+                AutoAdvanceDelayMultipliers,
+                PlayerPrefs.GetInt(
+                    GameSettingsKeys.AutoAdvanceDelay,
+                    1));
+
+        public static bool FastForwardReadLinesOnly =>
+            PlayerPrefs.GetInt(
+                GameSettingsKeys.FastForwardMode,
+                0) == 1;
+
+        public static bool RememberPreviousCombatCommands => ReadBool(
+            GameSettingsKeys.RememberPreviousCombatCommands,
+            false);
+
+        public static float CombatPresentationSpeedMultiplier =>
+            GetOptionMultiplier(
+                CombatPresentationSpeedMultipliers,
+                PlayerPrefs.GetInt(
+                    GameSettingsKeys.CombatPresentationSpeed,
+                    1));
+
         public static bool ReduceMotion => ReadBool(
             GameSettingsKeys.ReduceMotion,
+            false);
+
+        public static bool HighContrast => ReadBool(
+            GameSettingsKeys.HighContrast,
             false);
 
         public static bool SubtitlesEnabled => ReadBool(
@@ -111,6 +182,24 @@ namespace DiviniumShardana.Settings
             settings.autoAdvanceDialogues = ReadBool(
                 GameSettingsKeys.AutoAdvanceDialogues,
                 settings.autoAdvanceDialogues);
+            settings.autoAdvanceNarrativeSequences = ReadBool(
+                GameSettingsKeys.AutoAdvanceNarrativeSequences,
+                settings.autoAdvanceNarrativeSequences);
+            settings.dialogueTextSpeedIndex = PlayerPrefs.GetInt(
+                GameSettingsKeys.DialogueTextSpeed,
+                settings.dialogueTextSpeedIndex);
+            settings.autoAdvanceDelayIndex = PlayerPrefs.GetInt(
+                GameSettingsKeys.AutoAdvanceDelay,
+                settings.autoAdvanceDelayIndex);
+            settings.fastForwardModeIndex = PlayerPrefs.GetInt(
+                GameSettingsKeys.FastForwardMode,
+                settings.fastForwardModeIndex);
+            settings.rememberPreviousCombatCommands = ReadBool(
+                GameSettingsKeys.RememberPreviousCombatCommands,
+                settings.rememberPreviousCombatCommands);
+            settings.combatPresentationSpeedIndex = PlayerPrefs.GetInt(
+                GameSettingsKeys.CombatPresentationSpeed,
+                settings.combatPresentationSpeedIndex);
 
             settings.qualityIndex = PlayerPrefs.GetInt(
                 GameSettingsKeys.GraphicsQuality,
@@ -201,6 +290,24 @@ namespace DiviniumShardana.Settings
             WriteBool(
                 GameSettingsKeys.AutoAdvanceDialogues,
                 snapshot.autoAdvanceDialogues);
+            WriteBool(
+                GameSettingsKeys.AutoAdvanceNarrativeSequences,
+                snapshot.autoAdvanceNarrativeSequences);
+            PlayerPrefs.SetInt(
+                GameSettingsKeys.DialogueTextSpeed,
+                snapshot.dialogueTextSpeedIndex);
+            PlayerPrefs.SetInt(
+                GameSettingsKeys.AutoAdvanceDelay,
+                snapshot.autoAdvanceDelayIndex);
+            PlayerPrefs.SetInt(
+                GameSettingsKeys.FastForwardMode,
+                snapshot.fastForwardModeIndex);
+            WriteBool(
+                GameSettingsKeys.RememberPreviousCombatCommands,
+                snapshot.rememberPreviousCombatCommands);
+            PlayerPrefs.SetInt(
+                GameSettingsKeys.CombatPresentationSpeed,
+                snapshot.combatPresentationSpeedIndex);
 
             PlayerPrefs.SetInt(
                 GameSettingsKeys.GraphicsQuality,
@@ -279,6 +386,22 @@ namespace DiviniumShardana.Settings
             settings.uiVolume = Mathf.Clamp01(settings.uiVolume);
             settings.audioOutputIndex = Mathf.Max(0, settings.audioOutputIndex);
             settings.audioOutputDeviceId ??= string.Empty;
+            settings.dialogueTextSpeedIndex = Mathf.Clamp(
+                settings.dialogueTextSpeedIndex,
+                0,
+                DialogueTextSpeedMultipliers.Length - 1);
+            settings.autoAdvanceDelayIndex = Mathf.Clamp(
+                settings.autoAdvanceDelayIndex,
+                0,
+                AutoAdvanceDelayMultipliers.Length - 1);
+            settings.fastForwardModeIndex = Mathf.Clamp(
+                settings.fastForwardModeIndex,
+                0,
+                1);
+            settings.combatPresentationSpeedIndex = Mathf.Clamp(
+                settings.combatPresentationSpeedIndex,
+                0,
+                CombatPresentationSpeedMultipliers.Length - 1);
             settings.qualityIndex = Mathf.Max(0, settings.qualityIndex);
             settings.renderScale = Mathf.Clamp(settings.renderScale, 0.5f, 1.5f);
             settings.shadowQualityIndex = Mathf.Max(
@@ -304,6 +427,13 @@ namespace DiviniumShardana.Settings
         private static void WriteBool(string key, bool value)
         {
             PlayerPrefs.SetInt(key, value ? 1 : 0);
+        }
+
+        private static float GetOptionMultiplier(
+            float[] values,
+            int index)
+        {
+            return values[Mathf.Clamp(index, 0, values.Length - 1)];
         }
     }
 }

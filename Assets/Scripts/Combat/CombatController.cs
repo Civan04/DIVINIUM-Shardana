@@ -9,6 +9,7 @@ using DiviniumShardana.Inventory;
 using DiviniumShardana.Party;
 using DiviniumShardana.Quests;
 using DiviniumShardana.SaveSystem;
+using DiviniumShardana.Settings;
 using DiviniumShardana.Story;
 using DiviniumShardana.UI;
 using UnityEngine;
@@ -72,6 +73,8 @@ namespace DiviniumShardana.Combat
         private readonly List<string> logLines = new List<string>();
         private readonly List<ICombatNarrativeHandler> narrativeHandlers =
             new List<ICombatNarrativeHandler>();
+        private readonly List<CombatActionSelection> rememberedPlayerActions =
+            new List<CombatActionSelection>();
 
         private CombatSession session;
         private CombatOutcomeCommitResult committedResult;
@@ -334,6 +337,7 @@ namespace DiviniumShardana.Combat
                 contentCatalog,
                 IsTechniqueUnlocked);
             session.Start(encounter, partyCombatants, enemyCombatants);
+            rememberedPlayerActions.Clear();
             activeEncounter = encounter;
             encounterSource = source;
             CollectNarrativeHandlers();
@@ -1117,6 +1121,85 @@ namespace DiviniumShardana.Combat
             ShowCommands();
         }
 
+        private void CaptureRememberedPlayerActions()
+        {
+            rememberedPlayerActions.Clear();
+            if (!GameSettingsStore.RememberPreviousCombatCommands ||
+                session == null)
+            {
+                return;
+            }
+
+            for (int i = 0; i < session.PlayerActions.Count; i++)
+            {
+                rememberedPlayerActions.Add(session.PlayerActions[i]);
+            }
+        }
+
+        private void TryRestoreRememberedPlayerActions()
+        {
+            if (!GameSettingsStore.RememberPreviousCombatCommands ||
+                session == null ||
+                session.Phase != CombatPhase.PlayerSelection)
+            {
+                return;
+            }
+
+            while (true)
+            {
+                CombatantState actor =
+                    session.GetNextUnplannedPartyCombatant();
+                if (actor == null)
+                {
+                    return;
+                }
+
+                CombatActionSelection remembered =
+                    FindRememberedAction(actor.RuntimeId);
+                if (remembered == null ||
+                    !MatchesRequiredNarrativeTechnique(actor, remembered) ||
+                    !session.TryQueueRememberedPlayerAction(
+                        remembered,
+                        out _))
+                {
+                    return;
+                }
+            }
+        }
+
+        private CombatActionSelection FindRememberedAction(
+            string actorRuntimeId)
+        {
+            for (int i = 0; i < rememberedPlayerActions.Count; i++)
+            {
+                CombatActionSelection action = rememberedPlayerActions[i];
+                if (action != null && string.Equals(
+                        action.ActorRuntimeId,
+                        actorRuntimeId,
+                        StringComparison.OrdinalIgnoreCase))
+                {
+                    return action;
+                }
+            }
+            return null;
+        }
+
+        private bool MatchesRequiredNarrativeTechnique(
+            CombatantState actor,
+            CombatActionSelection action)
+        {
+            if (!TryGetRequiredTechniqueId(actor, out string techniqueId))
+            {
+                return true;
+            }
+            return action.Command == CombatCommandType.Technique &&
+                action.Technique != null &&
+                string.Equals(
+                    action.Technique.TechniqueId,
+                    techniqueId,
+                    StringComparison.OrdinalIgnoreCase);
+        }
+
         private void ShowRoundPreview()
         {
             selectionMode = SelectionMode.Preview;
@@ -1158,6 +1241,7 @@ namespace DiviniumShardana.Combat
                     "resolution.help",
                     "The projected timeline is resolved deterministically.",
                     "La sequenza prevista viene risolta in modo deterministico."));
+            CaptureRememberedPlayerActions();
             session.BeginResolution();
             RefreshButtons();
 
@@ -1221,6 +1305,8 @@ namespace DiviniumShardana.Combat
 
             resolutionCoroutine = null;
             resolvedTimelineCount = 0;
+            TryRestoreRememberedPlayerActions();
+            RefreshAllState();
             ShowCommands();
         }
 

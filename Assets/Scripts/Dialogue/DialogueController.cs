@@ -59,11 +59,15 @@ namespace DiviniumShardana.Dialogue
         private float visibleCharacters;
         private float completedLineTime;
         private float inputAllowedAt;
+        private float dialogueTextSpeedMultiplier = 1f;
+        private float autoAdvanceDelayMultiplier = 1f;
         private bool inputArmed;
         private bool lineComplete;
         private bool waitingForChoice;
         private bool autoPlayEnabled;
         private bool fastForwardEnabled;
+        private bool fastForwardReadLinesOnly;
+        private bool currentLineWasRead;
         private bool logOpen;
         private bool buttonsWired;
         private bool waitForInteractionRelease;
@@ -79,6 +83,8 @@ namespace DiviniumShardana.Dialogue
         public bool IsCurrentLineComplete => lineComplete;
         public bool IsAutoPlayEnabled => autoPlayEnabled;
         public bool IsFastForwardEnabled => fastForwardEnabled;
+        public bool IsFastForwardingCurrentLine =>
+            ShouldFastForwardCurrentLine;
         public bool IsLogOpen => logOpen;
         public int VisibleChoiceCount => waitingForChoice && currentNode?.choices != null ? Mathf.Min(3, currentNode.choices.Count) : 0;
 
@@ -201,9 +207,14 @@ namespace DiviniumShardana.Dialogue
                 return;
             }
 
-            float delay = fastForwardEnabled
+            float delay = ShouldFastForwardCurrentLine
                 ? fastForwardAdvanceDelay
-                : autoPlayEnabled ? Mathf.Max(0f, currentNode.autoAdvanceDelay) : -1f;
+                : autoPlayEnabled
+                    ? Mathf.Max(
+                        0f,
+                        currentNode.autoAdvanceDelay *
+                        autoAdvanceDelayMultiplier)
+                    : -1f;
             if (delay < 0f)
             {
                 return;
@@ -261,6 +272,13 @@ namespace DiviniumShardana.Dialogue
             logOpen = false;
             autoPlayEnabled = GameSettingsStore.AutoAdvanceDialogues;
             fastForwardEnabled = false;
+            dialogueTextSpeedMultiplier =
+                GameSettingsStore.DialogueTextSpeedMultiplier;
+            autoAdvanceDelayMultiplier =
+                GameSettingsStore.AutoAdvanceDelayMultiplier;
+            fastForwardReadLinesOnly =
+                GameSettingsStore.FastForwardReadLinesOnly;
+            currentLineWasRead = false;
             inputAllowedAt = Time.unscaledTime + initialInputDelay;
             inputArmed = false;
 
@@ -447,6 +465,10 @@ namespace DiviniumShardana.Dialogue
         {
             waitingForChoice = false;
             sceneView.HideChoices();
+            currentLineWasRead = saveState != null &&
+                saveState.HasReadLine(
+                    activeDialogue.ConversationId,
+                    node.nodeId);
             currentLine = node.text?.Resolve() ?? string.Empty;
             visibleCharacters = 0f;
             completedLineTime = 0f;
@@ -466,6 +488,7 @@ namespace DiviniumShardana.Dialogue
         private void PresentChoiceNode(DialogueNodeData node, bool appendPromptToLog = true)
         {
             waitingForChoice = true;
+            currentLineWasRead = false;
             lineComplete = true;
             completedLineTime = 0f;
             bool hasOwnPrompt = node.text != null && !node.text.IsEmpty;
@@ -500,7 +523,9 @@ namespace DiviniumShardana.Dialogue
 
         private void UpdateTypewriter()
         {
-            float speed = fastForwardEnabled ? fastForwardCharactersPerSecond : charactersPerSecond;
+            float speed = ShouldFastForwardCurrentLine
+                ? fastForwardCharactersPerSecond
+                : charactersPerSecond * dialogueTextSpeedMultiplier;
             visibleCharacters += Mathf.Max(1f, speed) * Time.unscaledDeltaTime;
             int count = Mathf.Clamp(Mathf.FloorToInt(visibleCharacters), 0, currentLine.Length);
             sceneView.LineText.text = currentLine.Substring(0, count);
@@ -516,7 +541,18 @@ namespace DiviniumShardana.Dialogue
             visibleCharacters = currentLine.Length;
             completedLineTime = 0f;
             sceneView.LineText.text = currentLine;
+            if (currentNode != null &&
+                currentNode.type == DialogueNodeType.Line)
+            {
+                saveState?.MarkLineRead(
+                    activeDialogue?.ConversationId,
+                    currentNode.nodeId);
+            }
         }
+
+        private bool ShouldFastForwardCurrentLine =>
+            fastForwardEnabled &&
+            (!fastForwardReadLinesOnly || currentLineWasRead);
 
         private void ApplyVisualNovelLineState(DialogueNodeData node)
         {

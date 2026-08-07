@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08e3ca6ec789f45ebb113c43655b3c56, type: 3}
+  m_Name: DiviniumUIAudioProfile
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Audio.UIAudioProfile
+  mixer: {fileID: 24100000, guid: c416b18ad4be54f7abec30a030cdcab1, type: 2}
+  mixerGroupName: UI
+  submit:
+    primaryClip: {fileID: 8300000, guid: 6a4243e7c3b247dea9c5db141b35d6eb, type: 3}
+    accentClip: {fileID: 8300000, guid: b81c9af72e6ca51c68a8765ff2abfe54, type: 3}
+    volume: 0.82
+    accentVolume: 0.18
+    minimumInterval: 0.07
+  back:
+    primaryClip: {fileID: 8300000, guid: d4a595f1f8baf8ee78739d564b88a6ba, type: 3}
+    accentClip: {fileID: 0}
+    volume: 0.68
+    accentVolume: 0
+    minimumInterval: 0.08
+  hover:
+    primaryClip: {fileID: 8300000, guid: b81c9af72e6ca51c68a8765ff2abfe54, type: 3}
+    accentClip: {fileID: 0}
+    volume: 0.32
+    accentVolume: 0
+    minimumInterval: 0.05
+  error:
+    primaryClip: {fileID: 8300000, guid: 28b479b9b85e59e0cc0ee47a4d7a0e1a, type: 3}
+    accentClip: {fileID: 0}
+    volume: 0.78
+    accentVolume: 0
+    minimumInterval: 0.12

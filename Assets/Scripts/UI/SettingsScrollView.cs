@@ -37,6 +37,30 @@ namespace DiviniumShardana.UI
             }
         }
 
+        public void ResetToTop()
+        {
+            ResolveReferences();
+            if (scrollRect == null || viewport == null || content == null)
+            {
+                return;
+            }
+
+            content.anchorMin = new Vector2(content.anchorMin.x, 1f);
+            content.anchorMax = new Vector2(content.anchorMax.x, 1f);
+            content.pivot = new Vector2(content.pivot.x, 1f);
+            LayoutRebuilder.ForceRebuildLayoutImmediate(content);
+            Canvas.ForceUpdateCanvases();
+            scrollRect.StopMovement();
+            content.anchoredPosition = new Vector2(
+                content.anchoredPosition.x,
+                0f);
+            if (content.rect.height > viewport.rect.height)
+            {
+                scrollRect.verticalNormalizedPosition = 1f;
+            }
+            lastSelected = null;
+        }
+
         public void EnsureVisible(RectTransform target)
         {
             ResolveReferences();
@@ -49,7 +73,9 @@ namespace DiviniumShardana.UI
             Canvas.ForceUpdateCanvases();
             if (content.rect.height <= viewport.rect.height)
             {
-                scrollRect.verticalNormalizedPosition = 1f;
+                content.anchoredPosition = new Vector2(
+                    content.anchoredPosition.x,
+                    0f);
                 return;
             }
 

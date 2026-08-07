@@ -2,11 +2,13 @@ using System;
 using System.IO;
 using System.Reflection;
 using DiviniumShardana.Audio;
+using DiviniumShardana.Settings;
 using DiviniumShardana.UI;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Audio;
+using UnityEngine.EventSystems;
 using UnityEngine.Rendering;
 using UnityEngine.UI;
 
@@ -21,6 +23,7 @@ namespace DiviniumShardana.Editor
         private const string MainMenuScenePath = "Assets/Scenes/MainMenu.unity";
         private const string GameplayScenePath = "Assets/Scenes/Gameplay.unity";
         private const string AudioMixerPath = "Assets/Audio/MainAudioMixer.mixer";
+        private const string UiThemePath = "Assets/Art/UI/DiviniumUiTheme.asset";
 
         static SharedSettingsPlayModeSmokeTest()
         {
@@ -99,6 +102,7 @@ namespace DiviniumShardana.Editor
             Require(controller != null && menu != null &&
                 menu.sharedSettingsView != null,
                 "MainMenu shared settings view is missing.");
+            RequireAndDisablePanelTransitions(controller);
             RequireUiAudioService();
             MethodInfo showMainMenu = typeof(MainMenuController).GetMethod(
                 "ShowMainMenu",
@@ -106,6 +110,21 @@ namespace DiviniumShardana.Editor
             Require(showMainMenu != null,
                 "MainMenuController no longer exposes its splash transition.");
             showMainMenu.Invoke(controller, null);
+            RequireMenuVisualIdentity(
+                "MainMenu",
+                menu,
+                menu.continueButton,
+                menu.newGameButton,
+                menu.loadGameButton,
+                menu.settingsButton,
+                menu.creditsButton,
+                menu.exitGameButton);
+            if (SystemInfo.graphicsDeviceType != GraphicsDeviceType.Null)
+            {
+                CaptureLayout(menu, "MainMenu", 1280, 720);
+                CaptureLayout(menu, "MainMenu", 1720, 720);
+                CaptureLayout(menu, "MainMenu", 800, 600);
+            }
             menu.settingsButton.onClick.Invoke();
             TestSettingsFlow(menu.sharedSettingsView);
         }
@@ -115,8 +134,24 @@ namespace DiviniumShardana.Editor
             PauseMenuController controller = UnityEngine.Object.FindFirstObjectByType<PauseMenuController>(FindObjectsInactive.Include);
             PauseMenuView menu = UnityEngine.Object.FindFirstObjectByType<PauseMenuView>(FindObjectsInactive.Include);
             Require(controller != null && menu != null && menu.sharedSettingsView != null, "Gameplay pause settings view is missing.");
+            RequireAndDisablePanelTransitions(controller);
             RequireUiAudioService();
             controller.OpenPauseMenu();
+            RequireMenuVisualIdentity(
+                "PauseMenu",
+                menu,
+                menu.resumeButton,
+                menu.saveButton,
+                menu.loadGameButton,
+                menu.settingsButton,
+                menu.returnToMainMenuButton,
+                menu.exitGameButton);
+            if (SystemInfo.graphicsDeviceType != GraphicsDeviceType.Null)
+            {
+                CaptureLayout(menu, "PauseMenu", 1280, 720);
+                CaptureLayout(menu, "PauseMenu", 1720, 720);
+                CaptureLayout(menu, "PauseMenu", 800, 600);
+            }
             controller.ShowSettingsMenu();
             TestSettingsFlow(menu.sharedSettingsView);
             controller.ResumeGame();
@@ -124,6 +159,7 @@ namespace DiviniumShardana.Editor
 
         private static void TestSettingsFlow(SettingsMenuView settingsView)
         {
+            RequireSettingsVisualIdentity(settingsView);
             RequireNoLegacyUiVolumeRows(settingsView);
             RequireScrollableLayout(settingsView);
             SerializedProperty references = new SerializedObject(settingsView).FindProperty("references");
@@ -146,6 +182,7 @@ namespace DiviniumShardana.Editor
             GetObject<Button>(references, "unsavedDiscardButton").onClick.Invoke();
             Require(IsVisible(hub), "Settings hub was not restored after discard.");
 
+            VerifyGameplaySettings(references);
             VerifyKeyboardScrolling(settingsView, references);
 
             string originalLanguage = SessionState.GetString(LanguageKey, "en");
@@ -202,8 +239,61 @@ namespace DiviniumShardana.Editor
                 }
             }
 
-            Require(rowCount == 42,
-                "Expected 42 normalized settings rows, found " + rowCount + ".");
+            Require(rowCount == 48,
+                "Expected 48 normalized settings rows, found " + rowCount + ".");
+        }
+
+        private static void VerifyGameplaySettings(
+            SerializedProperty references)
+        {
+            GetObject<Button>(references, "gameplayCategoryButton")
+                .onClick.Invoke();
+            string[] buttonFields =
+            {
+                "autoAdvanceButton",
+                "narrativeAutoAdvanceButton",
+                "dialogueTextSpeedButton",
+                "autoAdvanceDelayButton",
+                "fastForwardModeButton",
+                "rememberCombatCommandsButton",
+                "combatPresentationSpeedButton"
+            };
+            string[] valueFields =
+            {
+                "autoAdvanceValueText",
+                "narrativeAutoAdvanceValueText",
+                "dialogueTextSpeedValueText",
+                "autoAdvanceDelayValueText",
+                "fastForwardModeValueText",
+                "rememberCombatCommandsValueText",
+                "combatPresentationSpeedValueText"
+            };
+
+            for (int i = 0; i < buttonFields.Length; i++)
+            {
+                Text value = GetObject<Text>(references, valueFields[i]);
+                string previous = value.text;
+                GetObject<Button>(references, buttonFields[i])
+                    .onClick.Invoke();
+                Require(value.text != previous,
+                    buttonFields[i] + " did not refresh its value.");
+            }
+
+            SerializedProperty gameplayPage = references
+                .FindPropertyRelative("gameplayPage");
+            RequireGameplayRowsVisible(
+                gameplayPage,
+                references,
+                buttonFields);
+            GetObject<Button>(gameplayPage, "backButton")
+                .onClick.Invoke();
+            Require(
+                IsVisible(GetObject<CanvasGroup>(
+                    references,
+                    "unsavedDialog")),
+                "Gameplay settings did not enter the unsaved flow.");
+            GetObject<Button>(references, "unsavedDiscardButton")
+                .onClick.Invoke();
         }
 
         private static void RequireFirstSettingsFocus(
@@ -270,33 +360,33 @@ namespace DiviniumShardana.Editor
 
             if (SystemInfo.graphicsDeviceType != GraphicsDeviceType.Null)
             {
-                CaptureSettingsLayout(settingsView, 1280, 720);
-                CaptureSettingsLayout(settingsView, 1720, 720);
-                CaptureSettingsLayout(settingsView, 800, 600);
+                string context = settingsView
+                    .GetComponentInParent<PauseMenuView>(true) != null
+                    ? "Settings_Pause"
+                    : "Settings_Main";
+                CaptureLayout(settingsView, context, 1280, 720);
+                CaptureLayout(settingsView, context, 1720, 720);
+                CaptureLayout(settingsView, context, 800, 600);
             }
 
             GetObject<Button>(keyboardPage, "backButton").onClick.Invoke();
         }
 
-        private static void CaptureSettingsLayout(
-            SettingsMenuView settingsView,
+        private static void CaptureLayout(
+            Component visualRoot,
+            string context,
             int width,
             int height)
         {
             Camera camera = Camera.main != null
                 ? Camera.main
                 : UnityEngine.Object.FindFirstObjectByType<Camera>();
-            Canvas canvas = settingsView.GetComponentInParent<Canvas>();
+            Canvas canvas = visualRoot.GetComponentInParent<Canvas>();
             Require(camera != null && canvas != null,
-                "Settings layout screenshot has no camera or canvas.");
-
-            string context = settingsView
-                .GetComponentInParent<PauseMenuView>(true) != null
-                ? "Pause"
-                : "Main";
+                context + " screenshot has no camera or canvas.");
             string path = Path.Combine(
                 Path.GetTempPath(),
-                "DiviniumSettings_" + context + "_" + width + "x" +
+                "DiviniumUI_" + context + "_" + width + "x" +
                 height + ".png");
 
             RenderMode previousMode = canvas.renderMode;
@@ -331,8 +421,8 @@ namespace DiviniumShardana.Editor
                     0);
                 texture.Apply();
                 File.WriteAllBytes(path, texture.EncodeToPNG());
-                Require(ContainsSettingsPalette(texture),
-                    "Settings UI was blank or visually incomplete at " +
+                Require(ContainsDiviniumPalette(texture),
+                    context + " was blank or visually incomplete at " +
                     width + "x" + height + ".");
             }
             finally
@@ -348,7 +438,7 @@ namespace DiviniumShardana.Editor
             }
         }
 
-        private static bool ContainsSettingsPalette(Texture2D texture)
+        private static bool ContainsDiviniumPalette(Texture2D texture)
         {
             int darkSamples = 0;
             int lightSamples = 0;
@@ -379,6 +469,106 @@ namespace DiviniumShardana.Editor
                 bronzeSamples > 10;
         }
 
+        private static void RequireMenuVisualIdentity(
+            string context,
+            Component menu,
+            params Button[] buttons)
+        {
+            DiviniumUiTheme theme = AssetDatabase.LoadAssetAtPath<
+                DiviniumUiTheme>(UiThemePath);
+            Require(theme != null && theme.MenuFont != null &&
+                theme.BodyFont != null,
+                "Shared DIVINIUM UI theme is missing its fonts.");
+            Require(buttons != null && buttons.Length == 6,
+                context + " does not expose its six primary commands.");
+
+            MenuSelectionVisual selectedVisual = null;
+            int textScaleIndex = Mathf.Clamp(
+                GameSettingsStore.Load().textScaleIndex,
+                0,
+                2);
+            float[] textScales = { 0.9f, 1f, 1.15f };
+            int minimumFontSize = Mathf.RoundToInt(
+                32f * textScales[textScaleIndex]);
+            int maximumFontSize = Mathf.RoundToInt(
+                38f * textScales[textScaleIndex]);
+            for (int i = 0; i < buttons.Length; i++)
+            {
+                Button button = buttons[i];
+                Require(button != null,
+                    context + " primary command " + i + " is missing.");
+                MenuSelectionVisual visual = button.GetComponent<
+                    MenuSelectionVisual>();
+                Require(visual != null && visual.HasCoreReferences &&
+                    visual.Theme == theme && visual.Selectable == button,
+                    context + " command lacks its shared selection visual: " +
+                    button.name);
+                Require(visual.Label.font == theme.MenuFont &&
+                    visual.Label.fontSize >= minimumFontSize &&
+                    visual.Label.fontSize <= maximumFontSize,
+                    context + " command typography is inconsistent: " +
+                    button.name);
+                Require(visual.Accent.transform.IsChildOf(button.transform),
+                    context + " selection accent is detached: " +
+                    button.name);
+                if (button.IsInteractable() && selectedVisual == null)
+                {
+                    selectedVisual = visual;
+                }
+            }
+
+            Require(selectedVisual != null && EventSystem.current != null,
+                context + " has no selectable command or EventSystem.");
+            EventSystem.current.SetSelectedGameObject(
+                selectedVisual.Selectable.gameObject);
+            selectedVisual.RefreshImmediate();
+            Require(selectedVisual.HighlightProgress > 0.99f &&
+                selectedVisual.Accent.enabled,
+                context + " selected command did not reveal its accent.");
+
+            Text[] texts = menu.GetComponentsInChildren<Text>(true);
+            bool foundBodyFont = false;
+            for (int i = 0; i < texts.Length; i++)
+            {
+                foundBodyFont |= texts[i].font == theme.BodyFont;
+            }
+            Require(foundBodyFont,
+                context + " does not use the shared body font.");
+        }
+
+        private static void RequireSettingsVisualIdentity(
+            SettingsMenuView settingsView)
+        {
+            DiviniumUiTheme theme = AssetDatabase.LoadAssetAtPath<
+                DiviniumUiTheme>(UiThemePath);
+            Require(theme != null && theme.MenuFont != null &&
+                theme.BodyFont != null,
+                "Shared settings visual theme is missing.");
+
+            Text[] texts = settingsView.GetComponentsInChildren<Text>(true);
+            int menuTextCount = 0;
+            int bodyTextCount = 0;
+            for (int i = 0; i < texts.Length; i++)
+            {
+                Text text = texts[i];
+                bool inRow = text.GetComponentInParent<
+                    SettingsRowLayout>() != null;
+                if (text.font == theme.MenuFont)
+                {
+                    menuTextCount++;
+                }
+                if (text.font == theme.BodyFont)
+                {
+                    bodyTextCount++;
+                }
+                Require(!inRow || text.font == theme.BodyFont,
+                    "Settings row does not use the body font: " + text.name);
+            }
+
+            Require(menuTextCount > 10 && bodyTextCount > 20,
+                "Settings typography does not contain both semantic font roles.");
+        }
+
         private static void RequireNoLegacyUiVolumeRows(SettingsMenuView settingsView)
         {
             string[] legacyNames =
@@ -402,9 +592,35 @@ namespace DiviniumShardana.Editor
         {
             Require(UIAudioService.IsConfigured, "UI audio service is not routed to an AudioMixer group.");
             Require(UIAudioService.OutputGroupName == "UI", "UI audio service is not routed to the UI mixer group.");
+            UIAudioProfile profile = UIAudioService.ActiveProfile;
+            Require(profile != null && profile.HasCoreCues,
+                "UI audio service has no complete shared profile.");
+            UIAudioCue submit = profile.GetCue(UISound.Submit);
+            UIAudioCue back = profile.GetCue(UISound.Back);
+            UIAudioCue hover = profile.GetCue(UISound.Hover);
+            UIAudioCue error = profile.GetCue(UISound.Error);
+            Require(submit.AccentClip != null &&
+                submit.AccentClip != submit.PrimaryClip,
+                "Submit cue is missing its subtle selection accent.");
+            Require(back.PrimaryClip != error.PrimaryClip,
+                "Back and error cues must use distinct clips.");
+            Require(hover.Volume < back.Volume &&
+                back.Volume < submit.Volume,
+                "UI cue volumes do not preserve the intended hierarchy.");
+            Require(submit.MinimumInterval > 0f &&
+                back.MinimumInterval > 0f &&
+                hover.MinimumInterval > 0f &&
+                error.MinimumInterval > 0f,
+                "UI cues do not suppress duplicate triggers.");
             UIAudioService[] services = UnityEngine.Object.FindObjectsByType<UIAudioService>(FindObjectsInactive.Include, FindObjectsSortMode.None);
             Require(services.Length == 1, "Expected exactly one persistent UI audio service.");
-            Require(services[0].GetComponents<AudioSource>().Length == 1, "UI audio service must own exactly one AudioSource.");
+            AudioSource[] sources = services[0].GetComponents<AudioSource>();
+            Require(sources.Length == 1,
+                "UI audio service must own exactly one AudioSource.");
+            Require(sources[0].spatialBlend == 0f &&
+                sources[0].ignoreListenerPause &&
+                sources[0].bypassReverbZones,
+                "UI AudioSource is not configured as an unpaused 2D source.");
         }
 
         private static void VerifyUiMixerVolume(Slider slider, Button applyButton)
@@ -435,9 +651,73 @@ namespace DiviniumShardana.Editor
             return value;
         }
 
+        private static void RequireGameplayRowsVisible(
+            SerializedProperty page,
+            SerializedProperty references,
+            string[] buttonFields)
+        {
+            CanvasGroup group = GetObject<CanvasGroup>(page, "group");
+            SettingsScrollView scroll = group.GetComponentInChildren<
+                SettingsScrollView>(true);
+            Require(scroll != null,
+                "Gameplay settings page has no scroll view.");
+            LayoutRebuilder.ForceRebuildLayoutImmediate(scroll.Content);
+            Canvas.ForceUpdateCanvases();
+            Require(
+                scroll.Content.rect.height > scroll.Viewport.rect.height,
+                "Gameplay settings should overflow and use its scrollbar.");
+            Rect viewportRect = scroll.Viewport.rect;
+            for (int i = 0; i < buttonFields.Length; i++)
+            {
+                Button button = GetObject<Button>(
+                    references,
+                    buttonFields[i]);
+                scroll.EnsureVisible(button);
+                Canvas.ForceUpdateCanvases();
+                SettingsRowLayout row = button.GetComponentInParent<
+                    SettingsRowLayout>();
+                Require(row != null,
+                    buttonFields[i] + " has no settings row.");
+                Bounds bounds = RectTransformUtility
+                    .CalculateRelativeRectTransformBounds(
+                        scroll.Viewport,
+                        row.transform);
+                Require(
+                    bounds.max.y > viewportRect.yMin &&
+                    bounds.min.y < viewportRect.yMax,
+                    row.name + " is outside the gameplay settings viewport.");
+            }
+        }
+
         private static bool IsVisible(CanvasGroup group)
         {
             return group != null && group.gameObject.activeInHierarchy && group.blocksRaycasts && group.alpha > 0.5f;
+        }
+
+        private static void RequireAndDisablePanelTransitions(
+            MonoBehaviour controller)
+        {
+            const BindingFlags flags = BindingFlags.Instance |
+                BindingFlags.NonPublic;
+            FieldInfo enabledField = controller.GetType().GetField(
+                "usePanelTransitions",
+                flags);
+            FieldInfo durationField = controller.GetType().GetField(
+                "panelTransitionDuration",
+                flags);
+            Require(enabledField != null && durationField != null,
+                controller.GetType().Name +
+                " is missing shared panel transition settings.");
+            Require((bool)enabledField.GetValue(controller),
+                controller.GetType().Name +
+                " does not have panel transitions enabled.");
+            Require((float)durationField.GetValue(controller) > 0f,
+                controller.GetType().Name +
+                " has an invalid panel transition duration.");
+
+            // The rest of this smoke test intentionally exercises many menu
+            // states synchronously. Runtime fading has its own timed test.
+            enabledField.SetValue(controller, false);
         }
 
         private static void Require(bool condition, string message)

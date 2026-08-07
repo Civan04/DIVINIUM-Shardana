@@ -156,7 +156,98 @@ namespace DiviniumShardana.Editor
                 items,
                 kaeloDefinition,
                 balance);
+            ValidateRememberedCombatCommands(
+                content,
+                kaeloDefinition,
+                balance);
             ValidateSceneEncounterStart(content);
+        }
+
+        private static void ValidateRememberedCombatCommands(
+            CombatContentCatalog content,
+            CharacterDefinition partyDefinition,
+            CombatBalanceProfile balance)
+        {
+            EncounterDefinition encounter = content.FindEncounter(
+                "prototype_combat_trial");
+            EnemyDefinition enemyDefinition = content.FindEnemy(
+                "training_sentinel");
+            TechniqueDefinition technique = FindTechnique(
+                partyDefinition,
+                "kaelo.eye_of_the_abyss");
+            Require(
+                encounter != null && enemyDefinition != null &&
+                technique != null,
+                "Remembered command test content is incomplete.");
+
+            CombatantState firstActor = CreatePartyMember(
+                partyDefinition,
+                7,
+                balance,
+                null,
+                100,
+                0);
+            CombatantState secondActor = CreatePartyMember(
+                partyDefinition,
+                7,
+                balance,
+                null,
+                100,
+                1);
+            CombatantState enemy = CombatantState.CreateEnemy(
+                "enemy.remembered.target",
+                enemyDefinition.DisplayName.Resolve(),
+                0,
+                enemyDefinition,
+                30,
+                balance.MaximumEnergy);
+            var session = new CombatSession(
+                balance,
+                6201,
+                content);
+            session.Start(
+                encounter,
+                new[] { firstActor, secondActor },
+                new[] { enemy });
+
+            Require(
+                !session.TryQueueRememberedPlayerAction(
+                    new CombatActionSelection(
+                        firstActor.RuntimeId,
+                        CombatCommandType.Item),
+                    out _),
+                "A remembered Item command was repeated automatically.");
+            Require(
+                !session.TryQueueRememberedPlayerAction(
+                    new CombatActionSelection(
+                        firstActor.RuntimeId,
+                        CombatCommandType.Escape),
+                    out _),
+                "A remembered Escape command was repeated automatically.");
+
+            var previousTechnique = new CombatActionSelection(
+                firstActor.RuntimeId,
+                CombatCommandType.Technique,
+                new[] { "enemy.remembered.missing" },
+                technique);
+            Require(
+                session.TryQueueRememberedPlayerAction(
+                    previousTechnique,
+                    out CombatActionSelection queuedTechnique) &&
+                queuedTechnique.TargetRuntimeIds.Count == 1 &&
+                queuedTechnique.TargetRuntimeIds[0] == enemy.RuntimeId,
+                "A remembered Technique did not repair its invalid target.");
+            Require(
+                session.TryQueueRememberedPlayerAction(
+                    new CombatActionSelection(
+                        secondActor.RuntimeId,
+                        CombatCommandType.Defend),
+                    out CombatActionSelection queuedDefend) &&
+                queuedDefend.Command == CombatCommandType.Defend &&
+                session.PlayerActions.Count == 2 &&
+                session.PrepareRound() &&
+                session.CanConfirmRound(),
+                "Valid remembered commands did not produce a reviewable plan.");
         }
 
         private static void ValidateEnemyContent(

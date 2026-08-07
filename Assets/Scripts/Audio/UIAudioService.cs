@@ -14,18 +14,31 @@ namespace DiviniumShardana.Audio
     [DisallowMultipleComponent]
     public sealed class UIAudioService : MonoBehaviour
     {
-        private const float HoverCooldown = 0.035f;
+        private const string DefaultProfileResourcePath =
+            "UI/DiviniumUIAudioProfile";
         private static UIAudioService instance;
 
         private AudioSource source;
-        private AudioClip submitClip;
-        private AudioClip backClip;
-        private AudioClip hoverClip;
-        private AudioClip errorClip;
-        private float lastHoverTime = float.NegativeInfinity;
+        private UIAudioProfile activeProfile;
+        private readonly float[] lastPlayTimes =
+        {
+            float.NegativeInfinity,
+            float.NegativeInfinity,
+            float.NegativeInfinity,
+            float.NegativeInfinity
+        };
 
-        public static bool IsConfigured => instance != null && instance.source != null && instance.source.outputAudioMixerGroup != null;
-        public static string OutputGroupName => IsConfigured ? instance.source.outputAudioMixerGroup.name : string.Empty;
+        public static bool IsConfigured => instance != null &&
+            instance.activeProfile != null &&
+            instance.activeProfile.HasCoreCues &&
+            instance.source != null &&
+            instance.source.outputAudioMixerGroup != null;
+        public static string OutputGroupName => IsConfigured
+            ? instance.source.outputAudioMixerGroup.name
+            : string.Empty;
+        public static UIAudioProfile ActiveProfile => instance != null
+            ? instance.activeProfile
+            : null;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetState()
@@ -34,41 +47,48 @@ namespace DiviniumShardana.Audio
         }
 
         public static void Configure(
-            AudioMixer mixer,
-            string mixerGroupName,
-            AudioClip submit,
-            AudioClip back,
-            AudioClip hover,
-            AudioClip error)
+            UIAudioProfile profile,
+            AudioMixer fallbackMixer = null)
         {
             UIAudioService service = GetOrCreate();
-            service.submitClip = submit != null ? submit : service.submitClip;
-            service.backClip = back != null ? back : service.backClip;
-            service.hoverClip = hover != null ? hover : service.hoverClip;
-            service.errorClip = error != null ? error : service.errorClip;
-            service.RouteToMixer(mixer, mixerGroupName);
+            service.ApplyProfile(profile, fallbackMixer);
         }
 
         public static void Play(UISound sound, float volume = 1f)
         {
-            if (instance == null || instance.source == null)
+            UIAudioService service = GetOrCreate();
+            if (service.source == null || service.activeProfile == null)
             {
                 return;
             }
 
-            if (sound == UISound.Hover)
+            UIAudioCue cue = service.activeProfile.GetCue(sound);
+            if (cue == null || !cue.IsConfigured)
             {
-                if (Time.unscaledTime - instance.lastHoverTime < HoverCooldown)
-                {
-                    return;
-                }
-                instance.lastHoverTime = Time.unscaledTime;
+                return;
             }
 
-            AudioClip clip = instance.GetClip(sound);
-            if (clip != null)
+            int soundIndex = (int)sound;
+            if (soundIndex < 0 || soundIndex >= service.lastPlayTimes.Length)
             {
-                instance.source.PlayOneShot(clip, Mathf.Clamp01(volume));
+                return;
+            }
+            if (Time.unscaledTime - service.lastPlayTimes[soundIndex] <
+                cue.MinimumInterval)
+            {
+                return;
+            }
+
+            service.lastPlayTimes[soundIndex] = Time.unscaledTime;
+            float requestedVolume = Mathf.Clamp01(volume);
+            service.source.PlayOneShot(
+                cue.PrimaryClip,
+                requestedVolume * cue.Volume);
+            if (cue.AccentClip != null && cue.AccentVolume > 0f)
+            {
+                service.source.PlayOneShot(
+                    cue.AccentClip,
+                    requestedVolume * cue.AccentVolume);
             }
         }
 
@@ -88,6 +108,7 @@ namespace DiviniumShardana.Audio
 
             DontDestroyOnLoad(instance.gameObject);
             instance.EnsureSource();
+            instance.EnsureProfile();
             return instance;
         }
 
@@ -102,6 +123,7 @@ namespace DiviniumShardana.Audio
             instance = this;
             DontDestroyOnLoad(gameObject);
             EnsureSource();
+            EnsureProfile();
         }
 
         private void EnsureSource()
@@ -119,9 +141,45 @@ namespace DiviniumShardana.Audio
             source.loop = false;
             source.spatialBlend = 0f;
             source.ignoreListenerPause = true;
+            source.bypassReverbZones = true;
+            source.dopplerLevel = 0f;
+            source.priority = 32;
         }
 
-        private void RouteToMixer(AudioMixer mixer, string mixerGroupName)
+        private void EnsureProfile()
+        {
+            if (activeProfile == null)
+            {
+                ApplyProfile(
+                    Resources.Load<UIAudioProfile>(
+                        DefaultProfileResourcePath),
+                    null);
+            }
+        }
+
+        private void ApplyProfile(
+            UIAudioProfile profile,
+            AudioMixer fallbackMixer)
+        {
+            activeProfile = profile != null
+                ? profile
+                : Resources.Load<UIAudioProfile>(
+                    DefaultProfileResourcePath);
+            if (activeProfile == null)
+            {
+                RouteToMixer(fallbackMixer, "UI");
+                return;
+            }
+
+            AudioMixer mixer = activeProfile.Mixer != null
+                ? activeProfile.Mixer
+                : fallbackMixer;
+            RouteToMixer(mixer, activeProfile.MixerGroupName);
+        }
+
+        private void RouteToMixer(
+            AudioMixer mixer,
+            string mixerGroupName)
         {
             EnsureSource();
             if (mixer == null || string.IsNullOrEmpty(mixerGroupName))
@@ -148,21 +206,5 @@ namespace DiviniumShardana.Audio
             }
         }
 
-        private AudioClip GetClip(UISound sound)
-        {
-            switch (sound)
-            {
-                case UISound.Submit:
-                    return submitClip;
-                case UISound.Back:
-                    return backClip;
-                case UISound.Hover:
-                    return hoverClip;
-                case UISound.Error:
-                    return errorClip != null ? errorClip : backClip;
-                default:
-                    return null;
-            }
-        }
     }
 }

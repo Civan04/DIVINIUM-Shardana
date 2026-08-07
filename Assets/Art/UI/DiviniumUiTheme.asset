@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90b5c992348cf307fac87db328975e7e, type: 3}
+  m_Name: DiviniumUiTheme
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.UI.DiviniumUiTheme
+  menuFont: {fileID: 12800000, guid: 5cbc7d5feebcf28ada3163eefc562478, type: 3}
+  bodyFont: {fileID: 12800000, guid: c0dae4f7ccea957e482c767bed156caa, type: 3}
+  abyss: {r: 0.06666667, g: 0.09411765, b: 0.16862746, a: 1}
+  slate: {r: 0.14901961, g: 0.20392157, b: 0.2784314, a: 1}
+  parchment: {r: 0.9137255, g: 0.8666667, b: 0.7607843, a: 1}
+  primaryText: {r: 0.9529412, g: 0.9098039, b: 0.80784315, a: 1}
+  inactiveText: {r: 0.72156864, g: 0.6666667, b: 0.54901963, a: 1}
+  bronze: {r: 0.6627451, g: 0.47058824, b: 0.23529412, a: 1}
+  mutedGold: {r: 0.78039217, g: 0.6313726, b: 0.35686275, a: 1}
+  naturalAccent: {r: 0.34509805, g: 0.45882353, b: 0.42745098, a: 1}
+  leviathan: {r: 0.14509805, g: 0.24313726, b: 0.47058824, a: 1}
+  selectionDuration: 0.22
+  selectionScale: 1.035
+  inactiveTextAlpha: 0.75
+  glowAlpha: 0.24

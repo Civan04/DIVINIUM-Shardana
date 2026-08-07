@@ -327,6 +327,11 @@ namespace DiviniumShardana.Editor
                 DialogueSaveComponent restored = temporary.AddComponent<DialogueSaveComponent>();
                 restored.RestoreSave(data);
                 Require(restored.HasCompleted(standardDialogue.ConversationId), "Completed dialogue did not survive save round trip.");
+                Require(
+                    restored.HasReadLine(
+                        standardDialogue.ConversationId,
+                        standardDialogue.StartNodeId),
+                    "Read dialogue lines did not survive save round trip.");
                 Require(restored.HasExecutedEvent("prototype.guide_met"), "Once-per-save event did not survive save round trip.");
                 Require(restored.GetVariable("prototype.shard_answer") == "shape", "Dialogue variable did not survive save round trip.");
             }

@@ -12,6 +12,12 @@ namespace DiviniumShardana.Settings
         public int audioOutputIndex;
         public string audioOutputDeviceId = string.Empty;
         public bool autoAdvanceDialogues;
+        public bool autoAdvanceNarrativeSequences;
+        public int dialogueTextSpeedIndex = 1;
+        public int autoAdvanceDelayIndex = 1;
+        public int fastForwardModeIndex;
+        public bool rememberPreviousCombatCommands;
+        public int combatPresentationSpeedIndex = 1;
         public int qualityIndex;
         public float renderScale = 1f;
         public int shadowQualityIndex;
@@ -42,6 +48,15 @@ namespace DiviniumShardana.Settings
                 audioOutputIndex = audioOutputIndex,
                 audioOutputDeviceId = audioOutputDeviceId,
                 autoAdvanceDialogues = autoAdvanceDialogues,
+                autoAdvanceNarrativeSequences =
+                    autoAdvanceNarrativeSequences,
+                dialogueTextSpeedIndex = dialogueTextSpeedIndex,
+                autoAdvanceDelayIndex = autoAdvanceDelayIndex,
+                fastForwardModeIndex = fastForwardModeIndex,
+                rememberPreviousCombatCommands =
+                    rememberPreviousCombatCommands,
+                combatPresentationSpeedIndex =
+                    combatPresentationSpeedIndex,
                 qualityIndex = qualityIndex,
                 renderScale = renderScale,
                 shadowQualityIndex = shadowQualityIndex,

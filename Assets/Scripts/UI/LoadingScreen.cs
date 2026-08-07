@@ -1,5 +1,6 @@
 using System.Collections;
 using DiviniumShardana.Gameplay;
+using DiviniumShardana.Settings;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
@@ -7,6 +8,12 @@ using UnityEngine.SceneManagement;
 
 namespace DiviniumShardana.UI
 {
+    public enum LoadingTransitionStyle
+    {
+        Standard,
+        NewGame
+    }
+
     public sealed class LoadingScreen : MonoBehaviour
     {
         private const string PrefabResourcePath = "UI/LoadingScreen";
@@ -36,6 +43,9 @@ namespace DiviniumShardana.UI
         [SerializeField] private float minimumDisplayTime = 1.2f;
         [SerializeField] private float progressFillSpeed = 0.75f;
         [SerializeField] private float tipInterval = 5f;
+        [SerializeField, Min(0f)] private float spiralDegreesPerSecond = 52f;
+        [SerializeField, Min(0f)] private float newGamePreludeDuration = 0.85f;
+        [SerializeField, Min(1f)] private float newGameCenterScale = 1.9f;
         [SerializeField] private LoadingScreenView sceneView;
 
         private Coroutine loadingRoutine;
@@ -43,11 +53,26 @@ namespace DiviniumShardana.UI
         private float displayedProgress;
         private float nextTipTime;
         private float lastInputTipTime;
+        private Vector2 spiralRestingPosition;
+        private Vector3 spiralRestingScale = Vector3.one;
+        private Quaternion spiralRestingRotation = Quaternion.identity;
+        private Color spiralRestingColor = Color.white;
+        private bool reduceMotion;
+        private LoadingTransitionStyle activeTransitionStyle;
         private bool IsItalian => PlayerPrefs.GetString(LanguagePreferenceKey, string.Empty) == ItalianCode;
 
         public static bool IsLoading => instance != null && instance.loadingRoutine != null;
+        public LoadingTransitionStyle ActiveTransitionStyle =>
+            activeTransitionStyle;
 
         public static void LoadScene(string sceneName)
+        {
+            LoadScene(sceneName, LoadingTransitionStyle.Standard);
+        }
+
+        public static void LoadScene(
+            string sceneName,
+            LoadingTransitionStyle transitionStyle)
         {
             if (string.IsNullOrWhiteSpace(sceneName))
             {
@@ -58,7 +83,7 @@ namespace DiviniumShardana.UI
             LoadingScreen loadingScreen = EnsureInstance();
             if (loadingScreen != null)
             {
-                loadingScreen.BeginLoad(sceneName);
+                loadingScreen.BeginLoad(sceneName, transitionStyle);
             }
         }
 
@@ -116,6 +141,7 @@ namespace DiviniumShardana.UI
                 return;
             }
 
+            CaptureSpiralDefaults();
             HideImmediate();
         }
 
@@ -128,20 +154,30 @@ namespace DiviniumShardana.UI
             }
         }
 
-        private void BeginLoad(string sceneName)
+        private void BeginLoad(
+            string sceneName,
+            LoadingTransitionStyle transitionStyle)
         {
             if (loadingRoutine != null)
             {
                 return;
             }
 
-            loadingRoutine = StartCoroutine(LoadSceneRoutine(sceneName));
+            loadingRoutine = StartCoroutine(
+                LoadSceneRoutine(sceneName, transitionStyle));
         }
 
-        private IEnumerator LoadSceneRoutine(string sceneName)
+        private IEnumerator LoadSceneRoutine(
+            string sceneName,
+            LoadingTransitionStyle transitionStyle)
         {
             GameplayTimeCoordinator.ResetForSceneLoad(1f);
-            Show();
+            Show(transitionStyle);
+
+            if (transitionStyle == LoadingTransitionStyle.NewGame)
+            {
+                yield return PlayNewGamePrelude();
+            }
 
             AsyncOperation operation = SceneManager.LoadSceneAsync(sceneName);
             if (operation == null)
@@ -157,6 +193,7 @@ namespace DiviniumShardana.UI
 
             while (!operation.isDone)
             {
+                UpdateSpiralMotion();
                 float targetProgress = Mathf.Clamp01(operation.progress / 0.9f);
                 displayedProgress = Mathf.MoveTowards(displayedProgress, targetProgress, progressFillSpeed * Time.unscaledDeltaTime);
                 UpdateProgress(displayedProgress);
@@ -185,15 +222,18 @@ namespace DiviniumShardana.UI
             loadingRoutine = null;
         }
 
-        private void Show()
+        private void Show(LoadingTransitionStyle transitionStyle)
         {
             CursorStateCoordinator.RequestHidden(this);
+            activeTransitionStyle = transitionStyle;
+            reduceMotion = GameSettingsStore.ReduceMotion;
             displayedProgress = 0f;
             tipIndex = Random.Range(0, TipsEnglish.Length);
             nextTipTime = Time.unscaledTime + tipInterval;
             lastInputTipTime = -1f;
             sceneView.SetVisibleImmediate(true);
             sceneView.TitleText.text = IsItalian ? "Caricamento" : "Loading";
+            PrepareSpiralPresentation(transitionStyle);
             ShowCurrentTip();
             UpdateProgress(0f);
         }
@@ -203,6 +243,7 @@ namespace DiviniumShardana.UI
             CursorStateCoordinator.Release(this);
             if (sceneView != null && sceneView.HasCoreReferences)
             {
+                RestoreRestingPresentation();
                 sceneView.SetVisibleImmediate(false);
             }
         }
@@ -266,6 +307,117 @@ namespace DiviniumShardana.UI
             string prefix = IsItalian ? "Suggerimento: " : "Tip: ";
             string[] tips = IsItalian ? TipsItalian : TipsEnglish;
             sceneView.TipText.text = prefix + tips[Mathf.Clamp(tipIndex, 0, tips.Length - 1)];
+        }
+
+        private void CaptureSpiralDefaults()
+        {
+            RectTransform spiral = sceneView.SpiralTransform;
+            spiralRestingPosition = spiral.anchoredPosition;
+            spiralRestingScale = spiral.localScale;
+            spiralRestingRotation = spiral.localRotation;
+            spiralRestingColor = sceneView.SpiralImage.color;
+        }
+
+        private void PrepareSpiralPresentation(
+            LoadingTransitionStyle transitionStyle)
+        {
+            RestoreRestingPresentation();
+            if (GameSettingsStore.HighContrast)
+            {
+                sceneView.SpiralImage.color = Color.yellow;
+            }
+
+            if (transitionStyle != LoadingTransitionStyle.NewGame ||
+                reduceMotion || newGamePreludeDuration <= 0f)
+            {
+                return;
+            }
+
+            sceneView.ContentGroup.alpha = 0f;
+            sceneView.SpiralGroup.alpha = 0f;
+            sceneView.SpiralTransform.anchoredPosition = Vector2.zero;
+            sceneView.SpiralTransform.localScale =
+                spiralRestingScale * newGameCenterScale;
+        }
+
+        private IEnumerator PlayNewGamePrelude()
+        {
+            if (reduceMotion || newGamePreludeDuration <= 0f)
+            {
+                PrepareSpiralPresentation(
+                    LoadingTransitionStyle.Standard);
+                yield break;
+            }
+
+            float elapsed = 0f;
+            float maximumStep = Mathf.Max(
+                0.01f,
+                newGamePreludeDuration / 3f);
+            while (elapsed < newGamePreludeDuration)
+            {
+                elapsed += Mathf.Min(
+                    Time.unscaledDeltaTime,
+                    maximumStep);
+                float progress = Mathf.Clamp01(
+                    elapsed / newGamePreludeDuration);
+                float reveal = Mathf.SmoothStep(
+                    0f,
+                    1f,
+                    Mathf.Clamp01(progress / 0.38f));
+                float settle = Mathf.SmoothStep(
+                    0f,
+                    1f,
+                    Mathf.InverseLerp(0.42f, 1f, progress));
+
+                sceneView.SpiralGroup.alpha = reveal;
+                sceneView.ContentGroup.alpha = settle;
+                sceneView.SpiralTransform.anchoredPosition = Vector2.Lerp(
+                    Vector2.zero,
+                    spiralRestingPosition,
+                    settle);
+                sceneView.SpiralTransform.localScale = Vector3.Lerp(
+                    spiralRestingScale * newGameCenterScale,
+                    spiralRestingScale,
+                    settle);
+                UpdateSpiralMotion();
+                yield return null;
+            }
+
+            sceneView.SpiralGroup.alpha = 1f;
+            sceneView.ContentGroup.alpha = 1f;
+            sceneView.SpiralTransform.anchoredPosition =
+                spiralRestingPosition;
+            sceneView.SpiralTransform.localScale = spiralRestingScale;
+        }
+
+        private void UpdateSpiralMotion()
+        {
+            if (reduceMotion || sceneView == null ||
+                sceneView.SpiralTransform == null)
+            {
+                return;
+            }
+
+            sceneView.SpiralTransform.Rotate(
+                0f,
+                0f,
+                -spiralDegreesPerSecond * Time.unscaledDeltaTime);
+        }
+
+        private void RestoreRestingPresentation()
+        {
+            if (sceneView == null || !sceneView.HasCoreReferences)
+            {
+                return;
+            }
+
+            sceneView.ContentGroup.alpha = 1f;
+            sceneView.SpiralGroup.alpha = 1f;
+            sceneView.SpiralTransform.anchoredPosition =
+                spiralRestingPosition;
+            sceneView.SpiralTransform.localScale = spiralRestingScale;
+            sceneView.SpiralTransform.localRotation = spiralRestingRotation;
+            sceneView.SpiralImage.color = spiralRestingColor;
         }
 
     }

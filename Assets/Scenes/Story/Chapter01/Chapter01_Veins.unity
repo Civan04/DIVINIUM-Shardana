@@ -12125,6 +12125,7 @@ MonoBehaviour:
   completedConversationIds: []
   executedEventIds: []
   choices: []
+  readLineIds: []
   variables: []
 --- !u!114 &2000000105
 MonoBehaviour:
@@ -13040,18 +13041,14 @@ MonoBehaviour:
   saveBeforeLeavingScene: 1
   defaultLocationName: Prologue
   sceneView: {fileID: 1920168802}
-  usePanelTransitions: 0
-  panelTransitionDuration: 0.12
+  usePanelTransitions: 1
+  panelTransitionDuration: 0.2
   audioMixer: {fileID: 24100000, guid: c416b18ad4be54f7abec30a030cdcab1, type: 2}
   masterVolumeParameter: MasterVolume
   musicVolumeParameter: MusicVolume
   sfxVolumeParameter: SfxVolume
   uiVolumeParameter: UIVolume
-  uiMixerGroupName: UI
-  uiSubmitClip: {fileID: 8300000, guid: 6a4243e7c3b247dea9c5db141b35d6eb, type: 3}
-  uiBackClip: {fileID: 8300000, guid: d4a595f1f8baf8ee78739d564b88a6ba, type: 3}
-  uiHoverClip: {fileID: 8300000, guid: b81c9af72e6ca51c68a8765ff2abfe54, type: 3}
-  uiErrorClip: {fileID: 8300000, guid: 28b479b9b85e59e0cc0ee47a4d7a0e1a, type: 3}
+  uiAudioProfile: {fileID: 0}
 --- !u!4 &2133157207
 Transform:
   m_ObjectHideFlags: 0

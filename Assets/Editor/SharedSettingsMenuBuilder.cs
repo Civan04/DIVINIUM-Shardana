@@ -1,8 +1,10 @@
 using System.Collections.Generic;
 using DiviniumShardana.UI;
 using UnityEditor;
+using UnityEditor.Localization;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.Localization.Tables;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -33,6 +35,76 @@ namespace DiviniumShardana.Editor
             "Accessibility Page"
         };
 
+        private static readonly GameplaySettingRow[] GameplaySettingRows =
+        {
+            new GameplaySettingRow(
+                "Narrative Auto Advance Row",
+                "Narrative Auto Advance Value Button",
+                "narrativeAutoAdvanceButton",
+                "narrativeAutoAdvanceValueText",
+                "settings.game.narrative_auto_advance.label",
+                "settings.game.narrative_auto_advance.help",
+                "Auto Advance Narrative Sequences",
+                "Avanzamento automatico sequenze narrative",
+                "Automatically advances narrative slideshow panels after their reading delay.",
+                "Avanza automaticamente le schermate delle sequenze narrative dopo il tempo di lettura."),
+            new GameplaySettingRow(
+                "Dialogue Text Speed Row",
+                "Dialogue Text Speed Value Button",
+                "dialogueTextSpeedButton",
+                "dialogueTextSpeedValueText",
+                "settings.game.dialogue_text_speed.label",
+                "settings.game.dialogue_text_speed.help",
+                "Dialogue Text Speed",
+                "Velocit\u00e0 testo dialoghi",
+                "Changes how quickly dialogue text is revealed.",
+                "Modifica la velocit\u00e0 con cui viene mostrato il testo dei dialoghi."),
+            new GameplaySettingRow(
+                "Auto Advance Delay Row",
+                "Auto Advance Delay Value Button",
+                "autoAdvanceDelayButton",
+                "autoAdvanceDelayValueText",
+                "settings.game.auto_advance_delay.label",
+                "settings.game.auto_advance_delay.help",
+                "Auto Advance Delay",
+                "Ritardo avanzamento automatico",
+                "Changes the wait before automatic dialogue and narrative advancement.",
+                "Modifica l'attesa prima dell'avanzamento automatico di dialoghi e sequenze narrative."),
+            new GameplaySettingRow(
+                "Fast Forward Mode Row",
+                "Fast Forward Mode Value Button",
+                "fastForwardModeButton",
+                "fastForwardModeValueText",
+                "settings.game.fast_forward_mode.label",
+                "settings.game.fast_forward_mode.help",
+                "Fast Forward Mode",
+                "Modalit\u00e0 avanzamento rapido",
+                "Chooses whether fast forward affects every dialogue line or only lines already read in this save.",
+                "Sceglie se l'avanzamento rapido agisce su tutte le battute o solo su quelle gi\u00e0 lette nel salvataggio."),
+            new GameplaySettingRow(
+                "Remember Combat Commands Row",
+                "Remember Combat Commands Value Button",
+                "rememberCombatCommandsButton",
+                "rememberCombatCommandsValueText",
+                "settings.game.remember_combat_commands.label",
+                "settings.game.remember_combat_commands.help",
+                "Remember Previous Turn Commands",
+                "Ricorda comandi del turno precedente",
+                "Prefills valid Attack, Technique, Heal, Defend, and Dodge commands from the previous turn. Items and Escape are never repeated.",
+                "Precompila i comandi validi Attacco, Tecnica, Cura, Difendi e Schiva del turno precedente. Oggetti e Fuga non vengono mai ripetuti."),
+            new GameplaySettingRow(
+                "Combat Presentation Speed Row",
+                "Combat Presentation Speed Value Button",
+                "combatPresentationSpeedButton",
+                "combatPresentationSpeedValueText",
+                "settings.game.combat_presentation_speed.label",
+                "settings.game.combat_presentation_speed.help",
+                "Combat Presentation Speed",
+                "Velocit\u00e0 presentazione combattimento",
+                "Changes the speed of combat transitions, action feedback, and visual pauses without changing battle rules.",
+                "Modifica la velocit\u00e0 di transizioni, feedback delle azioni e pause visive senza cambiare le regole della battaglia."),
+        };
+
         [MenuItem("DIVINIUM/Settings/Rebuild Shared Settings Menu")]
         public static void RebuildSharedSettingsMenu()
         {
@@ -44,6 +116,9 @@ namespace DiviniumShardana.Editor
             }
 
             GameObject sharedPrefab = CreateSharedPrefab(mainSceneView);
+            AddGameplaySettings();
+            sharedPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(
+                SharedSettingsPrefabPath);
             ReplaceMainSettings(mainSceneView, sharedPrefab);
             EditorSceneManager.MarkSceneDirty(mainMenuScene);
             EditorSceneManager.SaveScene(mainMenuScene);
@@ -126,6 +201,180 @@ namespace DiviniumShardana.Editor
                 "Shared settings layout normalized across " +
                 SettingsPageNames.Length + " pages and " +
                 normalizedRows + " rows.");
+        }
+
+        [MenuItem("DIVINIUM/Settings/Add Gameplay Settings")]
+        public static void AddGameplaySettings()
+        {
+            GameObject root = PrefabUtility.LoadPrefabContents(
+                SharedSettingsPrefabPath);
+            try
+            {
+                SettingsMenuView settingsView =
+                    root.GetComponent<SettingsMenuView>();
+                Transform gamePage = FindDescendant(
+                    root.transform,
+                    "Game Page");
+                RectTransform content = gamePage != null
+                    ? FindDescendant(gamePage, "Content") as RectTransform
+                    : null;
+                Transform template = content != null
+                    ? FindDescendant(
+                        content,
+                        "Auto Advance Dialogues Row")
+                    : null;
+                if (settingsView == null || content == null ||
+                    template == null)
+                {
+                    throw new MissingReferenceException(
+                        "The shared Game settings page is incomplete.");
+                }
+
+                var serializedView = new SerializedObject(settingsView);
+                SerializedProperty references = serializedView
+                    .FindProperty("references");
+                int firstSibling = template.GetSiblingIndex() + 1;
+                for (int i = 0; i < GameplaySettingRows.Length; i++)
+                {
+                    ConfigureGameplaySettingRow(
+                        content,
+                        template,
+                        firstSibling + i,
+                        GameplaySettingRows[i],
+                        references);
+                }
+                serializedView.ApplyModifiedPropertiesWithoutUndo();
+
+                EnsureScrollableContent(content);
+                ConfigurePageFrame(content);
+                NormalizeRows(content);
+                ConfigureFirstSelectables(root);
+                PrefabUtility.SaveAsPrefabAsset(
+                    root,
+                    SharedSettingsPrefabPath);
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(root);
+            }
+
+            SetGameplayLocalizationEntries();
+            AssetDatabase.SaveAssets();
+            AssetDatabase.Refresh();
+            Debug.Log(
+                "Gameplay settings added to the shared settings menu.");
+        }
+
+        private static void ConfigureGameplaySettingRow(
+            RectTransform content,
+            Transform template,
+            int siblingIndex,
+            GameplaySettingRow definition,
+            SerializedProperty references)
+        {
+            Transform row = FindDescendant(content, definition.rowName);
+            if (row == null)
+            {
+                GameObject clone = Object.Instantiate(
+                    template.gameObject,
+                    content,
+                    false);
+                clone.name = definition.rowName;
+                row = clone.transform;
+            }
+            row.SetSiblingIndex(siblingIndex);
+
+            Transform labelTransform = row.Find("Label");
+            Button button = row.GetComponentInChildren<Button>(true);
+            Text label = labelTransform != null
+                ? labelTransform.GetComponent<Text>()
+                : null;
+            Text value = button != null
+                ? button.GetComponentInChildren<Text>(true)
+                : null;
+            if (label == null || button == null || value == null)
+            {
+                throw new MissingReferenceException(
+                    definition.rowName + " is missing its label or value button.");
+            }
+
+            button.name = definition.buttonName;
+            label.text = definition.englishLabel;
+            MainMenuLocalizedText localizedLabel =
+                label.GetComponent<MainMenuLocalizedText>();
+            if (localizedLabel == null)
+            {
+                localizedLabel = label.gameObject.AddComponent<
+                    MainMenuLocalizedText>();
+            }
+            localizedLabel.Configure(
+                label,
+                definition.englishLabel,
+                definition.italianLabel,
+                "UI_Settings",
+                definition.labelKey);
+
+            MainMenuHelpTarget[] helpTargets =
+                row.GetComponentsInChildren<MainMenuHelpTarget>(true);
+            for (int i = 0; i < helpTargets.Length; i++)
+            {
+                helpTargets[i].Configure(
+                    definition.englishHelp,
+                    definition.italianHelp);
+            }
+
+            references.FindPropertyRelative(definition.buttonField)
+                .objectReferenceValue = button;
+            references.FindPropertyRelative(definition.valueField)
+                .objectReferenceValue = value;
+            EditorUtility.SetDirty(row.gameObject);
+        }
+
+        private static void SetGameplayLocalizationEntries()
+        {
+            StringTableCollection collection = LocalizationEditorSettings
+                .GetStringTableCollection("UI_Settings");
+            if (collection == null)
+            {
+                throw new MissingReferenceException(
+                    "UI_Settings localization collection is missing.");
+            }
+
+            StringTable english = collection.GetTable("en") as StringTable;
+            StringTable italian = collection.GetTable("it") as StringTable;
+            if (english == null || italian == null)
+            {
+                throw new MissingReferenceException(
+                    "UI_Settings requires both English and Italian tables.");
+            }
+
+            for (int i = 0; i < GameplaySettingRows.Length; i++)
+            {
+                GameplaySettingRow row = GameplaySettingRows[i];
+                SetTableEntry(english, row.labelKey, row.englishLabel);
+                SetTableEntry(italian, row.labelKey, row.italianLabel);
+                SetTableEntry(english, row.helpKey, row.englishHelp);
+                SetTableEntry(italian, row.helpKey, row.italianHelp);
+            }
+            EditorUtility.SetDirty(english);
+            EditorUtility.SetDirty(italian);
+            EditorUtility.SetDirty(english.SharedData);
+        }
+
+        private static void SetTableEntry(
+            StringTable table,
+            string key,
+            string value)
+        {
+            StringTableEntry entry = table.GetEntry(key);
+            if (entry == null)
+            {
+                table.AddEntry(key, value);
+            }
+            else
+            {
+                entry.Value = value;
+            }
         }
 
         private static void EnsureScrollableContent(RectTransform content)
@@ -566,9 +815,11 @@ namespace DiviniumShardana.Editor
             clone.name = "Settings Menu";
             GameObject prefab = PrefabUtility.SaveAsPrefabAsset(clone, SharedSettingsPrefabPath);
             Object.DestroyImmediate(clone);
-            if (prefab == null || prefab.GetComponent<SettingsMenuView>() == null || !prefab.GetComponent<SettingsMenuView>().HasCoreReferences)
+            if (prefab == null ||
+                prefab.GetComponent<SettingsMenuView>() == null)
             {
-                throw new MissingReferenceException("Could not create a complete shared SettingsMenuView prefab.");
+                throw new MissingReferenceException(
+                    "Could not create the shared SettingsMenuView prefab.");
             }
             return prefab;
         }
@@ -694,6 +945,44 @@ namespace DiviniumShardana.Editor
             finally
             {
                 PrefabUtility.UnloadPrefabContents(root);
+            }
+        }
+
+        private readonly struct GameplaySettingRow
+        {
+            public readonly string rowName;
+            public readonly string buttonName;
+            public readonly string buttonField;
+            public readonly string valueField;
+            public readonly string labelKey;
+            public readonly string helpKey;
+            public readonly string englishLabel;
+            public readonly string italianLabel;
+            public readonly string englishHelp;
+            public readonly string italianHelp;
+
+            public GameplaySettingRow(
+                string configuredRowName,
+                string configuredButtonName,
+                string configuredButtonField,
+                string configuredValueField,
+                string configuredLabelKey,
+                string configuredHelpKey,
+                string configuredEnglishLabel,
+                string configuredItalianLabel,
+                string configuredEnglishHelp,
+                string configuredItalianHelp)
+            {
+                rowName = configuredRowName;
+                buttonName = configuredButtonName;
+                buttonField = configuredButtonField;
+                valueField = configuredValueField;
+                labelKey = configuredLabelKey;
+                helpKey = configuredHelpKey;
+                englishLabel = configuredEnglishLabel;
+                italianLabel = configuredItalianLabel;
+                englishHelp = configuredEnglishHelp;
+                italianHelp = configuredItalianHelp;
             }
         }
 

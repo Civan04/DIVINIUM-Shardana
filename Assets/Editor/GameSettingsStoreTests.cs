@@ -22,6 +22,12 @@ namespace DiviniumShardana.Editor.Tests
             BackupFloat(GameSettingsKeys.RenderScale);
             BackupInt(GameSettingsKeys.AudioOutputIndex);
             BackupInt(GameSettingsKeys.AutoAdvanceDialogues);
+            BackupInt(GameSettingsKeys.AutoAdvanceNarrativeSequences);
+            BackupInt(GameSettingsKeys.DialogueTextSpeed);
+            BackupInt(GameSettingsKeys.AutoAdvanceDelay);
+            BackupInt(GameSettingsKeys.FastForwardMode);
+            BackupInt(GameSettingsKeys.RememberPreviousCombatCommands);
+            BackupInt(GameSettingsKeys.CombatPresentationSpeed);
             BackupInt(GameSettingsKeys.GraphicsQuality);
             BackupInt(GameSettingsKeys.ShadowQuality);
             BackupInt(GameSettingsKeys.Shadows);
@@ -98,11 +104,18 @@ namespace DiviniumShardana.Editor.Tests
                     musicVolume = -1f,
                     renderScale = 2f,
                     qualityIndex = -3,
-                    audioOutputIndex = -2,
-                    resolutionIndex = -1,
-                    textScaleIndex = -1,
-                    autoAdvanceDialogues = true,
-                    reduceMotion = true
+                audioOutputIndex = -2,
+                resolutionIndex = -1,
+                textScaleIndex = -1,
+                autoAdvanceDialogues = true,
+                autoAdvanceNarrativeSequences = true,
+                dialogueTextSpeedIndex = 8,
+                autoAdvanceDelayIndex = -2,
+                fastForwardModeIndex = 9,
+                rememberPreviousCombatCommands = true,
+                combatPresentationSpeedIndex = 8,
+                highContrast = true,
+                reduceMotion = true
                 });
             }
             finally
@@ -123,6 +136,23 @@ namespace DiviniumShardana.Editor.Tests
                 PlayerPrefs.GetFloat(GameSettingsKeys.RenderScale),
                 Is.EqualTo(1.5f).Within(0.001f));
             Assert.That(GameSettingsStore.AutoAdvanceDialogues, Is.True);
+            Assert.That(
+                GameSettingsStore.AutoAdvanceNarrativeSequences,
+                Is.True);
+            Assert.That(
+                GameSettingsStore.DialogueTextSpeedMultiplier,
+                Is.EqualTo(1.6f).Within(0.001f));
+            Assert.That(
+                GameSettingsStore.AutoAdvanceDelayMultiplier,
+                Is.EqualTo(0.65f).Within(0.001f));
+            Assert.That(GameSettingsStore.FastForwardReadLinesOnly, Is.True);
+            Assert.That(
+                GameSettingsStore.RememberPreviousCombatCommands,
+                Is.True);
+            Assert.That(
+                GameSettingsStore.CombatPresentationSpeedMultiplier,
+                Is.EqualTo(1.5f).Within(0.001f));
+            Assert.That(GameSettingsStore.HighContrast, Is.True);
             Assert.That(GameSettingsStore.ReduceMotion, Is.True);
             Assert.That(notification, Is.Not.Null);
             Assert.That(notification.masterVolume, Is.EqualTo(1f));

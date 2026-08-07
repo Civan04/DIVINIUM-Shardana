@@ -75,6 +75,18 @@ namespace DiviniumShardana.UI
         public Text audioOutputValueText;
         public Button autoAdvanceButton;
         public Text autoAdvanceValueText;
+        public Button narrativeAutoAdvanceButton;
+        public Text narrativeAutoAdvanceValueText;
+        public Button dialogueTextSpeedButton;
+        public Text dialogueTextSpeedValueText;
+        public Button autoAdvanceDelayButton;
+        public Text autoAdvanceDelayValueText;
+        public Button fastForwardModeButton;
+        public Text fastForwardModeValueText;
+        public Button rememberCombatCommandsButton;
+        public Text rememberCombatCommandsValueText;
+        public Button combatPresentationSpeedButton;
+        public Text combatPresentationSpeedValueText;
         public Button graphicsQualityButton;
         public Slider renderScaleSlider;
         public Button shadowQualityButton;
@@ -126,7 +138,12 @@ namespace DiviniumShardana.UI
             HasPage(audioPage) && HasPage(gameplayPage) && HasPage(graphicsPage) && HasPage(displayPage) &&
             HasPage(keyboardPage) && HasPage(controllerPage) && HasPage(accessibilityPage) &&
             masterVolumeSlider != null && musicVolumeSlider != null && sfxVolumeSlider != null && uiVolumeSlider != null &&
-            audioOutputButton != null && autoAdvanceButton != null && graphicsQualityButton != null && renderScaleSlider != null &&
+            audioOutputButton != null && autoAdvanceButton != null &&
+            narrativeAutoAdvanceButton != null && dialogueTextSpeedButton != null &&
+            autoAdvanceDelayButton != null && fastForwardModeButton != null &&
+            rememberCombatCommandsButton != null &&
+            combatPresentationSpeedButton != null &&
+            graphicsQualityButton != null && renderScaleSlider != null &&
             shadowQualityButton != null && shadowsButton != null && anisotropicButton != null && antialiasingButton != null &&
             resolutionButton != null && monitorButton != null && screenModeButton != null && vsyncButton != null && fpsButton != null &&
             keyboardResetButton != null && keyboardCancelButton != null && HasBindingRows(keyboardBindingRows, 10) &&
@@ -372,6 +389,22 @@ namespace DiviniumShardana.UI
         private static readonly string[] ShadowQualityItalian = { "Bassa", "Media", "Alta", "Ultra" };
         private static readonly string[] TextScaleEnglish = { "Small", "Normal", "Large" };
         private static readonly string[] TextScaleItalian = { "Piccolo", "Normale", "Grande" };
+        private static readonly string[] DialogueTextSpeedEnglish =
+            { "Slow", "Normal", "Fast" };
+        private static readonly string[] DialogueTextSpeedItalian =
+            { "Lenta", "Normale", "Veloce" };
+        private static readonly string[] AutoAdvanceDelayEnglish =
+            { "Short", "Normal", "Long" };
+        private static readonly string[] AutoAdvanceDelayItalian =
+            { "Breve", "Normale", "Lungo" };
+        private static readonly string[] FastForwardModeEnglish =
+            { "All Lines", "Read Lines Only" };
+        private static readonly string[] FastForwardModeItalian =
+            { "Tutte le battute", "Solo battute gi\u00e0 lette" };
+        private static readonly string[] CombatPresentationSpeedEnglish =
+            { "Slow", "Normal", "Fast" };
+        private static readonly string[] CombatPresentationSpeedItalian =
+            { "Lenta", "Normale", "Veloce" };
         private static readonly float[] TextScaleValues = { 0.9f, 1f, 1.15f };
         private static readonly int[] ShadowMapSizes = { 512, 1024, 2048, 4096 };
         private static readonly int[] FpsValues = { -1, 30, 60, 90, 120, 144, 240 };
@@ -382,6 +415,11 @@ namespace DiviniumShardana.UI
             FullScreenMode.MaximizedWindow,
             FullScreenMode.Windowed
         };
+
+        private static readonly Dictionary<UniversalRenderPipelineAsset,
+            UniversalRenderPipelineAsset> RuntimeUrpAssets =
+            new Dictionary<UniversalRenderPipelineAsset,
+                UniversalRenderPipelineAsset>();
 
         private static readonly string[] ControllerMoveOptions = { "<Gamepad>/leftStick", "<Gamepad>/dpad" };
         private static readonly BindingDefinition[] KeyboardBindings =
@@ -429,9 +467,10 @@ namespace DiviniumShardana.UI
         private int pendingRebindIndex = -1;
         private bool displayConfirmationActive;
         private bool returnToHubAfterDisplayConfirmation;
+        private bool isOpen;
         private float displayConfirmationDeadline;
 
-        public bool IsOpen => IsVisible(view.root);
+        public bool IsOpen => isOpen;
         public bool ReduceMotion => saved != null && saved.reduceMotion;
 
         public SettingsMenuController(SettingsMenuReferences references, SettingsMenuHost settingsHost)
@@ -463,6 +502,7 @@ namespace DiviniumShardana.UI
             RefreshDisplayOptions();
             saved = LoadSettings();
             draft = saved.Clone();
+            isOpen = true;
             Show(view.root, true);
             ShowHub();
         }
@@ -470,6 +510,7 @@ namespace DiviniumShardana.UI
         public void Hide()
         {
             CancelRebind();
+            isOpen = false;
             activePage = null;
             pendingBackPage = null;
             displayConfirmationActive = false;
@@ -499,13 +540,13 @@ namespace DiviniumShardana.UI
 
         public void HandleBack()
         {
-            if (IsVisible(view.unsavedDialog))
+            if (pendingBackPage.HasValue)
             {
                 CancelPendingBack();
                 return;
             }
 
-            if (IsVisible(view.displayConfirmDialog))
+            if (displayConfirmationActive)
             {
                 KeepDisplaySettings();
                 return;
@@ -611,6 +652,12 @@ namespace DiviniumShardana.UI
             });
 
             BindButton(view.autoAdvanceButton, () => Change(SharedSettingsPage.Gameplay, () => draft.autoAdvanceDialogues = !draft.autoAdvanceDialogues));
+            BindButton(view.narrativeAutoAdvanceButton, () => Change(SharedSettingsPage.Gameplay, () => draft.autoAdvanceNarrativeSequences = !draft.autoAdvanceNarrativeSequences));
+            BindButton(view.dialogueTextSpeedButton, () => Change(SharedSettingsPage.Gameplay, () => draft.dialogueTextSpeedIndex = NextIndex(draft.dialogueTextSpeedIndex, DialogueTextSpeedEnglish.Length)));
+            BindButton(view.autoAdvanceDelayButton, () => Change(SharedSettingsPage.Gameplay, () => draft.autoAdvanceDelayIndex = NextIndex(draft.autoAdvanceDelayIndex, AutoAdvanceDelayEnglish.Length)));
+            BindButton(view.fastForwardModeButton, () => Change(SharedSettingsPage.Gameplay, () => draft.fastForwardModeIndex = NextIndex(draft.fastForwardModeIndex, FastForwardModeEnglish.Length)));
+            BindButton(view.rememberCombatCommandsButton, () => Change(SharedSettingsPage.Gameplay, () => draft.rememberPreviousCombatCommands = !draft.rememberPreviousCombatCommands));
+            BindButton(view.combatPresentationSpeedButton, () => Change(SharedSettingsPage.Gameplay, () => draft.combatPresentationSpeedIndex = NextIndex(draft.combatPresentationSpeedIndex, CombatPresentationSpeedEnglish.Length)));
             BindButton(view.graphicsQualityButton, () => Change(SharedSettingsPage.Graphics, () => draft.qualityIndex = NextIndex(draft.qualityIndex, GetQualityCount())));
             BindSlider(view.renderScaleSlider, value => Change(SharedSettingsPage.Graphics, () => draft.renderScale = Mathf.Round(Mathf.Clamp(value, 0.5f, 1.5f) * 20f) / 20f));
             BindButton(view.shadowQualityButton, () => Change(SharedSettingsPage.Graphics, () => draft.shadowQualityIndex = NextIndex(draft.shadowQualityIndex, ShadowQualityEnglish.Length)));
@@ -708,7 +755,14 @@ namespace DiviniumShardana.UI
             SetPageHelp(page, defaultHelp[page]);
             MainMenuSettingsPageView pageView = pages[page];
             Show(pageView.group, true);
-            Select(pageView.firstSelectable != null ? pageView.firstSelectable : pageView.applyButton);
+            SettingsScrollView scrollView = pageView.group != null
+                ? pageView.group.GetComponentInChildren<
+                    SettingsScrollView>(true)
+                : null;
+            scrollView?.ResetToTop();
+            Select(pageView.firstSelectable != null
+                ? pageView.firstSelectable
+                : pageView.applyButton);
         }
 
         private void ShowHub()
@@ -852,6 +906,12 @@ namespace DiviniumShardana.UI
                     break;
                 case SharedSettingsPage.Gameplay:
                     SetText(view.autoAdvanceValueText, FormatOnOff(draft.autoAdvanceDialogues));
+                    SetText(view.narrativeAutoAdvanceValueText, FormatOnOff(draft.autoAdvanceNarrativeSequences));
+                    SetText(view.dialogueTextSpeedValueText, LocalizedOption(DialogueTextSpeedEnglish, DialogueTextSpeedItalian, draft.dialogueTextSpeedIndex));
+                    SetText(view.autoAdvanceDelayValueText, LocalizedOption(AutoAdvanceDelayEnglish, AutoAdvanceDelayItalian, draft.autoAdvanceDelayIndex));
+                    SetText(view.fastForwardModeValueText, LocalizedOption(FastForwardModeEnglish, FastForwardModeItalian, draft.fastForwardModeIndex));
+                    SetText(view.rememberCombatCommandsValueText, FormatOnOff(draft.rememberPreviousCombatCommands));
+                    SetText(view.combatPresentationSpeedValueText, LocalizedOption(CombatPresentationSpeedEnglish, CombatPresentationSpeedItalian, draft.combatPresentationSpeedIndex));
                     break;
                 case SharedSettingsPage.Graphics:
                     RefreshGraphicsControls();
@@ -970,7 +1030,15 @@ namespace DiviniumShardana.UI
                            draft.audioOutputIndex != saved.audioOutputIndex ||
                            draft.audioOutputDeviceId != saved.audioOutputDeviceId;
                 case SharedSettingsPage.Gameplay:
-                    return draft.autoAdvanceDialogues != saved.autoAdvanceDialogues;
+                    return draft.autoAdvanceDialogues != saved.autoAdvanceDialogues ||
+                        draft.autoAdvanceNarrativeSequences != saved.autoAdvanceNarrativeSequences ||
+                        draft.dialogueTextSpeedIndex != saved.dialogueTextSpeedIndex ||
+                        draft.autoAdvanceDelayIndex != saved.autoAdvanceDelayIndex ||
+                        draft.fastForwardModeIndex != saved.fastForwardModeIndex ||
+                        draft.rememberPreviousCombatCommands !=
+                            saved.rememberPreviousCombatCommands ||
+                        draft.combatPresentationSpeedIndex !=
+                            saved.combatPresentationSpeedIndex;
                 case SharedSettingsPage.Graphics:
                     return draft.qualityIndex != saved.qualityIndex || !FloatEqual(draft.renderScale, saved.renderScale) ||
                            draft.shadowQualityIndex != saved.shadowQualityIndex || draft.shadowsEnabled != saved.shadowsEnabled ||
@@ -1005,6 +1073,14 @@ namespace DiviniumShardana.UI
                     break;
                 case SharedSettingsPage.Gameplay:
                     target.autoAdvanceDialogues = source.autoAdvanceDialogues;
+                    target.autoAdvanceNarrativeSequences = source.autoAdvanceNarrativeSequences;
+                    target.dialogueTextSpeedIndex = source.dialogueTextSpeedIndex;
+                    target.autoAdvanceDelayIndex = source.autoAdvanceDelayIndex;
+                    target.fastForwardModeIndex = source.fastForwardModeIndex;
+                    target.rememberPreviousCombatCommands =
+                        source.rememberPreviousCombatCommands;
+                    target.combatPresentationSpeedIndex =
+                        source.combatPresentationSpeedIndex;
                     break;
                 case SharedSettingsPage.Graphics:
                     target.qualityIndex = source.qualityIndex;
@@ -1111,7 +1187,7 @@ namespace DiviniumShardana.UI
             QualitySettings.anisotropicFiltering = settings.anisotropicFiltering ? AnisotropicFiltering.Enable : AnisotropicFiltering.Disable;
             QualitySettings.antiAliasing = settings.antiAliasing ? 4 : 0;
 
-            UniversalRenderPipelineAsset asset = GetCurrentUrpAsset();
+            UniversalRenderPipelineAsset asset = GetWritableUrpAsset();
             if (asset != null)
             {
                 asset.renderScale = Mathf.Clamp(settings.renderScale, 0.5f, 1.5f);
@@ -1397,6 +1473,22 @@ namespace DiviniumShardana.UI
             settings.sfxVolume = Mathf.Clamp01(settings.sfxVolume);
             settings.uiVolume = Mathf.Clamp01(settings.uiVolume);
             ResolveAudioSelection(settings);
+            settings.dialogueTextSpeedIndex = Mathf.Clamp(
+                settings.dialogueTextSpeedIndex,
+                0,
+                DialogueTextSpeedEnglish.Length - 1);
+            settings.autoAdvanceDelayIndex = Mathf.Clamp(
+                settings.autoAdvanceDelayIndex,
+                0,
+                AutoAdvanceDelayEnglish.Length - 1);
+            settings.fastForwardModeIndex = Mathf.Clamp(
+                settings.fastForwardModeIndex,
+                0,
+                FastForwardModeEnglish.Length - 1);
+            settings.combatPresentationSpeedIndex = Mathf.Clamp(
+                settings.combatPresentationSpeedIndex,
+                0,
+                CombatPresentationSpeedEnglish.Length - 1);
             settings.qualityIndex = Mathf.Clamp(settings.qualityIndex, 0, Mathf.Max(0, GetQualityCount() - 1));
             settings.renderScale = Mathf.Clamp(settings.renderScale, 0.5f, 1.5f);
             settings.shadowQualityIndex = Mathf.Clamp(settings.shadowQualityIndex, 0, ShadowQualityEnglish.Length - 1);
@@ -1573,6 +1665,42 @@ namespace DiviniumShardana.UI
             return GraphicsSettings.defaultRenderPipeline as UniversalRenderPipelineAsset;
         }
 
+        private static UniversalRenderPipelineAsset GetWritableUrpAsset()
+        {
+            UniversalRenderPipelineAsset source = GetCurrentUrpAsset();
+            if (source == null || !Application.isPlaying)
+            {
+                return source;
+            }
+
+            foreach (UniversalRenderPipelineAsset runtimeAsset in
+                     RuntimeUrpAssets.Values)
+            {
+                if (source == runtimeAsset)
+                {
+                    return runtimeAsset;
+                }
+            }
+
+            if (!RuntimeUrpAssets.TryGetValue(source,
+                    out UniversalRenderPipelineAsset clone) || clone == null)
+            {
+                clone = UnityEngine.Object.Instantiate(source);
+                clone.name = source.name + " (Runtime)";
+                clone.hideFlags = HideFlags.HideAndDontSave;
+                RuntimeUrpAssets[source] = clone;
+            }
+
+            QualitySettings.renderPipeline = clone;
+            return clone;
+        }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetRuntimeUrpAssets()
+        {
+            RuntimeUrpAssets.Clear();
+        }
+
         private static float GetCurrentRenderScale()
         {
             UniversalRenderPipelineAsset asset = GetCurrentUrpAsset();
@@ -1685,16 +1813,24 @@ namespace DiviniumShardana.UI
                 return;
             }
 
-            Color normal = selected ? new Color(0.36f, 0.28f, 0.13f, 0.96f) : new Color(0.12f, 0.14f, 0.16f, 0.94f);
+            Color normal = selected
+                ? new Color32(169, 120, 60, 245)
+                : new Color32(17, 24, 43, 240);
             Image image = button.GetComponent<Image>();
             if (image != null)
             {
-                image.color = normal;
+                image.color = Color.white;
             }
             ColorBlock colors = button.colors;
             colors.normalColor = normal;
-            colors.highlightedColor = selected ? new Color(0.46f, 0.35f, 0.16f, 1f) : new Color(0.2f, 0.23f, 0.26f, 1f);
-            colors.pressedColor = new Color(0.54f, 0.41f, 0.19f, 1f);
+            colors.highlightedColor = selected
+                ? new Color32(199, 161, 91, 255)
+                : new Color32(38, 52, 71, 255);
+            colors.pressedColor = new Color32(169, 120, 60, 255);
+            colors.selectedColor = colors.highlightedColor;
+            colors.disabledColor = new Color32(17, 24, 43, 115);
+            colors.colorMultiplier = 1f;
+            colors.fadeDuration = 0.18f;
             button.colors = colors;
         }
 
@@ -1721,11 +1857,6 @@ namespace DiviniumShardana.UI
         private void Select(Selectable selectable)
         {
             host.select?.Invoke(selectable);
-        }
-
-        private static bool IsVisible(CanvasGroup group)
-        {
-            return group != null && group.gameObject.activeInHierarchy && group.alpha > 0.5f && group.blocksRaycasts;
         }
 
         private static void SetText(Text text, string value)
