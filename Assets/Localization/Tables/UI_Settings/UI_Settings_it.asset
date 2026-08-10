@@ -609,6 +609,19 @@ MonoBehaviour:
     m_Localized: Sceglie l'opacita dello sfondo dietro ai testi di dialogo e narrativi.
     m_Metadata:
       m_Items: []
+  - m_Id: 14731410363879424
+    m_Localized: Menu di pausa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14731410389045248
+    m_Localized: Modifica il tasto usato per aprire o chiudere il menu di pausa.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14731410389045249
+    m_Localized: Modifica il pulsante del controller usato per aprire o chiudere
+      il menu di pausa.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

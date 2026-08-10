@@ -16,8 +16,8 @@ namespace DiviniumShardana.Editor
 {
     public static class ExplorationContentPrototypeBuilder
     {
-        private const string GameplayScenePath =
-            "Assets/Scenes/Gameplay.unity";
+        private const string CheatRoomScenePath =
+            "Assets/Scenes/CheatRoom.unity";
         private const string MaterialFolder = "Assets/Materials";
         private const string PickupMaterialPath =
             MaterialFolder + "/PrototypeWorldPickup.mat";
@@ -82,7 +82,7 @@ namespace DiviniumShardana.Editor
             Material enemyAccentMaterial)
         {
             Scene scene = EditorSceneManager.OpenScene(
-                GameplayScenePath,
+                CheatRoomScenePath,
                 OpenSceneMode.Single);
             GameSaveSession saveSession =
                 Object.FindFirstObjectByType<GameSaveSession>(

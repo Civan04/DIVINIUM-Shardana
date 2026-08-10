@@ -22,7 +22,7 @@ namespace DiviniumShardana.Editor
 
         private static readonly string[] GameplayScenePaths =
         {
-            "Assets/Scenes/Gameplay.unity",
+            "Assets/Scenes/CheatRoom.unity",
             "Assets/Scenes/Story/Chapter01/Chapter01_Cells.unity",
             "Assets/Scenes/Story/Chapter01/Chapter01_Arena.unity",
             "Assets/Scenes/Story/Chapter01/Chapter01_SaDomu.unity",

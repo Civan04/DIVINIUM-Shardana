@@ -18,8 +18,8 @@ namespace DiviniumShardana.Editor
 {
     public static class ShopPrototypeBuilder
     {
-        private const string GameplayScenePath =
-            "Assets/Scenes/Gameplay.unity";
+        private const string CheatRoomScenePath =
+            "Assets/Scenes/CheatRoom.unity";
         private const string PrefabPath =
             "Assets/Prefabs/UI/ShopView.prefab";
         private const string EconomyDataFolder =
@@ -1097,7 +1097,7 @@ namespace DiviniumShardana.Editor
             CityCatalog cityCatalog)
         {
             Scene scene = EditorSceneManager.OpenScene(
-                GameplayScenePath,
+                CheatRoomScenePath,
                 OpenSceneMode.Single);
 
             ShopController existingController =

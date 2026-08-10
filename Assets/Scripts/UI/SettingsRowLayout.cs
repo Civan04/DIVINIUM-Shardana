@@ -59,6 +59,7 @@ namespace DiviniumShardana.UI
             layoutElement.minHeight = rowHeight;
             layoutElement.preferredHeight = rowHeight;
             layoutElement.flexibleHeight = 0f;
+            layoutElement.flexibleWidth = 1f;
         }
     }
 }

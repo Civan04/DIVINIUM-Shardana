@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using DiviniumShardana.Audio;
 using DiviniumShardana.Combat;
@@ -72,6 +73,8 @@ namespace DiviniumShardana.UI
         private string statusItalian = "";
         private bool isSyncingUnityLocale;
         private bool localizationWarningLogged;
+        private int selectionRequestVersion;
+        private PlayerInputReader inputReader;
 
         private bool IsItalian => language == PauseMenuLanguage.Italian;
         public bool IsPaused => isPaused;
@@ -87,6 +90,7 @@ namespace DiviniumShardana.UI
             SyncUnityLocale(language);
             LocalizationSettings.SelectedLocaleChanged += HandleUnityLocaleChanged;
             saveSession = FindFirstObjectByType<GameSaveSession>();
+            inputReader = FindFirstObjectByType<PlayerInputReader>();
             EnsureEventSystem();
             ConfigureUiAudioService();
             RefreshSaveSlots();
@@ -121,12 +125,20 @@ namespace DiviniumShardana.UI
 
             sharedSettingsController?.Tick();
 
-            bool keyboardBackPressed = Keyboard.current != null &&
+            bool pausePressed = inputReader != null &&
+                inputReader.isActiveAndEnabled
+                ? inputReader.PausePressedThisFrame
+                : (Keyboard.current != null &&
+                    Keyboard.current.escapeKey.wasPressedThisFrame) ||
+                  (Gamepad.current != null &&
+                    Gamepad.current.startButton.wasPressedThisFrame);
+            bool keyboardBackPressed = isPaused &&
+                Keyboard.current != null &&
                 Keyboard.current.escapeKey.wasPressedThisFrame;
             bool controllerBackPressed = isPaused &&
                 Gamepad.current != null &&
                 Gamepad.current.buttonEast.wasPressedThisFrame;
-            if (keyboardBackPressed || controllerBackPressed)
+            if (pausePressed || keyboardBackPressed || controllerBackPressed)
             {
                 if (InvestigationController.TryHandleBackInput())
                 {
@@ -1209,10 +1221,48 @@ namespace DiviniumShardana.UI
 
         private void SelectSelectable(Selectable selectable)
         {
-            if (selectable != null && EventSystem.current != null)
+            selectionRequestVersion++;
+            if (selectable == null)
             {
-                EventSystem.current.SetSelectedGameObject(selectable.gameObject);
+                return;
             }
+
+            if (CanSelect(selectable))
+            {
+                EventSystem.current.SetSelectedGameObject(
+                    selectable.gameObject);
+                return;
+            }
+
+            StartCoroutine(SelectWhenReady(
+                selectable,
+                selectionRequestVersion));
+        }
+
+        private IEnumerator SelectWhenReady(
+            Selectable selectable,
+            int requestVersion)
+        {
+            while (requestVersion == selectionRequestVersion &&
+                selectable != null)
+            {
+                if (CanSelect(selectable))
+                {
+                    EventSystem.current.SetSelectedGameObject(
+                        selectable.gameObject);
+                    yield break;
+                }
+
+                yield return null;
+            }
+        }
+
+        private static bool CanSelect(Selectable selectable)
+        {
+            return selectable != null &&
+                EventSystem.current != null &&
+                selectable.gameObject.activeInHierarchy &&
+                selectable.IsInteractable();
         }
 
         private Text GetButtonLabel(Button button)

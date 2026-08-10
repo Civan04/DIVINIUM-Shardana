@@ -27,6 +27,7 @@ namespace DiviniumShardana.UI
             scrollRect = configuredScrollRect;
             viewport = configuredViewport;
             content = configuredContent;
+            EnsureWheelRaycastSurface();
         }
 
         public void EnsureVisible(Selectable selectable)
@@ -153,6 +154,18 @@ namespace DiviniumShardana.UI
 
             viewport ??= scrollRect.viewport;
             content ??= scrollRect.content;
+            EnsureWheelRaycastSurface();
+        }
+
+        private void EnsureWheelRaycastSurface()
+        {
+            Graphic viewportGraphic = viewport != null
+                ? viewport.GetComponent<Graphic>()
+                : null;
+            if (viewportGraphic != null)
+            {
+                viewportGraphic.raycastTarget = true;
+            }
         }
     }
 }

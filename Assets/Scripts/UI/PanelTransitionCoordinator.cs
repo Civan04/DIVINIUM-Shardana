@@ -20,6 +20,11 @@ namespace DiviniumShardana.UI
         private readonly Func<bool> reduceMotion;
         private readonly Dictionary<CanvasGroup, TransitionState> transitions =
             new Dictionary<CanvasGroup, TransitionState>();
+        private readonly HashSet<CanvasGroup> pendingShows =
+            new HashSet<CanvasGroup>();
+
+        public bool IsTransitioning =>
+            transitions.Count > 0 || pendingShows.Count > 0;
 
         public PanelTransitionCoordinator(
             MonoBehaviour coroutineHost,
@@ -45,8 +50,6 @@ namespace DiviniumShardana.UI
                 return;
             }
 
-            StopTransition(group);
-
             float duration = Mathf.Max(0f, transitionDuration());
             bool animate = Application.isPlaying &&
                 coroutineHost != null &&
@@ -56,24 +59,81 @@ namespace DiviniumShardana.UI
                 duration > 0f;
             if (!animate)
             {
+                pendingShows.Remove(group);
+                StopTransition(group);
                 SetVisibleImmediate(group, visible);
+                StartPendingShowsIfReady();
                 return;
             }
 
-            if (visible && IsFullyVisible(group))
+            if (visible)
             {
+                if (IsFullyVisible(group))
+                {
+                    pendingShows.Remove(group);
+                    return;
+                }
+
+                if (transitions.TryGetValue(
+                    group,
+                    out TransitionState currentTransition))
+                {
+                    if (currentTransition.targetVisible)
+                    {
+                        return;
+                    }
+
+                    // Finish the current fade-out before showing the same panel
+                    // again. This keeps rapid back input sequential as well.
+                    pendingShows.Add(group);
+                    return;
+                }
+
+                if (HasActiveFadeOut())
+                {
+                    pendingShows.Add(group);
+                    if (group.gameObject.activeSelf)
+                    {
+                        SetVisibleImmediate(group, false);
+                    }
+                    return;
+                }
+
+                StartTransition(group, true, duration);
                 return;
             }
 
-            if (!visible &&
+            pendingShows.Remove(group);
+            if (transitions.TryGetValue(
+                group,
+                out TransitionState activeTransition))
+            {
+                if (!activeTransition.targetVisible)
+                {
+                    return;
+                }
+
+                StopTransition(group);
+            }
+
+            if (
                 (!group.gameObject.activeSelf ||
                 !group.gameObject.activeInHierarchy ||
                 group.alpha <= 0.001f))
             {
                 SetVisibleImmediate(group, false);
+                StartPendingShowsIfReady();
                 return;
             }
 
+            StartTransition(group, false, duration);
+        }
+
+        private void StartTransition(
+            CanvasGroup group,
+            bool visible,
+            float duration)
+        {
             if (visible)
             {
                 bool wasActive = group.gameObject.activeSelf;
@@ -84,7 +144,6 @@ namespace DiviniumShardana.UI
                 }
             }
 
-            // Panels never accept input while they overlap during a cross-fade.
             group.interactable = false;
             group.blocksRaycasts = false;
 
@@ -96,14 +155,31 @@ namespace DiviniumShardana.UI
 
         public void Dispose()
         {
-            if (transitions.Count == 0)
+            if (transitions.Count == 0 && pendingShows.Count == 0)
             {
                 return;
             }
 
             var activeTransitions = new List<KeyValuePair<CanvasGroup,
                 TransitionState>>(transitions);
+            var finalVisibility = new Dictionary<CanvasGroup, bool>();
+            for (int i = 0; i < activeTransitions.Count; i++)
+            {
+                CanvasGroup group = activeTransitions[i].Key;
+                finalVisibility[group] =
+                    activeTransitions[i].Value.targetVisible ||
+                    pendingShows.Contains(group);
+            }
+            foreach (CanvasGroup pendingGroup in pendingShows)
+            {
+                if (pendingGroup != null)
+                {
+                    finalVisibility[pendingGroup] = true;
+                }
+            }
+
             transitions.Clear();
+            pendingShows.Clear();
             for (int i = 0; i < activeTransitions.Count; i++)
             {
                 TransitionState state = activeTransitions[i].Value;
@@ -112,10 +188,14 @@ namespace DiviniumShardana.UI
                     coroutineHost.StopCoroutine(state.routine);
                 }
 
-                CanvasGroup group = activeTransitions[i].Key;
-                if (group != null)
+            }
+
+            foreach (KeyValuePair<CanvasGroup, bool> finalState in
+                finalVisibility)
+            {
+                if (finalState.Key != null)
                 {
-                    SetVisibleImmediate(group, state.targetVisible);
+                    SetVisibleImmediate(finalState.Key, finalState.Value);
                 }
             }
         }
@@ -171,16 +251,53 @@ namespace DiviniumShardana.UI
                 }
             }
 
-            if (group != null)
-            {
-                SetVisibleImmediate(group, state.targetVisible);
-            }
-
             if (group != null &&
                 transitions.TryGetValue(group, out TransitionState current) &&
                 ReferenceEquals(current, state))
             {
                 transitions.Remove(group);
+            }
+
+            if (group != null)
+            {
+                SetVisibleImmediate(group, state.targetVisible);
+            }
+
+            if (!state.targetVisible)
+            {
+                StartPendingShowsIfReady();
+            }
+        }
+
+        private bool HasActiveFadeOut()
+        {
+            foreach (TransitionState state in transitions.Values)
+            {
+                if (!state.targetVisible)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        private void StartPendingShowsIfReady()
+        {
+            if (pendingShows.Count == 0 || HasActiveFadeOut())
+            {
+                return;
+            }
+
+            var groupsToShow = new List<CanvasGroup>(pendingShows);
+            pendingShows.Clear();
+            for (int i = 0; i < groupsToShow.Count; i++)
+            {
+                CanvasGroup group = groupsToShow[i];
+                if (group != null)
+                {
+                    SetVisible(group, true);
+                }
             }
         }
 

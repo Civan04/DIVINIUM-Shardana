@@ -607,6 +607,18 @@ MonoBehaviour:
       text.
     m_Metadata:
       m_Items: []
+  - m_Id: 14731410363879424
+    m_Localized: Pause Menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14731410389045248
+    m_Localized: Changes the key used to open or close the pause menu.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14731410389045249
+    m_Localized: Changes the controller button used to open or close the pause menu.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

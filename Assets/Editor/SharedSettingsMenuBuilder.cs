@@ -13,7 +13,7 @@ namespace DiviniumShardana.Editor
     public static class SharedSettingsMenuBuilder
     {
         private const string MainMenuScenePath = "Assets/Scenes/MainMenu.unity";
-        private const string GameplayScenePath = "Assets/Scenes/Gameplay.unity";
+        private const string CheatRoomScenePath = "Assets/Scenes/CheatRoom.unity";
         private const string MainMenuPrefabPath = "Assets/Prefabs/UI/MainMenuView.prefab";
         private const string PauseMenuPrefabPath = "Assets/Prefabs/UI/PauseMenuView.prefab";
         private const string SharedSettingsPrefabPath = "Assets/Prefabs/UI/SettingsMenuView.prefab";
@@ -21,6 +21,8 @@ namespace DiviniumShardana.Editor
         private const float SettingsFrameHeight = 780f;
         private const float SettingsViewportHeight = 430f;
         private const float SettingsRowSpacing = 8f;
+        private const int SettingsRowHorizontalPadding = 18;
+        private const int SettingsRowVerticalPadding = 4;
         private const float SettingsScrollbarWidth = 18f;
         private const float SettingsScrollbarGap = 10f;
 
@@ -326,7 +328,7 @@ namespace DiviniumShardana.Editor
             EditorSceneManager.MarkSceneDirty(mainMenuScene);
             EditorSceneManager.SaveScene(mainMenuScene);
 
-            Scene gameplayScene = EditorSceneManager.OpenScene(GameplayScenePath, OpenSceneMode.Single);
+            Scene gameplayScene = EditorSceneManager.OpenScene(CheatRoomScenePath, OpenSceneMode.Single);
             PauseMenuView pauseSceneView = Object.FindFirstObjectByType<PauseMenuView>(FindObjectsInactive.Include);
             if (pauseSceneView == null || pauseSceneView.settingsGroup == null)
             {
@@ -350,8 +352,8 @@ namespace DiviniumShardana.Editor
             EditorSceneManager.OpenScene(MainMenuScenePath, OpenSceneMode.Single);
             ValidateSceneView(Object.FindFirstObjectByType<MainMenuView>(FindObjectsInactive.Include), "MainMenu");
 
-            EditorSceneManager.OpenScene(GameplayScenePath, OpenSceneMode.Single);
-            ValidateSceneView(Object.FindFirstObjectByType<PauseMenuView>(FindObjectsInactive.Include), "Gameplay");
+            EditorSceneManager.OpenScene(CheatRoomScenePath, OpenSceneMode.Single);
+            ValidateSceneView(Object.FindFirstObjectByType<PauseMenuView>(FindObjectsInactive.Include), "CheatRoom");
 
             ValidatePrefab<MainMenuView>(MainMenuPrefabPath);
             ValidatePrefab<PauseMenuView>(PauseMenuPrefabPath);
@@ -796,7 +798,7 @@ namespace DiviniumShardana.Editor
                 0f);
             Image viewportImage = viewportObject.GetComponent<Image>();
             viewportImage.color = Color.white;
-            viewportImage.raycastTarget = false;
+            viewportImage.raycastTarget = true;
             viewportObject.GetComponent<Mask>().showMaskGraphic = false;
 
             Scrollbar scrollbar = CreateScrollbar(scrollTransform);
@@ -894,6 +896,11 @@ namespace DiviniumShardana.Editor
             scrollRect.scrollSensitivity = 36f;
             scrollRect.viewport = viewport;
             scrollRect.content = content;
+            Graphic viewportGraphic = viewport.GetComponent<Graphic>();
+            if (viewportGraphic != null)
+            {
+                viewportGraphic.raycastTarget = true;
+            }
             if (scrollbar != null)
             {
                 scrollRect.verticalScrollbar = scrollbar;
@@ -953,6 +960,22 @@ namespace DiviniumShardana.Editor
                     row = child.gameObject.AddComponent<SettingsRowLayout>();
                 }
                 row.Configure(SettingsRowHeight);
+
+                HorizontalLayoutGroup horizontalLayout =
+                    child.GetComponent<HorizontalLayoutGroup>();
+                if (horizontalLayout == null)
+                {
+                    throw new MissingReferenceException(
+                        "Settings row has no horizontal layout: " +
+                        child.name);
+                }
+                horizontalLayout.padding = new RectOffset(
+                    SettingsRowHorizontalPadding,
+                    SettingsRowHorizontalPadding,
+                    SettingsRowVerticalPadding,
+                    SettingsRowVerticalPadding);
+                horizontalLayout.childAlignment =
+                    TextAnchor.MiddleCenter;
 
                 RectTransform rect = child as RectTransform;
                 if (rect != null)

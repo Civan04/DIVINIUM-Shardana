@@ -164,6 +164,7 @@ namespace DiviniumShardana.UI
         private bool hasEnteredMainMenu;
         private bool isSyncingUnityLocale;
         private bool localizationWarningLogged;
+        private int selectionRequestVersion;
 
         public UnityEvent NewGameRequested => newGameRequested;
         public UnityEvent LoadGameRequested => loadGameRequested;
@@ -341,6 +342,7 @@ namespace DiviniumShardana.UI
             AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.binding.move_down.label", "Move Down");
             AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.binding.move_left.label", "Move Left");
             AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.binding.move_right.label", "Move Right");
+            AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.binding.pause.label", "Pause Menu");
             AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.binding.game_menu.label", "Game Menu");
             AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.binding.attack.label", "Attack");
             AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.binding.interact.label", "Interact");
@@ -351,12 +353,14 @@ namespace DiviniumShardana.UI
             AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.binding.move_down.help", "Changes the key used to move backward.");
             AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.binding.move_left.help", "Changes the key used to move left.");
             AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.binding.move_right.help", "Changes the key used to move right.");
+            AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.binding.keyboard.pause.help", "Changes the key used to open or close the pause menu.");
             AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.binding.keyboard.game_menu.help", "Changes the key used to open the game menu.");
             AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.binding.keyboard.attack.help", "Changes the input used to attack.");
             AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.binding.keyboard.interact.help", "Changes the key used to interact.");
             AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.binding.keyboard.sprint.help", "Changes the key used to sprint.");
             AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.binding.keyboard.previous.help", "Changes the key used for the previous item or tab.");
             AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.binding.keyboard.next.help", "Changes the key used for the next item or tab.");
+            AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.binding.controller.pause.help", "Changes the controller button used to open or close the pause menu.");
             AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.binding.controller.game_menu.help", "Changes the controller button used to open the game menu.");
             AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.binding.controller.attack.help", "Changes the controller button used to attack.");
             AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.binding.controller.interact.help", "Changes the controller button used to interact.");
@@ -1823,12 +1827,48 @@ namespace DiviniumShardana.UI
 
         private void SelectSelectable(Selectable selectable)
         {
-            if (selectable == null || EventSystem.current == null)
+            selectionRequestVersion++;
+            if (selectable == null)
             {
                 return;
             }
 
-            EventSystem.current.SetSelectedGameObject(selectable.gameObject);
+            if (CanSelect(selectable))
+            {
+                EventSystem.current.SetSelectedGameObject(
+                    selectable.gameObject);
+                return;
+            }
+
+            StartCoroutine(SelectWhenReady(
+                selectable,
+                selectionRequestVersion));
+        }
+
+        private IEnumerator SelectWhenReady(
+            Selectable selectable,
+            int requestVersion)
+        {
+            while (requestVersion == selectionRequestVersion &&
+                selectable != null)
+            {
+                if (CanSelect(selectable))
+                {
+                    EventSystem.current.SetSelectedGameObject(
+                        selectable.gameObject);
+                    yield break;
+                }
+
+                yield return null;
+            }
+        }
+
+        private static bool CanSelect(Selectable selectable)
+        {
+            return selectable != null &&
+                EventSystem.current != null &&
+                selectable.gameObject.activeInHierarchy &&
+                selectable.IsInteractable();
         }
 
         private void SetText(Text text, string value)

@@ -17,8 +17,8 @@ namespace DiviniumShardana.Editor
 {
     public static class FastTravelPrototypeBuilder
     {
-        private const string GameplayScenePath =
-            "Assets/Scenes/Gameplay.unity";
+        private const string CheatRoomScenePath =
+            "Assets/Scenes/CheatRoom.unity";
         private const string GameMenuPrefabPath =
             "Assets/Prefabs/UI/GameMenuView.prefab";
         private const string MapAreaPath =
@@ -80,18 +80,20 @@ namespace DiviniumShardana.Editor
             ConfigureDestination(
                 area,
                 "central_hall",
-                new Vector3(0f, 0f, 1f),
+                CheatRoomSceneOrganizer.HubCenter,
                 0f);
             ConfigureDestination(
                 area,
                 "shard_console",
-                new Vector3(-4.2f, 0f, 6f),
-                270f);
+                CheatRoomSceneOrganizer.DialogueRoomCenter +
+                    new Vector3(0f, 0f, -1.5f),
+                0f);
             ConfigureDestination(
                 area,
                 "weather_terminal",
-                new Vector3(4.2f, 0f, 6f),
-                90f);
+                CheatRoomSceneOrganizer.DialogueRoomCenter +
+                    new Vector3(5f, 0f, -1.5f),
+                0f);
             EditorUtility.SetDirty(area);
         }
 
@@ -506,7 +508,7 @@ namespace DiviniumShardana.Editor
         private static void InstallInGameplay()
         {
             Scene scene = EditorSceneManager.OpenScene(
-                GameplayScenePath,
+                CheatRoomScenePath,
                 OpenSceneMode.Single);
             MapSystemController mapSystem =
                 Object.FindFirstObjectByType<MapSystemController>(

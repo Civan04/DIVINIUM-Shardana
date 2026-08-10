@@ -12,7 +12,7 @@ namespace DiviniumShardana.Editor
     public static class MenuVisualIdentityBuilder
     {
         private const string MainMenuScenePath = "Assets/Scenes/MainMenu.unity";
-        private const string GameplayScenePath = "Assets/Scenes/Gameplay.unity";
+        private const string CheatRoomScenePath = "Assets/Scenes/CheatRoom.unity";
         private const string MainMenuPrefabPath = "Assets/Prefabs/UI/MainMenuView.prefab";
         private const string PauseMenuPrefabPath = "Assets/Prefabs/UI/PauseMenuView.prefab";
         private const string SettingsPrefabPath = "Assets/Prefabs/UI/SettingsMenuView.prefab";
@@ -37,7 +37,7 @@ namespace DiviniumShardana.Editor
                 MainMenuScenePath,
                 view => StyleMainMenu(view, theme));
             ApplyScene<PauseMenuView>(
-                GameplayScenePath,
+                CheatRoomScenePath,
                 view => StylePauseMenu(view, theme));
 
             AssetDatabase.SaveAssets();
@@ -102,6 +102,7 @@ namespace DiviniumShardana.Editor
                 view.exitGameButton
             };
 
+            ApplySharedTheme(view, sharedSettings, theme);
             StyleAllButtons(view, sharedSettings, primaryButtons, theme);
             StyleMenuText(view.splashPromptText, theme, 20, 24);
             StyleSecondaryText(view.statusText, theme, 20, 24);
@@ -140,6 +141,7 @@ namespace DiviniumShardana.Editor
                 view.exitGameButton
             };
 
+            ApplySharedTheme(view, sharedSettings, theme);
             StyleAllButtons(view, sharedSettings, primaryButtons, theme);
             StyleTitle(view.titleText, theme);
             StyleSecondaryText(view.statusText, theme, 20, 24);
@@ -346,6 +348,15 @@ namespace DiviniumShardana.Editor
                 {
                     StyleTitle(text, theme);
                 }
+                else if (ContainsAny(
+                    text.name,
+                    "Logo",
+                    "Brand",
+                    "Header"))
+                {
+                    text.font = theme.MenuFont;
+                    text.color = theme.PrimaryText;
+                }
                 else if (parentButton != null)
                 {
                     text.font = theme.MenuFont;
@@ -368,6 +379,15 @@ namespace DiviniumShardana.Editor
                 SettingsPrefabPath);
             try
             {
+                SettingsMenuView view = root.GetComponentInChildren<
+                    SettingsMenuView>(true);
+                if (view == null)
+                {
+                    throw new MissingReferenceException(
+                        SettingsPrefabPath + " does not contain SettingsMenuView.");
+                }
+
+                ApplySharedTheme(view, null, theme);
                 Text[] texts = root.GetComponentsInChildren<Text>(true);
                 for (int i = 0; i < texts.Length; i++)
                 {
@@ -391,6 +411,14 @@ namespace DiviniumShardana.Editor
                         StringComparison.OrdinalIgnoreCase) >= 0)
                     {
                         text.color = theme.Bronze;
+                    }
+                    else if (ContainsAny(
+                        text.name,
+                        "Help",
+                        "Body",
+                        "Description"))
+                    {
+                        text.color = theme.InactiveText;
                     }
                     else
                     {
@@ -429,6 +457,312 @@ namespace DiviniumShardana.Editor
             {
                 PrefabUtility.UnloadPrefabContents(root);
             }
+        }
+
+        private static void ApplySharedTheme(
+            Component root,
+            SettingsMenuView excludedSettings,
+            DiviniumUiTheme theme)
+        {
+            EnsureThemeContext(root, theme);
+            StyleSurfaceImages(root, excludedSettings, theme);
+            StyleGraphicEffects(root, excludedSettings, theme);
+
+            Slider[] sliders = root.GetComponentsInChildren<Slider>(true);
+            for (int i = 0; i < sliders.Length; i++)
+            {
+                if (!IsInsideSharedSettings(sliders[i], excludedSettings))
+                {
+                    StyleSlider(sliders[i], theme);
+                }
+            }
+
+            Scrollbar[] scrollbars = root.GetComponentsInChildren<
+                Scrollbar>(true);
+            for (int i = 0; i < scrollbars.Length; i++)
+            {
+                if (!IsInsideSharedSettings(scrollbars[i], excludedSettings))
+                {
+                    StyleScrollbar(scrollbars[i], theme);
+                }
+            }
+        }
+
+        private static void EnsureThemeContext(
+            Component root,
+            DiviniumUiTheme theme)
+        {
+            DiviniumUiThemeContext context = root.GetComponent<
+                DiviniumUiThemeContext>();
+            if (context == null)
+            {
+                context = root.gameObject.AddComponent<
+                    DiviniumUiThemeContext>();
+            }
+            context.Configure(theme);
+            EditorUtility.SetDirty(context);
+        }
+
+        private static void StyleSurfaceImages(
+            Component root,
+            SettingsMenuView excludedSettings,
+            DiviniumUiTheme theme)
+        {
+            Image[] images = root.GetComponentsInChildren<Image>(true);
+            bool settingsRoot = root is SettingsMenuView;
+            for (int i = 0; i < images.Length; i++)
+            {
+                Image image = images[i];
+                if (image == null ||
+                    IsInsideSharedSettings(image, excludedSettings) ||
+                    IsContentArtwork(image))
+                {
+                    continue;
+                }
+
+                image.color = ResolveSurfaceColor(
+                    image,
+                    theme,
+                    settingsRoot);
+                EditorUtility.SetDirty(image);
+            }
+        }
+
+        private static Color ResolveSurfaceColor(
+            Image image,
+            DiviniumUiTheme theme,
+            bool settingsRoot)
+        {
+            Color source = image.color;
+            float alpha = source.a;
+            string name = image.name.ToLowerInvariant();
+
+            if (name.Contains("dimmer"))
+            {
+                return WithAlpha(theme.Abyss, alpha);
+            }
+            if (name.Contains("gold"))
+            {
+                return WithAlpha(theme.MutedGold, alpha);
+            }
+            if (name.Contains("accent"))
+            {
+                return WithAlpha(
+                    Near(source, theme.NaturalAccent, 0.015f) ||
+                    LooksTeal(source)
+                        ? theme.NaturalAccent
+                        : theme.Bronze,
+                    alpha);
+            }
+            if (ContainsAny(
+                name,
+                "rule",
+                "divider",
+                "separator",
+                "border"))
+            {
+                return WithAlpha(theme.Bronze, alpha);
+            }
+            if (name.Contains("frame"))
+            {
+                return WithAlpha(
+                    Color.Lerp(theme.Abyss, theme.Slate, 0.62f),
+                    alpha);
+            }
+            if (name.Contains("help panel"))
+            {
+                return WithAlpha(
+                    Color.Lerp(theme.Abyss, theme.Slate, 0.25f),
+                    alpha);
+            }
+            if (name == "background" &&
+                image.GetComponentInParent<Slider>() == null &&
+                image.GetComponentInParent<Scrollbar>() == null)
+            {
+                return WithAlpha(
+                    settingsRoot
+                        ? theme.Slate
+                        : Color.Lerp(theme.Abyss, theme.Slate, 0.25f),
+                    alpha);
+            }
+
+            return MapImageColor(source, theme);
+        }
+
+        private static Color MapImageColor(
+            Color source,
+            DiviniumUiTheme theme)
+        {
+            if (source.a <= 0f || IsThemeColor(source, theme))
+            {
+                return source;
+            }
+
+            float alpha = source.a;
+            if (LooksTeal(source))
+            {
+                return WithAlpha(theme.NaturalAccent, alpha);
+            }
+            if (LooksBronze(source))
+            {
+                return WithAlpha(theme.Bronze, alpha);
+            }
+            if (Near(
+                source,
+                new Color(0.914f, 0.867f, 0.761f),
+                0.08f))
+            {
+                return WithAlpha(theme.Parchment, alpha);
+            }
+            if (Near(
+                source,
+                new Color(0.68f, 0.67f, 0.63f),
+                0.12f))
+            {
+                return WithAlpha(theme.InactiveText, alpha);
+            }
+
+            float maximum = Mathf.Max(source.r, source.g, source.b);
+            if (maximum < 0.025f)
+            {
+                return WithAlpha(theme.Abyss, alpha);
+            }
+            if (maximum < 0.085f)
+            {
+                return WithAlpha(
+                    Color.Lerp(theme.Abyss, theme.Slate, 0.25f),
+                    alpha);
+            }
+            if (maximum < 0.17f && source.b >= source.r * 0.9f)
+            {
+                return WithAlpha(
+                    Color.Lerp(theme.Abyss, theme.Slate, 0.62f),
+                    alpha);
+            }
+            if (maximum < 0.32f && source.b > source.r)
+            {
+                return WithAlpha(theme.Slate, alpha);
+            }
+            return source;
+        }
+
+        private static void StyleGraphicEffects(
+            Component root,
+            SettingsMenuView excludedSettings,
+            DiviniumUiTheme theme)
+        {
+            Shadow[] effects = root.GetComponentsInChildren<Shadow>(true);
+            for (int i = 0; i < effects.Length; i++)
+            {
+                Shadow effect = effects[i];
+                if (effect == null ||
+                    IsInsideSharedSettings(effect, excludedSettings) ||
+                    effect.GetComponentInParent<MenuSelectionVisual>() != null)
+                {
+                    continue;
+                }
+
+                effect.effectColor = WithAlpha(
+                    effect is Outline ? theme.Bronze : theme.Abyss,
+                    effect.effectColor.a);
+                EditorUtility.SetDirty(effect);
+            }
+        }
+
+        private static bool IsContentArtwork(Image image)
+        {
+            if (image.sprite == null)
+            {
+                return false;
+            }
+
+            string role = BuildRole(image.transform);
+            return ContainsAny(
+                role,
+                "binding icon",
+                "glyph",
+                "icon",
+                "logo",
+                "portrait",
+                "character art",
+                "background",
+                "background art",
+                "game artwork");
+        }
+
+        private static bool IsThemeColor(
+            Color color,
+            DiviniumUiTheme theme)
+        {
+            return Near(color, theme.Abyss, 0.015f) ||
+                Near(color, theme.Slate, 0.015f) ||
+                Near(color, theme.Parchment, 0.015f) ||
+                Near(color, theme.PrimaryText, 0.015f) ||
+                Near(color, theme.InactiveText, 0.015f) ||
+                Near(color, theme.Bronze, 0.015f) ||
+                Near(color, theme.MutedGold, 0.015f) ||
+                Near(color, theme.NaturalAccent, 0.015f) ||
+                Near(color, theme.Leviathan, 0.015f) ||
+                Near(
+                    color,
+                    Color.Lerp(theme.Abyss, theme.Slate, 0.25f),
+                    0.015f) ||
+                Near(
+                    color,
+                    Color.Lerp(theme.Abyss, theme.Slate, 0.62f),
+                    0.015f);
+        }
+
+        private static string BuildRole(Transform target)
+        {
+            string role = string.Empty;
+            Transform current = target;
+            for (int i = 0; i < 4 && current != null; i++)
+            {
+                role += " " + current.name.ToLowerInvariant();
+                current = current.parent;
+            }
+            return role;
+        }
+
+        private static bool LooksTeal(Color color)
+        {
+            return color.r < 0.3f && color.g > 0.42f &&
+                color.b > 0.38f &&
+                Mathf.Abs(color.g - color.b) < 0.28f;
+        }
+
+        private static bool LooksBronze(Color color)
+        {
+            return color.r > 0.58f && color.g > 0.38f &&
+                color.g <= 0.72f && color.b < 0.38f &&
+                color.r > color.g;
+        }
+
+        private static bool Near(
+            Color first,
+            Color second,
+            float tolerance)
+        {
+            return Mathf.Abs(first.r - second.r) <= tolerance &&
+                Mathf.Abs(first.g - second.g) <= tolerance &&
+                Mathf.Abs(first.b - second.b) <= tolerance;
+        }
+
+        private static bool ContainsAny(
+            string value,
+            params string[] terms)
+        {
+            for (int i = 0; i < terms.Length; i++)
+            {
+                if (value.IndexOf(
+                    terms[i],
+                    StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    return true;
+                }
+            }
+            return false;
         }
 
         private static void StyleSlider(

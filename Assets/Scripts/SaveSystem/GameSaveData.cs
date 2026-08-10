@@ -7,7 +7,10 @@ namespace DiviniumShardana.SaveSystem
     [Serializable]
     public sealed class GameSaveData
     {
-        public const int CurrentSchemaVersion = 6;
+        public const int CurrentSchemaVersion = 7;
+        public const string CheatRoomSceneName = "CheatRoom";
+
+        private const string LegacyGameplaySceneName = "Gameplay";
 
         public int schemaVersion = CurrentSchemaVersion;
         public int slotIndex;
@@ -33,6 +36,8 @@ namespace DiviniumShardana.SaveSystem
         public void EnsureDefaults()
         {
             int loadedSchemaVersion = schemaVersion <= 0 ? 1 : schemaVersion;
+
+            sceneName = ResolveSceneName(sceneName);
 
             if (string.IsNullOrEmpty(saveId))
             {
@@ -113,6 +118,22 @@ namespace DiviniumShardana.SaveSystem
             party.EnsureDefaults();
             trackedQuestId ??= string.Empty;
             schemaVersion = CurrentSchemaVersion;
+        }
+
+        public static string ResolveSceneName(string value)
+        {
+            if (string.IsNullOrWhiteSpace(value))
+            {
+                return value;
+            }
+
+            string sceneName = value.Trim();
+            return string.Equals(
+                    sceneName,
+                    LegacyGameplaySceneName,
+                    StringComparison.OrdinalIgnoreCase)
+                ? CheatRoomSceneName
+                : sceneName;
         }
 
         private void MigrateLegacyPlayerToParty()
@@ -324,7 +345,8 @@ namespace DiviniumShardana.SaveSystem
         public void EnsureDefaults()
         {
             checkpointId ??= string.Empty;
-            sceneName ??= string.Empty;
+            sceneName = GameSaveData.ResolveSceneName(sceneName) ??
+                string.Empty;
             displayNameTable ??= string.Empty;
             displayNameKey ??= string.Empty;
             displayNameEnglish ??= string.Empty;

@@ -18,7 +18,7 @@ namespace DiviniumShardana.Editor
     {
         private const string RunningKey = "divinium.map_system_smoke.running";
         private const string ErrorKey = "divinium.map_system_smoke.error";
-        private const string GameplayScenePath = "Assets/Scenes/Gameplay.unity";
+        private const string CheatRoomScenePath = "Assets/Scenes/CheatRoom.unity";
 
         private static MapSystemController controller;
         private static MapDiscoverySaveComponent saveComponent;
@@ -49,7 +49,7 @@ namespace DiviniumShardana.Editor
         {
             SessionState.SetBool(RunningKey, true);
             SessionState.EraseString(ErrorKey);
-            EditorSceneManager.OpenScene(GameplayScenePath);
+            EditorSceneManager.OpenScene(CheatRoomScenePath);
             EditorApplication.EnterPlaymode();
         }
 

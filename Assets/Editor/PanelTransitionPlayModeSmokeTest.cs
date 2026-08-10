@@ -25,8 +25,8 @@ namespace DiviniumShardana.Editor
             "divinium.panel_transition_smoke.reduce_motion_value";
         private const string MainMenuScenePath =
             "Assets/Scenes/MainMenu.unity";
-        private const string GameplayScenePath =
-            "Assets/Scenes/Gameplay.unity";
+        private const string CheatRoomScenePath =
+            "Assets/Scenes/CheatRoom.unity";
         private const float TestDuration = 0.08f;
 
         static PanelTransitionPlayModeSmokeTest()
@@ -86,7 +86,7 @@ namespace DiviniumShardana.Editor
                 SessionState.SetInt(StageKey, 2);
                 PlayerPrefs.SetInt(GameSettingsKeys.ReduceMotion, 0);
                 PlayerPrefs.Save();
-                EditorSceneManager.OpenScene(GameplayScenePath);
+                EditorSceneManager.OpenScene(CheatRoomScenePath);
                 EditorApplication.delayCall +=
                     EditorApplication.EnterPlaymode;
                 return;
@@ -176,13 +176,27 @@ namespace DiviniumShardana.Editor
                 Require(showMainMenu != null,
                     "MainMenu splash transition entry point is missing.");
                 showMainMenu.Invoke(controller, null);
+                RequireFadeOutStarted(view.splashGroup, "Splash");
+                RequireWaitingForFadeIn(
+                    view.mainMenuGroup,
+                    "Main menu");
+            }
+            catch (Exception exception)
+            {
+                Fail(exception);
+                yield break;
+            }
+
+            yield return WaitForSequentialHandoff(
+                view.splashGroup,
+                view.mainMenuGroup);
+
+            try
+            {
+                RequireInactiveAndNormalized(view.splashGroup, "Splash");
                 RequireTransitionStarted(
                     view.mainMenuGroup,
-                    "Main menu fade-in");
-                Require(
-                    view.splashGroup.gameObject.activeSelf &&
-                    !view.splashGroup.blocksRaycasts,
-                    "Splash did not begin a non-interactive fade-out.");
+                    "Main menu fade-in after Splash");
             }
             catch (Exception exception)
             {
@@ -202,13 +216,31 @@ namespace DiviniumShardana.Editor
                 RequireInactiveAndNormalized(view.splashGroup, "Splash");
 
                 view.creditsButton.onClick.Invoke();
-                Require(
-                    view.mainMenuGroup.gameObject.activeSelf &&
-                    !view.mainMenuGroup.blocksRaycasts,
-                    "Outgoing main menu stopped fading before completion.");
+                RequireFadeOutStarted(
+                    view.mainMenuGroup,
+                    "Main menu");
+                RequireWaitingForFadeIn(
+                    view.creditsGroup,
+                    "Credits");
+            }
+            catch (Exception exception)
+            {
+                Fail(exception);
+                yield break;
+            }
+
+            yield return WaitForSequentialHandoff(
+                view.mainMenuGroup,
+                view.creditsGroup);
+
+            try
+            {
+                RequireInactiveAndNormalized(
+                    view.mainMenuGroup,
+                    "Main menu");
                 RequireTransitionStarted(
                     view.creditsGroup,
-                    "Credits fade-in");
+                    "Credits fade-in after Main menu");
             }
             catch (Exception exception)
             {
@@ -287,12 +319,12 @@ namespace DiviniumShardana.Editor
                 RequireVisible(view.mainGroup, "Pause main panel");
 
                 controller.ShowSettingsMenu();
-                RequireTransitionStarted(
+                RequireFadeOutStarted(
+                    view.mainGroup,
+                    "Pause main panel");
+                RequireWaitingForFadeIn(
                     settingsRoot,
-                    "Pause settings fade-in");
-                handleEscape.Invoke(controller, null);
-                Require(controller.IsPaused,
-                    "Esc during Settings fade resumed gameplay.");
+                    "Pause Settings");
             }
             catch (Exception exception)
             {
@@ -300,6 +332,53 @@ namespace DiviniumShardana.Editor
                 yield break;
             }
 
+            yield return WaitForSequentialHandoff(
+                view.mainGroup,
+                settingsRoot);
+
+            try
+            {
+                RequireInactiveAndNormalized(
+                    view.mainGroup,
+                    "Pause main panel");
+                RequireTransitionStarted(
+                    settingsRoot,
+                    "Pause Settings fade-in after main panel");
+            }
+            catch (Exception exception)
+            {
+                Fail(exception);
+                yield break;
+            }
+
+            yield return WaitForSettled(
+                settingsRoot,
+                true,
+                view.mainGroup,
+                false);
+
+            try
+            {
+                RequireVisible(settingsRoot, "Pause Settings");
+                handleEscape.Invoke(controller, null);
+                Require(controller.IsPaused,
+                    "Esc from Settings resumed gameplay.");
+                RequireFadeOutStarted(
+                    settingsRoot,
+                    "Pause Settings");
+                RequireWaitingForFadeIn(
+                    view.mainGroup,
+                    "Pause main panel");
+            }
+            catch (Exception exception)
+            {
+                Fail(exception);
+                yield break;
+            }
+
+            yield return WaitForSequentialHandoff(
+                settingsRoot,
+                view.mainGroup);
             yield return WaitForSettled(
                 view.mainGroup,
                 true,
@@ -316,12 +395,12 @@ namespace DiviniumShardana.Editor
                     "Pause Settings");
 
                 controller.RequestExitGame();
-                RequireTransitionStarted(
+                RequireFadeOutStarted(
+                    view.mainGroup,
+                    "Pause main panel");
+                RequireWaitingForFadeIn(
                     view.confirmationGroup,
-                    "Pause confirmation fade-in");
-                handleEscape.Invoke(controller, null);
-                Require(controller.IsPaused,
-                    "Esc during confirmation fade resumed gameplay.");
+                    "Pause confirmation");
             }
             catch (Exception exception)
             {
@@ -329,6 +408,39 @@ namespace DiviniumShardana.Editor
                 yield break;
             }
 
+            yield return WaitForSequentialHandoff(
+                view.mainGroup,
+                view.confirmationGroup);
+            yield return WaitForSettled(
+                view.confirmationGroup,
+                true,
+                view.mainGroup,
+                false);
+
+            try
+            {
+                RequireVisible(
+                    view.confirmationGroup,
+                    "Pause confirmation");
+                handleEscape.Invoke(controller, null);
+                Require(controller.IsPaused,
+                    "Esc from confirmation resumed gameplay.");
+                RequireFadeOutStarted(
+                    view.confirmationGroup,
+                    "Pause confirmation");
+                RequireWaitingForFadeIn(
+                    view.mainGroup,
+                    "Pause main panel");
+            }
+            catch (Exception exception)
+            {
+                Fail(exception);
+                yield break;
+            }
+
+            yield return WaitForSequentialHandoff(
+                view.confirmationGroup,
+                view.mainGroup);
             yield return WaitForSettled(
                 view.mainGroup,
                 true,
@@ -372,7 +484,120 @@ namespace DiviniumShardana.Editor
                 yield break;
             }
 
+            GameMenuController gameMenu = UnityEngine.Object
+                .FindFirstObjectByType<GameMenuController>(
+                    FindObjectsInactive.Include);
+            GameMenuView gameMenuView = UnityEngine.Object
+                .FindFirstObjectByType<GameMenuView>(
+                    FindObjectsInactive.Include);
+            try
+            {
+                Require(gameMenu != null && gameMenuView != null,
+                    "Game menu transition test could not find its controller " +
+                    "or view.");
+                SetTransitionField(
+                    gameMenu,
+                    "usePanelTransitions",
+                    true);
+                SetTransitionField(
+                    gameMenu,
+                    "panelTransitionDuration",
+                    TestDuration);
+                gameMenu.OpenGameMenu();
+            }
+            catch (Exception exception)
+            {
+                Fail(exception);
+                yield break;
+            }
+
+            yield return WaitForSettled(
+                gameMenuView.mapPanel,
+                true,
+                gameMenuView.missionsPanel,
+                false);
+
+            try
+            {
+                RequireVisible(gameMenuView.mapPanel, "Game menu Map panel");
+                gameMenu.ShowMissionsPanel();
+                RequireFadeOutStarted(
+                    gameMenuView.mapPanel,
+                    "Game menu Map panel");
+                RequireWaitingForFadeIn(
+                    gameMenuView.missionsPanel,
+                    "Game menu Missions panel");
+            }
+            catch (Exception exception)
+            {
+                Fail(exception);
+                yield break;
+            }
+
+            yield return WaitForSequentialHandoff(
+                gameMenuView.mapPanel,
+                gameMenuView.missionsPanel);
+
+            try
+            {
+                RequireInactiveAndNormalized(
+                    gameMenuView.mapPanel,
+                    "Game menu Map panel");
+                RequireTransitionStarted(
+                    gameMenuView.missionsPanel,
+                    "Game menu Missions fade-in after Map");
+            }
+            catch (Exception exception)
+            {
+                Fail(exception);
+                yield break;
+            }
+
+            yield return WaitForSettled(
+                gameMenuView.missionsPanel,
+                true,
+                gameMenuView.mapPanel,
+                false);
+
+            try
+            {
+                RequireVisible(
+                    gameMenuView.missionsPanel,
+                    "Game menu Missions panel");
+                gameMenu.CloseGameMenu();
+                Require(!gameMenu.IsOpen,
+                    "Game menu did not close after its transition test.");
+            }
+            catch (Exception exception)
+            {
+                Fail(exception);
+                yield break;
+            }
+
             EditorApplication.ExitPlaymode();
+        }
+
+        private static void RequireFadeOutStarted(
+            CanvasGroup group,
+            string label)
+        {
+            Require(group != null && group.gameObject.activeSelf,
+                label + " was disabled before its fade-out completed.");
+            Require(!group.interactable && !group.blocksRaycasts,
+                label + " accepted input during fade-out.");
+            Require(group.alpha > 0f,
+                label + " skipped its visible fade-out.");
+        }
+
+        private static void RequireWaitingForFadeIn(
+            CanvasGroup group,
+            string label)
+        {
+            Require(group != null && !group.gameObject.activeSelf,
+                label + " activated before the outgoing panel was disabled.");
+            Require(group.alpha > 0.999f &&
+                    !group.interactable && !group.blocksRaycasts,
+                label + " did not retain its normalized inactive state.");
         }
 
         private static void RequireTransitionStarted(
@@ -397,6 +622,20 @@ namespace DiviniumShardana.Editor
             while (Time.realtimeSinceStartup < deadline &&
                 (!HasSettled(visibleGroup, visibleTarget) ||
                 !HasSettled(hiddenGroup, hiddenTarget)))
+            {
+                yield return null;
+            }
+        }
+
+        private static IEnumerator WaitForSequentialHandoff(
+            CanvasGroup outgoing,
+            CanvasGroup incoming)
+        {
+            float deadline = Time.realtimeSinceStartup + 1f;
+            while (Time.realtimeSinceStartup < deadline &&
+                (outgoing.gameObject.activeSelf ||
+                !incoming.gameObject.activeSelf ||
+                incoming.alpha >= 0.999f))
             {
                 yield return null;
             }

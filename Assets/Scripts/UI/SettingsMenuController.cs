@@ -187,11 +187,11 @@ namespace DiviniumShardana.UI
             shadowQualityButton != null && shadowsButton != null && anisotropicButton != null && antialiasingButton != null &&
             resolutionButton != null && monitorButton != null && screenModeButton != null && vsyncButton != null && fpsButton != null &&
             brightnessButton != null &&
-            keyboardResetButton != null && keyboardCancelButton != null && HasBindingRows(keyboardBindingRows, 10) &&
+            keyboardResetButton != null && keyboardCancelButton != null && HasBindingRows(keyboardBindingRows, 11) &&
             controllerMoveButton != null && controllerVibrationButton != null &&
             controllerDeadzoneButton != null && controllerResetButton != null &&
             controllerCancelButton != null &&
-            HasBindingRows(controllerBindingRows, 6) && textScaleButton != null &&
+            HasBindingRows(controllerBindingRows, 7) && textScaleButton != null &&
             highContrastButton != null && reduceMotionButton != null && subtitlesButton != null &&
             cameraShakeButton != null && reduceFlashesButton != null &&
             subtitleSizeButton != null && subtitleBackgroundButton != null &&
@@ -513,6 +513,7 @@ namespace DiviniumShardana.UI
             new BindingDefinition("move_down", "Move", "down", "<Keyboard>/s"),
             new BindingDefinition("move_left", "Move", "left", "<Keyboard>/a"),
             new BindingDefinition("move_right", "Move", "right", "<Keyboard>/d"),
+            new BindingDefinition("pause", "Pause", null, "<Keyboard>/escape"),
             new BindingDefinition("game_menu", "OpenGameMenu", null, "<Keyboard>/tab"),
             new BindingDefinition("attack", "Attack", null, "<Mouse>/leftButton"),
             new BindingDefinition("interact", "Interact", null, "<Keyboard>/e"),
@@ -523,7 +524,8 @@ namespace DiviniumShardana.UI
 
         private static readonly BindingDefinition[] ControllerBindings =
         {
-            new BindingDefinition("game_menu", "OpenGameMenu", null, "<Gamepad>/start"),
+            new BindingDefinition("pause", "Pause", null, "<Gamepad>/start"),
+            new BindingDefinition("game_menu", "OpenGameMenu", null, "<Gamepad>/select"),
             new BindingDefinition("attack", "Attack", null, "<Gamepad>/buttonWest"),
             new BindingDefinition("interact", "Interact", null, "<Gamepad>/buttonNorth"),
             new BindingDefinition("sprint", "Sprint", null, "<Gamepad>/leftStickPress"),
@@ -897,10 +899,10 @@ namespace DiviniumShardana.UI
             CancelRebind();
             activePage = null;
             Show(view.root, true);
-            Show(view.hub, true);
             HidePages();
             Show(view.unsavedDialog, false);
             Show(view.displayConfirmDialog, false);
+            Show(view.hub, true);
             UpdateLanguageButtons();
             Select(view.audioCategoryButton);
         }
@@ -1833,7 +1835,43 @@ namespace DiviniumShardana.UI
                     definitions[i].id,
                     definitions[i].defaultPath);
             }
+            MigrateLegacyControllerMenuBinding(definitions, device, result);
             return result;
+        }
+
+        private static void MigrateLegacyControllerMenuBinding(
+            BindingDefinition[] definitions,
+            BindingDevice device,
+            string[] bindings)
+        {
+            if (device != BindingDevice.Controller ||
+                PlayerPrefs.HasKey(GameSettingsKeys.Binding(
+                    GameSettingsInputDevice.Controller,
+                    "pause")))
+            {
+                return;
+            }
+
+            string gameMenuKey = GameSettingsKeys.Binding(
+                GameSettingsInputDevice.Controller,
+                "game_menu");
+            if (!PlayerPrefs.HasKey(gameMenuKey))
+            {
+                return;
+            }
+
+            for (int i = 0; i < definitions.Length; i++)
+            {
+                if (definitions[i].id == "game_menu" &&
+                    string.Equals(
+                        bindings[i],
+                        "<Gamepad>/start",
+                        StringComparison.OrdinalIgnoreCase))
+                {
+                    bindings[i] = "<Gamepad>/select";
+                    return;
+                }
+            }
         }
 
         private static void SaveBindings(BindingDefinition[] definitions, BindingDevice device, string[] bindings)

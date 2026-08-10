@@ -19,8 +19,8 @@ namespace DiviniumShardana.Editor
             "divinium.narrative_integration_smoke.error";
         private const string ExitWhenFinishedKey =
             "divinium.narrative_integration_smoke.exit";
-        private const string GameplayScenePath =
-            "Assets/Scenes/Gameplay.unity";
+        private const string CheatRoomScenePath =
+            "Assets/Scenes/CheatRoom.unity";
         private const string NarrativeQuestId =
             "prototype_dialogue_trial";
         private const string NarrativeObjectiveId =
@@ -51,7 +51,7 @@ namespace DiviniumShardana.Editor
         {
             SessionState.SetBool(RunningKey, true);
             SessionState.EraseString(ErrorKey);
-            EditorSceneManager.OpenScene(GameplayScenePath);
+            EditorSceneManager.OpenScene(CheatRoomScenePath);
             EditorApplication.EnterPlaymode();
         }
 

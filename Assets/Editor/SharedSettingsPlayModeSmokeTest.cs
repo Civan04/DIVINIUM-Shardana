@@ -21,7 +21,7 @@ namespace DiviniumShardana.Editor
         private const string ErrorKey = "divinium.shared_settings_smoke.error";
         private const string LanguageKey = "divinium.shared_settings_smoke.language";
         private const string MainMenuScenePath = "Assets/Scenes/MainMenu.unity";
-        private const string GameplayScenePath = "Assets/Scenes/Gameplay.unity";
+        private const string CheatRoomScenePath = "Assets/Scenes/CheatRoom.unity";
         private const string AudioMixerPath = "Assets/Audio/MainAudioMixer.mixer";
         private const string UiThemePath = "Assets/Art/UI/DiviniumUiTheme.asset";
 
@@ -85,12 +85,12 @@ namespace DiviniumShardana.Editor
             if (stage == 1)
             {
                 SessionState.SetInt(StageKey, 2);
-                EditorSceneManager.OpenScene(GameplayScenePath);
+                EditorSceneManager.OpenScene(CheatRoomScenePath);
                 EditorApplication.delayCall += EditorApplication.EnterPlaymode;
                 return;
             }
 
-            Finish(0, "Shared settings Play Mode smoke test passed in MainMenu and Gameplay.");
+            Finish(0, "Shared settings Play Mode smoke test passed in MainMenu and CheatRoom.");
         }
 
         private static void TestMainMenu()
@@ -124,6 +124,7 @@ namespace DiviniumShardana.Editor
                 CaptureLayout(menu, "MainMenu", 1280, 720);
                 CaptureLayout(menu, "MainMenu", 1720, 720);
                 CaptureLayout(menu, "MainMenu", 800, 600);
+                CaptureMainMenuSecondaryPanels(menu);
             }
             menu.settingsButton.onClick.Invoke();
             TestSettingsFlow(menu.sharedSettingsView);
@@ -133,7 +134,7 @@ namespace DiviniumShardana.Editor
         {
             PauseMenuController controller = UnityEngine.Object.FindFirstObjectByType<PauseMenuController>(FindObjectsInactive.Include);
             PauseMenuView menu = UnityEngine.Object.FindFirstObjectByType<PauseMenuView>(FindObjectsInactive.Include);
-            Require(controller != null && menu != null && menu.sharedSettingsView != null, "Gameplay pause settings view is missing.");
+            Require(controller != null && menu != null && menu.sharedSettingsView != null, "CheatRoom pause settings view is missing.");
             RequireAndDisablePanelTransitions(controller);
             RequireUiAudioService();
             controller.OpenPauseMenu();
@@ -151,16 +152,55 @@ namespace DiviniumShardana.Editor
                 CaptureLayout(menu, "PauseMenu", 1280, 720);
                 CaptureLayout(menu, "PauseMenu", 1720, 720);
                 CaptureLayout(menu, "PauseMenu", 800, 600);
+                CapturePauseMenuSecondaryPanels(menu);
             }
             controller.ShowSettingsMenu();
             TestSettingsFlow(menu.sharedSettingsView);
             controller.ResumeGame();
         }
 
+        private static void CaptureMainMenuSecondaryPanels(
+            MainMenuView menu)
+        {
+            menu.loadGameButton.onClick.Invoke();
+            CaptureLayout(menu, "MainMenu_Load", 1280, 720);
+            CaptureLayout(menu, "MainMenu_Load", 800, 600);
+            menu.loadGameBackButton.onClick.Invoke();
+
+            menu.creditsButton.onClick.Invoke();
+            CaptureLayout(menu, "MainMenu_Credits", 1280, 720);
+            CaptureLayout(menu, "MainMenu_Credits", 800, 600);
+            menu.creditsBackButton.onClick.Invoke();
+
+            menu.exitGameButton.onClick.Invoke();
+            Require(IsVisible(menu.confirmationDialogGroup),
+                "MainMenu exit confirmation did not open.");
+            CaptureLayout(menu, "MainMenu_Confirmation", 1280, 720);
+            CaptureLayout(menu, "MainMenu_Confirmation", 800, 600);
+            menu.confirmationCancelButton.onClick.Invoke();
+        }
+
+        private static void CapturePauseMenuSecondaryPanels(
+            PauseMenuView menu)
+        {
+            menu.loadGameButton.onClick.Invoke();
+            CaptureLayout(menu, "PauseMenu_Load", 1280, 720);
+            CaptureLayout(menu, "PauseMenu_Load", 800, 600);
+            menu.loadGameBackButton.onClick.Invoke();
+
+            menu.returnToMainMenuButton.onClick.Invoke();
+            Require(IsVisible(menu.confirmationGroup),
+                "PauseMenu return confirmation did not open.");
+            CaptureLayout(menu, "PauseMenu_Confirmation", 1280, 720);
+            CaptureLayout(menu, "PauseMenu_Confirmation", 800, 600);
+            menu.confirmationCancelButton.onClick.Invoke();
+        }
+
         private static void TestSettingsFlow(SettingsMenuView settingsView)
         {
             RequireSettingsVisualIdentity(settingsView);
             RequireInputGlyphDisplays(settingsView);
+            RequireAlignedInputRows(settingsView);
             RequireNoLegacyUiVolumeRows(settingsView);
             RequireScrollableLayout(settingsView);
             SerializedProperty references = new SerializedObject(settingsView).FindProperty("references");
@@ -168,6 +208,7 @@ namespace DiviniumShardana.Editor
             CanvasGroup root = GetObject<CanvasGroup>(references, "root");
             CanvasGroup hub = GetObject<CanvasGroup>(references, "hub");
             Require(IsVisible(root) && IsVisible(hub), "Settings hub did not open.");
+            VerifyAllPageRowGeometryAndMouseWheel(references);
 
             GetObject<Button>(references, "audioCategoryButton").onClick.Invoke();
             Slider master = GetObject<Slider>(references, "masterVolumeSlider");
@@ -216,7 +257,7 @@ namespace DiviniumShardana.Editor
         {
             InputGlyphDisplay[] displays = settingsView
                 .GetComponentsInChildren<InputGlyphDisplay>(true);
-            Require(displays.Length == 17,
+            Require(displays.Length == 19,
                 "Shared settings must configure glyphs for every binding and controller movement row.");
             for (int i = 0; i < displays.Length; i++)
             {
@@ -228,6 +269,63 @@ namespace DiviniumShardana.Editor
                     displays[i].FallbackText.transform,
                     "An input glyph is not aligned with its binding value.");
             }
+        }
+
+        private static void RequireAlignedInputRows(
+            SettingsMenuView settingsView)
+        {
+            SerializedProperty references = new SerializedObject(settingsView)
+                .FindProperty("references");
+            RequireBindingRowLayout(
+                references.FindPropertyRelative("keyboardBindingRows"),
+                11,
+                4);
+            RequireBindingRowLayout(
+                references.FindPropertyRelative("controllerBindingRows"),
+                7,
+                0);
+        }
+
+        private static void RequireBindingRowLayout(
+            SerializedProperty rows,
+            int expectedCount,
+            int pauseIndex)
+        {
+            Require(rows != null && rows.arraySize == expectedCount,
+                "Binding settings contain an incomplete row list.");
+            for (int i = 0; i < rows.arraySize; i++)
+            {
+                SerializedProperty row = rows.GetArrayElementAtIndex(i);
+                Button button = row.FindPropertyRelative("rebindButton")
+                    .objectReferenceValue as Button;
+                Require(button != null,
+                    "Binding row " + i + " has no rebind button.");
+                Transform rowTransform = button.transform.parent;
+                HorizontalLayoutGroup layout = rowTransform != null
+                    ? rowTransform.GetComponent<HorizontalLayoutGroup>()
+                    : null;
+                Require(layout != null &&
+                    Mathf.Approximately(layout.spacing, 10f) &&
+                    layout.childControlWidth &&
+                    layout.childControlHeight &&
+                    !layout.childForceExpandWidth &&
+                    !layout.childForceExpandHeight,
+                    "Binding row columns are not normalized: " +
+                    (rowTransform != null ? rowTransform.name : i.ToString()));
+                Text[] texts = rowTransform.GetComponentsInChildren<Text>(true);
+                for (int textIndex = 0; textIndex < texts.Length; textIndex++)
+                {
+                    Require(texts[textIndex].fontSize == 24,
+                        "Binding row text size is inconsistent: " +
+                        rowTransform.name);
+                }
+            }
+
+            Button pauseButton = rows.GetArrayElementAtIndex(pauseIndex)
+                .FindPropertyRelative("rebindButton")
+                .objectReferenceValue as Button;
+            Require(pauseButton != null && pauseButton.name == "Rebind pause",
+                "Pause binding is missing or ordered incorrectly.");
         }
 
         private static void RequireScrollableLayout(SettingsMenuView settingsView)
@@ -254,6 +352,12 @@ namespace DiviniumShardana.Editor
                 Require(scrollRect.content == scrollView.Content &&
                     scrollRect.viewport == scrollView.Viewport,
                     "Settings ScrollRect references do not match its view.");
+                Graphic viewportGraphic = scrollView.Viewport
+                    .GetComponent<Graphic>();
+                Require(viewportGraphic != null &&
+                    viewportGraphic.raycastTarget,
+                    "A settings viewport cannot receive mouse-wheel input: " +
+                    scrollView.transform.parent.name);
 
                 SettingsRowLayout[] rows = scrollView.Content
                     .GetComponentsInChildren<SettingsRowLayout>(true);
@@ -271,11 +375,136 @@ namespace DiviniumShardana.Editor
                             SettingsRowLayout.DefaultHeight),
                         "Settings row has an inconsistent height: " +
                         rows[j].name);
+                    Require(Mathf.Approximately(
+                            rows[j].LayoutElement.flexibleWidth,
+                            1f),
+                        "Settings row does not fill the shared width: " +
+                        rows[j].name);
                 }
             }
 
-            Require(rowCount == 65,
-                "Expected 65 normalized settings rows, found " + rowCount + ".");
+            Require(rowCount == 67,
+                "Expected 67 normalized settings rows, found " + rowCount + ".");
+        }
+
+        private static void VerifyAllPageRowGeometryAndMouseWheel(
+            SerializedProperty references)
+        {
+            string[] categoryFields =
+            {
+                "audioCategoryButton",
+                "gameplayCategoryButton",
+                "graphicsCategoryButton",
+                "displayCategoryButton",
+                "keyboardCategoryButton",
+                "controllerCategoryButton",
+                "accessibilityCategoryButton"
+            };
+            string[] pageFields =
+            {
+                "audioPage",
+                "gameplayPage",
+                "graphicsPage",
+                "displayPage",
+                "keyboardPage",
+                "controllerPage",
+                "accessibilityPage"
+            };
+
+            int rowCount = 0;
+            int overflowingPages = 0;
+            for (int i = 0; i < pageFields.Length; i++)
+            {
+                GetObject<Button>(references, categoryFields[i])
+                    .onClick.Invoke();
+                SerializedProperty page = references
+                    .FindPropertyRelative(pageFields[i]);
+                CanvasGroup group = GetObject<CanvasGroup>(page, "group");
+                SettingsScrollView scrollView = group
+                    .GetComponentInChildren<SettingsScrollView>(true);
+                Require(scrollView != null,
+                    pageFields[i] + " has no settings scroll view.");
+
+                LayoutRebuilder.ForceRebuildLayoutImmediate(
+                    scrollView.Content);
+                Canvas.ForceUpdateCanvases();
+                SettingsRowLayout[] allRows = scrollView.Content
+                    .GetComponentsInChildren<SettingsRowLayout>(true);
+                var rows = new System.Collections.Generic.List<
+                    SettingsRowLayout>();
+                for (int rowIndex = 0; rowIndex < allRows.Length;
+                    rowIndex++)
+                {
+                    if (allRows[rowIndex].transform.parent ==
+                        scrollView.Content)
+                    {
+                        rows.Add(allRows[rowIndex]);
+                    }
+                }
+                Require(rows.Count > 0,
+                    pageFields[i] + " has no direct setting rows.");
+                rowCount += rows.Count;
+
+                RectTransform referenceRect =
+                    rows[0].transform as RectTransform;
+                for (int rowIndex = 0; rowIndex < rows.Count; rowIndex++)
+                {
+                    SettingsRowLayout row = rows[rowIndex];
+                    RectTransform rowRect = row.transform as RectTransform;
+                    Require(Mathf.Abs(rowRect.rect.width -
+                            referenceRect.rect.width) < 0.5f &&
+                        Mathf.Abs(rowRect.anchoredPosition.x -
+                            referenceRect.anchoredPosition.x) < 0.5f &&
+                        Mathf.Abs(rowRect.rect.height -
+                            SettingsRowLayout.DefaultHeight) < 0.5f,
+                        "Settings row rectangle is misaligned: " +
+                        row.name + " (" + rowRect.rect.width + "x" +
+                        rowRect.rect.height + ").");
+
+                    HorizontalLayoutGroup layout = row
+                        .GetComponent<HorizontalLayoutGroup>();
+                    Require(layout != null &&
+                        layout.padding.left == 18 &&
+                        layout.padding.right == 18 &&
+                        layout.padding.top == 4 &&
+                        layout.padding.bottom == 4 &&
+                        layout.childAlignment == TextAnchor.MiddleCenter,
+                        "Settings row padding is inconsistent: " +
+                        row.name);
+                }
+
+                scrollView.ResetToTop();
+                if (scrollView.Content.rect.height >
+                    scrollView.Viewport.rect.height + 0.5f)
+                {
+                    overflowingPages++;
+                    float initialY = scrollView.Content
+                        .anchoredPosition.y;
+                    var scrollEvent = new PointerEventData(
+                        EventSystem.current)
+                    {
+                        scrollDelta = Vector2.down
+                    };
+                    GameObject handler = ExecuteEvents.ExecuteHierarchy(
+                        scrollView.Viewport.gameObject,
+                        scrollEvent,
+                        ExecuteEvents.scrollHandler);
+                    Canvas.ForceUpdateCanvases();
+                    Require(handler == scrollView.ScrollRect.gameObject &&
+                        scrollView.Content.anchoredPosition.y >
+                        initialY + 0.1f,
+                        "Mouse wheel did not scroll overflowing page: " +
+                        pageFields[i]);
+                }
+
+                GetObject<Button>(page, "backButton").onClick.Invoke();
+            }
+
+            Require(rowCount == 67,
+                "Expected 67 aligned rows while opening every page, found " +
+                rowCount + ".");
+            Require(overflowingPages >= 4,
+                "Too few settings pages expose their overflowing rows.");
         }
 
         private static void VerifyAccessibilityAndDisplaySettings(
@@ -504,8 +733,8 @@ namespace DiviniumShardana.Editor
                 GetObject<CanvasGroup>(controllerPage, "group");
             InputGlyphDisplay[] displays = controllerGroup
                 .GetComponentsInChildren<InputGlyphDisplay>(true);
-            Require(displays.Length == 7,
-                "Controller settings must show movement and six binding glyphs.");
+            Require(displays.Length == 8,
+                "Controller settings must show movement and seven binding glyphs.");
 
             string[] preferenceButtons =
             {
@@ -655,6 +884,8 @@ namespace DiviniumShardana.Editor
             Require(theme != null && theme.MenuFont != null &&
                 theme.BodyFont != null,
                 "Shared DIVINIUM UI theme is missing its fonts.");
+            RequireThemeContext(context, menu, theme);
+            RequireMenuSurfaceTheme(context, menu, theme);
             Require(buttons != null && buttons.Length == 6,
                 context + " does not expose its six primary commands.");
 
@@ -720,6 +951,8 @@ namespace DiviniumShardana.Editor
             Require(theme != null && theme.MenuFont != null &&
                 theme.BodyFont != null,
                 "Shared settings visual theme is missing.");
+            RequireThemeContext("Settings", settingsView, theme);
+            RequireSettingsSurfaceTheme(settingsView, theme);
 
             Text[] texts = settingsView.GetComponentsInChildren<Text>(true);
             int menuTextCount = 0;
@@ -743,6 +976,239 @@ namespace DiviniumShardana.Editor
 
             Require(menuTextCount > 10 && bodyTextCount > 20,
                 "Settings typography does not contain both semantic font roles.");
+        }
+
+        private static void RequireThemeContext(
+            string context,
+            Component root,
+            DiviniumUiTheme theme)
+        {
+            DiviniumUiThemeContext themeContext = root.GetComponent<
+                DiviniumUiThemeContext>();
+            Require(
+                themeContext != null && themeContext.Theme == theme,
+                context + " does not use the shared DIVINIUM UI theme context.");
+        }
+
+        private static void RequireMenuSurfaceTheme(
+            string context,
+            Component root,
+            DiviniumUiTheme theme)
+        {
+            Color darkSurface = Color.Lerp(
+                theme.Abyss,
+                theme.Slate,
+                0.25f);
+            Color raisedSurface = Color.Lerp(
+                theme.Abyss,
+                theme.Slate,
+                0.62f);
+            SettingsMenuView nestedSettings = root.GetComponentInChildren<
+                SettingsMenuView>(true);
+            Image[] images = root.GetComponentsInChildren<Image>(true);
+            int frameCount = 0;
+            int dimmerCount = 0;
+            int accentCount = 0;
+            for (int i = 0; i < images.Length; i++)
+            {
+                Image image = images[i];
+                if (nestedSettings != null &&
+                    image.transform.IsChildOf(nestedSettings.transform))
+                {
+                    continue;
+                }
+
+                string name = image.name.ToLowerInvariant();
+                if (name.Contains("frame"))
+                {
+                    RequireColor(
+                        context,
+                        image,
+                        raisedSurface);
+                    frameCount++;
+                }
+                else if (name.Contains("dimmer"))
+                {
+                    RequireColor(context, image, theme.Abyss);
+                    dimmerCount++;
+                }
+                else if (name == "background" &&
+                    image.GetComponentInParent<Slider>() == null &&
+                    image.GetComponentInParent<Scrollbar>() == null)
+                {
+                    RequireColor(context, image, darkSurface);
+                }
+                else if (name.Contains("gold"))
+                {
+                    RequireColor(context, image, theme.MutedGold);
+                    accentCount++;
+                }
+                else if (name.Contains("accent") ||
+                    name.Contains("rule") ||
+                    name.Contains("divider") ||
+                    name.Contains("separator") ||
+                    name.Contains("border"))
+                {
+                    Require(
+                        ColorsClose(image.color, theme.Bronze, 0.015f) ||
+                        ColorsClose(
+                            image.color,
+                            theme.NaturalAccent,
+                            0.015f),
+                        context + " accent " + image.name +
+                        " is outside the shared theme: " + image.color + ".");
+                    accentCount++;
+                }
+            }
+
+            Require(frameCount >= 2,
+                context + " has too few themed panel frames.");
+            Require(dimmerCount >= 1,
+                context + " has no themed dialog dimmer.");
+            Require(accentCount >= 1,
+                context + " has no themed visual accent.");
+        }
+
+        private static void RequireSettingsSurfaceTheme(
+            SettingsMenuView root,
+            DiviniumUiTheme theme)
+        {
+            Color darkSurface = Color.Lerp(
+                theme.Abyss,
+                theme.Slate,
+                0.25f);
+            Color raisedSurface = Color.Lerp(
+                theme.Abyss,
+                theme.Slate,
+                0.62f);
+            string[] frames =
+            {
+                "Settings Hub Frame",
+                "Audio Frame",
+                "Game Frame",
+                "Graphics Frame",
+                "Display Frame",
+                "Keyboard Bindings Frame",
+                "Controller Bindings Frame",
+                "Accessibility Frame",
+                "Unsaved Dialog Frame",
+                "Display Confirmation Frame"
+            };
+            for (int i = 0; i < frames.Length; i++)
+            {
+                RequireSurfaceColor(
+                    root,
+                    frames[i],
+                    raisedSurface,
+                    false);
+            }
+
+            RequireSurfaceColor(
+                root,
+                "Background",
+                theme.Slate,
+                false);
+            RequireSurfaceColor(
+                root,
+                "Help Panel",
+                darkSurface,
+                false);
+            RequireSurfaceColor(
+                root,
+                "Unsaved Dimmer",
+                theme.Abyss,
+                false);
+            RequireSurfaceColor(
+                root,
+                "Display Confirmation Dimmer",
+                theme.Abyss,
+                false);
+
+            SettingsRowLayout[] rows = root.GetComponentsInChildren<
+                SettingsRowLayout>(true);
+            int themedRows = 0;
+            for (int i = 0; i < rows.Length; i++)
+            {
+                Image rowSurface = rows[i].GetComponent<Image>();
+                if (rowSurface == null)
+                {
+                    continue;
+                }
+                RequireColor("Settings", rowSurface, raisedSurface);
+                themedRows++;
+            }
+            Require(themedRows >= 30,
+                "Settings pages do not expose enough themed row surfaces.");
+        }
+
+        private static void RequireSurfaceColor(
+            Component root,
+            string objectName,
+            Color expected,
+            bool excludeNestedSettings)
+        {
+            Image image = FindSurfaceImage(
+                root,
+                objectName,
+                excludeNestedSettings);
+            Require(image != null,
+                root.name + " is missing themed surface " + objectName + ".");
+            RequireColor(root.name, image, expected);
+        }
+
+        private static void RequireColor(
+            string context,
+            Image image,
+            Color expected)
+        {
+            Require(
+                ColorsClose(image.color, expected, 0.015f),
+                context + " surface " + image.name +
+                " is outside the shared theme. Expected " + expected +
+                ", found " + image.color + ".");
+        }
+
+        private static Image FindSurfaceImage(
+            Component root,
+            string objectName,
+            bool excludeNestedSettings)
+        {
+            SettingsMenuView nestedSettings = excludeNestedSettings
+                ? root.GetComponentInChildren<SettingsMenuView>(true)
+                : null;
+            Transform[] transforms = root.GetComponentsInChildren<Transform>(
+                true);
+            for (int i = 0; i < transforms.Length; i++)
+            {
+                Transform candidate = transforms[i];
+                if (candidate.name != objectName ||
+                    nestedSettings != null &&
+                    candidate.IsChildOf(nestedSettings.transform))
+                {
+                    continue;
+                }
+
+                Image image = candidate.GetComponent<Image>();
+                if (image == null ||
+                    objectName == "Background" &&
+                    (image.GetComponentInParent<Slider>() != null ||
+                     image.GetComponentInParent<Scrollbar>() != null))
+                {
+                    continue;
+                }
+                return image;
+            }
+            return null;
+        }
+
+        private static bool ColorsClose(
+            Color first,
+            Color second,
+            float tolerance)
+        {
+            return Mathf.Abs(first.r - second.r) <= tolerance &&
+                Mathf.Abs(first.g - second.g) <= tolerance &&
+                Mathf.Abs(first.b - second.b) <= tolerance;
         }
 
         private static void RequireNoLegacyUiVolumeRows(SettingsMenuView settingsView)

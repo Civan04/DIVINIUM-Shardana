@@ -18,8 +18,8 @@ namespace DiviniumShardana.Editor
 {
     public static class CheckpointGameOverPrototypeBuilder
     {
-        private const string GameplayScenePath =
-            "Assets/Scenes/Gameplay.unity";
+        private const string CheatRoomScenePath =
+            "Assets/Scenes/CheatRoom.unity";
         private const string PrefabPath =
             "Assets/Prefabs/UI/GameOverView.prefab";
         private const string MaterialFolder =
@@ -384,7 +384,7 @@ namespace DiviniumShardana.Editor
             Material checkpointMaterial)
         {
             Scene scene = EditorSceneManager.OpenScene(
-                GameplayScenePath,
+                CheatRoomScenePath,
                 OpenSceneMode.Single);
             GameSaveSession saveSession =
                 Object.FindFirstObjectByType<GameSaveSession>(

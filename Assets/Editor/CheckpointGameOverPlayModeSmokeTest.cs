@@ -27,8 +27,8 @@ namespace DiviniumShardana.Editor
             "divinium.checkpoint_game_over_smoke.exit";
         private const string OriginalActiveSlotKey =
             "divinium.checkpoint_game_over_smoke.original_slot";
-        private const string GameplayScenePath =
-            "Assets/Scenes/Gameplay.unity";
+        private const string CheatRoomScenePath =
+            "Assets/Scenes/CheatRoom.unity";
 
         private static GameSaveSession sceneSession;
         private static GameSaveSession session;
@@ -61,7 +61,7 @@ namespace DiviniumShardana.Editor
             SessionState.SetInt(
                 OriginalActiveSlotKey,
                 originalActiveSlot);
-            EditorSceneManager.OpenScene(GameplayScenePath);
+            EditorSceneManager.OpenScene(CheatRoomScenePath);
             EditorApplication.EnterPlaymode();
         }
 
@@ -389,7 +389,7 @@ namespace DiviniumShardana.Editor
 
             GameSaveData save = GameSaveManager.CreateNewGame(
                 temporarySlot,
-                "Gameplay",
+                "CheatRoom",
                 "Checkpoint smoke test");
             save.checkpoint = checkpointData;
             save.player.position = checkpointData.position;
@@ -411,7 +411,7 @@ namespace DiviniumShardana.Editor
 
             GameSaveManager.CreateNewGame(
                 temporarySlot,
-                "Gameplay",
+                "CheatRoom",
                 "Checkpoint replacement test");
             Require(
                 !GameSaveManager.HasCheckpointSnapshot(temporarySlot),

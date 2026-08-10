@@ -28,8 +28,8 @@ namespace DiviniumShardana.Editor
         public const string PrototypeArrivalId =
             "prototype_story_route_return";
 
-        private const string GameplayScenePath =
-            "Assets/Scenes/Gameplay.unity";
+        private const string CheatRoomScenePath =
+            "Assets/Scenes/CheatRoom.unity";
         private const string StoryDataFolder =
             "Assets/GameData/Story";
         private const string SlideshowFolder =
@@ -397,7 +397,7 @@ namespace DiviniumShardana.Editor
             Material gateMaterial)
         {
             Scene scene = EditorSceneManager.OpenScene(
-                GameplayScenePath,
+                CheatRoomScenePath,
                 OpenSceneMode.Single);
             GameSaveSession saveSession = Find<GameSaveSession>();
             GameProgressSaveComponent progress =
@@ -672,7 +672,7 @@ namespace DiviniumShardana.Editor
                     "The passage has not remembered you yet.",
                     "Il passaggio non si ricorda ancora di te."),
                 routeCondition,
-                "Gameplay",
+                "CheatRoom",
                 PrototypeArrivalId,
                 true,
                 root.transform,

@@ -13,12 +13,13 @@ namespace DiviniumShardana.Editor.Tests
             "Assets/Resources/UI/InputGlyphCatalog.asset";
         private const string SettingsPrefabPath =
             "Assets/Prefabs/UI/SettingsMenuView.prefab";
-        private const string GameplayScenePath =
-            "Assets/Scenes/Gameplay.unity";
+        private const string CheatRoomScenePath =
+            "Assets/Scenes/CheatRoom.unity";
 
         [TestCase("<Keyboard>/e", "e")]
         [TestCase("<Keyboard>/leftShift", "shift")]
         [TestCase("<Keyboard>/tab", "tab")]
+        [TestCase("<Keyboard>/escape", "esc")]
         [TestCase("<Keyboard>/backslash", "slash")]
         [TestCase("<Mouse>/leftButton", "ml")]
         [TestCase("<Gamepad>/buttonSouth", "xa")]
@@ -26,6 +27,7 @@ namespace DiviniumShardana.Editor.Tests
         [TestCase("<Gamepad>/leftStickPress", "jlclick")]
         [TestCase("<Gamepad>/dpad/left", "dl")]
         [TestCase("<Gamepad>/start", "xmenu")]
+        [TestCase("<Gamepad>/select", "share")]
         public void ControlPathsMapToExpectedGlyphNames(
             string controlPath,
             string expectedGlyph)
@@ -49,6 +51,7 @@ namespace DiviniumShardana.Editor.Tests
                 "<Keyboard>/s",
                 "<Keyboard>/a",
                 "<Keyboard>/d",
+                "<Keyboard>/escape",
                 "<Keyboard>/tab",
                 "<Mouse>/leftButton",
                 "<Keyboard>/e",
@@ -58,6 +61,7 @@ namespace DiviniumShardana.Editor.Tests
                 "<Gamepad>/leftStick",
                 "<Gamepad>/dpad",
                 "<Gamepad>/start",
+                "<Gamepad>/select",
                 "<Gamepad>/buttonWest",
                 "<Gamepad>/buttonNorth",
                 "<Gamepad>/leftStickPress",
@@ -86,7 +90,7 @@ namespace DiviniumShardana.Editor.Tests
 
             InputGlyphDisplay[] displays =
                 prefab.GetComponentsInChildren<InputGlyphDisplay>(true);
-            Assert.That(displays.Length, Is.EqualTo(17));
+            Assert.That(displays.Length, Is.EqualTo(19));
             for (int i = 0; i < displays.Length; i++)
             {
                 Assert.That(displays[i].Catalog, Is.Not.Null);
@@ -101,7 +105,7 @@ namespace DiviniumShardana.Editor.Tests
         [Test]
         public void GameplayPromptSupportsKeyboardControllerAndFallback()
         {
-            EditorSceneManager.OpenScene(GameplayScenePath);
+            EditorSceneManager.OpenScene(CheatRoomScenePath);
             InteractionPromptView view = UnityEngine.Object
                 .FindFirstObjectByType<InteractionPromptView>(
                     FindObjectsInactive.Include);

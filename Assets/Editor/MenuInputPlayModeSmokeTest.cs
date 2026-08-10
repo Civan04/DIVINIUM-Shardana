@@ -6,6 +6,8 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.UI;
 
 namespace DiviniumShardana.Editor
@@ -21,8 +23,9 @@ namespace DiviniumShardana.Editor
             "divinium.menu_input_smoke.error";
         private const string MainMenuScenePath =
             "Assets/Scenes/MainMenu.unity";
-        private const string GameplayScenePath =
-            "Assets/Scenes/Gameplay.unity";
+        private const string CheatRoomScenePath =
+            "Assets/Scenes/CheatRoom.unity";
+        private static Gamepad testGamepad;
 
         static MenuInputPlayModeSmokeTest()
         {
@@ -71,7 +74,7 @@ namespace DiviniumShardana.Editor
             if (string.IsNullOrEmpty(error) && stage == 1)
             {
                 SessionState.SetInt(StageKey, 2);
-                EditorSceneManager.OpenScene(GameplayScenePath);
+                EditorSceneManager.OpenScene(CheatRoomScenePath);
                 EditorApplication.delayCall +=
                     EditorApplication.EnterPlaymode;
                 return;
@@ -114,9 +117,18 @@ namespace DiviniumShardana.Editor
                 Require(pauseController != null && pauseView != null,
                     "Pause Menu input test could not find its controller " +
                     "or view.");
+                GameMenuController gameMenuController = UnityEngine.Object
+                    .FindFirstObjectByType<GameMenuController>(
+                        FindObjectsInactive.Include);
+                Require(gameMenuController != null,
+                    "Game Menu input test could not find its controller.");
                 DisablePanelTransitions(pauseController);
+                DisablePanelTransitions(gameMenuController);
                 pauseController.StartCoroutine(
-                    RunPauseMenuTest(pauseController, pauseView));
+                    RunPauseMenuTest(
+                        pauseController,
+                        pauseView,
+                        gameMenuController));
             }
             catch (Exception exception)
             {
@@ -307,7 +319,8 @@ namespace DiviniumShardana.Editor
 
         private static IEnumerator RunPauseMenuTest(
             PauseMenuController controller,
-            PauseMenuView view)
+            PauseMenuView view,
+            GameMenuController gameMenuController)
         {
             yield return null;
 
@@ -322,13 +335,39 @@ namespace DiviniumShardana.Editor
                 yield break;
             }
 
-            InvokePrivate(controller, "HandleEscapePressed");
-            yield return null;
+            testGamepad = InputSystem.AddDevice<Gamepad>();
+            yield return Press(GamepadButton.Select);
+
+            try
+            {
+                Require(gameMenuController.IsOpen && !controller.IsPaused,
+                    "Gamepad Select/View did not open the Game Menu.");
+            }
+            catch (Exception exception)
+            {
+                Fail(exception);
+                yield break;
+            }
+
+            yield return Press(GamepadButton.Select);
+
+            try
+            {
+                Require(!gameMenuController.IsOpen && !controller.IsPaused,
+                    "Gamepad Select/View did not close the Game Menu.");
+            }
+            catch (Exception exception)
+            {
+                Fail(exception);
+                yield break;
+            }
+
+            yield return Press(GamepadButton.Start);
 
             try
             {
                 Require(controller.IsPaused && IsVisible(view.mainGroup),
-                    "Escape did not open the Pause Menu.");
+                    "Gamepad Start/Menu did not open the Pause Menu.");
                 RequireSelected(view.resumeButton,
                     "Pause Menu did not focus Resume.");
             }
@@ -440,7 +479,20 @@ namespace DiviniumShardana.Editor
                 yield break;
             }
 
+            CleanupTestGamepad();
             CompleteStage();
+        }
+
+        private static IEnumerator Press(GamepadButton button)
+        {
+            Require(testGamepad != null && testGamepad.added,
+                "Cannot simulate input without the test gamepad.");
+            InputSystem.QueueStateEvent(
+                testGamepad,
+                new GamepadState().WithButton(button));
+            yield return null;
+            InputSystem.QueueStateEvent(testGamepad, new GamepadState());
+            yield return null;
         }
 
         private static IEnumerator Move(MoveDirection direction)
@@ -584,6 +636,7 @@ namespace DiviniumShardana.Editor
 
         private static void Fail(Exception exception)
         {
+            CleanupTestGamepad();
             SessionState.SetString(
                 ErrorKey,
                 exception.GetBaseException().Message);
@@ -600,6 +653,7 @@ namespace DiviniumShardana.Editor
 
         private static void Finish(int exitCode, string message)
         {
+            CleanupTestGamepad();
             SessionState.SetBool(RunningKey, false);
             SessionState.EraseInt(StageKey);
             SessionState.EraseString(ErrorKey);
@@ -608,6 +662,15 @@ namespace DiviniumShardana.Editor
             {
                 EditorApplication.Exit(exitCode);
             }
+        }
+
+        private static void CleanupTestGamepad()
+        {
+            if (testGamepad != null && testGamepad.added)
+            {
+                InputSystem.RemoveDevice(testGamepad);
+            }
+            testGamepad = null;
         }
     }
 }

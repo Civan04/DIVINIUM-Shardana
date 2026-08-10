@@ -17,8 +17,8 @@ namespace DiviniumShardana.Editor
             "divinium.fast_travel_smoke.running";
         private const string ErrorKey =
             "divinium.fast_travel_smoke.error";
-        private const string GameplayScenePath =
-            "Assets/Scenes/Gameplay.unity";
+        private const string CheatRoomScenePath =
+            "Assets/Scenes/CheatRoom.unity";
 
         private static FastTravelService service;
         private static GameProgressSaveComponent progress;
@@ -43,7 +43,7 @@ namespace DiviniumShardana.Editor
         {
             SessionState.SetBool(RunningKey, true);
             SessionState.EraseString(ErrorKey);
-            EditorSceneManager.OpenScene(GameplayScenePath);
+            EditorSceneManager.OpenScene(CheatRoomScenePath);
             EditorApplication.EnterPlaymode();
         }
 

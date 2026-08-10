@@ -47,8 +47,8 @@ namespace DiviniumShardana.Editor
         public const string VeinsSceneName = "Chapter01_Veins";
         public const string SaDomuSceneName = "Chapter01_SaDomu";
 
-        private const string BaseScenePath =
-            "Assets/Scenes/Gameplay.unity";
+        private const string CheatRoomTemplateScenePath =
+            "Assets/Scenes/CheatRoom.unity";
         private const string MainMenuScenePath =
             "Assets/Scenes/MainMenu.unity";
         private const string SceneFolder =
@@ -1913,7 +1913,9 @@ namespace DiviniumShardana.Editor
         {
             if (AssetDatabase.LoadAssetAtPath<SceneAsset>(scenePath) == null)
             {
-                if (!AssetDatabase.CopyAsset(BaseScenePath, scenePath))
+                if (!AssetDatabase.CopyAsset(
+                        CheatRoomTemplateScenePath,
+                        scenePath))
                 {
                     throw new InvalidOperationException(
                         "Could not create chapter scene at " + scenePath);

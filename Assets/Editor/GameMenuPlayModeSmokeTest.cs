@@ -18,7 +18,7 @@ namespace DiviniumShardana.Editor
     {
         private const string RunningKey = "divinium.game_menu_smoke.running";
         private const string ErrorKey = "divinium.game_menu_smoke.error";
-        private const string GameplayScenePath = "Assets/Scenes/Gameplay.unity";
+        private const string CheatRoomScenePath = "Assets/Scenes/CheatRoom.unity";
 
         private static GameMenuController controller;
         private static GameMenuView view;
@@ -39,7 +39,7 @@ namespace DiviniumShardana.Editor
         {
             SessionState.SetBool(RunningKey, true);
             SessionState.EraseString(ErrorKey);
-            EditorSceneManager.OpenScene(GameplayScenePath);
+            EditorSceneManager.OpenScene(CheatRoomScenePath);
             EditorApplication.EnterPlaymode();
         }
 
@@ -281,7 +281,7 @@ namespace DiviniumShardana.Editor
             Require(openMenuAction != null, "Player/OpenGameMenu input action is missing.");
 
             bool hasKeyboardTab = false;
-            bool hasGamepadStart = false;
+            bool hasGamepadSelect = false;
             for (int i = 0; i < openMenuAction.bindings.Count; i++)
             {
                 string path = openMenuAction.bindings[i].path;
@@ -289,13 +289,15 @@ namespace DiviniumShardana.Editor
                     path,
                     "<Keyboard>/tab",
                     StringComparison.OrdinalIgnoreCase);
-                hasGamepadStart |= string.Equals(
+                hasGamepadSelect |= string.Equals(
                     path,
-                    "<Gamepad>/start",
+                    "<Gamepad>/select",
                     StringComparison.OrdinalIgnoreCase);
             }
             Require(hasKeyboardTab, "OpenGameMenu is not bound to keyboard Tab.");
-            Require(hasGamepadStart, "OpenGameMenu is not bound to gamepad Start.");
+            Require(
+                hasGamepadSelect,
+                "OpenGameMenu is not bound to gamepad Select/View.");
         }
 
         private static void CaptureMenu(string fileName, int width, int height)

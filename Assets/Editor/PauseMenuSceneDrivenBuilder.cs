@@ -8,7 +8,7 @@ namespace DiviniumShardana.Editor
 {
     public static class PauseMenuSceneDrivenBuilder
     {
-        private const string GameplayScenePath = "Assets/Scenes/Gameplay.unity";
+        private const string CheatRoomScenePath = "Assets/Scenes/CheatRoom.unity";
 
         [MenuItem("DIVINIUM/Pause Menu/Validate Gameplay Pause Menu")]
         public static void RebuildCurrentScenePauseMenu()
@@ -37,7 +37,7 @@ namespace DiviniumShardana.Editor
 
         public static void RebuildGameplayPauseMenu()
         {
-            EditorSceneManager.OpenScene(GameplayScenePath, OpenSceneMode.Single);
+            EditorSceneManager.OpenScene(CheatRoomScenePath, OpenSceneMode.Single);
             RebuildCurrentScenePauseMenu();
             EditorSceneManager.SaveOpenScenes();
         }

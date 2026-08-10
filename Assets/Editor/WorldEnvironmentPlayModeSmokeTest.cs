@@ -18,7 +18,7 @@ namespace DiviniumShardana.Editor
         private const string ErrorKey = "divinium.world_environment_smoke.error";
         private const string OriginalActiveSlotKey =
             "divinium.world_environment_smoke.original_active_slot";
-        private const string GameplayScenePath = "Assets/Scenes/Gameplay.unity";
+        private const string CheatRoomScenePath = "Assets/Scenes/CheatRoom.unity";
         private const string DayScreenshotPath = "/tmp/WorldEnvironment_AfternoonClear.png";
         private const string StormScreenshotPath = "/tmp/WorldEnvironment_NightStorm.png";
 
@@ -55,7 +55,7 @@ namespace DiviniumShardana.Editor
                 OriginalActiveSlotKey,
                 GameSaveManager.ActiveSlotIndex);
             GameSaveManager.ActiveSlotIndex = -1;
-            EditorSceneManager.OpenScene(GameplayScenePath);
+            EditorSceneManager.OpenScene(CheatRoomScenePath);
             EditorApplication.EnterPlaymode();
         }
 

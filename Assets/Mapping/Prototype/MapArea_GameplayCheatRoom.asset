@@ -16,20 +16,20 @@ MonoBehaviour:
   displayName:
     tableName: UI_GameMenu
     entryKey: area.gameplay_cheat_room.name
-    englishFallback: Prototype Cheat Room
-    italianFallback: Stanza prototipo
+    englishFallback: Cheat Room
+    italianFallback: Cheat Room
   description:
     tableName: UI_GameMenu
     entryKey: area.gameplay_cheat_room.description
-    englishFallback: A controlled space used to test exploration, dialogue, cameras
-      and world systems.
-    italianFallback: Uno spazio controllato usato per provare esplorazione, dialoghi,
-      telecamere e sistemi del mondo.
+    englishFallback: A modular development facility with dedicated rooms for every
+      prototype system.
+    italianFallback: Una struttura modulare di sviluppo con stanze dedicate a ogni
+      sistema prototipo.
   worldBounds:
-    m_Center: {x: 0, y: 3, z: 4}
-    m_Extent: {x: 15, y: 5, z: 13}
-  minimapOrthographicSize: 7
-  mapCameraHeight: 34
+    m_Center: {x: 0, y: 3, z: 0}
+    m_Extent: {x: 38, y: 4, z: 38}
+  minimapOrthographicSize: 8
+  mapCameraHeight: 48
   revealRadius: 5.25
   fogResolution: 128
   cameraBackground: {r: 0.018, g: 0.024, b: 0.032, a: 1}
@@ -45,7 +45,7 @@ MonoBehaviour:
       entryKey: marker.central_hall.description
       englishFallback: The main crossing point of the prototype room.
       italianFallback: Il punto di passaggio principale della stanza prototipo.
-    worldPosition: {x: 0, y: 0.1, z: 1}
+    worldPosition: {x: 0, y: 0.1, z: 0}
     category: 0
     icon: {fileID: 0}
     color: {r: 0.78039217, g: 0.6313726, b: 0.35686275, a: 1}
@@ -54,7 +54,7 @@ MonoBehaviour:
     showOnFullMap: 1
     fastTravelPoint: 1
     useCustomFastTravelArrival: 1
-    fastTravelArrivalPosition: {x: 0, y: 0, z: 1}
+    fastTravelArrivalPosition: {x: 0, y: 0, z: 0}
     fastTravelArrivalYaw: 0
   - markerId: shard_console
     displayName:
@@ -67,7 +67,7 @@ MonoBehaviour:
       entryKey: marker.shard_console.description
       englishFallback: A dialogue station used to test conversations and choices.
       italianFallback: Una postazione usata per provare conversazioni e scelte.
-    worldPosition: {x: -6, y: 0.7, z: 6}
+    worldPosition: {x: 0, y: 0.7, z: 28}
     category: 1
     icon: {fileID: 0}
     color: {r: 0.12, g: 0.58, b: 0.58, a: 1}
@@ -76,8 +76,8 @@ MonoBehaviour:
     showOnFullMap: 1
     fastTravelPoint: 1
     useCustomFastTravelArrival: 1
-    fastTravelArrivalPosition: {x: -4.2, y: 0, z: 6}
-    fastTravelArrivalYaw: 270
+    fastTravelArrivalPosition: {x: 0, y: 0, z: 24.5}
+    fastTravelArrivalYaw: 0
   - markerId: weather_terminal
     displayName:
       tableName: UI_GameMenu
@@ -90,7 +90,7 @@ MonoBehaviour:
       englishFallback: Controls the current day phase and the weather test profiles.
       italianFallback: Controlla la fase del giorno e i profili meteorologici di
         prova.
-    worldPosition: {x: 6, y: 0.7, z: 6}
+    worldPosition: {x: 5, y: 0.7, z: 27.5}
     category: 1
     icon: {fileID: 0}
     color: {r: 0.12, g: 0.58, b: 0.58, a: 1}
@@ -99,8 +99,8 @@ MonoBehaviour:
     showOnFullMap: 1
     fastTravelPoint: 1
     useCustomFastTravelArrival: 1
-    fastTravelArrivalPosition: {x: 4.2, y: 0, z: 6}
-    fastTravelArrivalYaw: 90
+    fastTravelArrivalPosition: {x: 5, y: 0, z: 24.5}
+    fastTravelArrivalYaw: 0
   - markerId: memory_stone
     displayName:
       tableName: UI_GameMenu
@@ -112,7 +112,7 @@ MonoBehaviour:
       entryKey: marker.memory_stone.description
       englishFallback: A weathered inscription found along the prototype route.
       italianFallback: Un'iscrizione consunta trovata lungo il percorso prototipo.
-    worldPosition: {x: -9, y: 0.8, z: -5}
+    worldPosition: {x: 22, y: 0.8, z: 23}
     category: 0
     icon: {fileID: 0}
     color: {r: 0.06, g: 0.68, b: 0.68, a: 1}
@@ -134,7 +134,7 @@ MonoBehaviour:
       entryKey: marker.route_rest_site.description
       englishFallback: A safe place where the active Party can recover.
       italianFallback: Un luogo sicuro dove il Party attivo puo recuperare.
-    worldPosition: {x: -9, y: 0.4, z: 2}
+    worldPosition: {x: 19.5, y: 0.4, z: -26}
     category: 1
     icon: {fileID: 0}
     color: {r: 0.82, g: 0.5, b: 0.12, a: 1}
@@ -156,7 +156,7 @@ MonoBehaviour:
       entryKey: marker.route_shortcut.description
       englishFallback: A gate that permanently opens a shorter passage.
       italianFallback: Un cancello che apre permanentemente un passaggio piu breve.
-    worldPosition: {x: 9, y: 1, z: -1}
+    worldPosition: {x: 30, y: 1, z: 29}
     category: 0
     icon: {fileID: 0}
     color: {r: 0.78, g: 0.63, b: 0.36, a: 1}

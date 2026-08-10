@@ -27,8 +27,8 @@ namespace DiviniumShardana.Editor
             "divinium.story_flow_smoke.error";
         private const string ExitWhenFinishedKey =
             "divinium.story_flow_smoke.exit";
-        private const string GameplayScenePath =
-            "Assets/Scenes/Gameplay.unity";
+        private const string CheatRoomScenePath =
+            "Assets/Scenes/CheatRoom.unity";
         private const string ScreenshotPath =
             "/tmp/divinium_story_slideshow.png";
 
@@ -73,7 +73,7 @@ namespace DiviniumShardana.Editor
         {
             SessionState.SetBool(RunningKey, true);
             SessionState.EraseString(ErrorKey);
-            EditorSceneManager.OpenScene(GameplayScenePath);
+            EditorSceneManager.OpenScene(CheatRoomScenePath);
             EditorApplication.EnterPlaymode();
         }
 
@@ -328,7 +328,7 @@ namespace DiviniumShardana.Editor
             Require(
                 arrivalPoint.ArrivalId ==
                     StoryFlowPrototypeBuilder.PrototypeArrivalId &&
-                sceneExit.DestinationSceneName == "Gameplay" &&
+                sceneExit.DestinationSceneName == "CheatRoom" &&
                 sceneExit.DestinationArrivalId ==
                     StoryFlowPrototypeBuilder.PrototypeArrivalId,
                 "The scene exit and arrival are configured incorrectly.");
@@ -369,12 +369,12 @@ namespace DiviniumShardana.Editor
             GameSaveData transitionSnapshot =
                 StorySceneTransitionService
                     .PrepareTransitionSnapshot(
-                        "Gameplay",
+                        "CheatRoom",
                         StoryFlowPrototypeBuilder.PrototypeArrivalId,
                         saveSession);
             Require(
                 transitionSnapshot != null &&
-                transitionSnapshot.sceneName == "Gameplay" &&
+                transitionSnapshot.sceneName == "CheatRoom" &&
                 HasCustomValue(
                     transitionSnapshot,
                     SceneArrivalCoordinator.PendingArrivalSaveKey,
@@ -514,7 +514,8 @@ namespace DiviniumShardana.Editor
                 File.WriteAllBytes(path, texture.EncodeToPNG());
                 Require(
                     ContainsSlideshowComposition(texture),
-                    "The narrative slideshow capture is blank or incomplete.");
+                    "The narrative slideshow capture is blank or incomplete: " +
+                    path);
             }
             finally
             {
@@ -545,7 +546,7 @@ namespace DiviniumShardana.Editor
                         pixel.r * 0.2126f +
                         pixel.g * 0.7152f +
                         pixel.b * 0.0722f;
-                    if (luminance < 0.13f)
+                    if (luminance < 0.22f)
                     {
                         darkSamples++;
                     }

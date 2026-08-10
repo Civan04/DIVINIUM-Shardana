@@ -23,8 +23,8 @@ namespace DiviniumShardana.Editor
             "divinium.shop_playmode_smoke.error";
         private const string ExitWhenFinishedKey =
             "divinium.shop_playmode_smoke.exit";
-        private const string GameplayScenePath =
-            "Assets/Scenes/Gameplay.unity";
+        private const string CheatRoomScenePath =
+            "Assets/Scenes/CheatRoom.unity";
         private const string CityCatalogPath =
             "Assets/GameData/Economy/CityCatalog.asset";
 
@@ -61,7 +61,7 @@ namespace DiviniumShardana.Editor
             SessionState.SetBool(RunningKey, true);
             SessionState.EraseString(ErrorKey);
             EditorSceneManager.OpenScene(
-                GameplayScenePath);
+                CheatRoomScenePath);
             EditorApplication.EnterPlaymode();
         }
 

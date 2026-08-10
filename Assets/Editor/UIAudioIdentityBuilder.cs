@@ -11,7 +11,7 @@ namespace DiviniumShardana.Editor
     public static class UIAudioIdentityBuilder
     {
         private const string MainMenuScenePath = "Assets/Scenes/MainMenu.unity";
-        private const string GameplayScenePath = "Assets/Scenes/Gameplay.unity";
+        private const string CheatRoomScenePath = "Assets/Scenes/CheatRoom.unity";
         private const string ProfilePath =
             "Assets/Resources/UI/DiviniumUIAudioProfile.asset";
         private const string MixerPath = "Assets/Audio/MainAudioMixer.mixer";
@@ -34,7 +34,7 @@ namespace DiviniumShardana.Editor
             EnsureProfile();
             ConfigureUiClipImporters();
             AssignProfileToScene<MainMenuController>(MainMenuScenePath);
-            AssignProfileToScene<PauseMenuController>(GameplayScenePath);
+            AssignProfileToScene<PauseMenuController>(CheatRoomScenePath);
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
             Debug.Log(

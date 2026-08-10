@@ -12,6 +12,19 @@ namespace DiviniumShardana.Gameplay
         [SerializeField] private CameraProfile defaultProfile;
         [SerializeField] private bool snapOnStart = true;
 
+        [Header("Occlusion Avoidance")]
+        [SerializeField] private bool avoidObstructions = true;
+        [SerializeField] private LayerMask obstructionLayers =
+            Physics.DefaultRaycastLayers;
+        [SerializeField, Min(0.01f)] private float obstructionProbeRadius =
+            0.32f;
+        [SerializeField, Min(0f)] private float obstructionPadding = 0.16f;
+        [SerializeField, Min(0.05f)] private float minimumCameraDistance =
+            0.45f;
+        [SerializeField, Min(0.01f)] private float obstructionSharpness =
+            32f;
+        [SerializeField, Min(0.01f)] private float recoverySharpness = 5f;
+
         [Header("Camera Shake")]
         [SerializeField, Min(0.01f)] private float defaultShakeDuration =
             0.14f;
@@ -20,7 +33,14 @@ namespace DiviniumShardana.Gameplay
         [SerializeField, Min(1f)] private float defaultShakeFrequency = 28f;
 
         private readonly List<CameraZone> activeZones = new List<CameraZone>();
+        private readonly RaycastHit[] obstructionHits = new RaycastHit[32];
         private Camera controlledCamera;
+        private bool isViewObstructed;
+        private bool recoveringFromObstruction;
+        private float currentCameraDistance;
+        private Vector3 lastLookPosition;
+        private Vector3 lastUnobstructedPosition;
+        private Vector3 lastResolvedPosition;
         private Vector3 lastShakeOffset;
         private float shakeRemaining;
         private float shakeDuration;
@@ -30,6 +50,13 @@ namespace DiviniumShardana.Gameplay
 
         public CameraProfile ActiveProfile => GetActiveProfile();
         public Transform Target => target;
+        public bool AvoidObstructions => avoidObstructions;
+        public bool IsViewObstructed => isViewObstructed;
+        public float CurrentCameraDistance => currentCameraDistance;
+        public float EffectiveObstructionProbeRadius =>
+            ResolveEffectiveProbeRadius();
+        public Vector3 UnobstructedPosition => lastUnobstructedPosition;
+        public Vector3 ResolvedPosition => lastResolvedPosition;
 
         private void Awake()
         {
@@ -41,6 +68,8 @@ namespace DiviniumShardana.Gameplay
         {
             RemoveShakeOffset();
             shakeRemaining = 0f;
+            isViewObstructed = false;
+            recoveringFromObstruction = false;
         }
 
         private void Start()
@@ -67,6 +96,24 @@ namespace DiviniumShardana.Gameplay
             target = followTarget;
             defaultProfile = fallbackProfile;
             snapOnStart = snapImmediately;
+        }
+
+        public void ConfigureOcclusionAvoidance(
+            bool enabled,
+            LayerMask collisionLayers,
+            float probeRadius = 0.32f,
+            float surfacePadding = 0.16f,
+            float minimumDistance = 0.45f,
+            float enterSharpness = 32f,
+            float exitSharpness = 5f)
+        {
+            avoidObstructions = enabled;
+            obstructionLayers = collisionLayers;
+            obstructionProbeRadius = Mathf.Max(0.01f, probeRadius);
+            obstructionPadding = Mathf.Max(0f, surfacePadding);
+            minimumCameraDistance = Mathf.Max(0.05f, minimumDistance);
+            obstructionSharpness = Mathf.Max(0.01f, enterSharpness);
+            recoverySharpness = Mathf.Max(0.01f, exitSharpness);
         }
 
         public void SetTarget(Transform followTarget)
@@ -196,18 +243,180 @@ namespace DiviniumShardana.Gameplay
 
             Vector3 desiredPosition = target.position + profile.WorldOffset;
             Vector3 lookPosition = target.position + profile.LookOffset;
-            Quaternion desiredRotation = Quaternion.LookRotation(lookPosition - desiredPosition, Vector3.up);
-            float positionT = immediate ? 1f : 1f - Mathf.Exp(-profile.PositionSharpness * deltaTime);
+            Vector3 resolvedPosition = ResolveCameraPosition(
+                lookPosition,
+                desiredPosition);
+            Quaternion desiredRotation = Quaternion.LookRotation(
+                lookPosition - resolvedPosition,
+                Vector3.up);
+            float positionSharpness = ResolvePositionSharpness(profile);
+            float positionT = immediate
+                ? 1f
+                : 1f - Mathf.Exp(-positionSharpness * deltaTime);
             float rotationT = immediate ? 1f : 1f - Mathf.Exp(-profile.RotationSharpness * deltaTime);
 
-            transform.position = Vector3.Lerp(transform.position, desiredPosition, positionT);
+            transform.position = Vector3.Lerp(
+                transform.position,
+                resolvedPosition,
+                positionT);
             transform.rotation = Quaternion.Slerp(transform.rotation, desiredRotation, rotationT);
             if (controlledCamera != null)
             {
                 controlledCamera.fieldOfView = Mathf.Lerp(controlledCamera.fieldOfView, profile.FieldOfView, positionT);
             }
 
+            if (immediate)
+            {
+                recoveringFromObstruction = false;
+            }
+            else if (!isViewObstructed &&
+                recoveringFromObstruction &&
+                Vector3.SqrMagnitude(
+                    transform.position - desiredPosition) < 0.0025f)
+            {
+                recoveringFromObstruction = false;
+            }
+
             ApplyShake(deltaTime, immediate);
+        }
+
+        private Vector3 ResolveCameraPosition(
+            Vector3 lookPosition,
+            Vector3 desiredPosition)
+        {
+            lastLookPosition = lookPosition;
+            lastUnobstructedPosition = desiredPosition;
+            Vector3 offset = desiredPosition - lookPosition;
+            float desiredDistance = offset.magnitude;
+            if (!avoidObstructions ||
+                obstructionLayers.value == 0 ||
+                desiredDistance <= 0.001f)
+            {
+                SetObstructionState(false);
+                currentCameraDistance = desiredDistance;
+                lastResolvedPosition = desiredPosition;
+                return desiredPosition;
+            }
+
+            Vector3 direction = offset / desiredDistance;
+            if (!TryGetClosestObstruction(
+                    lookPosition,
+                    direction,
+                    desiredDistance,
+                    out RaycastHit closestHit))
+            {
+                SetObstructionState(false);
+                currentCameraDistance = desiredDistance;
+                lastResolvedPosition = desiredPosition;
+                return desiredPosition;
+            }
+
+            SetObstructionState(true);
+            float safeDistance = Mathf.Clamp(
+                closestHit.distance - obstructionPadding,
+                minimumCameraDistance,
+                desiredDistance);
+            currentCameraDistance = safeDistance;
+            lastResolvedPosition = lookPosition + direction * safeDistance;
+            return lastResolvedPosition;
+        }
+
+        private bool TryGetClosestObstruction(
+            Vector3 origin,
+            Vector3 direction,
+            float maximumDistance,
+            out RaycastHit closestHit)
+        {
+            int count = Physics.SphereCastNonAlloc(
+                origin,
+                ResolveEffectiveProbeRadius(),
+                direction,
+                obstructionHits,
+                maximumDistance,
+                obstructionLayers,
+                QueryTriggerInteraction.Ignore);
+            float closestDistance = float.PositiveInfinity;
+            int closestIndex = -1;
+            for (int i = 0; i < count; i++)
+            {
+                Collider collider = obstructionHits[i].collider;
+                if (collider == null || IsIgnoredObstruction(collider.transform))
+                {
+                    continue;
+                }
+
+                float distance = obstructionHits[i].distance;
+                if (distance < closestDistance)
+                {
+                    closestDistance = distance;
+                    closestIndex = i;
+                }
+            }
+
+            closestHit = closestIndex >= 0
+                ? obstructionHits[closestIndex]
+                : default;
+            return closestIndex >= 0;
+        }
+
+        private float ResolveEffectiveProbeRadius()
+        {
+            if (controlledCamera == null)
+            {
+                controlledCamera = GetComponent<Camera>();
+            }
+            if (controlledCamera == null)
+            {
+                return obstructionProbeRadius;
+            }
+
+            float halfHeight = Mathf.Tan(
+                    controlledCamera.fieldOfView * 0.5f * Mathf.Deg2Rad) *
+                controlledCamera.nearClipPlane;
+            float halfWidth = halfHeight * controlledCamera.aspect;
+            float nearPlaneRadius = Mathf.Sqrt(
+                halfWidth * halfWidth + halfHeight * halfHeight);
+            return Mathf.Max(obstructionProbeRadius, nearPlaneRadius);
+        }
+
+        private bool IsIgnoredObstruction(Transform candidate)
+        {
+            if (candidate == null)
+            {
+                return true;
+            }
+            if (target != null &&
+                (candidate == target || candidate.IsChildOf(target)))
+            {
+                return true;
+            }
+            return candidate == transform || candidate.IsChildOf(transform);
+        }
+
+        private void SetObstructionState(bool obstructed)
+        {
+            if (isViewObstructed && !obstructed)
+            {
+                recoveringFromObstruction = true;
+            }
+            if (obstructed)
+            {
+                recoveringFromObstruction = false;
+            }
+            isViewObstructed = obstructed;
+        }
+
+        private float ResolvePositionSharpness(CameraProfile profile)
+        {
+            if (isViewObstructed)
+            {
+                return Mathf.Max(
+                    profile.PositionSharpness,
+                    obstructionSharpness);
+            }
+            return recoveringFromObstruction
+                ? recoverySharpness
+                : profile.PositionSharpness;
         }
 
         private void ApplyShake(float deltaTime, bool immediate)
@@ -257,6 +466,36 @@ namespace DiviniumShardana.Gameplay
 
             transform.position -= lastShakeOffset;
             lastShakeOffset = Vector3.zero;
+        }
+
+        private void OnValidate()
+        {
+            obstructionProbeRadius = Mathf.Max(
+                0.01f,
+                obstructionProbeRadius);
+            obstructionPadding = Mathf.Max(0f, obstructionPadding);
+            minimumCameraDistance = Mathf.Max(
+                0.05f,
+                minimumCameraDistance);
+            obstructionSharpness = Mathf.Max(0.01f, obstructionSharpness);
+            recoverySharpness = Mathf.Max(0.01f, recoverySharpness);
+            defaultShakeDuration = Mathf.Max(0.01f, defaultShakeDuration);
+            defaultShakeAmplitude = Mathf.Max(0f, defaultShakeAmplitude);
+            defaultShakeFrequency = Mathf.Max(1f, defaultShakeFrequency);
+        }
+
+        private void OnDrawGizmosSelected()
+        {
+            if (!Application.isPlaying || !avoidObstructions)
+            {
+                return;
+            }
+
+            Gizmos.color = isViewObstructed ? Color.red : Color.green;
+            Gizmos.DrawLine(lastLookPosition, lastUnobstructedPosition);
+            Gizmos.DrawWireSphere(
+                lastResolvedPosition,
+                ResolveEffectiveProbeRadius());
         }
     }
 }

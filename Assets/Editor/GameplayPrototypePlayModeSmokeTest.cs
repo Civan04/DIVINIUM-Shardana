@@ -20,7 +20,7 @@ namespace DiviniumShardana.Editor
         private const string ErrorKey = "divinium.gameplay_prototype_smoke.error";
         private const string ExitWhenFinishedKey =
             "divinium.gameplay_prototype_smoke.exit";
-        private const string GameplayScenePath = "Assets/Scenes/Gameplay.unity";
+        private const string CheatRoomScenePath = "Assets/Scenes/CheatRoom.unity";
 
         private static PlayerMotor motor;
         private static PlayerInteraction interaction;
@@ -44,7 +44,7 @@ namespace DiviniumShardana.Editor
         {
             SessionState.SetBool(RunningKey, true);
             SessionState.EraseString(ErrorKey);
-            EditorSceneManager.OpenScene(GameplayScenePath);
+            EditorSceneManager.OpenScene(CheatRoomScenePath);
             EditorApplication.EnterPlaymode();
         }
 
@@ -125,7 +125,10 @@ namespace DiviniumShardana.Editor
                 ValidateResponsiveHud();
 
                 motor.enabled = false;
-                Teleport(Vector3.zero, Quaternion.identity);
+                Teleport(
+                    AnchorPosition(
+                        CheatRoomSceneOrganizer.PlayerSpawnAnchorName),
+                    Quaternion.identity);
                 phase = TestPhase.InitialSettle;
                 frame = 0;
                 EditorApplication.update -= Tick;
@@ -157,6 +160,10 @@ namespace DiviniumShardana.Editor
                                 "Default camera profile was not selected. Active=" +
                                 (initialCameraProfile != null ? initialCameraProfile.name : "<none>") +
                                 ", playerPosition=" + motor.transform.position + ".");
+                            Teleport(
+                                AnchorPosition(
+                                    CheatRoomSceneOrganizer.WalkStartAnchorName),
+                                Quaternion.identity);
                             phaseStartPosition = motor.transform.position;
                             frame = 0;
                             phase = TestPhase.Walk;
@@ -169,7 +176,10 @@ namespace DiviniumShardana.Editor
                         {
                             Require(Vector3.Distance(phaseStartPosition, motor.transform.position) > 1f, "Walking did not move the Player.");
                             Require(motor.CurrentSpeed <= motor.WalkSpeed + 0.1f, "Walking exceeded configured walk speed.");
-                            Teleport(new Vector3(0f, 0f, -5f), Quaternion.identity);
+                            Teleport(
+                                AnchorPosition(
+                                    CheatRoomSceneOrganizer.RunStartAnchorName),
+                                Quaternion.identity);
                             phaseStartPosition = motor.transform.position;
                             frame = 0;
                             phase = TestPhase.Run;
@@ -182,7 +192,10 @@ namespace DiviniumShardana.Editor
                         {
                             Require(Vector3.Distance(phaseStartPosition, motor.transform.position) > 2f, "Running did not move the Player fast enough.");
                             Require(motor.CurrentSpeed > motor.WalkSpeed + 0.5f, "Sprint did not reach running speed.");
-                            Teleport(new Vector3(0f, 0f, 1.7f), Quaternion.identity);
+                            Teleport(
+                                AnchorPosition(
+                                    CheatRoomSceneOrganizer.GuideInteractionAnchorName),
+                                Quaternion.identity);
                             frame = 0;
                             phase = TestPhase.Interaction;
                         }
@@ -211,7 +224,10 @@ namespace DiviniumShardana.Editor
                             UnityEngine.Object.FindFirstObjectByType<Dialogue.DialogueController>()?.AbortDialogue();
                             Require(!Dialogue.DialogueController.IsDialogueActive && Time.timeScale > 0f,
                                 "Closing the interaction dialogue did not restore gameplay time.");
-                            Teleport(new Vector3(-6f, 0f, 1.2f), Quaternion.identity);
+                            Teleport(
+                                AnchorPosition(
+                                    CheatRoomSceneOrganizer.TopDownEntryAnchorName),
+                                Quaternion.identity);
                             frame = 0;
                             phase = TestPhase.TopDownZone;
                         }
@@ -224,7 +240,10 @@ namespace DiviniumShardana.Editor
                             cameraController.RefreshActiveZones(motor);
                             Require(cameraController.ActiveProfile != null && cameraController.ActiveProfile.name.Contains("TopDown"),
                                 "Entering the top-down zone did not change camera profile.");
-                            Teleport(new Vector3(6f, 0f, 1.2f), Quaternion.identity);
+                            Teleport(
+                                AnchorPosition(
+                                    CheatRoomSceneOrganizer.CloseCameraEntryAnchorName),
+                                Quaternion.identity);
                             frame = 0;
                             phase = TestPhase.CloseZone;
                         }
@@ -238,7 +257,10 @@ namespace DiviniumShardana.Editor
                             Require(cameraController.ActiveProfile != null && cameraController.ActiveProfile.name.Contains("Close"),
                                 "Entering the close zone did not change camera profile.");
                             TestPlayerSaveRoundTrip();
-                            Teleport(Vector3.zero, Quaternion.identity);
+                            Teleport(
+                                AnchorPosition(
+                                    CheatRoomSceneOrganizer.PlayerSpawnAnchorName),
+                                Quaternion.identity);
                             cameraController.SnapToActiveProfile();
                             frame = 0;
                             phase = TestPhase.Capture;
@@ -276,7 +298,11 @@ namespace DiviniumShardana.Editor
             InputAction gameMenu = player.FindAction("OpenGameMenu", false);
             Require(gameMenu != null, "OpenGameMenu action is missing.");
             Require(HasBinding(gameMenu, "<Keyboard>/tab"), "OpenGameMenu has no Tab binding.");
-            Require(HasBinding(gameMenu, "<Gamepad>/start"), "OpenGameMenu has no Gamepad Start binding.");
+            Require(HasBinding(gameMenu, "<Gamepad>/select"), "OpenGameMenu has no Gamepad Select/View binding.");
+            InputAction pause = player.FindAction("Pause", false);
+            Require(pause != null, "Pause action is missing.");
+            Require(HasBinding(pause, "<Keyboard>/escape"), "Pause has no Escape binding.");
+            Require(HasBinding(pause, "<Gamepad>/start"), "Pause has no Gamepad Start/Menu binding.");
         }
 
         private static void ValidateResponsiveHud()
@@ -324,7 +350,9 @@ namespace DiviniumShardana.Editor
             Vector3 expectedPosition = motor.transform.position;
             float expectedRotation = motor.transform.eulerAngles.y;
             playerSave.CaptureSave(data);
-            Teleport(new Vector3(9f, 0f, -9f), Quaternion.Euler(0f, 137f, 0f));
+            Teleport(
+                AnchorPosition(CheatRoomSceneOrganizer.SaveTestAnchorName),
+                Quaternion.Euler(0f, 137f, 0f));
             playerSave.RestoreSave(data);
             Require(Vector3.Distance(motor.transform.position, expectedPosition) < 0.01f, "Player position did not restore from save data.");
             Require(Mathf.Abs(Mathf.DeltaAngle(motor.transform.eulerAngles.y, expectedRotation)) < 0.1f, "Player rotation did not restore from save data.");
@@ -338,6 +366,14 @@ namespace DiviniumShardana.Editor
             characterController.enabled = wasEnabled;
             Physics.SyncTransforms();
             cameraController.RefreshActiveZones(motor);
+        }
+
+        private static Vector3 AnchorPosition(string anchorName)
+        {
+            GameObject anchor = GameObject.Find(anchorName);
+            Require(anchor != null, "CheatRoom test anchor is missing: " +
+                anchorName + ".");
+            return anchor.transform.position;
         }
 
         private static void CaptureCamera(string fileName, int width, int height)

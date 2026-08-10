@@ -22,8 +22,8 @@ namespace DiviniumShardana.Editor
             "divinium.route_exploration_smoke.error";
         private const string ExitWhenFinishedKey =
             "divinium.route_exploration_smoke.exit";
-        private const string GameplayScenePath =
-            "Assets/Scenes/Gameplay.unity";
+        private const string CheatRoomScenePath =
+            "Assets/Scenes/CheatRoom.unity";
 
         private static GameSaveSession saveSession;
         private static GameObject saveGuard;
@@ -55,7 +55,7 @@ namespace DiviniumShardana.Editor
         {
             SessionState.SetBool(RunningKey, true);
             SessionState.EraseString(ErrorKey);
-            EditorSceneManager.OpenScene(GameplayScenePath);
+            EditorSceneManager.OpenScene(CheatRoomScenePath);
             EditorApplication.EnterPlaymode();
         }
 

@@ -13,8 +13,8 @@ namespace DiviniumShardana.Editor
 {
     public static class PersistentPartyStatusPrototypeBuilder
     {
-        private const string GameplayScenePath =
-            "Assets/Scenes/Gameplay.unity";
+        private const string CheatRoomScenePath =
+            "Assets/Scenes/CheatRoom.unity";
         private const string StatusFolder =
             "Assets/GameData/Combat/Statuses";
 
@@ -92,7 +92,7 @@ namespace DiviniumShardana.Editor
         private static void InstallInGameplay()
         {
             Scene scene = EditorSceneManager.OpenScene(
-                GameplayScenePath,
+                CheatRoomScenePath,
                 OpenSceneMode.Single);
             PartyRosterComponent party =
                 UnityEngine.Object.FindFirstObjectByType<

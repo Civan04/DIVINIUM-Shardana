@@ -20,6 +20,7 @@ namespace DiviniumShardana.Gameplay
         private InputAction sprintAction;
         private InputAction interactAction;
         private InputAction openGameMenuAction;
+        private InputAction pauseAction;
         private bool lastInputWasGamepad;
         private bool sprintActive;
         private bool previousSprintModeWasToggle;
@@ -34,6 +35,11 @@ namespace DiviniumShardana.Gameplay
             !LoadingScreen.IsLoading &&
             openGameMenuAction != null &&
             openGameMenuAction.WasPressedThisFrame();
+        public bool PausePressedThisFrame =>
+            !CheatConsole.IsOpen &&
+            !LoadingScreen.IsLoading &&
+            pauseAction != null &&
+            pauseAction.WasPressedThisFrame();
         public bool LastInputWasGamepad => lastInputWasGamepad;
         public static bool LastInputWasGamepadGlobally =>
             lastInputWasGamepadGlobally;
@@ -150,6 +156,7 @@ namespace DiviniumShardana.Gameplay
             sprintAction = playerMap.FindAction("Sprint", false);
             interactAction = playerMap.FindAction("Interact", false);
             openGameMenuAction = playerMap.FindAction("OpenGameMenu", false);
+            pauseAction = playerMap.FindAction("Pause", false);
         }
 
         private Vector2 ReadMove()

@@ -127,7 +127,7 @@ namespace DiviniumShardana.Editor
                 RequireCursorState(true, "Closing CheatConsole incorrectly hid the MainMenu cursor.");
 
                 LoadingScreen.LoadScene(
-                    "Gameplay",
+                    "CheatRoom",
                     LoadingTransitionStyle.NewGame);
                 LoadingScreen loading = UnityEngine.Object.FindFirstObjectByType<LoadingScreen>(FindObjectsInactive.Include);
                 Require(loading != null && LoadingScreen.IsLoading, "LoadingScreen did not start an asynchronous load.");
@@ -177,7 +177,7 @@ namespace DiviniumShardana.Editor
                 return;
             }
 
-            if (SceneManager.GetActiveScene().name != "Gameplay" || LoadingScreen.IsLoading)
+            if (SceneManager.GetActiveScene().name != "CheatRoom" || LoadingScreen.IsLoading)
             {
                 ObserveLoadingPresentation();
                 return;

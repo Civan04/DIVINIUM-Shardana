@@ -22,7 +22,7 @@ namespace DiviniumShardana.Editor
         private const string ErrorKey = "divinium.game_menu_inventory_smoke.error";
         private const string ExitWhenFinishedKey =
             "divinium.game_menu_inventory_smoke.exit_when_finished";
-        private const string GameplayScenePath = "Assets/Scenes/Gameplay.unity";
+        private const string CheatRoomScenePath = "Assets/Scenes/CheatRoom.unity";
 
         private static GameMenuController controller;
         private static GameMenuView view;
@@ -48,7 +48,7 @@ namespace DiviniumShardana.Editor
         {
             SessionState.SetBool(RunningKey, true);
             SessionState.EraseString(ErrorKey);
-            EditorSceneManager.OpenScene(GameplayScenePath);
+            EditorSceneManager.OpenScene(CheatRoomScenePath);
             EditorApplication.EnterPlaymode();
         }
 
@@ -171,12 +171,20 @@ namespace DiviniumShardana.Editor
                 switch (phase)
                 {
                     case TestPhase.InitialSettle:
-                        if (++frame >= 10)
+                        frame++;
+                        if (HasPanelTransitionSettled(
+                            view.inventoryPanel,
+                            view.mapPanel))
                         {
                             TestInitialInventoryPanel();
                             SetResolution(1280, 720);
                             frame = 0;
                             phase = TestPhase.Capture16By9;
+                        }
+                        else if (frame >= 240)
+                        {
+                            throw new InvalidOperationException(
+                                "Inventory panel transition did not settle.");
                         }
                         break;
 
@@ -653,6 +661,16 @@ namespace DiviniumShardana.Editor
             {
                 EditorApplication.ExitPlaymode();
             }
+        }
+
+        private static bool HasPanelTransitionSettled(
+            CanvasGroup visible,
+            CanvasGroup hidden)
+        {
+            return visible != null && visible.gameObject.activeSelf &&
+                visible.alpha > 0.999f && visible.interactable &&
+                visible.blocksRaycasts && hidden != null &&
+                !hidden.gameObject.activeSelf;
         }
 
         private static void Require(bool condition, string message)

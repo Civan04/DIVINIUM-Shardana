@@ -579,6 +579,18 @@ MonoBehaviour:
     m_Key: settings.accessibility.subtitle_background.help
     m_Metadata:
       m_Items: []
+  - m_Id: 14731410363879424
+    m_Key: settings.binding.pause.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14731410389045248
+    m_Key: settings.binding.keyboard.pause.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14731410389045249
+    m_Key: settings.binding.controller.pause.help
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -26,8 +26,8 @@ namespace DiviniumShardana.Editor
             "divinium.puzzle_investigation_smoke.error";
         private const string ExitWhenFinishedKey =
             "divinium.puzzle_investigation_smoke.exit";
-        private const string GameplayScenePath =
-            "Assets/Scenes/Gameplay.unity";
+        private const string CheatRoomScenePath =
+            "Assets/Scenes/CheatRoom.unity";
         private const string ScreenshotPath =
             "/tmp/divinium_investigation_board.png";
 
@@ -67,7 +67,7 @@ namespace DiviniumShardana.Editor
         {
             SessionState.SetBool(RunningKey, true);
             SessionState.EraseString(ErrorKey);
-            EditorSceneManager.OpenScene(GameplayScenePath);
+            EditorSceneManager.OpenScene(CheatRoomScenePath);
             EditorApplication.EnterPlaymode();
         }
 

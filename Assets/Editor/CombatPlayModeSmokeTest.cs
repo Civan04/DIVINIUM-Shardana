@@ -27,7 +27,7 @@ namespace DiviniumShardana.Editor
             "divinium.combat_playmode_smoke.error";
         private const string ExitWhenFinishedKey =
             "divinium.combat_playmode_smoke.exit";
-        private const string GameplayScenePath = "Assets/Scenes/Gameplay.unity";
+        private const string CheatRoomScenePath = "Assets/Scenes/CheatRoom.unity";
 
         private static CombatController controller;
         private static CombatView view;
@@ -73,7 +73,7 @@ namespace DiviniumShardana.Editor
         {
             SessionState.SetBool(RunningKey, true);
             SessionState.EraseString(ErrorKey);
-            EditorSceneManager.OpenScene(GameplayScenePath);
+            EditorSceneManager.OpenScene(CheatRoomScenePath);
             EditorApplication.EnterPlaymode();
         }
 

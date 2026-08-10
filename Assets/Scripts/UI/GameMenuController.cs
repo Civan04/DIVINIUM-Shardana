@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Text;
 using DiviniumShardana.Audio;
@@ -10,6 +11,7 @@ using DiviniumShardana.Mapping;
 using DiviniumShardana.Party;
 using DiviniumShardana.Quests;
 using DiviniumShardana.SaveSystem;
+using DiviniumShardana.Settings;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -44,6 +46,10 @@ namespace DiviniumShardana.UI
         [SerializeField] private bool inventoryAvailable;
         [SerializeField] private bool partyAvailable;
 
+        [Header("Panel Transitions")]
+        [SerializeField] private bool usePanelTransitions = true;
+        [SerializeField, Min(0f)] private float panelTransitionDuration = 0.2f;
+
         private readonly List<Button> markerListButtons = new List<Button>();
         private readonly List<QuestItemBinding> questListItems = new List<QuestItemBinding>();
         private readonly List<GameMenuQuestObjectiveItem> questObjectiveItems =
@@ -59,6 +65,7 @@ namespace DiviniumShardana.UI
             new List<GameMenuPartyStatItem>();
         private readonly List<string> partyTalismanIds = new List<string>();
         private GameMenuView activeView;
+        private PanelTransitionCoordinator panelTransitions;
         private MapMarkerDefinition selectedMarker;
         private string selectedQuestId;
         private string selectedInventoryItemId;
@@ -75,6 +82,7 @@ namespace DiviniumShardana.UI
         private bool completedSectionExpanded = true;
         private bool suppressPartyTalismanEvents;
         private bool isOpen;
+        private int selectionRequestVersion;
 
         public static bool IsAnyOpen => instance != null && instance.isOpen;
         public bool IsOpen => isOpen;
@@ -135,6 +143,11 @@ namespace DiviniumShardana.UI
             progress ??= FindFirstObjectByType<
                 GameProgressSaveComponent>(
                     FindObjectsInactive.Include);
+            panelTransitions = new PanelTransitionCoordinator(
+                this,
+                () => usePanelTransitions,
+                () => panelTransitionDuration,
+                () => GameSettingsStore.ReduceMotion);
             EnsureEventSystem();
 
             if (activeView == null || !activeView.HasCoreReferences())
@@ -227,11 +240,14 @@ namespace DiviniumShardana.UI
             {
                 CloseGameMenu(false);
             }
+            selectionRequestVersion++;
             CursorStateCoordinator.Release(this);
         }
 
         private void OnDestroy()
         {
+            panelTransitions?.Dispose();
+            panelTransitions = null;
             if (instance == this)
             {
                 instance = null;
@@ -307,10 +323,10 @@ namespace DiviniumShardana.UI
                 return;
             }
 
-            SetPanelVisible(activeView.mapPanel, true);
             SetPanelVisible(activeView.missionsPanel, false);
             SetPanelVisible(activeView.inventoryPanel, false);
             SetPanelVisible(activeView.partyPanel, false);
+            SetPanelVisible(activeView.mapPanel, true);
             SetTabSelected(activeView.mapTabButton, true);
             SetTabSelected(activeView.missionsTabButton, false);
             SetTabSelected(activeView.inventoryTabButton, false);
@@ -327,9 +343,9 @@ namespace DiviniumShardana.UI
             }
 
             SetPanelVisible(activeView.mapPanel, false);
-            SetPanelVisible(activeView.missionsPanel, true);
             SetPanelVisible(activeView.inventoryPanel, false);
             SetPanelVisible(activeView.partyPanel, false);
+            SetPanelVisible(activeView.missionsPanel, true);
             SetTabSelected(activeView.mapTabButton, false);
             SetTabSelected(activeView.missionsTabButton, true);
             SetTabSelected(activeView.inventoryTabButton, false);
@@ -348,8 +364,8 @@ namespace DiviniumShardana.UI
 
             SetPanelVisible(activeView.mapPanel, false);
             SetPanelVisible(activeView.missionsPanel, false);
-            SetPanelVisible(activeView.inventoryPanel, true);
             SetPanelVisible(activeView.partyPanel, false);
+            SetPanelVisible(activeView.inventoryPanel, true);
             SetTabSelected(activeView.mapTabButton, false);
             SetTabSelected(activeView.missionsTabButton, false);
             SetTabSelected(activeView.inventoryTabButton, true);
@@ -387,6 +403,7 @@ namespace DiviniumShardana.UI
             }
 
             isOpen = false;
+            selectionRequestVersion++;
             selectedMarker = null;
             SetRootVisible(false);
             mapSystem?.SetFullMapMode(false);
@@ -3083,16 +3100,20 @@ namespace DiviniumShardana.UI
             activeView.rootGroup.gameObject.SetActive(visible);
         }
 
-        private static void SetPanelVisible(CanvasGroup panel, bool visible)
+        private void SetPanelVisible(CanvasGroup panel, bool visible)
         {
             if (panel == null)
             {
                 return;
             }
-            panel.alpha = visible ? 1f : 0f;
-            panel.interactable = visible;
-            panel.blocksRaycasts = visible;
-            panel.gameObject.SetActive(visible);
+
+            if (panelTransitions != null)
+            {
+                panelTransitions.SetVisible(panel, visible);
+                return;
+            }
+
+            PanelTransitionCoordinator.SetVisibleImmediate(panel, visible);
         }
 
         private static void SetTabSelected(Button button, bool selected)
@@ -3156,12 +3177,50 @@ namespace DiviniumShardana.UI
             dropdown.RefreshShownValue();
         }
 
-        private static void Select(Selectable selectable)
+        private void Select(Selectable selectable)
         {
-            if (selectable != null && EventSystem.current != null)
+            selectionRequestVersion++;
+            if (selectable == null)
             {
-                EventSystem.current.SetSelectedGameObject(selectable.gameObject);
+                return;
             }
+
+            if (CanSelect(selectable))
+            {
+                EventSystem.current.SetSelectedGameObject(
+                    selectable.gameObject);
+                return;
+            }
+
+            StartCoroutine(SelectWhenReady(
+                selectable,
+                selectionRequestVersion));
+        }
+
+        private IEnumerator SelectWhenReady(
+            Selectable selectable,
+            int requestVersion)
+        {
+            while (requestVersion == selectionRequestVersion &&
+                selectable != null)
+            {
+                if (CanSelect(selectable))
+                {
+                    EventSystem.current.SetSelectedGameObject(
+                        selectable.gameObject);
+                    yield break;
+                }
+
+                yield return null;
+            }
+        }
+
+        private static bool CanSelect(Selectable selectable)
+        {
+            return selectable != null &&
+                EventSystem.current != null &&
+                selectable.gameObject.activeInHierarchy &&
+                selectable.IsInteractable();
         }
 
         private static void EnsureEventSystem()

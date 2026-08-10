@@ -38,8 +38,8 @@ namespace DiviniumShardana.Editor
         public const string WrongHypothesisId =
             "ceremonial_command";
 
-        private const string GameplayScenePath =
-            "Assets/Scenes/Gameplay.unity";
+        private const string CheatRoomScenePath =
+            "Assets/Scenes/CheatRoom.unity";
         private const string PuzzleFolder =
             "Assets/GameData/Puzzles";
         private const string InvestigationFolder =
@@ -866,7 +866,7 @@ namespace DiviniumShardana.Editor
             Material evidence)
         {
             Scene scene = EditorSceneManager.OpenScene(
-                GameplayScenePath,
+                CheatRoomScenePath,
                 OpenSceneMode.Single);
             GameSaveSession saveSession = Find<GameSaveSession>();
             GameProgressSaveComponent progress =
