@@ -6,9 +6,6 @@ namespace DiviniumShardana.UI
     [DisallowMultipleComponent]
     public sealed class GameMenuPartyRosterItem : MonoBehaviour
     {
-        private static readonly Color SelectedColor = new Color(0.105f, 0.13f, 0.15f, 1f);
-        private static readonly Color DefaultColor = new Color(0.025f, 0.03f, 0.04f, 0.98f);
-
         [SerializeField] private Button button;
         [SerializeField] private Image background;
         [SerializeField] private Image portraitImage;
@@ -41,14 +38,18 @@ namespace DiviniumShardana.UI
             levelText.text = level ?? string.Empty;
             statusText.text = status ?? string.Empty;
             statusText.color = active
-                ? new Color(0.04f, 0.66f, 0.68f, 1f)
-                : new Color(0.76f, 0.53f, 0.16f, 1f);
+                ? DiviniumUiPalette.NaturalAccent(this)
+                : DiviniumUiPalette.MutedGold(this);
             portraitImage.sprite = portrait;
             portraitImage.preserveAspect = true;
             portraitImage.color = portrait != null
                 ? Color.white
-                : new Color(0.13f, 0.17f, 0.18f, 1f);
-            background.color = selected ? SelectedColor : DefaultColor;
+                : DiviniumUiPalette.Slate(this);
+            background.color = selected
+                ? DiviniumUiPalette.Slate(this)
+                : DiviniumUiPalette.WithAlpha(
+                    DiviniumUiPalette.Abyss(this),
+                    0.96f);
         }
     }
 }

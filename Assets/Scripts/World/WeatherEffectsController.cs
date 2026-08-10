@@ -1,4 +1,6 @@
 using UnityEngine;
+using DiviniumShardana.Gameplay;
+using DiviniumShardana.Settings;
 
 namespace DiviniumShardana.World
 {
@@ -24,6 +26,8 @@ namespace DiviniumShardana.World
         public float CurrentPrecipitationRate => precipitationRate;
         public float CurrentWindStrength => windStrength;
         public bool IsLightningVisible => lightningLight != null && lightningLight.intensity > 0.01f;
+        public float CurrentLightningIntensity =>
+            lightningLight != null ? lightningLight.intensity : 0f;
 
         private void Awake()
         {
@@ -126,8 +130,12 @@ namespace DiviniumShardana.World
             {
                 return;
             }
-            flashRemaining = lightningFlashDuration;
-            lightningLight.intensity = lightningIntensity;
+            flashRemaining = EffectiveLightningDuration;
+            lightningLight.intensity = EffectiveLightningIntensity;
+            ZoneCameraController.RequestMainCameraShake(
+                0.025f,
+                EffectiveLightningDuration,
+                18f);
         }
 
         private void ApplyAmbience(AudioClip clip, float volume)
@@ -162,7 +170,9 @@ namespace DiviniumShardana.World
             if (flashRemaining > 0f)
             {
                 flashRemaining -= deltaTime;
-                lightningLight.intensity = lightningIntensity * Mathf.Clamp01(flashRemaining / lightningFlashDuration);
+                lightningLight.intensity = EffectiveLightningIntensity *
+                    Mathf.Clamp01(
+                        flashRemaining / EffectiveLightningDuration);
                 if (flashRemaining <= 0f)
                 {
                     lightningLight.intensity = 0f;
@@ -193,5 +203,14 @@ namespace DiviniumShardana.World
             float averageInterval = 60f / lightningFlashesPerMinute;
             lightningTimer = Random.Range(averageInterval * 0.55f, averageInterval * 1.45f);
         }
+
+        private float EffectiveLightningIntensity =>
+            lightningIntensity *
+            (GameSettingsStore.ReduceFlashes ? 0.15f : 1f);
+
+        private float EffectiveLightningDuration =>
+            GameSettingsStore.ReduceFlashes
+                ? Mathf.Max(0.35f, lightningFlashDuration * 2.5f)
+                : lightningFlashDuration;
     }
 }

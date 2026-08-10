@@ -46,6 +46,13 @@ namespace DiviniumShardana.Editor
         private static int originalRememberCommandsPreference;
         private static bool hadCombatSpeedPreference;
         private static int originalCombatSpeedPreference;
+        private static bool hadRememberTargetPreference;
+        private static int originalRememberTargetPreference;
+        private static bool hadCombatHintsPreference;
+        private static int originalCombatHintsPreference;
+        private static bool hadAutoOpenLogPreference;
+        private static int originalAutoOpenLogPreference;
+        private static string rememberedTargetTitle;
         private static int frame;
         private static int attackRoundCount;
         private static float transitionDeadline;
@@ -501,6 +508,12 @@ namespace DiviniumShardana.Editor
                 EventSystem.current.currentSelectedGameObject != null,
                 "Combat has no keyboard/controller focus.");
             Require(
+                view.logRoot.activeSelf &&
+                controller.IsCombatLogOpen &&
+                view.helpText.gameObject.activeSelf &&
+                !string.IsNullOrWhiteSpace(view.helpText.text),
+                "Saved combat log or hint preferences were not applied.");
+            Require(
                 inventory.GetQuantity("linen_bandage") == 3 &&
                 inventory.GetQuantity("waking_salts") == 1,
                 "The Combat Trial Console did not provide prototype supplies.");
@@ -521,7 +534,12 @@ namespace DiviniumShardana.Editor
         private static void PlanFirstRound()
         {
             ClickOption("Attack");
-            ClickFirstOption();
+            CombatOptionButtonView[] targets = ActiveOptions();
+            Require(
+                targets.Length == 2,
+                "The target-memory test requires two living enemies.");
+            rememberedTargetTitle = targets[1].Title;
+            targets[1].Button.onClick.Invoke();
             ClickOption("Defend");
             Require(
                 controller.Session.Phase == CombatPhase.RoundPreview &&
@@ -611,7 +629,14 @@ namespace DiviniumShardana.Editor
         private static void PlanItemRound()
         {
             ClickOption("Attack");
-            ClickFirstOption();
+            CombatOptionButtonView rememberedTarget =
+                FindOption(rememberedTargetTitle);
+            Require(
+                rememberedTarget != null &&
+                EventSystem.current.currentSelectedGameObject ==
+                    rememberedTarget.Button.gameObject,
+                "The last valid target was not preselected.");
+            rememberedTarget.Button.onClick.Invoke();
             ClickOption("Bag");
             ClickOption("Linen Bandage");
             ClickOption("Kaelo");
@@ -728,11 +753,22 @@ namespace DiviniumShardana.Editor
 
         private static void StartItalianEscape()
         {
+            PlayerPrefs.SetInt(GameSettingsKeys.CombatHints, 0);
+            PlayerPrefs.SetInt(GameSettingsKeys.AutoOpenCombatLog, 0);
             Require(
                 interactable.CanInteract(null),
                 "Combat Trial Console did not reactivate after victory.");
             interactable.Interact(null);
             ValidateBattleMusicPlaying();
+            Require(
+                !view.helpText.gameObject.activeSelf &&
+                !view.logRoot.activeSelf &&
+                !controller.IsCombatLogOpen,
+                "Disabled combat hints or auto-open log preference was ignored.");
+            view.logToggleButton.onClick.Invoke();
+            Require(
+                view.logRoot.activeSelf && controller.IsCombatLogOpen,
+                "The combat log could not be opened manually.");
             Require(
                 view.encounterTitleText.text == "Prova delle Sentinelle" &&
                 FindOption("Attacca") != null,
@@ -821,12 +857,32 @@ namespace DiviniumShardana.Editor
             originalCombatSpeedPreference = PlayerPrefs.GetInt(
                 GameSettingsKeys.CombatPresentationSpeed,
                 1);
+            hadRememberTargetPreference = PlayerPrefs.HasKey(
+                GameSettingsKeys.RememberLastCombatTarget);
+            originalRememberTargetPreference = PlayerPrefs.GetInt(
+                GameSettingsKeys.RememberLastCombatTarget,
+                1);
+            hadCombatHintsPreference = PlayerPrefs.HasKey(
+                GameSettingsKeys.CombatHints);
+            originalCombatHintsPreference = PlayerPrefs.GetInt(
+                GameSettingsKeys.CombatHints,
+                1);
+            hadAutoOpenLogPreference = PlayerPrefs.HasKey(
+                GameSettingsKeys.AutoOpenCombatLog);
+            originalAutoOpenLogPreference = PlayerPrefs.GetInt(
+                GameSettingsKeys.AutoOpenCombatLog,
+                1);
             PlayerPrefs.SetInt(
                 GameSettingsKeys.RememberPreviousCombatCommands,
                 1);
             PlayerPrefs.SetInt(
                 GameSettingsKeys.CombatPresentationSpeed,
                 2);
+            PlayerPrefs.SetInt(
+                GameSettingsKeys.RememberLastCombatTarget,
+                1);
+            PlayerPrefs.SetInt(GameSettingsKeys.CombatHints, 1);
+            PlayerPrefs.SetInt(GameSettingsKeys.AutoOpenCombatLog, 1);
             PlayerPrefs.Save();
         }
 
@@ -1172,6 +1228,18 @@ namespace DiviniumShardana.Editor
                 GameSettingsKeys.CombatPresentationSpeed,
                 hadCombatSpeedPreference,
                 originalCombatSpeedPreference);
+            RestoreIntPreference(
+                GameSettingsKeys.RememberLastCombatTarget,
+                hadRememberTargetPreference,
+                originalRememberTargetPreference);
+            RestoreIntPreference(
+                GameSettingsKeys.CombatHints,
+                hadCombatHintsPreference,
+                originalCombatHintsPreference);
+            RestoreIntPreference(
+                GameSettingsKeys.AutoOpenCombatLog,
+                hadAutoOpenLogPreference,
+                originalAutoOpenLogPreference);
             PlayerPrefs.Save();
             RestoreResolution();
         }

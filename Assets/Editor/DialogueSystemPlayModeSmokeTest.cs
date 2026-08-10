@@ -22,6 +22,8 @@ namespace DiviniumShardana.Editor
         private const string GameplayScenePath = "Assets/Scenes/Gameplay.unity";
         private const string AutoAdvanceKey =
             GameSettingsKeys.AutoAdvanceDialogues;
+        private const string FastForwardModeKey =
+            GameSettingsKeys.FastForwardMode;
 
         private static DialogueController controller;
         private static DialogueSaveComponent saveState;
@@ -31,6 +33,8 @@ namespace DiviniumShardana.Editor
         private static Locale originalLocale;
         private static bool hadAutoAdvancePreference;
         private static int originalAutoAdvancePreference;
+        private static bool hadFastForwardModePreference;
+        private static int originalFastForwardModePreference;
         private static int onceEventCount;
         private static int frame;
         private static double phaseDeadline;
@@ -104,6 +108,12 @@ namespace DiviniumShardana.Editor
                 hadAutoAdvancePreference = PlayerPrefs.HasKey(AutoAdvanceKey);
                 originalAutoAdvancePreference = PlayerPrefs.GetInt(AutoAdvanceKey, 0);
                 PlayerPrefs.SetInt(AutoAdvanceKey, 0);
+                hadFastForwardModePreference = PlayerPrefs.HasKey(
+                    FastForwardModeKey);
+                originalFastForwardModePreference = PlayerPrefs.GetInt(
+                    FastForwardModeKey,
+                    0);
+                PlayerPrefs.SetInt(FastForwardModeKey, 0);
                 originalLocale = LocalizationSettings.SelectedLocale;
                 LocalizationSettings.InitializationOperation.WaitForCompletion();
                 Locale english = LocalizationSettings.AvailableLocales.GetLocale("en");
@@ -163,7 +173,7 @@ namespace DiviniumShardana.Editor
                             Require(controller.IsFastForwardEnabled && !controller.IsWaitingForChoice,
                                 "Fast-forward did not resume after selecting a choice.");
                             phase = TestPhase.WaitForFastForwardCompletion;
-                            phaseDeadline = EditorApplication.timeSinceStartup + 5d;
+                            phaseDeadline = Time.unscaledTime + 5d;
                             frame = 0;
                         }
                         break;
@@ -178,10 +188,10 @@ namespace DiviniumShardana.Editor
                             Require(!DialogueController.TryStartDialogue(standardDialogue),
                                 "The final advance input immediately reopened the completed dialogue.");
                             phase = TestPhase.InteractionCooldown;
-                            phaseDeadline = EditorApplication.timeSinceStartup + 2d;
+                            phaseDeadline = Time.unscaledTime + 2d;
                             frame = 0;
                         }
-                        else if (EditorApplication.timeSinceStartup >= phaseDeadline)
+                        else if (Time.unscaledTime >= phaseDeadline)
                         {
                             throw new TimeoutException(
                                 "Fast-forward did not finish the selected dialogue branch. Node=" + (controller.CurrentNode?.nodeId ?? "<none>") +
@@ -205,7 +215,7 @@ namespace DiviniumShardana.Editor
                             phase = TestPhase.VisualNovelDialogue;
                             frame = 0;
                         }
-                        else if (EditorApplication.timeSinceStartup >= phaseDeadline)
+                        else if (Time.unscaledTime >= phaseDeadline)
                         {
                             throw new TimeoutException("NPC interaction remained blocked after the restart safety delay.");
                         }
@@ -467,6 +477,16 @@ namespace DiviniumShardana.Editor
             else
             {
                 PlayerPrefs.DeleteKey(AutoAdvanceKey);
+            }
+            if (hadFastForwardModePreference)
+            {
+                PlayerPrefs.SetInt(
+                    FastForwardModeKey,
+                    originalFastForwardModePreference);
+            }
+            else
+            {
+                PlayerPrefs.DeleteKey(FastForwardModeKey);
             }
             GameplayTimeCoordinator.ResetForSceneLoad(1f);
         }

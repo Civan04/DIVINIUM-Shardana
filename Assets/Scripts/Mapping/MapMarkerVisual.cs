@@ -71,6 +71,18 @@ namespace DiviniumShardana.Mapping
             rectTransform.anchoredPosition = Vector2.zero;
         }
 
+        public void SetMapTransform(
+            float mapRotationDegrees,
+            float parentScale)
+        {
+            transform.localEulerAngles = new Vector3(
+                0f,
+                0f,
+                -mapRotationDegrees);
+            float inverseScale = 1f / Mathf.Max(0.01f, parentScale);
+            transform.localScale = Vector3.one * inverseScale;
+        }
+
         public void SetSelected(bool value)
         {
             if (selectionImage != null)

@@ -499,7 +499,7 @@ namespace DiviniumShardana.Economy
             sceneView.detailIcon.preserveAspect = true;
             sceneView.detailIcon.color = item.Icon != null
                 ? Color.white
-                : new Color(0.04f, 0.66f, 0.68f, 1f);
+                : DiviniumUiPalette.NaturalAccent(sceneView);
             sceneView.detailNameText.text = item.DisplayName.Resolve();
             sceneView.detailCategoryText.text =
                 ResolveCategory(item.Category) + " | " +
@@ -545,14 +545,14 @@ namespace DiviniumShardana.Economy
                         "Acquisto completato.")
                     : LocalizeFailure(feedbackKey);
                 sceneView.feedbackText.color = feedbackSuccess
-                    ? new Color(0.04f, 0.66f, 0.68f, 1f)
+                    ? DiviniumUiPalette.NaturalAccent(sceneView)
                     : new Color(0.86f, 0.34f, 0.29f, 1f);
                 return;
             }
 
             feedbackSuccess = false;
             sceneView.feedbackText.color =
-                new Color(0.66f, 0.65f, 0.61f, 1f);
+                DiviniumUiPalette.InactiveText(sceneView);
             if (!unlocked)
             {
                 sceneView.feedbackText.text = Localize(

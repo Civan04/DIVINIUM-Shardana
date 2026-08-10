@@ -47,9 +47,12 @@ namespace DiviniumShardana.Combat
         public Text backButtonLabel;
 
         [Header("Combat Log")]
+        public GameObject logRoot;
         public Text logTitleText;
         public Text logText;
         public ScrollRect logScrollRect;
+        public Button logToggleButton;
+        public Text logToggleButtonLabel;
 
         [Header("Result")]
         public GameObject resultRoot;
@@ -92,9 +95,12 @@ namespace DiviniumShardana.Combat
             confirmButtonLabel != null &&
             backButton != null &&
             backButtonLabel != null &&
+            logRoot != null &&
             logTitleText != null &&
             logText != null &&
             logScrollRect != null &&
+            logToggleButton != null &&
+            logToggleButtonLabel != null &&
             resultRoot != null &&
             resultTitleText != null &&
             resultBodyText != null &&

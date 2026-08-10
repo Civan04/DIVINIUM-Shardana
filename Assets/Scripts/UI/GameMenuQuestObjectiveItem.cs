@@ -6,9 +6,6 @@ namespace DiviniumShardana.UI
     [DisallowMultipleComponent]
     public sealed class GameMenuQuestObjectiveItem : MonoBehaviour
     {
-        private static readonly Color ActiveColor = new Color(0.12f, 0.58f, 0.58f, 1f);
-        private static readonly Color CompletedColor = new Color(0.7804f, 0.6314f, 0.3569f, 1f);
-
         [SerializeField] private Image stateIndicator;
         [SerializeField] private Text descriptionText;
         [SerializeField] private Text progressText;
@@ -32,7 +29,9 @@ namespace DiviniumShardana.UI
         {
             descriptionText.text = description ?? string.Empty;
             progressText.text = progress ?? string.Empty;
-            stateIndicator.color = completed ? CompletedColor : ActiveColor;
+            stateIndicator.color = completed
+                ? DiviniumUiPalette.MutedGold(this)
+                : DiviniumUiPalette.NaturalAccent(this);
         }
     }
 }

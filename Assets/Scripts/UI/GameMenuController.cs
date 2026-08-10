@@ -27,9 +27,6 @@ namespace DiviniumShardana.UI
         private const string LocalizationTable = "UI_GameMenu";
 
         private static GameMenuController instance;
-        private static readonly Color AvailableTabText = new Color(0.9137255f, 0.8666667f, 0.7607843f, 1f);
-        private static readonly Color UnavailableTabText = new Color(0.42f, 0.45f, 0.46f, 1f);
-
         [Header("Scene-Driven UI")]
         [SerializeField] private GameMenuView sceneView;
 
@@ -651,8 +648,10 @@ namespace DiviniumShardana.UI
                     button.gameObject.name.EndsWith(selectedMarker.MarkerId, StringComparison.OrdinalIgnoreCase);
                 ColorBlock colors = button.colors;
                 colors.normalColor = selected
-                    ? new Color(0.24f, 0.28f, 0.3f, 1f)
-                    : new Color(0.08f, 0.095f, 0.12f, 0.96f);
+                    ? DiviniumUiPalette.Slate(button)
+                    : DiviniumUiPalette.WithAlpha(
+                        DiviniumUiPalette.Abyss(button),
+                        0.96f);
                 button.colors = colors;
             }
         }
@@ -1754,16 +1753,16 @@ namespace DiviniumShardana.UI
             }
         }
 
-        private static Color InventoryCategoryColor(ItemCategory category)
+        private Color InventoryCategoryColor(ItemCategory category)
         {
             switch (category)
             {
                 case ItemCategory.Talisman:
-                    return new Color(0.76f, 0.53f, 0.16f, 1f);
+                    return DiviniumUiPalette.MutedGold(activeView);
                 case ItemCategory.KeyItem:
-                    return new Color(0.72f, 0.72f, 0.68f, 1f);
+                    return DiviniumUiPalette.Parchment(activeView);
                 default:
-                    return new Color(0.04f, 0.66f, 0.68f, 1f);
+                    return DiviniumUiPalette.NaturalAccent(activeView);
             }
         }
 
@@ -2015,7 +2014,7 @@ namespace DiviniumShardana.UI
             activeView.partyPortraitImage.preserveAspect = true;
             activeView.partyPortraitImage.color = definition.Portrait != null
                 ? Color.white
-                : new Color(0.04f, 0.66f, 0.68f, 1f);
+                : DiviniumUiPalette.NaturalAccent(activeView);
             SetText(activeView.partyNameText, ResolveCharacterName(member.characterId));
             SetText(
                 activeView.partyRoleText,
@@ -3105,8 +3104,10 @@ namespace DiviniumShardana.UI
 
             ColorBlock colors = button.colors;
             colors.normalColor = selected
-                ? new Color(0.18f, 0.22f, 0.24f, 1f)
-                : new Color(0.065f, 0.075f, 0.09f, 0.98f);
+                ? DiviniumUiPalette.Slate(button)
+                : DiviniumUiPalette.WithAlpha(
+                    DiviniumUiPalette.Abyss(button),
+                    0.96f);
             button.colors = colors;
         }
 
@@ -3118,7 +3119,11 @@ namespace DiviniumShardana.UI
             }
             if (label != null)
             {
-                label.color = available ? AvailableTabText : UnavailableTabText;
+                label.color = available
+                    ? DiviniumUiPalette.PrimaryText(label)
+                    : DiviniumUiPalette.WithAlpha(
+                        DiviniumUiPalette.InactiveText(label),
+                        0.55f);
             }
         }
 

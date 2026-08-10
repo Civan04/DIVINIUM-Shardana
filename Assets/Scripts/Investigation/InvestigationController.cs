@@ -592,7 +592,7 @@ namespace DiviniumShardana.Investigation
             sceneView.feedbackText.text = feedback;
             sceneView.feedbackText.color = feedbackIsError
                 ? new Color(0.86f, 0.34f, 0.26f, 1f)
-                : new Color(0.04f, 0.66f, 0.68f, 1f);
+                : DiviniumUiPalette.NaturalAccent(sceneView);
         }
 
         private bool CanTestHypothesis(

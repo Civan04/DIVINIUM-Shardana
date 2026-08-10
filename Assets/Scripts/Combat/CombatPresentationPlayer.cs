@@ -1,6 +1,8 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using DiviniumShardana.UI;
+using DiviniumShardana.Gameplay;
 using DiviniumShardana.Settings;
 using UnityEngine;
 
@@ -27,19 +29,19 @@ namespace DiviniumShardana.Combat
 
         [Header("Palette")]
         [SerializeField] private Color actionColor =
-            new Color(0.9137f, 0.8667f, 0.7608f, 1f);
+            new Color32(243, 232, 206, 255);
         [SerializeField] private Color damageColor =
             new Color(0.85f, 0.28f, 0.25f, 1f);
         [SerializeField] private Color criticalColor =
-            new Color(1f, 0.69f, 0.19f, 1f);
+            new Color32(199, 161, 91, 255);
         [SerializeField] private Color recoveryColor =
-            new Color(0.24f, 0.78f, 0.52f, 1f);
+            new Color32(88, 117, 109, 255);
         [SerializeField] private Color energyColor =
-            new Color(0.08f, 0.75f, 0.82f, 1f);
+            new Color32(70, 101, 166, 255);
         [SerializeField] private Color guardColor =
-            new Color(0.82f, 0.61f, 0.24f, 1f);
+            new Color32(169, 120, 60, 255);
         [SerializeField] private Color neutralColor =
-            new Color(0.75f, 0.75f, 0.72f, 1f);
+            new Color32(184, 170, 140, 255);
 
         [Header("Optional Combat Audio")]
         [SerializeField] private AudioSource audioSource;
@@ -376,7 +378,7 @@ namespace DiviniumShardana.Combat
             {
                 card.ApplyPresentationFrame(
                     color,
-                    0.34f,
+                    AdjustFlashAlpha(0.34f),
                     1f,
                     0f,
                     card.RestingAlpha);
@@ -454,7 +456,7 @@ namespace DiviniumShardana.Combat
 
                 card.ApplyPresentationFrame(
                     color,
-                    overlayAlpha,
+                    AdjustFlashAlpha(overlayAlpha),
                     scale,
                     rotation,
                     canvasAlpha);
@@ -647,6 +649,14 @@ namespace DiviniumShardana.Combat
                     PlayClip(combatEvent.Critical
                         ? criticalClip
                         : damageClip);
+                    ControllerVibration.Pulse(
+                        combatEvent.Critical ? 0.72f : 0.42f,
+                        combatEvent.Critical ? 0.95f : 0.62f,
+                        combatEvent.Critical ? 0.18f : 0.11f);
+                    ZoneCameraController.RequestMainCameraShake(
+                        combatEvent.Critical ? 0.16f : 0.08f,
+                        combatEvent.Critical ? 0.18f : 0.11f,
+                        combatEvent.Critical ? 34f : 28f);
                     break;
                 case CombatEventKind.Healing:
                 case CombatEventKind.Energy:
@@ -654,6 +664,7 @@ namespace DiviniumShardana.Combat
                     break;
                 case CombatEventKind.Guard:
                     PlayClip(guardClip);
+                    ControllerVibration.Pulse(0.24f, 0.12f, 0.08f);
                     break;
                 case CombatEventKind.Dodge:
                 case CombatEventKind.Miss:
@@ -661,6 +672,11 @@ namespace DiviniumShardana.Combat
                     break;
                 case CombatEventKind.Knockout:
                     PlayClip(knockoutClip);
+                    ControllerVibration.Pulse(0.85f, 1f, 0.24f);
+                    ZoneCameraController.RequestMainCameraShake(
+                        0.2f,
+                        0.24f,
+                        32f);
                     break;
                 case CombatEventKind.Failed:
                 case CombatEventKind.Defeat:
@@ -728,5 +744,12 @@ namespace DiviniumShardana.Combat
 
         private static bool ReduceMotionEnabled =>
             GameSettingsStore.ReduceMotion;
+
+        private static float AdjustFlashAlpha(float alpha)
+        {
+            return GameSettingsStore.ReduceFlashes
+                ? alpha * 0.25f
+                : alpha;
+        }
     }
 }

@@ -265,7 +265,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000063
-    m_Localized: Riduce pulsazioni e movimento delle transizioni del menu.
+    m_Localized: Riduce transizioni dell'interfaccia, movimenti di combattimento,
+      animazioni di caricamento e vibrazione della telecamera.
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000064
@@ -273,7 +274,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000065
-    m_Localized: Salva la preferenza dei sottotitoli per dialoghi e scene.
+    m_Localized: Attiva i sottotitoli opzionali quando dialoghi doppiati o sequenze
+      cinematiche li prevedono.
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000066
@@ -456,6 +458,155 @@ MonoBehaviour:
   - m_Id: 13683257330077698
     m_Localized: "Modifica la velocit\xE0 di transizioni, feedback delle azioni e
       pause visive senza cambiare le regole della battaglia."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13743338872606720
+    m_Localized: Ricorda ultimo bersaglio valido
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13743338922938368
+    m_Localized: Preseleziona l'ultimo bersaglio compatibile di ogni membro del party
+      finche rimane disponibile.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13743338922938369
+    m_Localized: Suggerimenti di combattimento
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13743338922938370
+    m_Localized: Mostra spiegazioni contestuali per comandi, Tecniche, oggetti, bersagli
+      e sequenza prevista.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13743338922938371
+    m_Localized: Apri registro automaticamente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13743338922938372
+    m_Localized: Apre il registro all'inizio dello scontro. Puoi comunque aprirlo
+      o chiuderlo durante il combattimento.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14495728475279360
+    m_Localized: Orientamento minimappa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14495728500445184
+    m_Localized: Mantiene il nord in alto oppure ruota la minimappa per lasciare
+      in alto la direzione del giocatore.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14495728500445185
+    m_Localized: Indicatori missione
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14495728500445186
+    m_Localized: Mostra o nasconde i marker delle missioni sulla minimappa e sulla
+      mappa completa.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14495728500445187
+    m_Localized: Prompt di interazione
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14495728500445188
+    m_Localized: Mostra o nasconde il comando di interazione vicino durante l'esplorazione.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14495728500445189
+    m_Localized: Ricorda missione seguita
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14495728500445190
+    m_Localized: Ripristina la missione seguita quando viene caricato di nuovo lo
+      stesso salvataggio.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14495728500445191
+    m_Localized: "Modalit\xE0 corsa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14495728500445192
+    m_Localized: Sceglie se il comando Corsa deve essere tenuto premuto oppure attivato
+      e disattivato a ogni pressione.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14495728500445193
+    m_Localized: Vibrazione controller
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14495728500445194
+    m_Localized: "Regola l'intensit\xE0 del feedback del controller durante interazioni
+      e combattimenti."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14495728500445195
+    m_Localized: Zona morta levetta controller
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14495728500445196
+    m_Localized: Regola quanto deve muoversi la levetta prima che venga rilevato
+      l'input.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14502641975922688
+    m_Localized: Gamma dinamica
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14502642001088512
+    m_Localized: Controlla la compressione dei picchi. Completa mantiene il mix originale,
+      mentre Notte attenua i suoni forti per l'ascolto a basso volume.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14502642001088513
+    m_Localized: Disattiva audio in secondo piano
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14502642001088514
+    m_Localized: Mette in pausa tutto l'audio del gioco quando e attiva un'altra
+      applicazione.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14502642001088515
+    m_Localized: Luminosita / Gamma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14502642001088516
+    m_Localized: Regola l'esposizione del mondo senza modificare la luminosita dell'interfaccia.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14502642001088517
+    m_Localized: Vibrazione telecamera
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14502642001088518
+    m_Localized: Regola l'intensita dei movimenti della telecamera causati dagli
+      impatti e dagli eventi. Riduci movimento li disattiva sempre.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14502642001088519
+    m_Localized: Riduci lampi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14502642001088520
+    m_Localized: Attenua i fulmini e i lampi rapidi del combattimento.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14502642001088521
+    m_Localized: Dimensione sottotitoli
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14502642001088522
+    m_Localized: Modifica la dimensione dei testi di dialogo e narrativi senza ridimensionare
+      il resto dell'interfaccia.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14502642001088523
+    m_Localized: Sfondo sottotitoli
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14502642001088524
+    m_Localized: Sceglie l'opacita dello sfondo dietro ai testi di dialogo e narrativi.
     m_Metadata:
       m_Items: []
   references:

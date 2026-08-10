@@ -16,6 +16,7 @@ namespace DiviniumShardana.Gameplay
 
         public CameraProfile Profile => profile;
         public int Priority => priority;
+        public ZoneCameraController CameraController => cameraController;
 
         private void Reset()
         {
@@ -75,10 +76,27 @@ namespace DiviniumShardana.Gameplay
             zoneCollider.isTrigger = true;
         }
 
+        public void SynchronizePlayerState(PlayerMotor player)
+        {
+            trackedPlayer = player;
+            bool containsPlayer = trackedPlayer != null && ContainsPlayer(trackedPlayer);
+            playerInside = containsPlayer;
+            if (containsPlayer)
+            {
+                cameraController?.EnterZone(this);
+            }
+            else
+            {
+                cameraController?.ExitZone(this);
+            }
+        }
+
         private bool ContainsPlayer(PlayerMotor player)
         {
             CharacterController controller = player.GetComponent<CharacterController>();
-            Vector3 samplePoint = controller != null ? controller.bounds.center : player.transform.position + Vector3.up;
+            Vector3 samplePoint = controller != null
+                ? player.transform.TransformPoint(controller.center)
+                : player.transform.position + Vector3.up;
             Vector3 localPoint = transform.InverseTransformPoint(samplePoint) - zoneCollider.center;
             Vector3 halfSize = zoneCollider.size * 0.5f;
             return Mathf.Abs(localPoint.x) <= halfSize.x &&

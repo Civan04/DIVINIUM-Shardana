@@ -373,7 +373,9 @@ namespace DiviniumShardana.Story
             float from,
             float to)
         {
-            float duration = Mathf.Max(0f, fadeDuration);
+            float duration = GameSettingsStore.ReduceMotion
+                ? 0f
+                : Mathf.Max(0f, fadeDuration);
             if (duration <= 0f)
             {
                 group.alpha = to;

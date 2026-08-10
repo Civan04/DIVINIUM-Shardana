@@ -545,7 +545,7 @@ namespace DiviniumShardana.Editor
                         pixel.r * 0.2126f +
                         pixel.g * 0.7152f +
                         pixel.b * 0.0722f;
-                    if (luminance < 0.07f)
+                    if (luminance < 0.13f)
                     {
                         darkSamples++;
                     }
@@ -560,8 +560,9 @@ namespace DiviniumShardana.Editor
                         warmAccentSamples++;
                     }
                     if (pixel.g > 0.35f &&
-                        pixel.b > 0.35f &&
-                        pixel.r < 0.3f)
+                        pixel.b > 0.32f &&
+                        pixel.r < 0.42f &&
+                        pixel.g > pixel.r * 1.08f)
                     {
                         coolAccentSamples++;
                     }

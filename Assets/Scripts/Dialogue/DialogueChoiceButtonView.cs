@@ -60,6 +60,7 @@ namespace DiviniumShardana.Dialogue
 
         public void OnSelect(BaseEventData eventData)
         {
+            UIAudioService.Play(UISound.Hover);
             preview?.Invoke(choiceIndex);
         }
 

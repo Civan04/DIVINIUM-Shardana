@@ -44,4 +44,86 @@ namespace DiviniumShardana.UI
         public float InactiveTextAlpha => inactiveTextAlpha;
         public float GlowAlpha => glowAlpha;
     }
+
+    public static class DiviniumUiPalette
+    {
+        public static Color DefaultAbyss =>
+            new Color32(17, 24, 43, 255);
+        public static Color DefaultSlate =>
+            new Color32(38, 52, 71, 255);
+        public static Color DefaultParchment =>
+            new Color32(233, 221, 194, 255);
+        public static Color DefaultPrimaryText =>
+            new Color32(243, 232, 206, 255);
+        public static Color DefaultInactiveText =>
+            new Color32(184, 170, 140, 255);
+        public static Color DefaultBronze =>
+            new Color32(169, 120, 60, 255);
+        public static Color DefaultMutedGold =>
+            new Color32(199, 161, 91, 255);
+        public static Color DefaultNaturalAccent =>
+            new Color32(88, 117, 109, 255);
+        public static Color DefaultLeviathan =>
+            new Color32(37, 62, 120, 255);
+
+        public static Color Abyss(Component source)
+        {
+            DiviniumUiTheme theme = DiviniumUiThemeContext.Resolve(source);
+            return theme != null ? theme.Abyss : DefaultAbyss;
+        }
+
+        public static Color Slate(Component source)
+        {
+            DiviniumUiTheme theme = DiviniumUiThemeContext.Resolve(source);
+            return theme != null ? theme.Slate : DefaultSlate;
+        }
+
+        public static Color Parchment(Component source)
+        {
+            DiviniumUiTheme theme = DiviniumUiThemeContext.Resolve(source);
+            return theme != null ? theme.Parchment : DefaultParchment;
+        }
+
+        public static Color PrimaryText(Component source)
+        {
+            DiviniumUiTheme theme = DiviniumUiThemeContext.Resolve(source);
+            return theme != null ? theme.PrimaryText : DefaultPrimaryText;
+        }
+
+        public static Color InactiveText(Component source)
+        {
+            DiviniumUiTheme theme = DiviniumUiThemeContext.Resolve(source);
+            return theme != null ? theme.InactiveText : DefaultInactiveText;
+        }
+
+        public static Color Bronze(Component source)
+        {
+            DiviniumUiTheme theme = DiviniumUiThemeContext.Resolve(source);
+            return theme != null ? theme.Bronze : DefaultBronze;
+        }
+
+        public static Color MutedGold(Component source)
+        {
+            DiviniumUiTheme theme = DiviniumUiThemeContext.Resolve(source);
+            return theme != null ? theme.MutedGold : DefaultMutedGold;
+        }
+
+        public static Color NaturalAccent(Component source)
+        {
+            DiviniumUiTheme theme = DiviniumUiThemeContext.Resolve(source);
+            return theme != null ? theme.NaturalAccent : DefaultNaturalAccent;
+        }
+
+        public static Color Leviathan(Component source)
+        {
+            DiviniumUiTheme theme = DiviniumUiThemeContext.Resolve(source);
+            return theme != null ? theme.Leviathan : DefaultLeviathan;
+        }
+
+        public static Color WithAlpha(Color color, float alpha)
+        {
+            color.a = Mathf.Clamp01(alpha);
+            return color;
+        }
+    }
 }

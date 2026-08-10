@@ -1,4 +1,5 @@
 using DiviniumShardana.UI;
+using DiviniumShardana.Settings;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -70,6 +71,12 @@ namespace DiviniumShardana.Gameplay
             string bindingFallback,
             string prompt)
         {
+            if (!GameSettingsStore.ShowInteractionPrompts)
+            {
+                HidePrompt();
+                return;
+            }
+
             if (promptRoot == null || promptText == null)
             {
                 return;

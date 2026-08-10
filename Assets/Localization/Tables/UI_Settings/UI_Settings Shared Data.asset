@@ -443,6 +443,142 @@ MonoBehaviour:
     m_Key: settings.game.combat_presentation_speed.help
     m_Metadata:
       m_Items: []
+  - m_Id: 13743338872606720
+    m_Key: settings.game.remember_combat_target.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13743338922938368
+    m_Key: settings.game.remember_combat_target.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13743338922938369
+    m_Key: settings.game.combat_hints.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13743338922938370
+    m_Key: settings.game.combat_hints.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13743338922938371
+    m_Key: settings.game.auto_open_combat_log.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13743338922938372
+    m_Key: settings.game.auto_open_combat_log.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14495728475279360
+    m_Key: settings.game.minimap_orientation.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14495728500445184
+    m_Key: settings.game.minimap_orientation.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14495728500445185
+    m_Key: settings.game.quest_indicators.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14495728500445186
+    m_Key: settings.game.quest_indicators.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14495728500445187
+    m_Key: settings.game.interaction_prompts.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14495728500445188
+    m_Key: settings.game.interaction_prompts.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14495728500445189
+    m_Key: settings.game.remember_tracked_quest.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14495728500445190
+    m_Key: settings.game.remember_tracked_quest.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14495728500445191
+    m_Key: settings.game.sprint_mode.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14495728500445192
+    m_Key: settings.game.sprint_mode.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14495728500445193
+    m_Key: settings.controller.vibration.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14495728500445194
+    m_Key: settings.controller.vibration.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14495728500445195
+    m_Key: settings.controller.deadzone.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14495728500445196
+    m_Key: settings.controller.deadzone.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14502641975922688
+    m_Key: settings.audio.dynamic_range.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14502642001088512
+    m_Key: settings.audio.dynamic_range.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14502642001088513
+    m_Key: settings.audio.mute_unfocused.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14502642001088514
+    m_Key: settings.audio.mute_unfocused.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14502642001088515
+    m_Key: settings.display.brightness.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14502642001088516
+    m_Key: settings.display.brightness.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14502642001088517
+    m_Key: settings.accessibility.camera_shake.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14502642001088518
+    m_Key: settings.accessibility.camera_shake.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14502642001088519
+    m_Key: settings.accessibility.reduce_flashes.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14502642001088520
+    m_Key: settings.accessibility.reduce_flashes.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14502642001088521
+    m_Key: settings.accessibility.subtitle_size.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14502642001088522
+    m_Key: settings.accessibility.subtitle_size.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14502642001088523
+    m_Key: settings.accessibility.subtitle_background.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14502642001088524
+    m_Key: settings.accessibility.subtitle_background.help
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

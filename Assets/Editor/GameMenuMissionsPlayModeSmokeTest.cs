@@ -124,6 +124,14 @@ namespace DiviniumShardana.Editor
                 Require(shardProgress != null && weatherProgress != null,
                     "Cheat-room interaction progress components are missing.");
                 Require(mainCamera != null, "Gameplay has no main camera.");
+                questLog.ConfigureStartingQuests(
+                    new[]
+                    {
+                        OrientationQuestId,
+                        WeatherQuestId,
+                        CombatQuestId
+                    },
+                    OrientationQuestId);
                 questLog.RestoreSave(new GameSaveData());
                 Require(questLog.FindQuest(OrientationQuestId) != null,
                     "Prototype orientation mission was not initialized.");

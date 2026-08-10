@@ -103,6 +103,209 @@ namespace DiviniumShardana.Editor
                 "Velocit\u00e0 presentazione combattimento",
                 "Changes the speed of combat transitions, action feedback, and visual pauses without changing battle rules.",
                 "Modifica la velocit\u00e0 di transizioni, feedback delle azioni e pause visive senza cambiare le regole della battaglia."),
+            new GameplaySettingRow(
+                "Remember Combat Target Row",
+                "Remember Combat Target Value Button",
+                "rememberCombatTargetButton",
+                "rememberCombatTargetValueText",
+                "settings.game.remember_combat_target.label",
+                "settings.game.remember_combat_target.help",
+                "Remember Last Valid Target",
+                "Ricorda ultimo bersaglio valido",
+                "Preselects each party member's most recent compatible target while it remains available.",
+                "Preseleziona l'ultimo bersaglio compatibile di ogni membro del party finche rimane disponibile."),
+            new GameplaySettingRow(
+                "Combat Hints Row",
+                "Combat Hints Value Button",
+                "combatHintsButton",
+                "combatHintsValueText",
+                "settings.game.combat_hints.label",
+                "settings.game.combat_hints.help",
+                "Combat Hints",
+                "Suggerimenti di combattimento",
+                "Shows contextual explanations for commands, Techniques, items, targets, and the projected timeline.",
+                "Mostra spiegazioni contestuali per comandi, Tecniche, oggetti, bersagli e sequenza prevista."),
+            new GameplaySettingRow(
+                "Auto Open Combat Log Row",
+                "Auto Open Combat Log Value Button",
+                "autoOpenCombatLogButton",
+                "autoOpenCombatLogValueText",
+                "settings.game.auto_open_combat_log.label",
+                "settings.game.auto_open_combat_log.help",
+                "Auto-open Combat Log",
+                "Apri registro automaticamente",
+                "Opens the combat log when an encounter begins. It can still be opened or closed during combat.",
+                "Apre il registro all'inizio dello scontro. Puoi comunque aprirlo o chiuderlo durante il combattimento."),
+            new GameplaySettingRow(
+                "Minimap Orientation Row",
+                "Minimap Orientation Value Button",
+                "minimapOrientationButton",
+                "minimapOrientationValueText",
+                "settings.game.minimap_orientation.label",
+                "settings.game.minimap_orientation.help",
+                "Minimap Orientation",
+                "Orientamento minimappa",
+                "Keeps north at the top or rotates the minimap so the player's facing direction stays at the top.",
+                "Mantiene il nord in alto oppure ruota la minimappa per lasciare in alto la direzione del giocatore."),
+            new GameplaySettingRow(
+                "Quest Indicators Row",
+                "Quest Indicators Value Button",
+                "questIndicatorsButton",
+                "questIndicatorsValueText",
+                "settings.game.quest_indicators.label",
+                "settings.game.quest_indicators.help",
+                "Quest Indicators",
+                "Indicatori missione",
+                "Shows or hides quest markers on the minimap and full map.",
+                "Mostra o nasconde i marker delle missioni sulla minimappa e sulla mappa completa."),
+            new GameplaySettingRow(
+                "Interaction Prompts Row",
+                "Interaction Prompts Value Button",
+                "interactionPromptsButton",
+                "interactionPromptsValueText",
+                "settings.game.interaction_prompts.label",
+                "settings.game.interaction_prompts.help",
+                "Interaction Prompts",
+                "Prompt di interazione",
+                "Shows or hides the nearby interaction command while exploring.",
+                "Mostra o nasconde il comando di interazione vicino durante l'esplorazione."),
+            new GameplaySettingRow(
+                "Remember Tracked Quest Row",
+                "Remember Tracked Quest Value Button",
+                "rememberTrackedQuestButton",
+                "rememberTrackedQuestValueText",
+                "settings.game.remember_tracked_quest.label",
+                "settings.game.remember_tracked_quest.help",
+                "Remember Tracked Quest",
+                "Ricorda missione seguita",
+                "Restores the tracked mission when the same save is loaded again.",
+                "Ripristina la missione seguita quando viene caricato di nuovo lo stesso salvataggio."),
+            new GameplaySettingRow(
+                "Sprint Mode Row",
+                "Sprint Mode Value Button",
+                "sprintModeButton",
+                "sprintModeValueText",
+                "settings.game.sprint_mode.label",
+                "settings.game.sprint_mode.help",
+                "Sprint Mode",
+                "Modalit\u00e0 corsa",
+                "Chooses whether Sprint must be held or toggled with each press.",
+                "Sceglie se il comando Corsa deve essere tenuto premuto oppure attivato e disattivato a ogni pressione."),
+        };
+
+        private static readonly GameplaySettingRow[] ControllerSettingRows =
+        {
+            new GameplaySettingRow(
+                "Controller Vibration Row",
+                "Controller Vibration Value Button",
+                "controllerVibrationButton",
+                "controllerVibrationValueText",
+                "settings.controller.vibration.label",
+                "settings.controller.vibration.help",
+                "Controller Vibration",
+                "Vibrazione controller",
+                "Sets the strength of controller feedback during interactions and combat.",
+                "Regola l'intensit\u00e0 del feedback del controller durante interazioni e combattimenti."),
+            new GameplaySettingRow(
+                "Controller Dead Zone Row",
+                "Controller Dead Zone Value Button",
+                "controllerDeadzoneButton",
+                "controllerDeadzoneValueText",
+                "settings.controller.deadzone.label",
+                "settings.controller.deadzone.help",
+                "Controller Stick Dead Zone",
+                "Zona morta levetta controller",
+                "Adjusts how far the movement stick must move before input is detected.",
+                "Regola quanto deve muoversi la levetta prima che venga rilevato l'input."),
+        };
+
+        private static readonly GameplaySettingRow[] AudioSettingRows =
+        {
+            new GameplaySettingRow(
+                "Dynamic Range Row",
+                "Dynamic Range Value Button",
+                "dynamicRangeButton",
+                "dynamicRangeValueText",
+                "settings.audio.dynamic_range.label",
+                "settings.audio.dynamic_range.help",
+                "Dynamic Range",
+                "Gamma dinamica",
+                "Controls peak compression. Full preserves the original mix, while Night softens loud sounds for low-volume listening.",
+                "Controlla la compressione dei picchi. Completa mantiene il mix originale, mentre Notte attenua i suoni forti per l'ascolto a basso volume."),
+            new GameplaySettingRow(
+                "Mute Audio When Unfocused Row",
+                "Mute Audio When Unfocused Value Button",
+                "muteAudioWhenUnfocusedButton",
+                "muteAudioWhenUnfocusedValueText",
+                "settings.audio.mute_unfocused.label",
+                "settings.audio.mute_unfocused.help",
+                "Mute Audio When Unfocused",
+                "Disattiva audio in secondo piano",
+                "Pauses all game audio while another application has focus.",
+                "Mette in pausa tutto l'audio del gioco quando e attiva un'altra applicazione."),
+        };
+
+        private static readonly GameplaySettingRow[] DisplaySettingRows =
+        {
+            new GameplaySettingRow(
+                "Brightness Row",
+                "Brightness Value Button",
+                "brightnessButton",
+                "brightnessValueText",
+                "settings.display.brightness.label",
+                "settings.display.brightness.help",
+                "Brightness / Gamma",
+                "Luminosita / Gamma",
+                "Adjusts world exposure without changing the interface brightness.",
+                "Regola l'esposizione del mondo senza modificare la luminosita dell'interfaccia."),
+        };
+
+        private static readonly GameplaySettingRow[] AccessibilitySettingRows =
+        {
+            new GameplaySettingRow(
+                "Camera Shake Row",
+                "Camera Shake Value Button",
+                "cameraShakeButton",
+                "cameraShakeValueText",
+                "settings.accessibility.camera_shake.label",
+                "settings.accessibility.camera_shake.help",
+                "Camera Shake",
+                "Vibrazione telecamera",
+                "Sets the strength of camera movement caused by combat impacts and world events. Reduce Motion always disables it.",
+                "Regola l'intensita dei movimenti della telecamera causati dagli impatti e dagli eventi. Riduci movimento li disattiva sempre."),
+            new GameplaySettingRow(
+                "Reduce Flashes Row",
+                "Reduce Flashes Value Button",
+                "reduceFlashesButton",
+                "reduceFlashesValueText",
+                "settings.accessibility.reduce_flashes.label",
+                "settings.accessibility.reduce_flashes.help",
+                "Reduce Flashes",
+                "Riduci lampi",
+                "Softens lightning and rapid combat flashes.",
+                "Attenua i fulmini e i lampi rapidi del combattimento."),
+            new GameplaySettingRow(
+                "Subtitle Size Row",
+                "Subtitle Size Value Button",
+                "subtitleSizeButton",
+                "subtitleSizeValueText",
+                "settings.accessibility.subtitle_size.label",
+                "settings.accessibility.subtitle_size.help",
+                "Subtitle Size",
+                "Dimensione sottotitoli",
+                "Changes the size of dialogue and narrative text without resizing the rest of the interface.",
+                "Modifica la dimensione dei testi di dialogo e narrativi senza ridimensionare il resto dell'interfaccia."),
+            new GameplaySettingRow(
+                "Subtitle Background Row",
+                "Subtitle Background Value Button",
+                "subtitleBackgroundButton",
+                "subtitleBackgroundValueText",
+                "settings.accessibility.subtitle_background.label",
+                "settings.accessibility.subtitle_background.help",
+                "Subtitle Background",
+                "Sfondo sottotitoli",
+                "Chooses the opacity of the background behind dialogue and narrative text.",
+                "Sceglie l'opacita dello sfondo dietro ai testi di dialogo e narrativi."),
         };
 
         [MenuItem("DIVINIUM/Settings/Rebuild Shared Settings Menu")]
@@ -243,11 +446,77 @@ namespace DiviniumShardana.Editor
                         GameplaySettingRows[i],
                         references);
                 }
+
+                Transform controllerPage = FindDescendant(
+                    root.transform,
+                    "Controller Bindings Page");
+                RectTransform controllerContent = controllerPage != null
+                    ? FindDescendant(controllerPage, "Content") as RectTransform
+                    : null;
+                Transform movementRow = controllerContent != null
+                    ? FindDescendant(controllerContent, "Movement Control Row")
+                    : null;
+                if (controllerContent == null || movementRow == null)
+                {
+                    throw new MissingReferenceException(
+                        "The shared Controller settings page is incomplete.");
+                }
+
+                int firstControllerSibling = movementRow.GetSiblingIndex() + 1;
+                for (int i = 0; i < ControllerSettingRows.Length; i++)
+                {
+                    ConfigureGameplaySettingRow(
+                        controllerContent,
+                        template,
+                        firstControllerSibling + i,
+                        ControllerSettingRows[i],
+                        references);
+                }
+
+                RectTransform audioContent = GetPageContent(
+                    root.transform,
+                    "Audio Page");
+                RectTransform displayContent = GetPageContent(
+                    root.transform,
+                    "Display Page");
+                RectTransform accessibilityContent = GetPageContent(
+                    root.transform,
+                    "Accessibility Page");
+                ConfigureSettingRows(
+                    audioContent,
+                    "Output Device Row",
+                    template,
+                    AudioSettingRows,
+                    references);
+                ConfigureSettingRows(
+                    displayContent,
+                    "Maximum FPS Row",
+                    template,
+                    DisplaySettingRows,
+                    references);
+                ConfigureSettingRows(
+                    accessibilityContent,
+                    "Subtitles Row",
+                    template,
+                    AccessibilitySettingRows,
+                    references);
                 serializedView.ApplyModifiedPropertiesWithoutUndo();
 
                 EnsureScrollableContent(content);
                 ConfigurePageFrame(content);
                 NormalizeRows(content);
+                EnsureScrollableContent(controllerContent);
+                ConfigurePageFrame(controllerContent);
+                NormalizeRows(controllerContent);
+                EnsureScrollableContent(audioContent);
+                ConfigurePageFrame(audioContent);
+                NormalizeRows(audioContent);
+                EnsureScrollableContent(displayContent);
+                ConfigurePageFrame(displayContent);
+                NormalizeRows(displayContent);
+                EnsureScrollableContent(accessibilityContent);
+                ConfigurePageFrame(accessibilityContent);
+                NormalizeRows(accessibilityContent);
                 ConfigureFirstSelectables(root);
                 PrefabUtility.SaveAsPrefabAsset(
                     root,
@@ -330,6 +599,49 @@ namespace DiviniumShardana.Editor
             EditorUtility.SetDirty(row.gameObject);
         }
 
+        private static RectTransform GetPageContent(
+            Transform root,
+            string pageName)
+        {
+            Transform page = FindDescendant(root, pageName);
+            RectTransform content = page != null
+                ? FindDescendant(page, "Content") as RectTransform
+                : null;
+            if (content == null)
+            {
+                throw new MissingReferenceException(
+                    pageName + " has no settings content.");
+            }
+            return content;
+        }
+
+        private static void ConfigureSettingRows(
+            RectTransform content,
+            string anchorRowName,
+            Transform template,
+            GameplaySettingRow[] rows,
+            SerializedProperty references)
+        {
+            Transform anchor = FindDescendant(content, anchorRowName);
+            if (anchor == null)
+            {
+                throw new MissingReferenceException(
+                    content.name + " has no anchor row '" +
+                    anchorRowName + "'.");
+            }
+
+            int firstSibling = anchor.GetSiblingIndex() + 1;
+            for (int i = 0; i < rows.Length; i++)
+            {
+                ConfigureGameplaySettingRow(
+                    content,
+                    template,
+                    firstSibling + i,
+                    rows[i],
+                    references);
+            }
+        }
+
         private static void SetGameplayLocalizationEntries()
         {
             StringTableCollection collection = LocalizationEditorSettings
@@ -356,6 +668,41 @@ namespace DiviniumShardana.Editor
                 SetTableEntry(english, row.helpKey, row.englishHelp);
                 SetTableEntry(italian, row.helpKey, row.italianHelp);
             }
+            for (int i = 0; i < ControllerSettingRows.Length; i++)
+            {
+                GameplaySettingRow row = ControllerSettingRows[i];
+                SetTableEntry(english, row.labelKey, row.englishLabel);
+                SetTableEntry(italian, row.labelKey, row.italianLabel);
+                SetTableEntry(english, row.helpKey, row.englishHelp);
+                SetTableEntry(italian, row.helpKey, row.italianHelp);
+            }
+            SetLocalizationEntries(english, italian, AudioSettingRows);
+            SetLocalizationEntries(english, italian, DisplaySettingRows);
+            SetLocalizationEntries(
+                english,
+                italian,
+                AccessibilitySettingRows);
+            SetTableEntry(
+                english,
+                "settings.accessibility.reduce_motion.help",
+                "Reduces interface transitions, combat motion, loading " +
+                "animation, and camera shake.");
+            SetTableEntry(
+                italian,
+                "settings.accessibility.reduce_motion.help",
+                "Riduce transizioni dell'interfaccia, movimenti di " +
+                "combattimento, animazioni di caricamento e vibrazione " +
+                "della telecamera.");
+            SetTableEntry(
+                english,
+                "settings.accessibility.subtitles.help",
+                "Enables optional subtitles when voiced dialogue or " +
+                "cinematics provide them.");
+            SetTableEntry(
+                italian,
+                "settings.accessibility.subtitles.help",
+                "Attiva i sottotitoli opzionali quando dialoghi doppiati " +
+                "o sequenze cinematiche li prevedono.");
             EditorUtility.SetDirty(english);
             EditorUtility.SetDirty(italian);
             EditorUtility.SetDirty(english.SharedData);
@@ -374,6 +721,21 @@ namespace DiviniumShardana.Editor
             else
             {
                 entry.Value = value;
+            }
+        }
+
+        private static void SetLocalizationEntries(
+            StringTable english,
+            StringTable italian,
+            GameplaySettingRow[] rows)
+        {
+            for (int i = 0; i < rows.Length; i++)
+            {
+                GameplaySettingRow row = rows[i];
+                SetTableEntry(english, row.labelKey, row.englishLabel);
+                SetTableEntry(italian, row.labelKey, row.italianLabel);
+                SetTableEntry(english, row.helpKey, row.englishHelp);
+                SetTableEntry(italian, row.helpKey, row.italianHelp);
             }
         }
 

@@ -1,5 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
+using DiviniumShardana.Settings;
+using DiviniumShardana.UI;
 
 namespace DiviniumShardana.Dialogue
 {
@@ -8,8 +10,6 @@ namespace DiviniumShardana.Dialogue
     {
         private static readonly Color LitPortraitColor = Color.white;
         private static readonly Color ShadowPortraitColor = new Color(0.32f, 0.34f, 0.38f, 1f);
-        private static readonly Color ActiveToolColor = new Color(0.23f, 0.55f, 0.52f, 1f);
-        private static readonly Color InactiveToolColor = new Color(0.12f, 0.14f, 0.16f, 0.96f);
 
         [Header("Root")]
         [SerializeField] private Canvas canvas;
@@ -22,6 +22,7 @@ namespace DiviniumShardana.Dialogue
         [Header("Dialogue")]
         [SerializeField] private Text speakerNameText;
         [SerializeField] private Text lineText;
+        [SerializeField] private Image subtitleBackground;
         [SerializeField] private Button advanceButton;
         [SerializeField] private GameObject choicesRoot;
         [SerializeField] private DialogueChoiceButtonView[] choices;
@@ -48,6 +49,7 @@ namespace DiviniumShardana.Dialogue
         public CanvasGroup CanvasGroup => canvasGroup;
         public Text SpeakerNameText => speakerNameText;
         public Text LineText => lineText;
+        public Image SubtitleBackground => subtitleBackground;
         public Button AdvanceButton => advanceButton;
         public DialogueChoiceButtonView[] Choices => choices;
         public Button AutoPlayButton => autoPlayButton;
@@ -63,6 +65,7 @@ namespace DiviniumShardana.Dialogue
         public bool HasCoreReferences =>
             canvas != null && canvasGroup != null && visualNovelRoot != null && backgroundImage != null &&
             leftPortrait != null && rightPortrait != null && speakerNameText != null && lineText != null && advanceButton != null &&
+            subtitleBackground != null &&
             choicesRoot != null && choices != null && choices.Length == 3 && HasValidChoices() &&
             autoPlayButton != null && autoPlayLabel != null && autoPlayBackground != null &&
             fastForwardButton != null && fastForwardLabel != null && fastForwardBackground != null &&
@@ -121,6 +124,74 @@ namespace DiviniumShardana.Dialogue
             logScrollRect = configuredLogScrollRect;
             closeLogButton = configuredCloseLogButton;
             closeLogLabel = configuredCloseLogLabel;
+        }
+
+        private int baseLineFontSize;
+        private Color baseLineColor;
+        private Color baseSubtitleBackgroundColor;
+
+        private void Awake()
+        {
+            CaptureAccessibilityDefaults();
+        }
+
+        private void OnEnable()
+        {
+            GameSettingsStore.SettingsSaved +=
+                HandleSettingsSaved;
+            ApplySubtitleAccessibility(GameSettingsStore.Load());
+        }
+
+        private void OnDisable()
+        {
+            GameSettingsStore.SettingsSaved -=
+                HandleSettingsSaved;
+        }
+
+        public void ApplySubtitleAccessibility(GameSettingsData settings)
+        {
+            if (settings == null || lineText == null ||
+                subtitleBackground == null)
+            {
+                return;
+            }
+
+            CaptureAccessibilityDefaults();
+            lineText.fontSize = Mathf.Max(
+                1,
+                Mathf.RoundToInt(
+                    baseLineFontSize *
+                    GameSettingsStore.GetSubtitleScale(
+                        settings.subtitleSizeIndex)));
+            lineText.color = settings.highContrast
+                ? Color.white
+                : baseLineColor;
+
+            Color backgroundColor = baseSubtitleBackgroundColor;
+            backgroundColor.a = GameSettingsStore
+                .GetSubtitleBackgroundAlpha(
+                    settings.subtitleBackgroundIndex);
+            subtitleBackground.color = backgroundColor;
+        }
+
+        private void HandleSettingsSaved(GameSettingsData settings)
+        {
+            ApplySubtitleAccessibility(settings);
+        }
+
+        private void CaptureAccessibilityDefaults()
+        {
+            if (baseLineFontSize <= 0 && lineText != null)
+            {
+                baseLineFontSize = lineText.fontSize;
+                baseLineColor = lineText.color;
+            }
+            if (baseSubtitleBackgroundColor.a <= 0f &&
+                subtitleBackground != null)
+            {
+                baseSubtitleBackgroundColor =
+                    subtitleBackground.color;
+            }
         }
 
         public void SetVisibleImmediate(bool visible)
@@ -207,8 +278,17 @@ namespace DiviniumShardana.Dialogue
 
         public void SetToolStates(bool autoPlay, bool fastForward)
         {
-            autoPlayBackground.color = autoPlay ? ActiveToolColor : InactiveToolColor;
-            fastForwardBackground.color = fastForward ? ActiveToolColor : InactiveToolColor;
+            autoPlayBackground.color = ToolColor(autoPlay);
+            fastForwardBackground.color = ToolColor(fastForward);
+        }
+
+        private Color ToolColor(bool active)
+        {
+            return active
+                ? DiviniumUiPalette.NaturalAccent(this)
+                : DiviniumUiPalette.WithAlpha(
+                    DiviniumUiPalette.Abyss(this),
+                    0.96f);
         }
 
         public void SetLogVisible(bool visible, string title, string closeLabel, string content)

@@ -21,6 +21,9 @@ namespace DiviniumShardana.Settings
         public const string AudioOutputIndex = Prefix + "audio.output";
         public const string AudioOutputDeviceId =
             Prefix + "audio.output_device_id";
+        public const string DynamicRange = Prefix + "audio.dynamic_range";
+        public const string MuteAudioWhenUnfocused =
+            Prefix + "audio.mute_when_unfocused";
 
         public const string AutoAdvanceDialogues =
             Prefix + "game.auto_advance";
@@ -34,8 +37,24 @@ namespace DiviniumShardana.Settings
             Prefix + "game.fast_forward_mode";
         public const string RememberPreviousCombatCommands =
             Prefix + "game.remember_combat_commands";
+        public const string RememberLastCombatTarget =
+            Prefix + "game.remember_combat_target";
         public const string CombatPresentationSpeed =
             Prefix + "game.combat_presentation_speed";
+        public const string CombatHints =
+            Prefix + "game.combat_hints";
+        public const string AutoOpenCombatLog =
+            Prefix + "game.auto_open_combat_log";
+        public const string MinimapOrientation =
+            Prefix + "game.minimap_orientation";
+        public const string ShowQuestIndicators =
+            Prefix + "game.show_quest_indicators";
+        public const string ShowInteractionPrompts =
+            Prefix + "game.show_interaction_prompts";
+        public const string RememberTrackedQuest =
+            Prefix + "game.remember_tracked_quest";
+        public const string SprintMode =
+            Prefix + "game.sprint_mode";
 
         public const string GraphicsQuality = Prefix + "graphics.quality";
         public const string RenderScale = Prefix + "graphics.render_scale";
@@ -52,9 +71,14 @@ namespace DiviniumShardana.Settings
         public const string ScreenMode = Prefix + "display.mode";
         public const string Vsync = Prefix + "display.vsync";
         public const string FpsCap = Prefix + "display.fps";
+        public const string Brightness = Prefix + "display.brightness";
 
         public const string ControllerMove =
             Prefix + "bindings.controller.move";
+        public const string ControllerVibration =
+            Prefix + "controller.vibration";
+        public const string ControllerDeadzone =
+            Prefix + "controller.deadzone";
 
         public const string TextScale =
             Prefix + "accessibility.text_scale";
@@ -64,6 +88,14 @@ namespace DiviniumShardana.Settings
             Prefix + "accessibility.reduce_motion";
         public const string Subtitles =
             Prefix + "accessibility.subtitles";
+        public const string CameraShake =
+            Prefix + "accessibility.camera_shake";
+        public const string ReduceFlashes =
+            Prefix + "accessibility.reduce_flashes";
+        public const string SubtitleSize =
+            Prefix + "accessibility.subtitle_size";
+        public const string SubtitleBackground =
+            Prefix + "accessibility.subtitle_background";
 
         public static string Binding(
             GameSettingsInputDevice device,
@@ -78,7 +110,7 @@ namespace DiviniumShardana.Settings
 
     public static class GameSettingsStore
     {
-        public const int CurrentSchemaVersion = 3;
+        public const int CurrentSchemaVersion = 6;
 
         private static readonly float[] DialogueTextSpeedMultipliers =
         {
@@ -99,6 +131,66 @@ namespace DiviniumShardana.Settings
             0.75f,
             1f,
             1.5f
+        };
+
+        private static readonly float[] ControllerVibrationIntensities =
+        {
+            0f,
+            0.35f,
+            0.65f,
+            1f
+        };
+
+        private static readonly float[] ControllerDeadzones =
+        {
+            0.125f,
+            0.2f,
+            0.3f
+        };
+
+        private static readonly float[] BrightnessExposures =
+        {
+            -1f,
+            -0.5f,
+            0f,
+            0.5f,
+            1f
+        };
+
+        private static readonly float[] CameraShakeIntensities =
+        {
+            0f,
+            0.5f,
+            1f,
+            1.5f
+        };
+
+        private static readonly float[] SubtitleScales =
+        {
+            0.9f,
+            1f,
+            1.2f
+        };
+
+        private static readonly float[] SubtitleBackgroundAlphas =
+        {
+            0f,
+            0.72f,
+            0.95f
+        };
+
+        private static readonly float[] DynamicRangeThresholds =
+        {
+            0f,
+            -12f,
+            -24f
+        };
+
+        private static readonly float[] DynamicRangeMakeupGains =
+        {
+            0f,
+            2f,
+            5f
         };
 
         public static event Action<GameSettingsData> SettingsSaved;
@@ -137,12 +229,61 @@ namespace DiviniumShardana.Settings
             GameSettingsKeys.RememberPreviousCombatCommands,
             false);
 
+        public static bool RememberLastCombatTarget => ReadBool(
+            GameSettingsKeys.RememberLastCombatTarget,
+            true);
+
         public static float CombatPresentationSpeedMultiplier =>
             GetOptionMultiplier(
                 CombatPresentationSpeedMultipliers,
                 PlayerPrefs.GetInt(
                     GameSettingsKeys.CombatPresentationSpeed,
                     1));
+
+        public static bool CombatHints => ReadBool(
+            GameSettingsKeys.CombatHints,
+            true);
+
+        public static bool AutoOpenCombatLog => ReadBool(
+            GameSettingsKeys.AutoOpenCombatLog,
+            true);
+
+        public static bool RotateMinimapWithPlayer =>
+            PlayerPrefs.GetInt(GameSettingsKeys.MinimapOrientation, 0) == 1;
+
+        public static bool ShowQuestIndicators => ReadBool(
+            GameSettingsKeys.ShowQuestIndicators,
+            true);
+
+        public static bool ShowInteractionPrompts => ReadBool(
+            GameSettingsKeys.ShowInteractionPrompts,
+            true);
+
+        public static bool RememberTrackedQuest => ReadBool(
+            GameSettingsKeys.RememberTrackedQuest,
+            true);
+
+        public static bool ToggleSprint =>
+            PlayerPrefs.GetInt(GameSettingsKeys.SprintMode, 0) == 1;
+
+        public static float ControllerVibrationIntensity =>
+            GetOptionMultiplier(
+                ControllerVibrationIntensities,
+                PlayerPrefs.GetInt(
+                    GameSettingsKeys.ControllerVibration,
+                    2));
+
+        public static float ControllerDeadzone =>
+            GetControllerDeadzone(PlayerPrefs.GetInt(
+                GameSettingsKeys.ControllerDeadzone,
+                1));
+
+        public static float GetControllerDeadzone(int optionIndex)
+        {
+            return GetOptionMultiplier(
+                ControllerDeadzones,
+                optionIndex);
+        }
 
         public static bool ReduceMotion => ReadBool(
             GameSettingsKeys.ReduceMotion,
@@ -155,6 +296,64 @@ namespace DiviniumShardana.Settings
         public static bool SubtitlesEnabled => ReadBool(
             GameSettingsKeys.Subtitles,
             true);
+
+        public static bool MuteAudioWhenUnfocused => ReadBool(
+            GameSettingsKeys.MuteAudioWhenUnfocused,
+            true);
+
+        public static float BrightnessExposure => GetOptionMultiplier(
+            BrightnessExposures,
+            PlayerPrefs.GetInt(GameSettingsKeys.Brightness, 2));
+
+        public static float CameraShakeIntensity => ReduceMotion
+            ? 0f
+            : GetOptionMultiplier(
+                CameraShakeIntensities,
+                PlayerPrefs.GetInt(GameSettingsKeys.CameraShake, 2));
+
+        public static bool ReduceFlashes => ReadBool(
+            GameSettingsKeys.ReduceFlashes,
+            false);
+
+        public static float SubtitleScale => GetOptionMultiplier(
+            SubtitleScales,
+            PlayerPrefs.GetInt(GameSettingsKeys.SubtitleSize, 1));
+
+        public static float SubtitleBackgroundAlpha => GetOptionMultiplier(
+            SubtitleBackgroundAlphas,
+            PlayerPrefs.GetInt(GameSettingsKeys.SubtitleBackground, 1));
+
+        public static float GetBrightnessExposure(int optionIndex)
+        {
+            return GetOptionMultiplier(BrightnessExposures, optionIndex);
+        }
+
+        public static float GetCameraShakeIntensity(int optionIndex)
+        {
+            return GetOptionMultiplier(CameraShakeIntensities, optionIndex);
+        }
+
+        public static float GetSubtitleScale(int optionIndex)
+        {
+            return GetOptionMultiplier(SubtitleScales, optionIndex);
+        }
+
+        public static float GetSubtitleBackgroundAlpha(int optionIndex)
+        {
+            return GetOptionMultiplier(
+                SubtitleBackgroundAlphas,
+                optionIndex);
+        }
+
+        public static float GetDynamicRangeThreshold(int optionIndex)
+        {
+            return GetOptionMultiplier(DynamicRangeThresholds, optionIndex);
+        }
+
+        public static float GetDynamicRangeMakeupGain(int optionIndex)
+        {
+            return GetOptionMultiplier(DynamicRangeMakeupGains, optionIndex);
+        }
 
         public static GameSettingsData Load(GameSettingsData defaults = null)
         {
@@ -179,6 +378,12 @@ namespace DiviniumShardana.Settings
             settings.audioOutputDeviceId = PlayerPrefs.GetString(
                 GameSettingsKeys.AudioOutputDeviceId,
                 settings.audioOutputDeviceId ?? string.Empty);
+            settings.dynamicRangeIndex = PlayerPrefs.GetInt(
+                GameSettingsKeys.DynamicRange,
+                settings.dynamicRangeIndex);
+            settings.muteAudioWhenUnfocused = ReadBool(
+                GameSettingsKeys.MuteAudioWhenUnfocused,
+                settings.muteAudioWhenUnfocused);
             settings.autoAdvanceDialogues = ReadBool(
                 GameSettingsKeys.AutoAdvanceDialogues,
                 settings.autoAdvanceDialogues);
@@ -197,9 +402,33 @@ namespace DiviniumShardana.Settings
             settings.rememberPreviousCombatCommands = ReadBool(
                 GameSettingsKeys.RememberPreviousCombatCommands,
                 settings.rememberPreviousCombatCommands);
+            settings.rememberLastCombatTarget = ReadBool(
+                GameSettingsKeys.RememberLastCombatTarget,
+                settings.rememberLastCombatTarget);
             settings.combatPresentationSpeedIndex = PlayerPrefs.GetInt(
                 GameSettingsKeys.CombatPresentationSpeed,
                 settings.combatPresentationSpeedIndex);
+            settings.combatHints = ReadBool(
+                GameSettingsKeys.CombatHints,
+                settings.combatHints);
+            settings.autoOpenCombatLog = ReadBool(
+                GameSettingsKeys.AutoOpenCombatLog,
+                settings.autoOpenCombatLog);
+            settings.minimapOrientationIndex = PlayerPrefs.GetInt(
+                GameSettingsKeys.MinimapOrientation,
+                settings.minimapOrientationIndex);
+            settings.showQuestIndicators = ReadBool(
+                GameSettingsKeys.ShowQuestIndicators,
+                settings.showQuestIndicators);
+            settings.showInteractionPrompts = ReadBool(
+                GameSettingsKeys.ShowInteractionPrompts,
+                settings.showInteractionPrompts);
+            settings.rememberTrackedQuest = ReadBool(
+                GameSettingsKeys.RememberTrackedQuest,
+                settings.rememberTrackedQuest);
+            settings.sprintModeIndex = PlayerPrefs.GetInt(
+                GameSettingsKeys.SprintMode,
+                settings.sprintModeIndex);
 
             settings.qualityIndex = PlayerPrefs.GetInt(
                 GameSettingsKeys.GraphicsQuality,
@@ -235,9 +464,18 @@ namespace DiviniumShardana.Settings
             settings.fpsCapIndex = PlayerPrefs.GetInt(
                 GameSettingsKeys.FpsCap,
                 settings.fpsCapIndex);
+            settings.brightnessIndex = PlayerPrefs.GetInt(
+                GameSettingsKeys.Brightness,
+                settings.brightnessIndex);
             settings.controllerMoveIndex = PlayerPrefs.GetInt(
                 GameSettingsKeys.ControllerMove,
                 settings.controllerMoveIndex);
+            settings.controllerVibrationIndex = PlayerPrefs.GetInt(
+                GameSettingsKeys.ControllerVibration,
+                settings.controllerVibrationIndex);
+            settings.controllerDeadzoneIndex = PlayerPrefs.GetInt(
+                GameSettingsKeys.ControllerDeadzone,
+                settings.controllerDeadzoneIndex);
 
             settings.textScaleIndex = PlayerPrefs.GetInt(
                 GameSettingsKeys.TextScale,
@@ -251,6 +489,18 @@ namespace DiviniumShardana.Settings
             settings.subtitles = ReadBool(
                 GameSettingsKeys.Subtitles,
                 settings.subtitles);
+            settings.cameraShakeIndex = PlayerPrefs.GetInt(
+                GameSettingsKeys.CameraShake,
+                settings.cameraShakeIndex);
+            settings.reduceFlashes = ReadBool(
+                GameSettingsKeys.ReduceFlashes,
+                settings.reduceFlashes);
+            settings.subtitleSizeIndex = PlayerPrefs.GetInt(
+                GameSettingsKeys.SubtitleSize,
+                settings.subtitleSizeIndex);
+            settings.subtitleBackgroundIndex = PlayerPrefs.GetInt(
+                GameSettingsKeys.SubtitleBackground,
+                settings.subtitleBackgroundIndex);
 
             Sanitize(settings);
             return settings;
@@ -287,6 +537,12 @@ namespace DiviniumShardana.Settings
             PlayerPrefs.SetString(
                 GameSettingsKeys.AudioOutputDeviceId,
                 snapshot.audioOutputDeviceId ?? string.Empty);
+            PlayerPrefs.SetInt(
+                GameSettingsKeys.DynamicRange,
+                snapshot.dynamicRangeIndex);
+            WriteBool(
+                GameSettingsKeys.MuteAudioWhenUnfocused,
+                snapshot.muteAudioWhenUnfocused);
             WriteBool(
                 GameSettingsKeys.AutoAdvanceDialogues,
                 snapshot.autoAdvanceDialogues);
@@ -305,9 +561,33 @@ namespace DiviniumShardana.Settings
             WriteBool(
                 GameSettingsKeys.RememberPreviousCombatCommands,
                 snapshot.rememberPreviousCombatCommands);
+            WriteBool(
+                GameSettingsKeys.RememberLastCombatTarget,
+                snapshot.rememberLastCombatTarget);
             PlayerPrefs.SetInt(
                 GameSettingsKeys.CombatPresentationSpeed,
                 snapshot.combatPresentationSpeedIndex);
+            WriteBool(
+                GameSettingsKeys.CombatHints,
+                snapshot.combatHints);
+            WriteBool(
+                GameSettingsKeys.AutoOpenCombatLog,
+                snapshot.autoOpenCombatLog);
+            PlayerPrefs.SetInt(
+                GameSettingsKeys.MinimapOrientation,
+                snapshot.minimapOrientationIndex);
+            WriteBool(
+                GameSettingsKeys.ShowQuestIndicators,
+                snapshot.showQuestIndicators);
+            WriteBool(
+                GameSettingsKeys.ShowInteractionPrompts,
+                snapshot.showInteractionPrompts);
+            WriteBool(
+                GameSettingsKeys.RememberTrackedQuest,
+                snapshot.rememberTrackedQuest);
+            PlayerPrefs.SetInt(
+                GameSettingsKeys.SprintMode,
+                snapshot.sprintModeIndex);
 
             PlayerPrefs.SetInt(
                 GameSettingsKeys.GraphicsQuality,
@@ -340,8 +620,17 @@ namespace DiviniumShardana.Settings
                 GameSettingsKeys.FpsCap,
                 snapshot.fpsCapIndex);
             PlayerPrefs.SetInt(
+                GameSettingsKeys.Brightness,
+                snapshot.brightnessIndex);
+            PlayerPrefs.SetInt(
                 GameSettingsKeys.ControllerMove,
                 snapshot.controllerMoveIndex);
+            PlayerPrefs.SetInt(
+                GameSettingsKeys.ControllerVibration,
+                snapshot.controllerVibrationIndex);
+            PlayerPrefs.SetInt(
+                GameSettingsKeys.ControllerDeadzone,
+                snapshot.controllerDeadzoneIndex);
 
             PlayerPrefs.SetInt(
                 GameSettingsKeys.TextScale,
@@ -353,6 +642,18 @@ namespace DiviniumShardana.Settings
                 GameSettingsKeys.ReduceMotion,
                 snapshot.reduceMotion);
             WriteBool(GameSettingsKeys.Subtitles, snapshot.subtitles);
+            PlayerPrefs.SetInt(
+                GameSettingsKeys.CameraShake,
+                snapshot.cameraShakeIndex);
+            WriteBool(
+                GameSettingsKeys.ReduceFlashes,
+                snapshot.reduceFlashes);
+            PlayerPrefs.SetInt(
+                GameSettingsKeys.SubtitleSize,
+                snapshot.subtitleSizeIndex);
+            PlayerPrefs.SetInt(
+                GameSettingsKeys.SubtitleBackground,
+                snapshot.subtitleBackgroundIndex);
 
             PlayerPrefs.Save();
             SettingsSaved?.Invoke(snapshot.Clone());
@@ -386,6 +687,10 @@ namespace DiviniumShardana.Settings
             settings.uiVolume = Mathf.Clamp01(settings.uiVolume);
             settings.audioOutputIndex = Mathf.Max(0, settings.audioOutputIndex);
             settings.audioOutputDeviceId ??= string.Empty;
+            settings.dynamicRangeIndex = Mathf.Clamp(
+                settings.dynamicRangeIndex,
+                0,
+                DynamicRangeThresholds.Length - 1);
             settings.dialogueTextSpeedIndex = Mathf.Clamp(
                 settings.dialogueTextSpeedIndex,
                 0,
@@ -402,6 +707,14 @@ namespace DiviniumShardana.Settings
                 settings.combatPresentationSpeedIndex,
                 0,
                 CombatPresentationSpeedMultipliers.Length - 1);
+            settings.minimapOrientationIndex = Mathf.Clamp(
+                settings.minimapOrientationIndex,
+                0,
+                1);
+            settings.sprintModeIndex = Mathf.Clamp(
+                settings.sprintModeIndex,
+                0,
+                1);
             settings.qualityIndex = Mathf.Max(0, settings.qualityIndex);
             settings.renderScale = Mathf.Clamp(settings.renderScale, 0.5f, 1.5f);
             settings.shadowQualityIndex = Mathf.Max(
@@ -411,10 +724,34 @@ namespace DiviniumShardana.Settings
             settings.displayIndex = Mathf.Max(0, settings.displayIndex);
             settings.screenModeIndex = Mathf.Max(0, settings.screenModeIndex);
             settings.fpsCapIndex = Mathf.Max(0, settings.fpsCapIndex);
+            settings.brightnessIndex = Mathf.Clamp(
+                settings.brightnessIndex,
+                0,
+                BrightnessExposures.Length - 1);
             settings.controllerMoveIndex = Mathf.Max(
                 0,
                 settings.controllerMoveIndex);
+            settings.controllerVibrationIndex = Mathf.Clamp(
+                settings.controllerVibrationIndex,
+                0,
+                ControllerVibrationIntensities.Length - 1);
+            settings.controllerDeadzoneIndex = Mathf.Clamp(
+                settings.controllerDeadzoneIndex,
+                0,
+                ControllerDeadzones.Length - 1);
             settings.textScaleIndex = Mathf.Max(0, settings.textScaleIndex);
+            settings.cameraShakeIndex = Mathf.Clamp(
+                settings.cameraShakeIndex,
+                0,
+                CameraShakeIntensities.Length - 1);
+            settings.subtitleSizeIndex = Mathf.Clamp(
+                settings.subtitleSizeIndex,
+                0,
+                SubtitleScales.Length - 1);
+            settings.subtitleBackgroundIndex = Mathf.Clamp(
+                settings.subtitleBackgroundIndex,
+                0,
+                SubtitleBackgroundAlphas.Length - 1);
             settings.keyboardBindings ??= Array.Empty<string>();
             settings.controllerBindings ??= Array.Empty<string>();
         }

@@ -18,6 +18,8 @@ namespace DiviniumShardana.Mapping
         [SerializeField] private MapPresentationMode presentationMode;
         [SerializeField] private RawImage mapImage;
         [SerializeField] private RawImage fogImage;
+        [SerializeField] private RectTransform rotationRoot;
+        [SerializeField] private GameObject northIndicator;
         [SerializeField] private RectTransform playerMarker;
         [SerializeField] private RectTransform markerContainer;
         [SerializeField] private MapMarkerVisual markerTemplate;
@@ -26,14 +28,20 @@ namespace DiviniumShardana.Mapping
         private readonly Dictionary<string, MapMarkerVisual> markerVisuals =
             new Dictionary<string, MapMarkerVisual>(StringComparer.OrdinalIgnoreCase);
         private string selectedMarkerId;
+        private float contentRotationDegrees;
+        private float contentScale = 1f;
 
         public MapPresentationMode PresentationMode => presentationMode;
         public RawImage MapImage => mapImage;
         public RawImage FogImage => fogImage;
+        public RectTransform RotationRoot => rotationRoot;
         public RectTransform PlayerMarker => playerMarker;
         public RectTransform MarkerContainer => markerContainer;
         public MapMarkerVisual MarkerTemplate => markerTemplate;
         public int VisibleMarkerCount { get; private set; }
+        public float ContentRotationDegrees => contentRotationDegrees;
+        public float ContentScale => contentScale;
+        public bool HasRotationRoot => rotationRoot != null;
         public bool HasCoreReferences => mapImage != null && fogImage != null && playerMarker != null;
         public event Action<MapMarkerDefinition> MarkerSelected;
 
@@ -55,12 +63,16 @@ namespace DiviniumShardana.Mapping
             RectTransform configuredPlayerMarker,
             RectTransform configuredMarkerContainer = null,
             MapMarkerVisual configuredMarkerTemplate = null,
-            bool configuredShowMarkerLabels = false)
+            bool configuredShowMarkerLabels = false,
+            RectTransform configuredRotationRoot = null,
+            GameObject configuredNorthIndicator = null)
         {
             controller = configuredController;
             presentationMode = configuredMode;
             mapImage = configuredMapImage;
             fogImage = configuredFogImage;
+            rotationRoot = configuredRotationRoot;
+            northIndicator = configuredNorthIndicator;
             playerMarker = configuredPlayerMarker;
             markerContainer = configuredMarkerContainer;
             markerTemplate = configuredMarkerTemplate;
@@ -98,6 +110,54 @@ namespace DiviniumShardana.Mapping
             }
         }
 
+        public void SetContentRotation(
+            float headingDegrees,
+            float coverageScale,
+            bool rotateWithPlayer)
+        {
+            bool canRotate = presentationMode == MapPresentationMode.Minimap &&
+                rotateWithPlayer && rotationRoot != null;
+            contentRotationDegrees = canRotate
+                ? Mathf.Repeat(headingDegrees, 360f)
+                : 0f;
+            contentScale = canRotate
+                ? Mathf.Max(1f, coverageScale)
+                : 1f;
+
+            if (rotationRoot != null)
+            {
+                rotationRoot.localEulerAngles = new Vector3(
+                    0f,
+                    0f,
+                    contentRotationDegrees);
+                rotationRoot.localScale = Vector3.one * contentScale;
+            }
+            if (northIndicator != null)
+            {
+                northIndicator.SetActive(!canRotate);
+            }
+
+            foreach (KeyValuePair<string, MapMarkerVisual> pair in markerVisuals)
+            {
+                pair.Value?.SetMapTransform(
+                    contentRotationDegrees,
+                    contentScale);
+            }
+        }
+
+        public static float CalculateRotationCoverageScale(
+            float aspect,
+            float headingDegrees)
+        {
+            float safeAspect = Mathf.Max(0.1f, aspect);
+            float radians = headingDegrees * Mathf.Deg2Rad;
+            float cosine = Mathf.Abs(Mathf.Cos(radians));
+            float sine = Mathf.Abs(Mathf.Sin(radians));
+            float widthScale = cosine + sine / safeAspect;
+            float heightScale = cosine + sine * safeAspect;
+            return Mathf.Max(1f, widthScale, heightScale);
+        }
+
         public void SetPlayerMarker(Vector2 viewportPosition, float headingDegrees, bool visible)
         {
             if (playerMarker == null)
@@ -117,7 +177,10 @@ namespace DiviniumShardana.Mapping
             playerMarker.anchorMin = clampedPosition;
             playerMarker.anchorMax = clampedPosition;
             playerMarker.anchoredPosition = Vector2.zero;
-            playerMarker.localEulerAngles = new Vector3(0f, 0f, -headingDegrees);
+            playerMarker.localEulerAngles = new Vector3(
+                0f,
+                0f,
+                -headingDegrees + contentRotationDegrees);
         }
 
         public void SyncMarkers(
@@ -166,6 +229,9 @@ namespace DiviniumShardana.Mapping
                     showMarkerLabels,
                     string.Equals(selectedMarkerId, marker.MarkerId, StringComparison.OrdinalIgnoreCase),
                     HandleMarkerSelected);
+                visual.SetMapTransform(
+                    contentRotationDegrees,
+                    contentScale);
                 VisibleMarkerCount++;
             }
 

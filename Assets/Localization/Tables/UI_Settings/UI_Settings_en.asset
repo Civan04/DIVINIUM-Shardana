@@ -268,7 +268,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000063
-    m_Localized: Reduces menu pulsing and transition motion.
+    m_Localized: Reduces interface transitions, combat motion, loading animation,
+      and camera shake.
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000064
@@ -276,7 +277,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000065
-    m_Localized: Stores the preferred subtitle state for dialogue and cutscenes.
+    m_Localized: Enables optional subtitles when voiced dialogue or cinematics provide
+      them.
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000066
@@ -458,6 +460,151 @@ MonoBehaviour:
   - m_Id: 13683257330077698
     m_Localized: Changes the speed of combat transitions, action feedback, and visual
       pauses without changing battle rules.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13743338872606720
+    m_Localized: Remember Last Valid Target
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13743338922938368
+    m_Localized: Preselects each party member's most recent compatible target while
+      it remains available.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13743338922938369
+    m_Localized: Combat Hints
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13743338922938370
+    m_Localized: Shows contextual explanations for commands, Techniques, items, targets,
+      and the projected timeline.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13743338922938371
+    m_Localized: Auto-open Combat Log
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13743338922938372
+    m_Localized: Opens the combat log when an encounter begins. It can still be opened
+      or closed during combat.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14495728475279360
+    m_Localized: Minimap Orientation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14495728500445184
+    m_Localized: Keeps north at the top or rotates the minimap so the player's facing
+      direction stays at the top.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14495728500445185
+    m_Localized: Quest Indicators
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14495728500445186
+    m_Localized: Shows or hides quest markers on the minimap and full map.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14495728500445187
+    m_Localized: Interaction Prompts
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14495728500445188
+    m_Localized: Shows or hides the nearby interaction command while exploring.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14495728500445189
+    m_Localized: Remember Tracked Quest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14495728500445190
+    m_Localized: Restores the tracked mission when the same save is loaded again.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14495728500445191
+    m_Localized: Sprint Mode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14495728500445192
+    m_Localized: Chooses whether Sprint must be held or toggled with each press.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14495728500445193
+    m_Localized: Controller Vibration
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14495728500445194
+    m_Localized: Sets the strength of controller feedback during interactions and
+      combat.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14495728500445195
+    m_Localized: Controller Stick Dead Zone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14495728500445196
+    m_Localized: Adjusts how far the movement stick must move before input is detected.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14502641975922688
+    m_Localized: Dynamic Range
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14502642001088512
+    m_Localized: Controls peak compression. Full preserves the original mix, while
+      Night softens loud sounds for low-volume listening.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14502642001088513
+    m_Localized: Mute Audio When Unfocused
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14502642001088514
+    m_Localized: Pauses all game audio while another application has focus.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14502642001088515
+    m_Localized: Brightness / Gamma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14502642001088516
+    m_Localized: Adjusts world exposure without changing the interface brightness.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14502642001088517
+    m_Localized: Camera Shake
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14502642001088518
+    m_Localized: Sets the strength of camera movement caused by combat impacts and
+      world events. Reduce Motion always disables it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14502642001088519
+    m_Localized: Reduce Flashes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14502642001088520
+    m_Localized: Softens lightning and rapid combat flashes.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14502642001088521
+    m_Localized: Subtitle Size
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14502642001088522
+    m_Localized: Changes the size of dialogue and narrative text without resizing
+      the rest of the interface.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14502642001088523
+    m_Localized: Subtitle Background
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14502642001088524
+    m_Localized: Chooses the opacity of the background behind dialogue and narrative
+      text.
     m_Metadata:
       m_Items: []
   references:

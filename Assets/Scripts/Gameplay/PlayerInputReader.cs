@@ -1,4 +1,5 @@
 using DiviniumShardana.Investigation;
+using DiviniumShardana.Settings;
 using DiviniumShardana.UI;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -9,6 +10,8 @@ namespace DiviniumShardana.Gameplay
     [DisallowMultipleComponent]
     public sealed class PlayerInputReader : MonoBehaviour
     {
+        private static bool lastInputWasGamepadGlobally;
+
         [SerializeField] private InputActionAsset inputActions;
         [SerializeField] private string actionMapName = "Player";
 
@@ -18,9 +21,11 @@ namespace DiviniumShardana.Gameplay
         private InputAction interactAction;
         private InputAction openGameMenuAction;
         private bool lastInputWasGamepad;
+        private bool sprintActive;
+        private bool previousSprintModeWasToggle;
 
-        public Vector2 Move => CanReadGameplayInput ? moveAction?.ReadValue<Vector2>() ?? Vector2.zero : Vector2.zero;
-        public bool SprintHeld => CanReadGameplayInput && sprintAction != null && sprintAction.IsPressed();
+        public Vector2 Move => ReadMove();
+        public bool SprintHeld => CanReadGameplayInput && sprintActive;
         public bool InteractPressedThisFrame => CanReadGameplayInput && interactAction != null && interactAction.WasPressedThisFrame();
         public bool OpenGameMenuPressedThisFrame => CanReadGameplayInput && OpenGameMenuTogglePressedThisFrame;
         public bool OpenGameMenuTogglePressedThisFrame =>
@@ -30,20 +35,62 @@ namespace DiviniumShardana.Gameplay
             openGameMenuAction != null &&
             openGameMenuAction.WasPressedThisFrame();
         public bool LastInputWasGamepad => lastInputWasGamepad;
+        public static bool LastInputWasGamepadGlobally =>
+            lastInputWasGamepadGlobally;
 
         public static bool CanReadGameplayInput => Time.timeScale > 0f && !CheatConsole.IsOpen && !LoadingScreen.IsLoading;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStaticState()
+        {
+            lastInputWasGamepadGlobally = false;
+        }
 
         private void OnEnable()
         {
             ResolveActions();
             InputSystem.onActionChange += HandleInputActionChange;
             playerMap?.Enable();
+            sprintActive = false;
+            previousSprintModeWasToggle = GameSettingsStore.ToggleSprint;
+            ApplyControllerDeadzone();
         }
 
         private void OnDisable()
         {
             InputSystem.onActionChange -= HandleInputActionChange;
             playerMap?.Disable();
+            sprintActive = false;
+        }
+
+        private void Update()
+        {
+            bool toggleMode = GameSettingsStore.ToggleSprint;
+            if (!CanReadGameplayInput || sprintAction == null)
+            {
+                sprintActive = false;
+                previousSprintModeWasToggle = toggleMode;
+                return;
+            }
+
+            if (toggleMode != previousSprintModeWasToggle)
+            {
+                sprintActive = false;
+            }
+
+            if (toggleMode)
+            {
+                if (sprintAction.WasPressedThisFrame())
+                {
+                    sprintActive = !sprintActive;
+                }
+            }
+            else
+            {
+                sprintActive = sprintAction.IsPressed();
+            }
+
+            previousSprintModeWasToggle = toggleMode;
         }
 
         public string GetInteractBindingDisplayString()
@@ -105,6 +152,25 @@ namespace DiviniumShardana.Gameplay
             openGameMenuAction = playerMap.FindAction("OpenGameMenu", false);
         }
 
+        private Vector2 ReadMove()
+        {
+            if (!CanReadGameplayInput || moveAction == null)
+            {
+                return Vector2.zero;
+            }
+
+            return moveAction.ReadValue<Vector2>();
+        }
+
+        private static void ApplyControllerDeadzone()
+        {
+            if (InputSystem.settings != null)
+            {
+                InputSystem.settings.defaultDeadzoneMin =
+                    GameSettingsStore.ControllerDeadzone;
+            }
+        }
+
         private int FindInteractBindingIndex()
         {
             if (interactAction == null)
@@ -144,10 +210,12 @@ namespace DiviniumShardana.Gameplay
             if (device is Gamepad)
             {
                 lastInputWasGamepad = true;
+                lastInputWasGamepadGlobally = true;
             }
             else if (device is Keyboard || device is Mouse)
             {
                 lastInputWasGamepad = false;
+                lastInputWasGamepadGlobally = false;
             }
         }
     }

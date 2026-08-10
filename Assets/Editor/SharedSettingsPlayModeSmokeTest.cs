@@ -176,6 +176,19 @@ namespace DiviniumShardana.Editor
             Button audioApply = GetObject<Button>(audioPage, "applyButton");
             VerifyUiMixerVolume(uiVolume, audioApply);
 
+            VerifyOptionChanges(
+                references,
+                new[]
+                {
+                    "dynamicRangeButton",
+                    "muteAudioWhenUnfocusedButton"
+                },
+                new[]
+                {
+                    "dynamicRangeValueText",
+                    "muteAudioWhenUnfocusedValueText"
+                });
+
             master.value = master.value > 0.5f ? 0.35f : 0.8f;
             uiVolume.value = uiVolume.value > 0.5f ? 0.4f : 0.85f;
             GetObject<Button>(audioPage, "backButton").onClick.Invoke();
@@ -184,6 +197,7 @@ namespace DiviniumShardana.Editor
             Require(IsVisible(hub), "Settings hub was not restored after discard.");
 
             VerifyGameplaySettings(references);
+            VerifyAccessibilityAndDisplaySettings(references);
             VerifyKeyboardScrolling(settingsView, references);
             VerifyControllerGlyphs(settingsView, references);
 
@@ -260,8 +274,77 @@ namespace DiviniumShardana.Editor
                 }
             }
 
-            Require(rowCount == 48,
-                "Expected 48 normalized settings rows, found " + rowCount + ".");
+            Require(rowCount == 65,
+                "Expected 65 normalized settings rows, found " + rowCount + ".");
+        }
+
+        private static void VerifyAccessibilityAndDisplaySettings(
+            SerializedProperty references)
+        {
+            GetObject<Button>(references, "displayCategoryButton")
+                .onClick.Invoke();
+            VerifyOptionChanges(
+                references,
+                new[] { "brightnessButton" },
+                new[] { "brightnessValueText" });
+            SerializedProperty displayPage = references
+                .FindPropertyRelative("displayPage");
+            GetObject<Button>(displayPage, "backButton").onClick.Invoke();
+            Require(
+                IsVisible(GetObject<CanvasGroup>(
+                    references,
+                    "unsavedDialog")),
+                "Brightness did not enter the display unsaved flow.");
+            GetObject<Button>(references, "unsavedDiscardButton")
+                .onClick.Invoke();
+
+            GetObject<Button>(references, "accessibilityCategoryButton")
+                .onClick.Invoke();
+            VerifyOptionChanges(
+                references,
+                new[]
+                {
+                    "cameraShakeButton",
+                    "reduceFlashesButton",
+                    "subtitleSizeButton",
+                    "subtitleBackgroundButton"
+                },
+                new[]
+                {
+                    "cameraShakeValueText",
+                    "reduceFlashesValueText",
+                    "subtitleSizeValueText",
+                    "subtitleBackgroundValueText"
+                });
+            SerializedProperty accessibilityPage = references
+                .FindPropertyRelative("accessibilityPage");
+            GetObject<Button>(accessibilityPage, "backButton")
+                .onClick.Invoke();
+            Require(
+                IsVisible(GetObject<CanvasGroup>(
+                    references,
+                    "unsavedDialog")),
+                "Accessibility settings did not enter the unsaved flow.");
+            GetObject<Button>(references, "unsavedDiscardButton")
+                .onClick.Invoke();
+        }
+
+        private static void VerifyOptionChanges(
+            SerializedProperty references,
+            string[] buttonFields,
+            string[] valueFields)
+        {
+            Require(buttonFields.Length == valueFields.Length,
+                "Settings option test arrays do not match.");
+            for (int i = 0; i < buttonFields.Length; i++)
+            {
+                Text value = GetObject<Text>(references, valueFields[i]);
+                string previous = value.text;
+                GetObject<Button>(references, buttonFields[i])
+                    .onClick.Invoke();
+                Require(value.text != previous,
+                    buttonFields[i] + " did not refresh its value.");
+            }
         }
 
         private static void VerifyGameplaySettings(
@@ -277,7 +360,15 @@ namespace DiviniumShardana.Editor
                 "autoAdvanceDelayButton",
                 "fastForwardModeButton",
                 "rememberCombatCommandsButton",
-                "combatPresentationSpeedButton"
+                "combatPresentationSpeedButton",
+                "rememberCombatTargetButton",
+                "combatHintsButton",
+                "autoOpenCombatLogButton",
+                "minimapOrientationButton",
+                "questIndicatorsButton",
+                "interactionPromptsButton",
+                "rememberTrackedQuestButton",
+                "sprintModeButton"
             };
             string[] valueFields =
             {
@@ -287,7 +378,15 @@ namespace DiviniumShardana.Editor
                 "autoAdvanceDelayValueText",
                 "fastForwardModeValueText",
                 "rememberCombatCommandsValueText",
-                "combatPresentationSpeedValueText"
+                "combatPresentationSpeedValueText",
+                "rememberCombatTargetValueText",
+                "combatHintsValueText",
+                "autoOpenCombatLogValueText",
+                "minimapOrientationValueText",
+                "questIndicatorsValueText",
+                "interactionPromptsValueText",
+                "rememberTrackedQuestValueText",
+                "sprintModeValueText"
             };
 
             for (int i = 0; i < buttonFields.Length; i++)
@@ -408,6 +507,26 @@ namespace DiviniumShardana.Editor
             Require(displays.Length == 7,
                 "Controller settings must show movement and six binding glyphs.");
 
+            string[] preferenceButtons =
+            {
+                "controllerVibrationButton",
+                "controllerDeadzoneButton"
+            };
+            string[] preferenceValues =
+            {
+                "controllerVibrationValueText",
+                "controllerDeadzoneValueText"
+            };
+            for (int i = 0; i < preferenceButtons.Length; i++)
+            {
+                Text value = GetObject<Text>(references, preferenceValues[i]);
+                string previous = value.text;
+                GetObject<Button>(references, preferenceButtons[i])
+                    .onClick.Invoke();
+                Require(value.text != previous,
+                    preferenceButtons[i] + " did not refresh its value.");
+            }
+
             if (SystemInfo.graphicsDeviceType != GraphicsDeviceType.Null)
             {
                 string context = settingsView
@@ -420,6 +539,13 @@ namespace DiviniumShardana.Editor
             }
 
             GetObject<Button>(controllerPage, "backButton").onClick.Invoke();
+            Require(
+                IsVisible(GetObject<CanvasGroup>(
+                    references,
+                    "unsavedDialog")),
+                "Controller preferences did not enter the unsaved flow.");
+            GetObject<Button>(references, "unsavedDiscardButton")
+                .onClick.Invoke();
         }
 
         private static void CaptureLayout(
@@ -684,6 +810,15 @@ namespace DiviniumShardana.Editor
                 slider.value = testValue;
                 applyButton.onClick.Invoke();
                 Require(mixer.GetFloat("UIVolume", out float decibels), "UIVolume is not exposed on MainAudioMixer.");
+                Require(
+                    mixer.GetFloat(
+                        "DynamicRangeThreshold",
+                        out _) &&
+                    mixer.GetFloat(
+                        "DynamicRangeMakeupGain",
+                        out _),
+                    "Dynamic range compressor parameters are not exposed " +
+                    "on MainAudioMixer.");
                 float expected = Mathf.Log10(testValue) * 20f;
                 Require(Mathf.Abs(decibels - expected) < 0.05f, "UI Volume was not applied to MainAudioMixer.");
             }

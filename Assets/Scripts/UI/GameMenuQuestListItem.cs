@@ -7,12 +7,6 @@ namespace DiviniumShardana.UI
     [DisallowMultipleComponent]
     public sealed class GameMenuQuestListItem : MonoBehaviour
     {
-        private static readonly Color NormalBackground = new Color(0.07f, 0.085f, 0.105f, 0.98f);
-        private static readonly Color SelectedBackground = new Color(0.18f, 0.22f, 0.24f, 1f);
-        private static readonly Color ActiveAccent = new Color(0.12f, 0.58f, 0.58f, 1f);
-        private static readonly Color CompletedAccent = new Color(0.7804f, 0.6314f, 0.3569f, 1f);
-        private static readonly Color FailedAccent = new Color(0.58f, 0.22f, 0.2f, 1f);
-
         [SerializeField] private Button button;
         [SerializeField] private Image background;
         [SerializeField] private Image stateAccent;
@@ -61,12 +55,18 @@ namespace DiviniumShardana.UI
             metadataText.text = metadata ?? string.Empty;
             trackedIndicatorText.text = trackedLabel ?? string.Empty;
             trackedIndicator.SetActive(tracked);
-            background.color = selected ? SelectedBackground : NormalBackground;
+            background.color = selected
+                ? DiviniumUiPalette.Slate(this)
+                : DiviniumUiPalette.WithAlpha(
+                    DiviniumUiPalette.Abyss(this),
+                    0.96f);
             stateAccent.color = state switch
             {
-                QuestSaveState.Completed => CompletedAccent,
-                QuestSaveState.Failed => FailedAccent,
-                _ => ActiveAccent
+                QuestSaveState.Completed =>
+                    DiviniumUiPalette.MutedGold(this),
+                QuestSaveState.Failed =>
+                    new Color32(148, 56, 51, 255),
+                _ => DiviniumUiPalette.NaturalAccent(this)
             };
         }
     }

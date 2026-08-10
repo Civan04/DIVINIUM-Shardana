@@ -34,7 +34,7 @@ namespace DiviniumShardana.Gameplay
                 return;
             }
 
-            currentTarget = FindBestInteractable();
+            RefreshTarget();
             if (currentTarget == null)
             {
                 promptView?.HidePrompt();
@@ -72,7 +72,17 @@ namespace DiviniumShardana.Gameplay
             string message = currentTarget.Interact(gameObject);
             NotifyInteractionCompleted(currentTarget);
             promptView?.ShowMessage(message);
+            if (input != null && input.LastInputWasGamepad)
+            {
+                ControllerVibration.Pulse(0.12f, 0.22f, 0.08f);
+            }
             return true;
+        }
+
+        public IInteractable RefreshTarget()
+        {
+            currentTarget = FindBestInteractable();
+            return currentTarget;
         }
 
         public IInteractable FindBestInteractable()

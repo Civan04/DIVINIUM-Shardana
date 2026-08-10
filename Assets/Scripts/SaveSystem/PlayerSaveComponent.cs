@@ -74,6 +74,8 @@ namespace DiviniumShardana.SaveSystem
             {
                 characterController.enabled = true;
             }
+
+            Physics.SyncTransforms();
         }
     }
 }

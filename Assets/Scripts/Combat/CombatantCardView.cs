@@ -1,3 +1,4 @@
+using DiviniumShardana.UI;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -103,21 +104,19 @@ namespace DiviniumShardana.Combat
             RuntimeId = combatant.RuntimeId;
             Side = combatant.Side;
             SideColor = combatant.Side == CombatSide.Party
-                ? new Color(0.04f, 0.66f, 0.68f, 1f)
-                : new Color(0.76f, 0.53f, 0.16f, 1f);
+                ? DiviniumUiPalette.NaturalAccent(this)
+                : DiviniumUiPalette.Bronze(this);
             background.color = currentActor
-                ? new Color(0.13f, 0.17f, 0.18f, 0.99f)
-                : new Color(0.025f, 0.03f, 0.04f, 0.98f);
+                ? DiviniumUiPalette.Slate(this)
+                : DiviniumUiPalette.WithAlpha(
+                    DiviniumUiPalette.Abyss(this),
+                    0.96f);
             sideAccent.color = SideColor;
             portraitImage.sprite = combatant.Portrait;
             portraitImage.preserveAspect = true;
             portraitImage.color = combatant.Portrait != null
                 ? Color.white
-                : new Color(
-                    SideColor.r,
-                    SideColor.g,
-                    SideColor.b,
-                    0.82f);
+                : DiviniumUiPalette.WithAlpha(SideColor, 0.82f);
             nameText.text = combatant.DisplayName;
             roleText.text = combatant.RoleName;
             levelText.text = levelLabel + " " + combatant.Level;

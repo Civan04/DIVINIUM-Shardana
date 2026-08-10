@@ -1,5 +1,6 @@
 using System;
 using DiviniumShardana.Audio;
+using DiviniumShardana.UI;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -67,8 +68,12 @@ namespace DiviniumShardana.Combat
             button.interactable = interactable;
             accent.color = interactable
                 ? accentColor
-                : new Color(0.3f, 0.32f, 0.33f, 1f);
-            background.color = new Color(0.055f, 0.065f, 0.08f, 0.98f);
+                : DiviniumUiPalette.WithAlpha(
+                    DiviniumUiPalette.InactiveText(this),
+                    0.45f);
+            background.color = DiviniumUiPalette.WithAlpha(
+                DiviniumUiPalette.Abyss(this),
+                0.96f);
             gameObject.SetActive(true);
         }
 
@@ -85,6 +90,7 @@ namespace DiviniumShardana.Combat
         {
             if (button != null && button.interactable)
             {
+                UIAudioService.Play(UISound.Hover);
                 preview?.Invoke();
             }
         }

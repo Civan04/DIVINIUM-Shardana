@@ -2,10 +2,13 @@ using System;
 using System.IO;
 using DiviniumShardana.Gameplay;
 using DiviniumShardana.SaveSystem;
+using DiviniumShardana.Settings;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.UI;
 
 namespace DiviniumShardana.Editor
@@ -98,6 +101,23 @@ namespace DiviniumShardana.Editor
                 Require(UnityEngine.Object.FindObjectsByType<PlayerSaveComponent>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length == 1,
                     "Gameplay must contain exactly one PlayerSaveComponent.");
                 Require(cameraController != null && mainCamera != null, "Zone camera is not configured.");
+                AccessibilityRuntimeController accessibilityRuntime =
+                    UnityEngine.Object.FindFirstObjectByType<
+                        AccessibilityRuntimeController>(
+                            FindObjectsInactive.Include);
+                Require(accessibilityRuntime != null,
+                    "Accessibility runtime controller was not bootstrapped.");
+                if (SystemInfo.graphicsDeviceType != GraphicsDeviceType.Null)
+                {
+                    Require(mainCamera.TryGetComponent(
+                            out UniversalAdditionalCameraData cameraData) &&
+                        cameraData.renderPostProcessing,
+                        "Gameplay camera is not applying display calibration post-processing.");
+                }
+                Require(Mathf.Approximately(
+                        AccessibilityRuntimeController.CurrentExposure,
+                        GameSettingsStore.BrightnessExposure),
+                    "Saved brightness was not applied to the runtime exposure.");
                 Require(UnityEngine.Object.FindFirstObjectByType<InteractionPromptView>(FindObjectsInactive.Include) != null, "Gameplay interaction HUD is missing.");
                 Require(GameObject.Find("Top-Down Camera Zone")?.GetComponent<CameraZone>() != null, "Top-down camera zone is missing.");
                 Require(GameObject.Find("Close Camera Zone")?.GetComponent<CameraZone>() != null, "Close camera zone is missing.");
@@ -171,9 +191,23 @@ namespace DiviniumShardana.Editor
                     case TestPhase.Interaction:
                         if (++frame >= 4)
                         {
-                            Require(interaction.CurrentTarget != null, "Guide Beacon was not detected as interactable.");
+                            interaction.RefreshTarget();
+                            Component interactionComponent =
+                                interaction.CurrentTarget as Component;
+                            Require(
+                                interaction.CurrentTarget is
+                                    Dialogue.NpcDialogueInteractable &&
+                                interactionComponent != null &&
+                                interactionComponent.gameObject.name ==
+                                    "Guide Beacon",
+                                "Guide Beacon was not selected after the interaction teleport. Actual=" +
+                                (interactionComponent != null
+                                    ? interactionComponent.gameObject.name
+                                    : "<none>") + ".");
                             Require(interaction.TryInteract(), "Interaction command did not complete.");
-                            Require(Dialogue.DialogueController.IsDialogueActive, "Guide Beacon did not start its assigned dialogue.");
+                            Require(
+                                Dialogue.DialogueController.IsDialogueActive,
+                                "Guide Beacon did not start its assigned dialogue.");
                             UnityEngine.Object.FindFirstObjectByType<Dialogue.DialogueController>()?.AbortDialogue();
                             Require(!Dialogue.DialogueController.IsDialogueActive && Time.timeScale > 0f,
                                 "Closing the interaction dialogue did not restore gameplay time.");
@@ -187,6 +221,7 @@ namespace DiviniumShardana.Editor
                         motor.SimulateMovement(Vector2.up, false, 1f / 60f);
                         if (++frame >= 30)
                         {
+                            cameraController.RefreshActiveZones(motor);
                             Require(cameraController.ActiveProfile != null && cameraController.ActiveProfile.name.Contains("TopDown"),
                                 "Entering the top-down zone did not change camera profile.");
                             Teleport(new Vector3(6f, 0f, 1.2f), Quaternion.identity);
@@ -199,6 +234,7 @@ namespace DiviniumShardana.Editor
                         motor.SimulateMovement(Vector2.up, false, 1f / 60f);
                         if (++frame >= 30)
                         {
+                            cameraController.RefreshActiveZones(motor);
                             Require(cameraController.ActiveProfile != null && cameraController.ActiveProfile.name.Contains("Close"),
                                 "Entering the close zone did not change camera profile.");
                             TestPlayerSaveRoundTrip();
@@ -301,6 +337,7 @@ namespace DiviniumShardana.Editor
             motor.transform.SetPositionAndRotation(position, rotation);
             characterController.enabled = wasEnabled;
             Physics.SyncTransforms();
+            cameraController.RefreshActiveZones(motor);
         }
 
         private static void CaptureCamera(string fileName, int width, int height)

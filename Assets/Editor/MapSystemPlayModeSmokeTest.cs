@@ -3,6 +3,7 @@ using System.IO;
 using DiviniumShardana.Gameplay;
 using DiviniumShardana.Mapping;
 using DiviniumShardana.SaveSystem;
+using DiviniumShardana.Settings;
 using DiviniumShardana.World;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -31,6 +32,8 @@ namespace DiviniumShardana.Editor
         private static Vector3 firstRevealedPosition;
         private static Vector3 secondRevealedPosition;
         private static float initialExploredFraction;
+        private static bool minimapOrientationExisted;
+        private static int originalMinimapOrientation;
         private static int frame;
         private static TestPhase phase;
 
@@ -99,6 +102,13 @@ namespace DiviniumShardana.Editor
                 characterController = player != null ? player.GetComponent<CharacterController>() : null;
                 hudCanvas = minimapView != null ? minimapView.GetComponentInParent<Canvas>() : null;
 
+                minimapOrientationExisted = PlayerPrefs.HasKey(
+                    GameSettingsKeys.MinimapOrientation);
+                originalMinimapOrientation = PlayerPrefs.GetInt(
+                    GameSettingsKeys.MinimapOrientation,
+                    0);
+                PlayerPrefs.SetInt(GameSettingsKeys.MinimapOrientation, 0);
+
                 Require(controller != null, "MapSystemController is missing from Gameplay.");
                 Require(UnityEngine.Object.FindObjectsByType<MapSystemController>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length == 1,
                     "Gameplay must contain exactly one MapSystemController.");
@@ -160,6 +170,21 @@ namespace DiviniumShardana.Editor
                         if (++frame >= 6)
                         {
                             TestDynamicFollowAndSave();
+                            PlayerPrefs.SetInt(
+                                GameSettingsKeys.MinimapOrientation,
+                                1);
+                            Teleport(
+                                secondRevealedPosition,
+                                Quaternion.Euler(0f, 45f, 0f));
+                            frame = 0;
+                            phase = TestPhase.RotatingMinimap;
+                        }
+                        break;
+
+                    case TestPhase.RotatingMinimap:
+                        if (++frame >= 4)
+                        {
+                            TestRotatingMinimap();
                             controller.SetFullMapMode(true);
                             frame = 0;
                             phase = TestPhase.FullMapMode;
@@ -210,6 +235,8 @@ namespace DiviniumShardana.Editor
                 "Minimap camera is not configured as an orthographic RenderTexture camera.");
             Require(minimapView.PresentationMode == MapPresentationMode.Minimap,
                 "HUD MapView is not configured in minimap mode.");
+            Require(minimapView.HasRotationRoot,
+                "HUD MapView has no rotating content root.");
             Require(minimapView.MapImage.texture == controller.MapTexture && minimapView.FogImage.texture == controller.FogTexture,
                 "HUD MapView is not bound to the shared map textures.");
 
@@ -281,6 +308,24 @@ namespace DiviniumShardana.Editor
             Vector3 cameraPosition = controller.MapCamera.transform.position;
             Require(Mathf.Abs(cameraPosition.x - bounds.center.x) < 0.01f && Mathf.Abs(cameraPosition.z - bounds.center.z) < 0.01f,
                 "Full-map mode is not centered on the configured area bounds.");
+            Require(Mathf.Abs(minimapView.ContentRotationDegrees) < 0.01f &&
+                Mathf.Abs(minimapView.ContentScale - 1f) < 0.01f,
+                "Opening the full map did not reset minimap-only rotation.");
+        }
+
+        private static void TestRotatingMinimap()
+        {
+            Require(
+                Mathf.Abs(Mathf.DeltaAngle(
+                    minimapView.ContentRotationDegrees,
+                    45f)) < 0.5f,
+                "Rotating minimap did not follow the player's heading.");
+            Require(minimapView.ContentScale > 1.1f,
+                "Rotating minimap did not compensate its rectangular frame.");
+            Require(Mathf.Abs(Mathf.DeltaAngle(
+                    minimapView.PlayerMarker.localEulerAngles.z,
+                    0f)) < 0.5f,
+                "Player marker does not stay upright in rotating mode.");
         }
 
         private static float ReadFogAlpha(Vector3 worldPosition)
@@ -397,17 +442,34 @@ namespace DiviniumShardana.Editor
         private static void Complete()
         {
             EditorApplication.update -= Tick;
+            RestorePreferences();
             EditorApplication.ExitPlaymode();
         }
 
         private static void Fail(Exception exception)
         {
             EditorApplication.update -= Tick;
+            RestorePreferences();
             SessionState.SetString(ErrorKey, exception.ToString());
             if (EditorApplication.isPlaying)
             {
                 EditorApplication.ExitPlaymode();
             }
+        }
+
+        private static void RestorePreferences()
+        {
+            if (minimapOrientationExisted)
+            {
+                PlayerPrefs.SetInt(
+                    GameSettingsKeys.MinimapOrientation,
+                    originalMinimapOrientation);
+            }
+            else
+            {
+                PlayerPrefs.DeleteKey(GameSettingsKeys.MinimapOrientation);
+            }
+            PlayerPrefs.Save();
         }
 
         private static void Require(bool condition, string message)
@@ -441,6 +503,7 @@ namespace DiviniumShardana.Editor
         {
             InitialSettle,
             FollowMovedPlayer,
+            RotatingMinimap,
             FullMapMode,
             VisualSettle
         }

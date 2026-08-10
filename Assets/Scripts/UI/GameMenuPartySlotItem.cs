@@ -6,9 +6,6 @@ namespace DiviniumShardana.UI
     [DisallowMultipleComponent]
     public sealed class GameMenuPartySlotItem : MonoBehaviour
     {
-        private static readonly Color SelectedColor = new Color(0.105f, 0.13f, 0.15f, 1f);
-        private static readonly Color DefaultColor = new Color(0.025f, 0.03f, 0.04f, 0.98f);
-
         [SerializeField] private Button button;
         [SerializeField] private Image background;
         [SerializeField] private Image selectionAccent;
@@ -61,7 +58,7 @@ namespace DiviniumShardana.UI
             portraitImage.preserveAspect = true;
             portraitImage.color = portrait != null
                 ? Color.white
-                : new Color(0.04f, 0.66f, 0.68f, 1f);
+                : DiviniumUiPalette.NaturalAccent(this);
             ApplySelection(selected);
         }
 
@@ -76,7 +73,12 @@ namespace DiviniumShardana.UI
 
         private void ApplySelection(bool selected)
         {
-            background.color = selected ? SelectedColor : DefaultColor;
+            background.color = selected
+                ? DiviniumUiPalette.Slate(this)
+                : DiviniumUiPalette.WithAlpha(
+                    DiviniumUiPalette.Abyss(this),
+                    0.96f);
+            selectionAccent.color = DiviniumUiPalette.Bronze(this);
             selectionAccent.gameObject.SetActive(selected);
         }
     }

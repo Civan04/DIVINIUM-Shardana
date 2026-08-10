@@ -297,12 +297,13 @@ namespace DiviniumShardana.Editor
                 Vector2.zero,
                 Vector2.one,
                 new Color(0.002f, 0.005f, 0.008f, 0.48f));
-            CreatePanel(
+            GameObject textBand = CreatePanel(
                 slideContent.transform,
                 "Text Band",
                 new Vector2(0f, 0f),
                 new Vector2(1f, 0.38f),
                 Surface);
+            view.subtitleBackground = textBand.GetComponent<Image>();
             CreatePanel(
                 slideContent.transform,
                 "Gold Rule",

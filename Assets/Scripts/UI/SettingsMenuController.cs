@@ -68,11 +68,15 @@ namespace DiviniumShardana.UI
         public Slider sfxVolumeSlider;
         public Slider uiVolumeSlider;
         public Button audioOutputButton;
+        public Button dynamicRangeButton;
+        public Button muteAudioWhenUnfocusedButton;
         public Text masterVolumeValueText;
         public Text musicVolumeValueText;
         public Text sfxVolumeValueText;
         public Text uiVolumeValueText;
         public Text audioOutputValueText;
+        public Text dynamicRangeValueText;
+        public Text muteAudioWhenUnfocusedValueText;
         public Button autoAdvanceButton;
         public Text autoAdvanceValueText;
         public Button narrativeAutoAdvanceButton;
@@ -85,8 +89,24 @@ namespace DiviniumShardana.UI
         public Text fastForwardModeValueText;
         public Button rememberCombatCommandsButton;
         public Text rememberCombatCommandsValueText;
+        public Button rememberCombatTargetButton;
+        public Text rememberCombatTargetValueText;
         public Button combatPresentationSpeedButton;
         public Text combatPresentationSpeedValueText;
+        public Button combatHintsButton;
+        public Text combatHintsValueText;
+        public Button autoOpenCombatLogButton;
+        public Text autoOpenCombatLogValueText;
+        public Button minimapOrientationButton;
+        public Text minimapOrientationValueText;
+        public Button questIndicatorsButton;
+        public Text questIndicatorsValueText;
+        public Button interactionPromptsButton;
+        public Text interactionPromptsValueText;
+        public Button rememberTrackedQuestButton;
+        public Text rememberTrackedQuestValueText;
+        public Button sprintModeButton;
+        public Text sprintModeValueText;
         public Button graphicsQualityButton;
         public Slider renderScaleSlider;
         public Button shadowQualityButton;
@@ -104,20 +124,26 @@ namespace DiviniumShardana.UI
         public Button screenModeButton;
         public Button vsyncButton;
         public Button fpsButton;
+        public Button brightnessButton;
         public Text resolutionValueText;
         public Text monitorValueText;
         public Text screenModeValueText;
         public Text vsyncValueText;
         public Text fpsValueText;
+        public Text brightnessValueText;
         public Button keyboardResetButton;
         public Button keyboardCancelButton;
         public Text keyboardResetValueText;
         public Text keyboardCancelValueText;
         public MainMenuBindingRowView[] keyboardBindingRows;
         public Button controllerMoveButton;
+        public Button controllerVibrationButton;
+        public Button controllerDeadzoneButton;
         public Button controllerResetButton;
         public Button controllerCancelButton;
         public Text controllerMoveValueText;
+        public Text controllerVibrationValueText;
+        public Text controllerDeadzoneValueText;
         public Text controllerResetValueText;
         public Text controllerCancelValueText;
         public MainMenuBindingRowView[] controllerBindingRows;
@@ -125,10 +151,18 @@ namespace DiviniumShardana.UI
         public Button highContrastButton;
         public Button reduceMotionButton;
         public Button subtitlesButton;
+        public Button cameraShakeButton;
+        public Button reduceFlashesButton;
+        public Button subtitleSizeButton;
+        public Button subtitleBackgroundButton;
         public Text textScaleValueText;
         public Text highContrastValueText;
         public Text reduceMotionValueText;
         public Text subtitlesValueText;
+        public Text cameraShakeValueText;
+        public Text reduceFlashesValueText;
+        public Text subtitleSizeValueText;
+        public Text subtitleBackgroundValueText;
 
         public bool IsValid =>
             root != null && hub != null && unsavedDialog != null && displayConfirmDialog != null &&
@@ -138,18 +172,29 @@ namespace DiviniumShardana.UI
             HasPage(audioPage) && HasPage(gameplayPage) && HasPage(graphicsPage) && HasPage(displayPage) &&
             HasPage(keyboardPage) && HasPage(controllerPage) && HasPage(accessibilityPage) &&
             masterVolumeSlider != null && musicVolumeSlider != null && sfxVolumeSlider != null && uiVolumeSlider != null &&
-            audioOutputButton != null && autoAdvanceButton != null &&
+            audioOutputButton != null && dynamicRangeButton != null &&
+            muteAudioWhenUnfocusedButton != null && autoAdvanceButton != null &&
             narrativeAutoAdvanceButton != null && dialogueTextSpeedButton != null &&
             autoAdvanceDelayButton != null && fastForwardModeButton != null &&
             rememberCombatCommandsButton != null &&
+            rememberCombatTargetButton != null &&
             combatPresentationSpeedButton != null &&
+            combatHintsButton != null && autoOpenCombatLogButton != null &&
+            minimapOrientationButton != null && questIndicatorsButton != null &&
+            interactionPromptsButton != null &&
+            rememberTrackedQuestButton != null && sprintModeButton != null &&
             graphicsQualityButton != null && renderScaleSlider != null &&
             shadowQualityButton != null && shadowsButton != null && anisotropicButton != null && antialiasingButton != null &&
             resolutionButton != null && monitorButton != null && screenModeButton != null && vsyncButton != null && fpsButton != null &&
+            brightnessButton != null &&
             keyboardResetButton != null && keyboardCancelButton != null && HasBindingRows(keyboardBindingRows, 10) &&
-            controllerMoveButton != null && controllerResetButton != null && controllerCancelButton != null &&
+            controllerMoveButton != null && controllerVibrationButton != null &&
+            controllerDeadzoneButton != null && controllerResetButton != null &&
+            controllerCancelButton != null &&
             HasBindingRows(controllerBindingRows, 6) && textScaleButton != null &&
             highContrastButton != null && reduceMotionButton != null && subtitlesButton != null &&
+            cameraShakeButton != null && reduceFlashesButton != null &&
+            subtitleSizeButton != null && subtitleBackgroundButton != null &&
             unsavedApplyButton != null && unsavedDiscardButton != null && unsavedCancelButton != null &&
             displayConfirmKeepButton != null && displayConfirmRevertButton != null;
 
@@ -384,11 +429,35 @@ namespace DiviniumShardana.UI
     internal sealed class SettingsMenuController : IDisposable
     {
         private const float DisplayConfirmationSeconds = 10f;
+        private const string DynamicRangeThresholdParameter =
+            "DynamicRangeThreshold";
+        private const string DynamicRangeMakeupGainParameter =
+            "DynamicRangeMakeupGain";
 
         private static readonly string[] ShadowQualityEnglish = { "Low", "Medium", "High", "Ultra" };
         private static readonly string[] ShadowQualityItalian = { "Bassa", "Media", "Alta", "Ultra" };
         private static readonly string[] TextScaleEnglish = { "Small", "Normal", "Large" };
         private static readonly string[] TextScaleItalian = { "Piccolo", "Normale", "Grande" };
+        private static readonly string[] DynamicRangeEnglish =
+            { "Full", "Balanced", "Night" };
+        private static readonly string[] DynamicRangeItalian =
+            { "Completa", "Bilanciata", "Notte" };
+        private static readonly string[] BrightnessEnglish =
+            { "Much Darker", "Darker", "Neutral", "Brighter", "Much Brighter" };
+        private static readonly string[] BrightnessItalian =
+            { "Molto scura", "Scura", "Neutra", "Chiara", "Molto chiara" };
+        private static readonly string[] CameraShakeEnglish =
+            { "Off", "Low", "Normal", "High" };
+        private static readonly string[] CameraShakeItalian =
+            { "Disattivata", "Bassa", "Normale", "Alta" };
+        private static readonly string[] SubtitleSizeEnglish =
+            { "Small", "Normal", "Large" };
+        private static readonly string[] SubtitleSizeItalian =
+            { "Piccoli", "Normali", "Grandi" };
+        private static readonly string[] SubtitleBackgroundEnglish =
+            { "Off", "Subtle", "Strong" };
+        private static readonly string[] SubtitleBackgroundItalian =
+            { "Disattivato", "Leggero", "Marcato" };
         private static readonly string[] DialogueTextSpeedEnglish =
             { "Slow", "Normal", "Fast" };
         private static readonly string[] DialogueTextSpeedItalian =
@@ -405,6 +474,22 @@ namespace DiviniumShardana.UI
             { "Slow", "Normal", "Fast" };
         private static readonly string[] CombatPresentationSpeedItalian =
             { "Lenta", "Normale", "Veloce" };
+        private static readonly string[] MinimapOrientationEnglish =
+            { "North Up", "Rotate with Player" };
+        private static readonly string[] MinimapOrientationItalian =
+            { "Nord in alto", "Ruota col giocatore" };
+        private static readonly string[] SprintModeEnglish =
+            { "Hold", "Toggle" };
+        private static readonly string[] SprintModeItalian =
+            { "Pressione continua", "Attiva/Disattiva" };
+        private static readonly string[] ControllerVibrationEnglish =
+            { "Off", "Low", "Normal", "High" };
+        private static readonly string[] ControllerVibrationItalian =
+            { "Disattivata", "Bassa", "Normale", "Alta" };
+        private static readonly string[] ControllerDeadzoneEnglish =
+            { "Low", "Normal", "High" };
+        private static readonly string[] ControllerDeadzoneItalian =
+            { "Bassa", "Normale", "Alta" };
         private static readonly float[] TextScaleValues = { 0.9f, 1f, 1.15f };
         private static readonly int[] ShadowMapSizes = { 512, 1024, 2048, 4096 };
         private static readonly int[] FpsValues = { -1, 30, 60, 90, 120, 144, 240 };
@@ -650,6 +735,15 @@ namespace DiviniumShardana.UI
                 draft.audioOutputDeviceId = GetAudioDeviceId(draft.audioOutputIndex);
                 RefreshPage(SharedSettingsPage.Audio);
             });
+            BindButton(view.dynamicRangeButton, () => Change(
+                SharedSettingsPage.Audio,
+                () => draft.dynamicRangeIndex = NextIndex(
+                    draft.dynamicRangeIndex,
+                    DynamicRangeEnglish.Length)));
+            BindButton(view.muteAudioWhenUnfocusedButton, () => Change(
+                SharedSettingsPage.Audio,
+                () => draft.muteAudioWhenUnfocused =
+                    !draft.muteAudioWhenUnfocused));
 
             BindButton(view.autoAdvanceButton, () => Change(SharedSettingsPage.Gameplay, () => draft.autoAdvanceDialogues = !draft.autoAdvanceDialogues));
             BindButton(view.narrativeAutoAdvanceButton, () => Change(SharedSettingsPage.Gameplay, () => draft.autoAdvanceNarrativeSequences = !draft.autoAdvanceNarrativeSequences));
@@ -657,7 +751,15 @@ namespace DiviniumShardana.UI
             BindButton(view.autoAdvanceDelayButton, () => Change(SharedSettingsPage.Gameplay, () => draft.autoAdvanceDelayIndex = NextIndex(draft.autoAdvanceDelayIndex, AutoAdvanceDelayEnglish.Length)));
             BindButton(view.fastForwardModeButton, () => Change(SharedSettingsPage.Gameplay, () => draft.fastForwardModeIndex = NextIndex(draft.fastForwardModeIndex, FastForwardModeEnglish.Length)));
             BindButton(view.rememberCombatCommandsButton, () => Change(SharedSettingsPage.Gameplay, () => draft.rememberPreviousCombatCommands = !draft.rememberPreviousCombatCommands));
+            BindButton(view.rememberCombatTargetButton, () => Change(SharedSettingsPage.Gameplay, () => draft.rememberLastCombatTarget = !draft.rememberLastCombatTarget));
             BindButton(view.combatPresentationSpeedButton, () => Change(SharedSettingsPage.Gameplay, () => draft.combatPresentationSpeedIndex = NextIndex(draft.combatPresentationSpeedIndex, CombatPresentationSpeedEnglish.Length)));
+            BindButton(view.combatHintsButton, () => Change(SharedSettingsPage.Gameplay, () => draft.combatHints = !draft.combatHints));
+            BindButton(view.autoOpenCombatLogButton, () => Change(SharedSettingsPage.Gameplay, () => draft.autoOpenCombatLog = !draft.autoOpenCombatLog));
+            BindButton(view.minimapOrientationButton, () => Change(SharedSettingsPage.Gameplay, () => draft.minimapOrientationIndex = NextIndex(draft.minimapOrientationIndex, MinimapOrientationEnglish.Length)));
+            BindButton(view.questIndicatorsButton, () => Change(SharedSettingsPage.Gameplay, () => draft.showQuestIndicators = !draft.showQuestIndicators));
+            BindButton(view.interactionPromptsButton, () => Change(SharedSettingsPage.Gameplay, () => draft.showInteractionPrompts = !draft.showInteractionPrompts));
+            BindButton(view.rememberTrackedQuestButton, () => Change(SharedSettingsPage.Gameplay, () => draft.rememberTrackedQuest = !draft.rememberTrackedQuest));
+            BindButton(view.sprintModeButton, () => Change(SharedSettingsPage.Gameplay, () => draft.sprintModeIndex = NextIndex(draft.sprintModeIndex, SprintModeEnglish.Length)));
             BindButton(view.graphicsQualityButton, () => Change(SharedSettingsPage.Graphics, () => draft.qualityIndex = NextIndex(draft.qualityIndex, GetQualityCount())));
             BindSlider(view.renderScaleSlider, value => Change(SharedSettingsPage.Graphics, () => draft.renderScale = Mathf.Round(Mathf.Clamp(value, 0.5f, 1.5f) * 20f) / 20f));
             BindButton(view.shadowQualityButton, () => Change(SharedSettingsPage.Graphics, () => draft.shadowQualityIndex = NextIndex(draft.shadowQualityIndex, ShadowQualityEnglish.Length)));
@@ -670,11 +772,18 @@ namespace DiviniumShardana.UI
             BindButton(view.screenModeButton, () => Change(SharedSettingsPage.Display, () => draft.screenModeIndex = NextIndex(draft.screenModeIndex, ScreenModeValues.Length)));
             BindButton(view.vsyncButton, () => Change(SharedSettingsPage.Display, () => draft.vsync = !draft.vsync));
             BindButton(view.fpsButton, () => Change(SharedSettingsPage.Display, () => draft.fpsCapIndex = NextIndex(draft.fpsCapIndex, FpsValues.Length)));
+            BindButton(view.brightnessButton, () => Change(
+                SharedSettingsPage.Display,
+                () => draft.brightnessIndex = NextIndex(
+                    draft.brightnessIndex,
+                    BrightnessEnglish.Length)));
 
             BindButton(view.keyboardResetButton, ResetKeyboardBindings);
             BindButton(view.keyboardCancelButton, CancelCurrentRebind);
             WireBindingRows(view.keyboardBindingRows, BindingDevice.Keyboard);
             BindButton(view.controllerMoveButton, () => Change(SharedSettingsPage.Controller, () => draft.controllerMoveIndex = NextIndex(draft.controllerMoveIndex, ControllerMoveOptions.Length)));
+            BindButton(view.controllerVibrationButton, () => Change(SharedSettingsPage.Controller, () => draft.controllerVibrationIndex = NextIndex(draft.controllerVibrationIndex, ControllerVibrationEnglish.Length)));
+            BindButton(view.controllerDeadzoneButton, () => Change(SharedSettingsPage.Controller, () => draft.controllerDeadzoneIndex = NextIndex(draft.controllerDeadzoneIndex, ControllerDeadzoneEnglish.Length)));
             BindButton(view.controllerResetButton, ResetControllerBindings);
             BindButton(view.controllerCancelButton, CancelCurrentRebind);
             WireBindingRows(view.controllerBindingRows, BindingDevice.Controller);
@@ -683,6 +792,24 @@ namespace DiviniumShardana.UI
             BindButton(view.highContrastButton, () => Change(SharedSettingsPage.Accessibility, () => draft.highContrast = !draft.highContrast));
             BindButton(view.reduceMotionButton, () => Change(SharedSettingsPage.Accessibility, () => draft.reduceMotion = !draft.reduceMotion));
             BindButton(view.subtitlesButton, () => Change(SharedSettingsPage.Accessibility, () => draft.subtitles = !draft.subtitles));
+            BindButton(view.cameraShakeButton, () => Change(
+                SharedSettingsPage.Accessibility,
+                () => draft.cameraShakeIndex = NextIndex(
+                    draft.cameraShakeIndex,
+                    CameraShakeEnglish.Length)));
+            BindButton(view.reduceFlashesButton, () => Change(
+                SharedSettingsPage.Accessibility,
+                () => draft.reduceFlashes = !draft.reduceFlashes));
+            BindButton(view.subtitleSizeButton, () => Change(
+                SharedSettingsPage.Accessibility,
+                () => draft.subtitleSizeIndex = NextIndex(
+                    draft.subtitleSizeIndex,
+                    SubtitleSizeEnglish.Length)));
+            BindButton(view.subtitleBackgroundButton, () => Change(
+                SharedSettingsPage.Accessibility,
+                () => draft.subtitleBackgroundIndex = NextIndex(
+                    draft.subtitleBackgroundIndex,
+                    SubtitleBackgroundEnglish.Length)));
 
             BindButton(view.unsavedApplyButton, ApplyPendingBack);
             BindButton(view.unsavedDiscardButton, DiscardPendingBack);
@@ -911,7 +1038,15 @@ namespace DiviniumShardana.UI
                     SetText(view.autoAdvanceDelayValueText, LocalizedOption(AutoAdvanceDelayEnglish, AutoAdvanceDelayItalian, draft.autoAdvanceDelayIndex));
                     SetText(view.fastForwardModeValueText, LocalizedOption(FastForwardModeEnglish, FastForwardModeItalian, draft.fastForwardModeIndex));
                     SetText(view.rememberCombatCommandsValueText, FormatOnOff(draft.rememberPreviousCombatCommands));
+                    SetText(view.rememberCombatTargetValueText, FormatOnOff(draft.rememberLastCombatTarget));
                     SetText(view.combatPresentationSpeedValueText, LocalizedOption(CombatPresentationSpeedEnglish, CombatPresentationSpeedItalian, draft.combatPresentationSpeedIndex));
+                    SetText(view.combatHintsValueText, FormatOnOff(draft.combatHints));
+                    SetText(view.autoOpenCombatLogValueText, FormatOnOff(draft.autoOpenCombatLog));
+                    SetText(view.minimapOrientationValueText, LocalizedOption(MinimapOrientationEnglish, MinimapOrientationItalian, draft.minimapOrientationIndex));
+                    SetText(view.questIndicatorsValueText, FormatOnOff(draft.showQuestIndicators));
+                    SetText(view.interactionPromptsValueText, FormatOnOff(draft.showInteractionPrompts));
+                    SetText(view.rememberTrackedQuestValueText, FormatOnOff(draft.rememberTrackedQuest));
+                    SetText(view.sprintModeValueText, LocalizedOption(SprintModeEnglish, SprintModeItalian, draft.sprintModeIndex));
                     break;
                 case SharedSettingsPage.Graphics:
                     RefreshGraphicsControls();
@@ -946,6 +1081,13 @@ namespace DiviniumShardana.UI
             ResolveAudioSelection(draft);
             AudioOutputDeviceInfo device = GetAudioDevice(draft.audioOutputIndex);
             SetText(view.audioOutputValueText, device != null ? device.displayName : Localize("System Default", "Predefinito di sistema"));
+            SetText(view.dynamicRangeValueText, LocalizedOption(
+                DynamicRangeEnglish,
+                DynamicRangeItalian,
+                draft.dynamicRangeIndex));
+            SetText(
+                view.muteAudioWhenUnfocusedValueText,
+                FormatOnOff(draft.muteAudioWhenUnfocused));
         }
 
         private void RefreshGraphicsControls()
@@ -969,6 +1111,10 @@ namespace DiviniumShardana.UI
             SetText(view.screenModeValueText, GetScreenModeLabel(draft.screenModeIndex));
             SetText(view.vsyncValueText, FormatOnOff(draft.vsync));
             SetText(view.fpsValueText, GetFpsLabel(draft.fpsCapIndex));
+            SetText(view.brightnessValueText, LocalizedOption(
+                BrightnessEnglish,
+                BrightnessItalian,
+                draft.brightnessIndex));
         }
 
         private void RefreshKeyboardControls()
@@ -989,6 +1135,14 @@ namespace DiviniumShardana.UI
                 view.controllerMoveValueText,
                 movePath,
                 PathToDisplay(movePath));
+            SetText(view.controllerVibrationValueText, LocalizedOption(
+                ControllerVibrationEnglish,
+                ControllerVibrationItalian,
+                draft.controllerVibrationIndex));
+            SetText(view.controllerDeadzoneValueText, LocalizedOption(
+                ControllerDeadzoneEnglish,
+                ControllerDeadzoneItalian,
+                draft.controllerDeadzoneIndex));
             SetText(view.controllerResetValueText, Localize("Reset", "Ripristina"));
             SetText(view.controllerCancelValueText, Localize("Cancel", "Annulla"));
             RefreshBindingRows(view.controllerBindingRows, draft.controllerBindings, BindingDevice.Controller);
@@ -1055,6 +1209,21 @@ namespace DiviniumShardana.UI
             SetText(view.highContrastValueText, FormatOnOff(draft.highContrast));
             SetText(view.reduceMotionValueText, FormatOnOff(draft.reduceMotion));
             SetText(view.subtitlesValueText, FormatOnOff(draft.subtitles));
+            SetText(view.cameraShakeValueText, LocalizedOption(
+                CameraShakeEnglish,
+                CameraShakeItalian,
+                draft.cameraShakeIndex));
+            SetText(
+                view.reduceFlashesValueText,
+                FormatOnOff(draft.reduceFlashes));
+            SetText(view.subtitleSizeValueText, LocalizedOption(
+                SubtitleSizeEnglish,
+                SubtitleSizeItalian,
+                draft.subtitleSizeIndex));
+            SetText(view.subtitleBackgroundValueText, LocalizedOption(
+                SubtitleBackgroundEnglish,
+                SubtitleBackgroundItalian,
+                draft.subtitleBackgroundIndex));
         }
 
         private void UpdateDirtyState(SharedSettingsPage page)
@@ -1076,7 +1245,10 @@ namespace DiviniumShardana.UI
                     return !FloatEqual(draft.masterVolume, saved.masterVolume) || !FloatEqual(draft.musicVolume, saved.musicVolume) ||
                            !FloatEqual(draft.sfxVolume, saved.sfxVolume) || !FloatEqual(draft.uiVolume, saved.uiVolume) ||
                            draft.audioOutputIndex != saved.audioOutputIndex ||
-                           draft.audioOutputDeviceId != saved.audioOutputDeviceId;
+                           draft.audioOutputDeviceId != saved.audioOutputDeviceId ||
+                           draft.dynamicRangeIndex != saved.dynamicRangeIndex ||
+                           draft.muteAudioWhenUnfocused !=
+                               saved.muteAudioWhenUnfocused;
                 case SharedSettingsPage.Gameplay:
                     return draft.autoAdvanceDialogues != saved.autoAdvanceDialogues ||
                         draft.autoAdvanceNarrativeSequences != saved.autoAdvanceNarrativeSequences ||
@@ -1085,23 +1257,42 @@ namespace DiviniumShardana.UI
                         draft.fastForwardModeIndex != saved.fastForwardModeIndex ||
                         draft.rememberPreviousCombatCommands !=
                             saved.rememberPreviousCombatCommands ||
+                        draft.rememberLastCombatTarget !=
+                            saved.rememberLastCombatTarget ||
                         draft.combatPresentationSpeedIndex !=
-                            saved.combatPresentationSpeedIndex;
+                            saved.combatPresentationSpeedIndex ||
+                        draft.combatHints != saved.combatHints ||
+                        draft.autoOpenCombatLog != saved.autoOpenCombatLog ||
+                        draft.minimapOrientationIndex != saved.minimapOrientationIndex ||
+                        draft.showQuestIndicators != saved.showQuestIndicators ||
+                        draft.showInteractionPrompts != saved.showInteractionPrompts ||
+                        draft.rememberTrackedQuest != saved.rememberTrackedQuest ||
+                        draft.sprintModeIndex != saved.sprintModeIndex;
                 case SharedSettingsPage.Graphics:
                     return draft.qualityIndex != saved.qualityIndex || !FloatEqual(draft.renderScale, saved.renderScale) ||
                            draft.shadowQualityIndex != saved.shadowQualityIndex || draft.shadowsEnabled != saved.shadowsEnabled ||
                            draft.anisotropicFiltering != saved.anisotropicFiltering || draft.antiAliasing != saved.antiAliasing;
                 case SharedSettingsPage.Display:
                     return draft.resolutionIndex != saved.resolutionIndex || draft.displayIndex != saved.displayIndex ||
-                           draft.screenModeIndex != saved.screenModeIndex || draft.vsync != saved.vsync || draft.fpsCapIndex != saved.fpsCapIndex;
+                           draft.screenModeIndex != saved.screenModeIndex || draft.vsync != saved.vsync ||
+                           draft.fpsCapIndex != saved.fpsCapIndex ||
+                           draft.brightnessIndex != saved.brightnessIndex;
                 case SharedSettingsPage.Keyboard:
                     return !BindingsEqual(draft.keyboardBindings, saved.keyboardBindings);
                 case SharedSettingsPage.Controller:
                     return draft.controllerMoveIndex != saved.controllerMoveIndex ||
+                        draft.controllerVibrationIndex != saved.controllerVibrationIndex ||
+                        draft.controllerDeadzoneIndex != saved.controllerDeadzoneIndex ||
                         !BindingsEqual(draft.controllerBindings, saved.controllerBindings);
                 case SharedSettingsPage.Accessibility:
                     return draft.textScaleIndex != saved.textScaleIndex ||
-                        draft.highContrast != saved.highContrast || draft.reduceMotion != saved.reduceMotion || draft.subtitles != saved.subtitles;
+                        draft.highContrast != saved.highContrast || draft.reduceMotion != saved.reduceMotion ||
+                        draft.subtitles != saved.subtitles ||
+                        draft.cameraShakeIndex != saved.cameraShakeIndex ||
+                        draft.reduceFlashes != saved.reduceFlashes ||
+                        draft.subtitleSizeIndex != saved.subtitleSizeIndex ||
+                        draft.subtitleBackgroundIndex !=
+                            saved.subtitleBackgroundIndex;
                 default:
                     return false;
             }
@@ -1118,6 +1309,9 @@ namespace DiviniumShardana.UI
                     target.uiVolume = source.uiVolume;
                     target.audioOutputIndex = source.audioOutputIndex;
                     target.audioOutputDeviceId = source.audioOutputDeviceId;
+                    target.dynamicRangeIndex = source.dynamicRangeIndex;
+                    target.muteAudioWhenUnfocused =
+                        source.muteAudioWhenUnfocused;
                     break;
                 case SharedSettingsPage.Gameplay:
                     target.autoAdvanceDialogues = source.autoAdvanceDialogues;
@@ -1127,8 +1321,17 @@ namespace DiviniumShardana.UI
                     target.fastForwardModeIndex = source.fastForwardModeIndex;
                     target.rememberPreviousCombatCommands =
                         source.rememberPreviousCombatCommands;
+                    target.rememberLastCombatTarget =
+                        source.rememberLastCombatTarget;
                     target.combatPresentationSpeedIndex =
                         source.combatPresentationSpeedIndex;
+                    target.combatHints = source.combatHints;
+                    target.autoOpenCombatLog = source.autoOpenCombatLog;
+                    target.minimapOrientationIndex = source.minimapOrientationIndex;
+                    target.showQuestIndicators = source.showQuestIndicators;
+                    target.showInteractionPrompts = source.showInteractionPrompts;
+                    target.rememberTrackedQuest = source.rememberTrackedQuest;
+                    target.sprintModeIndex = source.sprintModeIndex;
                     break;
                 case SharedSettingsPage.Graphics:
                     target.qualityIndex = source.qualityIndex;
@@ -1144,12 +1347,15 @@ namespace DiviniumShardana.UI
                     target.screenModeIndex = source.screenModeIndex;
                     target.vsync = source.vsync;
                     target.fpsCapIndex = source.fpsCapIndex;
+                    target.brightnessIndex = source.brightnessIndex;
                     break;
                 case SharedSettingsPage.Keyboard:
                     target.keyboardBindings = (string[])source.keyboardBindings.Clone();
                     break;
                 case SharedSettingsPage.Controller:
                     target.controllerMoveIndex = source.controllerMoveIndex;
+                    target.controllerVibrationIndex = source.controllerVibrationIndex;
+                    target.controllerDeadzoneIndex = source.controllerDeadzoneIndex;
                     target.controllerBindings = (string[])source.controllerBindings.Clone();
                     break;
                 case SharedSettingsPage.Accessibility:
@@ -1157,6 +1363,11 @@ namespace DiviniumShardana.UI
                     target.highContrast = source.highContrast;
                     target.reduceMotion = source.reduceMotion;
                     target.subtitles = source.subtitles;
+                    target.cameraShakeIndex = source.cameraShakeIndex;
+                    target.reduceFlashes = source.reduceFlashes;
+                    target.subtitleSizeIndex = source.subtitleSizeIndex;
+                    target.subtitleBackgroundIndex =
+                        source.subtitleBackgroundIndex;
                     break;
             }
         }
@@ -1181,6 +1392,14 @@ namespace DiviniumShardana.UI
                     SetMixerVolume(host.musicVolumeParameter, settings.musicVolume);
                     SetMixerVolume(host.sfxVolumeParameter, settings.sfxVolume);
                     SetMixerVolume(host.uiVolumeParameter, settings.uiVolume);
+                    SetMixerParameter(
+                        DynamicRangeThresholdParameter,
+                        GameSettingsStore.GetDynamicRangeThreshold(
+                            settings.dynamicRangeIndex));
+                    SetMixerParameter(
+                        DynamicRangeMakeupGainParameter,
+                        GameSettingsStore.GetDynamicRangeMakeupGain(
+                            settings.dynamicRangeIndex));
                     ApplyAudioOutput(settings);
                     break;
                 case SharedSettingsPage.Graphics:
@@ -1193,12 +1412,20 @@ namespace DiviniumShardana.UI
                     ApplyBindingOverrides(settings, BindingDevice.Keyboard);
                     break;
                 case SharedSettingsPage.Controller:
+                    if (InputSystem.settings != null)
+                    {
+                        InputSystem.settings.defaultDeadzoneMin =
+                            GameSettingsStore.GetControllerDeadzone(
+                                settings.controllerDeadzoneIndex);
+                    }
                     ApplyBindingOverrides(settings, BindingDevice.Controller);
                     break;
                 case SharedSettingsPage.Accessibility:
                     host.applyAccessibility?.Invoke(TextScaleValues[Mathf.Clamp(settings.textScaleIndex, 0, TextScaleValues.Length - 1)], settings.highContrast);
                     break;
             }
+
+            AccessibilityRuntimeController.Apply(settings);
         }
 
         private void SetMixerVolume(string parameterName, float volume)
@@ -1206,6 +1433,15 @@ namespace DiviniumShardana.UI
             if (host.audioMixer != null && !string.IsNullOrEmpty(parameterName))
             {
                 host.audioMixer.SetFloat(parameterName, volume <= 0.001f ? -80f : Mathf.Log10(Mathf.Clamp01(volume)) * 20f);
+            }
+        }
+
+        private void SetMixerParameter(string parameterName, float value)
+        {
+            if (host.audioMixer != null &&
+                !string.IsNullOrEmpty(parameterName))
+            {
+                host.audioMixer.SetFloat(parameterName, value);
             }
         }
 
@@ -1444,6 +1680,7 @@ namespace DiviniumShardana.UI
             CopyPage(displayRollback, draft, SharedSettingsPage.Display);
             SaveSettings(saved);
             ApplyDisplay(saved);
+            AccessibilityRuntimeController.Apply(saved);
             displayConfirmationActive = false;
             displayRollback = null;
             Show(view.displayConfirmDialog, false);
@@ -1521,6 +1758,10 @@ namespace DiviniumShardana.UI
             settings.sfxVolume = Mathf.Clamp01(settings.sfxVolume);
             settings.uiVolume = Mathf.Clamp01(settings.uiVolume);
             ResolveAudioSelection(settings);
+            settings.dynamicRangeIndex = Mathf.Clamp(
+                settings.dynamicRangeIndex,
+                0,
+                DynamicRangeEnglish.Length - 1);
             settings.dialogueTextSpeedIndex = Mathf.Clamp(
                 settings.dialogueTextSpeedIndex,
                 0,
@@ -1537,6 +1778,14 @@ namespace DiviniumShardana.UI
                 settings.combatPresentationSpeedIndex,
                 0,
                 CombatPresentationSpeedEnglish.Length - 1);
+            settings.minimapOrientationIndex = Mathf.Clamp(
+                settings.minimapOrientationIndex,
+                0,
+                MinimapOrientationEnglish.Length - 1);
+            settings.sprintModeIndex = Mathf.Clamp(
+                settings.sprintModeIndex,
+                0,
+                SprintModeEnglish.Length - 1);
             settings.qualityIndex = Mathf.Clamp(settings.qualityIndex, 0, Mathf.Max(0, GetQualityCount() - 1));
             settings.renderScale = Mathf.Clamp(settings.renderScale, 0.5f, 1.5f);
             settings.shadowQualityIndex = Mathf.Clamp(settings.shadowQualityIndex, 0, ShadowQualityEnglish.Length - 1);
@@ -1544,8 +1793,32 @@ namespace DiviniumShardana.UI
             settings.displayIndex = Mathf.Clamp(settings.displayIndex, 0, Mathf.Max(0, displays.Count - 1));
             settings.screenModeIndex = Mathf.Clamp(settings.screenModeIndex, 0, ScreenModeValues.Length - 1);
             settings.fpsCapIndex = Mathf.Clamp(settings.fpsCapIndex, 0, FpsValues.Length - 1);
+            settings.brightnessIndex = Mathf.Clamp(
+                settings.brightnessIndex,
+                0,
+                BrightnessEnglish.Length - 1);
             settings.controllerMoveIndex = Mathf.Clamp(settings.controllerMoveIndex, 0, ControllerMoveOptions.Length - 1);
+            settings.controllerVibrationIndex = Mathf.Clamp(
+                settings.controllerVibrationIndex,
+                0,
+                ControllerVibrationEnglish.Length - 1);
+            settings.controllerDeadzoneIndex = Mathf.Clamp(
+                settings.controllerDeadzoneIndex,
+                0,
+                ControllerDeadzoneEnglish.Length - 1);
             settings.textScaleIndex = Mathf.Clamp(settings.textScaleIndex, 0, TextScaleValues.Length - 1);
+            settings.cameraShakeIndex = Mathf.Clamp(
+                settings.cameraShakeIndex,
+                0,
+                CameraShakeEnglish.Length - 1);
+            settings.subtitleSizeIndex = Mathf.Clamp(
+                settings.subtitleSizeIndex,
+                0,
+                SubtitleSizeEnglish.Length - 1);
+            settings.subtitleBackgroundIndex = Mathf.Clamp(
+                settings.subtitleBackgroundIndex,
+                0,
+                SubtitleBackgroundEnglish.Length - 1);
             EnsureBindings(ref settings.keyboardBindings, KeyboardBindings, BindingDevice.Keyboard);
             EnsureBindings(ref settings.controllerBindings, ControllerBindings, BindingDevice.Controller);
         }

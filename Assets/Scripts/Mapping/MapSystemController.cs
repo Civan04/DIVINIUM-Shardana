@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using DiviniumShardana.Settings;
 using UnityEngine;
 
 namespace DiviniumShardana.Mapping
@@ -202,6 +203,11 @@ namespace DiviniumShardana.Mapping
         public bool IsMarkerVisible(MapMarkerDefinition marker, MapPresentationMode mode)
         {
             if (marker == null)
+            {
+                return false;
+            }
+            if (marker.Category == MapMarkerCategory.Quest &&
+                !GameSettingsStore.ShowQuestIndicators)
             {
                 return false;
             }
@@ -514,9 +520,21 @@ namespace DiviniumShardana.Mapping
             float closestFullMapSize = Mathf.Min(
                 fittedFullMapSize,
                 Mathf.Max(2.5f, areaDefinition.MinimapOrthographicSize * 0.72f));
+            bool rotateMinimap = !fullMap && player != null &&
+                minimapView != null && minimapView.HasRotationRoot &&
+                GameSettingsStore.RotateMinimapWithPlayer;
+            float playerHeading = player != null
+                ? player.eulerAngles.y
+                : 0f;
+            float rotationCoverageScale = rotateMinimap
+                ? MapView.CalculateRotationCoverageScale(
+                    aspect,
+                    playerHeading)
+                : 1f;
             float orthographicSize = fullMap
                 ? Mathf.Lerp(fittedFullMapSize, closestFullMapSize, fullMapZoom)
-                : areaDefinition.MinimapOrthographicSize;
+                : areaDefinition.MinimapOrthographicSize *
+                    rotationCoverageScale;
             Vector3 center = fullMap
                 ? hasFullMapFocus ? fullMapFocus : bounds.center
                 : player != null ? player.position : bounds.center;
@@ -547,6 +565,12 @@ namespace DiviniumShardana.Mapping
                 }
                 view.BindTextures(mapTexture, fogTexture);
                 view.SetFogUvRect(currentFogUvRect);
+                bool rotateView = rotateMinimap &&
+                    view.PresentationMode == MapPresentationMode.Minimap;
+                view.SetContentRotation(
+                    rotateView ? playerHeading : 0f,
+                    rotateView ? rotationCoverageScale : 1f,
+                    rotateView);
                 UpdateViewPlayerMarker(view);
                 UpdateViewMarkers(view);
             }

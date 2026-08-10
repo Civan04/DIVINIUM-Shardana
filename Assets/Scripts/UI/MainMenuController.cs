@@ -333,9 +333,9 @@ namespace DiviniumShardana.UI
             AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.accessibility.high_contrast.label", "High Contrast");
             AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.accessibility.high_contrast.help", "Uses brighter menu text for readability.");
             AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.accessibility.reduce_motion.label", "Reduce Motion");
-            AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.accessibility.reduce_motion.help", "Reduces menu pulsing and transition motion.");
+            AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.accessibility.reduce_motion.help", "Reduces interface transitions, combat motion, loading animation, and camera shake.");
             AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.accessibility.subtitles.label", "Subtitles");
-            AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.accessibility.subtitles.help", "Stores the preferred subtitle state for dialogue and cutscenes.");
+            AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.accessibility.subtitles.help", "Enables optional subtitles when voiced dialogue or cinematics provide them.");
 
             AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.binding.move_up.label", "Move Up");
             AddLocalizationBinding(bindings, SettingsLocalizationTable, "settings.binding.move_down.label", "Move Down");

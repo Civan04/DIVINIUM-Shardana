@@ -189,11 +189,26 @@ namespace DiviniumShardana.Editor
                 view.fullMapView.MapImage.texture == mapSystem.MapTexture &&
                 view.fullMapView.FogImage.texture == mapSystem.FogTexture,
                 "Full map does not share the minimap textures.");
+            int expectedVisibleMarkers = 0;
+            for (int i = 0;
+                i < mapSystem.AreaDefinition.Markers.Count;
+                i++)
+            {
+                if (mapSystem.IsMarkerVisible(
+                    mapSystem.AreaDefinition.Markers[i],
+                    MapPresentationMode.FullMap))
+                {
+                    expectedVisibleMarkers++;
+                }
+            }
             Require(
-                mapSystem.AreaDefinition.Markers.Count == 3 &&
-                view.fullMapView.VisibleMarkerCount == 3,
-                "Configured area markers are not visible in the full map.");
-            Require(CountActiveLocationButtons() == 3,
+                mapSystem.AreaDefinition.Markers.Count > 0 &&
+                view.fullMapView.VisibleMarkerCount ==
+                    expectedVisibleMarkers,
+                "Full-map markers do not respect their visibility settings " +
+                "(expected " + expectedVisibleMarkers + ", found " +
+                view.fullMapView.VisibleMarkerCount + ").");
+            Require(CountActiveLocationButtons() == expectedVisibleMarkers,
                 "Known-locations list does not match visible map markers.");
             Require(view.mapTabButton.interactable, "Map tab should be available.");
             Require(

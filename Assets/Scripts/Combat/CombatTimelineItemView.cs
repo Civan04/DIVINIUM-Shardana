@@ -1,3 +1,4 @@
+using DiviniumShardana.UI;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -40,17 +41,21 @@ namespace DiviniumShardana.Combat
             actorText.text = actor ?? string.Empty;
             actionText.text = action ?? string.Empty;
             Color sideColor = side == CombatSide.Party
-                ? new Color(0.04f, 0.66f, 0.68f, 1f)
-                : new Color(0.76f, 0.53f, 0.16f, 1f);
+                ? DiviniumUiPalette.NaturalAccent(this)
+                : DiviniumUiPalette.Bronze(this);
             accent.color = resolved
                 ? new Color(sideColor.r, sideColor.g, sideColor.b, 0.28f)
                 : sideColor;
             actorText.color = resolved
-                ? new Color(0.52f, 0.52f, 0.5f, 1f)
-                : new Color(0.9137f, 0.8667f, 0.7608f, 1f);
+                ? DiviniumUiPalette.WithAlpha(
+                    DiviniumUiPalette.InactiveText(this),
+                    0.62f)
+                : DiviniumUiPalette.PrimaryText(this);
             actionText.color = resolved
-                ? new Color(0.46f, 0.47f, 0.46f, 1f)
-                : new Color(0.72f, 0.72f, 0.68f, 1f);
+                ? DiviniumUiPalette.WithAlpha(
+                    DiviniumUiPalette.InactiveText(this),
+                    0.5f)
+                : DiviniumUiPalette.InactiveText(this);
         }
     }
 }

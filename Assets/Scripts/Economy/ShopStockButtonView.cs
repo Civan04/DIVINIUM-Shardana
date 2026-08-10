@@ -1,5 +1,6 @@
 using System;
 using DiviniumShardana.Audio;
+using DiviniumShardana.UI;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -74,13 +75,17 @@ namespace DiviniumShardana.Economy
             icon.preserveAspect = true;
             icon.color = itemIcon != null
                 ? Color.white
-                : new Color(0.04f, 0.66f, 0.68f, 1f);
+                : DiviniumUiPalette.NaturalAccent(this);
             background.color = selected
-                ? new Color(0.105f, 0.13f, 0.15f, 1f)
-                : new Color(0.035f, 0.04f, 0.055f, 0.98f);
+                ? DiviniumUiPalette.Slate(this)
+                : DiviniumUiPalette.WithAlpha(
+                    DiviniumUiPalette.Abyss(this),
+                    0.96f);
             accent.color = available
-                ? new Color(0.76f, 0.53f, 0.16f, 1f)
-                : new Color(0.32f, 0.34f, 0.35f, 1f);
+                ? DiviniumUiPalette.MutedGold(this)
+                : DiviniumUiPalette.WithAlpha(
+                    DiviniumUiPalette.InactiveText(this),
+                    0.45f);
             button.interactable = true;
             gameObject.SetActive(true);
         }
@@ -98,6 +103,7 @@ namespace DiviniumShardana.Economy
         {
             if (button != null && button.interactable)
             {
+                UIAudioService.Play(UISound.Hover);
                 select?.Invoke();
             }
         }

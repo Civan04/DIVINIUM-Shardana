@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using DiviniumShardana.Quests;
+using DiviniumShardana.Settings;
 using UnityEngine;
 
 namespace DiviniumShardana.SaveSystem
@@ -53,7 +54,9 @@ namespace DiviniumShardana.SaveSystem
 
             NormalizeQuests();
             saveData.quests = CloneQuests(quests);
-            saveData.trackedQuestId = trackedQuestId ?? string.Empty;
+            saveData.trackedQuestId = GameSettingsStore.RememberTrackedQuest
+                ? trackedQuestId ?? string.Empty
+                : string.Empty;
         }
 
         public void RestoreSave(GameSaveData saveData)
@@ -64,7 +67,9 @@ namespace DiviniumShardana.SaveSystem
             }
 
             quests = CloneQuests(saveData.quests);
-            trackedQuestId = saveData.trackedQuestId;
+            trackedQuestId = GameSettingsStore.RememberTrackedQuest
+                ? saveData.trackedQuestId
+                : string.Empty;
             NormalizeQuests();
             EnsureStartingQuests(false);
             Changed?.Invoke();

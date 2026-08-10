@@ -42,10 +42,10 @@ namespace DiviniumShardana.Combat
         }
 
         private static CombatController instance;
-        private static readonly Color PartyAccent =
-            new Color(0.04f, 0.66f, 0.68f, 1f);
-        private static readonly Color EnemyAccent =
-            new Color(0.76f, 0.53f, 0.16f, 1f);
+        private Color PartyAccent =>
+            DiviniumUiPalette.NaturalAccent(sceneView);
+        private Color EnemyAccent =>
+            DiviniumUiPalette.Bronze(sceneView);
 
         [Header("Scene-Driven UI")]
         [SerializeField] private CombatView sceneView;
@@ -78,6 +78,8 @@ namespace DiviniumShardana.Combat
             new List<ICombatNarrativeHandler>();
         private readonly List<CombatActionSelection> rememberedPlayerActions =
             new List<CombatActionSelection>();
+        private readonly Dictionary<string, string> rememberedTargetIds =
+            new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
 
         private CombatSession session;
         private CombatOutcomeCommitResult committedResult;
@@ -90,6 +92,7 @@ namespace DiviniumShardana.Combat
         private Coroutine resolutionCoroutine;
         private Coroutine closingCoroutine;
         private bool outcomeCommitted;
+        private bool combatLogOpen;
         private int resolvedTimelineCount;
         private int lastUiScreenWidth = -1;
         private int lastUiScreenHeight = -1;
@@ -116,6 +119,7 @@ namespace DiviniumShardana.Combat
         public CombatView View => sceneView;
         public CombatMusicPlayer MusicPlayer => musicPlayer;
         public string CurrentSelectionMode => selectionMode.ToString();
+        public bool IsCombatLogOpen => combatLogOpen;
         public float ActionPresentationDelay
         {
             get => actionPresentationDelay;
@@ -351,6 +355,7 @@ namespace DiviniumShardana.Combat
                 IsTechniqueUnlocked);
             session.Start(encounter, partyCombatants, enemyCombatants);
             rememberedPlayerActions.Clear();
+            rememberedTargetIds.Clear();
             activeEncounter = encounter;
             encounterSource = source;
             CollectNarrativeHandlers();
@@ -365,6 +370,7 @@ namespace DiviniumShardana.Combat
             CursorStateCoordinator.RequestVisible(this);
             musicPlayer?.PlayEncounter(encounter);
             sceneView.SetVisibleImmediate(true);
+            SetCombatLogOpen(GameSettingsStore.AutoOpenCombatLog, false);
             sceneView.resultRoot.SetActive(false);
             sceneView.selectionRoot.SetActive(true);
             Canvas.ForceUpdateCanvases();
@@ -428,6 +434,16 @@ namespace DiviniumShardana.Combat
             ShowCommands();
         }
 
+        public void ToggleCombatLog()
+        {
+            if (session == null)
+            {
+                return;
+            }
+
+            SetCombatLogOpen(!combatLogOpen, true);
+        }
+
         public void ContinueAfterResult()
         {
             if (selectionMode == SelectionMode.Result &&
@@ -489,6 +505,7 @@ namespace DiviniumShardana.Combat
             sceneView.confirmButton.onClick.AddListener(ConfirmRound);
             sceneView.undoButton.onClick.AddListener(UndoLastAction);
             sceneView.backButton.onClick.AddListener(HandleBackInput);
+            sceneView.logToggleButton.onClick.AddListener(ToggleCombatLog);
             sceneView.resultContinueButton.onClick.AddListener(
                 ContinueAfterResult);
         }
@@ -733,7 +750,7 @@ namespace DiviniumShardana.Combat
                 help,
                 available,
                 () => SelectCommand(actor, command),
-                () => sceneView.helpText.text = help,
+                () => SetCombatHelp(help),
                 command == CombatCommandType.Escape
                     ? EnemyAccent
                     : PartyAccent);
@@ -850,7 +867,7 @@ namespace DiviniumShardana.Combat
                         detail,
                         affordable,
                         () => SelectTechnique(actor, selectedTechnique),
-                        () => sceneView.helpText.text = detail,
+                        () => SetCombatHelp(detail),
                         PartyAccent);
                 }
             }
@@ -981,7 +998,7 @@ namespace DiviniumShardana.Combat
                     detail,
                     CanItemAffectAnyone(item),
                     () => SelectItem(actor, selectedItem),
-                    () => sceneView.helpText.text = detail,
+                    () => SetCombatHelp(detail),
                     PartyAccent);
             }
 
@@ -1051,6 +1068,15 @@ namespace DiviniumShardana.Combat
                     "Sono mostrati soltanto i bersagli compatibili."));
             ClearOptions();
 
+            CombatOptionButtonView rememberedTargetOption = null;
+            string rememberedTargetId = null;
+            if (GameSettingsStore.RememberLastCombatTarget)
+            {
+                rememberedTargetIds.TryGetValue(
+                    actor.RuntimeId,
+                    out rememberedTargetId);
+            }
+
             for (int i = 0; i < candidates.Count; i++)
             {
                 CombatantState candidate = candidates[i];
@@ -1062,15 +1088,23 @@ namespace DiviniumShardana.Combat
                     candidate.CurrentHealth,
                     candidate.MaximumHealth);
                 CombatantState selectedTarget = candidate;
-                CreateOption(
+                CombatOptionButtonView option = CreateOption(
                     candidate.DisplayName,
                     detail,
                     true,
                     () => QueueTargetedAction(actor, selectedTarget),
-                    () => sceneView.helpText.text = detail,
+                    () => SetCombatHelp(detail),
                     candidate.Side == CombatSide.Party
                         ? PartyAccent
                         : EnemyAccent);
+                if (!string.IsNullOrEmpty(rememberedTargetId) &&
+                    string.Equals(
+                        candidate.RuntimeId,
+                        rememberedTargetId,
+                        StringComparison.OrdinalIgnoreCase))
+                {
+                    rememberedTargetOption = option;
+                }
             }
 
             if (candidates.Count == 0)
@@ -1087,32 +1121,36 @@ namespace DiviniumShardana.Combat
                     EnemyAccent);
             }
             RefreshButtons();
-            SelectFirstOption();
+            SelectFirstOption(rememberedTargetOption?.Button);
         }
 
         private void QueueTargetedAction(
             CombatantState actor,
             CombatantState target)
         {
-            QueuePlayerAction(new CombatActionSelection(
+            bool queued = QueuePlayerAction(new CombatActionSelection(
                 actor.RuntimeId,
                 pendingCommand,
                 new[] { target.RuntimeId },
                 pendingTechnique,
                 pendingItem));
+            if (queued && GameSettingsStore.RememberLastCombatTarget)
+            {
+                rememberedTargetIds[actor.RuntimeId] = target.RuntimeId;
+            }
         }
 
-        private void QueuePlayerAction(CombatActionSelection action)
+        private bool QueuePlayerAction(CombatActionSelection action)
         {
             if (session == null)
             {
-                return;
+                return false;
             }
             if (!session.TryQueuePlayerAction(action, out string error))
             {
                 SetWarning(ResolveValidationError(error));
                 UIAudioService.Play(UISound.Error);
-                return;
+                return false;
             }
 
             SetWarning(string.Empty);
@@ -1126,13 +1164,14 @@ namespace DiviniumShardana.Combat
                         "The round plan is incomplete.",
                         "Il piano del round non e completo."));
                     UIAudioService.Play(UISound.Error);
-                    return;
+                    return true;
                 }
                 ShowRoundPreview();
-                return;
+                return true;
             }
 
             ShowCommands();
+            return true;
         }
 
         private void CaptureRememberedPlayerActions()
@@ -1896,6 +1935,8 @@ namespace DiviniumShardana.Combat
             encounterSource = null;
             pendingTechnique = null;
             pendingItem = null;
+            rememberedTargetIds.Clear();
+            combatLogOpen = false;
             selectionMode = SelectionMode.None;
             outcomeCommitted = false;
             narrativeHandlers.Clear();
@@ -2301,6 +2342,7 @@ namespace DiviniumShardana.Combat
                 "log.title",
                 "Combat log",
                 "Registro di battaglia");
+            RefreshCombatLogToggleLabel();
         }
 
         private void SetSelectionState(
@@ -2312,7 +2354,7 @@ namespace DiviniumShardana.Combat
             sceneView.resultRoot.SetActive(false);
             sceneView.actorText.text = actor ?? string.Empty;
             sceneView.instructionText.text = instruction ?? string.Empty;
-            sceneView.helpText.text = help ?? string.Empty;
+            SetCombatHelp(help);
             SetWarning(string.Empty);
         }
 
@@ -2388,8 +2430,14 @@ namespace DiviniumShardana.Combat
             LayoutRebuilder.MarkLayoutForRebuild(sceneView.optionsContent);
         }
 
-        private void SelectFirstOption()
+        private void SelectFirstOption(Button preferredButton = null)
         {
+            if (preferredButton != null && preferredButton.interactable)
+            {
+                SelectSelectable(preferredButton);
+                return;
+            }
+
             for (int i = 0; i < optionViews.Count; i++)
             {
                 Button button = optionViews[i].Button;
@@ -2437,6 +2485,43 @@ namespace DiviniumShardana.Combat
             sceneView.logText.text = string.Join("\n", logLines);
             Canvas.ForceUpdateCanvases();
             sceneView.logScrollRect.verticalNormalizedPosition = 0f;
+        }
+
+        private void SetCombatLogOpen(bool open, bool playSound)
+        {
+            combatLogOpen = open;
+            if (sceneView?.logRoot != null)
+            {
+                sceneView.logRoot.SetActive(open);
+                RectTransform parent = sceneView.logRoot.transform.parent as
+                    RectTransform;
+                if (parent != null)
+                {
+                    LayoutRebuilder.ForceRebuildLayoutImmediate(parent);
+                }
+            }
+            RefreshCombatLogToggleLabel();
+            if (playSound)
+            {
+                UIAudioService.Play(open ? UISound.Submit : UISound.Back);
+            }
+        }
+
+        private void RefreshCombatLogToggleLabel()
+        {
+            if (sceneView?.logToggleButtonLabel == null)
+            {
+                return;
+            }
+            sceneView.logToggleButtonLabel.text = combatLogOpen
+                ? Localize(
+                    "button.log_close",
+                    "Hide log",
+                    "Nascondi registro")
+                : Localize(
+                    "button.log_open",
+                    "Show log",
+                    "Mostra registro");
         }
 
         private string FormatEvent(CombatEvent combatEvent)
@@ -3221,6 +3306,19 @@ namespace DiviniumShardana.Combat
             sceneView.warningText.text = warning ?? string.Empty;
             sceneView.warningText.gameObject.SetActive(
                 !string.IsNullOrWhiteSpace(warning));
+        }
+
+        private void SetCombatHelp(string help)
+        {
+            if (sceneView?.helpText == null)
+            {
+                return;
+            }
+            bool showHints = GameSettingsStore.CombatHints;
+            sceneView.helpText.text = showHints
+                ? help ?? string.Empty
+                : string.Empty;
+            sceneView.helpText.gameObject.SetActive(showHints);
         }
 
         private void HandleLocaleChanged(Locale locale)
