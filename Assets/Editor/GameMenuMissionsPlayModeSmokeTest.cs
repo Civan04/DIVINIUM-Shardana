@@ -329,6 +329,12 @@ namespace DiviniumShardana.Editor
         private static void TestResponsiveLayout()
         {
             Canvas.ForceUpdateCanvases();
+            UiTextReadabilityAssertions.AssertVisibleTextFits(
+                view.missionsPanel,
+                "Game Menu missions panel");
+            UiTextReadabilityAssertions.AssertSiblingTextDoesNotOverlap(
+                view.missionsPanel,
+                "Game Menu missions panel");
             RectTransform detailsRoot = view.questDetailsRoot.GetComponent<RectTransform>();
             RectTransform detailsPane = detailsRoot.parent as RectTransform;
             Require(

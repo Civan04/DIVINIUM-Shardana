@@ -571,24 +571,16 @@ MonoBehaviour:
     m_Localized: SCH
     m_Metadata:
       m_Items: []
-  - m_Id: 374545286926336
-    m_Localized: Attaccante tattico
-    m_Metadata:
-      m_Items: []
   - m_Id: 374545286926337
     m_Localized: Supporto
     m_Metadata:
       m_Items: []
   - m_Id: 374545286926338
-    m_Localized: Difensore
+    m_Localized: Tank
     m_Metadata:
       m_Items: []
   - m_Id: 374545286926339
     m_Localized: Guaritore
-    m_Metadata:
-      m_Items: []
-  - m_Id: 374545286926340
-    m_Localized: Controllore
     m_Metadata:
       m_Items: []
   - m_Id: 374545286926341
@@ -777,6 +769,242 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 3525605379772439
     m_Localized: Pontile dei pescatori
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930238578688
+    m_Localized: Attaccante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104640
+    m_Localized: SBLOCCATA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104641
+    m_Localized: BLOCCATA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104642
+    m_Localized: "Questa tecnica \xE8 ancora bloccata."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104643
+    m_Localized: Costo Energia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104644
+    m_Localized: Bersaglio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104645
+    m_Localized: Potenza
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104646
+    m_Localized: Precisione
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104647
+    m_Localized: Effetti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104648
+    m_Localized: "Propriet\xE0"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104649
+    m_Localized: Nessun danno diretto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104650
+    m_Localized: FISSA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104651
+    m_Localized: DIF ignorata
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104652
+    m_Localized: Non applicabile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104653
+    m_Localized: Infallibile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104654
+    m_Localized: base
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104655
+    m_Localized: Nessun effetto aggiuntivo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104656
+    m_Localized: round
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104657
+    m_Localized: round
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104658
+    m_Localized: Una volta per battaglia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104659
+    m_Localized: "Priorit\xE0 iniziativa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104660
+    m_Localized: "Pu\xF2 bersagliare chi la usa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104661
+    m_Localized: "Nessuna propriet\xE0 speciale"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104662
+    m_Localized: Se stesso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104663
+    m_Localized: Un alleato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104664
+    m_Localized: Tutti gli alleati
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104665
+    m_Localized: Un nemico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104666
+    m_Localized: Tutti i nemici
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104667
+    m_Localized: Qualsiasi combattente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104668
+    m_Localized: Tutti i combattenti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104669
+    m_Localized: Cura
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104670
+    m_Localized: Recupero Energia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104671
+    m_Localized: Rivela intenzione
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104672
+    m_Localized: Rimuove un effetto negativo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104673
+    m_Localized: Rianimazione
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104674
+    m_Localized: Applica
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104675
+    m_Localized: status
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104676
+    m_Localized: Rimuove uno status comune
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104677
+    m_Localized: Rimuove tutti gli status comuni
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104678
+    m_Localized: Rimuove un effetto di controllo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104679
+    m_Localized: Rimuove tutti gli effetti di controllo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104680
+    m_Localized: Rimuove uno status positivo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104681
+    m_Localized: Barriera
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104682
+    m_Localized: Spostamento iniziativa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104683
+    m_Localized: Spostamento iniziativa tecnica
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104684
+    m_Localized: Riordina le azioni alleate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104685
+    m_Localized: Modificatore Attacco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104686
+    m_Localized: Modificatore Difesa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104687
+    m_Localized: Modificatore Tecnica
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104688
+    m_Localized: "Modificatore Velocit\xE0"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104689
+    m_Localized: Modificatore Precisione
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104690
+    m_Localized: Modificatore Schivata
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104691
+    m_Localized: Modificatore danni ricevuti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930297298944
+    m_Localized: Rigenerazione
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930297298945
+    m_Localized: Provocazione
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930297298946
+    m_Localized: Marchio Abissale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930297298947
+    m_Localized: Prossimo attacco infallibile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930297298948
+    m_Localized: Riduzione costo tecniche
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930297298949
+    m_Localized: Modificatore iniziativa
     m_Metadata:
       m_Items: []
   references:

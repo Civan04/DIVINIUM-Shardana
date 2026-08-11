@@ -121,6 +121,7 @@ namespace DiviniumShardana.Editor
                 cheatInstanceId = cheat.GetInstanceID();
                 CheatConsole.ToggleConsole();
                 Require(CheatConsole.IsOpen && cheatView.gameObject.activeInHierarchy, "CheatConsole did not open.");
+                AssertReadable(cheatView, "Cheat Console Main Menu");
                 RequireCursorState(true, "Opening CheatConsole in MainMenu should keep the cursor available.");
                 CheatConsole.ToggleConsole();
                 Require(!CheatConsole.IsOpen && !cheatView.gameObject.activeSelf, "CheatConsole did not close completely.");
@@ -220,6 +221,7 @@ namespace DiviniumShardana.Editor
                 CheatConsole.ToggleConsole();
                 Require(CheatConsole.IsOpen && cheatView.gameObject.activeInHierarchy,
                     "CheatConsole did not open after the scene change.");
+                AssertReadable(cheatView, "Cheat Console Gameplay");
                 RequireCursorState(true, "CheatConsole did not release the cursor in Gameplay.");
                 CheatConsole.ToggleConsole();
                 Require(!CheatConsole.IsOpen && !cheatView.gameObject.activeSelf,
@@ -346,6 +348,9 @@ namespace DiviniumShardana.Editor
                 canvas.planeDistance = 1f;
                 camera.targetTexture = renderTexture;
                 Canvas.ForceUpdateCanvases();
+                AssertReadable(
+                    view,
+                    "Loading " + phase + " " + width + "x" + height);
                 camera.Render();
                 Canvas.ForceUpdateCanvases();
                 camera.Render();
@@ -395,6 +400,16 @@ namespace DiviniumShardana.Editor
                 }
             }
             return blackSamples > 500 && goldSamples > 5;
+        }
+
+        private static void AssertReadable(
+            Component root,
+            string context)
+        {
+            UiTextReadabilityAssertions.AssertVisibleTextFits(root, context);
+            UiTextReadabilityAssertions.AssertSiblingTextDoesNotOverlap(
+                root,
+                context);
         }
 
         private static void Fail(Exception exception)

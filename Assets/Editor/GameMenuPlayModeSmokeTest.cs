@@ -226,6 +226,12 @@ namespace DiviniumShardana.Editor
                 !string.IsNullOrWhiteSpace(view.mapAreaNameText.text) &&
                 !string.IsNullOrWhiteSpace(view.mapExplorationText.text),
                 "Localized map status text is missing.");
+            UiTextReadabilityAssertions.AssertVisibleTextFits(
+                view.mapPanel,
+                "Game Menu map panel");
+            UiTextReadabilityAssertions.AssertSiblingTextDoesNotOverlap(
+                view.mapPanel,
+                "Game Menu map panel");
         }
 
         private static void TestZoomAndSelection()

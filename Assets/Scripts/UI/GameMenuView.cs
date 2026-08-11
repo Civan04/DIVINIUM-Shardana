@@ -180,13 +180,35 @@ namespace DiviniumShardana.UI
         public RectTransform partyStatsContent;
         public GameMenuPartyStatItem partyStatTemplate;
         public Text partyTechniquesTitleText;
-        public Text partyTechniquesText;
+        public RectTransform partyTechniquesContent;
+        public GameMenuPartyTechniqueItem partyTechniqueTemplate;
+        public Text partyTechniquesEmptyText;
         public Text partyTalismanLabelText;
         public Dropdown partyTalismanDropdown;
         public Text partyTalismanEffectText;
         public Button partyCompositionButton;
         public Text partyCompositionButtonLabel;
         public Text partyFeedbackText;
+
+        [Header("Party Technique Details")]
+        public GameObject partyTechniqueDetailsPanel;
+        public ScrollRect partyTechniqueDetailsScrollRect;
+        public Text partyTechniqueDetailsTitleText;
+        public Text partyTechniqueDetailsStateText;
+        public Text partyTechniqueDetailsDescriptionText;
+        public Text partyTechniqueCostLabelText;
+        public Text partyTechniqueCostValueText;
+        public Text partyTechniqueTargetLabelText;
+        public Text partyTechniqueTargetValueText;
+        public Text partyTechniquePowerLabelText;
+        public Text partyTechniquePowerValueText;
+        public Text partyTechniqueAccuracyLabelText;
+        public Text partyTechniqueAccuracyValueText;
+        public Text partyTechniqueEffectsLabelText;
+        public Text partyTechniqueEffectsValueText;
+        public Text partyTechniquePropertiesLabelText;
+        public Text partyTechniquePropertiesValueText;
+        public Button partyTechniqueDetailsCloseButton;
 
         public bool HasCoreReferences()
         {
@@ -312,13 +334,34 @@ namespace DiviniumShardana.UI
                 partyStatTemplate != null &&
                 partyStatTemplate.HasCoreReferences &&
                 partyTechniquesTitleText != null &&
-                partyTechniquesText != null &&
+                partyTechniquesContent != null &&
+                partyTechniqueTemplate != null &&
+                partyTechniqueTemplate.HasCoreReferences &&
+                partyTechniquesEmptyText != null &&
                 partyTalismanLabelText != null &&
                 partyTalismanDropdown != null &&
                 partyTalismanEffectText != null &&
                 partyCompositionButton != null &&
                 partyCompositionButtonLabel != null &&
-                partyFeedbackText != null;
+                partyFeedbackText != null &&
+                partyTechniqueDetailsPanel != null &&
+                partyTechniqueDetailsScrollRect != null &&
+                partyTechniqueDetailsTitleText != null &&
+                partyTechniqueDetailsStateText != null &&
+                partyTechniqueDetailsDescriptionText != null &&
+                partyTechniqueCostLabelText != null &&
+                partyTechniqueCostValueText != null &&
+                partyTechniqueTargetLabelText != null &&
+                partyTechniqueTargetValueText != null &&
+                partyTechniquePowerLabelText != null &&
+                partyTechniquePowerValueText != null &&
+                partyTechniqueAccuracyLabelText != null &&
+                partyTechniqueAccuracyValueText != null &&
+                partyTechniqueEffectsLabelText != null &&
+                partyTechniqueEffectsValueText != null &&
+                partyTechniquePropertiesLabelText != null &&
+                partyTechniquePropertiesValueText != null &&
+                partyTechniqueDetailsCloseButton != null;
         }
     }
 }

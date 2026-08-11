@@ -659,6 +659,12 @@ namespace DiviniumShardana.Editor
         private static void ValidateResponsiveLayout()
         {
             Canvas.ForceUpdateCanvases();
+            UiTextReadabilityAssertions.AssertVisibleTextFits(
+                view,
+                "Shop");
+            UiTextReadabilityAssertions.AssertSiblingTextDoesNotOverlap(
+                view,
+                "Shop");
             RectTransform root =
                 view.root.GetComponent<RectTransform>();
             RectTransform stock =

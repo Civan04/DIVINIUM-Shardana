@@ -567,10 +567,6 @@ MonoBehaviour:
     m_Key: party.stat.evasion
     m_Metadata:
       m_Items: []
-  - m_Id: 374545286926336
-    m_Key: party.role.tactical_attacker
-    m_Metadata:
-      m_Items: []
   - m_Id: 374545286926337
     m_Key: party.role.support
     m_Metadata:
@@ -581,10 +577,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 374545286926339
     m_Key: party.role.healer
-    m_Metadata:
-      m_Items: []
-  - m_Id: 374545286926340
-    m_Key: party.role.controller
     m_Metadata:
       m_Items: []
   - m_Id: 374545286926341
@@ -773,6 +765,242 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 3525605379772439
     m_Key: marker.chapter01.sa_domu_pier.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930238578688
+    m_Key: party.role.attacker
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104640
+    m_Key: party.technique.unlocked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104641
+    m_Key: party.technique.locked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104642
+    m_Key: party.technique.locked_feedback
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104643
+    m_Key: party.technique.cost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104644
+    m_Key: party.technique.target
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104645
+    m_Key: party.technique.power
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104646
+    m_Key: party.technique.accuracy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104647
+    m_Key: party.technique.effects
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104648
+    m_Key: party.technique.properties
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104649
+    m_Key: party.technique.no_direct_damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104650
+    m_Key: party.technique.fixed_power
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104651
+    m_Key: party.technique.defense_ignored
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104652
+    m_Key: party.technique.not_applicable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104653
+    m_Key: party.technique.infallible
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104654
+    m_Key: party.technique.base_accuracy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104655
+    m_Key: party.technique.no_additional_effects
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104656
+    m_Key: party.technique.round
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104657
+    m_Key: party.technique.rounds
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104658
+    m_Key: party.technique.once_per_battle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104659
+    m_Key: party.technique.initiative_priority
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104660
+    m_Key: party.technique.self_target
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104661
+    m_Key: party.technique.no_special_properties
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104662
+    m_Key: party.technique.target.self
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104663
+    m_Key: party.technique.target.single_ally
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104664
+    m_Key: party.technique.target.all_allies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104665
+    m_Key: party.technique.target.single_enemy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104666
+    m_Key: party.technique.target.all_enemies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104667
+    m_Key: party.technique.target.any_combatant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104668
+    m_Key: party.technique.target.all_combatants
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104669
+    m_Key: party.technique.effect.heal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104670
+    m_Key: party.technique.effect.energy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104671
+    m_Key: party.technique.effect.reveal_intent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104672
+    m_Key: party.technique.effect.remove_modifier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104673
+    m_Key: party.technique.effect.revive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104674
+    m_Key: party.technique.effect.apply_status
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104675
+    m_Key: party.technique.effect.status
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104676
+    m_Key: party.technique.effect.remove_one_status
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104677
+    m_Key: party.technique.effect.remove_all_statuses
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104678
+    m_Key: party.technique.effect.remove_one_control
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104679
+    m_Key: party.technique.effect.remove_all_controls
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104680
+    m_Key: party.technique.effect.remove_positive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104681
+    m_Key: party.technique.effect.barrier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104682
+    m_Key: party.technique.effect.initiative
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104683
+    m_Key: party.technique.effect.technique_initiative
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104684
+    m_Key: party.technique.effect.reorder_allies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104685
+    m_Key: party.technique.modifier.attack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104686
+    m_Key: party.technique.modifier.defense
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104687
+    m_Key: party.technique.modifier.technique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104688
+    m_Key: party.technique.modifier.speed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104689
+    m_Key: party.technique.modifier.accuracy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104690
+    m_Key: party.technique.modifier.evasion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930293104691
+    m_Key: party.technique.modifier.damage_taken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930297298944
+    m_Key: party.technique.modifier.regeneration
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930297298945
+    m_Key: party.technique.modifier.provoke
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930297298946
+    m_Key: party.technique.modifier.abyssal_mark
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930297298947
+    m_Key: party.technique.modifier.infallible
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930297298948
+    m_Key: party.technique.modifier.cost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6213930297298949
+    m_Key: party.technique.modifier.initiative
     m_Metadata:
       m_Items: []
   m_Metadata:

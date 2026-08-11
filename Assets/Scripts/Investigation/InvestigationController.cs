@@ -14,6 +14,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
+using UnityEngine.UI;
 
 namespace DiviniumShardana.Investigation
 {
@@ -419,6 +420,17 @@ namespace DiviniumShardana.Investigation
             RefreshClueDetail();
             RefreshHypotheses();
             RefreshFeedback();
+            StabilizeDynamicLayout();
+        }
+
+        private void StabilizeDynamicLayout()
+        {
+            Canvas.ForceUpdateCanvases();
+            LayoutRebuilder.ForceRebuildLayoutImmediate(
+                sceneView.clueContent);
+            LayoutRebuilder.ForceRebuildLayoutImmediate(
+                sceneView.hypothesisContent);
+            Canvas.ForceUpdateCanvases();
         }
 
         private void RefreshClues()
@@ -728,6 +740,7 @@ namespace DiviniumShardana.Investigation
             {
                 if (rows[i] != null)
                 {
+                    rows[i].gameObject.SetActive(false);
                     Destroy(rows[i].gameObject);
                 }
             }

@@ -432,6 +432,12 @@ namespace DiviniumShardana.Editor
 
         private static void ValidateResponsiveView()
         {
+            UiTextReadabilityAssertions.AssertVisibleTextFits(
+                view,
+                "Game Over");
+            UiTextReadabilityAssertions.AssertSiblingTextDoesNotOverlap(
+                view,
+                "Game Over");
             CanvasScaler scaler =
                 view.GetComponent<CanvasScaler>();
             Require(

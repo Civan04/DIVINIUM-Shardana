@@ -816,6 +816,12 @@ namespace DiviniumShardana.Editor
                 canvas.planeDistance = 1f;
                 camera.targetTexture = renderTexture;
                 Canvas.ForceUpdateCanvases();
+                UiTextReadabilityAssertions.AssertVisibleTextFits(
+                    visualRoot,
+                    context);
+                UiTextReadabilityAssertions.AssertSiblingTextDoesNotOverlap(
+                    visualRoot,
+                    context);
                 camera.Render();
                 Canvas.ForceUpdateCanvases();
                 camera.Render();

@@ -941,6 +941,9 @@ namespace DiviniumShardana.Editor
         private static void ValidateResponsiveLayout()
         {
             Canvas.ForceUpdateCanvases();
+            UiTextReadabilityAssertions.AssertVisibleTextFits(
+                view.root.transform,
+                "Combat interface");
             RectTransform overlay = view.root.GetComponent<RectTransform>();
             RectTransform selection =
                 view.selectionRoot.GetComponent<RectTransform>();
@@ -979,6 +982,9 @@ namespace DiviniumShardana.Editor
                 Screen.width + "x" + Screen.height + ".");
             for (int i = 0; i < cards.Length; i++)
             {
+                UiTextReadabilityAssertions.AssertSiblingTextDoesNotOverlap(
+                    cards[i],
+                    "Combatant card " + (i + 1));
                 RectTransform card =
                     cards[i].transform as RectTransform;
                 RectTransform cardParent =

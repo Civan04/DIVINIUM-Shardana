@@ -26,10 +26,12 @@ MonoBehaviour:
   description:
     tableName: GameData
     entryKey: character.arua.description
-    englishFallback: Takes, redirects and controls incoming damage to create safe
-      tactical windows.
-    italianFallback: Assorbe, redistribuisce e controlla il danno in arrivo per creare
-      finestre sicure.
+    englishFallback: Quiet, practical, severe and dependable, Arua carries every
+      burden herself. She must learn that protecting others does not grant the right
+      to decide for them.
+    italianFallback: Silenziosa, concreta, severa e affidabile, Arua porta ogni peso
+      da sola. Deve imparare che proteggere gli altri non concede il diritto di decidere
+      per loro.
   role: 2
   nature: 0
   affinityType: 1

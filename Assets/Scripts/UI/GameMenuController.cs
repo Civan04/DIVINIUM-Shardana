@@ -63,6 +63,8 @@ namespace DiviniumShardana.UI
             new List<PartyRosterBinding>();
         private readonly List<GameMenuPartyStatItem> partyStatItems =
             new List<GameMenuPartyStatItem>();
+        private readonly List<GameMenuPartyTechniqueItem> partyTechniqueItems =
+            new List<GameMenuPartyTechniqueItem>();
         private readonly List<string> partyTalismanIds = new List<string>();
         private GameMenuView activeView;
         private PanelTransitionCoordinator panelTransitions;
@@ -73,6 +75,8 @@ namespace DiviniumShardana.UI
         private string inventoryActionFeedback;
         private string selectedPartyCharacterId;
         private int selectedPartySlotIndex = -1;
+        private string selectedPartyTechniqueId;
+        private Selectable partyTechniqueReturnSelection;
         private string partyActionFeedback;
         private InventoryCategoryFilter inventoryCategoryFilter;
         private InventoryUsageFilter inventoryUsageFilter;
@@ -81,6 +85,7 @@ namespace DiviniumShardana.UI
         private bool assignedSectionExpanded = true;
         private bool completedSectionExpanded = true;
         private bool suppressPartyTalismanEvents;
+        private bool partyTechniqueDetailsOpen;
         private bool isOpen;
         private int selectionRequestVersion;
 
@@ -99,6 +104,12 @@ namespace DiviniumShardana.UI
             if (!IsAnyOpen)
             {
                 return false;
+            }
+
+            if (instance.partyTechniqueDetailsOpen)
+            {
+                instance.ClosePartyTechniqueDetails();
+                return true;
             }
 
             instance.CloseGameMenu();
@@ -267,14 +278,28 @@ namespace DiviniumShardana.UI
             bool togglePressed = inputReader != null && inputReader.OpenGameMenuTogglePressedThisFrame;
             if (isOpen)
             {
-                HandleMissionDetailsScrollInput();
-                HandleInventoryDetailsScrollInput();
-                HandlePartyDetailsScrollInput();
+                if (partyTechniqueDetailsOpen)
+                {
+                    HandlePartyTechniqueDetailsScrollInput();
+                }
+                else
+                {
+                    HandleMissionDetailsScrollInput();
+                    HandleInventoryDetailsScrollInput();
+                    HandlePartyDetailsScrollInput();
+                }
                 bool controllerBackPressed = Gamepad.current != null &&
                     Gamepad.current.buttonEast.wasPressedThisFrame;
                 if (togglePressed || controllerBackPressed)
                 {
-                    CloseGameMenu();
+                    if (partyTechniqueDetailsOpen)
+                    {
+                        ClosePartyTechniqueDetails();
+                    }
+                    else
+                    {
+                        CloseGameMenu();
+                    }
                 }
                 return;
             }
@@ -323,6 +348,7 @@ namespace DiviniumShardana.UI
                 return;
             }
 
+            ClosePartyTechniqueDetails(false, false);
             SetPanelVisible(activeView.missionsPanel, false);
             SetPanelVisible(activeView.inventoryPanel, false);
             SetPanelVisible(activeView.partyPanel, false);
@@ -342,6 +368,7 @@ namespace DiviniumShardana.UI
                 return;
             }
 
+            ClosePartyTechniqueDetails(false, false);
             SetPanelVisible(activeView.mapPanel, false);
             SetPanelVisible(activeView.inventoryPanel, false);
             SetPanelVisible(activeView.partyPanel, false);
@@ -362,6 +389,7 @@ namespace DiviniumShardana.UI
                 return;
             }
 
+            ClosePartyTechniqueDetails(false, false);
             SetPanelVisible(activeView.mapPanel, false);
             SetPanelVisible(activeView.missionsPanel, false);
             SetPanelVisible(activeView.partyPanel, false);
@@ -382,6 +410,7 @@ namespace DiviniumShardana.UI
                 return;
             }
 
+            ClosePartyTechniqueDetails(false, false);
             SetPanelVisible(activeView.mapPanel, false);
             SetPanelVisible(activeView.missionsPanel, false);
             SetPanelVisible(activeView.inventoryPanel, false);
@@ -402,6 +431,7 @@ namespace DiviniumShardana.UI
                 return;
             }
 
+            ClosePartyTechniqueDetails(false, false);
             isOpen = false;
             selectionRequestVersion++;
             selectedMarker = null;
@@ -484,6 +514,12 @@ namespace DiviniumShardana.UI
                 activeView.partySlotTemplate.gameObject.SetActive(false);
                 activeView.partyRosterItemTemplate.gameObject.SetActive(false);
                 activeView.partyStatTemplate.gameObject.SetActive(false);
+                activeView.partyTechniqueTemplate.gameObject.SetActive(false);
+                activeView.partyTechniqueDetailsPanel.SetActive(false);
+                BindButton(
+                    activeView.partyTechniqueDetailsCloseButton,
+                    ClosePartyTechniqueDetails,
+                    false);
                 activeView.partyHealthSlider.interactable = false;
                 activeView.partyExperienceSlider.interactable = false;
             }
@@ -2019,6 +2055,8 @@ namespace DiviniumShardana.UI
                 : null;
             if (member == null || !member.isAvailable || definition == null)
             {
+                ClosePartyTechniqueDetails(false, false);
+                ClearPartyTechniqueItems();
                 activeView.partyDetailsRoot.SetActive(false);
                 activeView.partyEmptyStateText.gameObject.SetActive(true);
                 SetText(activeView.partyFeedbackText, string.Empty);
@@ -2035,9 +2073,7 @@ namespace DiviniumShardana.UI
             SetText(activeView.partyNameText, ResolveCharacterName(member.characterId));
             SetText(
                 activeView.partyRoleText,
-                ResolveCharacterRole(definition) + " | " +
-                LocalizeNature(definition.Nature) + " | " +
-                LocalizeDamageType(definition.BasicAttackType));
+                ResolveCharacterRole(definition));
             SetText(
                 activeView.partyLevelText,
                 Localize("party.level", "Level", "Livello") + " " + member.level);
@@ -2076,7 +2112,7 @@ namespace DiviniumShardana.UI
             }
 
             RebuildPartyStats(party.CalculateEffectiveStats(member));
-            SetText(activeView.partyTechniquesText, BuildPartyTechniqueSummary(definition, member));
+            RebuildPartyTechniques(definition, member);
             PopulatePartyTalismanOptions(member);
             RefreshPartyCompositionAction(member);
             SetText(activeView.partyFeedbackText, partyActionFeedback);
@@ -2170,64 +2206,374 @@ namespace DiviniumShardana.UI
             partyStatItems.Add(item);
         }
 
-        private string BuildPartyTechniqueSummary(
+        private void RebuildPartyTechniques(
             CharacterDefinition definition,
             PartyMemberSaveData member)
         {
-            if (definition.Techniques == null || definition.Techniques.Count == 0)
+            string openTechniqueId = partyTechniqueDetailsOpen
+                ? selectedPartyTechniqueId
+                : string.Empty;
+            ClearPartyTechniqueItems();
+
+            bool hasTechniques = definition?.Techniques != null &&
+                definition.Techniques.Count > 0;
+            activeView.partyTechniquesEmptyText.gameObject.SetActive(
+                !hasTechniques);
+            SetText(
+                activeView.partyTechniquesEmptyText,
+                hasTechniques
+                    ? string.Empty
+                    : Localize(
+                        "party.no_techniques",
+                        "No techniques available.",
+                        "Nessuna tecnica disponibile."));
+            if (!hasTechniques)
             {
-                return Localize(
-                    "party.no_techniques",
-                    "No techniques available.",
-                    "Nessuna tecnica disponibile.");
+                ClosePartyTechniqueDetails(false, false);
+                return;
             }
 
-            var builder = new StringBuilder();
+            TechniqueDefinition openTechnique = null;
+            GameMenuPartyTechniqueItem openItem = null;
+            bool openTechniqueUnlocked = false;
             for (int i = 0; i < definition.Techniques.Count; i++)
             {
                 TechniqueDefinition technique = definition.Techniques[i];
-                if (technique == null ||
-                    !IsTechniqueProgressUnlocked(technique))
+                if (technique == null)
                 {
                     continue;
                 }
-                if (builder.Length > 0)
-                {
-                    builder.AppendLine();
-                }
 
-                string techniqueName = technique.DisplayName?.Resolve();
-                builder.Append("- ");
-                builder.Append(!string.IsNullOrWhiteSpace(techniqueName)
-                    ? techniqueName
-                    : HumanizeId(technique.TechniqueId));
-                builder.Append(" | ");
-                if (member.level >= technique.UnlockLevel)
+                bool unlocked = member.level >= technique.UnlockLevel &&
+                    IsTechniqueProgressUnlocked(technique);
+                GameMenuPartyTechniqueItem item = Instantiate(
+                    activeView.partyTechniqueTemplate,
+                    activeView.partyTechniquesContent);
+                item.gameObject.name = "Party Technique - " +
+                    technique.TechniqueId;
+                item.Apply(
+                    technique.TechniqueId,
+                    ResolveTechniqueName(technique),
+                    unlocked
+                        ? Localize(
+                            "party.technique.unlocked",
+                            "UNLOCKED",
+                            "SBLOCCATA")
+                        : Localize(
+                            "party.technique.locked",
+                            "LOCKED",
+                            "BLOCCATA"),
+                    unlocked);
+                TechniqueDefinition capturedTechnique = technique;
+                bool capturedUnlocked = unlocked;
+                BindButton(
+                    item.Button,
+                    () => HandlePartyTechniqueSelected(
+                        capturedTechnique,
+                        capturedUnlocked,
+                        item.Button),
+                    false);
+                item.gameObject.SetActive(true);
+                partyTechniqueItems.Add(item);
+
+                if (string.Equals(
+                    openTechniqueId,
+                    technique.TechniqueId,
+                    StringComparison.OrdinalIgnoreCase))
                 {
-                    builder.Append(Localize("party.technique.ready", "READY", "PRONTA"));
-                    builder.Append(" | ");
-                    builder.Append(technique.EnergyCost);
-                    builder.Append(' ');
-                    builder.Append(Localize("party.energy_short", "EN", "EN"));
+                    openTechnique = technique;
+                    openItem = item;
+                    openTechniqueUnlocked = unlocked;
+                }
+            }
+
+            if (!string.IsNullOrWhiteSpace(openTechniqueId))
+            {
+                if (openTechnique != null && openTechniqueUnlocked)
+                {
+                    ShowPartyTechniqueDetails(openTechnique, openItem.Button);
                 }
                 else
                 {
-                    builder.Append(Localize(
-                        "party.technique.unlocks",
-                        "UNLOCKS AT",
-                        "SI SBLOCCA AL"));
-                    builder.Append(' ');
-                    builder.Append(Localize("party.level_short", "LV", "LIV"));
-                    builder.Append(' ');
-                    builder.Append(technique.UnlockLevel);
+                    ClosePartyTechniqueDetails(false, false);
                 }
             }
-            return builder.Length > 0
-                ? builder.ToString()
+        }
+
+        private void HandlePartyTechniqueSelected(
+            TechniqueDefinition technique,
+            bool unlocked,
+            Selectable source)
+        {
+            if (technique == null)
+            {
+                return;
+            }
+
+            if (!unlocked)
+            {
+                partyActionFeedback = Localize(
+                    "party.technique.locked_feedback",
+                    "This technique is still locked.",
+                    "Questa tecnica e ancora bloccata.");
+                SetText(activeView.partyFeedbackText, partyActionFeedback);
+                UIAudioService.Play(UISound.Error);
+                return;
+            }
+
+            UIAudioService.Play(UISound.Submit);
+            ShowPartyTechniqueDetails(technique, source);
+        }
+
+        private void ShowPartyTechniqueDetails(
+            TechniqueDefinition technique,
+            Selectable returnSelection)
+        {
+            if (technique == null || activeView == null)
+            {
+                return;
+            }
+
+            selectedPartyTechniqueId = technique.TechniqueId;
+            partyTechniqueReturnSelection = returnSelection;
+            partyTechniqueDetailsOpen = true;
+            activeView.partyTechniqueDetailsPanel.SetActive(true);
+            SetText(
+                activeView.partyTechniqueDetailsTitleText,
+                ResolveTechniqueName(technique));
+            SetText(
+                activeView.partyTechniqueDetailsStateText,
+                Localize(
+                    "party.technique.unlocked",
+                    "UNLOCKED",
+                    "SBLOCCATA"));
+            SetText(
+                activeView.partyTechniqueDetailsDescriptionText,
+                technique.Description?.Resolve());
+            SetText(
+                activeView.partyTechniqueCostValueText,
+                technique.EnergyCost + " " +
+                Localize("party.energy_short", "EN", "EN"));
+            SetText(
+                activeView.partyTechniqueTargetValueText,
+                LocalizeTechniqueTarget(technique.Target));
+            SetText(
+                activeView.partyTechniquePowerValueText,
+                BuildTechniquePower(technique));
+            SetText(
+                activeView.partyTechniqueAccuracyValueText,
+                BuildTechniqueAccuracy(technique));
+            SetText(
+                activeView.partyTechniqueEffectsValueText,
+                BuildTechniqueEffects(technique));
+            SetText(
+                activeView.partyTechniquePropertiesValueText,
+                BuildTechniqueProperties(technique));
+
+            ResetPartyTechniqueDetailsScroll();
+            Select(activeView.partyTechniqueDetailsCloseButton);
+        }
+
+        private void ClosePartyTechniqueDetails()
+        {
+            ClosePartyTechniqueDetails(true, true);
+        }
+
+        private void ClosePartyTechniqueDetails(
+            bool playSound,
+            bool restoreSelection)
+        {
+            bool wasOpen = partyTechniqueDetailsOpen;
+            partyTechniqueDetailsOpen = false;
+            selectedPartyTechniqueId = string.Empty;
+            if (activeView?.partyTechniqueDetailsPanel != null)
+            {
+                activeView.partyTechniqueDetailsPanel.SetActive(false);
+            }
+
+            Selectable returnSelection = partyTechniqueReturnSelection;
+            partyTechniqueReturnSelection = null;
+            if (restoreSelection && returnSelection != null)
+            {
+                Select(returnSelection);
+            }
+            if (wasOpen && playSound)
+            {
+                UIAudioService.Play(UISound.Back);
+            }
+        }
+
+        private string BuildTechniquePower(TechniqueDefinition technique)
+        {
+            if (technique?.Hits == null || technique.Hits.Count == 0)
+            {
+                return Localize(
+                    "party.technique.no_direct_damage",
+                    "No direct damage",
+                    "Nessun danno diretto");
+            }
+
+            var values = new List<string>();
+            for (int i = 0; i < technique.Hits.Count; i++)
+            {
+                TechniqueHitProfile hit = technique.Hits[i];
+                if (hit == null)
+                {
+                    continue;
+                }
+                string scaling = hit.ScalingStat == CombatScalingStat.Technique
+                    ? Localize("party.stat.technique", "TEC", "TEC")
+                    : hit.ScalingStat == CombatScalingStat.Attack
+                        ? Localize("party.stat.attack", "ATK", "ATT")
+                        : Localize(
+                            "party.technique.fixed_power",
+                            "FIXED",
+                            "FISSA");
+                string value = hit.Coefficient.ToString("0.##") + " x " +
+                    scaling + " (" + LocalizeDamageType(hit.DamageType) + ")";
+                if (hit.DefenseIgnorePercent > 0f)
+                {
+                    value += " | " + Mathf.RoundToInt(
+                        hit.DefenseIgnorePercent * 100f) + "% " +
+                        Localize(
+                            "party.technique.defense_ignored",
+                            "DEF ignored",
+                            "DIF ignorata");
+                }
+                values.Add(value);
+            }
+            return values.Count > 0
+                ? string.Join(" + ", values)
                 : Localize(
-                    "party.no_techniques",
-                    "No techniques available.",
-                    "Nessuna tecnica disponibile.");
+                    "party.technique.no_direct_damage",
+                    "No direct damage",
+                    "Nessun danno diretto");
+        }
+
+        private string BuildTechniqueAccuracy(TechniqueDefinition technique)
+        {
+            if (technique?.Hits == null || technique.Hits.Count == 0)
+            {
+                return Localize(
+                    "party.technique.not_applicable",
+                    "Not applicable",
+                    "Non applicabile");
+            }
+
+            var values = new List<string>();
+            for (int i = 0; i < technique.Hits.Count; i++)
+            {
+                TechniqueHitProfile hit = technique.Hits[i];
+                if (hit == null)
+                {
+                    continue;
+                }
+                string value = hit.Infallible
+                    ? Localize(
+                        "party.technique.infallible",
+                        "Infallible",
+                        "Infallibile")
+                    : hit.BaseAccuracy + "% " +
+                        Localize(
+                            "party.technique.base_accuracy",
+                            "base",
+                            "base");
+                if (!values.Contains(value))
+                {
+                    values.Add(value);
+                }
+            }
+            return values.Count > 0
+                ? string.Join(" / ", values)
+                : Localize(
+                    "party.technique.not_applicable",
+                    "Not applicable",
+                    "Non applicabile");
+        }
+
+        private string BuildTechniqueEffects(TechniqueDefinition technique)
+        {
+            if (technique?.Effects == null || technique.Effects.Count == 0)
+            {
+                return Localize(
+                    "party.technique.no_additional_effects",
+                    "No additional effects",
+                    "Nessun effetto aggiuntivo");
+            }
+
+            var values = new List<string>();
+            for (int i = 0; i < technique.Effects.Count; i++)
+            {
+                TechniqueEffectProfile effect = technique.Effects[i];
+                if (effect == null)
+                {
+                    continue;
+                }
+                string value = LocalizeTechniqueEffect(effect);
+                if (effect.DurationRounds > 0)
+                {
+                    value += " (" + effect.DurationRounds + " " +
+                        Localize(
+                            effect.DurationRounds == 1
+                                ? "party.technique.round"
+                                : "party.technique.rounds",
+                            effect.DurationRounds == 1 ? "round" : "rounds",
+                            "round") + ")";
+                }
+                if (!values.Contains(value))
+                {
+                    values.Add(value);
+                }
+            }
+            return values.Count > 0
+                ? string.Join(", ", values)
+                : Localize(
+                    "party.technique.no_additional_effects",
+                    "No additional effects",
+                    "Nessun effetto aggiuntivo");
+        }
+
+        private string BuildTechniqueProperties(TechniqueDefinition technique)
+        {
+            var values = new List<string>();
+            if (technique.OncePerBattle)
+            {
+                values.Add(Localize(
+                    "party.technique.once_per_battle",
+                    "Once per battle",
+                    "Una volta per battaglia"));
+            }
+            if (technique.InitiativePriority != 0)
+            {
+                values.Add(Localize(
+                    "party.technique.initiative_priority",
+                    "Initiative priority",
+                    "Priorita iniziativa") + " " +
+                    (technique.InitiativePriority > 0 ? "+" : string.Empty) +
+                    technique.InitiativePriority);
+            }
+            if (technique.AllowSelfTarget &&
+                technique.Target == TechniqueTarget.SingleAlly)
+            {
+                values.Add(Localize(
+                    "party.technique.self_target",
+                    "Self-target allowed",
+                    "Puo bersagliare chi la usa"));
+            }
+            return values.Count > 0
+                ? string.Join(" | ", values)
+                : Localize(
+                    "party.technique.no_special_properties",
+                    "No special properties",
+                    "Nessuna proprieta speciale");
+        }
+
+        private string ResolveTechniqueName(TechniqueDefinition technique)
+        {
+            string localizedName = technique?.DisplayName?.Resolve();
+            return !string.IsNullOrWhiteSpace(localizedName)
+                ? localizedName
+                : HumanizeId(technique?.TechniqueId);
         }
 
         private bool IsTechniqueProgressUnlocked(
@@ -2238,6 +2584,205 @@ namespace DiviniumShardana.UI
                      technique.RequiredProgressFlag) ||
                  progress?.HasFlag(
                      technique.RequiredProgressFlag) == true);
+        }
+
+        private string LocalizeTechniqueTarget(TechniqueTarget target)
+        {
+            switch (target)
+            {
+                case TechniqueTarget.Self:
+                    return Localize("party.technique.target.self", "Self", "Se stesso");
+                case TechniqueTarget.SingleAlly:
+                    return Localize(
+                        "party.technique.target.single_ally",
+                        "One ally",
+                        "Un alleato");
+                case TechniqueTarget.AllAllies:
+                    return Localize(
+                        "party.technique.target.all_allies",
+                        "All allies",
+                        "Tutti gli alleati");
+                case TechniqueTarget.SingleEnemy:
+                    return Localize(
+                        "party.technique.target.single_enemy",
+                        "One enemy",
+                        "Un nemico");
+                case TechniqueTarget.AllEnemies:
+                    return Localize(
+                        "party.technique.target.all_enemies",
+                        "All enemies",
+                        "Tutti i nemici");
+                case TechniqueTarget.AnyCombatant:
+                    return Localize(
+                        "party.technique.target.any_combatant",
+                        "Any combatant",
+                        "Qualsiasi combattente");
+                default:
+                    return Localize(
+                        "party.technique.target.all_combatants",
+                        "All combatants",
+                        "Tutti i combattenti");
+            }
+        }
+
+        private string LocalizeTechniqueEffect(TechniqueEffectProfile effect)
+        {
+            switch (effect.EffectKind)
+            {
+                case TechniqueEffectKind.Heal:
+                    return Localize("party.technique.effect.heal", "Healing", "Cura");
+                case TechniqueEffectKind.RestoreEnergy:
+                    return Localize(
+                        "party.technique.effect.energy",
+                        "Energy recovery",
+                        "Recupero Energia");
+                case TechniqueEffectKind.ApplyModifier:
+                    return LocalizeModifierKind(effect.ModifierKind);
+                case TechniqueEffectKind.RevealIntent:
+                    return Localize(
+                        "party.technique.effect.reveal_intent",
+                        "Reveal intent",
+                        "Rivela intenzione");
+                case TechniqueEffectKind.RemoveCommonNegativeModifier:
+                    return Localize(
+                        "party.technique.effect.remove_modifier",
+                        "Remove one negative effect",
+                        "Rimuove un effetto negativo");
+                case TechniqueEffectKind.Revive:
+                    return Localize(
+                        "party.technique.effect.revive",
+                        "Revival",
+                        "Rianimazione");
+                case TechniqueEffectKind.ApplyStatus:
+                    string statusName = effect.Status?.DisplayName?.Resolve();
+                    return Localize(
+                        "party.technique.effect.apply_status",
+                        "Apply",
+                        "Applica") + " " +
+                        (!string.IsNullOrWhiteSpace(statusName)
+                            ? statusName
+                            : Localize(
+                                "party.technique.effect.status",
+                                "status",
+                                "status"));
+                case TechniqueEffectKind.RemoveOneCommonStatus:
+                    return Localize(
+                        "party.technique.effect.remove_one_status",
+                        "Remove one common status",
+                        "Rimuove uno status comune");
+                case TechniqueEffectKind.RemoveAllCommonStatuses:
+                    return Localize(
+                        "party.technique.effect.remove_all_statuses",
+                        "Remove all common statuses",
+                        "Rimuove tutti gli status comuni");
+                case TechniqueEffectKind.RemoveOneControlStatus:
+                    return Localize(
+                        "party.technique.effect.remove_one_control",
+                        "Remove one control effect",
+                        "Rimuove un effetto di controllo");
+                case TechniqueEffectKind.RemoveAllControlStatuses:
+                    return Localize(
+                        "party.technique.effect.remove_all_controls",
+                        "Remove all control effects",
+                        "Rimuove tutti gli effetti di controllo");
+                case TechniqueEffectKind.RemoveOnePositiveStatus:
+                    return Localize(
+                        "party.technique.effect.remove_positive",
+                        "Remove one positive status",
+                        "Rimuove uno status positivo");
+                case TechniqueEffectKind.ApplyBarrier:
+                    return Localize(
+                        "party.technique.effect.barrier",
+                        "Barrier",
+                        "Barriera");
+                case TechniqueEffectKind.AdjustPendingInitiative:
+                    return Localize(
+                        "party.technique.effect.initiative",
+                        "Initiative shift",
+                        "Spostamento iniziativa");
+                case TechniqueEffectKind.AdjustPendingTechniqueInitiative:
+                    return Localize(
+                        "party.technique.effect.technique_initiative",
+                        "Technique initiative shift",
+                        "Spostamento iniziativa tecnica");
+                default:
+                    return Localize(
+                        "party.technique.effect.reorder_allies",
+                        "Reorder allied actions",
+                        "Riordina le azioni alleate");
+            }
+        }
+
+        private string LocalizeModifierKind(CombatModifierKind modifier)
+        {
+            switch (modifier)
+            {
+                case CombatModifierKind.AttackPercent:
+                    return Localize(
+                        "party.technique.modifier.attack",
+                        "Attack modifier",
+                        "Modificatore Attacco");
+                case CombatModifierKind.DefensePercent:
+                    return Localize(
+                        "party.technique.modifier.defense",
+                        "Defense modifier",
+                        "Modificatore Difesa");
+                case CombatModifierKind.TechniquePercent:
+                    return Localize(
+                        "party.technique.modifier.technique",
+                        "Technique modifier",
+                        "Modificatore Tecnica");
+                case CombatModifierKind.SpeedPercent:
+                    return Localize(
+                        "party.technique.modifier.speed",
+                        "Speed modifier",
+                        "Modificatore Velocita");
+                case CombatModifierKind.AccuracyFlat:
+                    return Localize(
+                        "party.technique.modifier.accuracy",
+                        "Accuracy modifier",
+                        "Modificatore Precisione");
+                case CombatModifierKind.EvasionFlat:
+                    return Localize(
+                        "party.technique.modifier.evasion",
+                        "Evasion modifier",
+                        "Modificatore Schivata");
+                case CombatModifierKind.DamageTakenPercent:
+                    return Localize(
+                        "party.technique.modifier.damage_taken",
+                        "Damage received modifier",
+                        "Modificatore danni ricevuti");
+                case CombatModifierKind.PeriodicHealPercent:
+                    return Localize(
+                        "party.technique.modifier.regeneration",
+                        "Regeneration",
+                        "Rigenerazione");
+                case CombatModifierKind.Provoke:
+                    return Localize(
+                        "party.technique.modifier.provoke",
+                        "Provoke",
+                        "Provocazione");
+                case CombatModifierKind.AbyssalMark:
+                    return Localize(
+                        "party.technique.modifier.abyssal_mark",
+                        "Abyssal Mark",
+                        "Marchio Abissale");
+                case CombatModifierKind.NextAttackInfallible:
+                    return Localize(
+                        "party.technique.modifier.infallible",
+                        "Infallible next attack",
+                        "Prossimo attacco infallibile");
+                case CombatModifierKind.TechniqueCostReduction:
+                    return Localize(
+                        "party.technique.modifier.cost",
+                        "Technique cost reduction",
+                        "Riduzione costo tecniche");
+                default:
+                    return Localize(
+                        "party.technique.modifier.initiative",
+                        "Initiative modifier",
+                        "Modificatore iniziativa");
+            }
         }
 
         private void PopulatePartyTalismanOptions(PartyMemberSaveData member)
@@ -2486,6 +3031,19 @@ namespace DiviniumShardana.UI
             partyStatItems.Clear();
         }
 
+        private void ClearPartyTechniqueItems()
+        {
+            for (int i = 0; i < partyTechniqueItems.Count; i++)
+            {
+                if (partyTechniqueItems[i] != null)
+                {
+                    partyTechniqueItems[i].gameObject.SetActive(false);
+                    Destroy(partyTechniqueItems[i].gameObject);
+                }
+            }
+            partyTechniqueItems.Clear();
+        }
+
         private static bool ContainsPartyMember(
             IReadOnlyList<PartyMemberSaveData> members,
             string characterId)
@@ -2505,26 +3063,19 @@ namespace DiviniumShardana.UI
 
         private string ResolveCharacterRole(CharacterDefinition definition)
         {
-            string localizedRole = definition?.RoleName?.Resolve();
-            if (!string.IsNullOrWhiteSpace(localizedRole))
-            {
-                return localizedRole;
-            }
-            switch (definition != null ? definition.Role : CharacterRole.TacticalAttacker)
+            switch (definition != null ? definition.Role : CharacterRole.Attacker)
             {
                 case CharacterRole.Support:
                     return Localize("party.role.support", "Support", "Supporto");
                 case CharacterRole.Tank:
-                    return Localize("party.role.tank", "Tank", "Difensore");
+                    return Localize("party.role.tank", "Tank", "Tank");
                 case CharacterRole.Healer:
                     return Localize("party.role.healer", "Healer", "Guaritore");
-                case CharacterRole.Controller:
-                    return Localize("party.role.controller", "Controller", "Controllore");
                 default:
                     return Localize(
-                        "party.role.tactical_attacker",
-                        "Tactical attacker",
-                        "Attaccante tattico");
+                        "party.role.attacker",
+                        "Attacker",
+                        "Attaccante");
             }
         }
 
@@ -2606,6 +3157,55 @@ namespace DiviniumShardana.UI
             }
             activeView.partyDetailsScrollRect.StopMovement();
             activeView.partyDetailsScrollRect.verticalNormalizedPosition = 1f;
+        }
+
+        private void HandlePartyTechniqueDetailsScrollInput()
+        {
+            ScrollRect scrollRect =
+                activeView?.partyTechniqueDetailsScrollRect;
+            if (!partyTechniqueDetailsOpen || scrollRect == null)
+            {
+                return;
+            }
+
+            float delta = 0f;
+            if (Gamepad.current != null)
+            {
+                float stick = Gamepad.current.rightStick.ReadValue().y;
+                if (Mathf.Abs(stick) >= 0.2f)
+                {
+                    delta += stick * Time.unscaledDeltaTime * 0.9f;
+                }
+            }
+            if (Keyboard.current != null)
+            {
+                if (Keyboard.current.pageUpKey.wasPressedThisFrame)
+                {
+                    delta += 0.25f;
+                }
+                if (Keyboard.current.pageDownKey.wasPressedThisFrame)
+                {
+                    delta -= 0.25f;
+                }
+            }
+
+            if (!Mathf.Approximately(delta, 0f))
+            {
+                scrollRect.verticalNormalizedPosition = Mathf.Clamp01(
+                    scrollRect.verticalNormalizedPosition + delta);
+            }
+        }
+
+        private void ResetPartyTechniqueDetailsScroll()
+        {
+            ScrollRect scrollRect =
+                activeView?.partyTechniqueDetailsScrollRect;
+            if (scrollRect == null)
+            {
+                return;
+            }
+            scrollRect.StopMovement();
+            scrollRect.verticalNormalizedPosition = 1f;
         }
 
         private void SortQuests(List<QuestSaveData> quests)
@@ -2905,6 +3505,24 @@ namespace DiviniumShardana.UI
                 SetText(
                     activeView.partyTechniquesTitleText,
                     Localize("party.techniques", "Techniques", "Tecniche"));
+                SetText(
+                    activeView.partyTechniqueCostLabelText,
+                    Localize("party.technique.cost", "Energy cost", "Costo Energia"));
+                SetText(
+                    activeView.partyTechniqueTargetLabelText,
+                    Localize("party.technique.target", "Target", "Bersaglio"));
+                SetText(
+                    activeView.partyTechniquePowerLabelText,
+                    Localize("party.technique.power", "Power", "Potenza"));
+                SetText(
+                    activeView.partyTechniqueAccuracyLabelText,
+                    Localize("party.technique.accuracy", "Accuracy", "Precisione"));
+                SetText(
+                    activeView.partyTechniqueEffectsLabelText,
+                    Localize("party.technique.effects", "Effects", "Effetti"));
+                SetText(
+                    activeView.partyTechniquePropertiesLabelText,
+                    Localize("party.technique.properties", "Properties", "Proprieta"));
                 SetText(
                     activeView.partyTalismanLabelText,
                     Localize("party.talisman", "Talisman", "Talismano"));

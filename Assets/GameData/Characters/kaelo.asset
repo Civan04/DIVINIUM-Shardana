@@ -21,15 +21,17 @@ MonoBehaviour:
   roleName:
     tableName: GameData
     entryKey: character.kaelo.role
-    englishFallback: Tactical Attacker
-    italianFallback: Attaccante tattico
+    englishFallback: Attacker
+    italianFallback: Attaccante
   description:
     tableName: GameData
     entryKey: character.kaelo.description
-    englishFallback: Analyses enemies, creates openings and delivers precise single-target
-      bursts.
-    italianFallback: Analizza i nemici, crea aperture e conclude con danni precisi
-      a bersaglio singolo.
+    englishFallback: Cautious and dignified, Kaelo distrusts absolute promises and
+      refuses pity. He protects his autonomy without allowing an innocent to pay
+      in his place.
+    italianFallback: Prudente e dignitoso, Kaelo diffida delle promesse assolute e
+      rifiuta la compassione. Difende la propria autonomia senza permettere che un
+      innocente paghi al suo posto.
   role: 0
   nature: 0
   affinityType: 1

@@ -14,6 +14,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
+using UnityEngine.UI;
 
 namespace DiviniumShardana.Editor
 {
@@ -717,6 +718,17 @@ namespace DiviniumShardana.Editor
                 canvas.planeDistance = 1f;
                 camera.targetTexture = renderTexture;
                 Canvas.ForceUpdateCanvases();
+                LayoutRebuilder.ForceRebuildLayoutImmediate(
+                    boardController.View.clueContent);
+                LayoutRebuilder.ForceRebuildLayoutImmediate(
+                    boardController.View.hypothesisContent);
+                Canvas.ForceUpdateCanvases();
+                UiTextReadabilityAssertions.AssertVisibleTextFits(
+                    boardController.View,
+                    "Investigation board " + width + "x" + height);
+                UiTextReadabilityAssertions.AssertSiblingTextDoesNotOverlap(
+                    boardController.View,
+                    "Investigation board " + width + "x" + height);
                 camera.Render();
                 Canvas.ForceUpdateCanvases();
                 camera.Render();

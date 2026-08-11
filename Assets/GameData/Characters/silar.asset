@@ -22,13 +22,16 @@ MonoBehaviour:
     tableName: GameData
     entryKey: character.silar.role
     englishFallback: Healer
-    italianFallback: Healer
+    italianFallback: Guaritore
   description:
     tableName: GameData
     entryKey: character.silar.description
-    englishFallback: Prevents collapse through healing, cleansing, barriers and revival.
-    italianFallback: Previene il collasso con cure, rimozione degli status, barriere
-      e rianimazione.
+    englishFallback: Calm, morbidly ironic and compassionate without offering false
+      reassurance, Silar never promises an impossible cure. Under pressure he becomes
+      coldly precise.
+    italianFallback: Calmo, macabramente ironico e compassionevole senza offrire false
+      rassicurazioni, Silar non promette cure impossibili. Sotto pressione diventa
+      freddamente preciso.
   role: 3
   nature: 0
   affinityType: 1

@@ -502,6 +502,12 @@ namespace DiviniumShardana.Editor
                 canvas.planeDistance = 1f;
                 camera.targetTexture = renderTexture;
                 Canvas.ForceUpdateCanvases();
+                UiTextReadabilityAssertions.AssertVisibleTextFits(
+                    slideshow.View,
+                    "Narrative slideshow " + width + "x" + height);
+                UiTextReadabilityAssertions.AssertSiblingTextDoesNotOverlap(
+                    slideshow.View,
+                    "Narrative slideshow " + width + "x" + height);
                 camera.Render();
                 Canvas.ForceUpdateCanvases();
                 camera.Render();

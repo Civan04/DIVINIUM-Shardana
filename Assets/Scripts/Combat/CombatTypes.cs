@@ -21,11 +21,10 @@ namespace DiviniumShardana.Combat
 
     public enum CharacterRole
     {
-        TacticalAttacker,
-        Support,
-        Tank,
-        Healer,
-        Controller
+        Attacker = 0,
+        Support = 1,
+        Tank = 2,
+        Healer = 3
     }
 
     public enum EnemyAiProfile

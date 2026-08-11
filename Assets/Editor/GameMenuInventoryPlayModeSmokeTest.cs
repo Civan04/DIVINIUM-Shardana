@@ -322,6 +322,12 @@ namespace DiviniumShardana.Editor
         private static void TestResponsiveLayout()
         {
             Canvas.ForceUpdateCanvases();
+            UiTextReadabilityAssertions.AssertVisibleTextFits(
+                view.inventoryPanel,
+                "Game Menu inventory panel");
+            UiTextReadabilityAssertions.AssertSiblingTextDoesNotOverlap(
+                view.inventoryPanel,
+                "Game Menu inventory panel");
             RectTransform listPane =
                 view.inventoryListScrollRect.transform.parent as RectTransform;
             RectTransform detailsPane =

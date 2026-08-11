@@ -21,16 +21,18 @@ MonoBehaviour:
   roleName:
     tableName: GameData
     entryKey: character.tiria.role
-    englishFallback: Controller
-    italianFallback: Controller
+    englishFallback: Support
+    italianFallback: Support
   description:
     tableName: GameData
     entryKey: character.tiria.description
-    englishFallback: Manipulates initiative and bonds, freeing allies from enemy
-      control.
-    italianFallback: Manipola iniziativa e legami, liberando gli alleati dal controllo
-      nemico.
-  role: 4
+    englishFallback: Bright, witty and sociable, Tiria reads every balance of power.
+      She uses humor against guilt and must learn that understanding people does not
+      grant the right to direct them.
+    italianFallback: Brillante, ironica e socievole, Tiria legge ogni rapporto di
+      forza. Usa l'umorismo contro la colpa e deve imparare che comprendere gli altri
+      non concede il diritto di guidarli.
+  role: 1
   nature: 0
   affinityType: 1
   basicAttackType: 1

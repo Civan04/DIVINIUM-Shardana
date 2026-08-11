@@ -146,9 +146,9 @@ namespace DiviniumShardana.Editor
                 "Hunt in the Dark lost its Physical/Demonic split.");
 
             SetLocale("en");
-            Require(kaelo.RoleName.Resolve() == "Tactical Attacker", "English GameData localization is unavailable.");
+            Require(kaelo.RoleName.Resolve() == "Attacker", "English GameData localization is unavailable.");
             SetLocale("it");
-            Require(kaelo.RoleName.Resolve() == "Attaccante tattico", "Italian GameData localization is unavailable.");
+            Require(kaelo.RoleName.Resolve() == "Attaccante", "Italian GameData localization is unavailable.");
 
             inventory.RestoreSave(new GameSaveData());
             party.RestoreSave(new GameSaveData { party = new PartySaveData() });

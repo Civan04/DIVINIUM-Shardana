@@ -21,15 +21,15 @@ MonoBehaviour:
   roleName:
     tableName: GameData
     entryKey: character.jonah.role
-    englishFallback: Temporary Support
-    italianFallback: Support temporaneo
+    englishFallback: Support
+    italianFallback: Support
   description:
     tableName: GameData
     entryKey: character.jonah.description
-    englishFallback: Creates immediate advantages that always carry a tactical debt
-      or risk.
-    italianFallback: Crea vantaggi immediati che comportano sempre un debito o un
-      rischio tattico.
+    englishFallback: Eloquent and patient, Jonah reads other people's wounds with
+      unsettling ease. Warm and persuasive, he hides control behind partial truths.
+    italianFallback: Eloquente e paziente, Jonah legge le ferite altrui con inquietante
+      facilita. Caldo e persuasivo, nasconde il controllo dietro verita parziali.
   role: 1
   nature: 0
   affinityType: 1

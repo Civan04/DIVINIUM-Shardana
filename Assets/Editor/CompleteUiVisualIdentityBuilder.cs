@@ -131,6 +131,7 @@ namespace DiviniumShardana.Editor
                 view.questTrackButton,
                 view.inventoryUseButton,
                 view.partyCompositionButton,
+                view.partyTechniqueDetailsCloseButton,
                 view.trackedQuestSection?.headerButton,
                 view.assignedQuestSection?.headerButton,
                 view.completedQuestSection?.headerButton);
@@ -140,6 +141,7 @@ namespace DiviniumShardana.Editor
             AddSelectionVisual(view.inventoryItemTemplate, theme);
             AddSelectionVisual(view.partyRosterItemTemplate, theme);
             AddSelectionVisual(view.partySlotTemplate, theme);
+            AddSelectionVisual(view.partyTechniqueTemplate, theme);
         }
 
         private static void StyleCombat(

@@ -27,6 +27,7 @@ namespace DiviniumShardana.Editor
         private static GameMenuView view;
         private static InventorySaveComponent inventory;
         private static PartyRosterComponent party;
+        private static GameProgressSaveComponent progress;
         private static Locale previousLocale;
         private static int previousScreenWidth;
         private static int previousScreenHeight;
@@ -104,6 +105,10 @@ namespace DiviniumShardana.Editor
                 party =
                     UnityEngine.Object.FindFirstObjectByType<PartyRosterComponent>(
                         FindObjectsInactive.Include);
+                progress =
+                    UnityEngine.Object.FindFirstObjectByType<
+                        GameProgressSaveComponent>(
+                        FindObjectsInactive.Include);
                 previousLocale = LocalizationSettings.SelectedLocale;
                 previousScreenWidth = Screen.width;
                 previousScreenHeight = Screen.height;
@@ -119,6 +124,7 @@ namespace DiviniumShardana.Editor
                 Require(
                     party != null && party.CharacterCatalog != null,
                     "Party roster or CharacterCatalog is missing.");
+                Require(progress != null, "GameProgressSaveComponent is missing.");
 
                 SetLocale("en");
                 PrepareParty();
@@ -139,6 +145,8 @@ namespace DiviniumShardana.Editor
         {
             inventory.RestoreSave(new GameSaveData());
             party.RestoreSave(new GameSaveData { party = new PartySaveData() });
+            progress.RestoreSave(new GameSaveData());
+            progress.UnlockFlag("GF01_PACT_ACTIVE");
             AddItem("salt_crystal");
             AddItem("pit_tooth");
             AddItem("bare_stone");
@@ -303,12 +311,46 @@ namespace DiviniumShardana.Editor
                 view.partyHealthValueText.text == "40 / 118",
                 "Initial Kaelo details are incorrect.");
             Require(
-                !string.IsNullOrWhiteSpace(view.partyTechniquesText.text),
-                "Technique summary is missing.");
+                view.partyRoleText.text == "Attacker" &&
+                view.partyDescriptionText.text.Contains("Cautious"),
+                "Party details still expose a tactical subtitle instead of character data.");
+            GameMenuPartyTechniqueItem[] techniques = ActiveTechniques();
+            Require(
+                techniques.Length == 4,
+                "The complete technique list is missing.");
+            GameMenuPartyTechniqueItem unlocked =
+                FindTechnique("kaelo.eye_of_the_abyss");
+            GameMenuPartyTechniqueItem locked =
+                FindTechnique("kaelo.resonant_fracture");
+            Require(
+                unlocked.IsUnlocked && unlocked.StatusText.text == "UNLOCKED" &&
+                !locked.IsUnlocked && locked.StatusText.text == "LOCKED",
+                "Unlocked and locked techniques are not distinguished correctly.");
+            locked.Button.onClick.Invoke();
+            Require(
+                !view.partyTechniqueDetailsPanel.activeSelf &&
+                view.partyFeedbackText.text == "This technique is still locked.",
+                "A locked technique exposed details or provided no feedback.");
+            unlocked.Button.onClick.Invoke();
+            Require(
+                view.partyTechniqueDetailsPanel.activeSelf &&
+                view.partyTechniqueDetailsTitleText.text == "Eye of the Abyss" &&
+                view.partyTechniqueCostValueText.text == "25 EN" &&
+                !string.IsNullOrWhiteSpace(
+                    view.partyTechniqueEffectsValueText.text),
+                "An unlocked technique did not populate its detail panel.");
+            Require(
+                GameMenuController.TryHandleBackInput() &&
+                controller.IsOpen &&
+                !view.partyTechniqueDetailsPanel.activeSelf &&
+                EventSystem.current.currentSelectedGameObject ==
+                    unlocked.Button.gameObject,
+                "Back did not close only the technique details and restore focus.");
             Require(
                 view.partySlotsContent.GetComponent<HorizontalLayoutGroup>() != null &&
                 view.partyRosterContent.GetComponent<VerticalLayoutGroup>() != null &&
-                view.partyStatsContent.GetComponent<GridLayoutGroup>() != null,
+                view.partyStatsContent.GetComponent<GridLayoutGroup>() != null &&
+                view.partyTechniquesContent.GetComponent<VerticalLayoutGroup>() != null,
                 "Party layout groups are incomplete.");
         }
 
@@ -341,6 +383,50 @@ namespace DiviniumShardana.Editor
                 panelCorners[2].y <= tabCorners[0].y - 4f,
                 "Party content overlaps the top tab bar at " +
                 Screen.width + "x" + Screen.height + ".");
+
+            UiTextReadabilityAssertions.AssertVisibleTextFits(
+                view.partyPanel,
+                "Party panel");
+            GameMenuPartySlotItem[] slots =
+                view.partySlotsContent.GetComponentsInChildren<
+                    GameMenuPartySlotItem>(false);
+            for (int i = 0; i < slots.Length; i++)
+            {
+                UiTextReadabilityAssertions.AssertSiblingTextDoesNotOverlap(
+                    slots[i],
+                    "Party slot " + (i + 1));
+            }
+            GameMenuPartyRosterItem[] rosterItems =
+                view.partyRosterContent.GetComponentsInChildren<
+                    GameMenuPartyRosterItem>(false);
+            for (int i = 0; i < rosterItems.Length; i++)
+            {
+                UiTextReadabilityAssertions.AssertSiblingTextDoesNotOverlap(
+                    rosterItems[i],
+                    "Party roster item " + (i + 1));
+            }
+            GameMenuPartyTechniqueItem[] techniqueItems = ActiveTechniques();
+            for (int i = 0; i < techniqueItems.Length; i++)
+            {
+                UiTextReadabilityAssertions.AssertSiblingTextDoesNotOverlap(
+                    techniqueItems[i],
+                    "Party technique item " + (i + 1));
+            }
+
+            GameMenuPartyTechniqueItem available = FirstUnlockedTechnique();
+            available.Button.onClick.Invoke();
+            Canvas.ForceUpdateCanvases();
+            UiTextReadabilityAssertions.AssertVisibleTextFits(
+                view.partyTechniqueDetailsPanel.transform,
+                "Party technique details");
+            UiTextReadabilityAssertions.AssertSiblingTextDoesNotOverlap(
+                view.partyTechniqueDetailsPanel.transform,
+                "Party technique details");
+            UiTextReadabilityAssertions.AssertInside(
+                view.partyTechniqueDetailsPanel.GetComponent<RectTransform>(),
+                view.rootGroup.GetComponent<RectTransform>(),
+                "Party technique detail overlay");
+            view.partyTechniqueDetailsCloseButton.onClick.Invoke();
         }
 
         private static void TestTalismanRules()
@@ -437,6 +523,56 @@ namespace DiviniumShardana.Editor
                 view.partyTalismanDropdown.options.Count > 0 &&
                 view.partyTalismanDropdown.options[0].text == "Nessun Talismano",
                 "Talisman dropdown did not localize to Italian.");
+            Require(
+                view.partyRoleText.text == "Supporto" &&
+                view.partyDescriptionText.text.Contains("Brillante"),
+                "Generic role or personality description did not localize to Italian.");
+            GameMenuPartyTechniqueItem technique = FirstUnlockedTechnique();
+            technique.Button.onClick.Invoke();
+            Require(
+                view.partyTechniqueDetailsPanel.activeSelf &&
+                view.partyTechniqueCostLabelText.text == "Costo Energia" &&
+                view.partyTechniqueDetailsStateText.text == "SBLOCCATA",
+                "Technique details did not localize to Italian.");
+            view.partyTechniqueDetailsCloseButton.onClick.Invoke();
+        }
+
+        private static GameMenuPartyTechniqueItem[] ActiveTechniques()
+        {
+            return view.partyTechniquesContent.GetComponentsInChildren<
+                GameMenuPartyTechniqueItem>(false);
+        }
+
+        private static GameMenuPartyTechniqueItem FindTechnique(
+            string techniqueId)
+        {
+            GameMenuPartyTechniqueItem[] items = ActiveTechniques();
+            for (int i = 0; i < items.Length; i++)
+            {
+                if (string.Equals(
+                    items[i].TechniqueId,
+                    techniqueId,
+                    StringComparison.OrdinalIgnoreCase))
+                {
+                    return items[i];
+                }
+            }
+            throw new InvalidOperationException(
+                "Missing Party technique: " + techniqueId);
+        }
+
+        private static GameMenuPartyTechniqueItem FirstUnlockedTechnique()
+        {
+            GameMenuPartyTechniqueItem[] items = ActiveTechniques();
+            for (int i = 0; i < items.Length; i++)
+            {
+                if (items[i].IsUnlocked)
+                {
+                    return items[i];
+                }
+            }
+            throw new InvalidOperationException(
+                "The selected Party member has no unlocked technique.");
         }
 
         private static GameMenuPartyRosterItem FindRosterMember(string characterId)
