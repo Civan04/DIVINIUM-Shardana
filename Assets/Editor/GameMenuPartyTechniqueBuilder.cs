@@ -731,7 +731,9 @@ namespace DiviniumShardana.Editor
                 Vector2.zero,
                 new Vector2(-18f, 0f));
             Image viewportImage = viewportObject.GetComponent<Image>();
-            viewportImage.color = new Color(1f, 1f, 1f, 0.001f);
+            // The graphic stays hidden through showMaskGraphic, but its alpha
+            // must remain opaque so the stencil reliably reveals the content.
+            viewportImage.color = Color.white;
             viewportImage.raycastTarget = true;
             viewportObject.GetComponent<Mask>().showMaskGraphic = false;
 

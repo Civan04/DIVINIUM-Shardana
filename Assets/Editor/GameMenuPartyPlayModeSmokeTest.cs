@@ -214,6 +214,22 @@ namespace DiviniumShardana.Editor
                         if (++frame >= 3)
                         {
                             ValidateScreenshot("GameMenu_Party_16x9.png", 1280, 720);
+                            OpenTechniqueDetailsForCapture();
+                            RequestScreenshot(
+                                "GameMenu_Party_TechniqueDetails_16x9.png");
+                            frame = 0;
+                            phase = TestPhase.ValidateTechniqueDetails;
+                        }
+                        break;
+
+                    case TestPhase.ValidateTechniqueDetails:
+                        if (++frame >= 3)
+                        {
+                            ValidateTechniqueDetailsScreenshot(
+                                "GameMenu_Party_TechniqueDetails_16x9.png",
+                                1280,
+                                720);
+                            view.partyTechniqueDetailsCloseButton.onClick.Invoke();
                             SetResolution(1720, 720);
                             frame = 0;
                             phase = TestPhase.CaptureUltrawide;
@@ -471,6 +487,48 @@ namespace DiviniumShardana.Editor
                 view.rootGroup.GetComponent<RectTransform>(),
                 "Party technique detail overlay");
             view.partyTechniqueDetailsCloseButton.onClick.Invoke();
+        }
+
+        private static void OpenTechniqueDetailsForCapture()
+        {
+            GameMenuPartyTechniqueItem available = FirstUnlockedTechnique();
+            available.Button.onClick.Invoke();
+            Canvas.ForceUpdateCanvases();
+            LayoutRebuilder.ForceRebuildLayoutImmediate(
+                view.partyTechniqueDetailsScrollRect.content);
+            Canvas.ForceUpdateCanvases();
+
+            RectTransform viewport =
+                view.partyTechniqueDetailsScrollRect.viewport;
+            RectTransform description =
+                view.partyTechniqueDetailsDescriptionText.rectTransform;
+            Bounds descriptionBounds = RectTransformUtility
+                .CalculateRelativeRectTransformBounds(viewport, description);
+            Require(
+                descriptionBounds.min.x >= viewport.rect.xMin - 4f &&
+                descriptionBounds.max.x <= viewport.rect.xMax + 4f &&
+                descriptionBounds.min.y >= viewport.rect.yMin - 4f &&
+                descriptionBounds.max.y <= viewport.rect.yMax + 4f &&
+                !view.partyTechniqueDetailsDescriptionText.canvasRenderer.cull,
+                "Technique description is outside or culled by its viewport.");
+
+            Require(
+                view.partyTechniqueDetailsPanel.activeSelf &&
+                !string.IsNullOrWhiteSpace(
+                    view.partyTechniqueDetailsDescriptionText.text) &&
+                !string.IsNullOrWhiteSpace(
+                    view.partyTechniqueCostValueText.text) &&
+                !string.IsNullOrWhiteSpace(
+                    view.partyTechniqueTargetValueText.text) &&
+                !string.IsNullOrWhiteSpace(
+                    view.partyTechniquePowerValueText.text) &&
+                !string.IsNullOrWhiteSpace(
+                    view.partyTechniqueAccuracyValueText.text) &&
+                !string.IsNullOrWhiteSpace(
+                    view.partyTechniqueEffectsValueText.text) &&
+                !string.IsNullOrWhiteSpace(
+                    view.partyTechniquePropertiesValueText.text),
+                "An unlocked technique has incomplete visible details.");
         }
 
         private static void TestTalismanRules()
@@ -903,6 +961,59 @@ namespace DiviniumShardana.Editor
             }
         }
 
+        private static void ValidateTechniqueDetailsScreenshot(
+            string fileName,
+            int expectedWidth,
+            int expectedHeight)
+        {
+            if (Application.isBatchMode)
+            {
+                return;
+            }
+            string path = Path.Combine(Path.GetTempPath(), fileName);
+            Require(File.Exists(path), "Screenshot was not created: " + fileName);
+            var texture = new Texture2D(2, 2, TextureFormat.RGB24, false);
+            try
+            {
+                Require(
+                    texture.LoadImage(File.ReadAllBytes(path)),
+                    "Screenshot could not be read: " + fileName);
+                Require(
+                    texture.width == expectedWidth &&
+                    texture.height == expectedHeight,
+                    "Technique screenshot resolution is " +
+                    texture.width + "x" + texture.height + " instead of " +
+                    expectedWidth + "x" + expectedHeight + ".");
+
+                int visibleTextPixels = 0;
+                int minX = Mathf.RoundToInt(texture.width * 0.2f);
+                int maxX = Mathf.RoundToInt(texture.width * 0.78f);
+                int minY = Mathf.RoundToInt(texture.height * 0.14f);
+                int maxY = Mathf.RoundToInt(texture.height * 0.56f);
+                for (int y = minY; y < maxY; y += 2)
+                {
+                    for (int x = minX; x < maxX; x += 2)
+                    {
+                        Color pixel = texture.GetPixel(x, y);
+                        if (pixel.r > 0.5f &&
+                            pixel.g > 0.42f &&
+                            pixel.b > 0.28f)
+                        {
+                            visibleTextPixels++;
+                        }
+                    }
+                }
+                Require(
+                    visibleTextPixels > 30,
+                    "Technique detail text is not visibly rendered inside " +
+                    "the scroll viewport.");
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(texture);
+            }
+        }
+
         private static bool ContainsPartyComposition(Texture2D texture)
         {
             int darkPixels = 0;
@@ -998,6 +1109,7 @@ namespace DiviniumShardana.Editor
             InitialSettle,
             Capture16By9,
             Validate16By9,
+            ValidateTechniqueDetails,
             CaptureUltrawide,
             ValidateUltrawide,
             CaptureLowResolution,
