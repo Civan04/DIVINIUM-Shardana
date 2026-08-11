@@ -202,6 +202,7 @@ namespace DiviniumShardana.Editor
                     case TestPhase.Capture16By9:
                         if (++frame >= 5)
                         {
+                            FocusStatisticsForCapture();
                             TestResponsiveLayout();
                             RequestScreenshot("GameMenu_Party_16x9.png");
                             frame = 0;
@@ -222,6 +223,7 @@ namespace DiviniumShardana.Editor
                     case TestPhase.CaptureUltrawide:
                         if (++frame >= 5)
                         {
+                            FocusStatisticsForCapture();
                             TestResponsiveLayout();
                             RequestScreenshot("GameMenu_Party_Ultrawide.png");
                             frame = 0;
@@ -245,6 +247,7 @@ namespace DiviniumShardana.Editor
                     case TestPhase.CaptureLowResolution:
                         if (++frame >= 5)
                         {
+                            FocusStatisticsForCapture();
                             TestResponsiveLayout();
                             RequestScreenshot("GameMenu_Party_LowResolution.png");
                             frame = 0;
@@ -302,7 +305,11 @@ namespace DiviniumShardana.Editor
                 "Party panel has no keyboard/controller focus.");
             Require(CountActiveSlots() == 4, "The four active party slots were not built.");
             Require(CountRosterMembers() == 5, "Available roster should contain five members.");
-            Require(CountStats() == 7, "Character details should show seven combat stats.");
+            Require(
+                CountStats() == 6 &&
+                !ContainsStatLabel("MAX HP") &&
+                !ContainsStatLabel("HP MAX"),
+                "Character details should show six non-HP combat stats.");
             Require(
                 view.partyActiveCountText.text == "4 / 4",
                 "Active party count is incorrect.");
@@ -314,6 +321,14 @@ namespace DiviniumShardana.Editor
                 view.partyRoleText.text == "Attacker" &&
                 view.partyDescriptionText.text.Contains("Cautious"),
                 "Party details still expose a tactical subtitle instead of character data.");
+            Require(
+                view.partyStatRadarGraphic.HasData &&
+                view.partyStatRadarGraphic.RingCount == 4 &&
+                view.partyStatRadarGraphic.GetNormalizedValue(0) >
+                    view.partyStatRadarGraphic.GetNormalizedValue(1) &&
+                view.partyStatRadarAxisLabels[0].text == "ATK" &&
+                view.partyStatRadarAxisLabels[5].text == "EVA",
+                "The Party radar chart does not represent Kaelo's combat profile.");
             GameMenuPartyTechniqueItem[] techniques = ActiveTechniques();
             Require(
                 techniques.Length == 4,
@@ -349,7 +364,10 @@ namespace DiviniumShardana.Editor
             Require(
                 view.partySlotsContent.GetComponent<HorizontalLayoutGroup>() != null &&
                 view.partyRosterContent.GetComponent<VerticalLayoutGroup>() != null &&
-                view.partyStatsContent.GetComponent<GridLayoutGroup>() != null &&
+                view.partyStatsContent.GetComponent<GridLayoutGroup>()
+                    ?.constraintCount == 3 &&
+                view.partyStatsContent.parent.GetComponent<
+                    HorizontalLayoutGroup>() != null &&
                 view.partyTechniquesContent.GetComponent<VerticalLayoutGroup>() != null,
                 "Party layout groups are incomplete.");
         }
@@ -387,6 +405,32 @@ namespace DiviniumShardana.Editor
             UiTextReadabilityAssertions.AssertVisibleTextFits(
                 view.partyPanel,
                 "Party panel");
+            UiTextReadabilityAssertions.AssertInside(
+                view.partyStatRadarGraphic.rectTransform,
+                view.partyStatRadarGraphic.transform.parent as RectTransform,
+                "Party stat radar");
+            RectTransform statisticsOverview =
+                view.partyStatsContent.parent as RectTransform;
+            RectTransform detailsViewport =
+                view.partyDetailsScrollRect.viewport;
+            bool overviewFitsViewport =
+                statisticsOverview.rect.height + 16f <=
+                detailsViewport.rect.height;
+            Require(
+                overviewFitsViewport
+                    ? IsVerticallyInside(
+                        statisticsOverview,
+                        detailsViewport)
+                    : view.partyDetailsScrollRect.vertical &&
+                        view.partyDetailsScrollRect.content.rect.height >
+                            detailsViewport.rect.height,
+                "Party statistics are neither visible nor scrollable at " +
+                Screen.width + "x" + Screen.height + ".");
+            Require(
+                view.partyStatRadarGraphic.rectTransform.rect.width >= 180f &&
+                view.partyStatRadarGraphic.rectTransform.rect.height >= 180f,
+                "Party stat radar became too small at " +
+                Screen.width + "x" + Screen.height + ".");
             GameMenuPartySlotItem[] slots =
                 view.partySlotsContent.GetComponentsInChildren<
                     GameMenuPartySlotItem>(false);
@@ -431,6 +475,7 @@ namespace DiviniumShardana.Editor
 
         private static void TestTalismanRules()
         {
+            float[] radarBeforeHealthTalisman = CaptureRadarValues();
             int saltIndex = FindDropdownOption(
                 view.partyTalismanDropdown,
                 "Cristallo delle Saline");
@@ -446,6 +491,9 @@ namespace DiviniumShardana.Editor
             Require(
                 view.partyHealthValueText.text == "40 / 132",
                 "Effective Talisman stats are not reflected in the Party UI.");
+            Require(
+                RadarMatches(radarBeforeHealthTalisman),
+                "A maximum-HP-only Talisman changed the non-HP radar chart.");
 
             FindRosterMember("jonah").Button.onClick.Invoke();
             Require(
@@ -527,6 +575,13 @@ namespace DiviniumShardana.Editor
                 view.partyRoleText.text == "Supporto" &&
                 view.partyDescriptionText.text.Contains("Brillante"),
                 "Generic role or personality description did not localize to Italian.");
+            Require(
+                view.partyStatRadarAxisLabels[0].text == "ATT" &&
+                view.partyStatRadarAxisLabels[1].text == "DIF" &&
+                view.partyStatRadarAxisLabels[3].text == "VEL" &&
+                view.partyStatRadarAxisLabels[4].text == "PRE" &&
+                view.partyStatRadarAxisLabels[5].text == "SCH",
+                "Radar chart axes did not localize to Italian.");
             GameMenuPartyTechniqueItem technique = FirstUnlockedTechnique();
             technique.Button.onClick.Invoke();
             Require(
@@ -624,6 +679,54 @@ namespace DiviniumShardana.Editor
                 GameMenuPartyStatItem>(false).Length;
         }
 
+        private static bool ContainsStatLabel(string label)
+        {
+            GameMenuPartyStatItem[] items =
+                view.partyStatsContent.GetComponentsInChildren<
+                    GameMenuPartyStatItem>(false);
+            for (int i = 0; i < items.Length; i++)
+            {
+                if (string.Equals(
+                    items[i].LabelText.text,
+                    label,
+                    StringComparison.OrdinalIgnoreCase))
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        private static float[] CaptureRadarValues()
+        {
+            var values = new float[PartyStatRadarGraphic.AxisCount];
+            for (int i = 0; i < values.Length; i++)
+            {
+                values[i] = view.partyStatRadarGraphic
+                    .GetNormalizedValue(i);
+            }
+            return values;
+        }
+
+        private static bool RadarMatches(float[] expected)
+        {
+            if (expected == null ||
+                expected.Length != PartyStatRadarGraphic.AxisCount)
+            {
+                return false;
+            }
+            for (int i = 0; i < expected.Length; i++)
+            {
+                if (!Mathf.Approximately(
+                    expected[i],
+                    view.partyStatRadarGraphic.GetNormalizedValue(i)))
+                {
+                    return false;
+                }
+            }
+            return true;
+        }
+
         private static void SetLocale(string code)
         {
             for (int i = 0; i < LocalizationSettings.AvailableLocales.Locales.Count; i++)
@@ -715,6 +818,42 @@ namespace DiviniumShardana.Editor
                 childCorners[0].y >= parentCorners[0].y - tolerance &&
                 childCorners[2].x <= parentCorners[2].x + tolerance &&
                 childCorners[2].y <= parentCorners[2].y + tolerance;
+        }
+
+        private static bool IsVerticallyInside(
+            RectTransform child,
+            RectTransform parent)
+        {
+            Bounds bounds = RectTransformUtility
+                .CalculateRelativeRectTransformBounds(parent, child);
+            const float tolerance = 4f;
+            return bounds.min.y >= parent.rect.yMin - tolerance &&
+                bounds.max.y <= parent.rect.yMax + tolerance;
+        }
+
+        private static void FocusStatisticsForCapture()
+        {
+            ScrollRect scrollRect = view.partyDetailsScrollRect;
+            RectTransform target = view.partyStatsContent.parent as RectTransform;
+            RectTransform viewport = scrollRect.viewport;
+            RectTransform content = scrollRect.content;
+            Canvas.ForceUpdateCanvases();
+            LayoutRebuilder.ForceRebuildLayoutImmediate(content);
+            Canvas.ForceUpdateCanvases();
+
+            Bounds targetBounds = RectTransformUtility
+                .CalculateRelativeRectTransformBounds(viewport, target);
+            Rect visibleRect = viewport.rect;
+            Vector2 position = content.anchoredPosition;
+            position.y += visibleRect.center.y - targetBounds.center.y;
+
+            float maximumOffset = Mathf.Max(
+                0f,
+                content.rect.height - viewport.rect.height);
+            position.y = Mathf.Clamp(position.y, 0f, maximumOffset);
+            scrollRect.StopMovement();
+            content.anchoredPosition = position;
+            Canvas.ForceUpdateCanvases();
         }
 
         private static void RequestScreenshot(string fileName)

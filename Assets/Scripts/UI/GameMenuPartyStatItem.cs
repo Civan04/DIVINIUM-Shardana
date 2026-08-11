@@ -10,6 +10,14 @@ namespace DiviniumShardana.UI
         [SerializeField] private Text valueText;
 
         public bool HasCoreReferences => labelText != null && valueText != null;
+        public Text LabelText => labelText;
+        public Text ValueText => valueText;
+
+        public void Configure(Text label, Text value)
+        {
+            labelText = label;
+            valueText = value;
+        }
 
         public void Apply(string label, int value)
         {

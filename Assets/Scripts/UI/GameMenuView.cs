@@ -177,6 +177,8 @@ namespace DiviniumShardana.UI
         public Text partyExperienceValueText;
         public Slider partyExperienceSlider;
         public Text partyStatsTitleText;
+        public PartyStatRadarGraphic partyStatRadarGraphic;
+        public Text[] partyStatRadarAxisLabels;
         public RectTransform partyStatsContent;
         public GameMenuPartyStatItem partyStatTemplate;
         public Text partyTechniquesTitleText;
@@ -330,6 +332,8 @@ namespace DiviniumShardana.UI
                 partyExperienceValueText != null &&
                 partyExperienceSlider != null &&
                 partyStatsTitleText != null &&
+                partyStatRadarGraphic != null &&
+                HasPartyRadarAxisLabels() &&
                 partyStatsContent != null &&
                 partyStatTemplate != null &&
                 partyStatTemplate.HasCoreReferences &&
@@ -362,6 +366,25 @@ namespace DiviniumShardana.UI
                 partyTechniquePropertiesLabelText != null &&
                 partyTechniquePropertiesValueText != null &&
                 partyTechniqueDetailsCloseButton != null;
+        }
+
+        private bool HasPartyRadarAxisLabels()
+        {
+            if (partyStatRadarAxisLabels == null ||
+                partyStatRadarAxisLabels.Length !=
+                    PartyStatRadarGraphic.AxisCount)
+            {
+                return false;
+            }
+
+            for (int i = 0; i < partyStatRadarAxisLabels.Length; i++)
+            {
+                if (partyStatRadarAxisLabels[i] == null)
+                {
+                    return false;
+                }
+            }
+            return true;
         }
     }
 }

@@ -14,8 +14,9 @@ namespace DiviniumShardana.Editor
         private const string ThemePath =
             "Assets/Art/UI/DiviniumUiTheme.asset";
         private const float TechniqueRowHeight = 58f;
+        private const float StatisticsOverviewHeight = 250f;
 
-        [MenuItem("DIVINIUM/Game Menu/Build Party Technique Interface")]
+        [MenuItem("DIVINIUM/Game Menu/Build Party Details Interface")]
         public static void Build()
         {
             DiviniumUiTheme theme =
@@ -31,13 +32,16 @@ namespace DiviniumShardana.Editor
             {
                 GameMenuView view =
                     root.GetComponentInChildren<GameMenuView>(true);
-                if (view == null || view.partyTechniquesTitleText == null ||
+                if (view == null || view.partyStatsTitleText == null ||
+                    view.partyStatsContent == null ||
+                    view.partyTechniquesTitleText == null ||
                     view.rootGroup == null)
                 {
                     throw new MissingReferenceException(
                         "GameMenuView Party references are incomplete.");
                 }
 
+                BuildStatsOverview(view, theme);
                 BuildTechniqueList(view, theme);
                 BuildDetailsDialog(view, theme);
                 EditorUtility.SetDirty(view);
@@ -51,7 +55,262 @@ namespace DiviniumShardana.Editor
             SetLocalizationEntries();
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
-            Debug.Log("Game Menu Party technique interface rebuilt.");
+            Debug.Log("Game Menu Party details interface rebuilt.");
+        }
+
+        private static void BuildStatsOverview(
+            GameMenuView view,
+            DiviniumUiTheme theme)
+        {
+            Transform section = view.partyStatsTitleText.transform.parent;
+            Transform existingOverview = section.Find(
+                "Party Statistics Overview");
+            int siblingIndex;
+            if (existingOverview != null)
+            {
+                siblingIndex = existingOverview.GetSiblingIndex();
+                Object.DestroyImmediate(existingOverview.gameObject);
+            }
+            else
+            {
+                siblingIndex = view.partyStatsContent.transform
+                    .GetSiblingIndex();
+                Object.DestroyImmediate(view.partyStatsContent.gameObject);
+            }
+
+            GameObject overviewObject = CreateUiObject(
+                "Party Statistics Overview",
+                section,
+                typeof(HorizontalLayoutGroup),
+                typeof(LayoutElement));
+            overviewObject.transform.SetSiblingIndex(siblingIndex);
+            HorizontalLayoutGroup overviewLayout =
+                overviewObject.GetComponent<HorizontalLayoutGroup>();
+            overviewLayout.padding = new RectOffset(4, 4, 2, 2);
+            overviewLayout.spacing = 16f;
+            overviewLayout.childAlignment = TextAnchor.MiddleCenter;
+            overviewLayout.childControlWidth = true;
+            overviewLayout.childControlHeight = true;
+            overviewLayout.childForceExpandWidth = false;
+            overviewLayout.childForceExpandHeight = true;
+            LayoutElement overviewElement =
+                overviewObject.GetComponent<LayoutElement>();
+            overviewElement.minHeight = StatisticsOverviewHeight;
+            overviewElement.preferredHeight = StatisticsOverviewHeight;
+            overviewElement.flexibleWidth = 1f;
+
+            GameObject chartPane = CreateUiObject(
+                "Radar Chart",
+                overviewObject.transform,
+                typeof(LayoutElement));
+            LayoutElement chartElement = chartPane.GetComponent<LayoutElement>();
+            chartElement.minWidth = 250f;
+            chartElement.preferredWidth = 290f;
+            chartElement.flexibleWidth = 0.75f;
+            chartElement.minHeight = StatisticsOverviewHeight - 4f;
+            chartElement.preferredHeight = StatisticsOverviewHeight - 4f;
+
+            PartyStatRadarGraphic radar = CreateRadarGraphic(
+                chartPane.transform,
+                theme);
+            Text[] labels = CreateRadarLabels(chartPane.transform, theme);
+
+            Image divider = CreateImage(
+                "Statistics Divider",
+                overviewObject.transform,
+                DiviniumUiPalette.WithAlpha(theme.Bronze, 0.48f),
+                false);
+            LayoutElement dividerElement =
+                divider.gameObject.AddComponent<LayoutElement>();
+            dividerElement.minWidth = 1f;
+            dividerElement.preferredWidth = 1f;
+            dividerElement.flexibleWidth = 0f;
+
+            GameObject valuesObject = CreateUiObject(
+                "Party Statistics Values",
+                overviewObject.transform,
+                typeof(GridLayoutGroup),
+                typeof(LayoutElement));
+            RectTransform values = valuesObject.GetComponent<RectTransform>();
+            GridLayoutGroup valuesLayout =
+                valuesObject.GetComponent<GridLayoutGroup>();
+            valuesLayout.padding = new RectOffset(4, 4, 4, 4);
+            valuesLayout.cellSize = new Vector2(142f, 60f);
+            valuesLayout.spacing = new Vector2(10f, 12f);
+            valuesLayout.childAlignment = TextAnchor.MiddleCenter;
+            valuesLayout.startCorner = GridLayoutGroup.Corner.UpperLeft;
+            valuesLayout.startAxis = GridLayoutGroup.Axis.Horizontal;
+            valuesLayout.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
+            valuesLayout.constraintCount = 3;
+            LayoutElement valuesElement =
+                valuesObject.GetComponent<LayoutElement>();
+            valuesElement.minWidth = 320f;
+            valuesElement.preferredWidth = 460f;
+            valuesElement.flexibleWidth = 1.25f;
+            valuesElement.minHeight = StatisticsOverviewHeight - 4f;
+            valuesElement.preferredHeight = StatisticsOverviewHeight - 4f;
+
+            GameMenuPartyStatItem template = CreateStatTemplate(values, theme);
+            template.gameObject.SetActive(false);
+
+            view.partyStatRadarGraphic = radar;
+            view.partyStatRadarAxisLabels = labels;
+            view.partyStatsContent = values;
+            view.partyStatTemplate = template;
+        }
+
+        private static PartyStatRadarGraphic CreateRadarGraphic(
+            Transform parent,
+            DiviniumUiTheme theme)
+        {
+            GameObject radarObject = CreateUiObject(
+                "Radar",
+                parent,
+                typeof(CanvasRenderer),
+                typeof(PartyStatRadarGraphic));
+            RectTransform rect = radarObject.GetComponent<RectTransform>();
+            rect.anchorMin = new Vector2(0.5f, 0.5f);
+            rect.anchorMax = new Vector2(0.5f, 0.5f);
+            rect.pivot = new Vector2(0.5f, 0.5f);
+            rect.anchoredPosition = Vector2.zero;
+            rect.sizeDelta = new Vector2(192f, 192f);
+            PartyStatRadarGraphic radar =
+                radarObject.GetComponent<PartyStatRadarGraphic>();
+            radar.raycastTarget = false;
+            radar.ConfigureAppearance(
+                DiviniumUiPalette.WithAlpha(theme.NaturalAccent, 0.34f),
+                DiviniumUiPalette.WithAlpha(theme.NaturalAccent, 0.56f),
+                DiviniumUiPalette.WithAlpha(theme.Bronze, 0.3f),
+                DiviniumUiPalette.WithAlpha(theme.MutedGold, 0.96f),
+                theme.PrimaryText);
+            return radar;
+        }
+
+        private static Text[] CreateRadarLabels(
+            Transform parent,
+            DiviniumUiTheme theme)
+        {
+            string[] names = { "ATK", "DEF", "TEC", "SPD", "ACC", "EVA" };
+            Vector2[] anchors =
+            {
+                new Vector2(0.5f, 1f),
+                new Vector2(1f, 0.72f),
+                new Vector2(1f, 0.28f),
+                new Vector2(0.5f, 0f),
+                new Vector2(0f, 0.28f),
+                new Vector2(0f, 0.72f)
+            };
+            Vector2[] pivots =
+            {
+                new Vector2(0.5f, 1f),
+                new Vector2(1f, 0.5f),
+                new Vector2(1f, 0.5f),
+                new Vector2(0.5f, 0f),
+                new Vector2(0f, 0.5f),
+                new Vector2(0f, 0.5f)
+            };
+            TextAnchor[] alignments =
+            {
+                TextAnchor.MiddleCenter,
+                TextAnchor.MiddleRight,
+                TextAnchor.MiddleRight,
+                TextAnchor.MiddleCenter,
+                TextAnchor.MiddleLeft,
+                TextAnchor.MiddleLeft
+            };
+            Vector2[] positions =
+            {
+                new Vector2(0f, -1f),
+                new Vector2(-4f, 0f),
+                new Vector2(-4f, 0f),
+                new Vector2(0f, 1f),
+                new Vector2(4f, 0f),
+                new Vector2(4f, 0f)
+            };
+
+            var labels = new Text[PartyStatRadarGraphic.AxisCount];
+            for (int i = 0; i < labels.Length; i++)
+            {
+                Text label = CreateText(
+                    "Radar Axis " + names[i],
+                    parent,
+                    theme.MenuFont,
+                    15,
+                    theme.MutedGold,
+                    alignments[i]);
+                RectTransform rect = label.rectTransform;
+                rect.anchorMin = anchors[i];
+                rect.anchorMax = anchors[i];
+                rect.pivot = pivots[i];
+                rect.anchoredPosition = positions[i];
+                rect.sizeDelta = new Vector2(72f, 28f);
+                label.text = names[i];
+                label.resizeTextForBestFit = true;
+                label.resizeTextMinSize = 12;
+                label.resizeTextMaxSize = 15;
+                labels[i] = label;
+            }
+            return labels;
+        }
+
+        private static GameMenuPartyStatItem CreateStatTemplate(
+            RectTransform parent,
+            DiviniumUiTheme theme)
+        {
+            GameObject itemObject = CreateUiObject(
+                "Party Stat Template",
+                parent,
+                typeof(CanvasRenderer),
+                typeof(Image),
+                typeof(HorizontalLayoutGroup),
+                typeof(GameMenuPartyStatItem));
+            Image background = itemObject.GetComponent<Image>();
+            background.color = DiviniumUiPalette.WithAlpha(theme.Slate, 0.78f);
+            background.raycastTarget = false;
+
+            HorizontalLayoutGroup layout =
+                itemObject.GetComponent<HorizontalLayoutGroup>();
+            layout.padding = new RectOffset(11, 11, 7, 7);
+            layout.spacing = 8f;
+            layout.childAlignment = TextAnchor.MiddleLeft;
+            layout.childControlWidth = true;
+            layout.childControlHeight = true;
+            layout.childForceExpandWidth = false;
+            layout.childForceExpandHeight = true;
+
+            Text label = CreateText(
+                "Label",
+                itemObject.transform,
+                theme.MenuFont,
+                16,
+                theme.MutedGold,
+                TextAnchor.MiddleLeft);
+            label.text = "ATK";
+            label.resizeTextForBestFit = true;
+            label.resizeTextMinSize = 12;
+            label.resizeTextMaxSize = 16;
+            LayoutElement labelElement =
+                label.gameObject.AddComponent<LayoutElement>();
+            labelElement.minWidth = 42f;
+            labelElement.flexibleWidth = 1f;
+
+            Text value = CreateText(
+                "Value",
+                itemObject.transform,
+                theme.BodyFont,
+                19,
+                theme.PrimaryText,
+                TextAnchor.MiddleRight);
+            value.text = "0";
+            LayoutElement valueElement =
+                value.gameObject.AddComponent<LayoutElement>();
+            valueElement.minWidth = 44f;
+            valueElement.preferredWidth = 50f;
+
+            GameMenuPartyStatItem item =
+                itemObject.GetComponent<GameMenuPartyStatItem>();
+            item.Configure(label, value);
+            return item;
         }
 
         public static void ApplyFromCommandLine()
@@ -703,6 +962,7 @@ namespace DiviniumShardana.Editor
 
             collection.RemoveEntry("party.role.tactical_attacker");
             collection.RemoveEntry("party.role.controller");
+            collection.RemoveEntry("party.stat.hp");
             SetEntry(english, italian, "party.role.attacker", "Attacker", "Attaccante");
             SetEntry(english, italian, "party.role.support", "Support", "Supporto");
             SetEntry(english, italian, "party.role.tank", "Tank", "Tank");

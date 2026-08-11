@@ -2056,7 +2056,9 @@ namespace DiviniumShardana.UI
             if (member == null || !member.isAvailable || definition == null)
             {
                 ClosePartyTechniqueDetails(false, false);
+                ClearPartyStatItems();
                 ClearPartyTechniqueItems();
+                activeView.partyStatRadarGraphic.ClearStats();
                 activeView.partyDetailsRoot.SetActive(false);
                 activeView.partyEmptyStateText.gameObject.SetActive(true);
                 SetText(activeView.partyFeedbackText, string.Empty);
@@ -2111,7 +2113,9 @@ namespace DiviniumShardana.UI
                     Mathf.Clamp01(member.experience / (float)requiredExperience));
             }
 
-            RebuildPartyStats(party.CalculateEffectiveStats(member));
+            RebuildPartyStats(
+                party.CalculateEffectiveStats(member),
+                member.level);
             RebuildPartyTechniques(definition, member);
             PopulatePartyTalismanOptions(member);
             RefreshPartyCompositionAction(member);
@@ -2183,16 +2187,41 @@ namespace DiviniumShardana.UI
             return " | " + prefix + summary;
         }
 
-        private void RebuildPartyStats(CombatStatBlock stats)
+        private void RebuildPartyStats(CombatStatBlock stats, int level)
         {
             ClearPartyStatItems();
-            AddPartyStat(Localize("party.stat.hp", "MAX HP", "HP MAX"), stats.maxHealth);
-            AddPartyStat(Localize("party.stat.attack", "ATK", "ATT"), stats.attack);
-            AddPartyStat(Localize("party.stat.defense", "DEF", "DIF"), stats.defense);
-            AddPartyStat(Localize("party.stat.technique", "TEC", "TEC"), stats.technique);
-            AddPartyStat(Localize("party.stat.speed", "SPD", "VEL"), stats.speed);
-            AddPartyStat(Localize("party.stat.accuracy", "ACC", "PRE"), stats.accuracy);
-            AddPartyStat(Localize("party.stat.evasion", "EVA", "SCH"), stats.evasion);
+            string attack = Localize("party.stat.attack", "ATK", "ATT");
+            string defense = Localize("party.stat.defense", "DEF", "DIF");
+            string technique = Localize("party.stat.technique", "TEC", "TEC");
+            string speed = Localize("party.stat.speed", "SPD", "VEL");
+            string accuracy = Localize("party.stat.accuracy", "ACC", "PRE");
+            string evasion = Localize("party.stat.evasion", "EVA", "SCH");
+
+            SetPartyRadarAxisLabel(0, attack);
+            SetPartyRadarAxisLabel(1, defense);
+            SetPartyRadarAxisLabel(2, technique);
+            SetPartyRadarAxisLabel(3, speed);
+            SetPartyRadarAxisLabel(4, accuracy);
+            SetPartyRadarAxisLabel(5, evasion);
+            activeView.partyStatRadarGraphic.SetStats(stats, level);
+
+            AddPartyStat(attack, stats.attack);
+            AddPartyStat(defense, stats.defense);
+            AddPartyStat(technique, stats.technique);
+            AddPartyStat(speed, stats.speed);
+            AddPartyStat(accuracy, stats.accuracy);
+            AddPartyStat(evasion, stats.evasion);
+        }
+
+        private void SetPartyRadarAxisLabel(int index, string value)
+        {
+            if (activeView.partyStatRadarAxisLabels == null ||
+                index < 0 ||
+                index >= activeView.partyStatRadarAxisLabels.Length)
+            {
+                return;
+            }
+            SetText(activeView.partyStatRadarAxisLabels[index], value);
         }
 
         private void AddPartyStat(string label, int value)
