@@ -96,7 +96,7 @@ namespace DiviniumShardana.Combat
                 audioSource.volume = volume;
                 return;
             }
-            if (immediate || !Application.isPlaying || fadeOutDuration <= 0f)
+            if (immediate || !Application.isPlaying || !isActiveAndEnabled || fadeOutDuration <= 0f)
             {
                 StopImmediate();
                 return;

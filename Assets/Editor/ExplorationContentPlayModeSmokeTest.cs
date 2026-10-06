@@ -1,6 +1,7 @@
 using System;
 using System.Reflection;
 using DiviniumShardana.Combat;
+using DiviniumShardana.Gameplay;
 using DiviniumShardana.Inventory;
 using DiviniumShardana.SaveSystem;
 using DiviniumShardana.World;
@@ -236,6 +237,10 @@ namespace DiviniumShardana.Editor
 
         private static void ValidatePickup()
         {
+            PlayerMotor player = UnityEngine.Object.FindFirstObjectByType<PlayerMotor>();
+            PlayerSpritePresenter presenter = player.GetComponentInChildren<PlayerSpritePresenter>();
+            Require(presenter != null, "Player sprite presenter is missing.");
+            presenter.ClearPose();
             SetLocale("en");
             Require(
                 pickup.CanInteract(null) &&
@@ -254,7 +259,9 @@ namespace DiviniumShardana.Editor
             int itemBefore =
                 inventory.GetQuantity(pickup.ItemId);
             int bronzeBefore = inventory.Bronze;
-            string collectedMessage = pickup.Interact(null);
+            string collectedMessage = pickup.Interact(player.gameObject);
+            Require(presenter.ActivePose == PlayerSpritePose.Pickup,
+                "Successful pickup did not activate the pickup pose.");
             Require(
                 pickup.IsCollected &&
                 inventory.GetQuantity(pickup.ItemId) ==
@@ -270,7 +277,10 @@ namespace DiviniumShardana.Editor
             int quantityAfter =
                 inventory.GetQuantity(pickup.ItemId);
             int bronzeAfter = inventory.Bronze;
-            pickup.Interact(null);
+            presenter.ClearPose();
+            pickup.Interact(player.gameObject);
+            Require(presenter.ActivePose == PlayerSpritePose.None,
+                "An already collected pickup activated a collection pose.");
             Require(
                 inventory.GetQuantity(pickup.ItemId) == quantityAfter &&
                 inventory.Bronze == bronzeAfter,
@@ -286,7 +296,9 @@ namespace DiviniumShardana.Editor
                 pickup.ItemId,
                 definition.MaximumQuantity);
             int fullBronze = inventory.Bronze;
-            string fullMessage = pickup.Interact(null);
+            string fullMessage = pickup.Interact(player.gameObject);
+            Require(presenter.ActivePose == PlayerSpritePose.None,
+                "A full inventory activated a collection pose.");
             Require(
                 !pickup.IsCollected &&
                 inventory.GetQuantity(pickup.ItemId) ==

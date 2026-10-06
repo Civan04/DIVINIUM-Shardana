@@ -7,6 +7,7 @@ namespace DiviniumShardana.Investigation
 {
     [DefaultExecutionOrder(-25)]
     [DisallowMultipleComponent]
+    [GameSaveRestoreOrder(GameSaveRestorePhase.Data, 100)]
     public sealed class InvestigationStateSaveComponent :
         MonoBehaviour,
         IGameSaveParticipant
@@ -188,7 +189,7 @@ namespace DiviniumShardana.Investigation
                 }
             }
             NormalizeState();
-            Changed?.Invoke();
+            GameSaveSession.PublishAfterRestore(() => Changed?.Invoke());
         }
 
         private void NormalizeState()

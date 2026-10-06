@@ -134,6 +134,18 @@ MonoBehaviour:
     m_Localized: Even here, someone tried to erase a name instead of answering it.
     m_Metadata:
       m_Items: []
+  - m_Id: 23561528842620928
+    m_Localized: The action could not be saved. Try again.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23561528842620929
+    m_Localized: The attempt could not be saved. Interact with the patrol to retry.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24257562900140032
+    m_Localized: Rest could not be saved. HP and conditions are unchanged; try again.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -32,6 +32,8 @@ namespace DiviniumShardana.Story
         private GameSaveSession saveSession;
         private Coroutine transitionRoutine;
         private Action completionCallback;
+        private Func<bool> completionGuard;
+        private bool completionPending;
         private string chapterTitle = string.Empty;
         private int slideIndex;
         private int lastActionFrame = -1;
@@ -51,6 +53,12 @@ namespace DiviniumShardana.Story
         public NarrativeSlideshowView View => sceneView;
         public bool IsTransitioning => changingSlide;
         public bool IsAutoAdvanceEnabled => autoAdvanceEnabled;
+
+        public static void CancelForSceneLoad()
+        {
+            // The persistent view must not retain a completion callback into an unloaded story owner.
+            if (instance != null && instance.activeSlideshow != null) instance.Close(false);
+        }
 
         [RuntimeInitializeOnLoadMethod(
             RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -84,6 +92,14 @@ namespace DiviniumShardana.Story
                     slideshow,
                     configuredChapterTitle,
                     onCompleted);
+        }
+
+        internal static bool PlayUntilCommitted(NarrativeSlideshowDefinition slideshow,
+            string configuredChapterTitle, Func<bool> tryComplete)
+        {
+            if (!Play(slideshow, configuredChapterTitle, null)) return false;
+            instance.completionGuard = tryComplete;
+            return true;
         }
 
         private static NarrativeSlideshowController EnsureInstance()
@@ -247,6 +263,13 @@ namespace DiviniumShardana.Story
                 return;
             }
 
+            if (completionPending)
+            {
+                lastActionFrame = Time.frameCount;
+                Finish();
+                return;
+            }
+
             NarrativeSlide slide = CurrentSlide;
             if (slide != null &&
                 Time.unscaledTime - slideStartedAt <
@@ -291,9 +314,16 @@ namespace DiviniumShardana.Story
             {
                 return false;
             }
+            if (slideshow.WorldOverlay && sceneView.overlayLogo == null)
+            {
+                Debug.LogError("World overlay requires a configured logo image.", this);
+                return false;
+            }
 
             activeSlideshow = slideshow;
             completionCallback = onCompleted;
+            completionGuard = null;
+            completionPending = false;
             chapterTitle = configuredChapterTitle ?? string.Empty;
             autoAdvanceEnabled =
                 GameSettingsStore.AutoAdvanceNarrativeSequences;
@@ -310,6 +340,7 @@ namespace DiviniumShardana.Story
             CursorStateCoordinator.RequestVisible(this);
 
             sceneView.SetVisibleImmediate(true);
+            sceneView.SetWorldOverlay(slideshow.WorldOverlay);
             sceneView.rootGroup.alpha = 0f;
             sceneView.slideGroup.alpha = 1f;
             sceneView.skipButton.gameObject.SetActive(
@@ -324,6 +355,27 @@ namespace DiviniumShardana.Story
 
         private void Finish()
         {
+            // Release only this presentation's blocker while its synchronous completion commits.
+            saveSession?.ResumeSaving(this);
+            bool accepted = true;
+            try { accepted = completionGuard?.Invoke() ?? true; }
+            catch (Exception exception)
+            {
+                Debug.LogWarning("Narrative completion failed: " + exception.Message, this);
+                accepted = false;
+            }
+            if (!accepted)
+            {
+                saveSession?.SuspendSaving(this);
+                completionPending = true;
+                autoAdvanceEnabled = false;
+                RenderCompletionFailure();
+                UIAudioService.Play(UISound.Error);
+                Select(sceneView.continueButton.gameObject);
+                return;
+            }
+            completionPending = false;
+            saveSession?.SuspendSaving(this);
             StartTransition(FinishRoutine());
         }
 
@@ -411,11 +463,14 @@ namespace DiviniumShardana.Story
                 : null;
             activeSlideshow = null;
             completionCallback = null;
+            completionGuard = null;
+            completionPending = false;
             chapterTitle = string.Empty;
             autoAdvanceEnabled = false;
             changingSlide = false;
             RefreshButtonInteractivity();
             sceneView?.SetVisibleImmediate(false);
+            sceneView?.SetWorldOverlay(false);
             GameplayTimeCoordinator.Resume(this);
             CursorStateCoordinator.Release(this);
             saveSession?.ResumeSaving(this);
@@ -448,6 +503,15 @@ namespace DiviniumShardana.Story
             sceneView.progressText.text =
                 (slideIndex + 1) + " / " +
                 activeSlideshow.Slides.Count;
+            if (activeSlideshow.WorldOverlay)
+            {
+                sceneView.SetWorldOverlay(true, slide.Image);
+                sceneView.backgroundImage.enabled = false;
+                sceneView.chapterText.text = string.Empty;
+                sceneView.titleText.text = string.Empty;
+                sceneView.bodyText.text = string.Empty;
+                sceneView.progressText.text = string.Empty;
+            }
             sceneView.continueLabel.text =
                 slideIndex + 1 >= activeSlideshow.Slides.Count
                     ? StoryLocalization.Get(
@@ -478,7 +542,18 @@ namespace DiviniumShardana.Story
                 "slideshow.skip",
                 "Skip",
                 "Salta");
-            RenderCurrentSlide(false);
+            if (completionPending) RenderCompletionFailure();
+            else RenderCurrentSlide(false);
+        }
+
+        private void RenderCompletionFailure()
+        {
+            if (activeSlideshow?.WorldOverlay == true)
+                sceneView.SetWorldOverlay(true, CurrentSlide?.Image, true);
+            sceneView.bodyText.text = StoryLocalization.Get("slideshow.save_failed",
+                "The story could not be saved. Retry to continue.",
+                "Impossibile salvare la storia. Riprova per continuare.");
+            sceneView.continueLabel.text = StoryLocalization.Get("slideshow.retry", "Retry", "Riprova");
         }
 
         private void HandleLocaleChanged(Locale locale)

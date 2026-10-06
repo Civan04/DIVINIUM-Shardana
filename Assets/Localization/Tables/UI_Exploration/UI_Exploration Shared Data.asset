@@ -131,6 +131,18 @@ MonoBehaviour:
     m_Key: party_comment.prototype_jonah.memory_stone
     m_Metadata:
       m_Items: []
+  - m_Id: 23561528842620928
+    m_Key: environment.retry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23561528842620929
+    m_Key: encounter.checkpoint_failed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24257562900140032
+    m_Key: rest_site.save_failed
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

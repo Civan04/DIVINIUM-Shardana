@@ -24,7 +24,9 @@ namespace DiviniumShardana.Story
         PartyMemberActive,
         PuzzleSolved,
         ClueDiscovered,
-        InvestigationCompleted
+        InvestigationCompleted,
+        PickupCollected,
+        EnvironmentalInteractionCompleted
     }
 
     public enum StoryConditionMatchMode
@@ -235,6 +237,11 @@ namespace DiviniumShardana.Story
                 StoryConditionKind.InvestigationCompleted =>
                     context.Investigations?.IsCaseCompleted(
                         condition.Key) == true,
+                StoryConditionKind.PickupCollected =>
+                    context.Exploration?.IsPickupCollected(
+                        condition.Key) == true,
+                StoryConditionKind.EnvironmentalInteractionCompleted =>
+                    context.Exploration?.IsInteractionCompleted(condition.Key) == true,
                 _ => false
             };
             return condition.Negate ? !value : value;

@@ -1,5 +1,4 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using DiviniumShardana.Gameplay;
 using DiviniumShardana.Mapping;
@@ -10,6 +9,7 @@ namespace DiviniumShardana.Story
 {
     [DefaultExecutionOrder(-80)]
     [DisallowMultipleComponent]
+    [GameSaveRestoreOrder(GameSaveRestorePhase.Data, 110)]
     public sealed class SceneArrivalCoordinator :
         MonoBehaviour,
         IGameSaveParticipant
@@ -28,19 +28,48 @@ namespace DiviniumShardana.Story
         public string RestoredPendingArrivalId =>
             restoredPendingArrivalId;
 
-        private IEnumerator Start()
+        private void Start()
         {
-            yield return null;
-            string pending =
-                StorySceneTransitionService.ConsumePendingArrival();
-            if (string.IsNullOrEmpty(pending))
+            ResolveSceneReferences();
+            if (saveSession == null) ApplyPendingArrival(false, out _);
+        }
+
+        public bool SaveAfterArrival => saveAfterArrival;
+
+        public static string GetPendingArrival(GameSaveData saveData) =>
+            NormalizeId(saveData?.customData?.Find(entry =>
+                entry != null && entry.key == PendingArrivalSaveKey)?.value);
+
+        public bool ValidateArrival(string arrivalId, out string error)
+        {
+            error = null;
+            if (string.IsNullOrEmpty(arrivalId)) return true;
+            int matches = 0;
+            foreach (SceneArrivalPoint point in FindObjectsByType<SceneArrivalPoint>(
+                FindObjectsInactive.Include, FindObjectsSortMode.None))
             {
-                pending = restoredPendingArrivalId;
+                if (point.gameObject.scene == gameObject.scene &&
+                    string.Equals(point.ArrivalId, NormalizeId(arrivalId), StringComparison.OrdinalIgnoreCase))
+                    matches++;
             }
-            if (!string.IsNullOrEmpty(pending))
+            if (matches != 1 || ResolvePlayer() == null)
             {
-                TryApplyArrival(pending);
+                error = "Invalid or ambiguous scene arrival: " + arrivalId;
+                return false;
             }
+            return true;
+        }
+
+        public bool ApplyPendingArrival(bool persist, out bool applied)
+        {
+            applied = false;
+            string pending = !string.IsNullOrEmpty(restoredPendingArrivalId)
+                ? restoredPendingArrivalId : StorySceneTransitionService.PendingArrivalId;
+            if (string.IsNullOrEmpty(pending)) return true;
+            if (!ValidateArrival(pending, out _) || !TryApplyArrival(pending, persist)) return false;
+            StorySceneTransitionService.ConsumePendingArrival();
+            applied = true;
+            return true;
         }
 
         public void Configure(
@@ -98,17 +127,12 @@ namespace DiviniumShardana.Story
                     break;
                 }
             }
-            saveData.customData.RemoveAll(
-                entry => entry != null &&
-                    string.Equals(
-                        entry.key,
-                        PendingArrivalSaveKey,
-                        StringComparison.Ordinal));
         }
 
-        public bool TryApplyArrival(string arrivalId)
+        public bool TryApplyArrival(string arrivalId, bool persist = true)
         {
             string normalizedArrivalId = NormalizeId(arrivalId);
+            if (!ValidateArrival(normalizedArrivalId, out _)) return false;
             SceneArrivalPoint arrival = FindArrivalPoint(
                 normalizedArrivalId);
             Transform resolvedPlayer = ResolvePlayer();
@@ -149,7 +173,7 @@ namespace DiviniumShardana.Story
             mapSystem?.RevealAt(arrival.ArrivalPosition);
             mapSystem?.FocusFullMapOn(arrival.ArrivalPosition);
             restoredPendingArrivalId = string.Empty;
-            if (saveAfterArrival)
+            if (saveAfterArrival && persist)
             {
                 saveSession?.SaveNow();
             }
@@ -182,7 +206,7 @@ namespace DiviniumShardana.Story
             }
         }
 
-        private static SceneArrivalPoint FindArrivalPoint(
+        private SceneArrivalPoint FindArrivalPoint(
             string arrivalId)
         {
             SceneArrivalPoint[] arrivals =
@@ -191,7 +215,7 @@ namespace DiviniumShardana.Story
                     FindObjectsSortMode.None);
             for (int i = 0; i < arrivals.Length; i++)
             {
-                if (string.Equals(
+                if (arrivals[i].gameObject.scene == gameObject.scene && string.Equals(
                         arrivals[i].ArrivalId,
                         arrivalId,
                         StringComparison.OrdinalIgnoreCase))

@@ -26,15 +26,85 @@ MonoBehaviour:
       pressione.
   fieldConditionName:
     tableName: GameData
-    entryKey: encounter.gf01_veins_patrol.field
-    englishFallback: Deep Pressure
-    italianFallback: Pressione profonda
+    entryKey:
+    englishFallback:
+    italianFallback:
   enemies:
-  - enemy: {fileID: 11400000, guid: ca8dc3b0b0324db3e8a618b16a208371, type: 2}
+  - enemy: {fileID: 11400000, guid: 2ce3f5f7ad43533dba27861e1e207c65, type: 2}
     count: 1
-  - enemy: {fileID: 11400000, guid: 571d7f19cf184ae488752ab155634af8, type: 2}
+  - enemy: {fileID: 11400000, guid: 05a7b5a462dc7b918b45cf350ad1be66, type: 2}
     count: 1
   escapeAllowed: 1
-  escapeChance: 0.7
-  itemRewards: []
+  escapeChance: 0.75
+  itemRewards:
+  - itemId: linen_bandage
+    quantity: 1
   deterministicSeed: 1102
+  musicMode: 0
+  battleMusicOverride: {fileID: 0}
+  openingInstruction:
+    tableName: UI_Combat
+    entryKey: TXT_ND_C1_008_UI_05
+    englishFallback: "Scegli un'azione per ogni alleato in grado di agire, poi conferma
+      il gruppo. L'ordine di esecuzione dipende da Velocit\xE0 e comando, non dall'ordine
+      in cui li selezioni."
+    italianFallback: "Scegli un'azione per ogni alleato in grado di agire, poi conferma
+      il gruppo. L'ordine di esecuzione dipende da Velocit\xE0 e comando, non dall'ordine
+      in cui li selezioni."
+  requiredPartyIds:
+  - kaelo
+  - jonah
+  requiredPartyWarning:
+    tableName: GameData
+    entryKey: encounter.gf01_veins_patrol.formation
+    englishFallback: Schiera Kaelo e Jonah nel party attivo per affrontare questo
+      incontro.
+    italianFallback: Schiera Kaelo e Jonah nel party attivo per affrontare questo
+      incontro.
+  tutorialHints:
+    supportTechniqueId: jonah.fallen_kings_counsel
+    defendingEnemyId: pressure_regulator_c1_patrol
+    targetSelection:
+      tableName: UI_Combat
+      entryKey: TXT_ND_C1_008_UI_06
+      englishFallback: "Controlla chi ricever\xE0 l'effetto prima di confermare.
+        Gli attacchi e i comandi di supporto non hanno gli stessi bersagli."
+      italianFallback: "Controlla chi ricever\xE0 l'effetto prima di confermare.
+        Gli attacchi e i comandi di supporto non hanno gli stessi bersagli."
+    supportSuggestion:
+      tableName: UI_Combat
+      entryKey: TXT_ND_C1_008_UI_07
+      englishFallback: "Con Consiglio del Re Caduto, Jonah pu\xF2 sostenere Kaelo
+        invece di attaccare. Costa 25 Energia e non \xE8 una cura. Puoi anche scegliere
+        un'altra azione."
+      italianFallback: "Con Consiglio del Re Caduto, Jonah pu\xF2 sostenere Kaelo
+        invece di attaccare. Costa 25 Energia e non \xE8 una cura. Puoi anche scegliere
+        un'altra azione."
+    supportDescription:
+      tableName: UI_Combat
+      entryKey: TXT_ND_C1_008_UI_08
+      englishFallback: ATK e VEL dell'alleato +20% per 2 round; prossima tecnica
+        -10 Energia. Non puoi scegliere Jonah come bersaglio.
+      italianFallback: ATK e VEL dell'alleato +20% per 2 round; prossima tecnica
+        -10 Energia. Non puoi scegliere Jonah come bersaglio.
+    timelinePreview:
+      tableName: UI_Combat
+      entryKey: TXT_ND_C1_008_UI_09
+      englishFallback: 'Controlla la previsione delle azioni: scegliere Consiglio
+        non garantisce che Jonah agisca prima di Kaelo.'
+      italianFallback: 'Controlla la previsione delle azioni: scegliere Consiglio
+        non garantisce che Jonah agisca prima di Kaelo.'
+    defensePlanned:
+      tableName: UI_Combat
+      entryKey: TXT_ND_C1_008_UI_10
+      englishFallback: "Il Regolatore ha scelto Valvola Chiusa. La protezione entrer\xE0
+        in effetto quando eseguir\xE0 il comando."
+      italianFallback: "Il Regolatore ha scelto Valvola Chiusa. La protezione entrer\xE0
+        in effetto quando eseguir\xE0 il comando."
+    defenseActive:
+      tableName: UI_Combat
+      entryKey: TXT_ND_C1_008_UI_11
+      englishFallback: "Il Regolatore \xE8 in difesa: i danni che riceve sono ridotti
+        fino alla sua prossima azione."
+      italianFallback: "Il Regolatore \xE8 in difesa: i danni che riceve sono ridotti
+        fino alla sua prossima azione."

@@ -1,0 +1,112 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b05d3be27bd564cceedefc3878fcb82d, type: 3}
+  m_Name: KaeloExplorationAnimations
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Gameplay.PlayerSpriteAnimationProfile
+  front:
+    idle: {fileID: 21300000, guid: c2e586e8f30f7ec57ea86d9f781bca6c, type: 3}
+    walk:
+    - {fileID: 21300000, guid: d56ac89fb84cda3bb01cbbacfb86727a, type: 3}
+    - {fileID: 21300000, guid: 4f7161751d5ff5e54bfb9495b140a706, type: 3}
+    - {fileID: 21300000, guid: b8a03b891b9f4daeae8b3151f9bb7832, type: 3}
+    - {fileID: 21300000, guid: 4f7161751d5ff5e54bfb9495b140a706, type: 3}
+    run: []
+    inspect: {fileID: 21300000, guid: 3eee8ca780c3d0f9498dba0ba24eb095, type: 3}
+    pickup: {fileID: 21300000, guid: d04faee0f8e6970989a93308a074df0f, type: 3}
+    hurt: {fileID: 21300000, guid: 4b16b6241bd37edcfa36fc1ad4194e70, type: 3}
+    kneel: {fileID: 21300000, guid: 99c4f1270b52528b3b3e44c5f7ae8357, type: 3}
+  back:
+    idle: {fileID: 21300000, guid: 7ae81a475e516f67c5e7eb77778e09eb, type: 3}
+    walk:
+    - {fileID: 21300000, guid: 316ce23e4ccb323a9e1adb446eedb714, type: 3}
+    - {fileID: 21300000, guid: 1ba6185de12eb8f7d7b8542d9084f752, type: 3}
+    - {fileID: 21300000, guid: 302316e73acdf6c9d7743762f27ab1ee, type: 3}
+    - {fileID: 21300000, guid: 1ba6185de12eb8f7d7b8542d9084f752, type: 3}
+    run: []
+    inspect: {fileID: 21300000, guid: e16a9846bfb3292958a371c79dbab3a7, type: 3}
+    pickup: {fileID: 21300000, guid: 48f8ee9a02188b2f5b0214ee02fee94f, type: 3}
+    hurt: {fileID: 21300000, guid: 4c63b9e131a856aebac5f60321dc2231, type: 3}
+    kneel: {fileID: 21300000, guid: 5cb1bcdf969a25c6ba6807718adf9a5a, type: 3}
+  right:
+    idle: {fileID: 21300000, guid: 780b398ee7cf79afcc97fdfd8ad6f6d7, type: 3}
+    walk:
+    - {fileID: 21300000, guid: c8d81bf8d8d17d484006d0ea3738499b, type: 3}
+    - {fileID: 21300000, guid: b7cff079b05a321e4caa24b3f10f0180, type: 3}
+    - {fileID: 21300000, guid: 1efb1c8d2fd4b3fae11e416db7fc6af3, type: 3}
+    - {fileID: 21300000, guid: b7cff079b05a321e4caa24b3f10f0180, type: 3}
+    run: []
+    inspect: {fileID: 21300000, guid: 3fac6cc3f458a01b3866db4c84323507, type: 3}
+    pickup: {fileID: 21300000, guid: 92794d0c9cedbf044ac9dbcf7ab43ea6, type: 3}
+    hurt: {fileID: 21300000, guid: 8368bffaf1fab7251ab0b14b0fbe2d13, type: 3}
+    kneel: {fileID: 21300000, guid: 3e490a13dff7f01b39cc7ead31fcd274, type: 3}
+  left:
+    idle: {fileID: 21300000, guid: 897e0dda82b0d5bedd56ad7bc85f1148, type: 3}
+    walk:
+    - {fileID: 21300000, guid: fe40c9d1a7f21180077ab456c2a3b62f, type: 3}
+    - {fileID: 21300000, guid: 441779e816535ec0386e5c370dc0ac6b, type: 3}
+    - {fileID: 21300000, guid: 48738ccd135821ad6f177e6c3f5677a6, type: 3}
+    - {fileID: 21300000, guid: 441779e816535ec0386e5c370dc0ac6b, type: 3}
+    run: []
+    inspect: {fileID: 21300000, guid: 6db4ba35bbfe5e050b631e5967223223, type: 3}
+    pickup: {fileID: 21300000, guid: 89cc1d92309f65f149437f8f543231bf, type: 3}
+    hurt: {fileID: 21300000, guid: 4a4f8c4dc39cb3214954bf8548954bd5, type: 3}
+    kneel: {fileID: 21300000, guid: befc910006739f9faa7bb2a6af345808, type: 3}
+  frontRight:
+    idle: {fileID: 21300000, guid: d23bb7d840d9021c8b2b4f324276e4ed, type: 3}
+    walk:
+    - {fileID: 21300000, guid: 1828cd08f2ed31968cbdfc88d9ae2a4e, type: 3}
+    - {fileID: 21300000, guid: 5c6cc106cf369ccb0f7b6015b22b022e, type: 3}
+    - {fileID: 21300000, guid: 79029697237e54fcd97967c08b87e09e, type: 3}
+    - {fileID: 21300000, guid: 5c6cc106cf369ccb0f7b6015b22b022e, type: 3}
+    run: []
+    inspect: {fileID: 0}
+    pickup: {fileID: 0}
+    hurt: {fileID: 0}
+    kneel: {fileID: 0}
+  frontLeft:
+    idle: {fileID: 21300000, guid: b154cfe8d7121fb498f321dc88618c06, type: 3}
+    walk:
+    - {fileID: 21300000, guid: 7b3e809aa758a198eebd6ec5be134442, type: 3}
+    - {fileID: 21300000, guid: c5e3ef0d75c41c43b15850682f0f35a7, type: 3}
+    - {fileID: 21300000, guid: 3898518a0e440f187605b683b12d12d4, type: 3}
+    - {fileID: 21300000, guid: c5e3ef0d75c41c43b15850682f0f35a7, type: 3}
+    run: []
+    inspect: {fileID: 0}
+    pickup: {fileID: 0}
+    hurt: {fileID: 0}
+    kneel: {fileID: 0}
+  backRight:
+    idle: {fileID: 21300000, guid: 54c6da6e75192b14184e24dd973dd768, type: 3}
+    walk:
+    - {fileID: 21300000, guid: 6b6ec4416658eace49dd100a822eb450, type: 3}
+    - {fileID: 21300000, guid: 00c83d87d71c03f1fb144085af2619d5, type: 3}
+    - {fileID: 21300000, guid: 65e7a9f605f958d8709f9dd7efc34f3c, type: 3}
+    - {fileID: 21300000, guid: 00c83d87d71c03f1fb144085af2619d5, type: 3}
+    run: []
+    inspect: {fileID: 0}
+    pickup: {fileID: 0}
+    hurt: {fileID: 0}
+    kneel: {fileID: 0}
+  backLeft:
+    idle: {fileID: 21300000, guid: 7b84f3b0ea852ded999ce7414f630fc7, type: 3}
+    walk:
+    - {fileID: 21300000, guid: fcd6e998a2b08bcdd0811675b72865cb, type: 3}
+    - {fileID: 21300000, guid: 04b53295df6c9befa71dfff0c61dda4a, type: 3}
+    - {fileID: 21300000, guid: 009758d9b34e87ee6d91d9d9f5eedcc9, type: 3}
+    - {fileID: 21300000, guid: 04b53295df6c9befa71dfff0c61dda4a, type: 3}
+    run: []
+    inspect: {fileID: 0}
+    pickup: {fileID: 0}
+    hurt: {fileID: 0}
+    kneel: {fileID: 0}
+  walkCycleDuration: 0.72
+  runCycleDuration: 0.43

@@ -18,15 +18,26 @@ MonoBehaviour:
   - image: {fileID: 21300000, guid: 2aa655a2837f1e56bac99dcb7b244682, type: 3}
     title:
       tableName: UI_Story
-      entryKey: gf01.cells_departure.title
-      englishFallback: Footsteps Beyond the Door
-      italianFallback: Passi oltre la porta
+      entryKey:
+      englishFallback: Guard
+      italianFallback: Guardia
     body:
       tableName: UI_Story
-      entryKey: gf01.cells_departure.title.body
-      englishFallback: The lock yields only when the guards arrive. Kaelo is taken
-        from the cells toward the Arena.
-      italianFallback: La serratura cede solo quando arrivano le guardie. Kaelo viene
-        condotto dalle celle verso l'Arena.
+      entryKey: TXT_ND_C1_004_01
+      englishFallback: It's your turn.
+      italianFallback: "\u00C8 il tuo turno."
+    minimumDuration: 0.15
+    autoAdvanceDelay: 0
+  - image: {fileID: 21300000, guid: 2aa655a2837f1e56bac99dcb7b244682, type: 3}
+    title:
+      tableName: UI_Story
+      entryKey:
+      englishFallback: Guard
+      italianFallback: Guardia
+    body:
+      tableName: UI_Story
+      entryKey: TXT_ND_C1_004_02
+      englishFallback: Mind the step.
+      italianFallback: Attento al gradino.
     minimumDuration: 0.15
     autoAdvanceDelay: 0

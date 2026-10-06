@@ -14,6 +14,7 @@ namespace DiviniumShardana.Dialogue
     }
 
     [DisallowMultipleComponent]
+    [GameSaveRestoreOrder(GameSaveRestorePhase.Data, 60)]
     public sealed class DialogueSaveComponent : MonoBehaviour, IGameSaveParticipant
     {
         private const string CompletedPrefix = "dialogue.completed.";

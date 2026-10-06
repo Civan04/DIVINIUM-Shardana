@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e8c89de5bc410d77b496fd039e7ff00, type: 3}
+  m_Name: FirstBattitoBandages
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Dialogue.DialogueAsset
+  conversationId: gf01_intro_bandages_inspection
+  presentationMode: 0
+  protagonistProfile: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
+  visualNovelBackground: {fileID: 0}
+  startNodeId: TXT_ND_C1_008_01
+  nodes:
+  - nodeId: TXT_ND_C1_008_01
+    type: 0
+    speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: TXT_ND_C1_008_01
+      englishFallback: Qui ci sono delle fasce.
+      italianFallback: Qui ci sono delle fasce.
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    autoAdvanceDelay: 2
+    nextNodeId: TXT_ND_C1_008_02
+    choices: []
+    events: []
+  - nodeId: TXT_ND_C1_008_02
+    type: 0
+    speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: TXT_ND_C1_008_02
+      englishFallback: Prendiamole.
+      italianFallback: Prendiamole.
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    autoAdvanceDelay: 2
+    nextNodeId: end
+    choices: []
+    events: []
+  - nodeId: end
+    type: 3
+    speaker: {fileID: 0}
+    text:
+      tableName: Dialogue
+      entryKey: 
+      englishFallback: 
+      italianFallback: 
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    autoAdvanceDelay: 2
+    nextNodeId: 
+    choices: []
+    events: []
+  completionMessages:
+  - tableName: Dialogue
+    entryKey: TXT_ND_C1_008_UI_02
+    englishFallback: Ogni Fascia di lino recupera il 25% degli HP massimi di un alleato.
+      Puoi usarla dall'inventario durante l'esplorazione o dalla Borsa in combattimento.
+    italianFallback: Ogni Fascia di lino recupera il 25% degli HP massimi di un alleato.
+      Puoi usarla dall'inventario durante l'esplorazione o dalla Borsa in combattimento.
+  - tableName: Dialogue
+    entryKey: TXT_ND_C1_008_UI_03
+    englishFallback: "In combattimento l'intero gruppo pu\xF2 usare Borsa una sola
+      volta per round. L'oggetto occupa l'azione di chi lo usa."
+    italianFallback: "In combattimento l'intero gruppo pu\xF2 usare Borsa una sola
+      volta per round. L'oggetto occupa l'azione di chi lo usa."

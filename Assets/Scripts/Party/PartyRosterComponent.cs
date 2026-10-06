@@ -8,6 +8,7 @@ using UnityEngine;
 namespace DiviniumShardana.Party
 {
     [DisallowMultipleComponent]
+    [GameSaveRestoreOrder(GameSaveRestorePhase.Data, 20)]
     public sealed class PartyRosterComponent : MonoBehaviour, IGameSaveParticipant
     {
         [SerializeField] private CharacterCatalog characterCatalog;
@@ -101,7 +102,7 @@ namespace DiviniumShardana.Party
             if (saveData?.party == null || saveData.party.members == null || saveData.party.members.Count == 0)
             {
                 InitializeStartingParty();
-                Changed?.Invoke();
+                GameSaveSession.PublishAfterRestore(() => Changed?.Invoke());
                 return;
             }
 
@@ -110,7 +111,7 @@ namespace DiviniumShardana.Party
                 ? new List<string>(saveData.party.activeCharacterIds)
                 : new List<string>();
             NormalizeState();
-            Changed?.Invoke();
+            GameSaveSession.PublishAfterRestore(() => Changed?.Invoke());
         }
 
         public PartyMemberSaveData FindMember(string characterId)
@@ -196,7 +197,7 @@ namespace DiviniumShardana.Party
 
             member.statuses = CloneStatuses(statuses);
             NormalizePersistentStatuses(member);
-            Changed?.Invoke();
+            GameSaveSession.PublishAfterRestore(() => Changed?.Invoke());
             return true;
         }
 
@@ -232,7 +233,7 @@ namespace DiviniumShardana.Party
 
             if (removed > 0)
             {
-                Changed?.Invoke();
+                GameSaveSession.PublishAfterRestore(() => Changed?.Invoke());
             }
             return removed;
         }
@@ -247,7 +248,7 @@ namespace DiviniumShardana.Party
             }
 
             member.statuses.Clear();
-            Changed?.Invoke();
+            GameSaveSession.PublishAfterRestore(() => Changed?.Invoke());
             return removed;
         }
 
@@ -266,7 +267,7 @@ namespace DiviniumShardana.Party
                 Mathf.Clamp(health, 0, GetMaximumHealth(member));
             member.statuses = CloneStatuses(statuses);
             NormalizePersistentStatuses(member);
-            Changed?.Invoke();
+            GameSaveSession.PublishAfterRestore(() => Changed?.Invoke());
             return true;
         }
 
@@ -308,7 +309,7 @@ namespace DiviniumShardana.Party
                 activeCharacterIds.Add(definition.CharacterId);
             }
             NormalizeState();
-            Changed?.Invoke();
+            GameSaveSession.PublishAfterRestore(() => Changed?.Invoke());
             return true;
         }
 
@@ -326,7 +327,7 @@ namespace DiviniumShardana.Party
                 RemoveId(activeCharacterIds, characterId);
             }
             NormalizeState();
-            Changed?.Invoke();
+            GameSaveSession.PublishAfterRestore(() => Changed?.Invoke());
             return true;
         }
 
@@ -353,7 +354,7 @@ namespace DiviniumShardana.Party
 
             activeCharacterIds = nextActiveParty;
             NormalizeState();
-            Changed?.Invoke();
+            GameSaveSession.PublishAfterRestore(() => Changed?.Invoke());
             return true;
         }
 
@@ -370,7 +371,7 @@ namespace DiviniumShardana.Party
 
             activeCharacterIds.Add(member.characterId);
             NormalizeState();
-            Changed?.Invoke();
+            GameSaveSession.PublishAfterRestore(() => Changed?.Invoke());
             return true;
         }
 
@@ -420,7 +421,7 @@ namespace DiviniumShardana.Party
             }
 
             NormalizeState();
-            Changed?.Invoke();
+            GameSaveSession.PublishAfterRestore(() => Changed?.Invoke());
             return true;
         }
 
@@ -439,7 +440,7 @@ namespace DiviniumShardana.Party
             {
                 member.equippedTalismanId = string.Empty;
                 member.currentHealth = Mathf.Min(member.currentHealth, GetMaximumHealth(member));
-                Changed?.Invoke();
+                GameSaveSession.PublishAfterRestore(() => Changed?.Invoke());
                 return true;
             }
 
@@ -463,7 +464,7 @@ namespace DiviniumShardana.Party
 
             member.equippedTalismanId = talisman.ItemId;
             member.currentHealth = Mathf.Min(member.currentHealth, GetMaximumHealth(member));
-            Changed?.Invoke();
+            GameSaveSession.PublishAfterRestore(() => Changed?.Invoke());
             return true;
         }
 
@@ -481,7 +482,7 @@ namespace DiviniumShardana.Party
             int restored = member.currentHealth - previous;
             if (restored > 0)
             {
-                Changed?.Invoke();
+                GameSaveSession.PublishAfterRestore(() => Changed?.Invoke());
             }
             return restored;
         }
@@ -495,7 +496,7 @@ namespace DiviniumShardana.Party
             }
 
             member.currentHealth = Mathf.Clamp(health, 0, GetMaximumHealth(member));
-            Changed?.Invoke();
+            GameSaveSession.PublishAfterRestore(() => Changed?.Invoke());
             return true;
         }
 
@@ -520,14 +521,13 @@ namespace DiviniumShardana.Party
                 }
                 member.experience -= required;
                 member.level++;
-                member.currentHealth = GetMaximumHealth(member);
             }
 
             if (member.level >= maximumLevel)
             {
                 member.experience = 0;
             }
-            Changed?.Invoke();
+            GameSaveSession.PublishAfterRestore(() => Changed?.Invoke());
             return true;
         }
 
@@ -540,8 +540,8 @@ namespace DiviniumShardana.Party
             }
 
             member.level = Mathf.Min(MaximumLevel, member.level + levels);
-            member.currentHealth = GetMaximumHealth(member);
-            Changed?.Invoke();
+            if (member.level >= MaximumLevel) member.experience = 0;
+            GameSaveSession.PublishAfterRestore(() => Changed?.Invoke());
             return true;
         }
 

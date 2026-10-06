@@ -17,6 +17,7 @@ namespace DiviniumShardana.Mapping
 
     [DefaultExecutionOrder(-40)]
     [DisallowMultipleComponent]
+    [GameSaveRestoreOrder(GameSaveRestorePhase.Presentation, 20)]
     public sealed class FastTravelService : MonoBehaviour, IGameSaveParticipant
     {
         [Serializable]
@@ -69,11 +70,13 @@ namespace DiviniumShardana.Mapping
 
         private void Start()
         {
+            if (!GameSaveSession.IsGameplayReady) return;
             RefreshVisitedDestinations();
         }
 
         private void Update()
         {
+            if (!GameSaveSession.IsGameplayReady) return;
             discoveryTimer += Time.unscaledDeltaTime;
             if (discoveryTimer < discoveryUpdateInterval)
             {
@@ -264,8 +267,11 @@ namespace DiviniumShardana.Mapping
                 }
             }
 
-            RefreshVisitedDestinations();
-            DestinationsChanged?.Invoke();
+            GameSaveSession.PublishAfterRestore(() =>
+            {
+                RefreshVisitedDestinations();
+                DestinationsChanged?.Invoke();
+            });
         }
 
         private void RestorePayload(string json)

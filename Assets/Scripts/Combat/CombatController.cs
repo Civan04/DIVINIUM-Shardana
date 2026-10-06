@@ -1,10 +1,12 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 using DiviniumShardana.Audio;
 using DiviniumShardana.Dialogue;
 using DiviniumShardana.Gameplay;
+using DiviniumShardana.GameData;
 using DiviniumShardana.Inventory;
 using DiviniumShardana.Party;
 using DiviniumShardana.Quests;
@@ -92,11 +94,16 @@ namespace DiviniumShardana.Combat
         private Coroutine resolutionCoroutine;
         private Coroutine closingCoroutine;
         private bool outcomeCommitted;
+        private bool awaitingScriptedOutcome;
+        private string pendingCompletionSequenceId;
         private bool combatLogOpen;
         private int resolvedTimelineCount;
         private int lastUiScreenWidth = -1;
         private int lastUiScreenHeight = -1;
         private int handledBackInputFrame = -1;
+        private bool tutorialLayoutAdjusted;
+        private HorizontalWrapMode originalInstructionOverflow;
+        private float originalInstructionHeight;
 
         public static bool IsCombatActive =>
             instance != null &&
@@ -278,6 +285,7 @@ namespace DiviniumShardana.Combat
         private void OnDisable()
         {
             LocalizationSettings.SelectedLocaleChanged -= HandleLocaleChanged;
+            musicPlayer?.StopImmediate();
             if (session != null)
             {
                 CloseCombat(false);
@@ -335,6 +343,13 @@ namespace DiviniumShardana.Combat
                 return false;
             }
 
+            if (!HasRequiredParty(encounter))
+            {
+                FindFirstObjectByType<InteractionPromptView>()?.ShowMessage(encounter.RequiredPartyWarning.Resolve());
+                UIAudioService.Play(UISound.Error);
+                return false;
+            }
+
             List<CombatantState> partyCombatants = BuildPartyCombatants();
             List<CombatantState> enemyCombatants = BuildEnemyCombatants(encounter);
             if (partyCombatants.Count == 0 ||
@@ -367,9 +382,11 @@ namespace DiviniumShardana.Combat
             logLines.Clear();
 
             GameplayTimeCoordinator.Pause(this);
+            saveSession?.SuspendSaving(this);
             CursorStateCoordinator.RequestVisible(this);
             musicPlayer?.PlayEncounter(encounter);
             sceneView.SetVisibleImmediate(true);
+            PrepareTutorialLayout();
             SetCombatLogOpen(GameSettingsStore.AutoOpenCombatLog, false);
             sceneView.resultRoot.SetActive(false);
             sceneView.selectionRoot.SetActive(true);
@@ -380,6 +397,10 @@ namespace DiviniumShardana.Combat
                 "Combat begins: {0}.",
                 "Inizia il combattimento: {0}.",
                 encounter.DisplayName.Resolve()));
+            for (int tutorialLine = 1; tutorialLine <= 3; tutorialLine++)
+            {
+                AddLog(GetTutorialText(tutorialLine, string.Empty));
+            }
             RefreshStaticText();
             RefreshAllState();
             ShowCommands();
@@ -389,6 +410,11 @@ namespace DiviniumShardana.Combat
                 actionPresentationDelay <= 0.02f);
             UIAudioService.Play(UISound.Submit);
             return true;
+        }
+
+        public bool HasRequiredParty(EncounterDefinition encounter)
+        {
+            return encounter != null && party != null && encounter.AllowsParty(party.ActiveCharacterIds);
         }
 
         public void ConfirmRound()
@@ -446,6 +472,16 @@ namespace DiviniumShardana.Combat
 
         public void ContinueAfterResult()
         {
+            if (awaitingScriptedOutcome)
+            {
+                ShowResult();
+                return;
+            }
+            if (selectionMode == SelectionMode.Result && !outcomeCommitted)
+            {
+                ShowResult();
+                if (!outcomeCommitted) return;
+            }
             if (selectionMode == SelectionMode.Result &&
                 closingCoroutine == null)
             {
@@ -459,9 +495,19 @@ namespace DiviniumShardana.Combat
 
         public void ContinueAfterResultImmediate()
         {
+            if (awaitingScriptedOutcome)
+            {
+                ShowResult();
+                return;
+            }
             if (selectionMode != SelectionMode.Result)
             {
                 return;
+            }
+            if (!outcomeCommitted)
+            {
+                ShowResult();
+                if (!outcomeCommitted) return;
             }
 
             bool defeated =
@@ -655,6 +701,11 @@ namespace DiviniumShardana.Combat
                     "help.command_default",
                     "Each conscious party member plans one action before the round begins.",
                     "Ogni membro cosciente del party pianifica un'azione prima dell'inizio del round."));
+            if (GetTutorialDirector() != null)
+            {
+                sceneView.instructionText.text = GetTutorialText(1, sceneView.instructionText.text);
+                SetCombatHelp(GetTutorialText(2, string.Empty) + "\n" + GetTutorialText(3, string.Empty));
+            }
             ClearOptions();
 
             AddCommandOption(
@@ -730,6 +781,9 @@ namespace DiviniumShardana.Combat
 
             RefreshButtons();
             SelectFirstOption();
+            if (GetTutorialDirector() == null && session.RoundNumber == 1 &&
+                !string.IsNullOrWhiteSpace(activeEncounter?.OpeningInstruction?.EntryKey))
+                SetCombatHelp(activeEncounter.OpeningInstruction.Resolve());
         }
 
         private void AddCommandOption(
@@ -745,6 +799,15 @@ namespace DiviniumShardana.Combat
         {
             string title = Localize(titleKey, titleEnglish, titleItalian);
             string help = Localize(helpKey, helpEnglish, helpItalian);
+            int tutorialIndex = command == CombatCommandType.Attack ? 4 :
+                command == CombatCommandType.Defend ? 5 :
+                command == CombatCommandType.Dodge ? 6 :
+                command == CombatCommandType.Heal ? 7 : 0;
+            help = GetTutorialText(tutorialIndex, help);
+            if (command == CombatCommandType.Technique && HasSupportTutorial(actor))
+                help = ResolveHint(activeEncounter.TutorialHints.supportSuggestion, help);
+            if (session.PreparedCharges.Count > 0)
+                help = ResolveHint(activeEncounter?.TutorialHints?.chargeAdvice, help);
             CreateOption(
                 title,
                 help,
@@ -826,6 +889,11 @@ namespace DiviniumShardana.Combat
                     "help.technique_list",
                     "Energy is battle-only and resets after combat.",
                     "L'Energia esiste solo in battaglia e si azzera al termine."));
+            if (techniqueRequired)
+            {
+                sceneView.instructionText.text = GetTutorialText(9, sceneView.instructionText.text);
+                SetCombatHelp(GetTutorialText(8, sceneView.helpText.text));
+            }
             ClearOptions();
 
             IReadOnlyList<TechniqueDefinition> techniques =
@@ -861,13 +929,17 @@ namespace DiviniumShardana.Combat
                     {
                         detail += "\n" + description;
                     }
+                    string help = IsTutorialSupport(technique)
+                        ? ResolveHint(activeEncounter.TutorialHints.supportDescription, detail) : detail;
+                    if (technique.TechniqueId == "kaelo.eye_of_the_abyss")
+                        help = ResolveHint(activeEncounter?.TutorialHints?.eyeAdvice, help);
                     TechniqueDefinition selectedTechnique = technique;
                     CreateOption(
                         technique.DisplayName.Resolve(),
                         detail,
                         affordable,
                         () => SelectTechnique(actor, selectedTechnique),
-                        () => SetCombatHelp(detail),
+                        () => SetCombatHelp(help),
                         PartyAccent);
                 }
             }
@@ -1070,6 +1142,7 @@ namespace DiviniumShardana.Combat
 
             CombatOptionButtonView rememberedTargetOption = null;
             string rememberedTargetId = null;
+            int compatibleTargets = 0;
             if (GameSettingsStore.RememberLastCombatTarget)
             {
                 rememberedTargetIds.TryGetValue(
@@ -1080,6 +1153,9 @@ namespace DiviniumShardana.Combat
             for (int i = 0; i < candidates.Count; i++)
             {
                 CombatantState candidate = candidates[i];
+                if (pendingCommand == CombatCommandType.Technique && pendingTechnique != null &&
+                    !pendingTechnique.AllowSelfTarget && candidate == actor) continue;
+                compatibleTargets++;
                 string detail = Localize(
                     "target.vitals",
                     "Level {0} | HP {1}/{2}",
@@ -1088,12 +1164,17 @@ namespace DiviniumShardana.Combat
                     candidate.CurrentHealth,
                     candidate.MaximumHealth);
                 CombatantState selectedTarget = candidate;
+                string targetHelp = ResolveHint(activeEncounter?.TutorialHints?.targetSelection, detail);
+                if (IsTutorialSupport(pendingTechnique))
+                    targetHelp += "\n" + ResolveHint(activeEncounter.TutorialHints.supportDescription, string.Empty);
+                string defenseHint = GetDefenseHint(candidate);
+                if (!string.IsNullOrWhiteSpace(defenseHint)) targetHelp += "\n" + defenseHint;
                 CombatOptionButtonView option = CreateOption(
                     candidate.DisplayName,
                     detail,
                     true,
                     () => QueueTargetedAction(actor, selectedTarget),
-                    () => SetCombatHelp(detail),
+                    () => SetCombatHelp(targetHelp),
                     candidate.Side == CombatSide.Party
                         ? PartyAccent
                         : EnemyAccent);
@@ -1107,7 +1188,7 @@ namespace DiviniumShardana.Combat
                 }
             }
 
-            if (candidates.Count == 0)
+            if (compatibleTargets == 0)
             {
                 CreateOption(
                     Localize(
@@ -1274,6 +1355,7 @@ namespace DiviniumShardana.Combat
             RefreshAllState();
             RefreshButtons();
             SelectSelectable(sceneView.confirmButton);
+            SetCombatHelp(ResolveHint(activeEncounter?.TutorialHints?.timelinePreview, sceneView.helpText.text));
         }
 
         private IEnumerator ResolveRoundRoutine()
@@ -1314,8 +1396,21 @@ namespace DiviniumShardana.Combat
                     }
                 }
                 AppendEvents(resolution.Events);
+                string techniqueTutorial = GetTutorialDirector()?.GetExecutedTechniqueTutorial(resolution.ExecutedTechniqueId);
+                if (!string.IsNullOrWhiteSpace(techniqueTutorial))
+                {
+                    AddLog(techniqueTutorial);
+                    SetCombatHelp(techniqueTutorial);
+                }
                 resolvedTimelineCount = i + 1;
                 RefreshAllState();
+                string defenseHint = null;
+                foreach (var enemy in session.Enemies)
+                    if (enemy.IsGuarding && !enemy.IsDefeated) defenseHint = GetDefenseHint(enemy) ?? defenseHint;
+                if (!string.IsNullOrWhiteSpace(activeEncounter?.TutorialHints?.defendingEnemyId))
+                    SetCombatHelp(defenseHint ?? Localize("resolution.help",
+                        "The projected timeline is resolved deterministically.",
+                        "La sequenza prevista viene risolta in modo deterministico."));
                 yield return sceneView.presentationPlayer.PlayAction(
                     action,
                     resolution.Events,
@@ -1385,6 +1480,18 @@ namespace DiviniumShardana.Combat
                 "Continue",
                 "Continua");
 
+            if (!outcomeCommitted)
+            {
+                sceneView.resultTitleText.text = Localize("result.save_failed", "Result not saved", "Esito non salvato");
+                sceneView.resultBodyText.text = Localize("result.save_failed_body",
+                    "The result could not be applied or saved. Rewards have not been applied. Retry before continuing.",
+                    "Non e stato possibile applicare o salvare l'esito. Le ricompense non sono state applicate. Riprova prima di continuare.");
+                sceneView.resultContinueLabel.text = Localize("result.retry_save", "Retry", "Riprova");
+                SelectSelectable(sceneView.resultContinueButton);
+                UIAudioService.Play(UISound.Error);
+                return;
+            }
+
             switch (session.Outcome)
             {
                 case CombatOutcome.Victory:
@@ -1400,6 +1507,10 @@ namespace DiviniumShardana.Combat
                         "Escaped",
                         "Fuga riuscita");
                     sceneView.resultBodyText.text = BuildEscapeSummary();
+                    break;
+                case CombatOutcome.Scripted:
+                    sceneView.resultTitleText.text = Localize("result.scripted", "Encounter complete", "Incontro concluso");
+                    sceneView.resultBodyText.text = BuildVictorySummary();
                     break;
                 default:
                     sceneView.resultTitleText.text = Localize(
@@ -1426,7 +1537,8 @@ namespace DiviniumShardana.Combat
             {
                 return;
             }
-            outcomeCommitted = true;
+            StoryFlowController continuation = !string.IsNullOrWhiteSpace(pendingCompletionSequenceId)
+                ? StoryFlowController.Instance : null;
             committedResult = CombatOutcomeCommitter.Commit(
                 session,
                 activeEncounter,
@@ -1434,7 +1546,19 @@ namespace DiviniumShardana.Combat
                 inventory,
                 questLog,
                 questRewards,
-                saveSession);
+                saveSession,
+                encounterSource != null ? encounterSource.GetComponent<ICombatEncounterCommitParticipant>() : null,
+                this,
+                continuation?.State,
+                !string.IsNullOrWhiteSpace(pendingCompletionSequenceId)
+                    ? () => continuation != null && continuation.BeginSequenceForCommit(pendingCompletionSequenceId)
+                    : null);
+            outcomeCommitted = committedResult.CommitSucceeded;
+            if (!outcomeCommitted)
+            {
+                Debug.LogWarning("Combat outcome commit '" + activeEncounter?.EncounterId + "' failed: " + committedResult.CommitError, this);
+                return;
+            }
             NotifyEncounterSource();
             AppendRewardLog(committedResult);
         }
@@ -1526,11 +1650,20 @@ namespace DiviniumShardana.Combat
                 session.FullyRecoverParty();
             }
 
+            pendingCompletionSequenceId = request.SequenceId;
             CommitOutcome();
+            if (!outcomeCommitted)
+            {
+                awaitingScriptedOutcome = true;
+                ShowResult();
+                while (!outcomeCommitted && session != null) yield return null;
+                awaitingScriptedOutcome = false;
+                if (session == null) yield break;
+            }
             resolutionCoroutine = null;
             CloseCombat(false);
             bool sequenceStarted =
-                story.TryBeginSequence(request.SequenceId);
+                story.State?.ActiveSequenceId == request.SequenceId;
             handler.OnCombatNarrativeFinished(
                 request,
                 sequenceStarted);
@@ -1593,6 +1726,48 @@ namespace DiviniumShardana.Combat
 
             techniqueId = string.Empty;
             return false;
+        }
+
+        private CombatNarrativeDirector GetTutorialDirector()
+        {
+            for (int i = 0; i < narrativeHandlers.Count; i++)
+            {
+                if (narrativeHandlers[i] is CombatNarrativeDirector director &&
+                    (director.Encounter == null || director.Encounter == activeEncounter) &&
+                    director.TutorialTexts.Count == 10)
+                    return director;
+            }
+            return null;
+        }
+
+        private void PrepareTutorialLayout()
+        {
+            if (GetTutorialDirector() == null) return;
+            originalInstructionOverflow = sceneView.instructionText.horizontalOverflow;
+            sceneView.instructionText.horizontalOverflow = HorizontalWrapMode.Wrap;
+            LayoutElement layout = sceneView.instructionText.GetComponent<LayoutElement>();
+            if (layout != null)
+            {
+                originalInstructionHeight = layout.preferredHeight;
+                layout.preferredHeight = Mathf.Max(originalInstructionHeight, sceneView.instructionText.fontSize * 2f + 8f);
+            }
+            tutorialLayoutAdjusted = true;
+        }
+
+        private void RestoreTutorialLayout()
+        {
+            if (!tutorialLayoutAdjusted || sceneView?.instructionText == null) return;
+            sceneView.instructionText.horizontalOverflow = originalInstructionOverflow;
+            LayoutElement layout = sceneView.instructionText.GetComponent<LayoutElement>();
+            if (layout != null) layout.preferredHeight = originalInstructionHeight;
+            tutorialLayoutAdjusted = false;
+        }
+
+        private string GetTutorialText(int index, string fallback)
+        {
+            CombatNarrativeDirector director = GetTutorialDirector();
+            return director != null && index >= 1 && index <= director.TutorialTexts.Count
+                ? director.TutorialTexts[index - 1].Resolve() : fallback;
         }
 
         private void CollectNarrativeHandlers()
@@ -1701,9 +1876,9 @@ namespace DiviniumShardana.Combat
                     " x" + reward.AcceptedQuantity +
                     (reward.OverflowQuantity > 0
                         ? Localize(
-                            "result.item_overflow",
-                            " ({0} not collected)",
-                            " ({0} non raccolti)",
+                            "result.item_pending",
+                            " ({0} waiting for inventory space)",
+                            " ({0} in attesa di spazio)",
                             reward.OverflowQuantity)
                         : string.Empty));
             }
@@ -1827,9 +2002,9 @@ namespace DiviniumShardana.Combat
                     " x" + item.AcceptedQuantity +
                     (item.OverflowQuantity > 0
                         ? Localize(
-                            "result.item_overflow",
-                            " ({0} not collected)",
-                            " ({0} non raccolti)",
+                            "result.item_pending",
+                            " ({0} waiting for inventory space)",
+                            " ({0} in attesa di spazio)",
                             item.OverflowQuantity)
                         : string.Empty));
             }
@@ -1867,9 +2042,9 @@ namespace DiviniumShardana.Combat
                 if (reward.OverflowQuantity > 0)
                 {
                     AddLog(Localize(
-                        "log.reward_overflow",
-                        "{0} reward item(s) did not fit in the inventory.",
-                        "{0} oggetto/i ricompensa non entrano nell'inventario.",
+                        "log.reward_pending",
+                        "{0} reward item(s) are saved and waiting for inventory space.",
+                        "{0} oggetto/i ricompensa sono salvati in attesa di spazio nell'inventario.",
                         reward.OverflowQuantity));
                 }
             }
@@ -1927,8 +2102,10 @@ namespace DiviniumShardana.Combat
             musicPlayer?.Stop();
 
             sceneView?.presentationPlayer?.ResetImmediate(combatantCards);
+            RestoreTutorialLayout();
             sceneView?.SetVisibleImmediate(false);
             GameplayTimeCoordinator.Resume(this);
+            saveSession?.ResumeSaving(this);
             CursorStateCoordinator.Release(this);
             session = null;
             activeEncounter = null;
@@ -1939,6 +2116,8 @@ namespace DiviniumShardana.Combat
             combatLogOpen = false;
             selectionMode = SelectionMode.None;
             outcomeCommitted = false;
+            awaitingScriptedOutcome = false;
+            pendingCompletionSequenceId = null;
             narrativeHandlers.Clear();
             lastUiScreenWidth = -1;
             lastUiScreenHeight = -1;
@@ -2184,18 +2363,19 @@ namespace DiviniumShardana.Combat
 
         private string BuildIntentLabel(CombatantState combatant)
         {
+            if (!combatant.IsDefeated)
+                foreach (var charge in session.PreparedCharges)
+                    if (charge.TargetRuntimeIds.Contains(combatant.RuntimeId))
+                        return charge.ReleaseRound <= session.RoundNumber
+                            ? Localize("charge.target_now_named", "[!] {0}: this round", "[!] {0}: questo round", charge.Technique.DisplayName.Resolve())
+                            : Localize("charge.target_warning_named", "[!] {0}: next round", "[!] {0}: prossimo round", charge.Technique.DisplayName.Resolve());
             if (combatant.Side != CombatSide.Enemy || combatant.IsDefeated)
             {
                 return string.Empty;
             }
-            if (!combatant.IntentRevealed)
-            {
-                return Localize(
-                    "intent.generic",
-                    "Intent: Hostile",
-                    "Intento: Ostile");
-            }
-
+            if (selectionMode == SelectionMode.Resolving)
+                for (int i = 0; i < resolvedTimelineCount && i < session.Timeline.Count; i++)
+                    if (session.Timeline[i].ActorRuntimeId == combatant.RuntimeId) return string.Empty;
             CombatActionSelection action = FindTimelineAction(
                 combatant.RuntimeId);
             return action != null
@@ -2203,7 +2383,7 @@ namespace DiviniumShardana.Combat
                     "intent.revealed",
                     "Intent: {0}",
                     "Intento: {0}",
-                    ResolveActionLabel(action))
+                    DescribeIntent(action, combatant))
                 : Localize(
                     "intent.revealed_waiting",
                     "Intent: Revealed",
@@ -2269,14 +2449,8 @@ namespace DiviniumShardana.Combat
                 CombatActionSelection action = session.Timeline[i];
                 CombatantState actor = session.FindCombatant(
                     action.ActorRuntimeId);
-                string actionLabel = actor != null &&
-                    actor.Side == CombatSide.Enemy &&
-                    !actor.IntentRevealed
-                    ? Localize(
-                        "intent.unknown_action",
-                        "Unknown intent",
-                        "Intento sconosciuto")
-                    : ResolveActionLabel(action);
+                string actionLabel = actor?.Side == CombatSide.Enemy
+                    ? DescribeIntent(action, actor) : ResolveActionLabel(action);
                 CombatTimelineItemView item = Instantiate(
                     sceneView.timelineItemTemplate,
                     sceneView.timelineContent);
@@ -2534,6 +2708,15 @@ namespace DiviniumShardana.Combat
             string targetName = target?.DisplayName ?? string.Empty;
             switch (combatEvent.Kind)
             {
+                case CombatEventKind.ChargePrepared:
+                    return string.Format(ResolveHint(activeEncounter?.TutorialHints?.chargePrepared,
+                        Localize("charge.prepared_named", "{0} prepared against {{0}}. Release next round.",
+                            "{0} preparata su {{0}}. Rilascio previsto nel prossimo round.", ResolveEventActionLabel(combatEvent.Detail))), targetName);
+                case CombatEventKind.ChargeCancelled:
+                    return ResolveHint(activeEncounter?.TutorialHints?.chargeCancelled,
+                        Localize("charge.cancelled_named", "{0} cancelled.", "{0}: carica annullata.", ResolveEventActionLabel(combatEvent.Detail)));
+                case CombatEventKind.ChargeReleased:
+                    return Localize("charge.released_named", "{0} released against {1}.", "{0}: rilascio su {1}.", ResolveEventActionLabel(combatEvent.Detail), targetName);
                 case CombatEventKind.Action:
                     return Localize(
                         "log.action",
@@ -2602,6 +2785,12 @@ namespace DiviniumShardana.Combat
                         targetName,
                         ResolveModifierDetail(combatEvent.Detail));
                 case CombatEventKind.StatusApplied:
+                    if (combatEvent.Detail == "protected" && target?.EnemyDefinition?.AiProfile == EnemyAiProfile.OutletPulsator &&
+                        !string.IsNullOrWhiteSpace(activeEncounter?.TutorialHints?.protectedApplied?.EntryKey))
+                        return ResolveHint(activeEncounter.TutorialHints.protectedApplied, null);
+                    if (combatEvent.Detail == "slowed" && target?.Side == CombatSide.Party &&
+                        !string.IsNullOrWhiteSpace(activeEncounter?.TutorialHints?.slowedApplied?.EntryKey))
+                        return string.Format(ResolveHint(activeEncounter.TutorialHints.slowedApplied, null), targetName);
                     return Localize(
                         "log.status_applied",
                         "{0} gains {1}.",
@@ -2824,6 +3013,14 @@ namespace DiviniumShardana.Combat
             if (Enum.TryParse(detail, true, out CombatCommandType command))
             {
                 return ResolveCommandLabel(command);
+            }
+            foreach (var combatant in session.Party.Concat(session.Enemies))
+            {
+                var techniques = combatant.Side == CombatSide.Enemy
+                    ? combatant.EnemyDefinition?.Techniques : combatant.CharacterDefinition?.Techniques;
+                if (techniques == null) continue;
+                foreach (var technique in techniques)
+                    if (technique != null && technique.TechniqueId == detail) return technique.DisplayName.Resolve();
             }
             return detail;
         }
@@ -3170,7 +3367,54 @@ namespace DiviniumShardana.Combat
                     return session.Timeline[i];
                 }
             }
+            for (int i = 0; i < session.EnemyActions.Count; i++)
+                if (string.Equals(session.EnemyActions[i].ActorRuntimeId, actorRuntimeId, StringComparison.OrdinalIgnoreCase))
+                    return session.EnemyActions[i];
             return null;
+        }
+
+        private string DescribeIntent(CombatActionSelection action, CombatantState actor)
+        {
+            if (action.Technique?.RequiresPreparation == true)
+                return Localize(action.IsChargeRelease ? "charge.release_intent_named" : "charge.prepare_intent_named",
+                    action.IsChargeRelease ? "Release {0} -> {1}" : "Prepare {0} -> {1}",
+                    action.IsChargeRelease ? "Rilascio {0} -> {1}" : "Preparazione {0} -> {1}", action.Technique.DisplayName.Resolve(), ResolveTargetsLabel(action));
+            string label = action.Command == CombatCommandType.Technique && !actor.IntentRevealed
+                ? action.Technique?.HasDirectDamage == false
+                    ? Localize("intent.support", "Support", "Sostegno")
+                    : Localize("command.technique", "Technique", "Tecnica") : ResolveActionLabel(action);
+            string targets = ResolveTargetsLabel(action);
+            return string.IsNullOrWhiteSpace(targets) ? label : label + " -> " + targets;
+        }
+
+        private static string ResolveHint(LocalizedGameText text, string fallback)
+        {
+            return !string.IsNullOrWhiteSpace(text?.EntryKey) ? text.Resolve() : fallback;
+        }
+
+        private bool IsTutorialSupport(TechniqueDefinition technique)
+        {
+            return technique != null && !string.IsNullOrWhiteSpace(activeEncounter?.TutorialHints?.supportTechniqueId) &&
+                string.Equals(technique.TechniqueId, activeEncounter.TutorialHints.supportTechniqueId, StringComparison.OrdinalIgnoreCase);
+        }
+
+        private bool HasSupportTutorial(CombatantState actor)
+        {
+            if (actor.CharacterDefinition?.Techniques == null) return false;
+            foreach (var technique in actor.CharacterDefinition.Techniques)
+                if (IsTutorialSupport(technique) && session.IsTechniqueAvailable(actor, technique)) return true;
+            return false;
+        }
+
+        private string GetDefenseHint(CombatantState enemy)
+        {
+            var hints = activeEncounter?.TutorialHints;
+            if (enemy == null || enemy.IsDefeated || string.IsNullOrWhiteSpace(hints?.defendingEnemyId) ||
+                !string.Equals(enemy.DefinitionId, hints.defendingEnemyId, StringComparison.OrdinalIgnoreCase)) return null;
+            if (enemy.IsGuarding) return ResolveHint(hints.defenseActive, null);
+            var action = FindTimelineAction(enemy.RuntimeId);
+            return selectionMode != SelectionMode.Resolving && action?.Command == CombatCommandType.Defend
+                ? ResolveHint(hints.defensePlanned, null) : null;
         }
 
         private bool HasAvailableTechnique(CombatantState actor)
@@ -3314,7 +3558,7 @@ namespace DiviniumShardana.Combat
             {
                 return;
             }
-            bool showHints = GameSettingsStore.CombatHints;
+            bool showHints = GameSettingsStore.CombatHints || GetTutorialDirector() != null;
             sceneView.helpText.text = showHints
                 ? help ?? string.Empty
                 : string.Empty;

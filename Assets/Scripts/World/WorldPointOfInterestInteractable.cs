@@ -17,6 +17,7 @@ namespace DiviniumShardana.World
             new LocalizedWorldText();
         [SerializeField] private LocalizedWorldText description =
             new LocalizedWorldText();
+        [SerializeField] private LocalizedWorldText repeatDescription = new LocalizedWorldText();
         [SerializeField] private ExplorationStateSaveComponent state;
         [SerializeField] private MapSystemController mapSystem;
         [SerializeField] private GameProgressSaveComponent progress;
@@ -27,6 +28,12 @@ namespace DiviniumShardana.World
         public string PointOfInterestId => pointOfInterestId;
         public LocalizedWorldText DisplayName => displayName;
         public LocalizedWorldText Description => description;
+        public LocalizedWorldText RepeatDescription => repeatDescription;
+
+        public void ConfigureRepeatDescription(LocalizedWorldText text)
+        {
+            repeatDescription = text ?? new LocalizedWorldText();
+        }
         public string ProgressFlag => progressFlag;
         public float MapRevealRadius => mapRevealRadius;
         public bool IsDiscovered =>
@@ -97,6 +104,7 @@ namespace DiviniumShardana.World
             bool firstDiscovery =
                 resolvedState.MarkPointOfInterestDiscovered(
                     pointOfInterestId);
+            PlayerSpritePresenter.PlayInteractionPose(interactor, PlayerSpritePose.Inspect, InteractionTransform.position);
             ResolveMapSystem()?.RevealAt(
                 transform.position,
                 mapRevealRadius);
@@ -110,6 +118,7 @@ namespace DiviniumShardana.World
             }
 
             UIAudioService.Play(UISound.Submit);
+            string repeated = !firstDiscovery ? repeatDescription?.Resolve() : null;
             return ExplorationLocalization.Get(
                 firstDiscovery
                     ? "poi.discovered"
@@ -121,7 +130,7 @@ namespace DiviniumShardana.World
                     ? "Punto di interesse scoperto: {0}. {1}"
                     : "{0}: {1}",
                 ResolveName(),
-                description?.Resolve() ?? string.Empty);
+                !string.IsNullOrWhiteSpace(repeated) ? repeated : description?.Resolve() ?? string.Empty);
         }
 
         private string ResolveName()

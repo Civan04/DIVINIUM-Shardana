@@ -58,11 +58,17 @@ namespace DiviniumShardana.Dialogue
         private string currentLine = string.Empty;
         private float visibleCharacters;
         private float completedLineTime;
+        private float lineCompletedAt;
         private float inputAllowedAt;
         private float dialogueTextSpeedMultiplier = 1f;
         private float autoAdvanceDelayMultiplier = 1f;
         private bool inputArmed;
         private bool lineComplete;
+        private Action pendingCommitRetry;
+        private int completionMessageIndex = -1;
+        public string LastCommitError { get; private set; }
+        public DialogueAsset LastCompletedDialogue { get; private set; }
+        public string LastCompletedEndNodeId { get; private set; }
         private bool waitingForChoice;
         private bool autoPlayEnabled;
         private bool fastForwardEnabled;
@@ -86,7 +92,7 @@ namespace DiviniumShardana.Dialogue
         public bool IsFastForwardingCurrentLine =>
             ShouldFastForwardCurrentLine;
         public bool IsLogOpen => logOpen;
-        public int VisibleChoiceCount => waitingForChoice && currentNode?.choices != null ? Mathf.Min(3, currentNode.choices.Count) : 0;
+        public int VisibleChoiceCount => pendingCommitRetry == null && waitingForChoice && currentNode?.choices != null ? Mathf.Min(3, currentNode.choices.Count) : 0;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetState()
@@ -186,6 +192,12 @@ namespace DiviniumShardana.Dialogue
                 inputArmed = Time.unscaledTime >= inputAllowedAt && !IsAdvanceInputHeld();
             }
 
+            if (pendingCommitRetry != null)
+            {
+                if (inputArmed && !logOpen && WasAdvancePressedThisFrame()) AdvanceDialogue();
+                return;
+            }
+
             if (logOpen || waitingForChoice)
             {
                 return;
@@ -219,6 +231,7 @@ namespace DiviniumShardana.Dialogue
             {
                 return;
             }
+            delay = Mathf.Max(delay, currentNode.minimumAdvanceDelay);
 
             completedLineTime += Time.unscaledDeltaTime;
             if (completedLineTime >= delay)
@@ -258,6 +271,11 @@ namespace DiviniumShardana.Dialogue
             }
 
             activeDialogue = dialogue;
+            LastCompletedDialogue = null;
+            LastCompletedEndNodeId = null;
+            completionMessageIndex = -1;
+            pendingCommitRetry = null;
+            LastCommitError = null;
             dialogueOwner = owner;
             currentNode = null;
             currentLeftSpeaker = null;
@@ -295,8 +313,24 @@ namespace DiviniumShardana.Dialogue
 
         public void AdvanceDialogue()
         {
+            if (pendingCommitRetry != null && !logOpen && !IsProgressionBlocked())
+            {
+                Action retry = pendingCommitRetry;
+                pendingCommitRetry = null;
+                retry();
+                return;
+            }
             if (activeDialogue == null || logOpen || waitingForChoice || IsProgressionBlocked())
             {
+                return;
+            }
+
+            if (completionMessageIndex >= 0)
+            {
+                completionMessageIndex++;
+                if (completionMessageIndex < activeDialogue.CompletionMessages.Count)
+                    PresentCompletionMessage();
+                else ReleaseDialogue(true);
                 return;
             }
 
@@ -312,7 +346,7 @@ namespace DiviniumShardana.Dialogue
                 {
                     CompleteCurrentLine();
                 }
-                else
+                else if (Time.unscaledTime - lineCompletedAt >= currentNode.minimumAdvanceDelay)
                 {
                     EnterNode(currentNode.nextNodeId);
                 }
@@ -329,9 +363,13 @@ namespace DiviniumShardana.Dialogue
 
             DialogueNodeData choiceNode = currentNode;
             DialogueChoiceData choice = choiceNode.choices[choiceIndex];
+            if (!ExecuteEvents(choice.events, choiceNode.nodeId + ".choice." + choiceIndex,
+                    () => saveState.RecordChoice(activeDialogue.ConversationId, choiceNode.nodeId, choiceIndex)))
+            {
+                ShowCommitFailure(() => SelectChoice(choiceIndex));
+                return;
+            }
             AppendLog(activeDialogue.ProtagonistProfile, choice.text, true);
-            saveState?.RecordChoice(activeDialogue.ConversationId, choiceNode.nodeId, choiceIndex);
-            ExecuteEvents(choice.events, choiceNode.nodeId + ".choice." + choiceIndex);
 
             waitingForChoice = false;
             sceneView.HideChoices();
@@ -436,16 +474,21 @@ namespace DiviniumShardana.Dialogue
                 }
 
                 currentNode = node;
-                ExecuteEvents(node.events, node.nodeId);
+                if (node.type == DialogueNodeType.End)
+                {
+                    CompleteDialogue(node.events, node.nodeId);
+                    return;
+                }
+                if (!ExecuteEvents(node.events, node.nodeId))
+                {
+                    string retryNode = node.nodeId;
+                    ShowCommitFailure(() => EnterNode(retryNode));
+                    return;
+                }
                 if (node.type == DialogueNodeType.Event)
                 {
                     nodeId = node.nextNodeId;
                     continue;
-                }
-                if (node.type == DialogueNodeType.End)
-                {
-                    CompleteDialogue();
-                    return;
                 }
                 if (node.type == DialogueNodeType.Choice)
                 {
@@ -473,6 +516,7 @@ namespace DiviniumShardana.Dialogue
             visibleCharacters = 0f;
             completedLineTime = 0f;
             lineComplete = currentLine.Length == 0;
+            lineCompletedAt = Time.unscaledTime;
             sceneView.SetDialogueText(ResolveSpeakerName(node.speaker), lineComplete ? currentLine : string.Empty);
             lastDisplayedSpeaker = node.speaker;
             lastDisplayedText = node.text;
@@ -538,6 +582,7 @@ namespace DiviniumShardana.Dialogue
         private void CompleteCurrentLine()
         {
             lineComplete = true;
+            lineCompletedAt = Time.unscaledTime;
             visibleCharacters = currentLine.Length;
             completedLineTime = 0f;
             sceneView.LineText.text = currentLine;
@@ -604,15 +649,59 @@ namespace DiviniumShardana.Dialogue
                 true);
         }
 
-        private void CompleteDialogue()
+        private void CompleteDialogue(IReadOnlyList<DialogueEventData> events = null, string sourceId = "complete")
         {
             string conversationId = activeDialogue.ConversationId;
-            saveState?.MarkCompleted(conversationId);
-            FindFirstObjectByType<QuestLogSaveComponent>(
-                FindObjectsInactive.Include)?.ApplyObjectiveEvent(
-                QuestObjectiveKind.CompleteDialogue,
-                conversationId);
+            bool firstCompletion = saveState == null || !saveState.HasCompleted(conversationId);
+            // End-node effects and completion must share a snapshot and rollback boundary.
+            if (!ExecuteEvents(events, sourceId, () =>
+                {
+                    if (saveState.HasCompleted(conversationId)) return;
+                    saveState.MarkCompleted(conversationId);
+                    FindFirstObjectByType<QuestLogSaveComponent>()?.ApplyObjectiveEvent(
+                        QuestObjectiveKind.CompleteDialogue, conversationId);
+                }))
+            {
+                ShowCommitFailure(() => CompleteDialogue(events, sourceId));
+                return;
+            }
+            LastCompletedDialogue = activeDialogue;
+            LastCompletedEndNodeId = sourceId;
+            if (firstCompletion && activeDialogue.CompletionMessages?.Count > 0)
+            {
+                completionMessageIndex = 0;
+                PresentCompletionMessage();
+                return;
+            }
             ReleaseDialogue(true);
+        }
+
+        private void PresentCompletionMessage()
+        {
+            currentNode = null;
+            lineComplete = true;
+            waitingForChoice = false;
+            currentLine = activeDialogue.CompletionMessages[completionMessageIndex]?.Resolve() ?? string.Empty;
+            sceneView.SetPresentation(DialoguePresentationMode.Standard, null);
+            sceneView.HideChoices();
+            sceneView.SetDialogueText(string.Empty, currentLine);
+            Select(sceneView.AdvanceButton?.gameObject);
+        }
+
+        private void ShowCommitFailure(Action retry)
+        {
+            pendingCommitRetry = retry;
+            RenderCommitFailure();
+            UIAudioService.Play(UISound.Error);
+            Select(sceneView.AdvanceButton?.gameObject);
+        }
+
+        private void RenderCommitFailure()
+        {
+            sceneView.HideChoices();
+            sceneView.SetDialogueText(string.Empty, DialogueLocalization.ResolveUi("dialogue.save_failed",
+                "The dialogue could not be saved. Press Continue to retry.",
+                "Impossibile salvare il dialogo. Premi Continua per riprovare."));
         }
 
         private void ReleaseDialogue(bool completed)
@@ -623,10 +712,17 @@ namespace DiviniumShardana.Dialogue
             }
 
             DialogueAsset finishedDialogue = activeDialogue;
+            if (!completed)
+            {
+                LastCompletedDialogue = null;
+                LastCompletedEndNodeId = null;
+            }
             GameObject finishedOwner = dialogueOwner;
             waitForInteractionRelease = true;
             interactionBlockedUntil = Time.unscaledTime + interactionRestartDelay;
             activeDialogue = null;
+            completionMessageIndex = -1;
+            pendingCommitRetry = null;
             currentNode = null;
             currentLeftSpeaker = null;
             lastDisplayedSpeaker = null;
@@ -646,43 +742,50 @@ namespace DiviniumShardana.Dialogue
             }
         }
 
-        private void ExecuteEvents(IReadOnlyList<DialogueEventData> events, string sourceId)
+        private bool ExecuteEvents(IReadOnlyList<DialogueEventData> events, string sourceId,
+            Action additionalEffect = null)
         {
-            if (events == null)
+            if ((events == null || events.Count == 0) && additionalEffect == null) return true;
+            return CommitDialogueEffects(sourceId, () =>
             {
-                return;
-            }
+                for (int i = 0; i < (events?.Count ?? 0); i++)
+                {
+                    DialogueEventData dialogueEvent = events[i];
+                    if (dialogueEvent == null) return false;
 
-            for (int i = 0; i < events.Count; i++)
-            {
-                DialogueEventData dialogueEvent = events[i];
-                if (dialogueEvent == null)
-                {
-                    continue;
-                }
+                    string eventId = !string.IsNullOrWhiteSpace(dialogueEvent.eventId)
+                        ? dialogueEvent.eventId
+                        : activeDialogue.ConversationId + "." + sourceId + "." + i;
+                    if (dialogueEvent.execution == DialogueEventExecution.OncePerSave && saveState.HasExecutedEvent(eventId))
+                        continue;
 
-                string eventId = !string.IsNullOrWhiteSpace(dialogueEvent.eventId)
-                    ? dialogueEvent.eventId
-                    : activeDialogue.ConversationId + "." + sourceId + "." + i;
-                if (dialogueEvent.execution == DialogueEventExecution.OncePerSave && saveState != null && saveState.HasExecutedEvent(eventId))
-                {
-                    continue;
+                    if (!ExecuteEvent(dialogueEvent)) return false;
+                    if (dialogueEvent.execution == DialogueEventExecution.OncePerSave)
+                        saveState.MarkEventExecuted(eventId);
+                    GameSaveCommitCoordinator.Publish(() => DialogueEventBus.Raise(dialogueEvent));
                 }
+                additionalEffect?.Invoke();
+                return true;
+            });
+        }
 
-                if (!ExecuteEvent(dialogueEvent))
-                {
-                    Debug.LogWarning(
-                        "Dialogue event '" + eventId +
-                        "' could not be applied and remains pending.",
-                        activeDialogue);
-                    continue;
-                }
-                if (dialogueEvent.execution == DialogueEventExecution.OncePerSave)
-                {
-                    saveState?.MarkEventExecuted(eventId);
-                }
-                DialogueEventBus.Raise(dialogueEvent);
-            }
+        private bool CommitDialogueEffects(string sourceId, Func<bool> apply)
+        {
+            var session = FindFirstObjectByType<GameSaveSession>();
+            var rewards = FindFirstObjectByType<QuestRewardCoordinator>();
+            var owners = new IGameSaveParticipant[] { saveState,
+                FindFirstObjectByType<GameProgressSaveComponent>(), FindFirstObjectByType<QuestLogSaveComponent>(),
+                FindFirstObjectByType<InventorySaveComponent>(), FindFirstObjectByType<PartyRosterComponent>(),
+                FindFirstObjectByType<WorldEnvironmentSaveComponent>(), FindFirstObjectByType<StoryFlowStateSaveComponent>(),
+                FindFirstObjectByType<InvestigationStateSaveComponent>() };
+            string error = null;
+            bool succeeded = saveState != null && GameSaveCommitCoordinator.TryExecute(session,
+                "dialogue." + activeDialogue.ConversationId + "." + sourceId, owners,
+                () => apply() && (rewards == null ||
+                    rewards.ApplyPendingRewardsForCommit(new List<QuestRewardGrantResult>())),
+                out error, recordReceipt: false);
+            LastCommitError = saveState == null ? "Dialogue save state is missing." : error;
+            return succeeded;
         }
 
         private bool ExecuteEvent(DialogueEventData dialogueEvent)
@@ -719,18 +822,18 @@ namespace DiviniumShardana.Dialogue
                     InventorySaveComponent inventory =
                         FindFirstObjectByType<InventorySaveComponent>(
                             FindObjectsInactive.Include);
-                    return inventory != null &&
-                        inventory.TryAddItem(
+                    if (inventory == null || !inventory.TryGrantReward(
                             dialogueEvent.key,
                             Mathf.Max(1, dialogueEvent.amount),
-                            out int acceptedQuantity,
-                            out _) &&
-                        acceptedQuantity > 0;
+                            out int obtained,
+                            out _)) return false;
+                    if (obtained > 0) FindFirstObjectByType<QuestLogSaveComponent>()?.ApplyObjectiveEvent(
+                        QuestObjectiveKind.ObtainItem, dialogueEvent.key, obtained);
+                    return true;
                 case DialogueEventType.SetQuestState:
-                    return FindFirstObjectByType<QuestLogSaveComponent>(
-                        FindObjectsInactive.Include)?.SetQuestState(
-                        dialogueEvent.key,
-                        dialogueEvent.questState) == true;
+                    var questLog = FindFirstObjectByType<QuestLogSaveComponent>(FindObjectsInactive.Include);
+                    return questLog?.FindDefinition(dialogueEvent.key) != null &&
+                        questLog.SetQuestState(dialogueEvent.key, dialogueEvent.questState);
                 case DialogueEventType.TrackQuest:
                     return FindFirstObjectByType<QuestLogSaveComponent>(
                         FindObjectsInactive.Include)?.TrackQuest(
@@ -780,8 +883,8 @@ namespace DiviniumShardana.Dialogue
                     environment.ClearWeatherOverride();
                     return true;
                 case DialogueEventType.BeginStorySequence:
-                    return StoryFlowController.TryStartSequence(
-                        dialogueEvent.key);
+                    return StoryFlowController.Instance != null &&
+                        StoryFlowController.Instance.BeginSequenceForCommit(dialogueEvent.key);
                 case DialogueEventType.DiscoverInvestigationClue:
                     InvestigationStateSaveComponent investigation =
                         FindFirstObjectByType<
@@ -885,7 +988,15 @@ namespace DiviniumShardana.Dialogue
             }
 
             RefreshToolLabels();
-            if (waitingForChoice)
+            if (pendingCommitRetry != null)
+            {
+                RenderCommitFailure();
+            }
+            else if (completionMessageIndex >= 0)
+            {
+                PresentCompletionMessage();
+            }
+            else if (waitingForChoice)
             {
                 PresentChoiceNode(currentNode, false);
             }
@@ -1007,7 +1118,7 @@ namespace DiviniumShardana.Dialogue
             {
                 Select(sceneView.CloseLogButton?.gameObject);
             }
-            else if (waitingForChoice && VisibleChoiceCount > 0)
+            else if (pendingCommitRetry == null && waitingForChoice && VisibleChoiceCount > 0)
             {
                 Select(sceneView.Choices[0].Button?.gameObject);
                 PreviewChoice(0);

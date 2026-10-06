@@ -1,0 +1,114 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e8c89de5bc410d77b496fd039e7ff00, type: 3}
+  m_Name: BoccheDawn
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Dialogue.DialogueAsset
+  conversationId: gf01_bocche_dawn
+  presentationMode: 0
+  protagonistProfile: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
+  visualNovelBackground: {fileID: 0}
+  startNodeId: TXT_ND_C1_016_DESC_01
+  nodes:
+  - nodeId: TXT_ND_C1_016_DESC_01
+    type: 0
+    speaker: {fileID: 0}
+    text:
+      tableName: Dialogue
+      entryKey: TXT_ND_C1_016_DESC_01
+      englishFallback: All'alba, Kaelo e Jonah sono fuori dalle Bocche. Atlantide
+        si staglia in lontananza.
+      italianFallback: All'alba, Kaelo e Jonah sono fuori dalle Bocche. Atlantide
+        si staglia in lontananza.
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    autoAdvanceDelay: 3
+    nextNodeId: TXT_ND_C1_016_01
+    choices: []
+    events: []
+  - nodeId: TXT_ND_C1_016_01
+    type: 0
+    speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: TXT_ND_C1_016_01
+      englishFallback: "\xC8 gi\xE0 mattina?"
+      italianFallback: "\xC8 gi\xE0 mattina?"
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    autoAdvanceDelay: 2.2
+    nextNodeId: TXT_ND_C1_016_02
+    choices: []
+    events: []
+  - nodeId: TXT_ND_C1_016_02
+    type: 0
+    speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: TXT_ND_C1_016_02
+      englishFallback: Sta sorgendo il sole.
+      italianFallback: Sta sorgendo il sole.
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    autoAdvanceDelay: 3.2
+    minimumAdvanceDelay: 0.6
+    nextNodeId: TXT_ND_C1_016_03
+    choices: []
+    events: []
+  - nodeId: TXT_ND_C1_016_03
+    type: 0
+    speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: TXT_ND_C1_016_03
+      englishFallback: "Pensavo che non sarei pi\xF9 uscito."
+      italianFallback: "Pensavo che non sarei pi\xF9 uscito."
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    autoAdvanceDelay: 2.2
+    nextNodeId: TXT_ND_C1_016_04
+    choices: []
+    events: []
+  - nodeId: TXT_ND_C1_016_04
+    type: 0
+    speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: TXT_ND_C1_016_04
+      englishFallback: E invece eccoci.
+      italianFallback: E invece eccoci.
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    autoAdvanceDelay: 2.2
+    nextNodeId: end
+    choices: []
+    events: []
+  - nodeId: end
+    type: 3
+    speaker: {fileID: 0}
+    text:
+      tableName: Dialogue
+      entryKey: 
+      englishFallback: 
+      italianFallback: 
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    autoAdvanceDelay: 2
+    nextNodeId: 
+    choices: []
+    events: []
+  completionMessages: []

@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c78f6046250c1535e9256048b1f259ff, type: 3}
+  m_Name: SaDomuFirstEvening
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Story.StorySequenceDefinition
+  sequenceId: gf01_first_evening
+  displayName:
+    tableName: UI_Story
+    entryKey: gf01.shelter.evening
+    englishFallback: Prima serata
+    italianFallback: Prima serata
+  prerequisites:
+    matchMode: 0
+    conditions:
+    - kind: 4
+      key: gf01_sa_domu_habitable
+      secondaryKey:
+      questState: 2
+      negate: 0
+    - kind: 14
+      key: gf01_sa_domu_first_rest
+      secondaryKey:
+      questState: 2
+      negate: 0
+    - kind: 3
+      key: gf01_sa_domu_evening
+      secondaryKey:
+      questState: 2
+      negate: 0
+  repeatable: 0
+  slideshow: {fileID: 11400000, guid: 206fb5cbe74c6ff6da1df2723238b284, type: 2}
+  unlockFlags: []
+  questEffects: []
+  beginStoryDayId:
+  setTimeOfDayPhase: 0
+  timeOfDayPhase: 4
+  weatherEffect: 0
+  weatherId:
+  nextSequenceId:
+  autoSaveOnComplete: 1
+  fixedExperience: 0
+  experienceRecipients: []
+  destinationSceneName:
+  destinationArrivalId:
+  saveBeforeSceneTransition: 1

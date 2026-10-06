@@ -45,10 +45,11 @@ namespace DiviniumShardana.Quests
         [SerializeField] private InventorySaveComponent inventory;
         [SerializeField] private CombatBalanceProfile balanceProfile;
         [SerializeField] private GameSaveSession saveSession;
-        [SerializeField] private bool saveAfterGrant = true;
 
         private bool rewardsDirty = true;
         private bool claimingRewards;
+        private float nextRetryAt;
+        public string LastCommitError { get; private set; }
 
         public event Action<IReadOnlyList<QuestRewardGrantResult>> RewardsGranted;
 
@@ -95,7 +96,7 @@ namespace DiviniumShardana.Quests
 
         private void LateUpdate()
         {
-            if (rewardsDirty)
+            if (rewardsDirty && Time.unscaledTime >= nextRetryAt)
             {
                 ClaimPendingRewards();
             }
@@ -112,57 +113,64 @@ namespace DiviniumShardana.Quests
         public IReadOnlyList<QuestRewardGrantResult> ClaimPendingRewards(
             bool saveAfterClaim = true)
         {
+            // Retained for callers without an active slot; live grants always persist together.
             var granted = new List<QuestRewardGrantResult>();
-            if (claimingRewards ||
+            if (saveSession != null && saveSession.IsSavingSuspended || claimingRewards ||
                 questLog == null ||
                 party == null ||
-                inventory == null)
+                inventory == null || FindPendingQuest() == null)
             {
                 return granted;
             }
+            string id = "quest_rewards." + FindPendingQuest().questId;
+            bool committed = GameSaveCommitCoordinator.TryExecute(saveSession, id,
+                new IGameSaveParticipant[] { questLog, party, inventory },
+                () => ApplyPendingRewardsForCommit(granted), out string error);
+            if (!committed && error != LastCommitError)
+                Debug.LogWarning("Quest reward commit '" + id + "' failed: " + error, this);
+            LastCommitError = error;
+            rewardsDirty = FindPendingQuest() != null;
+            nextRetryAt = Time.unscaledTime + 1f;
+            if (!committed) granted.Clear();
+            return granted;
+        }
 
+        internal bool ApplyPendingRewardsForCommit(List<QuestRewardGrantResult> granted)
+        {
+            if (claimingRewards || questLog == null || party == null || inventory == null) return false;
             claimingRewards = true;
-            rewardsDirty = false;
             try
             {
-                const int maximumClaimsPerPass = 64;
-                for (int claimIndex = 0;
-                     claimIndex < maximumClaimsPerPass;
-                     claimIndex++)
+                for (int index = 0; index < 64; index++)
                 {
-                    QuestSaveData pendingQuest = FindPendingQuest();
-                    if (pendingQuest == null)
-                    {
-                        break;
-                    }
-
-                    QuestRewardGrantResult result = GrantRewards(pendingQuest);
-                    if (!questLog.TryMarkRewardsClaimed(pendingQuest.questId))
-                    {
-                        break;
-                    }
+                    QuestSaveData quest = FindPendingQuest();
+                    if (quest == null) break;
+                    QuestDefinition definition = questLog.FindDefinition(quest.questId);
+                    if (definition == null) throw new InvalidOperationException("Missing quest reward definition: " + quest.questId);
+                    if (definition.Rewards.ExpectedLevelExperienceFraction > 0f && balanceProfile == null)
+                        throw new InvalidOperationException("Missing balance profile for quest rewards: " + quest.questId);
+                    foreach (string characterId in party.ActiveCharacterIds)
+                        if (party.FindMember(characterId) == null || party.FindDefinition(characterId) == null)
+                            throw new InvalidOperationException("Missing quest reward recipient: " + characterId);
+                    foreach (QuestItemReward item in definition.Rewards.Items)
+                        if (item == null || !inventory.CanGrantReward(item.ItemId, item.Quantity))
+                            throw new InvalidOperationException("Invalid quest item reward: " + quest.questId);
+                    QuestRewardGrantResult result = GrantRewards(quest);
+                    if (!questLog.TryMarkRewardsClaimed(quest.questId)) return false;
                     granted.Add(result);
                 }
-
                 if (granted.Count > 0)
                 {
-                    RewardsGranted?.Invoke(granted);
-                    if (saveAfterGrant &&
-                        saveAfterClaim &&
-                        saveSession != null &&
-                        saveSession.CurrentSave != null)
-                    {
-                        saveSession.SaveNow();
-                    }
+                    var published = granted.ToArray();
+                    GameSaveSession.PublishAfterRestore(() => RewardsGranted?.Invoke(published));
                 }
+                return true;
             }
             finally
             {
                 claimingRewards = false;
                 rewardsDirty = FindPendingQuest() != null;
             }
-
-            return granted;
         }
 
         private QuestRewardGrantResult GrantRewards(QuestSaveData quest)
@@ -174,14 +182,7 @@ namespace DiviniumShardana.Quests
                 QuestId = quest.questId,
                 Definition = definition
             };
-            if (definition == null)
-            {
-                Debug.LogWarning(
-                    "Cannot resolve reward definition for completed quest '" +
-                    quest.questId + "'.",
-                    this);
-                return result;
-            }
+            if (definition == null) throw new InvalidOperationException("Missing quest reward definition: " + quest.questId);
 
             QuestRewardDefinition rewards = definition.Rewards;
             result.ExperiencePerMember = CalculateExperienceReward(
@@ -203,11 +204,11 @@ namespace DiviniumShardana.Quests
                     continue;
                 }
 
-                inventory.TryAddItem(
+                if (!inventory.TryGrantReward(
                     reward.ItemId,
                     reward.Quantity,
                     out int accepted,
-                    out int overflow);
+                    out int overflow)) throw new InvalidOperationException("Invalid quest item reward: " + reward.ItemId);
                 result.Items.Add(new QuestItemRewardResult
                 {
                     ItemId = reward.ItemId,

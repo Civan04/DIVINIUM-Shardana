@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
+using DiviniumShardana.SaveSystem;
 
 namespace DiviniumShardana.World
 {
@@ -206,7 +207,7 @@ namespace DiviniumShardana.World
             }
             currentPhase = phase;
             TransitionToCurrentState(duration);
-            StateChanged?.Invoke();
+            GameSaveSession.PublishAfterRestore(() => StateChanged?.Invoke());
             return true;
         }
 
@@ -237,7 +238,7 @@ namespace DiviniumShardana.World
             }
             weatherOverride = weather;
             TransitionToCurrentState(duration);
-            StateChanged?.Invoke();
+            GameSaveSession.PublishAfterRestore(() => StateChanged?.Invoke());
             return true;
         }
 
@@ -249,14 +250,14 @@ namespace DiviniumShardana.World
             }
             weatherOverride = null;
             TransitionToCurrentState(duration);
-            StateChanged?.Invoke();
+            GameSaveSession.PublishAfterRestore(() => StateChanged?.Invoke());
         }
 
         public void SetWeatherIntensity(float intensity, float duration = -1f)
         {
             weatherIntensity = Mathf.Clamp01(intensity);
             TransitionToCurrentState(duration);
-            StateChanged?.Invoke();
+            GameSaveSession.PublishAfterRestore(() => StateChanged?.Invoke());
         }
 
         public WeatherProfile FindWeatherProfile(string weatherId)
@@ -311,7 +312,7 @@ namespace DiviniumShardana.World
             weatherIntensity = Mathf.Clamp01(state.weatherIntensity);
             weatherOverride = state.hasWeatherOverride ? FindWeatherProfile(state.weatherOverrideId) : null;
             TransitionToCurrentState(immediate ? 0f : defaultTransitionDuration);
-            StateChanged?.Invoke();
+            GameSaveSession.PublishAfterRestore(() => StateChanged?.Invoke());
             return true;
         }
 
@@ -356,7 +357,7 @@ namespace DiviniumShardana.World
             TransitionToCurrentState(duration);
             if (notify)
             {
-                StateChanged?.Invoke();
+                GameSaveSession.PublishAfterRestore(() => StateChanged?.Invoke());
             }
             return true;
         }
@@ -470,6 +471,11 @@ namespace DiviniumShardana.World
 
         private void TransitionToCurrentState(float requestedDuration)
         {
+            if (GameSaveCommitCoordinator.IsCommitting)
+            {
+                GameSaveCommitCoordinator.Publish(() => TransitionToCurrentState(requestedDuration));
+                return;
+            }
             TimeOfDayProfile timeProfile = FindTimeProfile(currentPhase);
             if (timeProfile == null)
             {

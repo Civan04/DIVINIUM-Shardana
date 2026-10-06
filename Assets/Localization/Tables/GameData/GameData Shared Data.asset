@@ -1095,6 +1095,174 @@ MonoBehaviour:
     m_Key: encounter.gf01_veins_patrol.field
     m_Metadata:
       m_Items: []
+  - m_Id: 26010871067545600
+    m_Key: enemy.concord_guard_c1_patrol.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26010871067545601
+    m_Key: enemy.concord_guard_c1_patrol.archetype
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26010871067545602
+    m_Key: enemy.concord_guard_c1_patrol.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26010871067545603
+    m_Key: enemy.pressure_regulator_c1_patrol.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26010871067545604
+    m_Key: enemy.pressure_regulator_c1_patrol.archetype
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26010871067545605
+    m_Key: enemy.pressure_regulator_c1_patrol.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26051520215093248
+    m_Key: encounter.gf01_veins_patrol.formation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26084689349939200
+    m_Key: technique.c1.checkpoint_lunge.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26084689354133504
+    m_Key: technique.c1.checkpoint_lunge.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26084689354133505
+    m_Key: enemy.concord_guard_c1_shield.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26084689354133506
+    m_Key: enemy.concord_guard_c1_shield.archetype
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26084689354133507
+    m_Key: enemy.concord_guard_c1_shield.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26084689354133508
+    m_Key: enemy.concord_guard_c1_pole.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26084689354133509
+    m_Key: enemy.concord_guard_c1_pole.archetype
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26084689354133510
+    m_Key: enemy.concord_guard_c1_pole.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26084689354133511
+    m_Key: encounter.gf01_veins_checkpoint.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26084689354133512
+    m_Key: encounter.gf01_veins_checkpoint.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26095108521168896
+    m_Key: quest.objective.gf01_collector.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26102419297898496
+    m_Key: technique.c1.outlet_redistribution.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26102419302092800
+    m_Key: technique.c1.outlet_redistribution.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26102419302092801
+    m_Key: technique.c1.outlet_discharge.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26102419302092802
+    m_Key: technique.c1.outlet_discharge.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26102419302092803
+    m_Key: technique.c1.outlet_pressure_impulse.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26102419302092804
+    m_Key: technique.c1.outlet_pressure_impulse.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26102419302092805
+    m_Key: enemy.pressure_regulator_c1_outlet.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26102419302092806
+    m_Key: enemy.pressure_regulator_c1_outlet.archetype
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26102419302092807
+    m_Key: enemy.pressure_regulator_c1_outlet.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26102419302092808
+    m_Key: enemy.vein_pulsator_c1_outlet.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26102419302092809
+    m_Key: enemy.vein_pulsator_c1_outlet.archetype
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26102419302092810
+    m_Key: enemy.vein_pulsator_c1_outlet.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26102419302092811
+    m_Key: encounter.gf01_veins_outlet_guard.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26102419302092812
+    m_Key: encounter.gf01_veins_outlet_guard.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26340788149915648
+    m_Key: quest.objective.gf01_open_bocche.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26420630132330496
+    m_Key: technique.c1.maintenance_discharge.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26420630136524800
+    m_Key: technique.c1.maintenance_discharge.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26420630136524801
+    m_Key: enemy.pressure_regulator_c1_maintenance_elite.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26420630136524802
+    m_Key: enemy.pressure_regulator_c1_maintenance_elite.archetype
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26420630136524803
+    m_Key: enemy.pressure_regulator_c1_maintenance_elite.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26420630136524804
+    m_Key: encounter.gf01_veins_maintenance_elite.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26420630136524805
+    m_Key: encounter.gf01_veins_maintenance_elite.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26721076378046464
+    m_Key: quest.objective.gf01_leave_cells.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26721076403212288
+    m_Key: quest.objective.gf01_close_first_evening.description
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

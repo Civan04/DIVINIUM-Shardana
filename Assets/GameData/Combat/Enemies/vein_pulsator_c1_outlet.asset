@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7be6156b60ba95b5f95d4186f69966f1, type: 3}
+  m_Name: vein_pulsator_c1_outlet
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Combat.EnemyDefinition
+  enemyId: vein_pulsator_c1_outlet
+  displayName:
+    tableName: GameData
+    entryKey: enemy.vein_pulsator_c1_outlet.name
+    englishFallback: Pulsatore delle Vene
+    italianFallback: Pulsatore delle Vene
+  archetypeName:
+    tableName: GameData
+    entryKey: enemy.vein_pulsator_c1_outlet.archetype
+    englishFallback: Costrutto
+    italianFallback: Costrutto
+  description:
+    tableName: GameData
+    entryKey: enemy.vein_pulsator_c1_outlet.description
+    englishFallback: Presidio delle Bocche.
+    italianFallback: Presidio delle Bocche.
+  level: 3
+  nature: 1
+  affinityType: 2
+  basicAttackType: 2
+  baseCriticalChance: 0.03
+  stats:
+    maxHealth: 90
+    attack: 17
+    defense: 14
+    technique: 22
+    speed: 18
+    accuracy: 99
+    evasion: 6
+  aiProfile: 11
+  elite: 0
+  statusResistance: 0
+  techniques:
+  - {fileID: 11400000, guid: 7a2aae31a648b545baf3fdc679691533, type: 2}
+  - {fileID: 11400000, guid: 1ed579d990345ec26b87840c813aef0d, type: 2}
+  experienceReward: 50
+  bronzeReward: 17
+  portrait: {fileID: 0}

@@ -688,6 +688,163 @@ MonoBehaviour:
     m_Localized: Hide log
     m_Metadata:
       m_Items: []
+  - m_Id: 25049197162500096
+    m_Localized: "Scegli un comando per Kaelo, poi conferma. L'ordine delle azioni
+      dipende dalla Velocit\xE0 e dal comando scelto."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25049197162500097
+    m_Localized: Gli HP indicano quanta resistenza ti rimane. Controllali prima di
+      scegliere la prossima azione.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25049197162500098
+    m_Localized: Le tecniche consumano Energia. Attacco, Difendi e Schiva permettono
+      di recuperarla; Cura non ne genera.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25049197162500099
+    m_Localized: Attacco colpisce un avversario e genera 10 Energia.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25049197162500100
+    m_Localized: Difendi dimezza i danni ricevuti fino alla tua prossima azione e
+      genera 15 Energia.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25049197162500101
+    m_Localized: "Schiva aumenta la probabilit\xE0 di evitare i colpi fino alla tua
+      prossima azione. Non garantisce di riuscirci e non evita gli attacchi infallibili."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25049197162500102
+    m_Localized: "Cura recupera una parte degli HP. Kaelo pu\xF2 usarla una sola
+      volta in questo combattimento."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25049197162500103
+    m_Localized: "Occhio dell'Abisso \xE8 disponibile tra le tecniche. Costo: 25
+      Energia."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25049197162500104
+    m_Localized: Seleziona Occhio dell'Abisso e scegli il Guerriero come bersaglio
+      del Marchio. La lettura riguarda la formazione avversaria presente.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25049197162500105
+    m_Localized: "Occhio rivela i dettagli delle intenzioni fino alla conferma della
+      tua prossima selezione. Il Marchio sul bersaglio dura 3 round. Il prossimo
+      attacco di Kaelo contro di lui non mancher\xE0."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25308632380313600
+    m_Localized: "Scegli un'azione per ogni alleato in grado di agire, poi conferma
+      il gruppo. L'ordine di esecuzione dipende da Velocit\xE0 e comando, non dall'ordine
+      in cui li selezioni."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25349281494306816
+    m_Localized: "Controlla chi ricever\xE0 l'effetto prima di confermare. Gli attacchi
+      e i comandi di supporto non hanno gli stessi bersagli."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25349281532055552
+    m_Localized: "Con Consiglio del Re Caduto, Jonah pu\xF2 sostenere Kaelo invece
+      di attaccare. Costa 25 Energia e non \xE8 una cura. Puoi anche scegliere un'altra
+      azione."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25349281532055553
+    m_Localized: ATK e VEL dell'alleato +20% per 2 round; prossima tecnica -10 Energia.
+      Non puoi scegliere Jonah come bersaglio.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25349281532055554
+    m_Localized: 'Controlla la previsione delle azioni: scegliere Consiglio non garantisce
+      che Jonah agisca prima di Kaelo.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25349281532055555
+    m_Localized: "Il Regolatore ha scelto Valvola Chiusa. La protezione entrer\xE0
+      in effetto quando eseguir\xE0 il comando."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25349281532055556
+    m_Localized: "Il Regolatore \xE8 in difesa: i danni che riceve sono ridotti fino
+      alla sua prossima azione."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25382450654318592
+    m_Localized: Affondo di arresto preparato su {0}. Rilascio previsto nel prossimo
+      round.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25382450658512896
+    m_Localized: "Il bersaglio dell'Affondo pu\xF2 usare Difendi o Schiva. Puoi anche
+      mettere KO la guardia con asta prima del rilascio. Controlla l'ordine delle
+      azioni."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25382450658512897
+    m_Localized: Affondo di arresto annullato.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25382450658512898
+    m_Localized: Il Posto di blocco richiede Kaelo e Jonah nel gruppo attivo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25400180568723456
+    m_Localized: Il Presidio delle Bocche richiede Kaelo e Jonah nel gruppo attivo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25400180602277888
+    m_Localized: 'Pulsatore delle Vene: Protetto per 2 round. Il KO del Regolatore
+      non rimuove la protezione.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25400180602277889
+    m_Localized: Scarica preparata su {0}. Rilascio previsto nel prossimo round.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25400180602277890
+    m_Localized: "Puoi colpire il Pulsatore anche se \xE8 Protetto. Il bersaglio
+      della Scarica pu\xF2 usare Difendi o Schiva. Abbattere il Regolatore non annulla
+      la carica."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25400180602277891
+    m_Localized: Scarica annullata.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25400180602277892
+    m_Localized: "Occhio non rimuove Protetto n\xE9 interrompe la carica. Il prossimo
+      attacco di Kaelo contro il bersaglio marcato non mancher\xE0."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25400180602277893
+    m_Localized: '{0}: Rallentato per 1 round.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25718391436709888
+    m_Localized: Il Custode della manutenzione richiede Kaelo e Jonah nel gruppo
+      attivo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25718391440904192
+    m_Localized: "Scarico di manutenzione preparato. Nel prossimo round colpir\xE0
+      l'intero gruppo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25718391440904193
+    m_Localized: "Difendi pu\xF2 ridurre il danno per ciascun alleato che lo usa.
+      Puoi anche tentare Schiva o cercare il KO del custode prima del rilascio."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25718391440904194
+    m_Localized: Scarico di manutenzione annullato.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

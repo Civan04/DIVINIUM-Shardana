@@ -7,6 +7,7 @@ namespace DiviniumShardana.Story
 {
     [DefaultExecutionOrder(-26)]
     [DisallowMultipleComponent]
+    [GameSaveRestoreOrder(GameSaveRestorePhase.Data, 70)]
     public sealed class StoryFlowStateSaveComponent :
         MonoBehaviour,
         IGameSaveParticipant
@@ -52,7 +53,7 @@ namespace DiviniumShardana.Story
 
             currentChapterId = normalizedChapter;
             activeSequenceId = normalizedSequence;
-            Changed?.Invoke();
+            GameSaveSession.PublishAfterRestore(() => Changed?.Invoke());
             return true;
         }
 
@@ -74,7 +75,7 @@ namespace DiviniumShardana.Story
                 completedSequenceIds.Sort(StringComparer.Ordinal);
             }
             activeSequenceId = string.Empty;
-            Changed?.Invoke();
+            GameSaveSession.PublishAfterRestore(() => Changed?.Invoke());
             return true;
         }
 
@@ -89,7 +90,7 @@ namespace DiviniumShardana.Story
                 return false;
             }
             activeSequenceId = string.Empty;
-            Changed?.Invoke();
+            GameSaveSession.PublishAfterRestore(() => Changed?.Invoke());
             return true;
         }
 
@@ -165,7 +166,7 @@ namespace DiviniumShardana.Story
                 }
             }
             NormalizeState();
-            Changed?.Invoke();
+            GameSaveSession.PublishAfterRestore(() => Changed?.Invoke());
         }
 
         private void NormalizeState()

@@ -26,9 +26,24 @@ MonoBehaviour:
       secondaryKey: 
       questState: 2
       negate: 0
+    - kind: 14
+      key: pz_c1_ven_01
+      secondaryKey:
+      questState: 2
+      negate: 0
     - kind: 7
       key: gf01_veins_patrol
       secondaryKey: 
+      questState: 2
+      negate: 0
+    - kind: 14
+      key: pz_c1_ven_02
+      secondaryKey:
+      questState: 2
+      negate: 0
+    - kind: 7
+      key: gf01_veins_checkpoint
+      secondaryKey:
       questState: 2
       negate: 0
     - kind: 10
@@ -36,10 +51,19 @@ MonoBehaviour:
       secondaryKey: 
       questState: 2
       negate: 0
+    - kind: 7
+      key: gf01_veins_outlet_guard
+      secondaryKey:
+      questState: 2
+      negate: 0
+    - kind: 14
+      key: pz_c1_ven_04
+      secondaryKey:
+      questState: 2
+      negate: 0
   repeatable: 0
-  slideshow: {fileID: 11400000, guid: 2a5d71f6a5640ac12b015ee8bf403e01, type: 2}
+  slideshow: {fileID: 0}
   unlockFlags:
-  - gf01_logo_shown
   - gf01_veins_cleared
   questEffects: []
   beginStoryDayId: 
@@ -49,6 +73,10 @@ MonoBehaviour:
   weatherId: 
   nextSequenceId: 
   autoSaveOnComplete: 1
-  destinationSceneName: Chapter01_SaDomu
-  destinationArrivalId: sa_domu_entry
+  fixedExperience: 122
+  experienceRecipients:
+  - kaelo
+  - jonah
+  destinationSceneName: Chapter01_Veins
+  destinationArrivalId: veins_exterior
   saveBeforeSceneTransition: 1

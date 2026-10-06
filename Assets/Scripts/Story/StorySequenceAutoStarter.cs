@@ -1,5 +1,7 @@
 using System.Collections;
 using UnityEngine;
+using DiviniumShardana.SaveSystem;
+using DiviniumShardana.UI;
 
 namespace DiviniumShardana.Story
 {
@@ -27,6 +29,7 @@ namespace DiviniumShardana.Story
 
         private IEnumerator Start()
         {
+            while (!GameSaveSession.IsGameplayReady || LoadingScreen.IsLoading) yield return null;
             if (initialDelay > 0f)
             {
                 yield return new WaitForSecondsRealtime(initialDelay);

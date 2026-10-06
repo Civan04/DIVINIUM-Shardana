@@ -12,6 +12,20 @@ namespace DiviniumShardana.Story
 
         public static string PendingArrivalId => pendingArrivalId;
 
+        internal static bool CanTravel(string sceneName, string arrivalId) =>
+            !LoadingScreen.IsLoading && !string.IsNullOrWhiteSpace(sceneName) &&
+            !string.IsNullOrWhiteSpace(arrivalId) && Application.CanStreamedLevelBeLoaded(sceneName.Trim());
+
+        internal static bool TravelWithCommittedSnapshot(GameSaveData snapshot)
+        {
+            if (snapshot == null || !CanTravel(snapshot.sceneName,
+                    SceneArrivalCoordinator.GetPendingArrival(snapshot)) ||
+                !GameSaveSession.QueueRestoreForNextScene(snapshot)) return false;
+            pendingArrivalId = SceneArrivalCoordinator.GetPendingArrival(snapshot);
+            LoadingScreen.LoadScene(snapshot.sceneName);
+            return true;
+        }
+
         [RuntimeInitializeOnLoadMethod(
             RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetState()
@@ -27,7 +41,7 @@ namespace DiviniumShardana.Story
         {
             string sceneName = destinationSceneName?.Trim();
             string arrivalId = NormalizeId(destinationArrivalId);
-            if (LoadingScreen.IsLoading ||
+            if (saveSession != null && saveSession.IsSavingSuspended || LoadingScreen.IsLoading ||
                 string.IsNullOrEmpty(sceneName) ||
                 string.IsNullOrEmpty(arrivalId) ||
                 !Application.CanStreamedLevelBeLoaded(sceneName))
@@ -87,6 +101,7 @@ namespace DiviniumShardana.Story
                     slotIndex = -1,
                     sceneName = SceneManager.GetActiveScene().name
                 };
+            if (snapshot == null) return null;
             snapshot.sceneName = sceneName;
             SceneArrivalCoordinator.SetPendingArrival(
                 snapshot,

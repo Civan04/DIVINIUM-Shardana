@@ -77,6 +77,7 @@ namespace DiviniumShardana.UI
 
         [Header("Scene Flow")]
         [SerializeField] private string newGameSceneName = "";
+        [SerializeField] private string newGameArrivalId = "";
         [SerializeField] private string loadGameSceneName = "";
         [SerializeField] private string defaultLocationName = "Prologue";
 
@@ -193,6 +194,7 @@ namespace DiviniumShardana.UI
             ContinuingGame,
             LoadingGame,
             SaveUnavailable,
+            SaveWriteFailed,
             NewGameCreated,
             QuittingGame,
             SettingsApplied,
@@ -770,7 +772,7 @@ namespace DiviniumShardana.UI
 
             if (continueButton != null)
             {
-                continueButton.interactable = hasSave;
+                continueButton.interactable = GetLatestSaveSlotIndex() >= 0;
             }
 
             if (loadGameButton != null)
@@ -902,7 +904,16 @@ namespace DiviniumShardana.UI
 
         private void StartNewGameInSlot(int slotIndex)
         {
-            CreateOrUpdateSaveSlot(slotIndex, defaultLocationName);
+            if (!CreateOrUpdateSaveSlot(slotIndex, defaultLocationName))
+            {
+                SetStatus(TextToken.SaveWriteFailed);
+                string message = Translate(TextToken.SaveWriteFailed);
+                ShowConfirmation(
+                    "Save failed", "Salvataggio non riuscito",
+                    message, message, "Back", "Indietro",
+                    StartNewGame, loadGameGroup);
+                return;
+            }
             RefreshSaveSlots();
             RefreshMainMenuState();
             SetStatus(TextToken.StartingNewGame);
@@ -935,7 +946,7 @@ namespace DiviniumShardana.UI
         private void LoadGameFromSlot(int slotIndex)
         {
             RefreshSaveSlots();
-            if (slotIndex < 0 || slotIndex >= saveSlots.Length || saveSlots[slotIndex] == null || !saveSlots[slotIndex].exists)
+            if (slotIndex < 0 || slotIndex >= saveSlots.Length || saveSlots[slotIndex] == null || !saveSlots[slotIndex].canLoad)
             {
                 SetStatus(TextToken.SaveUnavailable);
                 return;
@@ -1020,6 +1031,8 @@ namespace DiviniumShardana.UI
             return new SaveSlotInfo
             {
                 exists = true,
+                canLoad = metadata.CanLoad,
+                loadStatus = metadata.loadStatus,
                 slotIndex = slotIndex,
                 saveId = metadata.saveId,
                 location = metadata.location,
@@ -1032,17 +1045,23 @@ namespace DiviniumShardana.UI
             };
         }
 
-        private void CreateOrUpdateSaveSlot(int slotIndex, string location)
+        private bool CreateOrUpdateSaveSlot(int slotIndex, string location)
         {
             if (slotIndex < 0 || slotIndex >= saveSlots.Length)
             {
-                return;
+                return false;
             }
 
             string sceneName = string.IsNullOrEmpty(newGameSceneName) ? SceneManager.GetActiveScene().name : newGameSceneName;
-            GameSaveData data = GameSaveManager.CreateNewGame(slotIndex, sceneName, string.IsNullOrEmpty(location) ? defaultLocationName : location);
-            saveSlots[slotIndex] = data != null ? LoadSaveSlot(slotIndex) : new SaveSlotInfo { exists = false, slotIndex = slotIndex };
+            GameSaveData data = GameSaveManager.CreateNewGame(slotIndex, sceneName,
+                string.IsNullOrEmpty(location) ? defaultLocationName : location, newGameArrivalId);
+            if (data == null)
+            {
+                return false;
+            }
+            saveSlots[slotIndex] = LoadSaveSlot(slotIndex);
             SetStatus(TextToken.NewGameCreated);
+            return true;
         }
 
         private bool HasAnySaveSlot()
@@ -1064,7 +1083,7 @@ namespace DiviniumShardana.UI
             long latestTicks = long.MinValue;
             for (int i = 0; i < saveSlots.Length; i++)
             {
-                if (saveSlots[i] != null && saveSlots[i].exists && saveSlots[i].savedAtUtcTicks > latestTicks)
+                if (saveSlots[i] != null && saveSlots[i].canLoad && saveSlots[i].savedAtUtcTicks > latestTicks)
                 {
                     latestTicks = saveSlots[i].savedAtUtcTicks;
                     latestIndex = i;
@@ -1092,7 +1111,8 @@ namespace DiviniumShardana.UI
             {
                 SaveSlotInfo slot = saveSlots[i];
                 bool hasSave = slot != null && slot.exists;
-                bool canSelect = saveSlotMenuMode == SaveSlotMenuMode.NewGame || hasSave;
+                bool canSelect = saveSlotMenuMode == SaveSlotMenuMode.NewGame ||
+                    (slot != null && slot.canLoad);
                 saveSlotButtons[i].interactable = canSelect;
 
                 if (hasSave)
@@ -1132,15 +1152,27 @@ namespace DiviniumShardana.UI
 
         private string FormatSaveSlot(SaveSlotInfo slot)
         {
+            if (!slot.canLoad)
+            {
+                string reason = slot.loadStatus == GameSaveLoadStatus.UnsupportedVersion
+                    ? Localize("Incompatible version", "Versione incompatibile")
+                    : slot.loadStatus == GameSaveLoadStatus.ReadError
+                        ? Localize("Read error", "Errore di lettura")
+                        : Localize("Corrupt save", "Salvataggio danneggiato");
+                return "Slot " + (slot.slotIndex + 1) + " - " + reason;
+            }
             DateTime savedAt = new DateTime(slot.savedAtUtcTicks, DateTimeKind.Utc).ToLocalTime();
             string timestamp = savedAt.ToString("yyyy-MM-dd HH:mm");
             string location = string.IsNullOrEmpty(slot.location) ? defaultLocationName : slot.location;
             int progress = Mathf.Clamp(slot.progressPercent, 0, 100);
             string progressText = Localize("Progress", "Progresso") + " " + progress + "%";
             string playtimeText = FormatPlaytime(slot.playtimeSeconds);
-            return Localize(
+            string label = Localize(
                 "Slot " + (slot.slotIndex + 1) + " - " + location + Environment.NewLine + progressText + " - " + playtimeText + " - " + timestamp,
                 "Slot " + (slot.slotIndex + 1) + " - " + location + Environment.NewLine + progressText + " - " + playtimeText + " - " + timestamp);
+            return slot.loadStatus == GameSaveLoadStatus.RecoveredBackup
+                ? label + Environment.NewLine + Localize("Recovered from backup", "Recuperato dal backup")
+                : label;
         }
 
         private string FormatPlaytime(double playtimeSeconds)
@@ -1373,7 +1405,8 @@ namespace DiviniumShardana.UI
 
         private bool IsErrorStatus(TextToken token)
         {
-            return token == TextToken.SaveUnavailable || token == TextToken.BindingConflict;
+            return token == TextToken.SaveUnavailable || token == TextToken.SaveWriteFailed ||
+                token == TextToken.BindingConflict;
         }
 
         private void ClearStatus()
@@ -1403,7 +1436,9 @@ namespace DiviniumShardana.UI
                 case TextToken.LoadingGame:
                     return Localize(CommonLocalizationTable, "common.status.loading_game", "Loading game...", "Caricamento partita...");
                 case TextToken.SaveUnavailable:
-                    return Localize(CommonLocalizationTable, "common.status.save_unavailable", "No save system is connected yet.", "Nessun sistema di salvataggio collegato.");
+                    return Localize(CommonLocalizationTable, "common.status.save_load_failed", "The save could not be loaded.", "Impossibile caricare il salvataggio.");
+                case TextToken.SaveWriteFailed:
+                    return Localize(CommonLocalizationTable, "common.status.save_write_failed", "The game could not be saved. The previous save has been preserved.", "Impossibile salvare la partita. Il salvataggio precedente e stato conservato.");
                 case TextToken.NewGameCreated:
                     return Localize(CommonLocalizationTable, "common.status.new_game_prepared", "New game prepared.", "Nuova partita preparata.");
                 case TextToken.QuittingGame:
@@ -2066,6 +2101,8 @@ namespace DiviniumShardana.UI
         private sealed class SaveSlotInfo
         {
             public bool exists;
+            public bool canLoad;
+            public GameSaveLoadStatus loadStatus;
             public int slotIndex;
             public string saveId;
             public string location;

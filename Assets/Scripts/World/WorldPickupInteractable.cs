@@ -1,10 +1,14 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using DiviniumShardana.Audio;
 using DiviniumShardana.Gameplay;
+using DiviniumShardana.Dialogue;
 using DiviniumShardana.Inventory;
+using DiviniumShardana.Party;
 using DiviniumShardana.Quests;
 using DiviniumShardana.SaveSystem;
+using DiviniumShardana.Story;
 using UnityEngine;
 
 namespace DiviniumShardana.World
@@ -18,6 +22,7 @@ namespace DiviniumShardana.World
         [SerializeField] private string itemId;
         [SerializeField, Min(0)] private int itemQuantity = 1;
         [SerializeField, Min(0)] private int bronze;
+        [SerializeField] private bool criticalPickup;
         [SerializeField] private ExplorationStateSaveComponent state;
         [SerializeField] private InventorySaveComponent inventory;
         [SerializeField] private QuestLogSaveComponent questLog;
@@ -29,6 +34,27 @@ namespace DiviniumShardana.World
         [SerializeField, Min(0f)] private float bobAmplitude = 0.16f;
         [SerializeField, Min(0f)] private float bobSpeed = 2.2f;
         [SerializeField] private float rotationSpeed = 55f;
+        [SerializeField] private DialogueAsset inspectionDialogue;
+        [SerializeField] private LocalizedWorldText collectedMessage = new LocalizedWorldText();
+        [SerializeField] private LocalizedWorldText depletedMessage = new LocalizedWorldText();
+        [SerializeField] private StoryConditionSet accessConditions = new StoryConditionSet();
+        [SerializeField] private LocalizedWorldText capacityMessage = new LocalizedWorldText();
+        [SerializeField] private bool hideCollectedVisual;
+
+        public void ConfigureAccess(StoryConditionSet conditions, LocalizedWorldText fullMessage = null, bool hideAfterCollection = false)
+        {
+            accessConditions = conditions ?? new StoryConditionSet();
+            capacityMessage = fullMessage ?? new LocalizedWorldText();
+            hideCollectedVisual = hideAfterCollection;
+            RefreshAvailability();
+        }
+
+        public void ConfigurePresentation(DialogueAsset inspection, LocalizedWorldText collected, LocalizedWorldText depleted = null)
+        {
+            inspectionDialogue = inspection;
+            collectedMessage = collected ?? new LocalizedWorldText();
+            depletedMessage = depleted ?? new LocalizedWorldText();
+        }
 
         private Collider[] interactionColliders = Array.Empty<Collider>();
         private Vector3 visualBasePosition;
@@ -38,6 +64,8 @@ namespace DiviniumShardana.World
         public string ItemId => itemId;
         public int ItemQuantity => Mathf.Max(0, itemQuantity);
         public int Bronze => Mathf.Max(0, bronze);
+        public string LastCommitError { get; private set; }
+        public bool IsCritical => criticalPickup || ResolveInventory()?.FindDefinition(itemId)?.Category == ItemCategory.KeyItem;
         public bool IsCollected =>
             ResolveState()?.IsPickupCollected(pickupId) == true;
         public Transform InteractionTransform =>
@@ -70,7 +98,7 @@ namespace DiviniumShardana.World
 
         private void Update()
         {
-            if (visualRoot == null || !visualRoot.gameObject.activeSelf)
+            if (visualRoot == null || !visualRoot.gameObject.activeSelf || IsCollected)
             {
                 return;
             }
@@ -96,7 +124,8 @@ namespace DiviniumShardana.World
             IReadOnlyList<QuestInteractionProgressBinding>
                 configuredQuestProgress = null,
             Transform configuredInteractionPoint = null,
-            Transform configuredVisualRoot = null)
+            Transform configuredVisualRoot = null,
+            bool configuredCriticalPickup = false)
         {
             pickupId = NormalizeId(configuredPickupId);
             itemId = NormalizeId(configuredItemId);
@@ -111,21 +140,24 @@ namespace DiviniumShardana.World
                 : new List<QuestInteractionProgressBinding>();
             interactionPoint = configuredInteractionPoint;
             visualRoot = configuredVisualRoot;
+            criticalPickup = configuredCriticalPickup;
         }
 
         public bool CanInteract(GameObject interactor)
         {
-            return enabled &&
+            return GameSaveSession.IsGameplayReady && enabled &&
                 gameObject.activeInHierarchy &&
                 !string.IsNullOrWhiteSpace(pickupId) &&
                 HasReward &&
                 ResolveState() != null &&
                 ResolveInventory() != null &&
-                !IsCollected;
+                StoryConditionEvaluator.Evaluate(accessConditions, StoryConditionContext.ResolveScene()) &&
+                (!IsCollected || HasDepletedMessage);
         }
 
         public string GetPrompt()
         {
+            if (IsCollected && HasDepletedMessage) return depletedMessage.Resolve();
             return ExplorationLocalization.Get(
                 "pickup.collect",
                 "Collect {0}",
@@ -135,6 +167,10 @@ namespace DiviniumShardana.World
 
         public string Interact(GameObject interactor)
         {
+            LastCommitError = null;
+            if (!CanInteract(interactor)) return string.Empty;
+            if (GameSaveSession.IsGameplayReady && IsCollected && HasDepletedMessage)
+                return depletedMessage.Resolve();
             ExplorationStateSaveComponent resolvedState =
                 ResolveState();
             InventorySaveComponent resolvedInventory =
@@ -150,46 +186,74 @@ namespace DiviniumShardana.World
                     "Questo oggetto non e piu disponibile.");
             }
 
-            if (!string.IsNullOrEmpty(itemId) && itemQuantity > 0)
+            if (!GameSaveSession.IsGameplayReady || !HasReward || string.IsNullOrWhiteSpace(pickupId))
+                return FailedMessage();
+            if (inspectionDialogue != null && FindFirstObjectByType<DialogueSaveComponent>()?.HasCompleted(inspectionDialogue.ConversationId) != true)
             {
-                if (resolvedInventory.GetRemainingCapacity(itemId) <
+                DialogueController.TryStartDialogue(inspectionDialogue, gameObject);
+                return string.Empty;
+            }
+            bool hasItem = !string.IsNullOrEmpty(itemId) && itemQuantity > 0;
+            if (hasItem)
+            {
+                if (resolvedInventory.FindDefinition(itemId) == null) return FailedMessage();
+                if (!IsCritical && resolvedInventory.GetRemainingCapacity(itemId) <
                     itemQuantity)
                 {
                     UIAudioService.Play(UISound.Error);
+                    if (!string.IsNullOrWhiteSpace(capacityMessage?.EntryKey)) return capacityMessage.Resolve();
                     return ExplorationLocalization.Get(
                         "pickup.inventory_full",
                         "There is not enough inventory space.",
                         "Non c'e abbastanza spazio nell'inventario.");
                 }
-                if (!resolvedInventory.TryAddItem(
-                        itemId,
-                        itemQuantity,
-                        out int accepted,
-                        out _) ||
-                    accepted != itemQuantity)
-                {
-                    UIAudioService.Play(UISound.Error);
-                    return ExplorationLocalization.Get(
-                        "pickup.failed",
-                        "The pickup could not be collected.",
-                        "Impossibile raccogliere l'oggetto.");
-                }
             }
-
-            if (bronze > 0)
+            questLog ??= FindFirstObjectByType<QuestLogSaveComponent>();
+            var party = FindFirstObjectByType<PartyRosterComponent>();
+            var rewards = FindFirstObjectByType<QuestRewardCoordinator>();
+            int pendingQuantity = 0;
+            bool succeeded = GameSaveCommitCoordinator.TryExecute(FindFirstObjectByType<GameSaveSession>(),
+                "pickup." + pickupId, new IGameSaveParticipant[] { resolvedState, resolvedInventory, questLog, party }, () =>
             {
-                resolvedInventory.AddBronze(bronze);
-            }
-            resolvedState.MarkPickupCollected(pickupId);
-            ApplyQuestProgress();
+                int obtained = 0;
+                if (hasItem)
+                {
+                    if (IsCritical)
+                    {
+                        if (!resolvedInventory.TryGrantReward(itemId, itemQuantity, out obtained, out pendingQuantity)) return false;
+                    }
+                    else if (!resolvedInventory.TryAddItem(itemId, itemQuantity, out int accepted, out _) ||
+                        accepted != itemQuantity) return false;
+                    else obtained = accepted;
+                }
+                if (bronze > 0) resolvedInventory.AddBronze(bronze);
+                if (!ApplyQuestProgress()) return false;
+                if (obtained > 0) questLog?.ApplyObjectiveEvent(QuestObjectiveKind.ObtainItem, itemId, obtained);
+                resolvedState.MarkPickupCollected(pickupId);
+                return rewards == null || rewards.ApplyPendingRewardsForCommit(new List<QuestRewardGrantResult>());
+            }, out string error);
+            LastCommitError = error;
+            if (!succeeded) return FailedMessage();
+            PlayerSpritePresenter.PlayInteractionPose(interactor, PlayerSpritePose.Pickup, InteractionTransform.position);
             RefreshAvailability();
             UIAudioService.Play(UISound.Submit);
-            return BuildCollectedMessage();
+            return pendingQuantity > 0 ? BuildCollectedMessage() + " " + ExplorationLocalization.Get(
+                "pickup.pending", "{0} will be delivered when inventory space is available.",
+                "{0} saranno consegnati appena si libera spazio nell'inventario.", pendingQuantity) : BuildCollectedMessage();
+        }
+
+        private string FailedMessage()
+        {
+            UIAudioService.Play(UISound.Error);
+            return ExplorationLocalization.Get("pickup.save_failed",
+                "The pickup could not be saved. Nothing was lost; retry collection.",
+                "Impossibile salvare la raccolta. Nulla e perso: riprova.");
         }
 
         private bool HasReward =>
             (!string.IsNullOrWhiteSpace(itemId) && itemQuantity > 0) ||
             bronze > 0;
+        private bool HasDepletedMessage => !string.IsNullOrWhiteSpace(depletedMessage?.EntryKey);
 
         private string ResolveRewardName()
         {
@@ -209,6 +273,8 @@ namespace DiviniumShardana.World
 
         private string BuildCollectedMessage()
         {
+            if (!string.IsNullOrWhiteSpace(collectedMessage?.EntryKey))
+                return collectedMessage.Resolve();
             string itemMessage = string.Empty;
             if (!string.IsNullOrEmpty(itemId) && itemQuantity > 0)
             {
@@ -234,11 +300,11 @@ namespace DiviniumShardana.World
                 : itemMessage + " " + bronzeMessage;
         }
 
-        private void ApplyQuestProgress()
+        private bool ApplyQuestProgress()
         {
             if (questProgress == null || questProgress.Count == 0)
             {
-                return;
+                return true;
             }
             if (questLog == null)
             {
@@ -248,7 +314,7 @@ namespace DiviniumShardana.World
             }
             if (questLog == null)
             {
-                return;
+                return false;
             }
             for (int i = 0; i < questProgress.Count; i++)
             {
@@ -256,12 +322,21 @@ namespace DiviniumShardana.World
                     questProgress[i];
                 if (binding != null)
                 {
-                    questLog.AddObjectiveProgress(
+                    QuestDefinition definition = questLog.FindDefinition(binding.QuestId);
+                    QuestObjectiveDefinition objective = definition?.Objectives.FirstOrDefault(
+                        item => item != null && item.ObjectiveId == binding.ObjectiveId);
+                    if (objective == null) return false;
+                    if (objective.ObjectiveKind == QuestObjectiveKind.ObtainItem &&
+                        (string.IsNullOrEmpty(objective.TargetId) ||
+                        string.Equals(objective.TargetId, itemId, StringComparison.OrdinalIgnoreCase))) continue;
+                    if (questLog.FindQuest(binding.QuestId)?.state != QuestSaveState.Active) continue;
+                    if (!questLog.AddObjectiveProgress(
                         binding.QuestId,
                         binding.ObjectiveId,
-                        binding.Amount);
+                        binding.Amount)) return false;
                 }
             }
+            return true;
         }
 
         private void ResolveReferences()
@@ -298,10 +373,11 @@ namespace DiviniumShardana.World
 
         private void RefreshAvailability()
         {
-            bool available = state == null || !IsCollected;
+            bool available = (state == null || !IsCollected || HasDepletedMessage) &&
+                StoryConditionEvaluator.Evaluate(accessConditions, StoryConditionContext.ResolveScene());
             if (visualRoot != null && visualRoot != transform)
             {
-                visualRoot.gameObject.SetActive(available);
+                visualRoot.gameObject.SetActive(available && (!hideCollectedVisual || !IsCollected));
             }
             for (int i = 0; i < interactionColliders.Length; i++)
             {

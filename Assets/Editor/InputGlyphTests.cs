@@ -1,3 +1,4 @@
+using System.Linq;
 using DiviniumShardana.Gameplay;
 using DiviniumShardana.UI;
 using NUnit.Framework;
@@ -105,10 +106,17 @@ namespace DiviniumShardana.Editor.Tests
         [Test]
         public void GameplayPromptSupportsKeyboardControllerAndFallback()
         {
-            EditorSceneManager.OpenScene(CheatRoomScenePath);
-            InteractionPromptView view = UnityEngine.Object
-                .FindFirstObjectByType<InteractionPromptView>(
-                    FindObjectsInactive.Include);
+            var scene = EditorSceneManager.OpenPreviewScene(CheatRoomScenePath);
+            try
+            {
+                var view = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<InteractionPromptView>(true)).Single();
+                AssertPromptGlyphs(view);
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
+
+        private static void AssertPromptGlyphs(InteractionPromptView view)
+        {
             Assert.That(view, Is.Not.Null);
             Assert.That(view.BindingIcon, Is.Not.Null);
             Assert.That(view.InputGlyphCatalog, Is.Not.Null);

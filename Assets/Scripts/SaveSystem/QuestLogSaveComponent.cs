@@ -7,6 +7,7 @@ using UnityEngine;
 namespace DiviniumShardana.SaveSystem
 {
     [DisallowMultipleComponent]
+    [GameSaveRestoreOrder(GameSaveRestorePhase.Data, 30)]
     public sealed class QuestLogSaveComponent : MonoBehaviour, IGameSaveParticipant
     {
         [SerializeField] private QuestCatalog catalog;
@@ -67,12 +68,13 @@ namespace DiviniumShardana.SaveSystem
             }
 
             quests = CloneQuests(saveData.quests);
+            RestoreCompletedSequenceObjectives(saveData);
             trackedQuestId = GameSettingsStore.RememberTrackedQuest
                 ? saveData.trackedQuestId
                 : string.Empty;
             NormalizeQuests();
             EnsureStartingQuests(false);
-            Changed?.Invoke();
+            GameSaveSession.PublishAfterRestore(() => Changed?.Invoke());
         }
 
         public QuestSaveData GetOrCreateQuest(string questId)
@@ -96,7 +98,7 @@ namespace DiviniumShardana.SaveSystem
 
             quest = CreateQuest(questId, definition);
             quests.Add(quest);
-            Changed?.Invoke();
+            GameSaveSession.PublishAfterRestore(() => Changed?.Invoke());
             return quest;
         }
 
@@ -142,7 +144,7 @@ namespace DiviniumShardana.SaveSystem
                     trackedQuestId = string.Empty;
                 }
             }
-            Changed?.Invoke();
+            GameSaveSession.PublishAfterRestore(() => Changed?.Invoke());
             return true;
         }
 
@@ -155,7 +157,7 @@ namespace DiviniumShardana.SaveSystem
                     return true;
                 }
                 trackedQuestId = string.Empty;
-                Changed?.Invoke();
+                GameSaveSession.PublishAfterRestore(() => Changed?.Invoke());
                 return true;
             }
 
@@ -166,7 +168,7 @@ namespace DiviniumShardana.SaveSystem
             }
 
             trackedQuestId = quest.questId;
-            Changed?.Invoke();
+            GameSaveSession.PublishAfterRestore(() => Changed?.Invoke());
             return true;
         }
 
@@ -187,7 +189,7 @@ namespace DiviniumShardana.SaveSystem
             {
                 trackedQuestId = string.Empty;
             }
-            Changed?.Invoke();
+            GameSaveSession.PublishAfterRestore(() => Changed?.Invoke());
             return true;
         }
 
@@ -297,7 +299,7 @@ namespace DiviniumShardana.SaveSystem
 
             if (changes.Count > 0)
             {
-                Changed?.Invoke();
+                GameSaveSession.PublishAfterRestore(() => Changed?.Invoke());
             }
             return changes;
         }
@@ -313,7 +315,7 @@ namespace DiviniumShardana.SaveSystem
             }
 
             quest.rewardsClaimed = true;
-            Changed?.Invoke();
+            GameSaveSession.PublishAfterRestore(() => Changed?.Invoke());
             return true;
         }
 
@@ -420,7 +422,7 @@ namespace DiviniumShardana.SaveSystem
 
             if (changed && notify)
             {
-                Changed?.Invoke();
+                GameSaveSession.PublishAfterRestore(() => Changed?.Invoke());
             }
         }
 
@@ -553,27 +555,62 @@ namespace DiviniumShardana.SaveSystem
             }
 
             float progress = 0f;
-            for (int i = 0; i < quest.objectives.Count; i++)
+            int count = definition != null ? definition.Objectives.Count : quest.objectives.Count;
+            bool complete = count > 0;
+            for (int i = 0; i < count; i++)
             {
-                QuestObjectiveSaveData objective = quest.objectives[i];
+                // Retired objectives stay in the save, but no longer gate the current definition.
+                QuestObjectiveSaveData objective = definition != null
+                    ? FindObjective(quest, definition.Objectives[i]?.ObjectiveId)
+                    : quest.objectives[i];
                 if (objective == null)
                 {
+                    complete = false;
                     continue;
                 }
+                complete &= objective.currentAmount >= Mathf.Max(1, objective.requiredAmount);
                 progress += Mathf.Clamp01((float)objective.currentAmount / Mathf.Max(1, objective.requiredAmount));
             }
-            quest.progressPercent = Mathf.RoundToInt(progress / quest.objectives.Count * 100f);
+            quest.progressPercent = count > 0
+                ? Mathf.Min(complete ? 100 : 99, Mathf.RoundToInt(progress / count * 100f))
+                : 0;
             if (quest.state == QuestSaveState.Completed)
             {
                 quest.progressPercent = 100;
                 return;
             }
             if (quest.state == QuestSaveState.Active &&
-                quest.progressPercent >= 100 &&
+                complete &&
                 definition != null &&
                 definition.AutoCompleteWhenObjectivesComplete)
             {
                 quest.state = QuestSaveState.Completed;
+            }
+        }
+
+        private void RestoreCompletedSequenceObjectives(GameSaveData saveData)
+        {
+            // Reconcile revised sequence goals from durable receipts, not live scene owners
+            // (which restore later). No events or rewards are replayed here.
+            var completed = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            const string prefix = "story.flow.completed.";
+            if (saveData.customData != null)
+                foreach (SaveKeyValue entry in saveData.customData)
+                    if (entry?.value == "1" && entry.key != null && entry.key.StartsWith(prefix, StringComparison.Ordinal))
+                        completed.Add(entry.key.Substring(prefix.Length));
+            foreach (QuestSaveData quest in quests)
+            {
+                QuestDefinition definition = FindDefinition(quest.questId);
+                if (definition == null || quest.state != QuestSaveState.Active) continue;
+                MergeMissingObjectives(quest, definition);
+                foreach (QuestObjectiveDefinition goal in definition.Objectives)
+                {
+                    if (goal == null || goal.ObjectiveKind != QuestObjectiveKind.CompleteStorySequence ||
+                        goal.RequiredAmount != 1 || !completed.Contains(goal.TargetId)) continue;
+                    QuestObjectiveSaveData objective = FindObjective(quest, goal.ObjectiveId);
+                    objective.currentAmount = Mathf.Max(1, objective.requiredAmount);
+                    objective.completed = true;
+                }
             }
         }
 

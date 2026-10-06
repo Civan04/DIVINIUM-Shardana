@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using DiviniumShardana.Inventory;
 using UnityEngine;
 
@@ -1063,7 +1064,8 @@ namespace DiviniumShardana.Combat
             CombatCommandType command,
             IReadOnlyList<string> targetRuntimeIds = null,
             TechniqueDefinition technique = null,
-            ConsumableItemDefinition item = null)
+            ConsumableItemDefinition item = null,
+            bool isChargeRelease = false)
         {
             ActorRuntimeId = actorRuntimeId ?? string.Empty;
             Command = command;
@@ -1072,6 +1074,7 @@ namespace DiviniumShardana.Combat
                 : new List<string>();
             Technique = technique;
             Item = item;
+            IsChargeRelease = isChargeRelease;
         }
 
         public string ActorRuntimeId { get; }
@@ -1079,6 +1082,7 @@ namespace DiviniumShardana.Combat
         public IReadOnlyList<string> TargetRuntimeIds { get; }
         public TechniqueDefinition Technique { get; }
         public ConsumableItemDefinition Item { get; }
+        public bool IsChargeRelease { get; }
         public int Initiative { get; internal set; }
         public int NaturalSpeed { get; internal set; }
 
@@ -1139,8 +1143,26 @@ namespace DiviniumShardana.Combat
     public sealed class CombatActionResolution
     {
         public List<CombatEvent> Events { get; } = new List<CombatEvent>();
+        public string ExecutedTechniqueId { get; internal set; }
         public bool ConsumeItem { get; set; }
         public CombatOutcome Outcome { get; set; }
+    }
+
+    public sealed class PreparedCombatCharge
+    {
+        public string ActorRuntimeId { get; }
+        public string TargetRuntimeId => TargetRuntimeIds[0];
+        public IReadOnlyList<string> TargetRuntimeIds { get; }
+        public TechniqueDefinition Technique { get; }
+        public int ReleaseRound { get; }
+
+        internal PreparedCombatCharge(string actor, IEnumerable<string> targets, TechniqueDefinition technique, int releaseRound)
+        {
+            ActorRuntimeId = actor;
+            TargetRuntimeIds = Array.AsReadOnly(targets.ToArray());
+            Technique = technique;
+            ReleaseRound = releaseRound;
+        }
     }
 
     public sealed class CombatSession
@@ -1157,6 +1179,8 @@ namespace DiviniumShardana.Combat
         private readonly List<CombatActionSelection> timeline =
             new List<CombatActionSelection>();
         private int resolvingTimelineIndex = -1;
+        private readonly List<PreparedCombatCharge> preparedCharges = new List<PreparedCombatCharge>();
+        public IReadOnlyList<PreparedCombatCharge> PreparedCharges => preparedCharges.AsReadOnly();
 
         public CombatSession(
             CombatBalanceProfile balanceProfile,
@@ -1177,6 +1201,8 @@ namespace DiviniumShardana.Combat
         public IReadOnlyList<CombatantState> Party => party;
         public IReadOnlyList<CombatantState> Enemies => enemies;
         public IReadOnlyList<CombatActionSelection> PlayerActions => playerActions;
+        private readonly List<CombatActionSelection> enemyActions = new List<CombatActionSelection>();
+        public IReadOnlyList<CombatActionSelection> EnemyActions => enemyActions;
         public IReadOnlyList<CombatActionSelection> Timeline => timeline;
         public CombatPhase Phase { get; private set; } = CombatPhase.Inactive;
         public CombatOutcome Outcome { get; private set; }
@@ -1258,12 +1284,22 @@ namespace DiviniumShardana.Combat
             party.AddRange(partyCombatants);
             enemies.AddRange(enemyCombatants);
             playerActions.Clear();
+            preparedCharges.Clear();
             timeline.Clear();
             resolvingTimelineIndex = -1;
             Outcome = CombatOutcome.None;
             RoundNumber = 1;
             BagCommittedThisRound = false;
             Phase = CombatPhase.PlayerSelection;
+            PlanEnemyActions();
+        }
+
+        // Freeze AI choices before player input; undo never rerolls targets or advances AI cycles.
+        private void PlanEnemyActions()
+        {
+            enemyActions.Clear();
+            for (int i = 0; i < enemies.Count; i++)
+                if (!enemies[i].IsDefeated) enemyActions.Add(BuildEnemyAction(enemies[i]));
         }
 
         public CombatantState FindCombatant(string runtimeId)
@@ -1526,13 +1562,7 @@ namespace DiviniumShardana.Combat
 
             timeline.Clear();
             timeline.AddRange(playerActions);
-            for (int i = 0; i < enemies.Count; i++)
-            {
-                if (!enemies[i].IsDefeated)
-                {
-                    timeline.Add(BuildEnemyAction(enemies[i]));
-                }
-            }
+            timeline.AddRange(enemyActions);
 
             for (int i = 0; i < timeline.Count; i++)
             {
@@ -1565,6 +1595,7 @@ namespace DiviniumShardana.Combat
         {
             if (Phase == CombatPhase.RoundPreview)
             {
+                for (int i = 0; i < enemies.Count; i++) enemies[i].IntentRevealed = false;
                 resolvingTimelineIndex = -1;
                 Phase = CombatPhase.Resolving;
             }
@@ -1600,6 +1631,7 @@ namespace DiviniumShardana.Combat
                 technique != null &&
                 technique.UnlockLevel <= actor.Level &&
                 ActorHasTechnique(actor, technique) &&
+                (!technique.RequiresPreparation || actor.Side == CombatSide.Enemy) &&
                 (technique.HasDirectDamage ||
                  technique.HasResolvableEffects) &&
                 (techniqueAvailability == null ||
@@ -1618,6 +1650,7 @@ namespace DiviniumShardana.Combat
             CombatantState actor = FindCombatant(action.ActorRuntimeId);
             if (actor == null || actor.IsDefeated)
             {
+                CancelCharge(action.ActorRuntimeId, resolution);
                 resolution.Events.Add(new CombatEvent(
                     CombatEventKind.Failed,
                     action.ActorRuntimeId,
@@ -1644,6 +1677,7 @@ namespace DiviniumShardana.Combat
                     0,
                     "action_blocked_by_status"));
                 GrantControlResistance(actor, resolution);
+                CancelCharge(actor.RuntimeId, resolution);
                 EvaluateOutcome(resolution);
                 resolution.Outcome = Outcome;
                 return resolution;
@@ -1693,6 +1727,7 @@ namespace DiviniumShardana.Combat
                     break;
             }
 
+            CancelDefeatedCharges(resolution);
             EvaluateOutcome(resolution);
             resolution.Outcome = Outcome;
             return resolution;
@@ -1709,6 +1744,7 @@ namespace DiviniumShardana.Combat
 
             ApplyEndRoundEffects(party, resolution);
             ApplyEndRoundEffects(enemies, resolution);
+            CancelDefeatedCharges(resolution);
             for (int i = 0; i < party.Count; i++)
             {
                 TickCombatantRoundState(party[i], resolution);
@@ -1727,6 +1763,7 @@ namespace DiviniumShardana.Combat
                 resolvingTimelineIndex = -1;
                 BagCommittedThisRound = false;
                 Phase = CombatPhase.PlayerSelection;
+                PlanEnemyActions();
             }
             resolution.Outcome = Outcome;
             return resolution;
@@ -2070,16 +2107,79 @@ namespace DiviniumShardana.Combat
             CombatActionResolution resolution)
         {
             TechniqueDefinition technique = action.Technique;
-            int cost = actor.GetTechniqueCost(technique);
-            if (technique == null || !actor.SpendEnergy(cost))
+            var prepared = preparedCharges.Find(charge => charge.ActorRuntimeId == actor.RuntimeId);
+            bool releasing = action.IsChargeRelease && prepared != null && prepared.Technique == technique &&
+                prepared.ReleaseRound <= RoundNumber;
+            if (action.IsChargeRelease && !releasing)
             {
-                AddFailedEvent(actor, resolution, "not_enough_energy");
+                AddFailedEvent(actor, resolution, "charge_unavailable");
                 return;
             }
-            actor.ConsumeTechniqueDiscount();
-            actor.MarkTechniqueUsed(technique.TechniqueId);
-
-            List<CombatantState> targets = ResolveTechniqueTargets(actor, action);
+            if (!IsTechniqueAvailable(actor, technique) || actor.IsTechniqueBlocked || !releasing &&
+                technique.OncePerBattle && actor.HasUsedTechnique(technique.TechniqueId))
+            {
+                if (releasing) CancelCharge(actor.RuntimeId, resolution);
+                AddFailedEvent(actor, resolution, actor.IsTechniqueBlocked ? "technique_blocked" : "technique_unavailable");
+                return;
+            }
+            var targets = new List<CombatantState>();
+            if (releasing)
+            {
+                foreach (var id in prepared.TargetRuntimeIds)
+                {
+                    var fixedTarget = FindCombatant(id);
+                    if (fixedTarget != null && !fixedTarget.IsDefeated) targets.Add(fixedTarget);
+                }
+                if (targets.Count == 0)
+                {
+                    CancelCharge(actor.RuntimeId, resolution);
+                    return;
+                }
+                preparedCharges.Remove(prepared);
+                resolution.Events.Add(new CombatEvent(CombatEventKind.ChargeReleased, actor.RuntimeId,
+                    targets[0].RuntimeId, 0, technique.TechniqueId));
+            }
+            else
+            {
+                targets = ResolveTechniqueTargets(actor, action);
+                // These encounters prioritize identity at execution, not the party's slot order.
+                var profile = actor.EnemyDefinition?.AiProfile;
+                if (technique.RequiresPreparation && (profile == EnemyAiProfile.CheckpointPole || profile == EnemyAiProfile.OutletPulsator))
+                {
+                    var preferred = profile == EnemyAiProfile.OutletPulsator
+                        ? FindLivingPartyMember("jonah") ?? FindLivingPartyMember("kaelo")
+                        : FindLivingPartyMember("kaelo") ?? FindLivingPartyMember("jonah");
+                    targets.Clear();
+                    if (preferred != null) targets.Add(preferred);
+                }
+                if (technique.RequiresPreparation)
+                    targets.RemoveAll(target => target == null || target.IsDefeated);
+                if (technique.RequiresPreparation && (targets.Count == 0 || !IsAreaTarget(technique.Target) && targets.Count != 1))
+                {
+                    AddFailedEvent(actor, resolution, "invalid_target");
+                    return;
+                }
+                if (profile == EnemyAiProfile.OutletRegulator && !targets.Exists(target => target != null && !target.IsDefeated))
+                {
+                    AddFailedEvent(actor, resolution, "invalid_target");
+                    return;
+                }
+                if (!actor.SpendEnergy(actor.GetTechniqueCost(technique)))
+                {
+                    AddFailedEvent(actor, resolution, "not_enough_energy");
+                    return;
+                }
+                actor.ConsumeTechniqueDiscount();
+                actor.MarkTechniqueUsed(technique.TechniqueId);
+                if (technique.RequiresPreparation)
+                {
+                    preparedCharges.Add(new PreparedCombatCharge(actor.RuntimeId, targets.Select(target => target.RuntimeId), technique, RoundNumber + 1));
+                    resolution.Events.Add(new CombatEvent(CombatEventKind.ChargePrepared, actor.RuntimeId,
+                        targets[0].RuntimeId, 0, technique.TechniqueId));
+                    return;
+                }
+            }
+            bool hasLivingTarget = targets.Exists(target => target != null && !target.IsDefeated);
             var successfulTargets = new HashSet<string>(
                 StringComparer.OrdinalIgnoreCase);
             var conditionalTargets = new HashSet<string>(
@@ -2115,7 +2215,8 @@ namespace DiviniumShardana.Combat
                         hit.Infallible || infallibleModifier,
                         resolution,
                         hit,
-                        areaAction);
+                        areaAction,
+                        technique.AllowCritical);
                     if (landed)
                     {
                         successfulTargets.Add(target.RuntimeId);
@@ -2141,6 +2242,29 @@ namespace DiviniumShardana.Combat
                         resolution);
                 }
             }
+            if (hasLivingTarget)
+            {
+                resolution.ExecutedTechniqueId = technique.TechniqueId;
+            }
+        }
+
+        private CombatantState FindLivingPartyMember(string definitionId) => party.Find(member =>
+            !member.IsDefeated && string.Equals(member.DefinitionId, definitionId, StringComparison.OrdinalIgnoreCase));
+
+        private void CancelCharge(string actorId, CombatActionResolution resolution)
+        {
+            var charge = preparedCharges.Find(value => value.ActorRuntimeId == actorId);
+            if (charge == null) return;
+            preparedCharges.Remove(charge);
+            resolution.Events.Add(new CombatEvent(CombatEventKind.ChargeCancelled, actorId,
+                charge.TargetRuntimeId, 0, charge.Technique.TechniqueId));
+        }
+
+        private void CancelDefeatedCharges(CombatActionResolution resolution)
+        {
+            for (int i = preparedCharges.Count - 1; i >= 0; i--)
+                if (FindCombatant(preparedCharges[i].ActorRuntimeId)?.IsDefeated != false)
+                    CancelCharge(preparedCharges[i].ActorRuntimeId, resolution);
         }
 
         private void ApplyTechniqueEffect(
@@ -2739,7 +2863,8 @@ namespace DiviniumShardana.Combat
             bool infallible,
             CombatActionResolution resolution,
             TechniqueHitProfile hitProfile = null,
-            bool areaAction = false)
+            bool areaAction = false,
+            bool allowCritical = true)
         {
             if (target == null || target.IsDefeated)
             {
@@ -2794,10 +2919,10 @@ namespace DiviniumShardana.Combat
                 return false;
             }
 
-            bool critical =
+            bool critical = allowCritical && (
                 conditionalStatusActive &&
                 hitProfile.CriticalWhenConditionalStatus ||
-                random.NextDouble() < actor.CriticalChance;
+                random.NextDouble() < actor.CriticalChance);
             if (areaAction && target.PreventsAreaCritical)
             {
                 critical = false;
@@ -3305,6 +3430,76 @@ namespace DiviniumShardana.Combat
 
         private CombatActionSelection BuildEnemyAction(CombatantState enemy)
         {
+            var prepared = preparedCharges.Find(charge => charge.ActorRuntimeId == enemy.RuntimeId);
+            if (prepared != null && prepared.ReleaseRound <= RoundNumber)
+                return new CombatActionSelection(enemy.RuntimeId, CombatCommandType.Technique,
+                    prepared.TargetRuntimeIds.ToArray(), prepared.Technique, isChargeRelease: true);
+            var profile = enemy.EnemyDefinition?.AiProfile;
+            if (profile == EnemyAiProfile.MaintenanceElite)
+            {
+                if (RoundNumber == 1)
+                    return new CombatActionSelection(enemy.RuntimeId, CombatCommandType.Defend);
+                var charge = enemy.EnemyDefinition.Techniques.FirstOrDefault(value => value != null &&
+                    value.RequiresPreparation && IsTechniqueAvailable(enemy, value) && enemy.CanSelectTechnique(value) &&
+                    !enemy.HasUsedTechnique(value.TechniqueId) && enemy.Energy >= enemy.GetTechniqueCost(value));
+                if (RoundNumber == 2 && charge != null && !enemy.IsTechniqueBlocked)
+                    return new CombatActionSelection(enemy.RuntimeId, CombatCommandType.Technique,
+                        BuildAutomaticTargetIds(enemy, charge.Target, FindLivingPartyMember("kaelo") ?? FindLivingPartyMember("jonah")), charge);
+            }
+            if (profile == EnemyAiProfile.CheckpointShield && RoundNumber == 1)
+                return new CombatActionSelection(enemy.RuntimeId, CombatCommandType.Defend);
+            if (profile == EnemyAiProfile.CheckpointPole && RoundNumber == 1)
+            {
+                var charge = enemy.EnemyDefinition.Techniques.FirstOrDefault(technique => technique != null &&
+                    technique.RequiresPreparation && IsTechniqueAvailable(enemy, technique) &&
+                    enemy.Energy >= enemy.GetTechniqueCost(technique) && !enemy.IsTechniqueBlocked);
+                var chargeTarget = FindLivingPartyMember("kaelo") ?? FindLivingPartyMember("jonah");
+                if (charge != null && chargeTarget != null)
+                    return new CombatActionSelection(enemy.RuntimeId, CombatCommandType.Technique,
+                        new[] { chargeTarget.RuntimeId }, charge);
+            }
+            if (profile == EnemyAiProfile.OutletRegulator && RoundNumber == 1)
+            {
+                var support = enemy.EnemyDefinition.Techniques.FirstOrDefault(technique => technique != null &&
+                    !technique.HasDirectDamage && IsTechniqueAvailable(enemy, technique) &&
+                    enemy.CanSelectTechnique(technique) && enemy.Energy >= enemy.GetTechniqueCost(technique) && !enemy.IsTechniqueBlocked);
+                var ally = enemies.FirstOrDefault(value => !value.IsDefeated && value.EnemyDefinition?.AiProfile == EnemyAiProfile.OutletPulsator);
+                if (support != null && ally != null)
+                    return new CombatActionSelection(enemy.RuntimeId, CombatCommandType.Technique, new[] { ally.RuntimeId }, support);
+            }
+            if (profile == EnemyAiProfile.OutletPulsator && !enemy.IsTechniqueBlocked)
+            {
+                var technique = enemy.EnemyDefinition.Techniques.FirstOrDefault(value => value != null &&
+                    (RoundNumber == 1 ? value.RequiresPreparation : RoundNumber >= 5 && !value.RequiresPreparation) &&
+                    IsTechniqueAvailable(enemy, value) && enemy.CanSelectTechnique(value) &&
+                    (!value.OncePerBattle || !enemy.HasUsedTechnique(value.TechniqueId)) && enemy.Energy >= enemy.GetTechniqueCost(value));
+                var outletTarget = FindLivingPartyMember("jonah") ?? FindLivingPartyMember("kaelo");
+                if (technique != null && outletTarget != null)
+                    return new CombatActionSelection(enemy.RuntimeId, CombatCommandType.Technique,
+                        BuildAutomaticTargetIds(enemy, technique.Target, outletTarget), technique);
+            }
+            if (profile == EnemyAiProfile.CheckpointShield || profile == EnemyAiProfile.CheckpointPole ||
+                profile == EnemyAiProfile.OutletRegulator || profile == EnemyAiProfile.OutletPulsator || profile == EnemyAiProfile.MaintenanceElite)
+            {
+                var basicTarget = SelectEnemyTarget(enemy);
+                enemy.RecordBasicAttackSelection();
+                return new CombatActionSelection(enemy.RuntimeId, CombatCommandType.Attack,
+                    basicTarget != null ? new[] { basicTarget.RuntimeId } : null);
+            }
+            if (profile == EnemyAiProfile.IntroductoryGuard || profile == EnemyAiProfile.IntroductoryRegulator)
+            {
+                if (profile == EnemyAiProfile.IntroductoryRegulator && RoundNumber == 1)
+                    return new CombatActionSelection(enemy.RuntimeId, CombatCommandType.Defend);
+                string preferredId = (RoundNumber - 1) % 2 == 0 ? "kaelo" : "jonah";
+                CombatantState preferred = null;
+                for (int i = 0; i < party.Count; i++)
+                    if (!party[i].IsDefeated && string.Equals(party[i].DefinitionId, preferredId, StringComparison.OrdinalIgnoreCase))
+                        preferred = party[i];
+                preferred ??= SelectEnemyTarget(enemy);
+                enemy.RecordBasicAttackSelection();
+                return new CombatActionSelection(enemy.RuntimeId, CombatCommandType.Attack,
+                    preferred != null ? new[] { preferred.RuntimeId } : null);
+            }
             TechniqueDefinition selectedTechnique = null;
             int selectedScore = int.MinValue;
             bool urgentSupport = false;

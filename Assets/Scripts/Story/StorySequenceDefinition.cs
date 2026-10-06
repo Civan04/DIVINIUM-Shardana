@@ -63,12 +63,15 @@ namespace DiviniumShardana.Story
             new List<StoryQuestStateEffect>();
         [SerializeField] private string beginStoryDayId;
         [SerializeField] private bool setTimeOfDayPhase;
+        [SerializeField] private bool immediateTimeChange;
         [SerializeField] private TimeOfDayPhase timeOfDayPhase =
             TimeOfDayPhase.Morning;
         [SerializeField] private StoryWeatherEffect weatherEffect;
         [SerializeField] private string weatherId;
         [SerializeField] private string nextSequenceId;
         [SerializeField] private bool autoSaveOnComplete;
+        [SerializeField, Min(0)] private int fixedExperience;
+        [SerializeField] private List<string> experienceRecipients = new List<string>();
 
         [Header("Optional Scene Transition")]
         [SerializeField] private string destinationSceneName;
@@ -85,17 +88,22 @@ namespace DiviniumShardana.Story
             questEffects;
         public string BeginStoryDayId => beginStoryDayId;
         public bool SetTimeOfDayPhase => setTimeOfDayPhase;
+        public bool ImmediateTimeChange => immediateTimeChange;
         public TimeOfDayPhase TimeOfDayPhase => timeOfDayPhase;
         public StoryWeatherEffect WeatherEffect => weatherEffect;
         public string WeatherId => weatherId;
         public string NextSequenceId => nextSequenceId;
         public bool AutoSaveOnComplete => autoSaveOnComplete;
+        public int FixedExperience => fixedExperience;
+        public IReadOnlyList<string> ExperienceRecipients => experienceRecipients;
         public string DestinationSceneName => destinationSceneName;
         public string DestinationArrivalId => destinationArrivalId;
         public bool SaveBeforeSceneTransition =>
             saveBeforeSceneTransition;
         public bool HasSceneTransition =>
             !string.IsNullOrWhiteSpace(destinationSceneName);
+
+        public void ConfigureImmediateTimeChange(bool immediate) => immediateTimeChange = immediate;
 
         public void Configure(
             string configuredSequenceId,
@@ -146,6 +154,12 @@ namespace DiviniumShardana.Story
                 configuredSaveBeforeSceneTransition;
         }
 
+        public void ConfigureFixedExperience(int amount, IReadOnlyList<string> recipients)
+        {
+            fixedExperience = amount;
+            experienceRecipients = recipients != null ? new List<string>(recipients) : new List<string>();
+        }
+
         public bool IsValid(out string error)
         {
             if (string.IsNullOrWhiteSpace(sequenceId))
@@ -169,6 +183,20 @@ namespace DiviniumShardana.Story
                 error = "A scene transition requires an arrival ID.";
                 return false;
             }
+            var recipientIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            if (fixedExperience < 0 || (fixedExperience > 0 && (repeatable || experienceRecipients == null ||
+                experienceRecipients.Count == 0)) || (fixedExperience == 0 && experienceRecipients?.Count > 0))
+            {
+                error = "Fixed experience requires a non-repeatable sequence and explicit recipients.";
+                return false;
+            }
+            if (experienceRecipients != null)
+                foreach (string recipient in experienceRecipients)
+                    if (string.IsNullOrWhiteSpace(recipient) || !recipientIds.Add(recipient.Trim()))
+                    {
+                        error = "Fixed experience recipients must be nonempty and unique.";
+                        return false;
+                    }
             error = string.Empty;
             return true;
         }
@@ -207,6 +235,7 @@ namespace DiviniumShardana.Story
             prerequisites ??= new StoryConditionSet();
             unlockFlags = NormalizeIds(unlockFlags);
             questEffects ??= new List<StoryQuestStateEffect>();
+            experienceRecipients ??= new List<string>();
             beginStoryDayId = NormalizeId(beginStoryDayId);
             weatherId = NormalizeId(weatherId);
             nextSequenceId = NormalizeId(nextSequenceId);

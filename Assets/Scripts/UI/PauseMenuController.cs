@@ -364,7 +364,7 @@ namespace DiviniumShardana.UI
         private void HandleSaveSlotSelected(int slotIndex)
         {
             RefreshSaveSlots();
-            if (slotIndex < 0 || slotIndex >= saveSlots.Length || saveSlots[slotIndex] == null || !saveSlots[slotIndex].exists)
+            if (slotIndex < 0 || slotIndex >= saveSlots.Length || saveSlots[slotIndex] == null || !saveSlots[slotIndex].canLoad)
             {
                 PlayUiError();
                 SetStatus("Save unavailable.", "Salvataggio non disponibile.");
@@ -1034,6 +1034,8 @@ namespace DiviniumShardana.UI
                 saveSlots[i] = new SaveSlotInfo
                 {
                     exists = true,
+                    canLoad = metadata.CanLoad,
+                    loadStatus = metadata.loadStatus,
                     slotIndex = i,
                     location = metadata.location,
                     sceneName = metadata.sceneName,
@@ -1076,7 +1078,7 @@ namespace DiviniumShardana.UI
                 bool hasSave = slot != null && slot.exists;
                 if (slotView.button != null)
                 {
-                    slotView.button.interactable = hasSave;
+                    slotView.button.interactable = slot != null && slot.canLoad;
                 }
 
                 if (slotView.labelText != null)
@@ -1109,13 +1111,25 @@ namespace DiviniumShardana.UI
 
         private string FormatSaveSlot(SaveSlotInfo slot)
         {
+            if (!slot.canLoad)
+            {
+                string reason = slot.loadStatus == GameSaveLoadStatus.UnsupportedVersion
+                    ? Localize("Incompatible version", "Versione incompatibile")
+                    : slot.loadStatus == GameSaveLoadStatus.ReadError
+                        ? Localize("Read error", "Errore di lettura")
+                        : Localize("Corrupt save", "Salvataggio danneggiato");
+                return "Slot " + (slot.slotIndex + 1) + " - " + reason;
+            }
             DateTime savedAt = slot.savedAtUtcTicks > 0 ? new DateTime(slot.savedAtUtcTicks, DateTimeKind.Utc).ToLocalTime() : DateTime.Now;
             string timestamp = savedAt.ToString("yyyy-MM-dd HH:mm");
             string location = string.IsNullOrEmpty(slot.location) ? defaultLocationName : slot.location;
             int progress = Mathf.Clamp(slot.progressPercent, 0, 100);
-            return "Slot " + (slot.slotIndex + 1) + " - " + location + Environment.NewLine +
+            string label = "Slot " + (slot.slotIndex + 1) + " - " + location + Environment.NewLine +
                    Localize("Progress", "Progresso") + " " + progress + "% - " +
                    FormatPlaytime(slot.playtimeSeconds) + " - " + timestamp;
+            return slot.loadStatus == GameSaveLoadStatus.RecoveredBackup
+                ? label + Environment.NewLine + Localize("Recovered from backup", "Recuperato dal backup")
+                : label;
         }
 
         private string FormatPlaytime(double playtimeSeconds)
@@ -1341,6 +1355,8 @@ namespace DiviniumShardana.UI
         private sealed class SaveSlotInfo
         {
             public bool exists;
+            public bool canLoad;
+            public GameSaveLoadStatus loadStatus;
             public int slotIndex;
             public string location;
             public string sceneName;

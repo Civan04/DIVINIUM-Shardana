@@ -1,6 +1,7 @@
 using DiviniumShardana.Investigation;
 using DiviniumShardana.Settings;
 using DiviniumShardana.UI;
+using DiviniumShardana.SaveSystem;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -30,6 +31,7 @@ namespace DiviniumShardana.Gameplay
         public bool InteractPressedThisFrame => CanReadGameplayInput && interactAction != null && interactAction.WasPressedThisFrame();
         public bool OpenGameMenuPressedThisFrame => CanReadGameplayInput && OpenGameMenuTogglePressedThisFrame;
         public bool OpenGameMenuTogglePressedThisFrame =>
+            GameSaveSession.IsGameplayReady &&
             !CheatConsole.IsOpen &&
             !InvestigationController.IsOpen &&
             !LoadingScreen.IsLoading &&
@@ -44,7 +46,8 @@ namespace DiviniumShardana.Gameplay
         public static bool LastInputWasGamepadGlobally =>
             lastInputWasGamepadGlobally;
 
-        public static bool CanReadGameplayInput => Time.timeScale > 0f && !CheatConsole.IsOpen && !LoadingScreen.IsLoading;
+        public static bool CanReadGameplayInput => GameSaveSession.IsGameplayReady &&
+            Time.timeScale > 0f && !CheatConsole.IsOpen && !LoadingScreen.IsLoading;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStaticState()

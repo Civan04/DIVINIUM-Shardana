@@ -34,9 +34,13 @@ namespace DiviniumShardana.Editor.Tests
                     scene.path == "Assets/Scenes/Gameplay.unity"),
                 Is.False);
 
-            Scene scene = EditorSceneManager.OpenScene(
-                CheatRoomSceneOrganizer.ScenePath,
-                OpenSceneMode.Single);
+            Scene scene = EditorSceneManager.OpenPreviewScene(CheatRoomSceneOrganizer.ScenePath);
+            try { AssertSceneLayout(scene); }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
+
+        private static void AssertSceneLayout(Scene scene)
+        {
             string[] expectedRoots =
             {
                 CheatRoomSceneOrganizer.CoreRootName,

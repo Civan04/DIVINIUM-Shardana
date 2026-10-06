@@ -171,6 +171,7 @@ namespace DiviniumShardana.UI
             string sceneName,
             LoadingTransitionStyle transitionStyle)
         {
+            DiviniumShardana.Story.NarrativeSlideshowController.CancelForSceneLoad();
             GameplayTimeCoordinator.ResetForSceneLoad(1f);
             Show(transitionStyle);
 

@@ -34,7 +34,14 @@ namespace DiviniumShardana.Combat
         Random,
         Defensive,
         Support,
-        Controller
+        Controller,
+        IntroductoryGuard,
+        IntroductoryRegulator,
+        CheckpointShield,
+        CheckpointPole,
+        OutletRegulator,
+        OutletPulsator,
+        MaintenanceElite
     }
 
     public enum CombatSide
@@ -94,7 +101,10 @@ namespace DiviniumShardana.Combat
         StatusApplied,
         StatusRemoved,
         StatusResisted,
-        Barrier
+        Barrier,
+        ChargePrepared,
+        ChargeReleased,
+        ChargeCancelled
     }
 
     public enum CombatModifierKind

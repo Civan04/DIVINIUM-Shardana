@@ -34,46 +34,16 @@ MonoBehaviour:
   expectedLevel: 1
   autoCompleteWhenObjectivesComplete: 1
   objectives:
-  - objectiveId: gf01_cell_wall
+  - objectiveId: gf01_leave_cells
     description:
       tableName: GameData
-      entryKey: quest.objective.gf01_cell_wall.description
-      englishFallback: Examine the interrupted names carved into the cell wall.
-      italianFallback: Esamina i nomi interrotti incisi sul muro della cella.
+      entryKey: quest.objective.gf01_leave_cells.description
+      englishFallback: Esamina il deposito degli oggetti confiscati e raggiungi l'Arena.
+      italianFallback: Esamina il deposito degli oggetti confiscati e raggiungi l'Arena.
     requiredAmount: 1
-    mapMarkerId: 
-    objectiveKind: 0
-    targetId: gf01_cell_wall
-  - objectiveId: gf01_cell_bowl
-    description:
-      tableName: GameData
-      entryKey: quest.objective.gf01_cell_bowl.description
-      englishFallback: Examine the worn bowl left by a previous prisoner.
-      italianFallback: Esamina la ciotola consumata lasciata da un prigioniero precedente.
-    requiredAmount: 1
-    mapMarkerId: 
-    objectiveKind: 0
-    targetId: gf01_cell_bowl
-  - objectiveId: gf01_cell_chains
-    description:
-      tableName: GameData
-      entryKey: quest.objective.gf01_cell_chains.description
-      englishFallback: Examine the chains fixed to the floor.
-      italianFallback: Esamina le catene fissate al pavimento.
-    requiredAmount: 1
-    mapMarkerId: 
-    objectiveKind: 0
-    targetId: gf01_cell_chains
-  - objectiveId: gf01_neighboring_cell
-    description:
-      tableName: GameData
-      entryKey: quest.objective.gf01_neighboring_cell.description
-      englishFallback: Listen for the unidentified prisoner in the neighboring cell.
-      italianFallback: Ascolta il prigioniero non identificato nella cella vicina.
-    requiredAmount: 1
-    mapMarkerId: 
-    objectiveKind: 0
-    targetId: gf01_neighboring_cell
+    mapMarkerId:
+    objectiveKind: 5
+    targetId: gf01_cells_to_arena
   - objectiveId: gf01_defeat_ordeal
     description:
       tableName: GameData
@@ -81,7 +51,7 @@ MonoBehaviour:
       englishFallback: Survive the Ordeal Warrior's trial.
       italianFallback: Sopravvivi alla prova del Guerriero dell'Ordalia.
     requiredAmount: 1
-    mapMarkerId: 
+    mapMarkerId:
     objectiveKind: 3
     targetId: gf01_ordeal
   - objectiveId: gf01_accept_pact
@@ -91,7 +61,7 @@ MonoBehaviour:
       englishFallback: Survive the Arena and witness the anonymous Pact.
       italianFallback: Sopravvivi all'Arena e assisti al Patto anonimo.
     requiredAmount: 1
-    mapMarkerId: 
+    mapMarkerId:
     objectiveKind: 5
     targetId: gf01_arena_pact_and_fall
   - objectiveId: gf01_meet_jonah
@@ -101,7 +71,7 @@ MonoBehaviour:
       englishFallback: Meet the prisoner who escaped into the Veins.
       italianFallback: Incontra il prigioniero fuggito nelle Vene.
     requiredAmount: 1
-    mapMarkerId: 
+    mapMarkerId:
     objectiveKind: 4
     targetId: gf01_jonah_introduction
   - objectiveId: gf01_clear_patrol
@@ -111,19 +81,29 @@ MonoBehaviour:
       englishFallback: Defeat the patrol blocking the lower channels.
       italianFallback: Sconfiggi la pattuglia che blocca i canali inferiori.
     requiredAmount: 1
-    mapMarkerId: 
+    mapMarkerId:
     objectiveKind: 3
     targetId: gf01_veins_patrol
   - objectiveId: gf01_balance_flows
     description:
       tableName: GameData
-      entryKey: quest.objective.gf01_balance_flows.description
-      englishFallback: Align the three currents and open the final channel.
-      italianFallback: Allinea le tre correnti e apri il canale finale.
+      entryKey: quest.objective.gf01_collector.description
+      englishFallback: Raggiungi il collettore dal corridoio di servizio e riaprilo.
+      italianFallback: Raggiungi il collettore dal corridoio di servizio e riaprilo.
     requiredAmount: 1
-    mapMarkerId: 
+    mapMarkerId:
     objectiveKind: 6
     targetId: gf01_veins_flow
+  - objectiveId: gf01_open_bocche
+    description:
+      tableName: GameData
+      entryKey: quest.objective.gf01_open_bocche.description
+      englishFallback: Apri le Bocche dal comando della Diga.
+      italianFallback: Apri le Bocche dal comando della Diga.
+    requiredAmount: 1
+    mapMarkerId:
+    objectiveKind: 0
+    targetId: pz_c1_ven_04
   - objectiveId: gf01_leave_veins
     description:
       tableName: GameData
@@ -131,19 +111,19 @@ MonoBehaviour:
       englishFallback: Open the final dam and leave the Veins.
       italianFallback: Apri la diga finale e lascia le Vene.
     requiredAmount: 1
-    mapMarkerId: 
+    mapMarkerId:
     objectiveKind: 5
     targetId: gf01_veins_exit
-  - objectiveId: gf01_first_evening
+  - objectiveId: gf01_close_first_evening
     description:
       tableName: GameData
-      entryKey: quest.objective.gf01_first_evening.description
-      englishFallback: Share the first evening at Sa domu.
-      italianFallback: Condividi la prima sera a Sa domu.
+      entryKey: quest.objective.gf01_close_first_evening.description
+      englishFallback: Concludi la prima serata a Sa Domu.
+      italianFallback: Concludi la prima serata a Sa Domu.
     requiredAmount: 1
-    mapMarkerId: 
-    objectiveKind: 4
-    targetId: gf01_sa_domu_evening
+    mapMarkerId:
+    objectiveKind: 5
+    targetId: gf01_first_evening
   rewards:
     fixedExperience: 0
     expectedLevelExperienceFraction: 0

@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e8c89de5bc410d77b496fd039e7ff00, type: 3}
+  m_Name: BuriedReserveContents
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Dialogue.DialogueAsset
+  conversationId: gf01_buried_reserve_contents
+  presentationMode: 0
+  protagonistProfile: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
+  visualNovelBackground: {fileID: 0}
+  startNodeId: end
+  nodes:
+  - nodeId: end
+    type: 3
+    speaker: {fileID: 0}
+    text:
+      tableName: Dialogue
+      entryKey: 
+      englishFallback: 
+      italianFallback: 
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    autoAdvanceDelay: 2
+    nextNodeId: 
+    choices: []
+    events: []
+  completionMessages:
+  - tableName: Dialogue
+    entryKey: TXT_ND_C1_009_UI_04
+    englishFallback: In combattimento, ripristina 60 Energia di un personaggio, senza
+      superarne il massimo. Si usa dalla Borsa.
+    italianFallback: In combattimento, ripristina 60 Energia di un personaggio, senza
+      superarne il massimo. Si usa dalla Borsa.

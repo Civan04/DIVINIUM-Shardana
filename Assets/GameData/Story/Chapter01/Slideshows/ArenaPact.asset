@@ -18,16 +18,80 @@ MonoBehaviour:
   - image: {fileID: 21300000, guid: 2aa655a2837f1e56bac99dcb7b244682, type: 3}
     title:
       tableName: UI_Story
-      entryKey: gf01.pact.title
-      englishFallback: A Voice Without a Name
-      italianFallback: Una voce senza nome
+      entryKey: gf01.pact.mental_channel
+      englishFallback: Voce sconosciuta - nella mente
+      italianFallback: Voce sconosciuta - nella mente
     body:
       tableName: UI_Story
-      entryKey: gf01.pact.body
-      englishFallback: At the edge of defeat, an anonymous presence offers Kaelo
-        a Pact. Abyssal Sight opens before its identity is revealed.
-      italianFallback: "Sul limite della sconfitta, una presenza anonima offre a
-        Kaelo un Patto. La Vista Abissale si apre prima che la sua identit\xE0 venga
-        rivelata."
+      entryKey: TXT_ND_C1_005_01
+      englishFallback: Posso aiutarti.
+      italianFallback: Posso aiutarti.
+    minimumDuration: 0.15
+    autoAdvanceDelay: 0
+  - image: {fileID: 21300000, guid: 2aa655a2837f1e56bac99dcb7b244682, type: 3}
+    title:
+      tableName: UI_Story
+      entryKey: gf01.pact.spoken_channel
+      englishFallback: Kaelo - ad alta voce
+      italianFallback: Kaelo - ad alta voce
+    body:
+      tableName: UI_Story
+      entryKey: TXT_ND_C1_005_02
+      englishFallback: Chi parla?
+      italianFallback: Chi parla?
+    minimumDuration: 0.15
+    autoAdvanceDelay: 0
+  - image: {fileID: 21300000, guid: 2aa655a2837f1e56bac99dcb7b244682, type: 3}
+    title:
+      tableName: UI_Story
+      entryKey: gf01.pact.mental_channel
+      englishFallback: Voce sconosciuta - nella mente
+      italianFallback: Voce sconosciuta - nella mente
+    body:
+      tableName: UI_Story
+      entryKey: TXT_ND_C1_005_03
+      englishFallback: Non cercarmi sugli spalti. Posso darti una vista che non dipende
+        dai tuoi occhi.
+      italianFallback: Non cercarmi sugli spalti. Posso darti una vista che non dipende
+        dai tuoi occhi.
+    minimumDuration: 0.15
+    autoAdvanceDelay: 0
+  - image: {fileID: 21300000, guid: 2aa655a2837f1e56bac99dcb7b244682, type: 3}
+    title:
+      tableName: UI_Story
+      entryKey: gf01.pact.spoken_channel
+      englishFallback: Kaelo - ad alta voce
+      italianFallback: Kaelo - ad alta voce
+    body:
+      tableName: UI_Story
+      entryKey: TXT_ND_C1_005_04
+      englishFallback: E farmi uscire?
+      italianFallback: E farmi uscire?
+    minimumDuration: 0.15
+    autoAdvanceDelay: 0
+  - image: {fileID: 21300000, guid: 2aa655a2837f1e56bac99dcb7b244682, type: 3}
+    title:
+      tableName: UI_Story
+      entryKey: gf01.pact.mental_channel
+      englishFallback: Voce sconosciuta - nella mente
+      italianFallback: Voce sconosciuta - nella mente
+    body:
+      tableName: UI_Story
+      entryKey: TXT_ND_C1_005_05
+      englishFallback: Posso darti il potere di provarci. Se accetti il patto.
+      italianFallback: Posso darti il potere di provarci. Se accetti il patto.
+    minimumDuration: 0.15
+    autoAdvanceDelay: 0
+  - image: {fileID: 21300000, guid: 2aa655a2837f1e56bac99dcb7b244682, type: 3}
+    title:
+      tableName: UI_Story
+      entryKey: gf01.pact.spoken_channel
+      englishFallback: Kaelo - ad alta voce
+      italianFallback: Kaelo - ad alta voce
+    body:
+      tableName: UI_Story
+      entryKey: TXT_ND_C1_005_06
+      englishFallback: Accetto.
+      italianFallback: Accetto.
     minimumDuration: 0.15
     autoAdvanceDelay: 0

@@ -1,0 +1,123 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b31aa69d4e571759b3c16d36b4f0a07, type: 3}
+  m_Name: gf01_veins_maintenance_elite
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Combat.EncounterDefinition
+  encounterId: gf01_veins_maintenance_elite
+  displayName:
+    tableName: GameData
+    entryKey: encounter.gf01_veins_maintenance_elite.name
+    englishFallback: Custode della manutenzione
+    italianFallback: Custode della manutenzione
+  description:
+    tableName: GameData
+    entryKey: encounter.gf01_veins_maintenance_elite.description
+    englishFallback: Custode facoltativo di una nicchia laterale.
+    italianFallback: Custode facoltativo di una nicchia laterale.
+  fieldConditionName:
+    tableName: GameData
+    entryKey: encounter.gf01_veins_maintenance_elite.field
+    englishFallback: 
+    italianFallback: 
+  enemies:
+  - enemy: {fileID: 11400000, guid: bce4d800742e28ff797251869c76df97, type: 2}
+    count: 1
+  escapeAllowed: 0
+  escapeChance: 0
+  itemRewards:
+  - itemId: white_fragment
+    quantity: 1
+  deterministicSeed: 1501
+  musicMode: 0
+  battleMusicOverride: {fileID: 0}
+  openingInstruction:
+    tableName: GameData
+    entryKey: 
+    englishFallback: 
+    italianFallback: 
+  requiredPartyIds:
+  - kaelo
+  - jonah
+  requiredPartyWarning:
+    tableName: UI_Combat
+    entryKey: gf01.maintenance.party
+    englishFallback: Il Custode della manutenzione richiede Kaelo e Jonah nel gruppo
+      attivo.
+    italianFallback: Il Custode della manutenzione richiede Kaelo e Jonah nel gruppo
+      attivo.
+  tutorialHints:
+    supportTechniqueId: 
+    defendingEnemyId: 
+    targetSelection:
+      tableName: GameData
+      entryKey: 
+      englishFallback: 
+      italianFallback: 
+    supportSuggestion:
+      tableName: GameData
+      entryKey: 
+      englishFallback: 
+      italianFallback: 
+    supportDescription:
+      tableName: GameData
+      entryKey: 
+      englishFallback: 
+      italianFallback: 
+    timelinePreview:
+      tableName: GameData
+      entryKey: 
+      englishFallback: 
+      italianFallback: 
+    defensePlanned:
+      tableName: GameData
+      entryKey: 
+      englishFallback: 
+      italianFallback: 
+    defenseActive:
+      tableName: GameData
+      entryKey: 
+      englishFallback: 
+      italianFallback: 
+    chargePrepared:
+      tableName: UI_Combat
+      entryKey: TXT_ND_C1_012_UI_06
+      englishFallback: "Scarico di manutenzione preparato. Nel prossimo round colpir\xE0
+        l'intero gruppo."
+      italianFallback: "Scarico di manutenzione preparato. Nel prossimo round colpir\xE0
+        l'intero gruppo."
+    chargeAdvice:
+      tableName: UI_Combat
+      entryKey: TXT_ND_C1_012_UI_07
+      englishFallback: "Difendi pu\xF2 ridurre il danno per ciascun alleato che lo
+        usa. Puoi anche tentare Schiva o cercare il KO del custode prima del rilascio."
+      italianFallback: "Difendi pu\xF2 ridurre il danno per ciascun alleato che lo
+        usa. Puoi anche tentare Schiva o cercare il KO del custode prima del rilascio."
+    chargeCancelled:
+      tableName: UI_Combat
+      entryKey: gf01.maintenance.charge_cancelled
+      englishFallback: Scarico di manutenzione annullato.
+      italianFallback: Scarico di manutenzione annullato.
+    protectedApplied:
+      tableName: GameData
+      entryKey: 
+      englishFallback: 
+      italianFallback: 
+    slowedApplied:
+      tableName: GameData
+      entryKey: 
+      englishFallback: 
+      italianFallback: 
+    eyeAdvice:
+      tableName: GameData
+      entryKey: 
+      englishFallback: 
+      italianFallback: 

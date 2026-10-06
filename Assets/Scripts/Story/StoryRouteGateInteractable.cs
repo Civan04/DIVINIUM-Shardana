@@ -27,6 +27,9 @@ namespace DiviniumShardana.Story
             Array.Empty<Collider>();
         [SerializeField, Min(0.05f)] private float refreshInterval =
             0.2f;
+        [SerializeField] private bool allowReturnFromBlockedSide;
+        private CharacterController returningPlayer;
+        private bool ignoresReturningPlayer;
 
         private float nextRefreshTime;
         private bool isOpen;
@@ -46,12 +49,38 @@ namespace DiviniumShardana.Story
 
         private void Update()
         {
+            RefreshReturnCollision();
             if (Time.unscaledTime < nextRefreshTime)
             {
                 return;
             }
             nextRefreshTime = Time.unscaledTime + refreshInterval;
             RefreshState(false);
+        }
+
+        private void OnDisable() => SetReturnCollision(false);
+
+        private void RefreshReturnCollision()
+        {
+            if (!allowReturnFromBlockedSide || isOpen)
+            {
+                SetReturnCollision(false);
+                return;
+            }
+            if (returningPlayer == null) returningPlayer = FindFirstObjectByType<PlayerMotor>()?.GetComponent<CharacterController>();
+            if (returningPlayer == null) return;
+            float side = Vector3.Dot(returningPlayer.transform.position - transform.position, transform.forward);
+            // Keep the pair ignored until the capsule has cleared the closed gate on its return side.
+            SetReturnCollision(side > 0f || (ignoresReturningPlayer && side > -0.8f));
+        }
+
+        private void SetReturnCollision(bool ignore)
+        {
+            if (ignoresReturningPlayer == ignore) return;
+            if (returningPlayer != null)
+                foreach (var blocker in blockingColliders)
+                    if (blocker != null) Physics.IgnoreCollision(blocker, returningPlayer, ignore);
+            ignoresReturningPlayer = ignore;
         }
 
         public void Configure(

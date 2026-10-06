@@ -144,6 +144,7 @@ namespace DiviniumShardana.Investigation
                 BuildObjectiveTarget(caseDefinition.CaseId, clueId));
             RefreshState(true);
             UIAudioService.Play(UISound.Submit);
+            PlayerSpritePresenter.PlayInteractionPose(interactor, PlayerSpritePose.Inspect, InteractionTransform.position);
             return InvestigationLocalization.Get(
                 "clue.discovered",
                 "Evidence added: {0}",

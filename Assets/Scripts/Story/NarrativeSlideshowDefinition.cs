@@ -56,11 +56,13 @@ namespace DiviniumShardana.Story
     {
         [SerializeField] private string slideshowId;
         [SerializeField] private bool skippable = true;
+        [SerializeField] private bool worldOverlay;
         [SerializeField] private List<NarrativeSlide> slides =
             new List<NarrativeSlide>();
 
         public string SlideshowId => slideshowId;
         public bool Skippable => skippable;
+        public bool WorldOverlay => worldOverlay;
         public IReadOnlyList<NarrativeSlide> Slides => slides;
 
         public void Configure(
@@ -73,6 +75,11 @@ namespace DiviniumShardana.Story
             slides = configuredSlides != null
                 ? new List<NarrativeSlide>(configuredSlides)
                 : new List<NarrativeSlide>();
+        }
+
+        public void ConfigureWorldOverlay(bool enabled)
+        {
+            worldOverlay = enabled;
         }
 
         public bool IsValid(out string error)
@@ -92,6 +99,11 @@ namespace DiviniumShardana.Story
                 if (slides[i] == null)
                 {
                     error = "Slideshow contains an empty slide.";
+                    return false;
+                }
+                if (worldOverlay && slides[i].Image == null)
+                {
+                    error = "World overlay slide has no logo image.";
                     return false;
                 }
             }

@@ -1,0 +1,807 @@
+using System;
+using System.Collections;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using DiviniumShardana.SaveSystem;
+using DiviniumShardana.Settings;
+using DiviniumShardana.Story;
+using DiviniumShardana.UI;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+using Object = UnityEngine.Object;
+
+namespace DiviniumShardana.Editor
+{
+    [InitializeOnLoad]
+    public static class NewGameSavePlayModeSmokeTest
+    {
+        private const string Prefix = "divinium.new_game_save_smoke.";
+        private const string MenuPath = "Assets/Scenes/MainMenu.unity";
+        private const string CellsScene = "Chapter01_Cells";
+        private static string VeinsExitFixturePath => Path.GetFullPath(Path.Combine(Application.dataPath, "..", "VeinsExitNaturalFixture.json"));
+        private static string PanoramaFixturePath => Path.GetFullPath(Path.Combine(Application.dataPath, "..", "PanoramaPendingFixture.json"));
+        private static readonly FieldInfo StorageOverride = typeof(GameSaveManager)
+            .GetField("storageOverride", BindingFlags.Static | BindingFlags.NonPublic);
+        private static GameSaveStorage storage;
+        private static GameSaveData expected;
+        private static MainMenuController controller;
+        private static MainMenuView view;
+        private static int stage;
+        private static int newGameEvents;
+        private static double deadline;
+        private static double readyAt;
+        private static IEnumerator narrativeChecks;
+        private static readonly System.Collections.Generic.HashSet<int> prologueSlides = new System.Collections.Generic.HashSet<int>();
+
+        public static void RunIntegralChapterOneFromCommandLine()
+        {
+            Run(false, checkIntegral: true);
+        }
+
+        public static void RunCompletedChapterOneLoadFromCommandLine()
+        {
+            Run(false, checkCompletedChapter: true);
+        }
+
+        static NewGameSavePlayModeSmokeTest()
+        {
+            EditorApplication.playModeStateChanged += HandlePlayMode;
+        }
+
+        // Command-line only: the separate project profile also isolates runtime preferences.
+        public static void RunFromCommandLine()
+        {
+            Run(false);
+        }
+
+        public static void RunRestoreFromCommandLine()
+        {
+            Run(true);
+        }
+
+        public static void RunCommitFromCommandLine()
+        {
+            Run(true, true);
+        }
+
+        public static void RunNarrativeFromCommandLine()
+        {
+            Run(true, true, true);
+        }
+
+        public static void RunCellsOpeningFromCommandLine()
+        {
+            Run(false, checkCellsOpening: true);
+        }
+
+        public static void RunCellsWithoutOptionalInspectionsFromCommandLine()
+        {
+            Run(false, checkCellsOpening: true, checkCellsMinimum: true);
+        }
+
+        public static void RunOrdealFromCommandLine()
+        {
+            Run(false, checkCellsOpening: true, checkOrdeal: true);
+        }
+
+        public static void RunJonahFromCommandLine()
+        {
+            Run(false, checkCellsOpening: true, checkOrdeal: true, checkJonah: true);
+        }
+
+        public static void RunFirstBattitoFromCommandLine()
+        {
+            Run(false, checkCellsOpening: true, checkOrdeal: true, checkJonah: true, checkFirstBattito: true);
+        }
+
+        public static void RunOutletAndGalleryFromCommandLine()
+        {
+            Run(false, checkCellsOpening: true, checkOrdeal: true, checkJonah: true, checkFirstBattito: true, checkOutletGallery: true);
+        }
+
+        public static void RunReturnAndCheckpointFromCommandLine()
+        {
+            Run(false, checkCellsOpening: true, checkOrdeal: true, checkJonah: true,
+                checkFirstBattito: true, checkOutletGallery: true, checkReturnCheckpoint: true);
+        }
+
+        public static void RunThreeCurrentsFromCommandLine()
+        {
+            Run(false, checkCellsOpening: true, checkOrdeal: true, checkJonah: true,
+                checkFirstBattito: true, checkOutletGallery: true, checkReturnCheckpoint: true, checkThreeCurrents: true);
+        }
+
+        public static void RunOutletGuardFromCommandLine()
+        {
+            Run(false, checkCellsOpening: true, checkOrdeal: true, checkJonah: true,
+                checkFirstBattito: true, checkOutletGallery: true, checkReturnCheckpoint: true, checkThreeCurrents: true, checkOutletGuard: true);
+        }
+
+        public static void RunDamFromCommandLine()
+        {
+            Run(false, checkCellsOpening: true, checkOrdeal: true, checkJonah: true,
+                checkFirstBattito: true, checkOutletGallery: true, checkReturnCheckpoint: true,
+                checkThreeCurrents: true, checkOutletGuard: true, checkDam: true);
+        }
+
+        public static void RunMaintenanceEliteFromCommandLine()
+        {
+            Run(false, checkCellsOpening: true, checkOrdeal: true, checkJonah: true,
+                checkFirstBattito: true, checkOutletGallery: true, checkReturnCheckpoint: true,
+                checkThreeCurrents: true, checkOutletGuard: true, checkDam: true, checkMaintenanceElite: true);
+        }
+
+        public static void RunVeinsExitFromCommandLine()
+        {
+            Run(false, checkCellsOpening: true, checkOrdeal: true, checkJonah: true,
+                checkFirstBattito: true, checkOutletGallery: true, checkReturnCheckpoint: true,
+                checkThreeCurrents: true, checkOutletGuard: true, checkDam: true, checkVeinsExit: true);
+        }
+
+        public static void RunVeinsExitFixtureFromCommandLine()
+        {
+            Run(false, checkVeinsExitOnly: true);
+        }
+
+        public static void RunPanoramaFixtureFromCommandLine()
+        {
+            Run(false, checkVeinsExitOnly: true, checkPanorama: true);
+        }
+
+        public static void RunPanoramaPresentationFixtureFromCommandLine()
+        {
+            Run(false, checkVeinsExitOnly: true, checkPanorama: true, checkPanoramaOnly: true);
+        }
+
+        public static void RunCrossroadsFixtureFromCommandLine()
+        {
+            Run(false, checkVeinsExitOnly: true, checkPanorama: true, checkPanoramaOnly: true, checkCrossroads: true);
+        }
+
+        public static void RunCrossroadsOnlyFromCommandLine()
+        {
+            Run(false, checkVeinsExitOnly: true, checkCrossroads: true, checkCrossroadsOnly: true);
+        }
+
+        public static void RunShelterFromCommandLine()
+        {
+            Run(false, checkVeinsExitOnly: true, checkCrossroads: true, checkCrossroadsOnly: true, checkShelter: true);
+        }
+
+        public static void RunShelterOnlyFromCommandLine()
+        {
+            Run(false, checkVeinsExitOnly: true, checkShelterOnly: true);
+        }
+
+        public static void RunMorningOnlyFromCommandLine()
+        {
+            Run(false, checkVeinsExitOnly: true, checkMorningOnly: true);
+        }
+
+        private static void Run(bool checkRestore, bool checkCommits = false, bool checkNarrative = false,
+            bool checkCellsOpening = false, bool checkOrdeal = false, bool checkJonah = false, bool checkFirstBattito = false,
+            bool checkOutletGallery = false, bool checkReturnCheckpoint = false, bool checkThreeCurrents = false, bool checkOutletGuard = false,
+            bool checkDam = false, bool checkMaintenanceElite = false, bool checkVeinsExit = false, bool checkVeinsExitOnly = false,
+            bool checkPanorama = false, bool checkPanoramaOnly = false, bool checkCrossroads = false, bool checkCrossroadsOnly = false, bool checkShelter = false, bool checkShelterOnly = false, bool checkMorningOnly = false, bool checkCellsMinimum = false, bool checkIntegral = false, bool checkCompletedChapter = false)
+        {
+            if (!Application.isBatchMode ||
+                Application.companyName != "Divinium Save Verification" ||
+                Application.productName != "Isolated C1 Save Tests")
+                throw new InvalidOperationException("Run this smoke test in an isolated batch project.");
+            SessionState.SetBool(Prefix + "running", true);
+            SessionState.SetBool(Prefix + "checkIntegral", checkIntegral);
+            SessionState.SetBool(Prefix + "checkCompletedChapter", checkCompletedChapter);
+            if (checkIntegral)
+            {
+                SessionState.SetBool(Prefix + "hadLanguage", PlayerPrefs.HasKey("divinium.language"));
+                SessionState.SetString(Prefix + "previousLanguage", PlayerPrefs.GetString("divinium.language", "en"));
+                PlayerPrefs.SetString("divinium.language", "it"); PlayerPrefs.Save();
+                var settings = GameSettingsStore.Load();
+                SessionState.SetString(Prefix + "integralSettings", JsonUtility.ToJson(settings));
+                settings.autoAdvanceNarrativeSequences = false;
+                GameSettingsStore.Save(settings);
+            }
+            SessionState.SetBool(Prefix + "checkRestore", checkRestore);
+            SessionState.SetBool(Prefix + "checkCommits", checkCommits);
+            SessionState.SetBool(Prefix + "checkNarrative", checkNarrative);
+            SessionState.SetBool(Prefix + "checkCellsOpening", checkCellsOpening);
+            SessionState.SetBool(Prefix + "checkCellsMinimum", checkCellsMinimum);
+            SessionState.SetBool(Prefix + "checkOrdeal", checkOrdeal);
+            SessionState.SetBool(Prefix + "checkJonah", checkJonah);
+            SessionState.SetBool(Prefix + "checkFirstBattito", checkFirstBattito);
+            SessionState.SetBool(Prefix + "checkOutletGallery", checkOutletGallery);
+            SessionState.SetBool(Prefix + "checkReturnCheckpoint", checkReturnCheckpoint);
+            SessionState.SetBool(Prefix + "checkThreeCurrents", checkThreeCurrents);
+            SessionState.SetBool(Prefix + "checkOutletGuard", checkOutletGuard);
+            SessionState.SetBool(Prefix + "checkDam", checkDam);
+            SessionState.SetBool(Prefix + "checkMaintenanceElite", checkMaintenanceElite);
+            SessionState.SetBool(Prefix + "checkVeinsExit", checkVeinsExit);
+            SessionState.SetBool(Prefix + "checkVeinsExitOnly", checkVeinsExitOnly);
+            SessionState.SetBool(Prefix + "checkPanorama", checkPanorama);
+            SessionState.SetBool(Prefix + "checkPanoramaOnly", checkPanoramaOnly);
+            SessionState.SetBool(Prefix + "checkCrossroads", checkCrossroads);
+            SessionState.SetBool(Prefix + "checkCrossroadsOnly", checkCrossroadsOnly);
+            SessionState.SetBool(Prefix + "checkShelter", checkShelter);
+            SessionState.SetBool(Prefix + "checkShelterOnly", checkShelterOnly);
+            SessionState.SetBool(Prefix + "checkMorningOnly", checkMorningOnly);
+            SessionState.SetBool(Prefix + "hadSlot", PlayerPrefs.HasKey(GameSaveManager.ActiveSlotPreferenceKey));
+            SessionState.SetInt(Prefix + "previousSlot", GameSaveManager.ActiveSlotIndex);
+            SessionState.EraseString(Prefix + "error");
+            string directory = Path.Combine(Path.GetTempPath(), "divinium-new-game-" + Guid.NewGuid().ToString("N"));
+            SessionState.SetString(Prefix + "directory", directory);
+            storage = new GameSaveStorage(directory);
+            object previous = StorageOverride.GetValue(null);
+            try
+            {
+                StorageOverride.SetValue(null, storage);
+                if (checkRestore) GameSaveRestorePlayModeChecks.ValidateSceneServices();
+                if (checkCompletedChapter)
+                {
+                    Directory.CreateDirectory(directory);
+                    File.Copy(ChapterOneIntegralPlayModeChecks.CompletedSavePath, storage.GetPath(0), true);
+                    var completed = storage.Read(0);
+                    Require(completed.CanLoad, "The completed integral save cannot be read.");
+                    SessionState.SetString(Prefix + "completedExpected", JsonUtility.ToJson(completed.Data));
+                }
+                else
+                {
+                    GameSaveData old = GameSaveManager.CreateNewGame(0, CellsScene, "Celle");
+                    Require(old != null, "Could not prepare the isolated slot.");
+                    old.checkpoint.valid = true;
+                    old.checkpoint.checkpointId = "old_cells";
+                    old.checkpoint.sceneName = CellsScene;
+                    Require(GameSaveManager.SaveCheckpointSnapshot(old), "Could not prepare the old checkpoint.");
+                    SessionState.SetString(Prefix + "primary", File.ReadAllText(storage.GetPath(0)));
+                    SessionState.SetString(Prefix + "checkpoint", File.ReadAllText(storage.GetPath(0, true)));
+                    Directory.CreateDirectory(storage.GetPath(0) + ".tmp");
+                }
+                GameSaveManager.ActiveSlotIndex = 2;
+                EditorSceneManager.OpenScene(MenuPath);
+                readyAt = EditorApplication.timeSinceStartup + 5d;
+                EditorApplication.update += StartPlayWhenReady;
+            }
+            catch (Exception exception)
+            {
+                SessionState.SetString(Prefix + "error", exception.ToString());
+                Finish();
+            }
+            finally
+            {
+                StorageOverride.SetValue(null, previous);
+            }
+        }
+
+        private static void StartPlayWhenReady()
+        {
+            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
+                EditorApplication.timeSinceStartup < readyAt) return;
+            EditorApplication.update -= StartPlayWhenReady;
+            EditorApplication.EnterPlaymode();
+        }
+
+        private static void HandlePlayMode(PlayModeStateChange state)
+        {
+            if (!SessionState.GetBool(Prefix + "running", false)) return;
+            if (state == PlayModeStateChange.EnteredPlayMode)
+            {
+                storage = new GameSaveStorage(SessionState.GetString(Prefix + "directory", ""));
+                StorageOverride.SetValue(null, storage);
+                stage = SessionState.GetBool(Prefix + "checkCompletedChapter", false) ? 9 : SessionState.GetBool(Prefix + "checkVeinsExitOnly", false) ? 32 : 0;
+                if (SessionState.GetBool(Prefix + "checkCompletedChapter", false))
+                    expected = JsonUtility.FromJson<GameSaveData>(SessionState.GetString(Prefix + "completedExpected", ""));
+                newGameEvents = 0;
+                prologueSlides.Clear();
+                deadline = EditorApplication.timeSinceStartup + (SessionState.GetBool(Prefix + "checkIntegral", false) ? 1500d : SessionState.GetBool(Prefix + "checkMaintenanceElite", false) ||
+                    SessionState.GetBool(Prefix + "checkPanorama", false) ||
+                    SessionState.GetBool(Prefix + "checkVeinsExit", false) ? 1200d :
+                    SessionState.GetBool(Prefix + "checkOutletGuard", false) ? 900d :
+                    SessionState.GetBool(Prefix + "checkReturnCheckpoint", false) ? 600d : 360d);
+                readyAt = EditorApplication.timeSinceStartup + 1d;
+                EditorApplication.update += Tick;
+                Application.logMessageReceived += HandleLog;
+            }
+            else if (state == PlayModeStateChange.EnteredEditMode)
+            {
+                Finish();
+            }
+        }
+
+        private static void HandleLog(string message, string trace, LogType type)
+        {
+            if (GameSaveRestorePlayModeChecks.AcceptExpectedError(message, type)) return;
+            if (type == LogType.Error || type == LogType.Exception || type == LogType.Assert)
+                SessionState.SetString(Prefix + "error", message + "\n" + trace);
+        }
+
+        private static void Tick()
+        {
+            try
+            {
+                Require(string.IsNullOrEmpty(SessionState.GetString(Prefix + "error", "")),
+                    SessionState.GetString(Prefix + "error", ""));
+                Require(EditorApplication.timeSinceStartup < deadline,
+                    "Timed out in stage " + stage + ", scene " + SceneManager.GetActiveScene().name);
+                if (EditorApplication.timeSinceStartup < readyAt) return;
+                switch (stage)
+                {
+                    case 0:
+                        if (!FindMenu()) return;
+                        controller.NewGameRequested.AddListener(() => newGameEvents++);
+                        ShowMenu();
+                        Next();
+                        break;
+                    case 1:
+                        if (!Visible(view.mainMenuGroup)) return;
+                        Click(view.newGameButton);
+                        Next();
+                        break;
+                    case 2:
+                        if (!Visible(view.loadGameGroup)) return;
+                        Click(view.saveSlots[0].button);
+                        Next();
+                        break;
+                    case 3:
+                        if (!Visible(view.confirmationDialogGroup)) return;
+                        Click(view.confirmationConfirmButton);
+                        Next();
+                        break;
+                    case 4:
+                        if (!Visible(view.confirmationDialogGroup)) return;
+                        Require(SceneManager.GetActiveScene().name == "MainMenu" && !LoadingScreen.IsLoading,
+                            "A failed new-game write launched a scene.");
+                        Require(newGameEvents == 0 && GameSaveManager.ActiveSlotIndex == 2,
+                            "A failed write published NewGameRequested or changed the active slot.");
+                        Require(File.ReadAllText(storage.GetPath(0)) == SessionState.GetString(Prefix + "primary", ""),
+                            "A failed write damaged the old slot.");
+                        Require(File.ReadAllText(storage.GetPath(0, true)) == SessionState.GetString(Prefix + "checkpoint", ""),
+                            "A failed write damaged the old checkpoint.");
+                        Require(view.confirmationBodyText.gameObject.activeInHierarchy &&
+                            !string.IsNullOrWhiteSpace(view.confirmationBodyText.text) &&
+                            view.confirmationBodyText.text == view.statusText.text,
+                            "The failed write has no visible error message.");
+                        Directory.Delete(storage.GetPath(0) + ".tmp");
+                        Click(view.confirmationConfirmButton);
+                        Next();
+                        break;
+                    case 5:
+                        if (!Visible(view.loadGameGroup)) return;
+                        Click(view.saveSlots[0].button);
+                        Next();
+                        break;
+                    case 6:
+                        if (!Visible(view.confirmationDialogGroup)) return;
+                        Click(view.confirmationConfirmButton);
+                        Require(newGameEvents == 1, "Successful new game did not publish its event.");
+                        Require(!File.Exists(storage.GetPath(0, true)), "Old checkpoint survived a successful new game.");
+                        Next();
+                        break;
+                    case 7:
+                        if (SceneManager.GetActiveScene().name != CellsScene || LoadingScreen.IsLoading) return;
+                        GameSaveSession initial = Object.FindFirstObjectByType<GameSaveSession>();
+                        if (initial == null || initial.CurrentSave == null || !NarrativeSlideshowController.IsPlaying) return;
+                        Next();
+                        break;
+                    case 8:
+                        if (NarrativeSlideshowController.IsPlaying)
+                        {
+                            NarrativeSlideshowController slideshow = Object.FindFirstObjectByType<NarrativeSlideshowController>();
+                            if (!slideshow.IsTransitioning)
+                            {
+                                if (SessionState.GetBool(Prefix + "checkIntegral", false))
+                                { prologueSlides.Add(slideshow.SlideIndex); slideshow.Advance(); }
+                                else slideshow.Skip();
+                            }
+                            return;
+                        }
+                        if (SessionState.GetBool(Prefix + "checkIntegral", false))
+                            Require(prologueSlides.Count == 12, "Integral route skipped prologue slides.");
+                        GameSaveSession session = Object.FindFirstObjectByType<GameSaveSession>();
+                        if (session == null || session.IsSavingSuspended) return;
+                        if (SessionState.GetBool(Prefix + "checkCellsOpening", false))
+                            ChapterOneOpeningPlayModeChecks.VerifyInitialArrival(session);
+                        Require(session.SaveNow(), "Could not save the real Cells runtime state.");
+                        expected = GameSaveManager.Load(0);
+                        Require(expected != null && expected.sceneName == CellsScene, "Cells was not saved.");
+                        Require(expected.party.activeCharacterIds.SequenceEqual(new[] { "kaelo" }),
+                            "New game does not start with Kaelo alone.");
+                        Require(expected.quests.Any(quest => quest.questId == "gf01_escape_from_atlantis"),
+                            "The starting quest was not captured.");
+                        Require(expected.customData.Any(entry => entry.key == "story.flow.completed.gf01_prologue"),
+                            "The completed prologue was not captured.");
+                        LoadingScreen.LoadScene("MainMenu");
+                        Next();
+                        break;
+                    case 9:
+                        if (SceneManager.GetActiveScene().name != "MainMenu" || LoadingScreen.IsLoading || !FindMenu()) return;
+                        ShowMenu();
+                        Next();
+                        break;
+                    case 10:
+                        if (!Visible(view.mainMenuGroup)) return;
+                        Click(view.loadGameButton);
+                        Next();
+                        break;
+                    case 11:
+                        if (!Visible(view.loadGameGroup)) return;
+                        Click(view.saveSlots[0].button);
+                        Next();
+                        break;
+                    case 12:
+                        if (SceneManager.GetActiveScene().name != (SessionState.GetBool(Prefix + "checkCompletedChapter", false) ? expected.sceneName : CellsScene) || LoadingScreen.IsLoading) return;
+                        GameSaveSession restored = Object.FindFirstObjectByType<GameSaveSession>();
+                        if (restored == null || restored.CurrentSave == null) return;
+                        Require(!NarrativeSlideshowController.IsPlaying, "Loading replayed the completed prologue.");
+                        GameSaveData actual = restored.CaptureCurrentStateSnapshot();
+                        Require(actual.saveId == expected.saveId, "Load changed the save identity.");
+                        Require(JsonUtility.ToJson(actual.party) == JsonUtility.ToJson(expected.party), "Party did not round-trip.");
+                        Require(JsonUtility.ToJson(new QuestList { values = actual.quests }) ==
+                            JsonUtility.ToJson(new QuestList { values = expected.quests }), "Quests did not round-trip.");
+                        Require(actual.bronze == expected.bronze &&
+                            JsonUtility.ToJson(new InventoryList { values = actual.inventory }) ==
+                            JsonUtility.ToJson(new InventoryList { values = expected.inventory }),
+                            "Inventory or currency did not round-trip.");
+                        Require(expected.unlockedFlags.All(flag => actual.unlockedFlags.Contains(flag)), "Flags were lost.");
+                        Require(expected.customData.All(entry => SessionState.GetBool(Prefix + "checkCompletedChapter", false)
+                            ? ChapterOneIntegralPlayModeChecks.CustomDataPreserved(entry, actual.customData.Find(item => item.key == entry.key))
+                            : actual.customData.Any(item => item.key == entry.key && item.value == entry.value)), "Custom progression data was lost.");
+                        Require(Vector3.Distance(actual.player.position.ToVector3(), expected.player.position.ToVector3()) < 0.15f,
+                            "Player position did not round-trip.");
+                        Require(actual.playtimeSeconds >= expected.playtimeSeconds, "Playtime went backwards.");
+                        if (SessionState.GetBool(Prefix + "checkCompletedChapter", false))
+                        {
+                            narrativeChecks = ChapterOneIntegralPlayModeChecks.VerifyResumedCompletion(); stage = 34;
+                        }
+                        else if (SessionState.GetBool(Prefix + "checkIntegral", false))
+                        {
+                            narrativeChecks = ChapterOneIntegralPlayModeChecks.Verify();
+                            stage = 34;
+                        }
+                        else if (SessionState.GetBool(Prefix + "checkCellsOpening", false))
+                        {
+                            narrativeChecks = SessionState.GetBool(Prefix + "checkCellsMinimum", false)
+                                ? ChapterOneOpeningPlayModeChecks.VerifyWithoutOptionalInspections(restored)
+                                : ChapterOneOpeningPlayModeChecks.Verify(restored);
+                            stage = 15;
+                        }
+                        else if (SessionState.GetBool(Prefix + "checkRestore", false))
+                        {
+                            if (SessionState.GetBool(Prefix + "checkCommits", false))
+                                GameSaveCommitPlayModeChecks.VerifyCommits(restored);
+                            GameSaveRestorePlayModeChecks.VerifyFailuresAndTravel(restored);
+                            Next();
+                        }
+                        else Stop();
+                        break;
+                    case 34:
+                        if (narrativeChecks.MoveNext()) return;
+                        narrativeChecks = null; Stop();
+                        break;
+                    case 13:
+                        if (SceneManager.GetActiveScene().name != "Chapter01_Arena" || LoadingScreen.IsLoading) return;
+                        GameSaveRestorePlayModeChecks.VerifyArrival();
+                        if (SessionState.GetBool(Prefix + "checkNarrative", false))
+                        {
+                            narrativeChecks = GameSaveNarrativePlayModeChecks.Verify(
+                                Object.FindFirstObjectByType<GameSaveSession>());
+                            Next();
+                        }
+                        else Stop();
+                        break;
+                    case 14:
+                        if (narrativeChecks.MoveNext()) return;
+                        narrativeChecks = null;
+                        Stop();
+                        break;
+                    case 15:
+                        if (narrativeChecks.MoveNext()) return;
+                        narrativeChecks = null;
+                        stage = 16;
+                        break;
+                    case 16:
+                        if (SceneManager.GetActiveScene().name != "Chapter01_Arena" || LoadingScreen.IsLoading) return;
+                        GameSaveSession arrival = Object.FindFirstObjectByType<GameSaveSession>();
+                        if (arrival == null || !arrival.IsReady) return;
+                        ChapterOneOpeningPlayModeChecks.VerifyArrival(arrival);
+                        if (SessionState.GetBool(Prefix + "checkOrdeal", false))
+                        {
+                            narrativeChecks = ChapterOneOpeningPlayModeChecks.VerifyOrdeal(arrival);
+                            stage = 17;
+                            break;
+                        }
+                        Stop();
+                        break;
+                    case 17:
+                        if (narrativeChecks.MoveNext()) return;
+                        narrativeChecks = null;
+                        stage = 18;
+                        break;
+                    case 18:
+                        if (SceneManager.GetActiveScene().name != "Chapter01_Veins" || LoadingScreen.IsLoading) return;
+                        var veins = Object.FindFirstObjectByType<GameSaveSession>();
+                        if (veins == null || !veins.IsReady) return;
+                        ChapterOneOpeningPlayModeChecks.VerifyVeinsArrival(veins);
+                        ChapterOneOpeningPlayModeChecks.RestartFromSavedArenaContinuation(veins);
+                        stage = 19;
+                        break;
+                    case 19:
+                        if (SceneManager.GetActiveScene().name != "Chapter01_Arena" || LoadingScreen.IsLoading) return;
+                        var resumed = Object.FindFirstObjectByType<GameSaveSession>();
+                        if (resumed == null || !resumed.IsReady) return;
+                        narrativeChecks = ChapterOneOpeningPlayModeChecks.VerifyResumedEscape(resumed);
+                        stage = 20;
+                        break;
+                    case 20:
+                        if (narrativeChecks.MoveNext()) return;
+                        narrativeChecks = null;
+                        stage = 21;
+                        break;
+                    case 21:
+                        if (SceneManager.GetActiveScene().name != "Chapter01_Veins" || LoadingScreen.IsLoading) return;
+                        var restoredVeins = Object.FindFirstObjectByType<GameSaveSession>();
+                        if (restoredVeins == null || !restoredVeins.IsReady) return;
+                        ChapterOneOpeningPlayModeChecks.VerifyResumedVeinsArrival(restoredVeins);
+                        SessionState.SetBool(Prefix + "checkOrdeal", false);
+                        if (SessionState.GetBool(Prefix + "checkJonah", false))
+                        {
+                            narrativeChecks = ChapterOneOpeningPlayModeChecks.VerifyJonah(restoredVeins);
+                            stage = 22;
+                            break;
+                        }
+                        Stop();
+                        break;
+                    case 22:
+                        if (narrativeChecks.MoveNext()) return;
+                        narrativeChecks = null;
+                        if (SessionState.GetBool(Prefix + "checkFirstBattito", false))
+                        {
+                            narrativeChecks = ChapterOneOpeningPlayModeChecks.VerifyFirstBattito(Object.FindFirstObjectByType<GameSaveSession>());
+                            stage = 23;
+                            break;
+                        }
+                        Stop();
+                        break;
+                    case 23:
+                        if (narrativeChecks.MoveNext()) return;
+                        narrativeChecks = null;
+                        if (SessionState.GetBool(Prefix + "checkOutletGallery", false))
+                        {
+                            narrativeChecks = ChapterOneOpeningPlayModeChecks.VerifyOutletAndGallery(Object.FindFirstObjectByType<GameSaveSession>());
+                            stage = 24;
+                            break;
+                        }
+                        Stop();
+                        break;
+                    case 24:
+                        if (narrativeChecks.MoveNext()) return;
+                        narrativeChecks = null;
+                        if (SessionState.GetBool(Prefix + "checkReturnCheckpoint", false))
+                        {
+                            narrativeChecks = ChapterOneOpeningPlayModeChecks.VerifyReturnAndCheckpoint(Object.FindFirstObjectByType<GameSaveSession>());
+                            stage = 25;
+                            break;
+                        }
+                        Stop();
+                        break;
+                    case 25:
+                        if (narrativeChecks.MoveNext()) return;
+                        narrativeChecks = null;
+                        if (SessionState.GetBool(Prefix + "checkThreeCurrents", false))
+                        {
+                            narrativeChecks = ChapterOneOpeningPlayModeChecks.VerifyThreeCurrents(Object.FindFirstObjectByType<GameSaveSession>());
+                            stage = 26;
+                            break;
+                        }
+                        Stop();
+                        break;
+                    case 26:
+                        if (narrativeChecks.MoveNext()) return;
+                        narrativeChecks = null;
+                        if (SessionState.GetBool(Prefix + "checkOutletGuard", false))
+                        {
+                            narrativeChecks = ChapterOneOpeningPlayModeChecks.VerifyOutletGuard(Object.FindFirstObjectByType<GameSaveSession>());
+                            stage = 27;
+                            break;
+                        }
+                        Stop();
+                        break;
+                    case 27:
+                        if (narrativeChecks.MoveNext()) return;
+                        narrativeChecks = null;
+                        if (SessionState.GetBool(Prefix + "checkDam", false))
+                        {
+                            narrativeChecks = ChapterOneOpeningPlayModeChecks.VerifyDam(Object.FindFirstObjectByType<GameSaveSession>());
+                            stage = 28;
+                            break;
+                        }
+                        Stop();
+                        break;
+                    case 28:
+                        if (narrativeChecks.MoveNext()) return;
+                        narrativeChecks = null;
+                        if (SessionState.GetBool(Prefix + "checkVeinsExit", false))
+                        {
+                            var fixture = Object.FindFirstObjectByType<GameSaveSession>().CaptureCurrentStateSnapshot();
+                            Require(fixture != null && fixture.sceneName == "Chapter01_Veins" &&
+                                !fixture.unlockedFlags.Contains(GameProgressFlags.VeinsCleared.ToLowerInvariant()), "Natural exit fixture is not a pre-exit state.");
+                            File.WriteAllText(VeinsExitFixturePath, JsonUtility.ToJson(fixture, true));
+                            Debug.Log("Captured a diagnostic pre-exit fixture from the natural New Game path, not a forced combat result.");
+                        }
+                        if (SessionState.GetBool(Prefix + "checkMaintenanceElite", false))
+                        {
+                            narrativeChecks = ChapterOneOpeningPlayModeChecks.VerifyMaintenanceElite(Object.FindFirstObjectByType<GameSaveSession>());
+                            stage = 29;
+                            break;
+                        }
+                        goto case 30;
+                    case 29:
+                        if (narrativeChecks.MoveNext()) return;
+                        narrativeChecks = null;
+                        goto case 30;
+                    case 30:
+                        if (SessionState.GetBool(Prefix + "checkVeinsExit", false))
+                        {
+                            narrativeChecks = ChapterOneOpeningPlayModeChecks.VerifyVeinsExit(Object.FindFirstObjectByType<GameSaveSession>());
+                            stage = 31;
+                            break;
+                        }
+                        Stop();
+                        break;
+                    case 31:
+                        if (narrativeChecks.MoveNext()) return;
+                        narrativeChecks = null;
+                        if (SessionState.GetBool(Prefix + "checkCrossroads", false))
+                        {
+                            SessionState.SetBool(Prefix + "checkCrossroads", false);
+                            narrativeChecks = ChapterOneCrossroadsPlayModeChecks.Verify(Object.FindFirstObjectByType<GameSaveSession>());
+                            break;
+                        }
+                        Stop();
+                        break;
+                    case 32:
+                        bool panoramaOnly = SessionState.GetBool(Prefix + "checkPanoramaOnly", false);
+                        bool crossroadsOnly = SessionState.GetBool(Prefix + "checkCrossroadsOnly", false);
+                        bool shelterOnly = SessionState.GetBool(Prefix + "checkShelterOnly", false);
+                        bool morningOnly = SessionState.GetBool(Prefix + "checkMorningOnly", false);
+                        string fixturePath = morningOnly ? Path.GetFullPath(Path.Combine(Application.dataPath, "..", "ShelterClosedNaturalFixture.json"))
+                            : shelterOnly ? Path.GetFullPath(Path.Combine(Application.dataPath, "..", "ShelterDiscoveredFixture.json"))
+                            : crossroadsOnly ? Path.GetFullPath(Path.Combine(Application.dataPath, "..", "CrossroadsNaturalFixture.json"))
+                            : panoramaOnly ? PanoramaFixturePath : VeinsExitFixturePath;
+                        Require(File.Exists(fixturePath), "Run the natural route/threshold diagnostics before focused presentation diagnostics.");
+                        var exitFixture = JsonUtility.FromJson<GameSaveData>(File.ReadAllText(fixturePath));
+                        Require(exitFixture != null && exitFixture.sceneName == (shelterOnly || morningOnly ? "Chapter01_SaDomu" : "Chapter01_Veins") &&
+                            exitFixture.unlockedFlags.Contains(GameProgressFlags.VeinsCleared.ToLowerInvariant()) == (panoramaOnly || crossroadsOnly || shelterOnly || morningOnly) &&
+                            exitFixture.unlockedFlags.Contains(GameProgressFlags.LogoShown.ToLowerInvariant()) == (crossroadsOnly || shelterOnly || morningOnly) &&
+                            exitFixture.unlockedFlags.Contains(GameProgressFlags.SaDomuFound.ToLowerInvariant()) == (shelterOnly || morningOnly), "Invalid exit/panorama/crossroads/shelter diagnostic fixture.");
+                        // Slot zero belongs to the New Game overwrite fixture; do not replace its save identity.
+                        exitFixture.slotIndex = 1;
+                        Require(GameSaveManager.Save(exitFixture) && GameSaveSession.QueueRestoreForNextScene(exitFixture), "Could not stage the focused exit fixture.");
+                        if (morningOnly) ChapterOneMorningPlayModeChecks.IsolateFixtureLoad();
+                        LoadingScreen.LoadScene(exitFixture.sceneName);
+                        stage = 33;
+                        break;
+                    case 33:
+                        if (SceneManager.GetActiveScene().name != (SessionState.GetBool(Prefix + "checkShelterOnly", false) || SessionState.GetBool(Prefix + "checkMorningOnly", false) ? "Chapter01_SaDomu" : "Chapter01_Veins") || LoadingScreen.IsLoading || !GameSaveSession.IsGameplayReady) return;
+                        var fixtureSession = Object.FindFirstObjectByType<GameSaveSession>();
+                        if (fixtureSession == null || !fixtureSession.IsReady) return;
+                        if (SessionState.GetBool(Prefix + "checkMorningOnly", false))
+                        {
+                            narrativeChecks = ChapterOneCrossroadsPlayModeChecks.VerifyMorningOnly(fixtureSession);
+                            stage = 31;
+                            break;
+                        }
+                        if (SessionState.GetBool(Prefix + "checkShelterOnly", false))
+                        {
+                            narrativeChecks = ChapterOneCrossroadsPlayModeChecks.VerifyShelterOnly(fixtureSession);
+                            stage = 31;
+                            break;
+                        }
+                        if (SessionState.GetBool(Prefix + "checkCrossroadsOnly", false))
+                        {
+                            SessionState.SetBool(Prefix + "checkCrossroads", false);
+                            narrativeChecks = ChapterOneCrossroadsPlayModeChecks.Verify(fixtureSession, SessionState.GetBool(Prefix + "checkShelter", false));
+                            stage = 31;
+                            break;
+                        }
+                        narrativeChecks = SessionState.GetBool(Prefix + "checkPanorama", false)
+                            ? ChapterOnePanoramaPlayModeChecks.Verify(fixtureSession, !SessionState.GetBool(Prefix + "checkPanoramaOnly", false))
+                            : ChapterOneOpeningPlayModeChecks.VerifyVeinsExit(fixtureSession);
+                        stage = 31;
+                        break;
+                }
+            }
+            catch (Exception exception)
+            {
+                SessionState.SetString(Prefix + "error", exception.ToString());
+                Stop();
+            }
+        }
+
+        private static bool FindMenu()
+        {
+            controller = Object.FindFirstObjectByType<MainMenuController>();
+            view = Object.FindFirstObjectByType<MainMenuView>();
+            return controller != null && view != null;
+        }
+
+        private static void ShowMenu()
+        {
+            typeof(MainMenuController).GetMethod("ShowMainMenu", BindingFlags.Instance | BindingFlags.NonPublic)
+                .Invoke(controller, null);
+        }
+
+        private static bool Visible(CanvasGroup group) => group != null &&
+            group.gameObject.activeInHierarchy && group.alpha >= 0.99f && group.interactable;
+
+        private static void Click(Button button)
+        {
+            Require(button != null && button.gameObject.activeInHierarchy && button.IsInteractable(),
+                "The menu command is not available.");
+            button.onClick.Invoke();
+        }
+
+        private static void Next()
+        {
+            Debug.Log("New-game/save smoke completed stage " + stage);
+            stage++;
+            readyAt = EditorApplication.timeSinceStartup + 1d;
+        }
+
+        private static void Stop()
+        {
+            ChapterOneMorningPlayModeChecks.ReleaseFixtureIsolation();
+            (narrativeChecks as IDisposable)?.Dispose();
+            narrativeChecks = null;
+            EditorApplication.update -= Tick;
+            Application.logMessageReceived -= HandleLog;
+            EditorApplication.ExitPlaymode();
+        }
+
+        private static void Finish()
+        {
+            if (SessionState.GetBool(Prefix + "checkIntegral", false))
+            {
+                GameSettingsStore.Save(JsonUtility.FromJson<GameSettingsData>(SessionState.GetString(Prefix + "integralSettings", "")));
+                if (SessionState.GetBool(Prefix + "hadLanguage", false))
+                    PlayerPrefs.SetString("divinium.language", SessionState.GetString(Prefix + "previousLanguage", "en"));
+                else PlayerPrefs.DeleteKey("divinium.language");
+                PlayerPrefs.Save();
+            }
+            SessionState.SetBool(Prefix + "running", false);
+            StorageOverride.SetValue(null, null);
+            if (SessionState.GetBool(Prefix + "hadSlot", false))
+                GameSaveManager.ActiveSlotIndex = SessionState.GetInt(Prefix + "previousSlot", -1);
+            else
+            {
+                PlayerPrefs.DeleteKey(GameSaveManager.ActiveSlotPreferenceKey);
+                PlayerPrefs.Save();
+            }
+            string directory = SessionState.GetString(Prefix + "directory", "");
+            if (!string.IsNullOrEmpty(directory) && Directory.Exists(directory)) Directory.Delete(directory, true);
+            string error = SessionState.GetString(Prefix + "error", "");
+            if (string.IsNullOrEmpty(error)) Debug.Log("New-game/save Play Mode smoke test passed.");
+            else Debug.LogError("New-game/save Play Mode smoke test failed: " + error);
+            EditorApplication.Exit(string.IsNullOrEmpty(error) ? 0 : 1);
+        }
+
+        private static void Require(bool condition, string message)
+        {
+            if (!condition) throw new InvalidOperationException(message);
+        }
+
+        [Serializable]
+        private sealed class QuestList
+        {
+            public System.Collections.Generic.List<QuestSaveData> values;
+        }
+
+        [Serializable]
+        private sealed class InventoryList
+        {
+            public System.Collections.Generic.List<InventoryItemSaveData> values;
+        }
+    }
+}

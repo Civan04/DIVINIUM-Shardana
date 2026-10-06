@@ -3,6 +3,7 @@ using DiviniumShardana.Audio;
 using DiviniumShardana.Gameplay;
 using DiviniumShardana.Party;
 using DiviniumShardana.SaveSystem;
+using DiviniumShardana.Story;
 using UnityEngine;
 
 namespace DiviniumShardana.World
@@ -12,7 +13,8 @@ namespace DiviniumShardana.World
         Rested,
         AlreadyRested,
         PartyUnavailable,
-        InvalidRequest
+        InvalidRequest,
+        SaveFailed
     }
 
     public readonly struct WorldRestSiteResult
@@ -47,10 +49,15 @@ namespace DiviniumShardana.World
         [SerializeField] private GameSaveSession saveSession;
         [SerializeField] private bool saveAfterRest;
         [SerializeField] private Transform interactionPoint;
+        [SerializeField] private StoryConditionSet prerequisites = new StoryConditionSet();
+        [SerializeField] private ExplorationStateSaveComponent exploration;
+        [SerializeField] private string completedInteractionId;
 
         public string RestSiteId => restSiteId;
         public LocalizedWorldText DisplayName => displayName;
         public bool SaveAfterRest => saveAfterRest;
+        public StoryConditionSet Prerequisites => prerequisites;
+        public string CompletedInteractionId => completedInteractionId;
         public WorldRestSiteResult LastResult { get; private set; }
         public Transform InteractionTransform =>
             interactionPoint != null ? interactionPoint : transform;
@@ -73,12 +80,22 @@ namespace DiviniumShardana.World
             interactionPoint = configuredInteractionPoint;
         }
 
+        public void ConfigureCompletion(StoryConditionSet conditions,
+            ExplorationStateSaveComponent owner, string interactionId)
+        {
+            prerequisites = conditions ?? new StoryConditionSet();
+            exploration = owner;
+            completedInteractionId = NormalizeId(interactionId);
+        }
+
         public bool CanInteract(GameObject interactor)
         {
             return enabled &&
                 gameObject.activeInHierarchy &&
                 !string.IsNullOrWhiteSpace(restSiteId) &&
-                ResolveParty() != null;
+                ResolveParty() != null &&
+                StoryConditionEvaluator.Evaluate(prerequisites, StoryConditionContext.ResolveScene()) &&
+                GameSaveSession.IsGameplayReady && !GameplayTimeCoordinator.IsPaused;
         }
 
         public string GetPrompt()
@@ -93,8 +110,7 @@ namespace DiviniumShardana.World
         public string Interact(GameObject interactor)
         {
             PartyRosterComponent resolvedParty = ResolveParty();
-            if (resolvedParty == null ||
-                string.IsNullOrWhiteSpace(restSiteId))
+            if (!CanInteract(interactor))
             {
                 return Complete(
                     WorldRestSiteStatus.InvalidRequest,
@@ -114,7 +130,8 @@ namespace DiviniumShardana.World
                     false,
                     false);
             }
-            if (!preview.NeedsRecovery)
+            bool recordsRest = !string.IsNullOrWhiteSpace(completedInteractionId);
+            if (!preview.NeedsRecovery && !recordsRest)
             {
                 return Complete(
                     WorldRestSiteStatus.AlreadyRested,
@@ -123,13 +140,21 @@ namespace DiviniumShardana.World
                     false);
             }
 
-            PartyRecoveryResult recovery =
-                PartyRecoveryUtility.RecoverActiveParty(
-                    resolvedParty);
+            PartyRecoveryResult recovery = default;
             bool saveAttempted = saveAfterRest;
-            bool saveSucceeded =
-                !saveAttempted ||
-                ResolveSaveSession()?.SaveNow() == true;
+            GameSaveSession session = saveAttempted ? ResolveSaveSession() : null;
+            bool saveSucceeded = (!saveAttempted || session != null) &&
+                (!recordsRest || exploration != null) &&
+                GameSaveCommitCoordinator.TryExecute(session, "rest." + restSiteId,
+                    new IGameSaveParticipant[] { resolvedParty, exploration }, () =>
+                    {
+                        recovery = PartyRecoveryUtility.RecoverActiveParty(resolvedParty);
+                        if (recordsRest && !exploration.IsInteractionCompleted(completedInteractionId))
+                            return exploration.MarkInteractionCompleted(completedInteractionId);
+                        return true;
+                    }, out _, recordReceipt: false);
+            if (!saveSucceeded)
+                return Complete(WorldRestSiteStatus.SaveFailed, default, saveAttempted, false);
             return Complete(
                 WorldRestSiteStatus.Rested,
                 recovery,
@@ -156,6 +181,10 @@ namespace DiviniumShardana.World
                 success ? UISound.Submit : UISound.Error);
             switch (status)
             {
+                case WorldRestSiteStatus.SaveFailed:
+                    return ExplorationLocalization.Get("rest_site.save_failed",
+                        "Rest could not be saved. HP and conditions are unchanged; try again.",
+                        "Impossibile salvare il riposo. HP e status sono rimasti invariati; riprova.");
                 case WorldRestSiteStatus.Rested:
                     return ExplorationLocalization.Get(
                         "rest_site.recovered",

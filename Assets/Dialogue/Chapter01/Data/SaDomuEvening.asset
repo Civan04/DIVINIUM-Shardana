@@ -16,56 +16,231 @@ MonoBehaviour:
   presentationMode: 0
   protagonistProfile: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
   visualNovelBackground: {fileID: 0}
-  startNodeId: start
+  startNodeId: TXT_ND_C1_018_03
   nodes:
-  - nodeId: start
+  - nodeId: TXT_ND_C1_018_03
     type: 0
-    speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
+    speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
     text:
       tableName: Dialogue
-      entryKey: gf01.sa_domu.evening.01
-      englishFallback: Atlantis gave you a place only after deciding what your life
-        was worth.
-      italianFallback: Atlantide ti ha dato un posto solo dopo aver deciso quanto
-        valeva la tua vita.
+      entryKey: TXT_ND_C1_018_03
+      englishFallback: "Perch\xE9 sei rimasto con me?"
+      italianFallback: "Perch\xE9 sei rimasto con me?"
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
-    autoAdvanceDelay: 2.2
-    nextNodeId: second
+    autoAdvanceDelay: 2.5
+    minimumAdvanceDelay: 0
+    nextNodeId: TXT_ND_C1_018_04
     choices: []
     events: []
-  - nodeId: second
+  - nodeId: TXT_ND_C1_018_04
     type: 0
     speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
     text:
       tableName: Dialogue
-      entryKey: gf01.sa_domu.evening.02
-      englishFallback: This house is smaller, colder and ours only because we chose
-        to remain.
-      italianFallback: "Questa casa \xE8 pi\xF9 piccola, pi\xF9 fredda ed \xE8 nostra
-        solo perch\xE9 abbiamo scelto di restare."
+      entryKey: TXT_ND_C1_018_04
+      englishFallback: Ci siamo aiutati. Mi sembrava un buon motivo.
+      italianFallback: Ci siamo aiutati. Mi sembrava un buon motivo.
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
-    autoAdvanceDelay: 2.2
-    nextNodeId: third
+    autoAdvanceDelay: 2.5
+    minimumAdvanceDelay: 0
+    nextNodeId: TXT_ND_C1_018_05
     choices: []
     events: []
-  - nodeId: third
+  - nodeId: TXT_ND_C1_018_05
+    type: 0
+    speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: TXT_ND_C1_018_05
+      englishFallback: E adesso?
+      italianFallback: E adesso?
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    autoAdvanceDelay: 2.5
+    minimumAdvanceDelay: 0
+    nextNodeId: TXT_ND_C1_018_06
+    choices: []
+    events: []
+  - nodeId: TXT_ND_C1_018_06
     type: 0
     speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
     text:
       tableName: Dialogue
-      entryKey: gf01.sa_domu.evening.03
-      englishFallback: At first light the flock should move. The road to Salinas
-        will be open.
-      italianFallback: "Alla prima luce il gregge dovrebbe muoversi. La strada per
-        Salinas sar\xE0 aperta."
+      entryKey: TXT_ND_C1_018_06
+      englishFallback: Io non ho finito con Atlantide.
+      italianFallback: Io non ho finito con Atlantide.
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
-    autoAdvanceDelay: 2.2
+    autoAdvanceDelay: 2.5
+    minimumAdvanceDelay: 0
+    nextNodeId: TXT_ND_C1_018_07
+    choices: []
+    events: []
+  - nodeId: TXT_ND_C1_018_07
+    type: 0
+    speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: TXT_ND_C1_018_07
+      englishFallback: Io volevo solo uscirne.
+      italianFallback: Io volevo solo uscirne.
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    autoAdvanceDelay: 2.5
+    minimumAdvanceDelay: 0
+    nextNodeId: TXT_ND_C1_018_08
+    choices: []
+    events: []
+  - nodeId: TXT_ND_C1_018_08
+    type: 0
+    speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: TXT_ND_C1_018_08
+      englishFallback: Lo so.
+      italianFallback: Lo so.
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    autoAdvanceDelay: 2.5
+    minimumAdvanceDelay: 0
+    nextNodeId: TXT_ND_C1_018_09
+    choices: []
+    events: []
+  - nodeId: TXT_ND_C1_018_09
+    type: 0
+    speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: TXT_ND_C1_018_09
+      englishFallback: Che cosa vuoi fare?
+      italianFallback: Che cosa vuoi fare?
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    autoAdvanceDelay: 2.5
+    minimumAdvanceDelay: 1.2
+    nextNodeId: TXT_ND_C1_018_11
+    choices: []
+    events: []
+  - nodeId: TXT_ND_C1_018_11
+    type: 0
+    speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: TXT_ND_C1_018_11
+      englishFallback: "Voglio che Cleito non possa pi\xF9 decidere chi esce vivo
+        da quell'Arena."
+      italianFallback: "Voglio che Cleito non possa pi\xF9 decidere chi esce vivo
+        da quell'Arena."
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    autoAdvanceDelay: 2.5
+    minimumAdvanceDelay: 0
+    nextNodeId: TXT_ND_C1_018_12
+    choices: []
+    events: []
+  - nodeId: TXT_ND_C1_018_12
+    type: 0
+    speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: TXT_ND_C1_018_12
+      englishFallback: Io non torno a farmi ammazzare.
+      italianFallback: Io non torno a farmi ammazzare.
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    autoAdvanceDelay: 2.5
+    minimumAdvanceDelay: 0
+    nextNodeId: TXT_ND_C1_018_13
+    choices: []
+    events: []
+  - nodeId: TXT_ND_C1_018_13
+    type: 0
+    speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: TXT_ND_C1_018_13
+      englishFallback: Non te lo sto chiedendo.
+      italianFallback: Non te lo sto chiedendo.
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    autoAdvanceDelay: 2.5
+    minimumAdvanceDelay: 0
+    nextNodeId: TXT_ND_C1_018_14
+    choices: []
+    events: []
+  - nodeId: TXT_ND_C1_018_14
+    type: 0
+    speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: TXT_ND_C1_018_14
+      englishFallback: Vuoi che ti aiuti.
+      italianFallback: Vuoi che ti aiuti.
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    autoAdvanceDelay: 2.5
+    minimumAdvanceDelay: 0
+    nextNodeId: TXT_ND_C1_018_15
+    choices: []
+    events: []
+  - nodeId: TXT_ND_C1_018_15
+    type: 0
+    speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: TXT_ND_C1_018_15
+      englishFallback: "Vieni a Salinas. Ascoltiamo chi vive l\xEC. Poi decidi."
+      italianFallback: "Vieni a Salinas. Ascoltiamo chi vive l\xEC. Poi decidi."
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    autoAdvanceDelay: 2.5
+    minimumAdvanceDelay: 0
+    nextNodeId: TXT_ND_C1_018_16
+    choices: []
+    events: []
+  - nodeId: TXT_ND_C1_018_16
+    type: 0
+    speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: TXT_ND_C1_018_16
+      englishFallback: Se la strada si libera, vengo. Il resto lo decido dopo.
+      italianFallback: Se la strada si libera, vengo. Il resto lo decido dopo.
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    autoAdvanceDelay: 2.5
+    minimumAdvanceDelay: 0
+    nextNodeId: TXT_ND_C1_018_17
+    choices: []
+    events: []
+  - nodeId: TXT_ND_C1_018_17
+    type: 0
+    speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: TXT_ND_C1_018_17
+      englishFallback: D'accordo.
+      italianFallback: D'accordo.
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    autoAdvanceDelay: 2.5
+    minimumAdvanceDelay: 0
     nextNodeId: end
     choices: []
     events: []
@@ -81,20 +256,8 @@ MonoBehaviour:
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
     autoAdvanceDelay: 2
+    minimumAdvanceDelay: 0
     nextNodeId: 
     choices: []
-    events:
-    - eventId: gf01.sa_domu_found
-      execution: 1
-      type: 1
-      key: GF01_SA_DOMU_FOUND
-      value: 
-      amount: 1
-      questState: 1
-    - eventId: gf01.salinas_route_open
-      execution: 1
-      type: 1
-      key: GF01_SALINAS_ROUTE_OPEN
-      value: 
-      amount: 1
-      questState: 1
+    events: []
+  completionMessages: []

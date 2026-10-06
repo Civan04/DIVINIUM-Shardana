@@ -75,6 +75,7 @@ namespace DiviniumShardana.Dialogue
         public DialogueEmotion protagonistEmotion = DialogueEmotion.Neutral;
         public Sprite backgroundOverride;
         [Min(0f)] public float autoAdvanceDelay = 2f;
+        [Min(0f)] public float minimumAdvanceDelay;
         public string nextNodeId;
         public List<DialogueChoiceData> choices = new List<DialogueChoiceData>();
         public List<DialogueEventData> events = new List<DialogueEventData>();
@@ -89,6 +90,7 @@ namespace DiviniumShardana.Dialogue
         [SerializeField] private Sprite visualNovelBackground;
         [SerializeField] private string startNodeId = "start";
         [SerializeField] private List<DialogueNodeData> nodes = new List<DialogueNodeData>();
+        [SerializeField] private List<LocalizedDialogueText> completionMessages = new List<LocalizedDialogueText>();
 
         public string ConversationId => conversationId;
         public DialoguePresentationMode PresentationMode => presentationMode;
@@ -96,6 +98,13 @@ namespace DiviniumShardana.Dialogue
         public Sprite VisualNovelBackground => visualNovelBackground;
         public string StartNodeId => startNodeId;
         public IReadOnlyList<DialogueNodeData> Nodes => nodes;
+        public IReadOnlyList<LocalizedDialogueText> CompletionMessages => completionMessages;
+
+        public void ConfigureCompletionMessages(IReadOnlyList<LocalizedDialogueText> messages)
+        {
+            completionMessages = messages != null
+                ? new List<LocalizedDialogueText>(messages) : new List<LocalizedDialogueText>();
+        }
 
         public DialogueNodeData FindNode(string nodeId)
         {
@@ -128,6 +137,7 @@ namespace DiviniumShardana.Dialogue
             }
 
             var ids = new HashSet<string>(StringComparer.Ordinal);
+            var effectIds = new HashSet<string>(StringComparer.Ordinal);
             for (int i = 0; i < nodes.Count; i++)
             {
                 DialogueNodeData node = nodes[i];
@@ -149,6 +159,7 @@ namespace DiviniumShardana.Dialogue
                 if (!ValidateEvents(
                         node.events,
                         "node '" + node.nodeId + "'",
+                        effectIds,
                         out error))
                 {
                     return false;
@@ -177,6 +188,7 @@ namespace DiviniumShardana.Dialogue
                                 choice.events,
                                 "choice " + (choiceIndex + 1) +
                                 " in node '" + node.nodeId + "'",
+                                effectIds,
                                 out error))
                         {
                             return false;
@@ -198,6 +210,7 @@ namespace DiviniumShardana.Dialogue
         private static bool ValidateEvents(
             IReadOnlyList<DialogueEventData> events,
             string owner,
+            HashSet<string> effectIds,
             out string error)
         {
             if (events == null)
@@ -213,6 +226,25 @@ namespace DiviniumShardana.Dialogue
                 {
                     error = "Dialogue event " + (i + 1) +
                         " on " + owner + " is empty.";
+                    return false;
+                }
+
+                if (dialogueEvent.execution == DialogueEventExecution.OncePerSave &&
+                    dialogueEvent.type != DialogueEventType.Signal && string.IsNullOrWhiteSpace(dialogueEvent.eventId))
+                {
+                    error = "Persistent dialogue effects require an explicit stable event ID on " + owner + ".";
+                    return false;
+                }
+                if (dialogueEvent.execution == DialogueEventExecution.OncePerSave &&
+                    !string.IsNullOrWhiteSpace(dialogueEvent.eventId) && !effectIds.Add(dialogueEvent.eventId))
+                {
+                    error = "Duplicate persistent dialogue event ID: " + dialogueEvent.eventId;
+                    return false;
+                }
+                if (dialogueEvent.type == DialogueEventType.GiveItem &&
+                    dialogueEvent.execution != DialogueEventExecution.OncePerSave)
+                {
+                    error = "Dialogue item grants must use OncePerSave on " + owner + ".";
                     return false;
                 }
 

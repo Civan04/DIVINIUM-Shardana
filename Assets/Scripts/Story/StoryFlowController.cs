@@ -1,9 +1,12 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using DiviniumShardana.Combat;
+using DiviniumShardana.Party;
 using DiviniumShardana.Quests;
 using DiviniumShardana.SaveSystem;
 using DiviniumShardana.World;
+using DiviniumShardana.UI;
 using UnityEngine;
 
 namespace DiviniumShardana.Story
@@ -34,6 +37,8 @@ namespace DiviniumShardana.Story
         public static StoryFlowController Instance => instance;
         public IReadOnlyList<StoryChapterDefinition> Chapters => chapters;
         public StoryFlowStateSaveComponent State => state;
+        public string LastCommitError { get; private set; }
+        private float nextCompletionRetryAt;
         public bool HasActiveSequence =>
             state != null && state.HasActiveSequence;
 
@@ -74,7 +79,7 @@ namespace DiviniumShardana.Story
             BuildSequenceIndex();
         }
 
-        private void Start()
+        private IEnumerator Start()
         {
             if (state == null)
             {
@@ -82,8 +87,10 @@ namespace DiviniumShardana.Story
                     "StoryFlowController requires StoryFlowStateSaveComponent.",
                     this);
                 enabled = false;
-                return;
+                yield break;
             }
+
+            while (!GameSaveSession.IsGameplayReady || LoadingScreen.IsLoading) yield return null;
 
             if (state.HasActiveSequence)
             {
@@ -93,9 +100,21 @@ namespace DiviniumShardana.Story
 
         private void OnDestroy()
         {
+            saveSession?.ResumeSaving(this);
             if (instance == this)
             {
                 instance = null;
+            }
+        }
+
+        private void Update()
+        {
+            if (GameSaveSession.IsGameplayReady && LastCommitError != null && HasActiveSequence &&
+                !NarrativeSlideshowController.IsPlaying && !LoadingScreen.IsLoading &&
+                Time.unscaledTime >= nextCompletionRetryAt)
+            {
+                nextCompletionRetryAt = Time.unscaledTime + 1f;
+                CompleteActiveSequence(state.ActiveSequenceId);
             }
         }
 
@@ -172,6 +191,25 @@ namespace DiviniumShardana.Story
             return PresentOrComplete(sequence, chapter);
         }
 
+        internal bool BeginSequenceForCommit(string sequenceId)
+        {
+            StorySequenceDefinition sequence = FindSequence(sequenceId);
+            StoryChapterDefinition chapter = FindChapterForSequence(sequenceId);
+            if (!CanBeginSequence(sequence) || chapter == null ||
+                !state.BeginSequence(chapter.ChapterId, sequence.SequenceId)) return false;
+            GameSaveCommitCoordinator.Publish(() => SequenceStarted?.Invoke(sequence));
+            GameSaveCommitCoordinator.Publish(() => StartCoroutine(PresentPreparedSequence(sequence, chapter)));
+            return true;
+        }
+
+        private IEnumerator PresentPreparedSequence(StorySequenceDefinition sequence, StoryChapterDefinition chapter)
+        {
+            // Let the originating dialogue finish recording its choice/node before taking the UI save blocker.
+            yield return null;
+            while (NarrativeSlideshowController.IsPlaying || CombatController.IsCombatActive) yield return null;
+            if (state.ActiveSequenceId == sequence.SequenceId) PresentOrComplete(sequence, chapter);
+        }
+
         public bool CompleteActiveSequence(string expectedSequenceId)
         {
             if (state == null || !state.HasActiveSequence ||
@@ -187,48 +225,122 @@ namespace DiviniumShardana.Story
                 FindSequence(expectedSequenceId);
             if (sequence == null)
             {
-                state.CancelActiveSequence(expectedSequenceId);
+                LastCommitError = "Saved story sequence is missing from the current catalog: " + expectedSequenceId;
+                saveSession?.RejectUnsafeState(LastCommitError);
                 return false;
             }
 
+            return CommitSequenceCompletion(sequence);
+        }
+
+        // World thresholds commit their start and result together, before any presentation or travel.
+        public bool TryBeginImmediateSequence(string sequenceId)
+        {
+            StorySequenceDefinition sequence = FindSequence(sequenceId);
+            StoryChapterDefinition chapter = FindChapterForSequence(sequenceId);
+            if (!CanBeginSequence(sequence) || chapter == null || sequence.Slideshow != null ||
+                CombatController.IsCombatActive) return false;
             ResolveSceneReferences();
-            ApplyCompletionEffects(sequence);
-            if (!state.CompleteSequence(sequence.SequenceId))
+            if (saveSession?.CurrentSave == null || !GameSaveManager.IsValidSlot(saveSession.ActiveSlotIndex))
             {
+                LastCommitError = "A world threshold requires a real save slot.";
+                return false;
+            }
+            if (sequence.HasSceneTransition && sequence.DestinationSceneName == gameObject.scene.name &&
+                FindFirstObjectByType<SceneArrivalCoordinator>()?.ValidateArrival(sequence.DestinationArrivalId, out _) != true)
+            {
+                LastCommitError = "The threshold has no unique safe arrival in this scene.";
+                return false;
+            }
+            return CommitSequenceCompletion(sequence, chapter);
+        }
+
+        private bool CommitSequenceCompletion(StorySequenceDefinition sequence, StoryChapterDefinition beginChapter = null)
+        {
+            ResolveSceneReferences();
+            if (sequence.FixedExperience > 0 && (state.IsSequenceCompleted(sequence.SequenceId) ||
+                saveSession?.HasCommittedEffect("story.complete." + sequence.SequenceId) == true))
+            {
+                LastCommitError = "The fixed grant was already recorded; do not repeat it from an inconsistent sequence state.";
+                return false;
+            }
+            if (sequence.HasSceneTransition && (saveSession == null || CombatController.IsCombatActive ||
+                !StorySceneTransitionService.CanTravel(sequence.DestinationSceneName, sequence.DestinationArrivalId)))
+            {
+                LastCommitError = "The sequence destination is unavailable in this context.";
                 return false;
             }
 
-            quests?.ApplyObjectiveEvent(
-                QuestObjectiveKind.CompleteStorySequence,
-                sequence.SequenceId);
-            SequenceCompleted?.Invoke(sequence);
-
-            if (sequence.HasSceneTransition)
+            QuestRewardCoordinator rewards = FindFirstObjectByType<QuestRewardCoordinator>();
+            PartyRosterComponent party = FindFirstObjectByType<PartyRosterComponent>();
+            var owners = new IGameSaveParticipant[] { state, progress, quests,
+                environment != null ? environment.GetComponent<WorldEnvironmentSaveComponent>() : null,
+                FindFirstObjectByType<InventorySaveComponent>(), party };
+            Func<bool> apply = () =>
             {
-                return StorySceneTransitionService.TryTravel(
-                    sequence.DestinationSceneName,
-                    sequence.DestinationArrivalId,
-                    saveSession,
-                    sequence.SaveBeforeSceneTransition);
-            }
-
-            if (sequence.AutoSaveOnComplete)
+                if (beginChapter != null)
+                {
+                    if (!state.BeginSequence(beginChapter.ChapterId, sequence.SequenceId)) return false;
+                    GameSaveCommitCoordinator.Publish(() => SequenceStarted?.Invoke(sequence));
+                }
+                if (sequence.FixedExperience > 0)
+                {
+                    if (party == null) return false;
+                    foreach (string recipient in sequence.ExperienceRecipients)
+                        if (party.FindMember(recipient) == null) return false;
+                    foreach (string recipient in sequence.ExperienceRecipients)
+                        if (!party.AddExperience(recipient, sequence.FixedExperience)) return false;
+                }
+                if (!ApplyCompletionEffects(sequence) || !state.CompleteSequence(sequence.SequenceId)) return false;
+                quests?.ApplyObjectiveEvent(QuestObjectiveKind.CompleteStorySequence, sequence.SequenceId);
+                GameSaveCommitCoordinator.Publish(() => SequenceCompleted?.Invoke(sequence));
+                return CombatController.IsCombatActive || rewards == null ||
+                    rewards.ApplyPendingRewardsForCommit(new List<QuestRewardGrantResult>());
+            };
+            GameSaveData transition = null;
+            bool succeeded;
+            string error;
+            if (CombatController.IsCombatActive)
+                succeeded = GameSaveCommitCoordinator.TryStageDuringCombat(saveSession,
+                    FindFirstObjectByType<CombatController>(), owners, apply, out error);
+            else
+                succeeded = GameSaveCommitCoordinator.TryExecute(saveSession, "story.complete." + sequence.SequenceId,
+                    owners, apply, out error, recordReceipt: sequence.FixedExperience > 0, prepareSnapshot: snapshot =>
+                    {
+                        if (!sequence.HasSceneTransition) return;
+                        snapshot.sceneName = sequence.DestinationSceneName.Trim();
+                        SceneArrivalCoordinator.SetPendingArrival(snapshot, sequence.DestinationArrivalId);
+                        transition = GameSaveManager.Clone(snapshot);
+                    });
+            LastCommitError = error;
+            if (!succeeded)
             {
-                saveSession?.SaveNow();
+                Debug.LogWarning("Story completion remains pending: " + error, this);
+                return false;
             }
-
-            if (!string.IsNullOrWhiteSpace(sequence.NextSequenceId))
-            {
-                StartCoroutine(BeginNextSequenceRoutine(
-                    sequence.NextSequenceId));
-            }
+            if (transition != null) saveSession.SuspendSaving(this);
+            StartCoroutine(ContinueAfterPresentation(sequence, transition));
             return true;
+        }
+
+        private IEnumerator ContinueAfterPresentation(StorySequenceDefinition sequence, GameSaveData transition)
+        {
+            yield return null;
+            while (NarrativeSlideshowController.IsPlaying) yield return null;
+            if (transition != null)
+            {
+                if (!StorySceneTransitionService.TravelWithCommittedSnapshot(transition))
+                    Debug.LogWarning("Saved scene transition could not start; reload resumes the pending arrival.", this);
+                yield break;
+            }
+            if (!string.IsNullOrWhiteSpace(sequence.NextSequenceId))
+                yield return BeginNextSequenceRoutine(sequence.NextSequenceId);
         }
 
         private bool CanBeginSequence(
             StorySequenceDefinition sequence)
         {
-            if (!enabled || sequence == null || state == null ||
+            if (!GameSaveSession.IsGameplayReady || LoadingScreen.IsLoading || !enabled || sequence == null || state == null ||
                 state.HasActiveSequence ||
                 NarrativeSlideshowController.IsPlaying)
             {
@@ -255,13 +367,14 @@ namespace DiviniumShardana.Story
 
             string chapterTitle = chapter.DisplayName?.Resolve() ??
                 string.Empty;
-            bool started = NarrativeSlideshowController.Play(
+            bool started = NarrativeSlideshowController.PlayUntilCommitted(
                 sequence.Slideshow,
                 chapterTitle,
                 () => CompleteActiveSequence(sequence.SequenceId));
             if (!started)
             {
-                state.CancelActiveSequence(sequence.SequenceId);
+                LastCommitError = "Narrative presentation could not start: " + sequence.SequenceId;
+                saveSession?.RejectUnsafeState(LastCommitError);
             }
             return started;
         }
@@ -274,62 +387,48 @@ namespace DiviniumShardana.Story
                 FindChapterForSequence(state.ActiveSequenceId);
             if (sequence == null || chapter == null)
             {
-                Debug.LogWarning(
-                    "Saved story sequence '" +
-                    state.ActiveSequenceId +
-                    "' is not present in the current story catalog.",
-                    this);
-                state.CancelActiveSequence(state.ActiveSequenceId);
+                LastCommitError = "Saved story sequence is missing from the current catalog: " + state.ActiveSequenceId;
+                if (saveSession != null) saveSession.RejectUnsafeState(LastCommitError);
+                else Debug.LogWarning(LastCommitError, this);
                 return;
             }
             PresentOrComplete(sequence, chapter);
         }
 
-        private void ApplyCompletionEffects(
+        private bool ApplyCompletionEffects(
             StorySequenceDefinition sequence)
         {
             for (int i = 0; i < sequence.UnlockFlags.Count; i++)
             {
-                progress?.UnlockFlag(sequence.UnlockFlags[i]);
+                if (progress == null || string.IsNullOrWhiteSpace(sequence.UnlockFlags[i])) return false;
+                progress.UnlockFlag(sequence.UnlockFlags[i]);
             }
 
             for (int i = 0; i < sequence.QuestEffects.Count; i++)
             {
                 StoryQuestStateEffect effect =
                     sequence.QuestEffects[i];
-                if (effect != null &&
-                    quests?.SetQuestState(
+                if (effect == null || quests?.FindDefinition(effect.QuestId) == null ||
+                    !quests.SetQuestState(
                         effect.QuestId,
-                        effect.State) != true)
+                        effect.State))
                 {
-                    Debug.LogWarning(
-                        "Story sequence '" + sequence.SequenceId +
-                        "' could not apply quest effect for '" +
-                        effect.QuestId + "'.",
-                        sequence);
+                    return false;
                 }
             }
 
             if (!string.IsNullOrWhiteSpace(
                     sequence.BeginStoryDayId) &&
                 environment?.BeginDay(
-                    sequence.BeginStoryDayId) != true)
+                    sequence.BeginStoryDayId, sequence.ImmediateTimeChange ? 0f : -1f) != true)
             {
-                Debug.LogWarning(
-                    "Story sequence '" + sequence.SequenceId +
-                    "' could not begin story day '" +
-                    sequence.BeginStoryDayId + "'.",
-                    sequence);
+                return false;
             }
             if (sequence.SetTimeOfDayPhase &&
                 environment?.SetPhase(
-                    sequence.TimeOfDayPhase) != true)
+                    sequence.TimeOfDayPhase, sequence.ImmediateTimeChange ? 0f : -1f) != true)
             {
-                Debug.LogWarning(
-                    "Story sequence '" + sequence.SequenceId +
-                    "' could not set time phase '" +
-                    sequence.TimeOfDayPhase + "'.",
-                    sequence);
+                return false;
             }
 
             switch (sequence.WeatherEffect)
@@ -338,18 +437,15 @@ namespace DiviniumShardana.Story
                     if (environment?.SetWeatherOverride(
                             sequence.WeatherId) != true)
                     {
-                        Debug.LogWarning(
-                            "Story sequence '" +
-                            sequence.SequenceId +
-                            "' could not set weather '" +
-                            sequence.WeatherId + "'.",
-                            sequence);
+                        return false;
                     }
                     break;
                 case StoryWeatherEffect.ClearOverride:
-                    environment?.ClearWeatherOverride();
+                    if (environment == null) return false;
+                    environment.ClearWeatherOverride();
                     break;
             }
+            return true;
         }
 
         private IEnumerator BeginNextSequenceRoutine(

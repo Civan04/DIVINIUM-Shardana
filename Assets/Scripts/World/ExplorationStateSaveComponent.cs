@@ -7,6 +7,7 @@ namespace DiviniumShardana.World
 {
     [DefaultExecutionOrder(-27)]
     [DisallowMultipleComponent]
+    [GameSaveRestoreOrder(GameSaveRestorePhase.Data, 80)]
     public sealed class ExplorationStateSaveComponent :
         MonoBehaviour,
         IGameSaveParticipant
@@ -16,6 +17,7 @@ namespace DiviniumShardana.World
         private const string EncounterPrefix = Prefix + "encounter.";
         private const string PointOfInterestPrefix = Prefix + "poi.";
         private const string ShortcutPrefix = Prefix + "shortcut.";
+        private const string InteractionPrefix = Prefix + "interaction.";
         private const string PartyCommentPrefix =
             Prefix + "party_comment.";
 
@@ -29,6 +31,10 @@ namespace DiviniumShardana.World
             new List<string>();
         [SerializeField] private List<string> heardPartyCommentIds =
             new List<string>();
+        [SerializeField] private List<string> completedInteractionIds = new List<string>();
+
+        public bool IsInteractionCompleted(string id) => Contains(completedInteractionIds, id);
+        public bool MarkInteractionCompleted(string id) => AddUnique(completedInteractionIds, id);
 
         public IReadOnlyList<string> CollectedPickupIds =>
             collectedPickupIds;
@@ -113,7 +119,7 @@ namespace DiviniumShardana.World
                     StringComparison.OrdinalIgnoreCase));
             if (removed > 0)
             {
-                Changed?.Invoke();
+                GameSaveSession.PublishAfterRestore(() => Changed?.Invoke());
                 return true;
             }
             return false;
@@ -153,6 +159,7 @@ namespace DiviniumShardana.World
                 saveData.customData,
                 PartyCommentPrefix,
                 heardPartyCommentIds);
+            AddEntries(saveData.customData, InteractionPrefix, completedInteractionIds);
         }
 
         public void RestoreSave(GameSaveData saveData)
@@ -162,6 +169,7 @@ namespace DiviniumShardana.World
             discoveredPointOfInterestIds = new List<string>();
             unlockedShortcutIds = new List<string>();
             heardPartyCommentIds = new List<string>();
+            completedInteractionIds = new List<string>();
             if (saveData?.customData != null)
             {
                 for (int i = 0; i < saveData.customData.Count; i++)
@@ -174,7 +182,11 @@ namespace DiviniumShardana.World
                         continue;
                     }
 
-                    if (entry.key.StartsWith(
+                    if (entry.key.StartsWith(InteractionPrefix, StringComparison.Ordinal))
+                    {
+                        completedInteractionIds.Add(entry.key.Substring(InteractionPrefix.Length));
+                    }
+                    else if (entry.key.StartsWith(
                             PickupPrefix,
                             StringComparison.Ordinal))
                     {
@@ -217,7 +229,7 @@ namespace DiviniumShardana.World
             }
 
             NormalizeState();
-            Changed?.Invoke();
+            GameSaveSession.PublishAfterRestore(() => Changed?.Invoke());
         }
 
         private bool AddUnique(List<string> target, string id)
@@ -231,12 +243,13 @@ namespace DiviniumShardana.World
 
             target.Add(normalizedId);
             target.Sort(StringComparer.Ordinal);
-            Changed?.Invoke();
+            GameSaveSession.PublishAfterRestore(() => Changed?.Invoke());
             return true;
         }
 
         private void NormalizeState()
         {
+            completedInteractionIds = NormalizeIds(completedInteractionIds);
             collectedPickupIds = NormalizeIds(collectedPickupIds);
             defeatedEncounterIds = NormalizeIds(defeatedEncounterIds);
             discoveredPointOfInterestIds = NormalizeIds(

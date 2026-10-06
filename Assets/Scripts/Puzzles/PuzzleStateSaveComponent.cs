@@ -22,6 +22,7 @@ namespace DiviniumShardana.Puzzles
 
     [DefaultExecutionOrder(-25)]
     [DisallowMultipleComponent]
+    [GameSaveRestoreOrder(GameSaveRestorePhase.Data, 90)]
     public sealed class PuzzleStateSaveComponent :
         MonoBehaviour,
         IGameSaveParticipant
@@ -66,7 +67,7 @@ namespace DiviniumShardana.Puzzles
             }
             solvedPuzzleIds.Add(normalized);
             solvedPuzzleIds.Sort(StringComparer.Ordinal);
-            Changed?.Invoke();
+            GameSaveSession.PublishAfterRestore(() => Changed?.Invoke());
             return true;
         }
 
@@ -111,7 +112,7 @@ namespace DiviniumShardana.Puzzles
             }
             record.value = value;
             SortMechanisms();
-            Changed?.Invoke();
+            GameSaveSession.PublishAfterRestore(() => Changed?.Invoke());
         }
 
         public int GetAttemptCount(string puzzleId)
@@ -129,7 +130,7 @@ namespace DiviniumShardana.Puzzles
                 return 0;
             }
             record.value++;
-            Changed?.Invoke();
+            GameSaveSession.PublishAfterRestore(() => Changed?.Invoke());
             return record.value;
         }
 
@@ -148,7 +149,7 @@ namespace DiviniumShardana.Puzzles
                 return;
             }
             record.value = Mathf.Max(0, value);
-            Changed?.Invoke();
+            GameSaveSession.PublishAfterRestore(() => Changed?.Invoke());
         }
 
         public void ResetPuzzle(string puzzleId)
@@ -179,7 +180,7 @@ namespace DiviniumShardana.Puzzles
                             StringComparison.OrdinalIgnoreCase)) > 0;
             if (changed)
             {
-                Changed?.Invoke();
+                GameSaveSession.PublishAfterRestore(() => Changed?.Invoke());
             }
         }
 
@@ -272,7 +273,7 @@ namespace DiviniumShardana.Puzzles
                 }
             }
             NormalizeState();
-            Changed?.Invoke();
+            GameSaveSession.PublishAfterRestore(() => Changed?.Invoke());
         }
 
         private PuzzleMechanismStateRecord FindMechanism(

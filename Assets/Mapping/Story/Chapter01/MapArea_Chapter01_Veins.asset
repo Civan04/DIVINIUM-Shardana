@@ -24,8 +24,8 @@ MonoBehaviour:
     englishFallback: Deep channels that carry water and pressure beneath the city.
     italianFallback: "Canali profondi che portano acqua e pressione sotto la citt\xE0."
   worldBounds:
-    m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 10, y: 4, z: 24}
+    m_Center: {x: -16, y: 0, z: 17}
+    m_Extent: {x: 28, y: 4, z: 42}
   minimapOrthographicSize: 8
   mapCameraHeight: 32
   revealRadius: 5.5

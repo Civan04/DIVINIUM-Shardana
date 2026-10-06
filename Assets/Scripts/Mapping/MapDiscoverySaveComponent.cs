@@ -7,6 +7,7 @@ namespace DiviniumShardana.Mapping
 {
     [RequireComponent(typeof(MapSystemController))]
     [DisallowMultipleComponent]
+    [GameSaveRestoreOrder(GameSaveRestorePhase.Presentation, 10)]
     public sealed class MapDiscoverySaveComponent : MonoBehaviour, IGameSaveParticipant
     {
         [Serializable]

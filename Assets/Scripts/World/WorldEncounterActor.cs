@@ -2,6 +2,10 @@ using System;
 using System.Collections;
 using DiviniumShardana.Combat;
 using DiviniumShardana.Gameplay;
+using DiviniumShardana.Dialogue;
+using DiviniumShardana.SaveSystem;
+using DiviniumShardana.Story;
+using UnityEngine.SceneManagement;
 using UnityEngine;
 
 namespace DiviniumShardana.World
@@ -22,7 +26,9 @@ namespace DiviniumShardana.World
     public sealed class WorldEncounterActor :
         MonoBehaviour,
         IInteractable,
-        ICombatEncounterCompletionHandler
+        ICombatEncounterCompletionHandler,
+        ICombatEncounterCommitParticipant,
+        ICombatEncounterPlacementParticipant
     {
         [SerializeField] private string worldEncounterId;
         [SerializeField] private EncounterDefinition encounter;
@@ -36,6 +42,33 @@ namespace DiviniumShardana.World
         [SerializeField] private Transform visualRoot;
         [SerializeField, Min(0f)] private float idleTurnDegrees = 8f;
         [SerializeField, Min(0f)] private float idleTurnSpeed = 1.4f;
+        [SerializeField] private StoryConditionSet activationConditions = new StoryConditionSet();
+        [SerializeField] private DialogueAsset approachDialogue;
+        [SerializeField] private DialogueAsset victoryDialogue;
+        [SerializeField] private DialogueAsset confirmationDialogue;
+        [SerializeField] private string acceptedEndNodeId = "accepted";
+        [SerializeField] private Transform safeReturnPoint;
+        private bool introducing;
+        private Coroutine introductionCoroutine;
+        private Coroutine victoryCoroutine;
+
+        public IGameSaveParticipant PlacementSaveOwner => safeReturnPoint != null
+            ? FindFirstObjectByType<PlayerSaveComponent>() : null;
+
+        public void ConfigureAccess(StoryConditionSet conditions, DialogueAsset introduction = null, Transform returnPoint = null,
+            DialogueAsset victoryPresentation = null)
+        {
+            activationConditions = conditions ?? new StoryConditionSet();
+            approachDialogue = introduction;
+            safeReturnPoint = returnPoint;
+            victoryDialogue = victoryPresentation;
+        }
+
+        public void ConfigureConfirmation(DialogueAsset presentation, string acceptedNode = "accepted")
+        {
+            confirmationDialogue = presentation;
+            acceptedEndNodeId = acceptedNode;
+        }
 
         private Collider[] interactionColliders = Array.Empty<Collider>();
         private Quaternion visualBaseRotation;
@@ -52,6 +85,27 @@ namespace DiviniumShardana.World
         public WorldEncounterRespawnMode RespawnMode => respawnMode;
         public float RespawnDelay => respawnDelay;
         public bool IsEngaged => engaged;
+        public string OutcomeCommitId => persistVictory ? "world_encounter." + worldEncounterId : null;
+        public IGameSaveParticipant OutcomeSaveOwner => persistVictory ? ResolveState() : null;
+
+        public bool StageCombatOutcome(EncounterDefinition completedEncounter, CombatOutcomeCommitResult result)
+        {
+            if (!engaged || completedEncounter != encounter || result == null) return false;
+            if (result.Outcome == CombatOutcome.Escaped && safeReturnPoint != null)
+            {
+                var player = FindFirstObjectByType<PlayerSaveComponent>();
+                if (player == null) return false;
+                var controller = player.GetComponent<CharacterController>();
+                bool wasEnabled = controller != null && controller.enabled;
+                if (wasEnabled) controller.enabled = false;
+                player.transform.SetPositionAndRotation(safeReturnPoint.position, safeReturnPoint.rotation);
+                if (wasEnabled) controller.enabled = true;
+                Physics.SyncTransforms();
+            }
+            if (!persistVictory || result.Outcome != CombatOutcome.Victory && result.Outcome != CombatOutcome.Scripted) return true;
+            ExplorationStateSaveComponent state = ResolveState();
+            return state != null && (state.IsEncounterDefeated(worldEncounterId) || state.MarkEncounterDefeated(worldEncounterId));
+        }
         public bool IsDefeated
         {
             get
@@ -66,9 +120,12 @@ namespace DiviniumShardana.World
         public Transform InteractionTransform =>
             interactionPoint != null ? interactionPoint : transform;
         public bool CanBeginEncounter =>
+            GameSaveSession.IsGameplayReady &&
             enabled &&
             gameObject.activeInHierarchy &&
             !engaged &&
+            !introducing &&
+            StoryConditionEvaluator.Evaluate(activationConditions, StoryConditionContext.ResolveScene()) &&
             !IsDefeated &&
             encounter != null &&
             ResolveCombat() != null &&
@@ -147,9 +204,7 @@ namespace DiviniumShardana.World
 
         public bool CanInteract(GameObject interactor)
         {
-            return triggerMode ==
-                    WorldEncounterTriggerMode.Interaction &&
-                CanBeginEncounter;
+            return (triggerMode == WorldEncounterTriggerMode.Interaction || safeReturnPoint != null) && CanBeginEncounter;
         }
 
         public string GetPrompt()
@@ -187,16 +242,12 @@ namespace DiviniumShardana.World
             if (result.Outcome == CombatOutcome.Victory ||
                 result.Outcome == CombatOutcome.Scripted)
             {
-                ExplorationStateSaveComponent resolvedState =
-                    persistVictory ? ResolveState() : null;
-                if (resolvedState != null)
-                {
-                    resolvedState.MarkEncounterDefeated(worldEncounterId);
-                }
-                else
+                if (!persistVictory)
                 {
                     defeatedThisSession = true;
                 }
+                if (victoryDialogue != null && result.Outcome == CombatOutcome.Victory)
+                    victoryCoroutine = StartCoroutine(PresentVictoryAfterCombat());
 
                 if (respawnMode == WorldEncounterRespawnMode.Timed &&
                     !persistVictory)
@@ -225,12 +276,53 @@ namespace DiviniumShardana.World
 
         public bool TryBeginEncounter()
         {
+            return TryBeginEncounter(false);
+        }
+
+        private bool TryBeginEncounter(bool confirmed)
+        {
             if (!CanBeginEncounter)
             {
                 return false;
             }
 
             CombatController resolvedCombat = ResolveCombat();
+            if (resolvedCombat == null || !resolvedCombat.HasRequiredParty(encounter))
+            {
+                FindFirstObjectByType<InteractionPromptView>()?.ShowMessage(encounter.RequiredPartyWarning.Resolve());
+                return false;
+            }
+            if (confirmationDialogue != null && !confirmed)
+            {
+                if (!DialogueController.TryStartDialogue(confirmationDialogue, gameObject)) return false;
+                introducing = true;
+                introductionCoroutine = StartCoroutine(FinishConfirmation(FindFirstObjectByType<DialogueController>()));
+                return true;
+            }
+            var dialogueState = FindFirstObjectByType<DialogueSaveComponent>();
+            if (approachDialogue != null && dialogueState?.HasCompleted(approachDialogue.ConversationId) != true)
+            {
+                if (!DialogueController.TryStartDialogue(approachDialogue, gameObject)) return false;
+                introducing = true;
+                introductionCoroutine = StartCoroutine(FinishIntroduction());
+                return true;
+            }
+            if (safeReturnPoint != null)
+            {
+                var checkpoint = FindFirstObjectByType<CheckpointService>();
+                if (checkpoint == null || !checkpoint.ActivateCheckpoint(new CheckpointSaveData {
+                    valid = true, checkpointId = "encounter." + worldEncounterId,
+                    sceneName = SceneManager.GetActiveScene().name,
+                    position = new SerializableVector3(safeReturnPoint.position), rotationY = safeReturnPoint.eulerAngles.y,
+                    displayNameEnglish = encounter.DisplayName.EnglishFallback, displayNameItalian = encounter.DisplayName.ItalianFallback
+                }) || (GameSaveManager.IsValidSlot(GameSaveManager.ActiveSlotIndex) && !checkpoint.LastActivationPersisted))
+                {
+                    FindFirstObjectByType<InteractionPromptView>()?.ShowMessage(ExplorationLocalization.Get("encounter.checkpoint_failed",
+                        "The attempt could not be saved. Interact with the patrol to retry.",
+                        "Impossibile salvare il tentativo. Interagisci con il presidio per riprovare."));
+                    return false;
+                }
+            }
             if (resolvedCombat == null ||
                 !resolvedCombat.StartEncounter(encounter, gameObject))
             {
@@ -240,6 +332,46 @@ namespace DiviniumShardana.World
             engaged = true;
             RefreshAvailability();
             return true;
+        }
+
+        private IEnumerator FinishIntroduction()
+        {
+            while (DialogueController.IsDialogueActive) yield return null;
+            introducing = false;
+            introductionCoroutine = null;
+            if (FindFirstObjectByType<DialogueSaveComponent>()?.HasCompleted(approachDialogue.ConversationId) == true)
+                TryBeginEncounter();
+        }
+
+        private IEnumerator FinishConfirmation(DialogueController controller)
+        {
+            while (controller != null && controller.ActiveDialogue != null) yield return null;
+            introducing = false;
+            introductionCoroutine = null;
+            // A saved choice is not permission to start a new attempt after load or abort.
+            if (controller != null && controller.LastCompletedDialogue == confirmationDialogue &&
+                controller.LastCompletedEndNodeId == acceptedEndNodeId)
+            {
+                while (!CombatController.CanStartFromInteraction) yield return null;
+                TryBeginEncounter(true);
+            }
+        }
+
+        private IEnumerator PresentVictoryAfterCombat()
+        {
+            while (CombatController.IsCombatActive) yield return null;
+            victoryCoroutine = null;
+            if (FindFirstObjectByType<DialogueSaveComponent>()?.HasCompleted(victoryDialogue.ConversationId) != true)
+                DialogueController.TryStartDialogue(victoryDialogue, gameObject);
+        }
+
+        private void OnDisable()
+        {
+            if (introductionCoroutine != null) StopCoroutine(introductionCoroutine);
+            if (victoryCoroutine != null) StopCoroutine(victoryCoroutine);
+            introductionCoroutine = null;
+            victoryCoroutine = null;
+            introducing = false;
         }
 
         private bool BeginEncounter()

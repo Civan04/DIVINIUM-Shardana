@@ -32,7 +32,6 @@ namespace DiviniumShardana.Editor
 
         private static GameSaveSession sceneSession;
         private static GameSaveSession session;
-        private static GameObject testSessionRoot;
         private static CheckpointService checkpointService;
         private static CheckpointInteractable checkpoint;
         private static GameOverController gameOver;
@@ -61,6 +60,7 @@ namespace DiviniumShardana.Editor
             SessionState.SetInt(
                 OriginalActiveSlotKey,
                 originalActiveSlot);
+            GameSaveManager.ActiveSlotIndex = -1;
             EditorSceneManager.OpenScene(CheatRoomScenePath);
             EditorApplication.EnterPlaymode();
         }
@@ -131,16 +131,7 @@ namespace DiviniumShardana.Editor
                     "GameSaveSession is missing from Gameplay.");
                 Require(checkpointService != null,
                     "CheckpointService is missing from Gameplay.");
-                sceneSession.SuspendSaving(checkpointService);
-                sceneSession.enabled = false;
-
-                testSessionRoot = new GameObject(
-                    "Checkpoint Smoke Test Session");
-                session =
-                    testSessionRoot.AddComponent<GameSaveSession>();
-                session.enabled = false;
-                Require(session.CurrentSave == null,
-                    "The isolated GameSaveSession unexpectedly loaded a save.");
+                session = sceneSession;
                 checkpointService.Configure(session);
                 GameSaveManager.ActiveSlotIndex = -1;
 
@@ -199,6 +190,8 @@ namespace DiviniumShardana.Editor
 
         private static void RunAssertions()
         {
+            Require(session.IsReady && session.CurrentSave == null,
+                "The scene session did not initialize without an active save.");
             CheckpointSaveData checkpointData =
                 checkpoint.BuildSaveData();
             Require(checkpointData.IsValid,
@@ -477,6 +470,10 @@ namespace DiviniumShardana.Editor
                         temporarySlot));
                 TryDelete(
                     GameSaveManager.GetSaveSlotPath(temporarySlot));
+                TryDelete(
+                    GameSaveManager.GetCheckpointSlotPath(temporarySlot) + ".bak");
+                TryDelete(
+                    GameSaveManager.GetSaveSlotPath(temporarySlot) + ".bak");
                 temporarySlot = -1;
             }
             originalActiveSlot = SessionState.GetInt(

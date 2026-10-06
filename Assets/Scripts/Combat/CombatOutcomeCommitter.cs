@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using DiviniumShardana.Party;
 using DiviniumShardana.Quests;
 using DiviniumShardana.SaveSystem;
@@ -32,6 +33,8 @@ namespace DiviniumShardana.Combat
         public int BronzeLost { get; internal set; }
         public bool SaveAttempted { get; internal set; }
         public bool SaveSucceeded { get; internal set; }
+        public bool CommitSucceeded { get; internal set; }
+        public string CommitError { get; internal set; }
         public List<CombatMemberRewardResult> Members { get; } =
             new List<CombatMemberRewardResult>();
         public List<CombatItemRewardResult> Items { get; } =
@@ -45,6 +48,17 @@ namespace DiviniumShardana.Combat
     public static class CombatOutcomeCommitter
     {
         private const float EscapeBronzeLossFraction = 0.10f;
+        private sealed class CommitAttempt
+        {
+            public readonly string Id = Guid.NewGuid().ToString("N");
+            public CombatOutcomeCommitResult Result;
+            public bool InProgress;
+        }
+        private static ConditionalWeakTable<CombatSession, CommitAttempt> attempts =
+            new ConditionalWeakTable<CombatSession, CommitAttempt>();
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetAttempts() => attempts = new ConditionalWeakTable<CombatSession, CommitAttempt>();
 
         public static CombatOutcomeCommitResult Commit(
             CombatSession session,
@@ -53,7 +67,11 @@ namespace DiviniumShardana.Combat
             InventorySaveComponent inventory,
             QuestLogSaveComponent questLog = null,
             QuestRewardCoordinator questRewards = null,
-            GameSaveSession saveSession = null)
+            GameSaveSession saveSession = null,
+            ICombatEncounterCommitParticipant encounterSource = null,
+            UnityEngine.Object savingOwner = null,
+            IGameSaveParticipant narrativeOwner = null,
+            Func<bool> stageNarrative = null)
         {
             if (session == null)
             {
@@ -68,6 +86,10 @@ namespace DiviniumShardana.Combat
                 throw new ArgumentNullException(nameof(inventory));
             }
 
+            CommitAttempt attempt = attempts.GetValue(session, _ => new CommitAttempt());
+            if (attempt.Result != null) return attempt.Result;
+            if (attempt.InProgress)
+                return new CombatOutcomeCommitResult { Outcome = session.Outcome, CommitError = "This outcome is already being committed." };
             var result = new CombatOutcomeCommitResult
             {
                 Outcome = session.Outcome
@@ -75,8 +97,54 @@ namespace DiviniumShardana.Combat
             if (session.Outcome == CombatOutcome.Defeat ||
                 session.Outcome == CombatOutcome.None)
             {
+                result.CommitSucceeded = true;
                 return result;
             }
+
+            bool victory = session.Outcome == CombatOutcome.Victory || session.Outcome == CombatOutcome.Scripted;
+            string commitId = victory && !string.IsNullOrEmpty(encounterSource?.OutcomeCommitId)
+                ? encounterSource.OutcomeCommitId : "combat." + attempt.Id;
+            attempt.InProgress = true;
+            try
+            {
+                result.CommitSucceeded = GameSaveCommitCoordinator.TryExecute(saveSession, commitId,
+                    new IGameSaveParticipant[] { party, inventory, questLog, encounterSource?.OutcomeSaveOwner, narrativeOwner,
+                        (encounterSource as ICombatEncounterPlacementParticipant)?.PlacementSaveOwner },
+                    () =>
+                    {
+                        ApplyOutcome(session, encounter, party, inventory, questLog, questRewards, result);
+                        bool staged = encounterSource == null || encounterSource.StageCombatOutcome(encounter, result);
+                        staged = staged && (stageNarrative == null || stageNarrative());
+                        result.SaveAttempted = staged && saveSession != null && saveSession.CurrentSave != null;
+                        return staged;
+                    }, out string error, savingOwner);
+                result.CommitError = error;
+            }
+            finally { attempt.InProgress = false; }
+            result.SaveSucceeded = result.SaveAttempted && result.CommitSucceeded;
+            if (result.CommitSucceeded) attempt.Result = result;
+            else
+            {
+                result.BronzeGained = result.BronzeLost = 0;
+                result.Members.Clear();
+                result.Items.Clear();
+                result.QuestRewards.Clear();
+                result.QuestProgress.Clear();
+            }
+            return result;
+        }
+
+        private static void ApplyOutcome(CombatSession session, EncounterDefinition encounter,
+            PartyRosterComponent party, InventorySaveComponent inventory, QuestLogSaveComponent questLog,
+            QuestRewardCoordinator questRewards, CombatOutcomeCommitResult result)
+        {
+            foreach (CombatantState member in session.Party)
+                if (party.FindMember(member.DefinitionId) == null || party.FindDefinition(member.DefinitionId) == null)
+                    throw new InvalidOperationException("Missing party reward recipient: " + member.DefinitionId);
+            if (session.Outcome == CombatOutcome.Victory && encounter != null)
+                foreach (EncounterItemReward item in encounter.ItemRewards)
+                    if (item == null || !inventory.CanGrantReward(item.ItemId, item.Quantity))
+                        throw new InvalidOperationException("Invalid encounter item reward: " + encounter.EncounterId);
 
             PersistPartyState(session, party);
             if (session.Outcome == CombatOutcome.Scripted)
@@ -88,14 +156,12 @@ namespace DiviniumShardana.Combat
                 ClaimPendingQuestRewards(
                     questRewards,
                     result);
-                PersistSave(result, saveSession);
-                return result;
+                return;
             }
             if (session.Outcome == CombatOutcome.Escaped)
             {
                 result.BronzeLost = ApplyEscapePenalty(inventory);
-                PersistSave(result, saveSession);
-                return result;
+                return;
             }
 
             AwardCombatExperience(session, party, result);
@@ -110,8 +176,6 @@ namespace DiviniumShardana.Combat
             ClaimPendingQuestRewards(questRewards, result);
 
             RefreshFinalMemberLevels(result, party);
-            PersistSave(result, saveSession);
-            return result;
         }
 
         private static void PersistPartyState(
@@ -234,11 +298,11 @@ namespace DiviniumShardana.Combat
                     continue;
                 }
 
-                inventory.TryAddItem(
+                if (!inventory.TryGrantReward(
                     reward.ItemId,
                     reward.Quantity,
                     out int accepted,
-                    out int overflow);
+                    out int overflow)) throw new InvalidOperationException("Invalid encounter item reward: " + reward.ItemId);
                 result.Items.Add(new CombatItemRewardResult
                 {
                     ItemId = reward.ItemId,
@@ -341,8 +405,9 @@ namespace DiviniumShardana.Combat
                 return;
             }
 
-            IReadOnlyList<QuestRewardGrantResult> granted =
-                questRewards.ClaimPendingRewards(false);
+            var granted = new List<QuestRewardGrantResult>();
+            if (!questRewards.ApplyPendingRewardsForCommit(granted))
+                throw new InvalidOperationException("Quest rewards could not be granted.");
             for (int rewardIndex = 0;
                  rewardIndex < granted.Count;
                  rewardIndex++)
@@ -382,14 +447,5 @@ namespace DiviniumShardana.Combat
             }
         }
 
-        private static void PersistSave(
-            CombatOutcomeCommitResult result,
-            GameSaveSession saveSession)
-        {
-            result.SaveAttempted =
-                saveSession != null && saveSession.CurrentSave != null;
-            result.SaveSucceeded =
-                result.SaveAttempted && saveSession.SaveNow();
-        }
     }
 }

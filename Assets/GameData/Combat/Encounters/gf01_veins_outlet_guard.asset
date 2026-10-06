@@ -1,0 +1,127 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b31aa69d4e571759b3c16d36b4f0a07, type: 3}
+  m_Name: gf01_veins_outlet_guard
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Combat.EncounterDefinition
+  encounterId: gf01_veins_outlet_guard
+  displayName:
+    tableName: GameData
+    entryKey: encounter.gf01_veins_outlet_guard.name
+    englishFallback: Presidio delle Bocche
+    italianFallback: Presidio delle Bocche
+  description:
+    tableName: GameData
+    entryKey: encounter.gf01_veins_outlet_guard.description
+    englishFallback: Due costrutti sorvegliano l'accesso alla Diga.
+    italianFallback: Due costrutti sorvegliano l'accesso alla Diga.
+  fieldConditionName:
+    tableName: GameData
+    entryKey: encounter.gf01_veins_outlet_guard.field
+    englishFallback: 
+    italianFallback: 
+  enemies:
+  - enemy: {fileID: 11400000, guid: 051bf0b2905ffc1d9913d9493218db11, type: 2}
+    count: 1
+  - enemy: {fileID: 11400000, guid: 6fb2d30fced657bd9b8ae5eba5ac8f62, type: 2}
+    count: 1
+  escapeAllowed: 1
+  escapeChance: 0.75
+  itemRewards:
+  - itemId: linen_bandage
+    quantity: 1
+  deterministicSeed: 1403
+  musicMode: 0
+  battleMusicOverride: {fileID: 0}
+  openingInstruction:
+    tableName: GameData
+    entryKey: 
+    englishFallback: 
+    italianFallback: 
+  requiredPartyIds:
+  - kaelo
+  - jonah
+  requiredPartyWarning:
+    tableName: UI_Combat
+    entryKey: gf01.outlet.party
+    englishFallback: Il Presidio delle Bocche richiede Kaelo e Jonah nel gruppo attivo.
+    italianFallback: Il Presidio delle Bocche richiede Kaelo e Jonah nel gruppo attivo.
+  tutorialHints:
+    supportTechniqueId: 
+    defendingEnemyId: 
+    targetSelection:
+      tableName: GameData
+      entryKey: 
+      englishFallback: 
+      italianFallback: 
+    supportSuggestion:
+      tableName: GameData
+      entryKey: 
+      englishFallback: 
+      italianFallback: 
+    supportDescription:
+      tableName: GameData
+      entryKey: 
+      englishFallback: 
+      italianFallback: 
+    timelinePreview:
+      tableName: GameData
+      entryKey: 
+      englishFallback: 
+      italianFallback: 
+    defensePlanned:
+      tableName: GameData
+      entryKey: 
+      englishFallback: 
+      italianFallback: 
+    defenseActive:
+      tableName: GameData
+      entryKey: 
+      englishFallback: 
+      italianFallback: 
+    chargePrepared:
+      tableName: UI_Combat
+      entryKey: TXT_ND_C1_014_UI_02
+      englishFallback: Scarica preparata su {0}. Rilascio previsto nel prossimo round.
+      italianFallback: Scarica preparata su {0}. Rilascio previsto nel prossimo round.
+    chargeAdvice:
+      tableName: UI_Combat
+      entryKey: TXT_ND_C1_014_UI_03
+      englishFallback: "Puoi colpire il Pulsatore anche se \xE8 Protetto. Il bersaglio
+        della Scarica pu\xF2 usare Difendi o Schiva. Abbattere il Regolatore non
+        annulla la carica."
+      italianFallback: "Puoi colpire il Pulsatore anche se \xE8 Protetto. Il bersaglio
+        della Scarica pu\xF2 usare Difendi o Schiva. Abbattere il Regolatore non
+        annulla la carica."
+    chargeCancelled:
+      tableName: UI_Combat
+      entryKey: TXT_ND_C1_014_UI_04
+      englishFallback: Scarica annullata.
+      italianFallback: Scarica annullata.
+    protectedApplied:
+      tableName: UI_Combat
+      entryKey: TXT_ND_C1_014_UI_01
+      englishFallback: 'Pulsatore delle Vene: Protetto per 2 round. Il KO del Regolatore
+        non rimuove la protezione.'
+      italianFallback: 'Pulsatore delle Vene: Protetto per 2 round. Il KO del Regolatore
+        non rimuove la protezione.'
+    slowedApplied:
+      tableName: UI_Combat
+      entryKey: TXT_ND_C1_014_UI_06
+      englishFallback: '{0}: Rallentato per 1 round.'
+      italianFallback: '{0}: Rallentato per 1 round.'
+    eyeAdvice:
+      tableName: UI_Combat
+      entryKey: TXT_ND_C1_014_UI_05
+      englishFallback: "Occhio non rimuove Protetto n\xE9 interrompe la carica. Il
+        prossimo attacco di Kaelo contro il bersaglio marcato non mancher\xE0."
+      italianFallback: "Occhio non rimuove Protetto n\xE9 interrompe la carica. Il
+        prossimo attacco di Kaelo contro il bersaglio marcato non mancher\xE0."

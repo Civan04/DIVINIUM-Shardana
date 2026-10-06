@@ -218,7 +218,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 10
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 2058be78273d8d3b9959f350af775480, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7ae81a475e516f67c5e7eb77778e09eb, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -227,7 +227,7 @@ SpriteRenderer:
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
-  m_SpriteSortPoint: 0
+  m_SpriteSortPoint: 1
 --- !u!114 &8304089643762411526
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -245,6 +245,7 @@ MonoBehaviour:
   animator: {fileID: 0}
   billboardRoot: {fileID: 5171140202284944397}
   targetCamera: {fileID: 0}
+  animationProfile: {fileID: 11400000, guid: 291a844f54349fca6db45f437559821f, type: 2}
   idleBobAmount: 0.025
   movementBobAmount: 0.055
 --- !u!1 &6734602749935359211

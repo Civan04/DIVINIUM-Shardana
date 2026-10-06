@@ -136,6 +136,20 @@ MonoBehaviour:
     m_Localized: Anche qui qualcuno ha provato a cancellare un nome invece di rispondergli.
     m_Metadata:
       m_Items: []
+  - m_Id: 23561528842620928
+    m_Localized: Impossibile salvare l'azione. Riprova.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23561528842620929
+    m_Localized: Impossibile salvare il tentativo. Interagisci con il presidio per
+      riprovare.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24257562900140032
+    m_Localized: Impossibile salvare il riposo. HP e status sono rimasti invariati;
+      riprova.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

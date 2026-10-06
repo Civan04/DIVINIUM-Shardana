@@ -316,15 +316,9 @@ namespace DiviniumShardana.Editor
             NarrativeSlideshowDefinition prologueSlides =
                 CreateOrUpdatePrologueSlideshow(background);
             NarrativeSlideshowDefinition cellsSlides =
-                CreateOrUpdateTransitionSlideshow(
-                    SlideshowFolder + "/CellsDeparture.asset",
-                    "gf01_cells_departure",
-                    background,
-                    "gf01.cells_departure.title",
-                    "Footsteps Beyond the Door",
-                    "Passi oltre la porta",
-                    "The lock yields only when the guards arrive. Kaelo is taken from the cells toward the Arena.",
-                    "La serratura cede solo quando arrivano le guardie. Kaelo viene condotto dalle celle verso l'Arena.");
+                ChapterOneOpeningContentBuilder.ConfigureGuardPresentation(
+                    LoadOrCreateAsset<NarrativeSlideshowDefinition>(SlideshowFolder + "/CellsDeparture.asset"),
+                    background);
             NarrativeSlideshowDefinition pactSlides =
                 CreateOrUpdatePactSlideshow(background);
             NarrativeSlideshowDefinition arenaFallSlides =
@@ -354,18 +348,8 @@ namespace DiviniumShardana.Editor
                     Condition(
                         StoryConditionKind.StorySequenceCompleted,
                         PrologueSequenceId),
-                    Condition(
-                        StoryConditionKind.PointOfInterestDiscovered,
-                        "gf01_cell_wall"),
-                    Condition(
-                        StoryConditionKind.PointOfInterestDiscovered,
-                        "gf01_cell_bowl"),
-                    Condition(
-                        StoryConditionKind.PointOfInterestDiscovered,
-                        "gf01_cell_chains"),
-                    Condition(
-                        StoryConditionKind.PointOfInterestDiscovered,
-                        "gf01_neighboring_cell")),
+                    Condition(StoryConditionKind.PickupCollected,
+                        ChapterOneOpeningContentBuilder.WeightId)),
                 cellsSlides,
                 Array.Empty<string>(),
                 string.Empty,
@@ -538,97 +522,8 @@ namespace DiviniumShardana.Editor
 
         private static QuestDefinition CreateOrUpdateQuest()
         {
-            var objectives = new List<QuestObjectiveDefinition>
-            {
-                Objective(
-                    CellObjectiveIds[0],
-                    "Examine the interrupted names carved into the cell wall.",
-                    "Esamina i nomi interrotti incisi sul muro della cella.",
-                    QuestObjectiveKind.Interaction,
-                    "gf01_cell_wall"),
-                Objective(
-                    CellObjectiveIds[1],
-                    "Examine the worn bowl left by a previous prisoner.",
-                    "Esamina la ciotola consumata lasciata da un prigioniero precedente.",
-                    QuestObjectiveKind.Interaction,
-                    "gf01_cell_bowl"),
-                Objective(
-                    CellObjectiveIds[2],
-                    "Examine the chains fixed to the floor.",
-                    "Esamina le catene fissate al pavimento.",
-                    QuestObjectiveKind.Interaction,
-                    "gf01_cell_chains"),
-                Objective(
-                    CellObjectiveIds[3],
-                    "Listen for the unidentified prisoner in the neighboring cell.",
-                    "Ascolta il prigioniero non identificato nella cella vicina.",
-                    QuestObjectiveKind.Interaction,
-                    "gf01_neighboring_cell"),
-                Objective(
-                    "gf01_defeat_ordeal",
-                    "Survive the Ordeal Warrior's trial.",
-                    "Sopravvivi alla prova del Guerriero dell'Ordalia.",
-                    QuestObjectiveKind.CompleteEncounter,
-                    OrdealEncounterId),
-                Objective(
-                    "gf01_accept_pact",
-                    "Survive the Arena and witness the anonymous Pact.",
-                    "Sopravvivi all'Arena e assisti al Patto anonimo.",
-                    QuestObjectiveKind.CompleteStorySequence,
-                    ArenaFallSequenceId),
-                Objective(
-                    "gf01_meet_jonah",
-                    "Meet the prisoner who escaped into the Veins.",
-                    "Incontra il prigioniero fuggito nelle Vene.",
-                    QuestObjectiveKind.CompleteDialogue,
-                    JonahIntroductionDialogueId),
-                Objective(
-                    "gf01_clear_patrol",
-                    "Defeat the patrol blocking the lower channels.",
-                    "Sconfiggi la pattuglia che blocca i canali inferiori.",
-                    QuestObjectiveKind.CompleteEncounter,
-                    VeinsEncounterId),
-                Objective(
-                    "gf01_balance_flows",
-                    "Align the three currents and open the final channel.",
-                    "Allinea le tre correnti e apri il canale finale.",
-                    QuestObjectiveKind.SolvePuzzle,
-                    VeinsPuzzleId),
-                Objective(
-                    "gf01_leave_veins",
-                    "Open the final dam and leave the Veins.",
-                    "Apri la diga finale e lascia le Vene.",
-                    QuestObjectiveKind.CompleteStorySequence,
-                    VeinsExitSequenceId),
-                Objective(
-                    "gf01_first_evening",
-                    "Share the first evening at Sa domu.",
-                    "Condividi la prima sera a Sa domu.",
-                    QuestObjectiveKind.CompleteDialogue,
-                    SaDomuEveningDialogueId)
-            };
-            var rewards = new QuestRewardDefinition();
-            rewards.Configure(
-                0,
-                0f,
-                0,
-                Array.Empty<QuestItemReward>());
-            QuestDefinition quest =
-                LoadOrCreateAsset<QuestDefinition>(QuestPath);
-            quest.Configure(
-                QuestId,
-                QuestCategory.Main,
-                "Escape from Atlantis",
-                "Fuga da Atlantide",
-                "Escape the sentence imposed by Atlantis and find a place chosen freely.",
-                "Fuggi dalla condanna imposta da Atlantide e trova un luogo scelto liberamente.",
-                "Atlantis",
-                "Atlantide",
-                1,
-                objectives,
-                rewards,
-                true);
-            EditorUtility.SetDirty(quest);
+            QuestDefinition quest = LoadOrCreateAsset<QuestDefinition>(QuestPath);
+            ChapterOneQuestContentBuilder.ConfigureQuest(quest);
             AddQuestToCatalog(quest);
             return quest;
         }
@@ -699,45 +594,8 @@ namespace DiviniumShardana.Editor
                 LoadOrCreateAsset<DialogueAsset>(
                     DialogueDataFolder +
                     "/JonahIntroduction.asset");
-            var start = LineNode(
-                "start",
-                jonah,
-                "gf01.jonah.introduction.01",
-                "You were in the next cell. Jonah. Save the questions until the water stops trying to close this passage.",
-                "Eri nella cella accanto. Jonah. Conserva le domande finché l'acqua non smette di chiudere questo passaggio.",
-                "warning");
-            var warning = LineNode(
-                "warning",
-                jonah,
-                "gf01.jonah.introduction.02",
-                "Atlantis knows we are below it. Follow the pressure, not the light.",
-                "Atlantide sa che siamo sotto di lei. Segui la pressione, non la luce.",
-                "end");
-            var end = EndNode(
-                new DialogueEventData
-                {
-                    eventId = "gf01.jonah_joined.flag",
-                    execution = DialogueEventExecution.OncePerSave,
-                    type = DialogueEventType.UnlockFlag,
-                    key = GameProgressFlags.JonahJoined
-                },
-                new DialogueEventData
-                {
-                    eventId = "gf01.jonah_joined.party",
-                    execution = DialogueEventExecution.OncePerSave,
-                    type = DialogueEventType.RecruitPartyMember,
-                    key = "jonah",
-                    amount = 1
-                });
-            dialogue.Configure(
-                JonahIntroductionDialogueId,
-                DialoguePresentationMode.Standard,
-                kaelo,
-                null,
-                "start",
-                new List<DialogueNodeData> { start, warning, end });
-            EditorUtility.SetDirty(dialogue);
-            return dialogue;
+            return ChapterOneVeinsContentBuilder.ConfigureIntroduction(dialogue,
+                kaelo, jonah, ChapterOneVeinsContentBuilder.GetOrCreateUnknownProfile());
         }
 
         private static DialogueAsset CreateOrUpdateSaDomuEvening(
@@ -747,57 +605,7 @@ namespace DiviniumShardana.Editor
             DialogueAsset dialogue =
                 LoadOrCreateAsset<DialogueAsset>(
                     DialogueDataFolder + "/SaDomuEvening.asset");
-            var first = LineNode(
-                "start",
-                jonah,
-                "gf01.sa_domu.evening.01",
-                "Atlantis gave you a place only after deciding what your life was worth.",
-                "Atlantide ti ha dato un posto solo dopo aver deciso quanto valeva la tua vita.",
-                "second");
-            var second = LineNode(
-                "second",
-                jonah,
-                "gf01.sa_domu.evening.02",
-                "This house is smaller, colder and ours only because we chose to remain.",
-                "Questa casa è più piccola, più fredda ed è nostra solo perché abbiamo scelto di restare.",
-                "third");
-            var third = LineNode(
-                "third",
-                jonah,
-                "gf01.sa_domu.evening.03",
-                "At first light the flock should move. The road to Salinas will be open.",
-                "Alla prima luce il gregge dovrebbe muoversi. La strada per Salinas sarà aperta.",
-                "end");
-            var end = EndNode(
-                new DialogueEventData
-                {
-                    eventId = "gf01.sa_domu_found",
-                    execution = DialogueEventExecution.OncePerSave,
-                    type = DialogueEventType.UnlockFlag,
-                    key = GameProgressFlags.SaDomuFound
-                },
-                new DialogueEventData
-                {
-                    eventId = "gf01.salinas_route_open",
-                    execution = DialogueEventExecution.OncePerSave,
-                    type = DialogueEventType.UnlockFlag,
-                    key = GameProgressFlags.SalinasRouteOpen
-                });
-            dialogue.Configure(
-                SaDomuEveningDialogueId,
-                DialoguePresentationMode.Standard,
-                kaelo,
-                null,
-                "start",
-                new List<DialogueNodeData>
-                {
-                    first,
-                    second,
-                    third,
-                    end
-                });
-            EditorUtility.SetDirty(dialogue);
-            return dialogue;
+            return ChapterOneShelterContentBuilder.ConfigureEvening(dialogue, kaelo, jonah);
         }
 
         private static DialogueAsset CreateSimpleDialogue(
@@ -960,53 +768,15 @@ namespace DiviniumShardana.Editor
         private static NarrativeSlideshowDefinition
             CreateOrUpdatePactSlideshow(Sprite background)
         {
-            var pact = new NarrativeSlide();
-            pact.Configure(
-                background,
-                StoryText(
-                    "gf01.pact.title",
-                    "A Voice Without a Name",
-                    "Una voce senza nome"),
-                StoryText(
-                    "gf01.pact.body",
-                    "At the edge of defeat, an anonymous presence offers Kaelo a Pact. Abyssal Sight opens before its identity is revealed.",
-                    "Sul limite della sconfitta, una presenza anonima offre a Kaelo un Patto. La Vista Abissale si apre prima che la sua identità venga rivelata."),
-                0.15f);
-            NarrativeSlideshowDefinition slideshow =
-                LoadOrCreateAsset<NarrativeSlideshowDefinition>(
-                    SlideshowFolder + "/ArenaPact.asset");
-            slideshow.Configure(
-                "gf01_arena_pact",
-                true,
-                new[] { pact });
-            EditorUtility.SetDirty(slideshow);
-            return slideshow;
+            return ChapterOneOpeningContentBuilder.ConfigurePact(
+                LoadOrCreateAsset<NarrativeSlideshowDefinition>(SlideshowFolder + "/ArenaPact.asset"), background);
         }
 
         private static NarrativeSlideshowDefinition
             CreateOrUpdateArenaFallSlideshow(Sprite background)
         {
-            var fall = new NarrativeSlide();
-            fall.Configure(
-                background,
-                StoryText(
-                    "gf01.arena_fall.title",
-                    "The Stone Breaks",
-                    "La pietra si spezza"),
-                StoryText(
-                    "gf01.arena_fall.body",
-                    "A scripted blow fractures the ritual stone. Kaelo chooses the opening beneath the Arena and jumps.",
-                    "Un colpo spezza la pietra rituale. Kaelo sceglie l'apertura sotto l'Arena e salta."),
-                0.15f);
-            NarrativeSlideshowDefinition slideshow =
-                LoadOrCreateAsset<NarrativeSlideshowDefinition>(
-                    SlideshowFolder + "/ArenaPactAndFall.asset");
-            slideshow.Configure(
-                "gf01_arena_fall",
-                true,
-                new[] { fall });
-            EditorUtility.SetDirty(slideshow);
-            return slideshow;
+            return ChapterOneOpeningContentBuilder.ConfigureFall(
+                LoadOrCreateAsset<NarrativeSlideshowDefinition>(SlideshowFolder + "/ArenaPactAndFall.asset"), background);
         }
 
         private static NarrativeSlideshowDefinition
@@ -1471,6 +1241,9 @@ namespace DiviniumShardana.Editor
                 materials.bronze,
                 PrimitiveType.Cube);
 
+            ChapterOneOpeningContentBuilder.CreateWeightDeposit(world, context.exploration, materials.bronze);
+            ChapterOneOpeningContentBuilder.UpdateLocalization();
+
             StorySequenceAutoStarter starter =
                 context.generatedRoot.AddComponent<
                     StorySequenceAutoStarter>();
@@ -1599,6 +1372,7 @@ namespace DiviniumShardana.Editor
                 data.ordealEncounter,
                 new[] { pactBeat, fallBeat },
                 context.progress);
+            ChapterOneOpeningContentBuilder.ConfigureOrdealTutorial(narrativeDirector);
             EditorUtility.SetDirty(narrativeDirector);
 
             data.arenaMap.SetMarkers(new[]
@@ -2234,6 +2008,7 @@ namespace DiviniumShardana.Editor
                 string.Empty,
                 4.5f,
                 root.transform);
+            ChapterOneOpeningContentBuilder.ConfigureCellObservations(point);
             if (!string.IsNullOrWhiteSpace(questObjectiveId))
             {
                 var binding = new QuestInteractionProgressBinding();
@@ -2372,9 +2147,9 @@ namespace DiviniumShardana.Editor
                 false);
 
             LocalizedDialogueText prompt = DialogueText(
-                "gf01.prompt.talk_jonah",
-                "Talk to Jonah",
-                "Parla con Jonah",
+                "dialogue.prompt.talk",
+                "Talk",
+                "Parla",
                 "UI_Dialogue");
             NpcDialogueInteractable interactable =
                 root.AddComponent<NpcDialogueInteractable>();
@@ -2773,6 +2548,7 @@ namespace DiviniumShardana.Editor
                 new SerializedObject(controller);
             serialized.FindProperty("newGameSceneName").stringValue =
                 CellsSceneName;
+            serialized.FindProperty("newGameArrivalId").stringValue = "cells_start";
             serialized.FindProperty("loadGameSceneName").stringValue =
                 CellsSceneName;
             serialized.FindProperty("defaultLocationName").stringValue =

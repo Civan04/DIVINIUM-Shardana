@@ -27,6 +27,7 @@ namespace DiviniumShardana.Economy
 
     [DefaultExecutionOrder(-30)]
     [DisallowMultipleComponent]
+    [GameSaveRestoreOrder(GameSaveRestorePhase.Data, 40)]
     public sealed class ShopService : MonoBehaviour, IGameSaveParticipant
     {
         [SerializeField] private InventorySaveComponent inventory;
@@ -99,7 +100,7 @@ namespace DiviniumShardana.Economy
 
             purchases = ClonePurchases(saveData.shopPurchases);
             NormalizePurchases();
-            Changed?.Invoke();
+            GameSaveSession.PublishAfterRestore(() => Changed?.Invoke());
         }
 
         public bool IsUnlocked(ShopStockEntry entry)

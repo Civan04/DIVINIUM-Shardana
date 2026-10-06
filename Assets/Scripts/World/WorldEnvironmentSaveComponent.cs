@@ -8,6 +8,7 @@ namespace DiviniumShardana.World
 {
     [RequireComponent(typeof(WorldEnvironmentController))]
     [DisallowMultipleComponent]
+    [GameSaveRestoreOrder(GameSaveRestorePhase.Presentation, 0)]
     public sealed class WorldEnvironmentSaveComponent : MonoBehaviour, IGameSaveParticipant
     {
         private const string Prefix = "world.environment.";

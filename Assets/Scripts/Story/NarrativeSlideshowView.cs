@@ -21,6 +21,16 @@ namespace DiviniumShardana.Story
         public Image subtitleBackground;
         public Text progressText;
 
+        [Header("Optional World Overlay")]
+        public Image overlayLogo;
+        public Graphic[] overlayHiddenGraphics;
+        [Min(1)] public int overlayActionFontSize = 40;
+        private bool[] overlayDefaultEnabled;
+        private Vector3Int continueFontDefaults;
+        private Vector3Int skipFontDefaults;
+        private Vector4 continueLabelOffsets;
+        private Vector4 skipLabelOffsets;
+
         [Header("Actions")]
         public Button continueButton;
         public Text continueLabel;
@@ -129,6 +139,47 @@ namespace DiviniumShardana.Story
                 rootGroup.interactable = visible;
                 rootGroup.blocksRaycasts = visible;
             }
+        }
+
+        public void SetWorldOverlay(bool enabled, Sprite logo = null, bool showError = false)
+        {
+            SetActionFont(continueLabel, enabled, ref continueFontDefaults, ref continueLabelOffsets);
+            SetActionFont(skipLabel, enabled, ref skipFontDefaults, ref skipLabelOffsets);
+            if (overlayHiddenGraphics != null)
+            {
+                if (overlayDefaultEnabled == null)
+                {
+                    overlayDefaultEnabled = new bool[overlayHiddenGraphics.Length];
+                    for (int i = 0; i < overlayHiddenGraphics.Length; i++)
+                        overlayDefaultEnabled[i] = overlayHiddenGraphics[i] != null && overlayHiddenGraphics[i].enabled;
+                }
+                for (int i = 0; i < overlayHiddenGraphics.Length; i++)
+                    if (overlayHiddenGraphics[i] != null)
+                        overlayHiddenGraphics[i].enabled = !enabled && overlayDefaultEnabled[i];
+            }
+            if (overlayLogo != null)
+            {
+                overlayLogo.sprite = logo;
+                overlayLogo.gameObject.SetActive(enabled && logo != null);
+            }
+            if (bodyText != null) bodyText.enabled = !enabled || showError;
+            if (subtitleBackground != null) subtitleBackground.enabled = !enabled || showError;
+        }
+
+        private void SetActionFont(Text label, bool overlay, ref Vector3Int defaults, ref Vector4 offsets)
+        {
+            if (label == null) return;
+            if (defaults.x == 0)
+            {
+                defaults = new Vector3Int(label.fontSize, label.resizeTextMinSize, label.resizeTextMaxSize);
+                offsets = new Vector4(label.rectTransform.offsetMin.x, label.rectTransform.offsetMin.y,
+                    label.rectTransform.offsetMax.x, label.rectTransform.offsetMax.y);
+            }
+            label.fontSize = overlay ? overlayActionFontSize : defaults.x;
+            label.resizeTextMinSize = overlay ? Mathf.Min(16, overlayActionFontSize) : defaults.y;
+            label.resizeTextMaxSize = overlay ? overlayActionFontSize : defaults.z;
+            label.rectTransform.offsetMin = new Vector2(offsets.x + (overlay ? 12f : 0f), offsets.y);
+            label.rectTransform.offsetMax = new Vector2(offsets.z - (overlay ? 12f : 0f), offsets.w);
         }
     }
 }

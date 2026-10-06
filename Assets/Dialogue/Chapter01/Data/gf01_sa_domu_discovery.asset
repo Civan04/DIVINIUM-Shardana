@@ -1,0 +1,128 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e8c89de5bc410d77b496fd039e7ff00, type: 3}
+  m_Name: gf01_sa_domu_discovery
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Dialogue.DialogueAsset
+  conversationId: gf01_sa_domu_discovery
+  presentationMode: 0
+  protagonistProfile: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
+  visualNovelBackground: {fileID: 0}
+  startNodeId: TXT_ND_C1_017_06
+  nodes:
+  - nodeId: TXT_ND_C1_017_06
+    type: 0
+    speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: TXT_ND_C1_017_06
+      englishFallback: "C'\xE8 qualcuno?"
+      italianFallback: "C'\xE8 qualcuno?"
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    autoAdvanceDelay: 2.5
+    minimumAdvanceDelay: 0.7
+    nextNodeId: TXT_ND_C1_017_07
+    choices: []
+    events: []
+  - nodeId: TXT_ND_C1_017_07
+    type: 0
+    speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: TXT_ND_C1_017_07
+      englishFallback: Non sembra abitata.
+      italianFallback: Non sembra abitata.
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    autoAdvanceDelay: 2.5
+    minimumAdvanceDelay: 0
+    nextNodeId: TXT_ND_C1_017_08
+    choices: []
+    events: []
+  - nodeId: TXT_ND_C1_017_08
+    type: 0
+    speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: TXT_ND_C1_017_08
+      englishFallback: "Sai di chi \xE8?"
+      italianFallback: "Sai di chi \xE8?"
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    autoAdvanceDelay: 2.5
+    minimumAdvanceDelay: 0
+    nextNodeId: TXT_ND_C1_017_09
+    choices: []
+    events: []
+  - nodeId: TXT_ND_C1_017_09
+    type: 0
+    speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: TXT_ND_C1_017_09
+      englishFallback: No.
+      italianFallback: No.
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    autoAdvanceDelay: 2.5
+    minimumAdvanceDelay: 0
+    nextNodeId: TXT_ND_C1_017_10
+    choices: []
+    events: []
+  - nodeId: TXT_ND_C1_017_10
+    type: 0
+    speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: TXT_ND_C1_017_10
+      englishFallback: "Fermiamoci. Senza spostare pi\xF9 del necessario."
+      italianFallback: "Fermiamoci. Senza spostare pi\xF9 del necessario."
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    autoAdvanceDelay: 2.5
+    minimumAdvanceDelay: 0
+    nextNodeId: end
+    choices: []
+    events: []
+  - nodeId: end
+    type: 3
+    speaker: {fileID: 0}
+    text:
+      tableName: Dialogue
+      entryKey: 
+      englishFallback: 
+      italianFallback: 
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    autoAdvanceDelay: 2
+    minimumAdvanceDelay: 0
+    nextNodeId: 
+    choices: []
+    events:
+    - eventId: gf01.sa_domu.discovery
+      execution: 1
+      type: 1
+      key: GF01_SA_DOMU_FOUND
+      value: 
+      amount: 1
+      questState: 1
+  completionMessages:
+  - tableName: Dialogue
+    entryKey: TXT_ND_C1_017_UI_04
+    englishFallback: Sa domu de Mari Ermi
+    italianFallback: Sa domu de Mari Ermi

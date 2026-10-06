@@ -13,6 +13,25 @@ namespace DiviniumShardana.Combat
     }
 
     [Serializable]
+    public sealed class EncounterTutorialHints
+    {
+        public string supportTechniqueId;
+        public string defendingEnemyId;
+        public LocalizedGameText targetSelection = new LocalizedGameText();
+        public LocalizedGameText supportSuggestion = new LocalizedGameText();
+        public LocalizedGameText supportDescription = new LocalizedGameText();
+        public LocalizedGameText timelinePreview = new LocalizedGameText();
+        public LocalizedGameText defensePlanned = new LocalizedGameText();
+        public LocalizedGameText defenseActive = new LocalizedGameText();
+        public LocalizedGameText chargePrepared = new LocalizedGameText();
+        public LocalizedGameText chargeAdvice = new LocalizedGameText();
+        public LocalizedGameText chargeCancelled = new LocalizedGameText();
+        public LocalizedGameText protectedApplied = new LocalizedGameText();
+        public LocalizedGameText slowedApplied = new LocalizedGameText();
+        public LocalizedGameText eyeAdvice = new LocalizedGameText();
+    }
+
+    [Serializable]
     public sealed class EncounterEnemyEntry
     {
         [SerializeField] private EnemyDefinition enemy;
@@ -64,6 +83,31 @@ namespace DiviniumShardana.Combat
         [SerializeField] private EncounterMusicMode musicMode =
             EncounterMusicMode.Generic;
         [SerializeField] private AudioClip battleMusicOverride;
+        [SerializeField] private LocalizedGameText openingInstruction = new LocalizedGameText();
+        public LocalizedGameText OpeningInstruction => openingInstruction;
+        public void ConfigureOpeningInstruction(LocalizedGameText text) => openingInstruction = text ?? new LocalizedGameText();
+
+        [Header("Formation and contextual help")]
+        [SerializeField] private List<string> requiredPartyIds = new List<string>();
+        [SerializeField] private LocalizedGameText requiredPartyWarning = new LocalizedGameText();
+        [SerializeField] private EncounterTutorialHints tutorialHints = new EncounterTutorialHints();
+        public LocalizedGameText RequiredPartyWarning => requiredPartyWarning;
+        public EncounterTutorialHints TutorialHints => tutorialHints;
+
+        public void ConfigurePresentation(IReadOnlyList<string> partyIds, LocalizedGameText warning, EncounterTutorialHints hints)
+        {
+            requiredPartyIds = partyIds != null ? new List<string>(partyIds) : new List<string>();
+            requiredPartyWarning = warning ?? new LocalizedGameText();
+            tutorialHints = hints ?? new EncounterTutorialHints();
+        }
+
+        public bool AllowsParty(IReadOnlyList<string> partyIds)
+        {
+            if (requiredPartyIds == null || requiredPartyIds.Count == 0) return true;
+            if (partyIds == null || partyIds.Count != requiredPartyIds.Count) return false;
+            var found = new HashSet<string>(partyIds, StringComparer.OrdinalIgnoreCase);
+            return found.Count == requiredPartyIds.Count && requiredPartyIds.TrueForAll(found.Contains);
+        }
 
         public string EncounterId => encounterId;
         public LocalizedGameText DisplayName => displayName;

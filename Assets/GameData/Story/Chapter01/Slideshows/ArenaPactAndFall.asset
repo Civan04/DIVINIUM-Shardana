@@ -19,14 +19,27 @@ MonoBehaviour:
     title:
       tableName: UI_Story
       entryKey: gf01.arena_fall.title
-      englishFallback: The Stone Breaks
+      englishFallback: La pietra si spezza
       italianFallback: La pietra si spezza
     body:
       tableName: UI_Story
-      entryKey: gf01.arena_fall.body
-      englishFallback: A scripted blow fractures the ritual stone. Kaelo chooses
-        the opening beneath the Arena and jumps.
-      italianFallback: Un colpo spezza la pietra rituale. Kaelo sceglie l'apertura
-        sotto l'Arena e salta.
+      entryKey: TXT_ND_C1_005_07
+      englishFallback: Il colpo spezza la Pietra del Tributo. Sotto la frattura si
+        apre un passaggio.
+      italianFallback: Il colpo spezza la Pietra del Tributo. Sotto la frattura si
+        apre un passaggio.
+    minimumDuration: 0.15
+    autoAdvanceDelay: 0
+  - image: {fileID: 21300000, guid: 2aa655a2837f1e56bac99dcb7b244682, type: 3}
+    title:
+      tableName: UI_Story
+      entryKey: gf01.arena_fall.jump_title
+      englishFallback: Il salto
+      italianFallback: Il salto
+    body:
+      tableName: UI_Story
+      entryKey: TXT_ND_C1_005_08
+      englishFallback: Kaelo raggiunge l'apertura e salta.
+      italianFallback: Kaelo raggiunge l'apertura e salta.
     minimumDuration: 0.15
     autoAdvanceDelay: 0

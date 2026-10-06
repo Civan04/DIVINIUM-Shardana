@@ -1,7 +1,9 @@
 using UnityEngine;
+using DiviniumShardana.Story;
 
 namespace DiviniumShardana.SaveSystem
 {
+    [GameSaveRestoreOrder(GameSaveRestorePhase.Placement, 0)]
     public sealed class PlayerSaveComponent : MonoBehaviour, IGameSaveParticipant
     {
         [SerializeField] private string playerId = "player";
@@ -59,6 +61,7 @@ namespace DiviniumShardana.SaveSystem
                 saveData.checkpoint.IsValid
                     ? saveData.checkpoint.checkpointId
                     : saveData.player.checkpointId;
+            if (!string.IsNullOrEmpty(SceneArrivalCoordinator.GetPendingArrival(saveData))) return;
             CharacterController characterController = GetComponent<CharacterController>();
             bool controllerWasEnabled = characterController != null && characterController.enabled;
             if (controllerWasEnabled)

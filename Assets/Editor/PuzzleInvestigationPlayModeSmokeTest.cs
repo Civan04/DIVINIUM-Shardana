@@ -464,7 +464,13 @@ namespace DiviniumShardana.Editor
                     StoryConditionContext.ResolveScene()),
                 "Solving the hydraulic puzzle did not open its route.");
 
-            string geometryMessage = geometryClue.Interact(null);
+            PlayerMotor player = UnityEngine.Object.FindFirstObjectByType<PlayerMotor>();
+            PlayerSpritePresenter presenter = player.GetComponentInChildren<PlayerSpritePresenter>();
+            Require(presenter != null, "Player sprite presenter is missing.");
+            presenter.ClearPose();
+            string geometryMessage = geometryClue.Interact(player.gameObject);
+            Require(presenter.ActivePose == PlayerSpritePose.Inspect,
+                "Discovering a clue did not activate the inspection pose.");
             string sequenceMessage = sequenceClue.Interact(null);
             string recordMessage = recordClue.Interact(null);
             Require(

@@ -35,6 +35,10 @@ namespace DiviniumShardana.SaveSystem
 
         public void EnsureDefaults()
         {
+            if (schemaVersion > CurrentSchemaVersion || schemaVersion < 0)
+            {
+                throw new InvalidOperationException("Unsupported save schema version: " + schemaVersion);
+            }
             int loadedSchemaVersion = schemaVersion <= 0 ? 1 : schemaVersion;
 
             sceneName = ResolveSceneName(sceneName);
@@ -305,6 +309,10 @@ namespace DiviniumShardana.SaveSystem
         public long createdAtUtcTicks;
         public long savedAtUtcTicks;
         public int schemaVersion;
+        public GameSaveLoadStatus loadStatus;
+        public bool CanLoad => exists &&
+            (loadStatus == GameSaveLoadStatus.Loaded ||
+             loadStatus == GameSaveLoadStatus.RecoveredBackup);
     }
 
     [Serializable]

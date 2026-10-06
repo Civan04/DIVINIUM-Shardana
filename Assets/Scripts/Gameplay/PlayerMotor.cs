@@ -1,4 +1,5 @@
 using UnityEngine;
+using DiviniumShardana.SaveSystem;
 
 namespace DiviniumShardana.Gameplay
 {
@@ -48,7 +49,7 @@ namespace DiviniumShardana.Gameplay
 
         public void SimulateMovement(Vector2 moveInput, bool sprinting, float deltaTime)
         {
-            if (characterController == null || !characterController.enabled || deltaTime <= 0f)
+            if (!GameSaveSession.IsGameplayReady || characterController == null || !characterController.enabled || deltaTime <= 0f)
             {
                 return;
             }

@@ -16,35 +16,168 @@ MonoBehaviour:
   presentationMode: 0
   protagonistProfile: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
   visualNovelBackground: {fileID: 0}
-  startNodeId: start
+  startNodeId: TXT_ND_C1_006_01
   nodes:
-  - nodeId: start
+  - nodeId: TXT_ND_C1_006_01
     type: 0
-    speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
+    speaker: {fileID: 11400000, guid: a74414c0d4d531ba6bf5901f2146c7be, type: 2}
     text:
       tableName: Dialogue
-      entryKey: gf01.jonah.introduction.01
-      englishFallback: You were in the next cell. Jonah. Save the questions until
-        the water stops trying to close this passage.
-      italianFallback: "Eri nella cella accanto. Jonah. Conserva le domande finch\xE9
-        l'acqua non smette di chiudere questo passaggio."
+      entryKey: TXT_ND_C1_006_01
+      englishFallback: Mi chiamo Jonah.
+      italianFallback: Mi chiamo Jonah.
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
     autoAdvanceDelay: 2.2
-    nextNodeId: warning
+    nextNodeId: TXT_ND_C1_006_02
     choices: []
     events: []
-  - nodeId: warning
+  - nodeId: TXT_ND_C1_006_02
+    type: 0
+    speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: TXT_ND_C1_006_02
+      englishFallback: Kaelo.
+      italianFallback: Kaelo.
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    autoAdvanceDelay: 2.2
+    nextNodeId: TXT_ND_C1_006_03
+    choices: []
+    events: []
+  - nodeId: TXT_ND_C1_006_03
     type: 0
     speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
     text:
       tableName: Dialogue
-      entryKey: gf01.jonah.introduction.02
-      englishFallback: Atlantis knows we are below it. Follow the pressure, not the
-        light.
-      italianFallback: Atlantide sa che siamo sotto di lei. Segui la pressione, non
-        la luce.
+      entryKey: TXT_ND_C1_006_03
+      englishFallback: "C'\xE8 un passaggio pi\xF9 avanti."
+      italianFallback: "C'\xE8 un passaggio pi\xF9 avanti."
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    autoAdvanceDelay: 2.2
+    nextNodeId: TXT_ND_C1_006_04
+    choices: []
+    events: []
+  - nodeId: TXT_ND_C1_006_04
+    type: 0
+    speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: TXT_ND_C1_006_04
+      englishFallback: Porta fuori?
+      italianFallback: Porta fuori?
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    autoAdvanceDelay: 2.2
+    nextNodeId: TXT_ND_C1_006_05
+    choices: []
+    events: []
+  - nodeId: TXT_ND_C1_006_05
+    type: 0
+    speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: TXT_ND_C1_006_05
+      englishFallback: Non subito. Prima dobbiamo attraversare le Vene.
+      italianFallback: Non subito. Prima dobbiamo attraversare le Vene.
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    autoAdvanceDelay: 2.2
+    nextNodeId: TXT_ND_C1_006_06
+    choices: []
+    events: []
+  - nodeId: TXT_ND_C1_006_06
+    type: 0
+    speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: TXT_ND_C1_006_06
+      englishFallback: Le conosci?
+      italianFallback: Le conosci?
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    autoAdvanceDelay: 2.2
+    nextNodeId: TXT_ND_C1_006_07
+    choices: []
+    events: []
+  - nodeId: TXT_ND_C1_006_07
+    type: 0
+    speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: TXT_ND_C1_006_07
+      englishFallback: Abbastanza da trovare l'uscita. Se i passaggi sono ancora
+        aperti.
+      italianFallback: Abbastanza da trovare l'uscita. Se i passaggi sono ancora
+        aperti.
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    autoAdvanceDelay: 2.2
+    nextNodeId: TXT_ND_C1_006_08
+    choices: []
+    events: []
+  - nodeId: TXT_ND_C1_006_08
+    type: 0
+    speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: TXT_ND_C1_006_08
+      englishFallback: Se incontriamo altre guardie, non sarai solo.
+      italianFallback: Se incontriamo altre guardie, non sarai solo.
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    autoAdvanceDelay: 2.2
+    nextNodeId: TXT_ND_C1_006_09
+    choices: []
+    events: []
+  - nodeId: TXT_ND_C1_006_09
+    type: 0
+    speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: TXT_ND_C1_006_09
+      englishFallback: Sai combattere?
+      italianFallback: Sai combattere?
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    autoAdvanceDelay: 2.2
+    nextNodeId: TXT_ND_C1_006_10
+    choices: []
+    events: []
+  - nodeId: TXT_ND_C1_006_10
+    type: 0
+    speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: TXT_ND_C1_006_10
+      englishFallback: "S\xEC. E preferirei farlo in due."
+      italianFallback: "S\xEC. E preferirei farlo in due."
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    autoAdvanceDelay: 2.2
+    nextNodeId: TXT_ND_C1_006_11
+    choices: []
+    events: []
+  - nodeId: TXT_ND_C1_006_11
+    type: 0
+    speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: TXT_ND_C1_006_11
+      englishFallback: Indicami la strada.
+      italianFallback: Indicami la strada.
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
@@ -81,3 +214,16 @@ MonoBehaviour:
       value: 
       amount: 1
       questState: 1
+  completionMessages:
+  - tableName: Dialogue
+    entryKey: TXT_ND_C1_006_UI_01
+    englishFallback: Jonah si unisce al gruppo. In combattimento sceglierai anche
+      le sue azioni.
+    italianFallback: Jonah si unisce al gruppo. In combattimento sceglierai anche
+      le sue azioni.
+  - tableName: Dialogue
+    entryKey: TXT_ND_C1_006_UI_02
+    englishFallback: 'Consiglio del Re Caduto sostiene un alleato diverso da Jonah.
+      Costo: 25 Energia.'
+    italianFallback: 'Consiglio del Re Caduto sostiene un alleato diverso da Jonah.
+      Costo: 25 Energia.'

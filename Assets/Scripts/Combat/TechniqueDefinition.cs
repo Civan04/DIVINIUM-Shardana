@@ -17,6 +17,9 @@ namespace DiviniumShardana.Combat
         [SerializeField] private TechniqueTarget target = TechniqueTarget.SingleEnemy;
         [SerializeField] private bool allowSelfTarget = true;
         [SerializeField] private bool oncePerBattle;
+        [Tooltip("Enemy technique: prepare now and release on the next round, keeping the target.")]
+        [SerializeField] private bool requiresPreparation;
+        [SerializeField] private bool allowCritical = true;
         [SerializeField] private List<TechniqueHitProfile> hits = new List<TechniqueHitProfile>();
         [SerializeField] private List<TechniqueEffectProfile> effects =
             new List<TechniqueEffectProfile>();
@@ -32,11 +35,19 @@ namespace DiviniumShardana.Combat
         public TechniqueTarget Target => target;
         public bool AllowSelfTarget => allowSelfTarget;
         public bool OncePerBattle => oncePerBattle;
+        public bool RequiresPreparation => requiresPreparation;
+        public bool AllowCritical => allowCritical;
         public IReadOnlyList<TechniqueHitProfile> Hits => hits;
         public IReadOnlyList<TechniqueEffectProfile> Effects => effects;
         public bool HasDirectDamage => hits != null && hits.Count > 0;
         public bool HasResolvableEffects => effects != null && effects.Count > 0;
         public Sprite Icon => icon;
+
+        public void ConfigurePreparation(bool required, bool criticalAllowed = true)
+        {
+            requiresPreparation = required;
+            allowCritical = criticalAllowed;
+        }
 
         public void Configure(
             string configuredId,

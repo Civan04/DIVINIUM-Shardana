@@ -147,7 +147,7 @@ namespace DiviniumShardana.Gameplay
             MonoBehaviour[] behaviours = targetCollider.GetComponentsInParent<MonoBehaviour>(true);
             for (int i = 0; i < behaviours.Length; i++)
             {
-                if (behaviours[i] is IInteractable interactable)
+                if (behaviours[i] is IInteractable interactable && behaviours[i].isActiveAndEnabled)
                 {
                     return interactable;
                 }

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using DiviniumShardana.GameData;
 using DiviniumShardana.SaveSystem;
 using UnityEngine;
 
@@ -101,6 +102,8 @@ namespace DiviniumShardana.Combat
         [SerializeField] private GameProgressSaveComponent progress;
         [SerializeField] private List<CombatNarrativeBeat> beats =
             new List<CombatNarrativeBeat>();
+        [SerializeField] private List<LocalizedGameText> tutorialTexts =
+            new List<LocalizedGameText>();
 
         private readonly HashSet<string> observedTechniqueIds =
             new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -110,6 +113,23 @@ namespace DiviniumShardana.Combat
         public EncounterDefinition Encounter => encounter;
         public IReadOnlyList<CombatNarrativeBeat> Beats => beats;
         public int NextBeatIndex => nextBeatIndex;
+        public IReadOnlyList<LocalizedGameText> TutorialTexts => tutorialTexts;
+
+        public void ConfigureTutorial(IReadOnlyList<LocalizedGameText> texts)
+        {
+            tutorialTexts = texts != null ? new List<LocalizedGameText>(texts) : new List<LocalizedGameText>();
+        }
+
+        public string GetExecutedTechniqueTutorial(string techniqueId)
+        {
+            if (tutorialTexts.Count != 10 || string.IsNullOrWhiteSpace(techniqueId)) return null;
+            for (int i = 0; i < beats.Count; i++)
+            {
+                if (string.Equals(beats[i]?.RequiredObservedTechniqueId, techniqueId, StringComparison.OrdinalIgnoreCase))
+                    return tutorialTexts[9].Resolve();
+            }
+            return null;
+        }
 
         public void Configure(
             EncounterDefinition configuredEncounter,
@@ -151,7 +171,7 @@ namespace DiviniumShardana.Combat
                 return false;
             }
 
-            ObserveTechnique(action);
+            ObserveTechnique(action, resolution);
             ResolveProgress();
             SkipCompletedBeats();
             if (nextBeatIndex < 0 ||
@@ -164,7 +184,7 @@ namespace DiviniumShardana.Combat
             if (beat == null ||
                 !HasRequiredProgress(beat) ||
                 !HasObservedRequiredTechnique(beat) ||
-                !MatchesTrigger(beat, session, action))
+                !MatchesTrigger(beat, session, action, resolution))
             {
                 return false;
             }
@@ -241,7 +261,15 @@ namespace DiviniumShardana.Combat
                         requiredId,
                         StringComparison.OrdinalIgnoreCase))
                 {
-                    techniqueId = techniques[i].TechniqueId;
+                    TechniqueDefinition technique = techniques[i];
+                    if (!session.IsTechniqueAvailable(actor, technique) ||
+                        actor.IsTechniqueBlocked || actor.IsDefeated ||
+                        technique.OncePerBattle && actor.HasUsedTechnique(requiredId) ||
+                        actor.Energy < actor.GetTechniqueCost(technique))
+                    {
+                        return false;
+                    }
+                    techniqueId = technique.TechniqueId;
                     return true;
                 }
             }
@@ -251,7 +279,8 @@ namespace DiviniumShardana.Combat
         private bool MatchesTrigger(
             CombatNarrativeBeat beat,
             CombatSession session,
-            CombatActionSelection action)
+            CombatActionSelection action,
+            CombatActionResolution resolution)
         {
             switch (beat.TriggerKind)
             {
@@ -261,7 +290,10 @@ namespace DiviniumShardana.Combat
                     CombatantState actor = session.FindCombatant(
                         action.ActorRuntimeId);
                     return MatchesActor(beat, actor) &&
-                        IsOffensiveAction(action);
+                        IsOffensiveAction(action) && resolution != null &&
+                        resolution.Events.Exists(combatEvent =>
+                            combatEvent.ActorRuntimeId == action.ActorRuntimeId &&
+                            (combatEvent.Kind == CombatEventKind.Damage || combatEvent.Kind == CombatEventKind.Miss));
                 default:
                     return false;
             }
@@ -314,11 +346,12 @@ namespace DiviniumShardana.Combat
                 action.Technique?.HasDirectDamage == true;
         }
 
-        private void ObserveTechnique(CombatActionSelection action)
+        private void ObserveTechnique(CombatActionSelection action, CombatActionResolution resolution)
         {
             if (action.Command == CombatCommandType.Technique &&
-                !string.IsNullOrWhiteSpace(
-                    action.Technique?.TechniqueId))
+                !string.IsNullOrWhiteSpace(resolution?.ExecutedTechniqueId) &&
+                string.Equals(action.Technique?.TechniqueId, resolution.ExecutedTechniqueId,
+                    StringComparison.OrdinalIgnoreCase))
             {
                 observedTechniqueIds.Add(
                     action.Technique.TechniqueId);

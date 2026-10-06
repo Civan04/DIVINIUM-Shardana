@@ -5,6 +5,7 @@ namespace DiviniumShardana.SaveSystem
 {
     [DefaultExecutionOrder(-90)]
     [DisallowMultipleComponent]
+    [GameSaveRestoreOrder(GameSaveRestorePhase.Data, 50)]
     public sealed class CheckpointService : MonoBehaviour, IGameSaveParticipant
     {
         [SerializeField] private GameSaveSession saveSession;
@@ -39,6 +40,7 @@ namespace DiviniumShardana.SaveSystem
                 return false;
             }
 
+            CheckpointSaveData previousCheckpoint = activeCheckpoint;
             activeCheckpoint = CloneCheckpoint(checkpoint);
             activeCheckpoint.activatedAtUtcTicks = DateTime.UtcNow.Ticks;
             LastActivationPersisted = false;
@@ -48,6 +50,13 @@ namespace DiviniumShardana.SaveSystem
                 saveSession.CurrentSave != null &&
                 saveSession.SaveNow();
 
+            // An unsuccessful primary write must not publish a phantom checkpoint.
+            if (GameSaveManager.IsValidSlot(GameSaveManager.ActiveSlotIndex) && !regularSaveSucceeded)
+            {
+                activeCheckpoint = previousCheckpoint;
+                return false;
+            }
+
             GameSaveData snapshot = saveSession != null
                 ? saveSession.CaptureCurrentStateSnapshot()
                 : new GameSaveData
@@ -55,6 +64,11 @@ namespace DiviniumShardana.SaveSystem
                     slotIndex = -1,
                     sceneName = activeCheckpoint.sceneName
                 };
+            if (snapshot == null)
+            {
+                activeCheckpoint = previousCheckpoint;
+                return false;
+            }
             ApplyCheckpoint(snapshot);
             runtimeSnapshot = GameSaveManager.Clone(snapshot);
 
@@ -109,7 +123,7 @@ namespace DiviniumShardana.SaveSystem
             activeCheckpoint = CloneCheckpoint(saveData?.checkpoint);
             runtimeSnapshot = null;
             LastActivationPersisted = false;
-            CheckpointChanged?.Invoke();
+            GameSaveSession.PublishAfterRestore(() => CheckpointChanged?.Invoke());
         }
 
         private void ApplyCheckpoint(GameSaveData snapshot)

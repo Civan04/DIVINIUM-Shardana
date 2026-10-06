@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using DiviniumShardana.Settings;
+using DiviniumShardana.SaveSystem;
 using UnityEngine;
 
 namespace DiviniumShardana.Mapping
@@ -84,12 +85,13 @@ namespace DiviniumShardana.Mapping
             {
                 RegisterView(minimapView);
             }
-            RevealPlayerArea(true);
+            if (GameSaveSession.IsGameplayReady) RevealPlayerArea(true);
             UpdateMapPresentation();
         }
 
         private void Update()
         {
+            if (!GameSaveSession.IsGameplayReady) return;
             discoveryTimer += Time.unscaledDeltaTime;
             if (discoveryTimer < discoveryUpdateInterval)
             {
@@ -103,7 +105,15 @@ namespace DiviniumShardana.Mapping
 
         private void LateUpdate()
         {
+            if (!GameSaveSession.IsGameplayReady) return;
             ResolvePlayer();
+            UpdateMapPresentation();
+        }
+
+        public void RefreshAfterRestore()
+        {
+            RevealPlayerArea(true);
+            RefreshFogTexture(true);
             UpdateMapPresentation();
         }
 
@@ -261,7 +271,7 @@ namespace DiviniumShardana.Mapping
             if (changed)
             {
                 fogDirty = true;
-                ExplorationChanged?.Invoke();
+                GameSaveSession.PublishAfterRestore(() => ExplorationChanged?.Invoke());
             }
             return changed;
         }
@@ -298,7 +308,7 @@ namespace DiviniumShardana.Mapping
             else
             {
                 RefreshFogTexture(true);
-                ExplorationChanged?.Invoke();
+                GameSaveSession.PublishAfterRestore(() => ExplorationChanged?.Invoke());
             }
         }
 
@@ -348,7 +358,7 @@ namespace DiviniumShardana.Mapping
 
             fogDirty = true;
             RefreshFogTexture(true);
-            ExplorationChanged?.Invoke();
+            GameSaveSession.PublishAfterRestore(() => ExplorationChanged?.Invoke());
             return true;
         }
 

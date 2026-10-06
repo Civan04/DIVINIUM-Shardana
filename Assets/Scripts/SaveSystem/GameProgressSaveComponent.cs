@@ -8,6 +8,7 @@ namespace DiviniumShardana.SaveSystem
     {
         public const string PactActive = "GF01_PACT_ACTIVE";
         public const string JonahJoined = "GF01_JONAH_JOINED";
+        public const string VeinsPatrolActive = "GF01_VEINS_PATROL_ACTIVE";
         public const string VeinsCleared = "GF01_VEINS_CLEARED";
         public const string LogoShown = "GF01_LOGO_SHOWN";
         public const string SaDomuFound = "GF01_SA_DOMU_FOUND";
@@ -58,6 +59,7 @@ namespace DiviniumShardana.SaveSystem
         }
     }
 
+    [GameSaveRestoreOrder(GameSaveRestorePhase.Data, 0)]
     public sealed class GameProgressSaveComponent : MonoBehaviour, IGameSaveParticipant
     {
         [SerializeField] private string locationName = "Prologue";
@@ -96,7 +98,7 @@ namespace DiviniumShardana.SaveSystem
             progressPercent = Mathf.Clamp(saveData.progressPercent, 0, 100);
             unlockedFlags = saveData.unlockedFlags != null ? new List<string>(saveData.unlockedFlags) : new List<string>();
             NormalizeFlags();
-            Changed?.Invoke();
+            GameSaveSession.PublishAfterRestore(() => Changed?.Invoke());
         }
 
         public void UnlockFlag(string flag)
@@ -116,7 +118,7 @@ namespace DiviniumShardana.SaveSystem
             if (!HasFlag(normalizedFlag))
             {
                 unlockedFlags.Add(normalizedFlag);
-                Changed?.Invoke();
+                GameSaveSession.PublishAfterRestore(() => Changed?.Invoke());
             }
         }
 
