@@ -1,0 +1,47 @@
+{
+  "status": "author_approved_and_integrated_see_operational_note_for_Unity_checks",
+  "author_approval_date": "2026-10-21",
+  "runtime_loop": "Assets/Audio/Music/MainMenu/MainMenu_Loop.wav",
+  "preview_archive": "~/.cache/divinium-verification/approved-music-previews/MainMenu",
+  "furnace_version": "0.6.8.3",
+  "native_format": 127,
+  "module_sha256": "92e7f230b45eca42a7386da4778e8efa20e672657f2018d451f3afb5b4753027",
+  "sample_manifest_sha256": "b8176d32c855d13fff8b6f449ecd70b8962357446ffafc2d4a4b6cee6f8e2e0d",
+  "audio_origin": "Original score; piano, harp and pitched marimba from CC0 VCSL recordings, rendered by Furnace YMZ280B",
+  "sample_rate": 44100,
+  "channels": 2,
+  "pcm_bits": 16,
+  "time_signature": "6/8",
+  "dotted_quarter_bpm": 60.0,
+  "quarter_bpm": 90.0,
+  "intro_seconds": 8.0,
+  "cycle_seconds": 64.0,
+  "postprocessing": "Exact cycle trimming; 4s preview-only fade, no loop fade or export normalization",
+  "checks": {
+    "preview": {
+      "duration_seconds": 80.0,
+      "peak_dbfs": -8.556919225438198,
+      "rms_dbfs": -26.8569353685727,
+      "clipped_samples": 0,
+      "stereo_difference_samples": 3476044
+    },
+    "loop": {
+      "duration_seconds": 64.0,
+      "peak_dbfs": -8.550532280688419,
+      "rms_dbfs": -26.38289670646835,
+      "clipped_samples": 0,
+      "stereo_difference_samples": 2803399,
+      "wrap_delta_full_scale": [
+        0.000732421875,
+        0.00042724609375
+      ]
+    }
+  },
+  "not_verified": [
+    "Physical speaker/headphone audition by Codex",
+    "Unity integration checks are recorded separately in Docs/Production/Nota_Operativa.md"
+  ],
+  "MainMenu_Preview.wav_sha256": "1af19cafd6744b29f2ea96d05473b0fcf6a4064e46cbdb7030c34de507b7ec07",
+  "MainMenu_Loop.wav_sha256": "e8ecfee9844ba6a3f47294398ea6a5565af2610c5b98a02042f604978a579002",
+  "MainMenu_Intro.wav_sha256": "57b4b9d2bd6ef2dd868800e9a5ce68d96de3e22218677786f16bdde2fcdfb2e1"
+}

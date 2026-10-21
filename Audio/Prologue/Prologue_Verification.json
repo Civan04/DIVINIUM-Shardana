@@ -1,0 +1,54 @@
+{
+  "status": "author_approved_and_integrated_see_operational_note_for_Unity_checks",
+  "author_approval_date": "2026-10-21",
+  "runtime_exports": {
+    "opening": "Assets/Audio/Music/Prologue/Prologue_Intro.wav",
+    "loop": "Assets/Audio/Music/Prologue/Prologue_Loop.wav"
+  },
+  "furnace_version": "0.6.8.3",
+  "native_format": 127,
+  "module_sha256": "5058026e557d608f75bad03135f95934a18677fa1448b36e0133cca74900323f",
+  "sample_manifest_sha256": "b8176d32c855d13fff8b6f449ecd70b8962357446ffafc2d4a4b6cee6f8e2e0d",
+  "audio_origin": "Original score; piano, harp and pitched marimba from CC0 VCSL recordings, rendered by Furnace YMZ280B",
+  "sample_rate": 44100,
+  "channels": 2,
+  "pcm_bits": 16,
+  "time_signature": "6/8",
+  "dotted_quarter_bpm": 50.0,
+  "quarter_bpm": 75.0,
+  "intro_seconds": 9.6,
+  "cycle_seconds": 76.8,
+  "runtime_opening_seconds": 86.4,
+  "runtime_opening_wrap_delta_full_scale": [
+    0.00103759765625,
+    0.002044677734375
+  ],
+  "postprocessing": "Exact cycle trimming; 4s preview-only fade, no loop fade or export normalization",
+  "checks": {
+    "preview": {
+      "duration_seconds": 96.0,
+      "peak_dbfs": -7.427482575223348,
+      "rms_dbfs": -25.118434973009567,
+      "clipped_samples": 0,
+      "stereo_difference_samples": 4182585
+    },
+    "loop": {
+      "duration_seconds": 76.8,
+      "peak_dbfs": -7.409423938793742,
+      "rms_dbfs": -24.59581170650385,
+      "clipped_samples": 0,
+      "stereo_difference_samples": 3369988,
+      "wrap_delta_full_scale": [
+        0.000732421875,
+        0.001617431640625
+      ]
+    }
+  },
+  "not_verified_by_renderer": [
+    "Artistic approval and physical speaker/headphone audition",
+    "Unity playback and integration: see operational note"
+  ],
+  "Prologue_Preview.wav_sha256": "73530297430cb4ede30dadc9a98df2cf95a8d7c9e49ac123dcd11b9e6b88c6bd",
+  "Prologue_Loop.wav_sha256": "62e93fb37d80002ab8324bac4c4ddd7b1e107653a18cfcff48a28078024c6e70",
+  "Prologue_Intro.wav_sha256": "bba028d43b73e74f0e33005cc34002d3193f00b3654da699bd0ac709c5a539f7"
+}

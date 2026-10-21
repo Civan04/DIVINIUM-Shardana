@@ -4,6 +4,7 @@ using DiviniumShardana.Combat;
 using DiviniumShardana.Audio;
 using DiviniumShardana.Inventory;
 using DiviniumShardana.SaveSystem;
+using DiviniumShardana.Settings;
 using DiviniumShardana.Story;
 using DiviniumShardana.World;
 using NUnit.Framework;
@@ -14,9 +15,149 @@ namespace DiviniumShardana.Editor.Tests
 {
     public sealed class ChapterOneOpeningTests
     {
+        [Test]
+        public void PrologueUsesBlackTransitionsWithoutChangingOtherPresentations()
+        {
+            var prologue = AssetDatabase.LoadAssetAtPath<NarrativeSlideshowDefinition>("Assets/GameData/Story/Chapter01/Slideshows/Prologue.asset");
+            Assert.That(prologue.FadeThroughBlack, Is.True);
+            Assert.That(prologue.WorldOverlay, Is.False);
+            Assert.That(prologue.Slides.Count, Is.EqualTo(12));
+            var pact = AssetDatabase.LoadAssetAtPath<NarrativeSlideshowDefinition>("Assets/GameData/Story/Chapter01/Slideshows/ArenaPact.asset");
+            Assert.That(pact.FadeThroughBlack, Is.False);
+        }
+
+        [Test]
+        public void HidingTheViewRestoresItsAuthoredBackdropAfterBlackTransition()
+        {
+            var backdrop = new GameObject("Authored backdrop", typeof(RectTransform), typeof(UnityEngine.UI.Image));
+            backdrop.transform.SetParent(root.transform);
+            var image = backdrop.GetComponent<UnityEngine.UI.Image>();
+            Color authored = new Color(.2f, .3f, .4f, .8f);
+            image.color = authored;
+            var view = root.AddComponent<NarrativeSlideshowView>();
+            view.root = backdrop;
+            view.SetClosingBlack(true);
+            view.SetClosingBlack(true);
+            Assert.That(image.color, Is.EqualTo(Color.black));
+            view.SetVisibleImmediate(false);
+            Assert.That(image.color, Is.EqualTo(authored));
+            Assert.That(backdrop.activeSelf, Is.False);
+        }
+
         private GameObject root;
         private ExplorationStateSaveComponent world;
         private UIAudioService previousAudio;
+
+        [Test]
+        public void SlideshowPrefabPreservesArtworkAspectRatio()
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Resources/UI/NarrativeSlideshow.prefab");
+            Assert.That(prefab.GetComponent<NarrativeSlideshowView>().backgroundImage.preserveAspect, Is.True);
+        }
+
+        [Test]
+        public void PrologueIllustrationsUseConsistentFullResolutionImportSettings()
+        {
+            for (int i = 1; i <= 12; i++)
+            {
+                string path = "Assets/Art/Story/Chapter01/Prologue/Prologue" + i.ToString("00") + ".png";
+                var image = AssetDatabase.LoadAssetAtPath<Sprite>(path);
+                Assert.That(image, Is.Not.Null, path);
+                Assert.That(image.rect.width / image.rect.height, Is.EqualTo(16f / 9f).Within(.01f), path);
+                var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+                Assert.That(importer.mipmapEnabled, Is.False, path);
+                Assert.That(importer.npotScale, Is.EqualTo(TextureImporterNPOTScale.None), path);
+                Assert.That(importer.wrapMode, Is.EqualTo(TextureWrapMode.Clamp), path);
+                Assert.That(importer.textureCompression, Is.EqualTo(TextureImporterCompression.Uncompressed), path);
+            }
+        }
+
+        [Test]
+        public void AllPrologueSlidesUseTheirOwnIllustrationWithoutChangingNarrativeOrder()
+        {
+            var prologue = AssetDatabase.LoadAssetAtPath<NarrativeSlideshowDefinition>("Assets/GameData/Story/Chapter01/Slideshows/Prologue.asset");
+            Assert.That(prologue.Slides.Count, Is.EqualTo(12));
+            Assert.That(prologue.Slides.Select(slide => slide.Image).Distinct().Count(), Is.EqualTo(12));
+            for (int i = 0; i < prologue.Slides.Count; i++)
+            {
+                Assert.That(AssetDatabase.GetAssetPath(prologue.Slides[i].Image),
+                    Is.EqualTo("Assets/Art/Story/Chapter01/Prologue/Prologue" + (i + 1).ToString("00") + ".png"));
+                Assert.That(prologue.Slides[i].Body.EntryKey, Is.EqualTo("gf01.prologue." + (i + 1) + ".body"));
+            }
+        }
+
+        [TestCase(0)]
+        [TestCase(1)]
+        [TestCase(2)]
+        public void SlideshowFontMinimumUsesViewportPixelsAndHonorsSubtitleSize(int sizeIndex)
+        {
+            var view = CreateSlideshowView();
+            view.canvas.GetComponent<UnityEngine.UI.CanvasScaler>().enabled = false;
+            view.canvas.scaleFactor = .4f;
+            view.SetVisibleImmediate(true);
+            view.ApplySubtitleAccessibility(new GameSettingsData { subtitleSizeIndex = sizeIndex, highContrast = true });
+            float expected = view.minimumBodyPixels * GameSettingsStore.GetSubtitleScale(sizeIndex);
+            Assert.That(view.bodyText.resizeTextMinSize * view.canvas.scaleFactor, Is.GreaterThanOrEqualTo(expected));
+            Assert.That(view.bodyText.resizeTextMaxSize, Is.GreaterThanOrEqualTo(view.bodyText.resizeTextMinSize));
+            Assert.That(view.continueLabel.resizeTextMinSize * view.canvas.scaleFactor, Is.GreaterThanOrEqualTo(view.minimumLabelPixels));
+            Assert.That(view.bodyText.color, Is.EqualTo(Color.white));
+        }
+
+        [Test]
+        public void DisablingResponsiveLayoutRestoresAuthoredAnchorsOffsetsAndFonts()
+        {
+            var view = CreateSlideshowView();
+            var body = view.bodyText.rectTransform;
+            Vector2 minimum = body.anchorMin, maximum = body.anchorMax;
+            Vector2 offsetMinimum = body.offsetMin, offsetMaximum = body.offsetMax;
+            int font = view.bodyText.fontSize;
+            view.compactBelowWidth = 10000f;
+            view.canvas.GetComponent<UnityEngine.UI.CanvasScaler>().enabled = false;
+            view.canvas.scaleFactor = .4f;
+            view.SetVisibleImmediate(true);
+            view.ApplySubtitleAccessibility(new GameSettingsData { subtitleSizeIndex = 1 });
+            Assert.That(body.anchorMax, Is.Not.EqualTo(maximum));
+            view.responsiveLayout = false;
+            view.RefreshResponsiveLayout();
+            Assert.That(body.anchorMin, Is.EqualTo(minimum));
+            Assert.That(body.anchorMax, Is.EqualTo(maximum));
+            Assert.That(body.offsetMin, Is.EqualTo(offsetMinimum));
+            Assert.That(body.offsetMax, Is.EqualTo(offsetMaximum));
+            Assert.That(view.bodyText.fontSize, Is.EqualTo(font));
+        }
+
+        [Test]
+        public void SlideshowCompactLayoutUsesOnlyExistingUniqueRectTransforms()
+        {
+            var view = CreateSlideshowView();
+            Assert.That(view.compactLayout.Length, Is.EqualTo(10));
+            Assert.That(view.compactLayout.All(element => element.target != null && element.target.IsChildOf(view.transform)), Is.True);
+            Assert.That(view.compactLayout.Select(element => element.target).Distinct().Count(), Is.EqualTo(10));
+        }
+
+        [Test]
+        public void WorldOverlayRestoresTheOrdinaryBandThenReturnsToTheCompactLayout()
+        {
+            var view = CreateSlideshowView();
+            Vector2 original = view.bodyText.rectTransform.anchorMax;
+            view.compactBelowWidth = 10000f;
+            view.SetVisibleImmediate(true);
+            Vector2 compact = view.bodyText.rectTransform.anchorMax;
+            Assert.That(compact, Is.Not.EqualTo(original));
+            view.SetWorldOverlay(true, null, true);
+            Assert.That(view.bodyText.rectTransform.anchorMax, Is.EqualTo(original));
+            Assert.That(view.bodyText.enabled, Is.True);
+            view.SetWorldOverlay(false);
+            Assert.That(view.bodyText.rectTransform.anchorMax, Is.EqualTo(compact));
+        }
+
+        private NarrativeSlideshowView CreateSlideshowView()
+        {
+            var instance = (GameObject)PrefabUtility.InstantiatePrefab(
+                AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Resources/UI/NarrativeSlideshow.prefab"));
+            instance.transform.SetParent(root.transform);
+            return instance.GetComponent<NarrativeSlideshowView>();
+        }
 
         [SetUp]
         public void SetUp()

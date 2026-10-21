@@ -288,7 +288,7 @@ namespace DiviniumShardana.Editor
                 Color.white);
             view.backgroundImage =
                 backgroundObject.GetComponent<Image>();
-            view.backgroundImage.preserveAspect = false;
+            view.backgroundImage.preserveAspect = true;
             view.backgroundImage.raycastTarget = false;
 
             CreatePanel(
@@ -375,8 +375,23 @@ namespace DiviniumShardana.Editor
                 out Text continueLabel);
             view.continueLabel = continueLabel;
 
+            view.compactLayout = new[]
+            {
+                Compact(view.backgroundImage, 0f, .6f, 1f, 1f),
+                Compact(view.subtitleBackground, 0f, 0f, 1f, .6f),
+                Compact(slideContent.transform.Find("Gold Rule"), .06f, .595f, .49f, .6f),
+                Compact(slideContent.transform.Find("Cyan Rule"), .51f, .595f, .94f, .6f),
+                Compact(view.chapterText, .06f, .51f, .82f, .575f),
+                Compact(view.progressText, .84f, .51f, .94f, .575f),
+                Compact(view.titleText, .06f, .425f, .94f, .505f),
+                Compact(view.bodyText, .06f, .145f, .94f, .415f),
+                Compact(view.skipButton, .55f, .035f, .72f, .115f),
+                Compact(view.continueButton, .75f, .035f, .94f, .115f)
+            };
+
             root.GetComponent<NarrativeSlideshowController>()
                 .Configure(view, 0.28f, 0.18f);
+            PrologueMusicBuilder.ConfigurePlayer(root);
             overlay.SetActive(false);
 
             GameObject prefab = PrefabUtility.SaveAsPrefabAsset(
@@ -388,6 +403,17 @@ namespace DiviniumShardana.Editor
                 throw new InvalidOperationException(
                     "Could not save narrative slideshow prefab.");
             }
+        }
+
+        private static NarrativeSlideshowView.CompactLayoutElement Compact(
+            Component component, float left, float bottom, float right, float top)
+        {
+            return new NarrativeSlideshowView.CompactLayoutElement
+            {
+                target = component.transform as RectTransform,
+                anchorMin = new Vector2(left, bottom),
+                anchorMax = new Vector2(right, top)
+            };
         }
 
         private static void InstallInGameplay(

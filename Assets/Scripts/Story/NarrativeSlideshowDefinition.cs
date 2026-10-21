@@ -57,12 +57,19 @@ namespace DiviniumShardana.Story
         [SerializeField] private string slideshowId;
         [SerializeField] private bool skippable = true;
         [SerializeField] private bool worldOverlay;
+        [SerializeField] private bool fadeThroughBlack;
+        [Header("Music (optional)")]
+        [SerializeField] private AudioClip musicIntro;
+        [SerializeField] private AudioClip musicLoop;
         [SerializeField] private List<NarrativeSlide> slides =
             new List<NarrativeSlide>();
 
         public string SlideshowId => slideshowId;
         public bool Skippable => skippable;
         public bool WorldOverlay => worldOverlay;
+        public bool FadeThroughBlack => fadeThroughBlack;
+        public AudioClip MusicIntro => musicIntro;
+        public AudioClip MusicLoop => musicLoop;
         public IReadOnlyList<NarrativeSlide> Slides => slides;
 
         public void Configure(
@@ -82,8 +89,21 @@ namespace DiviniumShardana.Story
             worldOverlay = enabled;
         }
 
+        public void ConfigureBlackTransitions(bool enabled) => fadeThroughBlack = enabled;
+
+        public void ConfigureMusic(AudioClip intro, AudioClip loop)
+        {
+            musicIntro = intro;
+            musicLoop = loop;
+        }
+
         public bool IsValid(out string error)
         {
+            if (musicIntro != null && musicLoop == null)
+            {
+                error = "Slideshow music intro requires a loop.";
+                return false;
+            }
             if (string.IsNullOrWhiteSpace(slideshowId))
             {
                 error = "Slideshow ID is empty.";

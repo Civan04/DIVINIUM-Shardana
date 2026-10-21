@@ -24,9 +24,11 @@ namespace DiviniumShardana.Story
         private static NarrativeSlideshowController instance;
 
         [SerializeField] private NarrativeSlideshowView sceneView;
+        [SerializeField] private NarrativeMusicPlayer musicPlayer;
         [SerializeField, Min(0f)] private float fadeDuration = 0.28f;
         [SerializeField, Min(0f)] private float initialInputDelay = 0.18f;
         [SerializeField, Min(0f)] private float defaultAutoAdvanceDelay = 5f;
+        [SerializeField, Min(0f)] private float blackHoldDuration = 0.15f;
 
         private NarrativeSlideshowDefinition activeSlideshow;
         private GameSaveSession saveSession;
@@ -51,8 +53,11 @@ namespace DiviniumShardana.Story
             activeSlideshow;
         public int SlideIndex => slideIndex;
         public NarrativeSlideshowView View => sceneView;
+        public NarrativeMusicPlayer MusicPlayer => musicPlayer;
         public bool IsTransitioning => changingSlide;
         public bool IsAutoAdvanceEnabled => autoAdvanceEnabled;
+
+        public void ConfigureMusicPlayer(NarrativeMusicPlayer player) => musicPlayer = player;
 
         public static void CancelForSceneLoad()
         {
@@ -319,6 +324,16 @@ namespace DiviniumShardana.Story
                 Debug.LogError("World overlay requires a configured logo image.", this);
                 return false;
             }
+            if (slideshow.MusicLoop != null && musicPlayer == null)
+            {
+                Debug.LogError("Slideshow music requires a configured NarrativeMusicPlayer.", this);
+                return false;
+            }
+            if (slideshow.FadeThroughBlack && (slideshow.WorldOverlay || !sceneView.HasBlackBackdrop))
+            {
+                Debug.LogError("Black transitions require a full-screen slideshow backdrop.", this);
+                return false;
+            }
 
             activeSlideshow = slideshow;
             completionCallback = onCompleted;
@@ -339,12 +354,16 @@ namespace DiviniumShardana.Story
             GameplayTimeCoordinator.Pause(this);
             CursorStateCoordinator.RequestVisible(this);
 
+            musicPlayer?.Play(slideshow.MusicIntro, slideshow.MusicLoop,
+                GameSettingsStore.ReduceMotion ? 0f : fadeDuration);
+
             sceneView.SetVisibleImmediate(true);
             sceneView.SetWorldOverlay(slideshow.WorldOverlay);
-            sceneView.rootGroup.alpha = 0f;
-            sceneView.slideGroup.alpha = 1f;
+            sceneView.rootGroup.alpha = slideshow.FadeThroughBlack ? 1f : 0f;
+            sceneView.slideGroup.alpha = slideshow.FadeThroughBlack ? 0f : 1f;
             sceneView.skipButton.gameObject.SetActive(
-                slideshow.Skippable);
+                slideshow.Skippable && !slideshow.FadeThroughBlack);
+            sceneView.continueButton.gameObject.SetActive(!slideshow.FadeThroughBlack);
             RefreshLocalizedContent();
             RenderCurrentSlide();
             Select(sceneView.continueButton.gameObject);
@@ -382,6 +401,18 @@ namespace DiviniumShardana.Story
         private IEnumerator FinishRoutine()
         {
             changingSlide = true;
+            float musicFade = GameSettingsStore.ReduceMotion ? 0f : fadeDuration;
+            if (activeSlideshow.FadeThroughBlack)
+                musicFade = musicFade * 2f + blackHoldDuration;
+            musicPlayer?.Stop(musicFade);
+            if (activeSlideshow.FadeThroughBlack)
+            {
+                sceneView.continueButton.gameObject.SetActive(false);
+                sceneView.skipButton.gameObject.SetActive(false);
+                sceneView.SetClosingBlack(true);
+                yield return FadeCanvasRoutine(sceneView.slideGroup, sceneView.slideGroup.alpha, 0f);
+                if (blackHoldDuration > 0f) yield return new WaitForSecondsRealtime(blackHoldDuration);
+            }
             yield return FadeCanvasRoutine(
                 sceneView.rootGroup,
                 sceneView.rootGroup.alpha,
@@ -392,13 +423,19 @@ namespace DiviniumShardana.Story
 
         private IEnumerator FadeInRoutine()
         {
-            yield return FadeCanvasRoutine(
-                sceneView.rootGroup,
-                0f,
-                1f);
+            if (activeSlideshow.FadeThroughBlack)
+            {
+                sceneView.SetClosingBlack(true);
+                yield return FadeCanvasRoutine(sceneView.slideGroup, 0f, 1f);
+                sceneView.SetClosingBlack(false);
+                sceneView.continueButton.gameObject.SetActive(true);
+                sceneView.skipButton.gameObject.SetActive(activeSlideshow.Skippable);
+            }
+            else yield return FadeCanvasRoutine(sceneView.rootGroup, 0f, 1f);
             changingSlide = false;
             transitionRoutine = null;
             RefreshButtonInteractivity();
+            if (activeSlideshow.FadeThroughBlack) Select(sceneView.continueButton.gameObject);
         }
 
         private IEnumerator ChangeSlideRoutine(int nextIndex)
@@ -452,6 +489,7 @@ namespace DiviniumShardana.Story
 
         private void Close(bool invokeCompletion)
         {
+            musicPlayer?.StopImmediate();
             if (transitionRoutine != null)
             {
                 StopCoroutine(transitionRoutine);

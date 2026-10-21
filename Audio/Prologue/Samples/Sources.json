@@ -1,0 +1,78 @@
+{
+  "license": "CC0-1.0",
+  "recordings_not_original_compositions": true,
+  "regional_provenance": "Generic harp and marimba; this timbral trial makes no claim of Sardinian traditional instrumentation",
+  "transforms": "Leading silence trim; mono PCM16 22050Hz; bounded length, edge fades; shared gain within each instrument group",
+  "samples": [
+    {
+      "file": "piano_c3.wav",
+      "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Grand%20Piano%2C%20Kawai/Sustains/GPiano_sus_C2_v2_rr1_Player.wav",
+      "repository": "VCSL",
+      "source_sha256": "00838dbdbcb0dffd02529c38fa84bc514931634b485fc2ad6ecc62fe98d27a62",
+      "author": "Versilian Studios / Sam Gossner",
+      "license": "CC0-1.0",
+      "root_note": "C3",
+      "group": "piano",
+      "maximum_duration_seconds": 5.8,
+      "prepared_sha256": "1cbe945a42af499060936a2bab504f2fefe6515db5f133faddc19ddfaf2dbd89",
+      "duration_seconds": 5.8,
+      "group_gain": 20.616820469798657
+    },
+    {
+      "file": "piano_c4.wav",
+      "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Grand%20Piano%2C%20Kawai/Sustains/GPiano_sus_C3_v2_rr1_Player.wav",
+      "repository": "VCSL",
+      "source_sha256": "fce33012fe900309abafd1a4d6d254d142b0cbf33834c7a72c2fd1ada4e746e1",
+      "author": "Versilian Studios / Sam Gossner",
+      "license": "CC0-1.0",
+      "root_note": "C4",
+      "group": "piano",
+      "maximum_duration_seconds": 5.8,
+      "prepared_sha256": "01b1feeb5a2229708d0470ba6989fffe7e9575826d2c072a12b3d03fa1942884",
+      "duration_seconds": 5.8,
+      "group_gain": 20.616820469798657
+    },
+    {
+      "file": "piano_c5.wav",
+      "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Grand%20Piano%2C%20Kawai/Sustains/GPiano_sus_C4_v2_rr1_Player.wav",
+      "repository": "VCSL",
+      "source_sha256": "69845de40a38ed6501746520f9f385ae56200a4372faed48178e64a32a75e58c",
+      "author": "Versilian Studios / Sam Gossner",
+      "license": "CC0-1.0",
+      "root_note": "C5",
+      "group": "piano",
+      "maximum_duration_seconds": 5.8,
+      "prepared_sha256": "c12733f29203893712bebbf021f5cd3d8b5f372c112a1d540d177052fd8bd16f",
+      "duration_seconds": 5.8,
+      "group_gain": 20.616820469798657
+    },
+    {
+      "file": "harp_c4.wav",
+      "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Composite%20Chordophones/Folk%20Harp/EWHarp_Normal_C3_v2_RR1.wav",
+      "repository": "VCSL",
+      "source_sha256": "bfc5a2cae93793ac46bfe50c1b71d1e64e29eba34e71164c47c29e67488abd96",
+      "author": "Versilian Studios / Sam Gossner",
+      "license": "CC0-1.0",
+      "root_note": "C4",
+      "group": "harp",
+      "maximum_duration_seconds": 4.0,
+      "prepared_sha256": "aad0a4d5c9b19647f6484a2d82a7154091d17fa9a7371113a26800a87f86f647",
+      "duration_seconds": 4.0,
+      "group_gain": 21.70958480565371
+    },
+    {
+      "file": "marimba_b3.wav",
+      "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Marimba/Marimba_hit_Outrigger_B2_med_01.wav",
+      "repository": "VCSL",
+      "source_sha256": "4d0ffc47858d0c4545191eef3240d470c40df1c090841c0fb2ae2f47900794ee",
+      "author": "Versilian Studios / Sam Gossner",
+      "license": "CC0-1.0",
+      "root_note": "B3",
+      "group": "marimba",
+      "maximum_duration_seconds": 2.8,
+      "prepared_sha256": "1ecbd3281a5bd0e8ac76ec3f59ff2c7340fb04f6bdc2969a70952ffdd7792974",
+      "duration_seconds": 2.8,
+      "group_gain": 63.01346153846154
+    }
+  ]
+}

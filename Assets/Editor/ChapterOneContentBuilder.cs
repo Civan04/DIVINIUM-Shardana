@@ -745,7 +745,8 @@ namespace DiviniumShardana.Editor
             {
                 var slide = new NarrativeSlide();
                 slide.Configure(
-                    background,
+                    AssetDatabase.LoadAssetAtPath<Sprite>(
+                        "Assets/Art/Story/Chapter01/Prologue/Prologue" + (i + 1).ToString("00") + ".png") ?? background,
                     StoryText(
                         "gf01.prologue." + (i + 1) + ".title",
                         titles[i],
@@ -761,6 +762,10 @@ namespace DiviniumShardana.Editor
                 LoadOrCreateAsset<NarrativeSlideshowDefinition>(
                     SlideshowFolder + "/Prologue.asset");
             slideshow.Configure("gf01_prologue_fable", true, slides);
+            slideshow.ConfigureBlackTransitions(true);
+            slideshow.ConfigureMusic(
+                AssetDatabase.LoadAssetAtPath<AudioClip>(PrologueMusicBuilder.IntroPath),
+                AssetDatabase.LoadAssetAtPath<AudioClip>(PrologueMusicBuilder.LoopPath));
             EditorUtility.SetDirty(slideshow);
             return slideshow;
         }

@@ -10,6 +10,7 @@ using DiviniumShardana.UI;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using Object = UnityEngine.Object;
@@ -56,6 +57,11 @@ namespace DiviniumShardana.Editor
         public static void RunFromCommandLine()
         {
             Run(false);
+        }
+
+        public static void RunPrologueFromCommandLine()
+        {
+            Run(false, checkPrologue: true);
         }
 
         public static void RunRestoreFromCommandLine()
@@ -186,7 +192,7 @@ namespace DiviniumShardana.Editor
             bool checkCellsOpening = false, bool checkOrdeal = false, bool checkJonah = false, bool checkFirstBattito = false,
             bool checkOutletGallery = false, bool checkReturnCheckpoint = false, bool checkThreeCurrents = false, bool checkOutletGuard = false,
             bool checkDam = false, bool checkMaintenanceElite = false, bool checkVeinsExit = false, bool checkVeinsExitOnly = false,
-            bool checkPanorama = false, bool checkPanoramaOnly = false, bool checkCrossroads = false, bool checkCrossroadsOnly = false, bool checkShelter = false, bool checkShelterOnly = false, bool checkMorningOnly = false, bool checkCellsMinimum = false, bool checkIntegral = false, bool checkCompletedChapter = false)
+            bool checkPanorama = false, bool checkPanoramaOnly = false, bool checkCrossroads = false, bool checkCrossroadsOnly = false, bool checkShelter = false, bool checkShelterOnly = false, bool checkMorningOnly = false, bool checkCellsMinimum = false, bool checkIntegral = false, bool checkCompletedChapter = false, bool checkPrologue = false)
         {
             if (!Application.isBatchMode ||
                 Application.companyName != "Divinium Save Verification" ||
@@ -194,8 +200,10 @@ namespace DiviniumShardana.Editor
                 throw new InvalidOperationException("Run this smoke test in an isolated batch project.");
             SessionState.SetBool(Prefix + "running", true);
             SessionState.SetBool(Prefix + "checkIntegral", checkIntegral);
+            SessionState.SetBool(Prefix + "checkPrologue", checkPrologue);
+            SessionState.SetBool(Prefix + "sawPrologueEndBlack", false);
             SessionState.SetBool(Prefix + "checkCompletedChapter", checkCompletedChapter);
-            if (checkIntegral)
+            if (checkIntegral || checkPrologue)
             {
                 SessionState.SetBool(Prefix + "hadLanguage", PlayerPrefs.HasKey("divinium.language"));
                 SessionState.SetString(Prefix + "previousLanguage", PlayerPrefs.GetString("divinium.language", "en"));
@@ -330,6 +338,7 @@ namespace DiviniumShardana.Editor
                 {
                     case 0:
                         if (!FindMenu()) return;
+                        CheckMenuMusic();
                         controller.NewGameRequested.AddListener(() => newGameEvents++);
                         ShowMenu();
                         Next();
@@ -383,22 +392,69 @@ namespace DiviniumShardana.Editor
                         if (SceneManager.GetActiveScene().name != CellsScene || LoadingScreen.IsLoading) return;
                         GameSaveSession initial = Object.FindFirstObjectByType<GameSaveSession>();
                         if (initial == null || initial.CurrentSave == null || !NarrativeSlideshowController.IsPlaying) return;
+                        var playingSlideshow = Object.FindFirstObjectByType<NarrativeSlideshowController>();
+                        var storyMusic = playingSlideshow.MusicPlayer;
+                        Require(storyMusic != null && storyMusic.IntroSource.clip == playingSlideshow.ActiveSlideshow.MusicIntro &&
+                            storyMusic.LoopStartsAt > 0 && (AudioListener.pause || storyMusic.IntroSource.isPlaying),
+                            "New Game did not schedule the prologue music (listener paused=" + AudioListener.pause + ").");
+                        var oldMenuClip = AssetDatabase.LoadAssetAtPath<AudioClip>(MainMenuMusicBuilder.ClipPath);
+                        Require(!Object.FindObjectsByType<AudioSource>(FindObjectsSortMode.None)
+                            .Any(source => source.clip == oldMenuClip && source.isPlaying), "Menu music leaked into the prologue.");
                         Next();
                         break;
                     case 8:
                         if (NarrativeSlideshowController.IsPlaying)
                         {
                             NarrativeSlideshowController slideshow = Object.FindFirstObjectByType<NarrativeSlideshowController>();
+                            if (SessionState.GetBool(Prefix + "checkPrologue", false) && slideshow.IsTransitioning &&
+                                slideshow.SlideIndex == 11 && slideshow.View.rootGroup.alpha >= .99f &&
+                                slideshow.View.slideGroup.alpha <= .001f && slideshow.View.root.GetComponent<Image>().color == Color.black)
+                            {
+                                Require(!slideshow.View.continueButton.gameObject.activeInHierarchy &&
+                                    !slideshow.View.skipButton.gameObject.activeInHierarchy, "Commands remained visible over black.");
+                                if (!SessionState.GetBool(Prefix + "sawPrologueEndBlack", false))
+                                    CapturePrologueFrame(slideshow, true);
+                                SessionState.SetBool(Prefix + "sawPrologueEndBlack", true);
+                            }
                             if (!slideshow.IsTransitioning)
                             {
                                 if (SessionState.GetBool(Prefix + "checkIntegral", false))
                                 { prologueSlides.Add(slideshow.SlideIndex); slideshow.Advance(); }
+                                else if (SessionState.GetBool(Prefix + "checkPrologue", false))
+                                {
+                                    if (prologueSlides.Add(slideshow.SlideIndex))
+                                    {
+                                        Require(EventSystem.current.currentSelectedGameObject == slideshow.View.continueButton.gameObject,
+                                            "The prologue did not restore keyboard/controller focus after fading in.");
+                                        CapturePrologueFrame(slideshow);
+                                        readyAt = EditorApplication.timeSinceStartup + .2;
+                                    }
+                                    else if (slideshow.View.continueButton.IsInteractable())
+                                    {
+                                        if (slideshow.SlideIndex % 2 == 0) Click(slideshow.View.continueButton);
+                                        else
+                                        {
+                                            EventSystem.current.SetSelectedGameObject(slideshow.View.continueButton.gameObject);
+                                            ExecuteEvents.Execute(slideshow.View.continueButton.gameObject,
+                                                new BaseEventData(EventSystem.current), ExecuteEvents.submitHandler);
+                                        }
+                                    }
+                                }
                                 else slideshow.Skip();
                             }
                             return;
                         }
                         if (SessionState.GetBool(Prefix + "checkIntegral", false))
                             Require(prologueSlides.Count == 12, "Integral route skipped prologue slides.");
+                        if (SessionState.GetBool(Prefix + "checkPrologue", false))
+                        {
+                            Require(prologueSlides.Count == 12, "Prologue reader skipped a slide.");
+                            Require(SessionState.GetBool(Prefix + "sawPrologueEndBlack", false), "Prologue did not close through opaque black.");
+                            Debug.Log("PROLOGUE READER PASSED: 12 Italian slides, alternating UI click/Submit, text bounds, opaque black before reveal, followed by Cells save/load without replay.");
+                        }
+                        var closedMusic = Object.FindFirstObjectByType<NarrativeSlideshowController>()?.MusicPlayer;
+                        Require(closedMusic == null || (closedMusic.IntroSource.clip == null && closedMusic.LoopSource.clip == null),
+                            "Prologue music remained scheduled after revealing Cells.");
                         GameSaveSession session = Object.FindFirstObjectByType<GameSaveSession>();
                         if (session == null || session.IsSavingSuspended) return;
                         if (SessionState.GetBool(Prefix + "checkCellsOpening", false))
@@ -743,6 +799,119 @@ namespace DiviniumShardana.Editor
             button.onClick.Invoke();
         }
 
+        private static void CapturePrologueFrame(NarrativeSlideshowController slideshow, bool black = false)
+        {
+            foreach (var size in new[] { new Vector2Int(1920, 1080), new Vector2Int(1280, 720), new Vector2Int(640, 480), new Vector2Int(1720, 720) })
+                for (int subtitleSize = 0; subtitleSize <= (black ? 0 : 2); subtitleSize++)
+                    CapturePrologueViewport(slideshow, size.x, size.y, black, subtitleSize);
+        }
+
+        private static void CapturePrologueViewport(NarrativeSlideshowController slideshow, int width, int height, bool black, int subtitleSize)
+        {
+            Camera camera = Camera.main;
+            Require(camera != null, "Prologue has no capture camera.");
+            Canvas canvas = slideshow.View.canvas;
+            CanvasScaler scaler = canvas.GetComponent<CanvasScaler>();
+            RenderMode previousMode = canvas.renderMode;
+            Camera previousCamera = canvas.worldCamera;
+            float previousDistance = canvas.planeDistance;
+            float previousScale = canvas.scaleFactor;
+            bool previousScalerEnabled = scaler.enabled;
+            float previousAspect = camera.aspect;
+            RenderTexture previousTarget = camera.targetTexture;
+            RenderTexture previousActive = RenderTexture.active;
+            GameSettingsData previousSettings = GameSettingsStore.Load();
+            var target = new RenderTexture(width, height, 24, RenderTextureFormat.ARGB32);
+            var texture = new Texture2D(width, height, TextureFormat.RGB24, false);
+            try
+            {
+                target.Create();
+                camera.targetTexture = target;
+                camera.aspect = (float)width / height;
+                canvas.renderMode = RenderMode.ScreenSpaceCamera;
+                canvas.worldCamera = camera;
+                canvas.planeDistance = camera.nearClipPlane + .1f;
+                // Batch GameView remains 640x480; emulate this canvas's authored screen-size scaling for each render target.
+                Require(scaler.uiScaleMode == CanvasScaler.ScaleMode.ScaleWithScreenSize &&
+                    scaler.screenMatchMode == CanvasScaler.ScreenMatchMode.MatchWidthOrHeight, "Unsupported prologue capture scaling.");
+                scaler.enabled = false;
+                canvas.scaleFactor = Mathf.Pow(2f, Mathf.Lerp(
+                    Mathf.Log((float)width / scaler.referenceResolution.x, 2f),
+                    Mathf.Log((float)height / scaler.referenceResolution.y, 2f), scaler.matchWidthOrHeight));
+                var settings = previousSettings.Clone();
+                settings.subtitleSizeIndex = subtitleSize;
+                settings.highContrast = subtitleSize == 2;
+                settings.subtitleBackgroundIndex = subtitleSize == 2 ? 2 : 1;
+                slideshow.View.ApplySubtitleAccessibility(settings);
+                slideshow.View.RefreshResponsiveLayout();
+                Canvas.ForceUpdateCanvases();
+                camera.Render();
+                Canvas.ForceUpdateCanvases();
+                Require(Mathf.Abs(canvas.pixelRect.width - width) < 1f && Mathf.Abs(canvas.pixelRect.height - height) < 1f,
+                    "Prologue canvas did not adopt the requested capture viewport.");
+                if (!black)
+                {
+                    foreach (Text text in new[] { slideshow.View.bodyText, slideshow.View.titleText,
+                        slideshow.View.chapterText, slideshow.View.progressText, slideshow.View.continueLabel, slideshow.View.skipLabel })
+                    {
+                        if (!text.isActiveAndEnabled || string.IsNullOrEmpty(text.text)) continue;
+                        var rect = text.rectTransform.rect;
+                        float overhang = Mathf.Max(2f, text.fontSize * .5f);
+                        Require(text.cachedTextGenerator.characterCountVisible >= text.text.TrimEnd().Length,
+                            "Prologue text was truncated at " + width + "x" + height + ": " + text.name);
+                        foreach (var vertex in text.cachedTextGenerator.verts)
+                        {
+                            Vector3 local = vertex.position / text.pixelsPerUnit;
+                            Require(local.x >= rect.xMin - overhang && local.x <= rect.xMax + overhang &&
+                                local.y >= rect.yMin - overhang && local.y <= rect.yMax + overhang,
+                                "Prologue text exceeds its bounds at " + width + "x" + height + ": " + text.name);
+                        }
+                        float minimum = text == slideshow.View.bodyText
+                            ? slideshow.View.minimumBodyPixels * GameSettingsStore.GetSubtitleScale(subtitleSize)
+                            : slideshow.View.minimumLabelPixels;
+                        float pixels = text.resizeTextForBestFit ? text.cachedTextGenerator.fontSizeUsedForBestFit
+                            : text.fontSize * canvas.scaleFactor;
+                        Require(pixels >= Mathf.Floor(minimum), "Prologue font is too small at " + width + "x" + height +
+                            ": " + text.name + " (" + pixels + " pixels).");
+                    }
+                    UiTextReadabilityAssertions.AssertSiblingTextDoesNotOverlap(slideshow.View, "Prologue " + width + "x" + height);
+                    if (width < slideshow.View.compactBelowWidth || height < slideshow.View.compactBelowHeight)
+                        Require(slideshow.View.backgroundImage.rectTransform.anchorMin.y >= slideshow.View.subtitleBackground.rectTransform.anchorMax.y,
+                            "Compact subtitles still cover the prologue illustration.");
+                }
+                camera.Render();
+                RenderTexture.active = target;
+                texture.ReadPixels(new Rect(0, 0, width, height), 0, 0);
+                texture.Apply();
+                if (black)
+                    Require(texture.GetPixels32().All(pixel => pixel.r <= 2 && pixel.g <= 2 && pixel.b <= 2),
+                        "The prologue black frame still contains visible UI or world pixels.");
+                else
+                    Require(texture.GetPixels32().Select(pixel => ((int)pixel.r << 16) | ((int)pixel.g << 8) | pixel.b)
+                        .Distinct().Take(40).Count() == 40, "Prologue image capture is blank.");
+                string directory = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "PrologueReadable_" + width + "x" + height + "_Size" + subtitleSize));
+                Directory.CreateDirectory(directory);
+                File.WriteAllBytes(Path.Combine(directory, black ? "EndBlack.png" : (slideshow.SlideIndex + 1).ToString("00") + ".png"), texture.EncodeToPNG());
+            }
+            finally
+            {
+                canvas.renderMode = previousMode;
+                canvas.worldCamera = previousCamera;
+                canvas.planeDistance = previousDistance;
+                canvas.scaleFactor = previousScale;
+                scaler.enabled = previousScalerEnabled;
+                camera.targetTexture = previousTarget;
+                camera.aspect = previousAspect;
+                slideshow.View.ApplySubtitleAccessibility(previousSettings);
+                slideshow.View.RefreshResponsiveLayout();
+                RenderTexture.active = previousActive;
+                target.Release();
+                Object.DestroyImmediate(target);
+                Object.DestroyImmediate(texture);
+                Canvas.ForceUpdateCanvases();
+            }
+        }
+
         private static void Next()
         {
             Debug.Log("New-game/save smoke completed stage " + stage);
@@ -762,7 +931,7 @@ namespace DiviniumShardana.Editor
 
         private static void Finish()
         {
-            if (SessionState.GetBool(Prefix + "checkIntegral", false))
+            if (SessionState.GetBool(Prefix + "checkIntegral", false) || SessionState.GetBool(Prefix + "checkPrologue", false))
             {
                 GameSettingsStore.Save(JsonUtility.FromJson<GameSettingsData>(SessionState.GetString(Prefix + "integralSettings", "")));
                 if (SessionState.GetBool(Prefix + "hadLanguage", false))
@@ -785,6 +954,15 @@ namespace DiviniumShardana.Editor
             if (string.IsNullOrEmpty(error)) Debug.Log("New-game/save Play Mode smoke test passed.");
             else Debug.LogError("New-game/save Play Mode smoke test failed: " + error);
             EditorApplication.Exit(string.IsNullOrEmpty(error) ? 0 : 1);
+        }
+
+        private static void CheckMenuMusic()
+        {
+            var clip = AssetDatabase.LoadAssetAtPath<AudioClip>(MainMenuMusicBuilder.ClipPath);
+            var source = controller.GetComponents<AudioSource>().SingleOrDefault(candidate => candidate.clip == clip);
+            Require(source != null && source.isPlaying && source.loop, "Approved menu theme is not playing in a loop.");
+            Require(source.outputAudioMixerGroup != null && source.outputAudioMixerGroup.name == "Music",
+                "Menu music bypasses the Music mixer.");
         }
 
         private static void Require(bool condition, string message)

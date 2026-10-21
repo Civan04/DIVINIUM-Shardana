@@ -6338,8 +6338,8 @@ MonoBehaviour:
   uiVolumeParameter: UIVolume
   uiAudioProfile: {fileID: 11400000, guid: 66da86a381e5c6a8f884bcd9174b8a62, type: 2}
   menuMusicSource: {fileID: 0}
-  menuMusicClip: {fileID: 8300000, guid: 93e9bdece2c272ba5a600c106576f4eb, type: 3}
-  menuMusicMixerGroup: {fileID: 0}
+  menuMusicClip: {fileID: 8300000, guid: c0908e58020c68e59b8f582d9ff3955d, type: 3}
+  menuMusicMixerGroup: {fileID: 6604645316749204965, guid: c416b18ad4be54f7abec30a030cdcab1, type: 2}
   menuMusicMixerGroupName: Music
   playMenuMusicOnAwake: 1
   stopMenuMusicWhenLeavingMenu: 1
