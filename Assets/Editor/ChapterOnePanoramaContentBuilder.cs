@@ -79,7 +79,7 @@ namespace DiviniumShardana.Editor
             var companion = new GameObject("Jonah - sprite provvisorio della scena"); companion.transform.SetParent(root.transform, false);
             companion.transform.localPosition = new Vector3(1.5f, 1.1f, 38.8f);
             var renderer = companion.AddComponent<SpriteRenderer>();
-            renderer.sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/Prototype/PlayerPrototype.png");
+            renderer.sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/Characters/Kaelo/kaelo_idle_fronte.png");
             renderer.color = new Color(0.75f, 0.62f, 0.48f, 1f);
             companion.AddComponent<PlayerSpritePresenter>().Configure(null, renderer, companion.transform);
             companion.SetActive(false);

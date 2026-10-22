@@ -1,5 +1,6 @@
 using System.Collections;
 using DiviniumShardana.Gameplay;
+using DiviniumShardana.SaveSystem;
 using DiviniumShardana.Settings;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -13,6 +14,8 @@ namespace DiviniumShardana.UI
         Standard,
         NewGame
     }
+
+    public enum LoadingScreenPhase { Hidden, FadingOut, Loading, WaitingForWorld, FadingIn }
 
     public sealed class LoadingScreen : MonoBehaviour
     {
@@ -43,6 +46,8 @@ namespace DiviniumShardana.UI
         [SerializeField] private float minimumDisplayTime = 1.2f;
         [SerializeField] private float progressFillSpeed = 0.75f;
         [SerializeField] private float tipInterval = 5f;
+        [SerializeField, Min(0f)] private float sceneFadeDuration = 0.3f;
+        [SerializeField, Min(1f)] private float worldReadyTimeout = 20f;
         [SerializeField, Min(0f)] private float spiralDegreesPerSecond = 52f;
         [SerializeField, Min(0f)] private float newGamePreludeDuration = 0.85f;
         [SerializeField, Min(1f)] private float newGameCenterScale = 1.9f;
@@ -59,9 +64,15 @@ namespace DiviniumShardana.UI
         private Color spiralRestingColor = Color.white;
         private bool reduceMotion;
         private LoadingTransitionStyle activeTransitionStyle;
+        private GameSaveSession departingSession;
+        public LoadingScreenPhase Phase { get; private set; }
+        public static LoadingScreen Instance => instance;
+        public static string LastLoadError { get; private set; }
         private bool IsItalian => PlayerPrefs.GetString(LanguagePreferenceKey, string.Empty) == ItalianCode;
 
-        public static bool IsLoading => instance != null && instance.loadingRoutine != null;
+        public static bool IsLoading => instance != null && instance.Phase != LoadingScreenPhase.Hidden;
+        // Startup presentations may prepare behind the final black frame, but cannot accept input yet.
+        public static bool BlocksScenePresentation => IsLoading && instance.Phase != LoadingScreenPhase.FadingIn;
         public LoadingTransitionStyle ActiveTransitionStyle =>
             activeTransitionStyle;
 
@@ -79,6 +90,12 @@ namespace DiviniumShardana.UI
                 Debug.LogWarning("Loading screen received an empty scene name.");
                 return;
             }
+            if (!Application.CanStreamedLevelBeLoaded(sceneName))
+            {
+                LastLoadError = "Scene is not available in the build: " + sceneName;
+                Debug.LogWarning(LastLoadError);
+                return;
+            }
 
             LoadingScreen loadingScreen = EnsureInstance();
             if (loadingScreen != null)
@@ -91,6 +108,7 @@ namespace DiviniumShardana.UI
         private static void ResetState()
         {
             instance = null;
+            LastLoadError = null;
         }
 
         private static LoadingScreen EnsureInstance()
@@ -147,6 +165,7 @@ namespace DiviniumShardana.UI
 
         private void OnDestroy()
         {
+            ReleaseTransition();
             CursorStateCoordinator.Release(this);
             if (instance == this)
             {
@@ -158,11 +177,13 @@ namespace DiviniumShardana.UI
             string sceneName,
             LoadingTransitionStyle transitionStyle)
         {
-            if (loadingRoutine != null)
+            if (IsLoading || !enabled || sceneView == null || !sceneView.HasCoreReferences)
             {
                 return;
             }
 
+            LastLoadError = null;
+            Phase = LoadingScreenPhase.FadingOut;
             loadingRoutine = StartCoroutine(
                 LoadSceneRoutine(sceneName, transitionStyle));
         }
@@ -171,20 +192,33 @@ namespace DiviniumShardana.UI
             string sceneName,
             LoadingTransitionStyle transitionStyle)
         {
+            departingSession = FindFirstObjectByType<GameSaveSession>();
+            departingSession?.SuspendSaving(this);
+            GameplayTimeCoordinator.Pause(this);
+            Show(transitionStyle);
+            sceneView.CanvasGroup.alpha = 0f;
+            SetLoadingContentVisible(false);
+            yield return FadeTo(1f);
+            // Never unload the source until an opaque frame has been presented.
+            yield return null;
             DiviniumShardana.Story.NarrativeSlideshowController.CancelForSceneLoad();
             GameplayTimeCoordinator.ResetForSceneLoad(1f);
-            Show(transitionStyle);
+            GameplayTimeCoordinator.Pause(this);
+            Phase = LoadingScreenPhase.Loading;
+            PrepareSpiralPresentation(transitionStyle);
 
             if (transitionStyle == LoadingTransitionStyle.NewGame)
             {
                 yield return PlayNewGamePrelude();
             }
 
-            AsyncOperation operation = SceneManager.LoadSceneAsync(sceneName);
+            AsyncOperation operation = TryStartLoad(sceneName);
             if (operation == null)
             {
-                Debug.LogWarning("Could not start async scene load for '" + sceneName + "'.");
+                yield return FadeTo(0f);
+                ReleaseTransition();
                 HideImmediate();
+                Phase = LoadingScreenPhase.Hidden;
                 loadingRoutine = null;
                 yield break;
             }
@@ -218,9 +252,85 @@ namespace DiviniumShardana.UI
             }
 
             UpdateProgress(1f);
+            Phase = LoadingScreenPhase.WaitingForWorld;
+            float waitStartedAt = Time.unscaledTime;
             yield return null;
+            while (!GameSaveSession.IsGameplayReady && !HasRestoreFailure() &&
+                Time.unscaledTime - waitStartedAt < worldReadyTimeout)
+                yield return null;
+
+            if (!GameSaveSession.IsGameplayReady)
+            {
+                LastLoadError = "The loaded world could not be restored: " + sceneName;
+                Debug.LogError(LastLoadError);
+                // Do not expose a partially restored world or leave a permanent black screen.
+                GameSaveSession.QueueRestoreForNextScene(null);
+                DiviniumShardana.Story.StorySceneTransitionService.ConsumePendingArrival();
+                Phase = LoadingScreenPhase.Loading;
+                AsyncOperation recovery = Application.CanStreamedLevelBeLoaded("MainMenu") ? TryStartLoad("MainMenu") : null;
+                if (recovery != null)
+                    while (!recovery.isDone) yield return null;
+                yield return null;
+            }
+
+            SetLoadingContentVisible(false);
+            Phase = LoadingScreenPhase.FadingIn;
+            // Let arrival/camera LateUpdate and authored startup presentations settle under black.
+            float presentationStartedAt = Time.unscaledTime;
+            foreach (var starter in FindObjectsByType<DiviniumShardana.Story.StorySequenceAutoStarter>(FindObjectsSortMode.None))
+                while (starter != null && starter.IsStartupPending && Time.unscaledTime - presentationStartedAt < worldReadyTimeout)
+                    yield return null;
+            yield return null;
+            yield return null;
+            yield return FadeTo(0f);
+            ReleaseTransition();
             HideImmediate();
+            Phase = LoadingScreenPhase.Hidden;
             loadingRoutine = null;
+        }
+
+        private AsyncOperation TryStartLoad(string sceneName)
+        {
+            try { return SceneManager.LoadSceneAsync(sceneName); }
+            catch (System.Exception error)
+            {
+                LastLoadError = "Could not load '" + sceneName + "': " + error.Message;
+                Debug.LogError(LastLoadError);
+                return null;
+            }
+        }
+
+        private static bool HasRestoreFailure()
+        {
+            foreach (var session in FindObjectsByType<GameSaveSession>(FindObjectsSortMode.None))
+                if (session.InitializationState == GameSaveInitializationState.Failed) return true;
+            return false;
+        }
+
+        private void ReleaseTransition()
+        {
+            departingSession?.ResumeSaving(this);
+            departingSession = null;
+            GameplayTimeCoordinator.Resume(this);
+        }
+
+        private void SetLoadingContentVisible(bool visible)
+        {
+            sceneView.ContentGroup.alpha = visible ? 1f : 0f;
+            sceneView.SpiralGroup.alpha = visible ? 1f : 0f;
+        }
+
+        private IEnumerator FadeTo(float alpha)
+        {
+            float from = sceneView.CanvasGroup.alpha;
+            float duration = reduceMotion ? 0f : sceneFadeDuration;
+            for (float elapsed = 0f; elapsed < duration;)
+            {
+                elapsed += Time.unscaledDeltaTime;
+                sceneView.CanvasGroup.alpha = Mathf.Lerp(from, alpha, Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / duration)));
+                yield return null;
+            }
+            sceneView.CanvasGroup.alpha = alpha;
         }
 
         private void Show(LoadingTransitionStyle transitionStyle)

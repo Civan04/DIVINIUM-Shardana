@@ -291,12 +291,12 @@ namespace DiviniumShardana.Editor
             view.backgroundImage.preserveAspect = true;
             view.backgroundImage.raycastTarget = false;
 
-            CreatePanel(
+            view.illustrationVeil = CreatePanel(
                 slideContent.transform,
                 "Image Veil",
                 Vector2.zero,
                 Vector2.one,
-                new Color(0.002f, 0.005f, 0.008f, 0.48f));
+                new Color(0.002f, 0.005f, 0.008f, 0.48f)).GetComponent<Image>();
             GameObject textBand = CreatePanel(
                 slideContent.transform,
                 "Text Band",
@@ -317,26 +317,16 @@ namespace DiviniumShardana.Editor
                 new Vector2(0.92f, 0.38f),
                 Cyan);
 
-            view.chapterText = CreateText(
+            view.speakerNameText = CreateText(
                 slideContent.transform,
-                "Chapter",
-                "Chapter I - Echoes in Stone",
-                bodyFont,
-                18,
-                Gold,
-                TextAnchor.MiddleLeft,
-                new Vector2(0.1f, 0.305f),
-                new Vector2(0.72f, 0.36f));
-            view.titleText = CreateText(
-                slideContent.transform,
-                "Title",
-                "A Name Beneath the Stone",
+                "Speaker Name",
+                "",
                 headingFont,
-                42,
+                32,
                 PrimaryText,
                 TextAnchor.MiddleLeft,
-                new Vector2(0.1f, 0.225f),
-                new Vector2(0.74f, 0.31f));
+                new Vector2(0.08f, 0.305f),
+                new Vector2(0.92f, 0.355f));
             view.bodyText = CreateText(
                 slideContent.transform,
                 "Body",
@@ -345,18 +335,8 @@ namespace DiviniumShardana.Editor
                 22,
                 SecondaryText,
                 TextAnchor.UpperLeft,
-                new Vector2(0.1f, 0.075f),
-                new Vector2(0.7f, 0.225f));
-            view.progressText = CreateText(
-                slideContent.transform,
-                "Progress",
-                "1 / 2",
-                bodyFont,
-                17,
-                SecondaryText,
-                TextAnchor.MiddleRight,
-                new Vector2(0.76f, 0.31f),
-                new Vector2(0.9f, 0.36f));
+                new Vector2(0.08f, 0.16f),
+                new Vector2(0.92f, 0.30f));
 
             view.skipButton = CreateButton(
                 overlay.transform,
@@ -381,10 +361,8 @@ namespace DiviniumShardana.Editor
                 Compact(view.subtitleBackground, 0f, 0f, 1f, .6f),
                 Compact(slideContent.transform.Find("Gold Rule"), .06f, .595f, .49f, .6f),
                 Compact(slideContent.transform.Find("Cyan Rule"), .51f, .595f, .94f, .6f),
-                Compact(view.chapterText, .06f, .51f, .82f, .575f),
-                Compact(view.progressText, .84f, .51f, .94f, .575f),
-                Compact(view.titleText, .06f, .425f, .94f, .505f),
-                Compact(view.bodyText, .06f, .145f, .94f, .415f),
+                Compact(view.speakerNameText, .06f, .485f, .94f, .55f),
+                Compact(view.bodyText, .06f, .145f, .94f, .475f),
                 Compact(view.skipButton, .55f, .035f, .72f, .115f),
                 Compact(view.continueButton, .75f, .035f, .94f, .115f)
             };

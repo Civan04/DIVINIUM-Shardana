@@ -36,7 +36,6 @@ namespace DiviniumShardana.Story
         private Action completionCallback;
         private Func<bool> completionGuard;
         private bool completionPending;
-        private string chapterTitle = string.Empty;
         private int slideIndex;
         private int lastActionFrame = -1;
         private float slideStartedAt;
@@ -204,6 +203,13 @@ namespace DiviniumShardana.Story
             }
 
             RefreshButtonInteractivity();
+            if (LoadingScreen.IsLoading)
+            {
+                slideStartedAt = Time.unscaledTime;
+                inputAllowedAt = Time.unscaledTime + initialInputDelay;
+                inputArmed = false;
+                return;
+            }
             if (changingSlide)
             {
                 return;
@@ -262,7 +268,7 @@ namespace DiviniumShardana.Story
 
         public void Advance()
         {
-            if (activeSlideshow == null || changingSlide ||
+            if (activeSlideshow == null || changingSlide || LoadingScreen.IsLoading ||
                 lastActionFrame == Time.frameCount)
             {
                 return;
@@ -297,6 +303,7 @@ namespace DiviniumShardana.Story
         public void Skip()
         {
             if (activeSlideshow == null ||
+                LoadingScreen.IsLoading ||
                 !activeSlideshow.Skippable ||
                 changingSlide ||
                 lastActionFrame == Time.frameCount)
@@ -315,7 +322,7 @@ namespace DiviniumShardana.Story
             Action onCompleted)
         {
             if (!enabled || activeSlideshow != null ||
-                LoadingScreen.IsLoading)
+                LoadingScreen.BlocksScenePresentation)
             {
                 return false;
             }
@@ -339,7 +346,6 @@ namespace DiviniumShardana.Story
             completionCallback = onCompleted;
             completionGuard = null;
             completionPending = false;
-            chapterTitle = configuredChapterTitle ?? string.Empty;
             autoAdvanceEnabled =
                 GameSettingsStore.AutoAdvanceNarrativeSequences;
             autoAdvanceDelayMultiplier =
@@ -359,6 +365,7 @@ namespace DiviniumShardana.Story
 
             sceneView.SetVisibleImmediate(true);
             sceneView.SetWorldOverlay(slideshow.WorldOverlay);
+            sceneView.SetWorldDialogue(slideshow.DialogueOverWorld);
             sceneView.rootGroup.alpha = slideshow.FadeThroughBlack ? 1f : 0f;
             sceneView.slideGroup.alpha = slideshow.FadeThroughBlack ? 0f : 1f;
             sceneView.skipButton.gameObject.SetActive(
@@ -503,7 +510,6 @@ namespace DiviniumShardana.Story
             completionCallback = null;
             completionGuard = null;
             completionPending = false;
-            chapterTitle = string.Empty;
             autoAdvanceEnabled = false;
             changingSlide = false;
             RefreshButtonInteractivity();
@@ -532,23 +538,13 @@ namespace DiviniumShardana.Story
             }
 
             sceneView.backgroundImage.sprite = slide.Image;
-            sceneView.backgroundImage.enabled = slide.Image != null;
-            sceneView.chapterText.text = chapterTitle;
-            sceneView.titleText.text = slide.Title?.Resolve() ??
-                string.Empty;
-            sceneView.bodyText.text = slide.Body?.Resolve() ??
-                string.Empty;
-            sceneView.progressText.text =
-                (slideIndex + 1) + " / " +
-                activeSlideshow.Slides.Count;
+            sceneView.backgroundImage.enabled = slide.Image != null && !activeSlideshow.DialogueOverWorld;
+            sceneView.SetContent(slide.SpeakerName?.Resolve(), slide.Body?.Resolve());
             if (activeSlideshow.WorldOverlay)
             {
                 sceneView.SetWorldOverlay(true, slide.Image);
                 sceneView.backgroundImage.enabled = false;
-                sceneView.chapterText.text = string.Empty;
-                sceneView.titleText.text = string.Empty;
-                sceneView.bodyText.text = string.Empty;
-                sceneView.progressText.text = string.Empty;
+                sceneView.SetContent(string.Empty, string.Empty);
             }
             sceneView.continueLabel.text =
                 slideIndex + 1 >= activeSlideshow.Slides.Count
@@ -633,7 +629,7 @@ namespace DiviniumShardana.Story
 
             NarrativeSlide slide = CurrentSlide;
             bool canInteract = activeSlideshow != null &&
-                !changingSlide;
+                !changingSlide && !LoadingScreen.IsLoading;
             if (sceneView.continueButton != null)
             {
                 sceneView.continueButton.interactable =

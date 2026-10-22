@@ -1,0 +1,900 @@
+{
+  "meta": {
+    "format_version": "5.0",
+    "model_format": "free",
+    "box_uv": false
+  },
+  "name": "source",
+  "model_identifier": "",
+  "visible_box": [
+    1,
+    1,
+    0
+  ],
+  "variable_placeholders": "",
+  "multi_file_ruleset": "",
+  "variable_placeholder_buttons": [],
+  "timeline_setups": [],
+  "unhandled_root_fields": {},
+  "resolution": {
+    "width": 256,
+    "height": 256
+  },
+  "elements": [
+    {
+      "name": "Bowl base",
+      "box_uv": false,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        -2,
+        0,
+        -2
+      ],
+      "to": [
+        2,
+        0.5,
+        2
+      ],
+      "autouv": 0,
+      "color": 9,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            89,
+            132,
+            97,
+            133
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            89,
+            132,
+            97,
+            133
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            89,
+            132,
+            97,
+            133
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            89,
+            132,
+            97,
+            133
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            89,
+            132,
+            97,
+            140
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            89,
+            132,
+            97,
+            140
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "678830f3-0a76-c5bf-b788-c42b488bf80d"
+    },
+    {
+      "name": "Octagonal ceramic rim 0",
+      "box_uv": false,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        -1.25,
+        0.5,
+        2
+      ],
+      "to": [
+        1.25,
+        2.5,
+        2.5
+      ],
+      "autouv": 0,
+      "color": 3,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            89,
+            132,
+            94,
+            136
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            89,
+            132,
+            90,
+            136
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            89,
+            132,
+            94,
+            136
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            89,
+            132,
+            90,
+            136
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            89,
+            132,
+            94,
+            133
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            89,
+            132,
+            94,
+            133
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "90c218eb-d826-362a-8d39-a407fe0e32bf"
+    },
+    {
+      "name": "Octagonal ceramic rim 1",
+      "box_uv": false,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        -1.25,
+        0.5,
+        2
+      ],
+      "to": [
+        1.25,
+        2.5,
+        2.5
+      ],
+      "autouv": 0,
+      "color": 6,
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            89,
+            132,
+            94,
+            136
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            89,
+            132,
+            90,
+            136
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            89,
+            132,
+            94,
+            136
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            89,
+            132,
+            90,
+            136
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            89,
+            132,
+            94,
+            133
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            89,
+            132,
+            94,
+            133
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "0b6c57a9-1869-def0-9e79-f4e938217b58"
+    },
+    {
+      "name": "Octagonal ceramic rim 2",
+      "box_uv": false,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        -1.25,
+        0.5,
+        2
+      ],
+      "to": [
+        1.25,
+        2.5,
+        2.5
+      ],
+      "autouv": 0,
+      "color": 8,
+      "rotation": [
+        0,
+        90,
+        0
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            89,
+            132,
+            94,
+            136
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            89,
+            132,
+            90,
+            136
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            89,
+            132,
+            94,
+            136
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            89,
+            132,
+            90,
+            136
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            89,
+            132,
+            94,
+            133
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            89,
+            132,
+            94,
+            133
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "64e8f423-5ca4-e064-26fb-4ce66cf16704"
+    },
+    {
+      "name": "Octagonal ceramic rim 3",
+      "box_uv": false,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        -1.25,
+        0.5,
+        2
+      ],
+      "to": [
+        1.25,
+        2.5,
+        2.5
+      ],
+      "autouv": 0,
+      "color": 7,
+      "rotation": [
+        0,
+        135,
+        0
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            89,
+            132,
+            94,
+            136
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            89,
+            132,
+            90,
+            136
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            89,
+            132,
+            94,
+            136
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            89,
+            132,
+            90,
+            136
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            89,
+            132,
+            94,
+            133
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            89,
+            132,
+            94,
+            133
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "a2fbc929-a598-20af-9971-e0677aa47931"
+    },
+    {
+      "name": "Octagonal ceramic rim 4",
+      "box_uv": false,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        -1.25,
+        0.5,
+        2
+      ],
+      "to": [
+        1.25,
+        2.5,
+        2.5
+      ],
+      "autouv": 0,
+      "color": 4,
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            89,
+            132,
+            94,
+            136
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            89,
+            132,
+            90,
+            136
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            89,
+            132,
+            94,
+            136
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            89,
+            132,
+            90,
+            136
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            89,
+            132,
+            94,
+            133
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            89,
+            132,
+            94,
+            133
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "0f05fc94-33b9-d37a-f6bc-a30e2452c596"
+    },
+    {
+      "name": "Octagonal ceramic rim 5",
+      "box_uv": false,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        -1.25,
+        0.5,
+        2
+      ],
+      "to": [
+        1.25,
+        2.5,
+        2.5
+      ],
+      "autouv": 0,
+      "color": 7,
+      "rotation": [
+        0,
+        225,
+        0
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            89,
+            132,
+            94,
+            136
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            89,
+            132,
+            90,
+            136
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            89,
+            132,
+            94,
+            136
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            89,
+            132,
+            90,
+            136
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            89,
+            132,
+            94,
+            133
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            89,
+            132,
+            94,
+            133
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "3b8b767e-b836-ad97-9ef1-29d3d438d10a"
+    },
+    {
+      "name": "Octagonal ceramic rim 6",
+      "box_uv": false,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        -1.25,
+        0.5,
+        2
+      ],
+      "to": [
+        1.25,
+        2.5,
+        2.5
+      ],
+      "autouv": 0,
+      "color": 9,
+      "rotation": [
+        0,
+        270,
+        0
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            89,
+            132,
+            94,
+            136
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            89,
+            132,
+            90,
+            136
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            89,
+            132,
+            94,
+            136
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            89,
+            132,
+            90,
+            136
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            89,
+            132,
+            94,
+            133
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            89,
+            132,
+            94,
+            133
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "0298a449-ca58-de73-5e15-ecbf1fbaca65"
+    },
+    {
+      "name": "Octagonal ceramic rim 7",
+      "box_uv": false,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        -1.25,
+        0.5,
+        2
+      ],
+      "to": [
+        1.25,
+        2.5,
+        2.5
+      ],
+      "autouv": 0,
+      "color": 7,
+      "rotation": [
+        0,
+        315,
+        0
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            89,
+            132,
+            94,
+            136
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            89,
+            132,
+            90,
+            136
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            89,
+            132,
+            94,
+            136
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            89,
+            132,
+            90,
+            136
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            89,
+            132,
+            94,
+            133
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            89,
+            132,
+            94,
+            133
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "5f425a4e-096a-52c9-8315-3d3f4ac474ac"
+    }
+  ],
+  "groups": [
+    {
+      "name": "ceramic",
+      "uuid": "6dc9281c-5a4c-c434-9dcd-7fb8ce8057cd",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "_static": {
+        "properties": {},
+        "temp_data": {}
+      },
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": false,
+      "primary_selected": false
+    }
+  ],
+  "outliner": [
+    {
+      "uuid": "6dc9281c-5a4c-c434-9dcd-7fb8ce8057cd",
+      "isOpen": false,
+      "children": [
+        "678830f3-0a76-c5bf-b788-c42b488bf80d",
+        "90c218eb-d826-362a-8d39-a407fe0e32bf",
+        "0b6c57a9-1869-def0-9e79-f4e938217b58",
+        "64e8f423-5ca4-e064-26fb-4ce66cf16704",
+        "a2fbc929-a598-20af-9971-e0677aa47931",
+        "0f05fc94-33b9-d37a-f6bc-a30e2452c596",
+        "3b8b767e-b836-ad97-9ef1-29d3d438d10a",
+        "0298a449-ca58-de73-5e15-ecbf1fbaca65",
+        "5f425a4e-096a-52c9-8315-3d3f4ac474ac"
+      ]
+    }
+  ],
+  "textures": [
+    {
+      "name": "CellsPropsPalette.png",
+      "folder": "",
+      "namespace": "",
+      "id": "0",
+      "group": "",
+      "scope": 0,
+      "width": 256,
+      "height": 256,
+      "uv_width": 256,
+      "uv_height": 256,
+      "particle": false,
+      "use_as_default": false,
+      "layers_enabled": false,
+      "sync_to_project": "",
+      "file_format": "png",
+      "render_mode": "default",
+      "render_sides": "auto",
+      "wrap_mode": "limited",
+      "pbr_channel": "color",
+      "fps": 7,
+      "force_translucent": false,
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": false,
+      "uuid": "4aa819e3-ca91-7d26-40d7-c8bb312feb67",
+      "source": "data:image/png;base64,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"
+    }
+  ]
+}

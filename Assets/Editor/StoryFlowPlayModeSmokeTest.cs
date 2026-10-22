@@ -444,8 +444,8 @@ namespace DiviniumShardana.Editor
             Require(
                 slideshow.SlideIndex == 0 &&
                 slideshow.View.root.activeSelf &&
-                slideshow.View.titleText.text ==
-                    "A Name Beneath the Stone" &&
+                slideshow.View.bodyText.text == slideshow.ActiveSlideshow.Slides[0].Body.Resolve() &&
+                !slideshow.View.speakerNameText.gameObject.activeSelf &&
                 slideshow.View.backgroundImage.sprite != null,
                 "The first narrative slide is incorrect.");
             if (Time.unscaledTime - phaseStartedAt >= 0.35f)
@@ -584,13 +584,13 @@ namespace DiviniumShardana.Editor
         private static void ValidateSecondSlideAndLocalization()
         {
             Require(
-                slideshow.View.titleText.text ==
-                    "The Route Remembers",
+                slideshow.View.bodyText.text ==
+                    "Metal yields beyond the chamber. A passage opens, and the day settles toward sunset.",
                 "The second narrative slide is incorrect.");
             SetLocale("it");
             Require(
-                slideshow.View.titleText.text ==
-                    "Il percorso ricorda" &&
+                slideshow.View.bodyText.text ==
+                    "Il metallo cede oltre la camera. Un passaggio si apre e il giorno volge verso il tramonto." &&
                 slideshow.View.continueLabel.text == "Continua",
                 "The active slideshow did not switch to Italian.");
             SetLocale("en");

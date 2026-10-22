@@ -29,7 +29,6 @@ namespace DiviniumShardana.Editor
             var pendingExit = GameSaveManager.Load(session.ActiveSlotIndex);
             Require(pendingExit.unlockedFlags.Contains(GameProgressFlags.VeinsCleared.ToLowerInvariant()) &&
                 !pendingExit.unlockedFlags.Contains(GameProgressFlags.LogoShown.ToLowerInvariant()), "Panorama requires a pending committed exit.");
-            File.WriteAllText(Path.GetFullPath(Path.Combine(Application.dataPath, "..", "PanoramaPendingFixture.json")), JsonUtility.ToJson(pendingExit, true));
             var original = GameSettingsStore.Load(); var settings = original.Clone();
             settings.autoAdvanceDialogues = false; settings.autoAdvanceNarrativeSequences = false;
             GameSettingsStore.Save(settings);
@@ -42,6 +41,9 @@ namespace DiviniumShardana.Editor
                 Require(presentation.CompanionVisual.activeSelf && !PlayerInputReader.CanReadGameplayInput && session.SaveNow() &&
                     !Object.FindFirstObjectByType<DialogueSaveComponent>().HasCompleted(ChapterOnePanoramaContentBuilder.DialogueId),
                     "Panorama lost Jonah/world pause or saved a premature dialogue completion.");
+                // The historical fixture predates two C1 objectives. Compare against its restored, migrated snapshot.
+                pendingExit = GameSaveManager.Load(session.ActiveSlotIndex);
+                File.WriteAllText(Path.GetFullPath(Path.Combine(Application.dataPath, "..", "PanoramaPendingFixture.json")), JsonUtility.ToJson(pendingExit, true));
                 var camera = Camera.main;
                 Require(camera.GetComponent<ZoneCameraController>().ActiveProfile == AssetDatabase.LoadAssetAtPath<CameraProfile>(ChapterOnePanoramaContentBuilder.CameraPath),
                     "Exterior camera did not select the panorama profile.");
@@ -149,7 +151,8 @@ namespace DiviniumShardana.Editor
         {
             Require(slideshow.ActiveSlideshow.SlideshowId == ChapterOnePanoramaContentBuilder.LogoSequenceId &&
                 slideshow.View.overlayLogo.isActiveAndEnabled && slideshow.View.overlayHiddenGraphics.All(value => !value.enabled) &&
-                !slideshow.View.bodyText.enabled && slideshow.View.chapterText.text == "" && slideshow.View.titleText.text == "" &&
+                !slideshow.View.bodyText.enabled && string.IsNullOrEmpty(slideshow.View.speakerNameText.text) &&
+                !slideshow.View.speakerNameText.gameObject.activeSelf &&
                 !DialogueController.IsDialogueActive, "Logo obscured world or mixed dialogue/chapter/slogan.");
             var prompt = Object.FindFirstObjectByType<InteractionPromptView>();
             var message = (Text)typeof(InteractionPromptView).GetField("messageText", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(prompt);
@@ -157,14 +160,23 @@ namespace DiviniumShardana.Editor
         }
         private static void RequireUnchangedProgress(GameSaveData before, GameSaveData after)
         {
-            Require(after.sceneName == "Chapter01_Veins" && after.bronze == before.bronze &&
-                JsonUtility.ToJson(after.party) == JsonUtility.ToJson(before.party) &&
-                after.customData.Where(value => value.key.StartsWith("world.environment.")).Select(value => value.key + "=" + value.value)
+            Require(after != null && after.sceneName == "Chapter01_Veins", "Panorama/logo changed destination.");
+            Require(after.bronze == before.bronze, "Panorama/logo changed Bronze.");
+            Require(JsonUtility.ToJson(after.party) == JsonUtility.ToJson(before.party), "Panorama/logo changed party: " +
+                JsonUtility.ToJson(before.party) + " -> " + JsonUtility.ToJson(after.party));
+            Require(after.customData.Where(value => value.key.StartsWith("world.environment.")).Select(value => value.key + "=" + value.value)
                     .OrderBy(value => value).SequenceEqual(before.customData.Where(value => value.key.StartsWith("world.environment."))
-                        .Select(value => value.key + "=" + value.value).OrderBy(value => value)) &&
-                after.quests.Select(value => JsonUtility.ToJson(value)).SequenceEqual(before.quests.Select(value => JsonUtility.ToJson(value))) &&
-                after.inventory.Select(value => JsonUtility.ToJson(value)).SequenceEqual(before.inventory.Select(value => JsonUtility.ToJson(value))),
-                "Panorama/logo altered grant, health, loot, quest, day or destination.");
+                        .Select(value => value.key + "=" + value.value).OrderBy(value => value)),
+                "Panorama/logo changed environment: " + string.Join(",", before.customData.Where(value => value.key.StartsWith("world.environment.")).Select(value => value.key + "=" + value.value)) +
+                " -> " + string.Join(",", after.customData.Where(value => value.key.StartsWith("world.environment.")).Select(value => value.key + "=" + value.value)));
+            bool questsUnchanged = after.quests.Select(value => JsonUtility.ToJson(value)).SequenceEqual(before.quests.Select(value => JsonUtility.ToJson(value)));
+            if (!questsUnchanged)
+            {
+                File.WriteAllText(Path.GetFullPath(Path.Combine(Application.dataPath, "..", "PanoramaProgressBefore.json")), JsonUtility.ToJson(before, true));
+                File.WriteAllText(Path.GetFullPath(Path.Combine(Application.dataPath, "..", "PanoramaProgressAfter.json")), JsonUtility.ToJson(after, true));
+            }
+            Require(questsUnchanged, "Panorama/logo changed quests.");
+            Require(after.inventory.Select(value => JsonUtility.ToJson(value)).SequenceEqual(before.inventory.Select(value => JsonUtility.ToJson(value))), "Panorama/logo changed inventory.");
         }
         private static IEnumerator Restore(GameSaveData snapshot)
         {

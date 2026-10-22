@@ -73,7 +73,7 @@ namespace DiviniumShardana.Editor
                     if (nodes.Any(node => node.name == RootName)) throw new InvalidOperationException("Inspect existing morning staging.");
                     var root = Child(nodes.Single(node => node.name == "Sa Domu Greybox"), RootName, Vector3.zero);
                     var actor = Child(root, "Jonah - partenza al mattino", new Vector3(4.5f, 1.1f, 0f));
-                    var sprite = actor.gameObject.AddComponent<SpriteRenderer>(); sprite.sprite = Load<Sprite>("Assets/Art/Prototype/PlayerPrototype.png");
+                    var sprite = actor.gameObject.AddComponent<SpriteRenderer>(); sprite.sprite = Load<Sprite>("Assets/Art/Characters/Kaelo/kaelo_idle_fronte.png");
                     sprite.color = new Color(0.75f, 0.62f, 0.48f);
                     actor.gameObject.AddComponent<DiviniumShardana.Gameplay.PlayerSpritePresenter>().Configure(null, sprite, actor);
                     actor.gameObject.SetActive(false);
@@ -85,7 +85,7 @@ namespace DiviniumShardana.Editor
                 {
                     var parent = nodes.Single(node => node.name == ChapterOneCrossroadsContentBuilder.RootName);
                     var actor = Child(parent, "Jonah - strada libera", new Vector3(-16.2f, 1.1f, 50f));
-                    var sprite = actor.gameObject.AddComponent<SpriteRenderer>(); sprite.sprite = Load<Sprite>("Assets/Art/Prototype/PlayerPrototype.png");
+                    var sprite = actor.gameObject.AddComponent<SpriteRenderer>(); sprite.sprite = Load<Sprite>("Assets/Art/Characters/Jonah/idle_cardinali/jonah_fronte_idle.png");
                     sprite.color = new Color(0.75f, 0.62f, 0.48f);
                     actor.gameObject.AddComponent<DiviniumShardana.Gameplay.PlayerSpritePresenter>().Configure(null, sprite, actor);
                     actor.gameObject.SetActive(false);

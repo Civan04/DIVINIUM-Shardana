@@ -90,7 +90,7 @@ namespace DiviniumShardana.Story
                 yield break;
             }
 
-            while (!GameSaveSession.IsGameplayReady || LoadingScreen.IsLoading) yield return null;
+            while (!GameSaveSession.IsGameplayReady || LoadingScreen.BlocksScenePresentation) yield return null;
 
             if (state.HasActiveSequence)
             {
@@ -340,7 +340,7 @@ namespace DiviniumShardana.Story
         private bool CanBeginSequence(
             StorySequenceDefinition sequence)
         {
-            if (!GameSaveSession.IsGameplayReady || LoadingScreen.IsLoading || !enabled || sequence == null || state == null ||
+            if (!GameSaveSession.IsGameplayReady || LoadingScreen.BlocksScenePresentation || !enabled || sequence == null || state == null ||
                 state.HasActiveSequence ||
                 NarrativeSlideshowController.IsPlaying)
             {

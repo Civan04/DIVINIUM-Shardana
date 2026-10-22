@@ -244,7 +244,7 @@ namespace DiviniumShardana.Editor
             {
                 visual = new GameObject("Jonah - presenza di scena provvisoria"); visual.transform.SetParent(root, false);
                 visual.transform.localPosition = new Vector3(1.2f, 1.1f, 0.5f);
-                var renderer = visual.AddComponent<SpriteRenderer>(); renderer.sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/Prototype/PlayerPrototype.png");
+                var renderer = visual.AddComponent<SpriteRenderer>(); renderer.sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/Characters/Kaelo/kaelo_idle_fronte.png");
                 renderer.color = new Color(0.75f, 0.62f, 0.48f);
                 visual.AddComponent<PlayerSpritePresenter>().Configure(null, renderer, visual.transform); visual.SetActive(false);
             }

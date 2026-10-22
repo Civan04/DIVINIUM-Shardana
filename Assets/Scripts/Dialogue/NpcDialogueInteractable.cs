@@ -34,6 +34,7 @@ namespace DiviniumShardana.Dialogue
             new List<ConditionalDialogueVariant>();
         [SerializeField] private Transform interactionPoint;
         [SerializeField] private LocalizedDialogueText prompt = new LocalizedDialogueText();
+        [SerializeField] private bool faceInteractor = true;
 
         public Transform InteractionTransform => interactionPoint != null ? interactionPoint : transform;
         public DialogueAsset Dialogue => ResolveDialogue();
@@ -61,9 +62,12 @@ namespace DiviniumShardana.Dialogue
             DialogueAsset resolvedDialogue = ResolveDialogue();
             if (resolvedDialogue != null)
             {
-                DialogueController.TryStartDialogue(
+                bool started = DialogueController.TryStartDialogue(
                     resolvedDialogue,
                     gameObject);
+                if (started && faceInteractor && interactor != null)
+                    foreach (var presenter in GetComponentsInChildren<PlayerSpritePresenter>())
+                        if (presenter.isActiveAndEnabled) presenter.FaceTowards(interactor.transform.position);
             }
             return string.Empty;
         }

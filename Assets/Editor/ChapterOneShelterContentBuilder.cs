@@ -173,7 +173,7 @@ namespace DiviniumShardana.Editor
         private static GameObject Actor(Transform parent, string name, Vector3 position, Color color)
         {
             var node = Child(parent, name, position); var sprite = node.gameObject.AddComponent<SpriteRenderer>();
-            sprite.sprite = Load<Sprite>("Assets/Art/Prototype/PlayerPrototype.png"); sprite.color = color;
+            sprite.sprite = Load<Sprite>("Assets/Art/Characters/Kaelo/kaelo_idle_fronte.png"); sprite.color = color;
             node.gameObject.AddComponent<PlayerSpritePresenter>().Configure(null, sprite, node); return node.gameObject;
         }
     }

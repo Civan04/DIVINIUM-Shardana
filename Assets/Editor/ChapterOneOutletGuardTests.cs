@@ -238,7 +238,10 @@ namespace DiviniumShardana.Editor.Tests
                 var safe = (Transform)data.FindProperty("safeReturnPoint").objectReferenceValue;
                 Assert.That(safe.position.z, Is.LessThan(actor.transform.position.z - 1f));
                 Assert.That(actor.transform.position.z, Is.LessThan(nodes.Single(value => value.name == "Accesso al Presidio delle Bocche").position.z));
-                Assert.That(actor.GetComponentsInChildren<Renderer>(true).Length, Is.EqualTo(2));
+                var visible = actor.GetComponentsInChildren<Renderer>(true).Where(renderer => renderer.enabled &&
+                    renderer.GetComponent<DiviniumShardana.Gameplay.CharacterGroundShadow>() == null).ToArray();
+                Assert.That(visible.Length, Is.EqualTo(2));
+                Assert.That(visible.All(renderer => renderer is SpriteRenderer), Is.True);
                 Assert.That(nodes.Single(value => value.name == "Final Dam Controls").GetComponent<StorySequenceInteractable>().enabled, Is.False);
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }

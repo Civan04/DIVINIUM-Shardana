@@ -505,6 +505,8 @@ namespace DiviniumShardana.UI
             UniversalRenderPipelineAsset> RuntimeUrpAssets =
             new Dictionary<UniversalRenderPipelineAsset,
                 UniversalRenderPipelineAsset>();
+        private static readonly Dictionary<UniversalRenderPipelineAsset, float> RuntimeShadowDistances =
+            new Dictionary<UniversalRenderPipelineAsset, float>();
 
         private static readonly string[] ControllerMoveOptions = { "<Gamepad>/leftStick", "<Gamepad>/dpad" };
         private static readonly BindingDefinition[] KeyboardBindings =
@@ -1476,12 +1478,24 @@ namespace DiviniumShardana.UI
             UniversalRenderPipelineAsset asset = GetWritableUrpAsset();
             if (asset != null)
             {
+                ApplyUrpShadowVisibility(asset, settings.shadowsEnabled);
                 asset.renderScale = Mathf.Clamp(settings.renderScale, 0.5f, 1.5f);
                 asset.msaaSampleCount = settings.antiAliasing ? 4 : 1;
                 int shadowMapSize = ShadowMapSizes[Mathf.Clamp(settings.shadowQualityIndex, 0, ShadowMapSizes.Length - 1)];
                 asset.mainLightShadowmapResolution = shadowMapSize;
                 asset.additionalLightsShadowmapResolution = shadowMapSize;
             }
+        }
+
+        private static void ApplyUrpShadowVisibility(UniversalRenderPipelineAsset asset, bool enabled)
+        {
+            if (!RuntimeShadowDistances.TryGetValue(asset, out float distance))
+            {
+                distance = asset.shadowDistance;
+                RuntimeShadowDistances[asset] = distance;
+            }
+            // URP does not consume QualitySettings.shadows; a zero distance disables its shadow passes.
+            asset.shadowDistance = enabled ? distance : 0f;
         }
 
         private void ApplyDisplay(GameSettingsData settings)
@@ -2058,6 +2072,7 @@ namespace DiviniumShardana.UI
         private static void ResetRuntimeUrpAssets()
         {
             RuntimeUrpAssets.Clear();
+            RuntimeShadowDistances.Clear();
         }
 
         private static float GetCurrentRenderScale()

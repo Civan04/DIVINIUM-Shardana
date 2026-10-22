@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using DiviniumShardana.Combat;
+using DiviniumShardana.Audio;
 using DiviniumShardana.Dialogue;
 using DiviniumShardana.Gameplay;
 using DiviniumShardana.Party;
@@ -2076,6 +2077,10 @@ namespace DiviniumShardana.Editor
             string temporary = GameSaveManager.GetSaveSlotPath(session.ActiveSlotIndex) + ".tmp";
             var previousBackground = InputSystem.settings.backgroundBehavior;
             var previousEditorInput = InputSystem.settings.editorInputBehaviorInPlayMode;
+            var previousSettings = GameSettingsStore.Load();
+            var audioTestSettings = previousSettings.Clone();
+            audioTestSettings.muteAudioWhenUnfocused = false;
+            AccessibilityRuntimeController.Apply(audioTestSettings);
             InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
             InputSystem.settings.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
             testKeyboard = InputSystem.AddDevice<Keyboard>();
@@ -2085,25 +2090,82 @@ namespace DiviniumShardana.Editor
             try
             {
                 Require(weight != null && !weight.IsCollected, "Fresh game already owns the protected weight or the deposit is missing.");
+                var music = Object.FindFirstObjectByType<SceneMusicController>();
+                double musicDeadline = EditorApplication.timeSinceStartup + 5d;
+                while (music != null && !music.Player.LoopSource.isPlaying && EditorApplication.timeSinceStartup < musicDeadline) yield return null;
+                Require(music != null && music.Loop != null && music.Player.LoopSource.isPlaying &&
+                    music.Player.LoopSource.outputAudioMixerGroup == music.Player.MusicMixerGroup &&
+                    music.Player.MusicMixerGroup.name == "Music" && !music.Player.LoopSource.ignoreListenerPause,
+                    "Cells music did not start on the shared Music mixer after the prologue: listener pause=" + AudioListener.pause +
+                    ", clip=" + music?.Player?.LoopSource?.clip + ", scheduled=" + music?.Player?.LoopStartsAt);
+                Require(music.Player.LoopSource.loop && music.Player.LoopSource.clip == music.Loop, "Wrong Cells loop or loop disabled.");
+                music.enabled = false;
+                Require(music.Player.LoopSource.clip == null && !music.Player.LoopSource.isPlaying, "Disabled scene music remained scheduled.");
+                music.enabled = true;
+                double restartDeadline = EditorApplication.timeSinceStartup + 5d;
+                while (!music.Player.LoopSource.isPlaying && EditorApplication.timeSinceStartup < restartDeadline) yield return null;
+                Require(music.Player.LoopSource.isPlaying, "Scene music did not recover after re-enabling.");
+                while ((AudioSettings.dspTime < music.Player.LoopStartsAt + .15 || music.Player.LoopSource.timeSamples == 0) &&
+                    EditorApplication.timeSinceStartup < restartDeadline) yield return null;
+                Require(music.Player.LoopSource.timeSamples > 0, "Cells loop was scheduled but did not actually advance.");
+                music.Player.LoopSource.timeSamples = music.Loop.samples - 4410;
+                double wrapDeadline = EditorApplication.timeSinceStartup + 3d;
+                while (music.Player.LoopSource.timeSamples > 44100 && EditorApplication.timeSinceStartup < wrapDeadline) yield return null;
+                Require(music.Player.LoopSource.isPlaying && music.Player.LoopSource.timeSamples < 44100, "Cells music did not wrap.");
+                foreach (var guard in Object.FindObjectsByType<CapsuleCollider>(FindObjectsSortMode.None)
+                    .Where(c => c.name.StartsWith("Corridor Guard ", StringComparison.Ordinal)))
+                {
+                    var probe = new GameObject("Guard collision probe");
+                    try
+                    {
+                        probe.transform.position = new Vector3(guard.transform.position.x, .01f, -.2f);
+                        var capsule = probe.AddComponent<CharacterController>(); capsule.center = Vector3.up * .8f;
+                        capsule.height = 1.6f; capsule.radius = .25f;
+                        Physics.SyncTransforms(); capsule.Move(Vector3.forward * 1.2f);
+                        Require(probe.transform.position.z < .1f, "CharacterController crossed a corridor guard.");
+                    }
+                    finally { Object.Destroy(probe); }
+                }
+                yield return WalkTo(player, new Vector3(0f, 0f, -2f));
+                double gateDeadline = EditorApplication.timeSinceStartup + .8d;
+                while (EditorApplication.timeSinceStartup < gateDeadline)
+                {
+                    InputSystem.QueueStateEvent(testKeyboard, new KeyboardState(Key.W)); yield return null;
+                }
+                InputSystem.QueueStateEvent(testKeyboard, new KeyboardState()); yield return null;
+                Require(player.transform.position.z < -1.3f && player.transform.position.z > -2.1f,
+                    "The visible gate does not block the real player.");
+                var sprite = player.GetComponentInChildren<PlayerSpritePresenter>().Renderer;
+                Require(Vector3.Dot(sprite.transform.up, Vector3.up) > .999f,
+                    "The Cells sprite still leans with the fixed camera.");
+                Require(Physics.Raycast(player.transform.position + Vector3.up, Vector3.forward, out var gateHit, 2f,
+                    ~0, QueryTriggerInteraction.Ignore) && sprite.bounds.max.z < gateHit.collider.bounds.min.z - .02f,
+                    "The physical player stops but the visible sprite still crosses the gate.");
+                yield return ChapterOnePanoramaPlayModeChecks.Capture("CellsUprightGate.png", 1920, 1080);
+                yield return ChapterOnePanoramaPlayModeChecks.Capture("CellsUprightGateLow.png", 640, 480);
+                yield return ChapterOnePanoramaPlayModeChecks.Capture("CellsUprightGateWide.png", 2560, 1080);
                 Require(!story.CanBeginSequence(ChapterOneContentBuilder.CellsSequenceId), "Door ignores the required inspections.");
-                Vector3[] approaches = { new Vector3(-3.7f, 0f, -3f), new Vector3(-2f, 0f, 2f),
-                    new Vector3(1.5f, 0f, 1f), new Vector3(3.2f, 0f, -1f) };
+                Vector3[] approaches = { new Vector3(-.4f, 0f, -1.9f), new Vector3(0f, 0f, -4.1f),
+                    new Vector3(.2f, 0f, -5.8f), new Vector3(.75f, 0f, -3.2f) };
                 string[] ids = { "gf01_cell_wall", "gf01_cell_bowl", "gf01_cell_chains", "gf01_neighboring_cell" };
                 for (int i = 0; inspectOptionalPoints && i < ids.Length; i++)
                 {
+                    yield return WalkTo(player, new Vector3(0f, 0f, player.transform.position.z));
+                    yield return WalkTo(player, new Vector3(0f, 0f, approaches[i].z));
                     yield return WalkTo(player, approaches[i]);
                     var point = points.Single(candidate => candidate.PointOfInterestId == ids[i]);
                     InteractWith(interaction, point);
                     Require(point.IsDiscovered, "Inspection was not reachable: " + ids[i]);
+                    yield return null;
+                    ChapterOneCellsArtPlayModeChecks.CaptureInspection(ids[i]);
                 }
-                yield return WalkTo(player, new Vector3(0f, 0f, 3f));
-                yield return WalkTo(player, new Vector3(0f, 0f, 6.1f));
+                yield return WalkTo(player, new Vector3(0f, 0f, -3.2f));
+                yield return WalkTo(player, new Vector3(0f, 0f, -2f));
                 InteractWith(interaction, door);
                 Require(!story.HasActiveSequence && !NarrativeSlideshowController.IsPlaying &&
                     !story.CanBeginSequence(ChapterOneContentBuilder.CellsSequenceId), "Inspections alone bypassed the weight prerequisite.");
                 Require(session.SaveNow(), "Could not persist the completed inspections.");
-                yield return WalkTo(player, new Vector3(0f, 0f, -5f));
-                yield return WalkTo(player, new Vector3(-0.8f, 0f, -6f));
+                yield return WalkTo(player, new Vector3(0f, 0f, -2.7f));
 
                 string before = File.ReadAllText(GameSaveManager.GetSaveSlotPath(session.ActiveSlotIndex));
                 var bag = session.CaptureCurrentStateSnapshot();
@@ -2127,8 +2189,15 @@ namespace DiviniumShardana.Editor
                 Require(story.CanBeginSequence(ChapterOneContentBuilder.CellsSequenceId), "Door remained locked after all prerequisites.");
                 if (!inspectOptionalPoints)
                     Require(ids.All(id => !world.IsPointOfInterestDiscovered(id)), "Minimum Cells route unexpectedly inspected an optional point.");
-                yield return WalkTo(player, new Vector3(0f, 0f, -4f));
-                yield return WalkTo(player, new Vector3(0f, 0f, 6.1f));
+                var legacy = GameSaveManager.Clone(after);
+                legacy.player.position = new SerializableVector3(new Vector3(0f, 0f, 6f));
+                Require(GameSaveManager.Save(legacy) && session.LoadActiveSlot(), "Could not exercise an old-layout save.");
+                Require(Vector3.Distance(player.transform.position, new Vector3(0f, 0f, -6f)) < .1f && weight.IsCollected &&
+                    ids.All(id => world.IsPointOfInterestDiscovered(id) == inspectOptionalPoints),
+                    "Old-layout restore stranded the player or changed progression.");
+                Require(session.SaveNow() && Object.FindFirstObjectByType<ScenePlayerPlacementBounds>().IsSafe(
+                    GameSaveManager.Load(session.ActiveSlotIndex).player.position.ToVector3()), "Safe migrated placement did not persist.");
+                yield return WalkTo(player, new Vector3(0f, 0f, -2f));
                 InteractWith(interaction, door);
                 double deadline = EditorApplication.timeSinceStartup + 12d;
                 while (!NarrativeSlideshowController.IsPlaying)
@@ -2139,6 +2208,12 @@ namespace DiviniumShardana.Editor
                 var slideshow = Object.FindFirstObjectByType<NarrativeSlideshowController>();
                 Require(slideshow.ActiveSlideshow.Slides.Count == 2, "Guard presentation has extra explanation or a missing line.");
                 while (slideshow.IsTransitioning) yield return null;
+                Require(slideshow.View.speakerNameText.text == (PlayerPrefs.GetString("divinium.language", "en") == "it" ? "Guardia" : "Guard") &&
+                    !slideshow.View.backgroundImage.enabled && !slideshow.View.illustrationVeil.gameObject.activeSelf &&
+                    slideshow.View.root.GetComponent<Image>().color.a == 0f,
+                    "Guard dialogue still uses the placeholder backdrop or does not show a clean speaker name.");
+                yield return ChapterOnePanoramaPlayModeChecks.Capture("CellsGuardWorldDialogue.png", 1920, 1080);
+                yield return ChapterOnePanoramaPlayModeChecks.Capture("CellsGuardWorldDialogueLow.png", 640, 480);
                 Directory.CreateDirectory(temporary);
                 while (string.IsNullOrEmpty(story.LastCommitError))
                 {
@@ -2158,7 +2233,7 @@ namespace DiviniumShardana.Editor
                 }
                 Debug.Log("C1 Cells opening passed: physical motor/collisions, " +
                     (inspectOptionalPoints ? "four reachable optional inspections" : "all four optional inspections skipped") +
-                    ", mandatory weight, failed writes/retry, reload and guard departure.");
+                    ", mandatory weight, failed writes/retry, old-layout restore, Music routing, solid gates/guards and guard departure.");
             }
             finally
             {
@@ -2167,11 +2242,14 @@ namespace DiviniumShardana.Editor
                 testKeyboard = null;
                 InputSystem.settings.backgroundBehavior = previousBackground;
                 InputSystem.settings.editorInputBehaviorInPlayMode = previousEditorInput;
+                AccessibilityRuntimeController.Apply(previousSettings);
             }
         }
 
         public static void VerifyArrival(GameSaveSession session)
         {
+            ChapterOneCellsArtPlayModeChecks.FinishRouteCapture();
+            Require(Object.FindFirstObjectByType<SceneMusicController>() == null, "Cells music leaked into the Arena.");
             var world = Object.FindFirstObjectByType<ExplorationStateSaveComponent>();
             var story = Object.FindFirstObjectByType<StoryFlowStateSaveComponent>();
             var player = Object.FindFirstObjectByType<PlayerMotor>();

@@ -130,9 +130,9 @@ namespace DiviniumShardana.Editor.Tests
         public void SlideshowCompactLayoutUsesOnlyExistingUniqueRectTransforms()
         {
             var view = CreateSlideshowView();
-            Assert.That(view.compactLayout.Length, Is.EqualTo(10));
+            Assert.That(view.compactLayout.Length, Is.EqualTo(8));
             Assert.That(view.compactLayout.All(element => element.target != null && element.target.IsChildOf(view.transform)), Is.True);
-            Assert.That(view.compactLayout.Select(element => element.target).Distinct().Count(), Is.EqualTo(10));
+            Assert.That(view.compactLayout.Select(element => element.target).Distinct().Count(), Is.EqualTo(8));
         }
 
         [Test]

@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using DiviniumShardana.Settings;
+using UnityEngine.Serialization;
 
 namespace DiviniumShardana.Story
 {
@@ -15,11 +16,10 @@ namespace DiviniumShardana.Story
 
         [Header("Slide")]
         public Image backgroundImage;
-        public Text chapterText;
-        public Text titleText;
+        [FormerlySerializedAs("titleText")] public Text speakerNameText;
         public Text bodyText;
         public Image subtitleBackground;
-        public Text progressText;
+        public Graphic illustrationVeil;
 
         [Header("Optional World Overlay")]
         public Image overlayLogo;
@@ -32,6 +32,27 @@ namespace DiviniumShardana.Story
         private Vector4 skipLabelOffsets;
         private Image closingBackdrop;
         private Color previousBackdropColor;
+        private bool dialogueOverWorld;
+        private Color authoredBackdropColor;
+
+        public void SetWorldDialogue(bool enabled)
+        {
+            var backdrop = root != null ? root.GetComponent<Image>() : null;
+            if (backdrop != null && dialogueOverWorld != enabled)
+            {
+                if (enabled) authoredBackdropColor = backdrop.color;
+                backdrop.color = enabled ? Color.clear : authoredBackdropColor;
+            }
+            dialogueOverWorld = enabled;
+            if (illustrationVeil != null) illustrationVeil.gameObject.SetActive(!enabled);
+        }
+
+        public void SetContent(string speaker, string body)
+        {
+            speakerNameText.text = speaker ?? string.Empty;
+            speakerNameText.gameObject.SetActive(!string.IsNullOrWhiteSpace(speaker));
+            bodyText.text = body ?? string.Empty;
+        }
 
         public bool HasBlackBackdrop => root != null && root.GetComponent<Image>() != null;
 
@@ -101,11 +122,9 @@ namespace DiviniumShardana.Story
             rootGroup != null &&
             slideGroup != null &&
             backgroundImage != null &&
-            chapterText != null &&
-            titleText != null &&
+            speakerNameText != null &&
             bodyText != null &&
             subtitleBackground != null &&
-            progressText != null &&
             continueButton != null &&
             continueLabel != null &&
             skipButton != null &&
@@ -189,7 +208,7 @@ namespace DiviniumShardana.Story
             if (responsiveTexts != null || !HasCoreReferences) return;
             SetActionFont(continueLabel, false, ref continueFontDefaults, ref continueLabelOffsets);
             SetActionFont(skipLabel, false, ref skipFontDefaults, ref skipLabelOffsets);
-            responsiveTexts = new[] { bodyText, chapterText, titleText, progressText, continueLabel, skipLabel };
+            responsiveTexts = new[] { bodyText, speakerNameText, continueLabel, skipLabel };
             originalFonts = new Vector3Int[responsiveTexts.Length];
             for (int i = 0; i < responsiveTexts.Length; i++)
             {
@@ -252,7 +271,7 @@ namespace DiviniumShardana.Story
 
         public void SetVisibleImmediate(bool visible)
         {
-            if (!visible) SetClosingBlack(false);
+            if (!visible) { SetClosingBlack(false); SetWorldDialogue(false); }
             if (root != null)
             {
                 root.SetActive(visible);

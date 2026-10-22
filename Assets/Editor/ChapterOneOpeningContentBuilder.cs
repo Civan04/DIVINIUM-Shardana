@@ -71,6 +71,13 @@ namespace DiviniumShardana.Editor
                 index % 2 == 0 ? "Voce sconosciuta - nella mente" : "Kaelo - ad alta voce",
                 "TXT_ND_C1_005_" + (index + 1).ToString("00"), line)).ToArray();
             slideshow.Configure("gf01_arena_pact", true, slides);
+            for (int i = 0; i < slides.Length; i++)
+            {
+                var speaker = new DiviniumShardana.GameData.LocalizedGameText();
+                speaker.Configure(i % 2 == 0 ? "gf01.pact.speaker.unknown" : "gf01.pact.speaker.kaelo",
+                    i % 2 == 0 ? "Unknown voice" : "Kaelo", i % 2 == 0 ? "Voce sconosciuta" : "Kaelo", "UI_Story");
+                slides[i].ConfigureSpeaker(speaker);
+            }
             EditorUtility.SetDirty(slideshow);
             return slideshow;
         }
@@ -216,6 +223,9 @@ namespace DiviniumShardana.Editor
             AddText("UI_World", "story_object.retry", "The inspection could not be saved. The object is still here; try again.", "Impossibile salvare l'ispezione. L'oggetto è ancora qui: riprova.");
             AddText("UI_Story", "TXT_ND_C1_004_01", "It's your turn.", "È il tuo turno.");
             AddText("UI_Story", "TXT_ND_C1_004_02", "Mind the step.", "Attento al gradino.");
+            AddText("UI_Story", "gf01.speaker.guard", "Guard", "Guardia");
+            AddText("UI_Story", "gf01.pact.speaker.unknown", "Unknown voice", "Voce sconosciuta");
+            AddText("UI_Story", "gf01.pact.speaker.kaelo", "Kaelo", "Kaelo");
         }
 
         internal static void AddText(string collectionName, string key, string english, string italian)
@@ -240,14 +250,16 @@ namespace DiviniumShardana.Editor
             var first = new NarrativeSlide();
             var second = new NarrativeSlide();
             var title = new DiviniumShardana.GameData.LocalizedGameText();
-            title.Configure("", "Guard", "Guardia", "UI_Story");
+            title.Configure("gf01.speaker.guard", "Guard", "Guardia", "UI_Story");
             var firstText = new DiviniumShardana.GameData.LocalizedGameText();
             firstText.Configure("TXT_ND_C1_004_01", "It's your turn.", "È il tuo turno.", "UI_Story");
             var secondText = new DiviniumShardana.GameData.LocalizedGameText();
             secondText.Configure("TXT_ND_C1_004_02", "Mind the step.", "Attento al gradino.", "UI_Story");
-            first.Configure(background, title, firstText, 0.15f);
-            second.Configure(background, title, secondText, 0.15f);
+            first.Configure(null, null, firstText, 0.15f);
+            second.Configure(null, null, secondText, 0.15f);
+            first.ConfigureSpeaker(title); second.ConfigureSpeaker(title);
             slideshow.Configure("gf01_cells_departure", true, new[] { first, second });
+            slideshow.ConfigureWorldDialogue(true);
             EditorUtility.SetDirty(slideshow);
             return slideshow;
         }

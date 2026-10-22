@@ -203,7 +203,7 @@ namespace DiviniumShardana.Editor
             SessionState.SetBool(Prefix + "checkPrologue", checkPrologue);
             SessionState.SetBool(Prefix + "sawPrologueEndBlack", false);
             SessionState.SetBool(Prefix + "checkCompletedChapter", checkCompletedChapter);
-            if (checkIntegral || checkPrologue)
+            if (checkIntegral || checkPrologue || checkCellsOpening)
             {
                 SessionState.SetBool(Prefix + "hadLanguage", PlayerPrefs.HasKey("divinium.language"));
                 SessionState.SetString(Prefix + "previousLanguage", PlayerPrefs.GetString("divinium.language", "en"));
@@ -211,6 +211,7 @@ namespace DiviniumShardana.Editor
                 var settings = GameSettingsStore.Load();
                 SessionState.SetString(Prefix + "integralSettings", JsonUtility.ToJson(settings));
                 settings.autoAdvanceNarrativeSequences = false;
+                settings.reduceMotion = false;
                 GameSettingsStore.Save(settings);
             }
             SessionState.SetBool(Prefix + "checkRestore", checkRestore);
@@ -311,6 +312,7 @@ namespace DiviniumShardana.Editor
                 readyAt = EditorApplication.timeSinceStartup + 1d;
                 EditorApplication.update += Tick;
                 Application.logMessageReceived += HandleLog;
+                LoadingFadePlayModeObserver.Begin();
             }
             else if (state == PlayModeStateChange.EnteredEditMode)
             {
@@ -333,6 +335,7 @@ namespace DiviniumShardana.Editor
                     SessionState.GetString(Prefix + "error", ""));
                 Require(EditorApplication.timeSinceStartup < deadline,
                     "Timed out in stage " + stage + ", scene " + SceneManager.GetActiveScene().name);
+                LoadingFadePlayModeObserver.CheckFrame();
                 if (EditorApplication.timeSinceStartup < readyAt) return;
                 switch (stage)
                 {
@@ -851,8 +854,8 @@ namespace DiviniumShardana.Editor
                     "Prologue canvas did not adopt the requested capture viewport.");
                 if (!black)
                 {
-                    foreach (Text text in new[] { slideshow.View.bodyText, slideshow.View.titleText,
-                        slideshow.View.chapterText, slideshow.View.progressText, slideshow.View.continueLabel, slideshow.View.skipLabel })
+                    foreach (Text text in new[] { slideshow.View.bodyText, slideshow.View.speakerNameText,
+                        slideshow.View.continueLabel, slideshow.View.skipLabel })
                     {
                         if (!text.isActiveAndEnabled || string.IsNullOrEmpty(text.text)) continue;
                         var rect = text.rectTransform.rect;
@@ -931,7 +934,9 @@ namespace DiviniumShardana.Editor
 
         private static void Finish()
         {
-            if (SessionState.GetBool(Prefix + "checkIntegral", false) || SessionState.GetBool(Prefix + "checkPrologue", false))
+            LoadingFadePlayModeObserver.End();
+            if (SessionState.GetBool(Prefix + "checkIntegral", false) || SessionState.GetBool(Prefix + "checkPrologue", false) ||
+                SessionState.GetBool(Prefix + "checkCellsOpening", false))
             {
                 GameSettingsStore.Save(JsonUtility.FromJson<GameSettingsData>(SessionState.GetString(Prefix + "integralSettings", "")));
                 if (SessionState.GetBool(Prefix + "hadLanguage", false))

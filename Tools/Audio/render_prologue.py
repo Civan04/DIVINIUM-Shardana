@@ -64,7 +64,7 @@ def main():
     parser.add_argument("module", type=Path)
     parser.add_argument("--furnace", type=Path, required=True)
     parser.add_argument("--cache", type=Path, required=True)
-    parser.add_argument("--stem", default="Prologue", choices=("Prologue", "MainMenu"))
+    parser.add_argument("--stem", default="Prologue", choices=("Prologue", "MainMenu", "Cells"))
     parser.add_argument("--speed", type=int, default=SPEED)
     parser.add_argument("--export-dir", type=Path,
                         help="write derived WAVs/report outside the master folder")

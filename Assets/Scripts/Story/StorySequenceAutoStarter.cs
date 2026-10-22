@@ -14,6 +14,8 @@ namespace DiviniumShardana.Story
         [SerializeField, Min(0f)] private float retryDuration = 2f;
 
         public string SequenceId => sequenceId;
+        private bool startupFinished;
+        public bool IsStartupPending => isActiveAndEnabled && !startupFinished;
 
         public void Configure(
             string configuredSequenceId,
@@ -29,37 +31,26 @@ namespace DiviniumShardana.Story
 
         private IEnumerator Start()
         {
-            while (!GameSaveSession.IsGameplayReady || LoadingScreen.IsLoading) yield return null;
-            if (initialDelay > 0f)
+            try
             {
-                yield return new WaitForSecondsRealtime(initialDelay);
-            }
-            else
-            {
-                yield return null;
-            }
+                while (!GameSaveSession.IsGameplayReady || LoadingScreen.BlocksScenePresentation) yield return null;
+                if (initialDelay > 0f) yield return new WaitForSecondsRealtime(initialDelay);
+                else yield return null;
 
-            float deadline = Time.unscaledTime + retryDuration;
-            do
-            {
-                StoryFlowController flow = ResolveStoryFlow();
-                if (flow?.State?.IsSequenceCompleted(sequenceId) == true ||
-                    flow?.State?.ActiveSequenceId == sequenceId)
+                float deadline = Time.unscaledTime + retryDuration;
+                do
                 {
-                    yield break;
+                    StoryFlowController flow = ResolveStoryFlow();
+                    if (flow?.State?.IsSequenceCompleted(sequenceId) == true ||
+                        flow?.State?.ActiveSequenceId == sequenceId) yield break;
+                    if (flow != null && flow.TryBeginSequence(sequenceId)) yield break;
+                    yield return null;
                 }
-                if (flow != null && flow.TryBeginSequence(sequenceId))
-                {
-                    yield break;
-                }
-                yield return null;
-            }
-            while (Time.unscaledTime <= deadline);
+                while (Time.unscaledTime <= deadline);
 
-            Debug.LogWarning(
-                "Could not automatically start story sequence '" +
-                sequenceId + "'.",
-                this);
+                Debug.LogWarning("Could not automatically start story sequence '" + sequenceId + "'.", this);
+            }
+            finally { startupFinished = true; }
         }
 
         private StoryFlowController ResolveStoryFlow()

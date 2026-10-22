@@ -405,7 +405,7 @@ namespace DiviniumShardana.UI
             ShowGroup(creditsGroup, false);
             ShowGroup(confirmationDialogGroup, false);
             RefreshMainMenuState();
-            Time.timeScale = 0f;
+            DiviniumShardana.Gameplay.GameplayTimeCoordinator.SetBaseTimeScale(0f);
             if (playMenuMusicOnAwake)
             {
                 StartMenuMusic();

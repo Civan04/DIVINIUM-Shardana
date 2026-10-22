@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
 using UnityEngine.UI;
+using DiviniumShardana.Mapping;
 
 namespace DiviniumShardana.World
 {
@@ -46,6 +47,8 @@ namespace DiviniumShardana.World
             LocalizationSettings.SelectedLocaleChanged -= HandleLocaleChanged;
         }
 
+        private void Start() => Refresh();
+
         public void Configure(WorldEnvironmentController configuredController, Text configuredStatusText, bool configuredDevelopmentBuildOnly = false)
         {
             controller = configuredController;
@@ -57,17 +60,16 @@ namespace DiviniumShardana.World
         {
             if (statusText != null && controller != null)
             {
-                string day = controller.CurrentDay != null
-                    ? controller.CurrentDay.DisplayName
-                    : "Day " + controller.CurrentDayNumber;
+                string location = MapSystemController.Instance?.AreaDefinition?.DisplayName?.Resolve();
+                if (string.IsNullOrWhiteSpace(location))
+                    location = ExplorationLocalization.Get("world.location.unknown", "Unknown location", "Luogo sconosciuto");
                 string phase = controller.CurrentTimeProfile != null
                     ? controller.CurrentTimeProfile.DisplayName
                     : controller.CurrentPhase.ToString();
                 string weather = controller.ActiveWeather != null
                     ? controller.ActiveWeather.DisplayName
                     : "None";
-                statusText.text = (day + "  |  " + phase + "\n" +
-                    weather + "  |  " + Mathf.RoundToInt(controller.WeatherIntensity * 100f) + "%").ToUpperInvariant();
+                statusText.text = (location + "\n" + phase + "  |  " + weather).ToUpperInvariant();
             }
         }
 

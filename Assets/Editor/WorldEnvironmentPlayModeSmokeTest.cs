@@ -237,8 +237,8 @@ namespace DiviniumShardana.Editor
             Require(controller.PrincipalWeather != null && controller.PrincipalWeather.WeatherId == "overcast",
                 "The prologue day did not use its fixed principal weather.");
             Require(!controller.HasWeatherOverride, "Gameplay started with an unexpected weather override.");
-            Require(debugView.StatusText.text.Contains("TRAINING DAY", StringComparison.OrdinalIgnoreCase),
-                "Environment debug HUD did not show the English day name.");
+            Require(debugView.StatusText.text.Contains(DiviniumShardana.Mapping.MapSystemController.Instance.AreaDefinition.DisplayName.Resolve(), StringComparison.OrdinalIgnoreCase) &&
+                !debugView.StatusText.text.Contains("%"), "Environment HUD did not show the location without weather intensity.");
         }
 
         private static void BeginPausedTransitionTest()
@@ -280,8 +280,8 @@ namespace DiviniumShardana.Editor
             Require(controller.FindWeatherProfile("overcast").DisplayName == "Nuvoloso",
                 "Italian UI_World weather localization is missing.");
             Require(terminal.GetPrompt() == "Prova fase del mondo", "Italian terminal prompt localization is missing.");
-            Require(debugView.StatusText.text.Contains("GIORNATA", StringComparison.OrdinalIgnoreCase),
-                "Environment debug HUD did not refresh after changing locale.");
+            Require(debugView.StatusText.text.Contains(DiviniumShardana.Mapping.MapSystemController.Instance.AreaDefinition.DisplayName.Resolve(), StringComparison.OrdinalIgnoreCase),
+                "Environment HUD location did not refresh after changing locale.");
             SetLocale("en");
 
             Require(controller.SetPhase(TimeOfDayPhase.Night, 0f), "Could not set night before terminal test.");

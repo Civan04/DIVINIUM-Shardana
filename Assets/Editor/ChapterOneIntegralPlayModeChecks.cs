@@ -56,10 +56,10 @@ namespace DiviniumShardana.Editor
             pointer = false;
             string saveId = GameSaveManager.Load(Session.ActiveSlotIndex).saveId;
             Require(!World.IsPickupCollected(ChapterOneOpeningContentBuilder.WeightId), "Fresh Cells already owns the Weight.");
-            yield return Walk(0f, -5f); yield return Walk(-0.8f, -6f);
+            yield return Walk(0f, -2.7f);
             yield return Interact(Object.FindFirstObjectByType<StoryObjectInspectionInteractable>());
             Require(World.IsPickupCollected(ChapterOneOpeningContentBuilder.WeightId), "Weight interaction did not persist.");
-            yield return Walk(0f, -4f); yield return Walk(0f, 6.1f);
+            yield return Walk(0f, -2f);
             yield return Interact(Object.FindObjectsByType<StorySequenceInteractable>(FindObjectsSortMode.None)
                 .Single(value => value.Sequence.SequenceId == ChapterOneContentBuilder.CellsSequenceId));
             yield return Slides("gf01_cells_departure", 2);
@@ -74,6 +74,12 @@ namespace DiviniumShardana.Editor
             yield return Ready("Chapter01_Veins");
             Require(Party.Members.All(member => member.currentHealth == Party.GetMaximumHealth(member)), "Authored post-Ordalia recovery missing.");
             yield return Walk(0f, -18.7f);
+            var jonahActor = Object.FindObjectsByType<NpcDialogueInteractable>(FindObjectsSortMode.None)
+                .Single(value => value.DefaultDialogue.ConversationId == ChapterOneContentBuilder.JonahIntroductionDialogueId);
+            var jonahVisual = jonahActor.transform.Find(JonahSpriteBuilder.VisualName);
+            Require(jonahVisual != null && jonahVisual.GetComponent<PlayerSpritePresenter>().AnimationProfile != null &&
+                jonahVisual.GetComponentInChildren<SpriteRenderer>().sprite.name.StartsWith("jonah_"),
+                "Jonah's real overworld sprite is missing at the natural introduction.");
             yield return Interact(Object.FindObjectsByType<NpcDialogueInteractable>(FindObjectsSortMode.None)
                 .Single(value => value.DefaultDialogue.ConversationId == ChapterOneContentBuilder.JonahIntroductionDialogueId));
             yield return Dialogue(ChapterOneContentBuilder.JonahIntroductionDialogueId);
@@ -167,7 +173,8 @@ namespace DiviniumShardana.Editor
                 if (NarrativeSlideshowController.IsPlaying)
                 { Require(ordeal && !pact, "Unexpected battle narrative."); yield return Slides("gf01_arena_pact", 6); pact = true; continue; }
                 eye |= combat.Session.Party.Any(value => value.HasUsedTechnique("kaelo.eye_of_the_abyss"));
-                if (combat.View.presentationPlayer.IsPresenting || combat.View.presentationPlayer.IsOpening) { yield return null; continue; }
+                if (combat.View.presentationPlayer.IsPresenting || combat.View.presentationPlayer.IsOpening ||
+                    combat.View.presentationPlayer.IsClosing) { yield return null; continue; }
                 string mode = combat.CurrentSelectionMode;
                 if (mode == "Commands")
                 {
@@ -214,14 +221,15 @@ namespace DiviniumShardana.Editor
             var interaction = Player.GetComponent<PlayerInteraction>();
             if (!ReferenceEquals(interaction.RefreshTarget(), actor))
             {
-                // Turn using ordinary movement, never by editing the player's transform.
-                var direction = Vector3.ProjectOnPlane(actor.InteractionTransform.position - Player.transform.position, Vector3.up).normalized;
-                yield return PathChecks.Walk(Player, actor.InteractionTransform.position - direction * 1.4f);
-                yield return PathChecks.Walk(Player, actor.InteractionTransform.position - direction * 0.5f);
+                // Turn/approach with ordinary input; solid furniture may stop us before the interaction point.
+                double deadline = EditorApplication.timeSinceStartup + .8d;
+                while (!ReferenceEquals(interaction.RefreshTarget(), actor) && EditorApplication.timeSinceStartup < deadline)
+                    yield return PathChecks.Push(Player, actor.InteractionTransform.position, .04f);
             }
             Require(ReferenceEquals(interaction.RefreshTarget(), actor), "Interaction approach failed: " + ((Component)actor).name +
                 "; player=" + Player.transform.position + "; target=" + actor.InteractionTransform.position +
-                "; facing=" + Player.transform.forward + "; available=" + actor.CanInteract(Player.gameObject));
+                "; facing=" + Player.transform.forward + "; available=" + actor.CanInteract(Player.gameObject) +
+                "; selected=" + (interaction.RefreshTarget() as Component)?.name);
             yield return PathChecks.Interact(((Component)actor).name);
         }
         private static IEnumerator Walk(float x, float z) => PathChecks.Walk(Player, new Vector3(x, 0f, z));

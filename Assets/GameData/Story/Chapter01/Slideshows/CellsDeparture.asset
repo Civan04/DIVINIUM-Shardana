@@ -14,30 +14,45 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Story.NarrativeSlideshowDefinition
   slideshowId: gf01_cells_departure
   skippable: 1
+  worldOverlay: 0
+  fadeThroughBlack: 0
+  dialogueOverWorld: 1
+  musicIntro: {fileID: 0}
+  musicLoop: {fileID: 0}
   slides:
-  - image: {fileID: 21300000, guid: 2aa655a2837f1e56bac99dcb7b244682, type: 3}
+  - image: {fileID: 0}
     title:
-      tableName: UI_Story
-      entryKey:
-      englishFallback: Guard
-      italianFallback: Guardia
+      tableName: GameData
+      entryKey: 
+      englishFallback: 
+      italianFallback: 
     body:
       tableName: UI_Story
       entryKey: TXT_ND_C1_004_01
       englishFallback: It's your turn.
-      italianFallback: "\u00C8 il tuo turno."
-    minimumDuration: 0.15
-    autoAdvanceDelay: 0
-  - image: {fileID: 21300000, guid: 2aa655a2837f1e56bac99dcb7b244682, type: 3}
-    title:
+      italianFallback: "\xC8 il tuo turno."
+    speakerName:
       tableName: UI_Story
-      entryKey:
+      entryKey: gf01.speaker.guard
       englishFallback: Guard
       italianFallback: Guardia
+    minimumDuration: 0.15
+    autoAdvanceDelay: 0
+  - image: {fileID: 0}
+    title:
+      tableName: GameData
+      entryKey: 
+      englishFallback: 
+      italianFallback: 
     body:
       tableName: UI_Story
       entryKey: TXT_ND_C1_004_02
       englishFallback: Mind the step.
       italianFallback: Attento al gradino.
+    speakerName:
+      tableName: UI_Story
+      entryKey: gf01.speaker.guard
+      englishFallback: Guard
+      italianFallback: Guardia
     minimumDuration: 0.15
     autoAdvanceDelay: 0

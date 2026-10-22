@@ -24,9 +24,9 @@ MonoBehaviour:
     englishFallback: A sealed prison beneath Atlantis.
     italianFallback: Una prigione sigillata sotto Atlantide.
   worldBounds:
-    m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 8, y: 4, z: 10}
-  minimapOrthographicSize: 6
+    m_Center: {x: 4, y: 0, z: -2}
+    m_Extent: {x: 7, y: 4, z: 6}
+  minimapOrthographicSize: 7
   mapCameraHeight: 32
   revealRadius: 5.5
   fogResolution: 128

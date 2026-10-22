@@ -11,7 +11,12 @@ namespace DiviniumShardana.Gameplay
         [SerializeField] private Animator animator;
         [SerializeField] private Transform billboardRoot;
         [SerializeField] private Transform targetCamera;
+        [SerializeField, Tooltip("Enable only when this view needs sprites to lean with the camera, e.g. an overhead shot.")]
+        private bool alignToCameraPitch;
         [SerializeField] private PlayerSpriteAnimationProfile animationProfile;
+        [SerializeField] private Transform sceneMotionSource;
+        [SerializeField] private Vector3 sceneFacing = Vector3.back;
+        [SerializeField] private bool useUnscaledSceneTime;
         [SerializeField, Min(0f)] private float idleBobAmount = 0.025f;
         [SerializeField, Min(0f)] private float movementBobAmount = 0.055f;
 
@@ -22,9 +27,22 @@ namespace DiviniumShardana.Gameplay
         private PlayerSpritePose activePose;
         private float poseTimeRemaining;
         private Vector3 poseFacing;
+        private Vector3 previousScenePosition;
+        private bool cardinalFacing;
 
         public PlayerSpriteAnimationProfile AnimationProfile => animationProfile;
         public PlayerSpritePose ActivePose => activePose;
+        public Transform MotionRoot => motor != null ? motor.transform : sceneMotionSource != null ? sceneMotionSource : transform;
+        public SpriteRenderer Renderer => spriteRenderer;
+
+        public void FaceTowards(Vector3 position)
+        {
+            Vector3 offset = Vector3.ProjectOnPlane(position - MotionRoot.position, Vector3.up);
+            if (offset.sqrMagnitude < .0001f || motor != null) return;
+            facingDirection = offset.normalized;
+            cardinalFacing = true;
+            ClearPose();
+        }
 
         public bool PlayPose(PlayerSpritePose pose, float duration, Vector3 worldFacing)
         {
@@ -64,6 +82,11 @@ namespace DiviniumShardana.Gameplay
             ClearPose();
         }
 
+        private void OnEnable()
+        {
+            if (sceneMotionSource != null) previousScenePosition = sceneMotionSource.position;
+        }
+
         private static readonly int SpeedParameter = Animator.StringToHash("Speed");
         private static readonly int MovingParameter = Animator.StringToHash("IsMoving");
         private static readonly int RunningParameter = Animator.StringToHash("IsRunning");
@@ -84,7 +107,7 @@ namespace DiviniumShardana.Gameplay
             }
 
             baseLocalPosition = billboardRoot.localPosition;
-            facingDirection = motor != null ? motor.FacingDirection : Vector3.forward;
+            facingDirection = motor != null ? motor.FacingDirection : sceneMotionSource != null ? sceneFacing : Vector3.forward;
             CacheAnimatorParameters();
         }
 
@@ -108,11 +131,19 @@ namespace DiviniumShardana.Gameplay
 
             if (cameraTransform != null)
             {
-                billboardRoot.rotation = cameraTransform.rotation;
+                Quaternion rotation = cameraTransform.rotation;
+                if (!alignToCameraPitch)
+                {
+                    Vector3 forward = Vector3.ProjectOnPlane(cameraTransform.forward, Vector3.up);
+                    if (forward.sqrMagnitude < .0001f) forward = Vector3.Cross(cameraTransform.right, Vector3.up);
+                    if (forward.sqrMagnitude > .0001f) rotation = Quaternion.LookRotation(forward, Vector3.up);
+                }
+                if (billboardRoot.rotation != rotation) billboardRoot.rotation = rotation;
             }
             if (animationProfile != null)
             {
-                UpdateDirectionalSprite(cameraTransform, Time.deltaTime);
+                UpdateDirectionalSprite(cameraTransform,
+                    motor == null && useUnscaledSceneTime ? Time.unscaledDeltaTime : Time.deltaTime);
             }
             else if (cameraTransform != null && spriteRenderer != null && motor != null && motor.IsMoving)
             {
@@ -129,6 +160,15 @@ namespace DiviniumShardana.Gameplay
 
             bool moving = motor != null && motor.IsMoving;
             bool running = moving && motor.IsRunning;
+            Vector3 velocity = motor != null ? motor.PlanarVelocity : Vector3.zero;
+            if (motor == null && sceneMotionSource != null)
+            {
+                Vector3 displacement = Vector3.ProjectOnPlane(sceneMotionSource.position - previousScenePosition, Vector3.up);
+                previousScenePosition = sceneMotionSource.position;
+                // Scene cuts and restored arrivals are not walking animation.
+                moving = deltaTime > 0f && displacement.sqrMagnitude > 0.000001f && displacement.sqrMagnitude < 4f;
+                velocity = displacement;
+            }
             if (activePose != PlayerSpritePose.None)
             {
                 if (moving || poseTimeRemaining <= 0f)
@@ -142,9 +182,7 @@ namespace DiviniumShardana.Gameplay
                     Sprite poseSprite = animationProfile.SamplePose(poseDirection, activePose);
                     if (poseSprite != null)
                     {
-                        spriteRenderer.sprite = poseSprite;
-                        spriteRenderer.flipX = false;
-                        billboardRoot.localPosition = baseLocalPosition;
+                        ApplySprite(poseSprite);
                         poseTimeRemaining = Mathf.Max(0f, poseTimeRemaining - deltaTime);
                         return;
                     }
@@ -153,7 +191,8 @@ namespace DiviniumShardana.Gameplay
             }
             if (moving)
             {
-                facingDirection = motor.PlanarVelocity.normalized;
+                cardinalFacing = false;
+                facingDirection = velocity.normalized;
                 animationCycle = Mathf.Repeat(animationCycle + deltaTime / animationProfile.CycleDuration(running), 1f);
             }
             else
@@ -165,15 +204,28 @@ namespace DiviniumShardana.Gameplay
                 }
             }
 
-            PlayerSpriteDirection direction = ResolveDirection(facingDirection,
-                cameraTransform != null ? cameraTransform.rotation : Quaternion.identity);
+            Quaternion cameraRotation = cameraTransform != null ? cameraTransform.rotation : Quaternion.identity;
+            PlayerSpriteDirection direction = cardinalFacing
+                ? ResolveCardinalDirection(facingDirection, cameraRotation)
+                : ResolveDirection(facingDirection, cameraRotation);
             Sprite sprite = animationProfile.Sample(direction, moving, running, animationCycle);
             if (sprite != null)
             {
-                spriteRenderer.sprite = sprite;
+                ApplySprite(sprite);
             }
-            spriteRenderer.flipX = false;
-            billboardRoot.localPosition = baseLocalPosition;
+            else ResetSpriteTransform();
+        }
+
+        private void ApplySprite(Sprite sprite)
+        {
+            if (spriteRenderer.sprite != sprite) spriteRenderer.sprite = sprite;
+            ResetSpriteTransform();
+        }
+
+        private void ResetSpriteTransform()
+        {
+            if (spriteRenderer.flipX) spriteRenderer.flipX = false;
+            if (billboardRoot.localPosition != baseLocalPosition) billboardRoot.localPosition = baseLocalPosition;
         }
 
         public static PlayerSpriteDirection ResolveDirection(Vector3 worldDirection, Quaternion cameraRotation)
@@ -207,12 +259,37 @@ namespace DiviniumShardana.Gameplay
             return vertical < 0f ? PlayerSpriteDirection.Front : PlayerSpriteDirection.Back;
         }
 
+        public static PlayerSpriteDirection ResolveCardinalDirection(Vector3 worldDirection, Quaternion cameraRotation)
+        {
+            Vector3 right = Vector3.ProjectOnPlane(cameraRotation * Vector3.right, Vector3.up).normalized;
+            Vector3 forward = Vector3.Cross(right, Vector3.up);
+            float horizontal = Vector3.Dot(worldDirection, right);
+            float vertical = Vector3.Dot(worldDirection, forward);
+            if (Mathf.Abs(horizontal) > Mathf.Abs(vertical))
+                return horizontal < 0 ? PlayerSpriteDirection.Left : PlayerSpriteDirection.Right;
+            return vertical < 0 ? PlayerSpriteDirection.Front : PlayerSpriteDirection.Back;
+        }
+
         public void Configure(PlayerMotor playerMotor, SpriteRenderer renderer, Transform visualRoot)
         {
             motor = playerMotor;
             spriteRenderer = renderer;
             billboardRoot = visualRoot;
             baseLocalPosition = visualRoot != null ? visualRoot.localPosition : Vector3.zero;
+        }
+
+        public void ConfigureSceneActor(PlayerSpriteAnimationProfile profile, Transform motionSource,
+            SpriteRenderer renderer, Transform visualRoot, Vector3 initialFacing, bool unscaledTime = false)
+        {
+            Configure(null, renderer, visualRoot);
+            animationProfile = profile;
+            sceneMotionSource = motionSource;
+            sceneFacing = Vector3.ProjectOnPlane(initialFacing, Vector3.up).normalized;
+            if (sceneFacing.sqrMagnitude < 0.001f) sceneFacing = Vector3.back;
+            facingDirection = sceneFacing;
+            cardinalFacing = false;
+            useUnscaledSceneTime = unscaledTime;
+            previousScenePosition = motionSource != null ? motionSource.position : Vector3.zero;
         }
 
         private void CacheAnimatorParameters()

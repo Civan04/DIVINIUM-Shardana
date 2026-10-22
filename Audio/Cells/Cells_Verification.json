@@ -1,0 +1,49 @@
+{
+  "status": "native_render_verified_see_README_for_approval_and_integration",
+  "furnace_version": "0.6.8.3",
+  "native_format": 127,
+  "module_sha256": "1b63d8f4df65530cd92c15edbc6a348dfe03b8672e89468ff2aea7625a942a27",
+  "sample_manifest_sha256": "b8176d32c855d13fff8b6f449ecd70b8962357446ffafc2d4a4b6cee6f8e2e0d",
+  "audio_origin": "Original score; piano, harp and pitched marimba from CC0 VCSL recordings, rendered by Furnace YMZ280B",
+  "sample_rate": 44100,
+  "channels": 2,
+  "pcm_bits": 16,
+  "time_signature": "6/8",
+  "dotted_quarter_bpm": 42.857142857142854,
+  "quarter_bpm": 64.28571428571429,
+  "intro_seconds": 11.2,
+  "cycle_seconds": 89.6,
+  "runtime_opening_seconds": 100.8,
+  "runtime_opening_wrap_delta_full_scale": [
+    0.000732421875,
+    0.000885009765625
+  ],
+  "postprocessing": "Exact cycle trimming; 4s preview-only fade, no loop fade or export normalization",
+  "checks": {
+    "preview": {
+      "duration_seconds": 112.0,
+      "peak_dbfs": -11.79347762245943,
+      "rms_dbfs": -32.84244775886259,
+      "clipped_samples": 0,
+      "stereo_difference_samples": 4827124
+    },
+    "loop": {
+      "duration_seconds": 89.6,
+      "peak_dbfs": -11.789356692652294,
+      "rms_dbfs": -32.400129375162564,
+      "clipped_samples": 0,
+      "stereo_difference_samples": 3877110,
+      "wrap_delta_full_scale": [
+        0.000579833984375,
+        0.000885009765625
+      ]
+    }
+  },
+  "not_verified_by_renderer": [
+    "Artistic approval and physical speaker/headphone audition",
+    "Unity playback and integration: see operational note"
+  ],
+  "Cells_Preview.wav_sha256": "08dfba7866d70f7ba6348ce3d228e7143010c923ad44acd308d056486d5e7848",
+  "Cells_Loop.wav_sha256": "26cc5359565878443cb9b1677a241c7b44b1302d4c3074f0773d413df9d67d95",
+  "Cells_Intro.wav_sha256": "9b8767d9bfe7fccf61610441d2b123056bbcf8493664ce00f2fecc2ebff6a7d4"
+}

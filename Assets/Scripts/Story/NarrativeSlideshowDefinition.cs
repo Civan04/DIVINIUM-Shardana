@@ -13,12 +13,14 @@ namespace DiviniumShardana.Story
             new LocalizedGameText();
         [SerializeField] private LocalizedGameText body =
             new LocalizedGameText();
+        [SerializeField] private LocalizedGameText speakerName = new LocalizedGameText();
         [SerializeField, Min(0f)] private float minimumDuration = 0.6f;
         [SerializeField, Min(0f)] private float autoAdvanceDelay;
 
         public Sprite Image => image;
         public LocalizedGameText Title => title;
         public LocalizedGameText Body => body;
+        public LocalizedGameText SpeakerName => speakerName;
         public float MinimumDuration => minimumDuration;
         public float AutoAdvanceDelay => autoAdvanceDelay;
 
@@ -44,9 +46,12 @@ namespace DiviniumShardana.Story
         {
             title ??= new LocalizedGameText();
             body ??= new LocalizedGameText();
+            speakerName ??= new LocalizedGameText();
             minimumDuration = Mathf.Max(0f, minimumDuration);
             autoAdvanceDelay = Mathf.Max(0f, autoAdvanceDelay);
         }
+
+        public void ConfigureSpeaker(LocalizedGameText speaker) => speakerName = speaker ?? new LocalizedGameText();
     }
 
     [CreateAssetMenu(
@@ -58,6 +63,7 @@ namespace DiviniumShardana.Story
         [SerializeField] private bool skippable = true;
         [SerializeField] private bool worldOverlay;
         [SerializeField] private bool fadeThroughBlack;
+        [SerializeField] private bool dialogueOverWorld;
         [Header("Music (optional)")]
         [SerializeField] private AudioClip musicIntro;
         [SerializeField] private AudioClip musicLoop;
@@ -68,6 +74,7 @@ namespace DiviniumShardana.Story
         public bool Skippable => skippable;
         public bool WorldOverlay => worldOverlay;
         public bool FadeThroughBlack => fadeThroughBlack;
+        public bool DialogueOverWorld => dialogueOverWorld;
         public AudioClip MusicIntro => musicIntro;
         public AudioClip MusicLoop => musicLoop;
         public IReadOnlyList<NarrativeSlide> Slides => slides;
@@ -90,6 +97,7 @@ namespace DiviniumShardana.Story
         }
 
         public void ConfigureBlackTransitions(bool enabled) => fadeThroughBlack = enabled;
+        public void ConfigureWorldDialogue(bool enabled) => dialogueOverWorld = enabled;
 
         public void ConfigureMusic(AudioClip intro, AudioClip loop)
         {
@@ -99,6 +107,11 @@ namespace DiviniumShardana.Story
 
         public bool IsValid(out string error)
         {
+            if (dialogueOverWorld && (worldOverlay || fadeThroughBlack))
+            {
+                error = "World dialogue cannot also be a logo overlay or a black slideshow.";
+                return false;
+            }
             if (musicIntro != null && musicLoop == null)
             {
                 error = "Slideshow music intro requires a loop.";
