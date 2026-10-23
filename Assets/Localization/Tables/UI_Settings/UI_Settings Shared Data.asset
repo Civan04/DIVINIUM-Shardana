@@ -591,6 +591,18 @@ MonoBehaviour:
     m_Key: settings.binding.controller.pause.help
     m_Metadata:
       m_Items: []
+  - m_Id: 41663500829298688
+    m_Key: settings.binding.dialogue_auto.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41663500862853120
+    m_Key: settings.binding.dialogue_fast.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41663500862853121
+    m_Key: settings.binding.dialogue_log.label
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

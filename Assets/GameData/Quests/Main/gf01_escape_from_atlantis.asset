@@ -38,10 +38,12 @@ MonoBehaviour:
     description:
       tableName: GameData
       entryKey: quest.objective.gf01_leave_cells.description
-      englishFallback: Esamina il deposito degli oggetti confiscati e raggiungi l'Arena.
-      italianFallback: Esamina il deposito degli oggetti confiscati e raggiungi l'Arena.
+      englishFallback: Esamina il deposito, raccogli il Piccolo peso inciso e raggiungi
+        la grata.
+      italianFallback: Esamina il deposito, raccogli il Piccolo peso inciso e raggiungi
+        la grata.
     requiredAmount: 1
-    mapMarkerId:
+    mapMarkerId: 
     objectiveKind: 5
     targetId: gf01_cells_to_arena
   - objectiveId: gf01_defeat_ordeal
@@ -51,7 +53,7 @@ MonoBehaviour:
       englishFallback: Survive the Ordeal Warrior's trial.
       italianFallback: Sopravvivi alla prova del Guerriero dell'Ordalia.
     requiredAmount: 1
-    mapMarkerId:
+    mapMarkerId: 
     objectiveKind: 3
     targetId: gf01_ordeal
   - objectiveId: gf01_accept_pact
@@ -61,7 +63,7 @@ MonoBehaviour:
       englishFallback: Survive the Arena and witness the anonymous Pact.
       italianFallback: Sopravvivi all'Arena e assisti al Patto anonimo.
     requiredAmount: 1
-    mapMarkerId:
+    mapMarkerId: 
     objectiveKind: 5
     targetId: gf01_arena_pact_and_fall
   - objectiveId: gf01_meet_jonah
@@ -71,7 +73,7 @@ MonoBehaviour:
       englishFallback: Meet the prisoner who escaped into the Veins.
       italianFallback: Incontra il prigioniero fuggito nelle Vene.
     requiredAmount: 1
-    mapMarkerId:
+    mapMarkerId: 
     objectiveKind: 4
     targetId: gf01_jonah_introduction
   - objectiveId: gf01_clear_patrol
@@ -81,7 +83,7 @@ MonoBehaviour:
       englishFallback: Defeat the patrol blocking the lower channels.
       italianFallback: Sconfiggi la pattuglia che blocca i canali inferiori.
     requiredAmount: 1
-    mapMarkerId:
+    mapMarkerId: 
     objectiveKind: 3
     targetId: gf01_veins_patrol
   - objectiveId: gf01_balance_flows
@@ -91,7 +93,7 @@ MonoBehaviour:
       englishFallback: Raggiungi il collettore dal corridoio di servizio e riaprilo.
       italianFallback: Raggiungi il collettore dal corridoio di servizio e riaprilo.
     requiredAmount: 1
-    mapMarkerId:
+    mapMarkerId: 
     objectiveKind: 6
     targetId: gf01_veins_flow
   - objectiveId: gf01_open_bocche
@@ -101,7 +103,7 @@ MonoBehaviour:
       englishFallback: Apri le Bocche dal comando della Diga.
       italianFallback: Apri le Bocche dal comando della Diga.
     requiredAmount: 1
-    mapMarkerId:
+    mapMarkerId: 
     objectiveKind: 0
     targetId: pz_c1_ven_04
   - objectiveId: gf01_leave_veins
@@ -111,7 +113,7 @@ MonoBehaviour:
       englishFallback: Open the final dam and leave the Veins.
       italianFallback: Apri la diga finale e lascia le Vene.
     requiredAmount: 1
-    mapMarkerId:
+    mapMarkerId: 
     objectiveKind: 5
     targetId: gf01_veins_exit
   - objectiveId: gf01_close_first_evening
@@ -121,7 +123,7 @@ MonoBehaviour:
       englishFallback: Concludi la prima serata a Sa Domu.
       italianFallback: Concludi la prima serata a Sa Domu.
     requiredAmount: 1
-    mapMarkerId:
+    mapMarkerId: 
     objectiveKind: 5
     targetId: gf01_first_evening
   rewards:

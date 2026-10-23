@@ -619,6 +619,18 @@ MonoBehaviour:
     m_Localized: Changes the controller button used to open or close the pause menu.
     m_Metadata:
       m_Items: []
+  - m_Id: 41663500829298688
+    m_Localized: 'Dialogue: auto advance'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41663500862853120
+    m_Localized: 'Dialogue: fast forward'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41663500862853121
+    m_Localized: 'Dialogue: conversation log'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

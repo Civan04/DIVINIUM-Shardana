@@ -130,9 +130,9 @@ namespace DiviniumShardana.Editor.Tests
         public void SlideshowCompactLayoutUsesOnlyExistingUniqueRectTransforms()
         {
             var view = CreateSlideshowView();
-            Assert.That(view.compactLayout.Length, Is.EqualTo(8));
+            Assert.That(view.compactLayout.Length, Is.EqualTo(6));
             Assert.That(view.compactLayout.All(element => element.target != null && element.target.IsChildOf(view.transform)), Is.True);
-            Assert.That(view.compactLayout.Select(element => element.target).Distinct().Count(), Is.EqualTo(8));
+            Assert.That(view.compactLayout.Select(element => element.target).Distinct().Count(), Is.EqualTo(6));
         }
 
         [Test]
@@ -188,9 +188,9 @@ namespace DiviniumShardana.Editor.Tests
             int notifications = 0;
             world.Changed += () => notifications++;
             var inspection = CreateInspection();
-            Assert.That(inspection.Interact(null), Is.EqualTo("inspection\ncollected"));
+            Assert.That(inspection.Interact(null), Is.Empty);
             Assert.That(inspection.IsCollected, Is.True);
-            Assert.That(inspection.Interact(null), Is.EqualTo("repeat"));
+            Assert.That(inspection.Interact(null), Is.Empty);
             var after = new GameSaveData();
             inventory.CaptureSave(after);
             Assert.That(JsonUtility.ToJson(after), Is.EqualTo(JsonUtility.ToJson(before)));
@@ -212,7 +212,7 @@ namespace DiviniumShardana.Editor.Tests
             Assert.That(inspection.IsCollected, Is.False);
             world.RestoreSave(data);
             Assert.That(inspection.IsCollected, Is.True);
-            Assert.That(inspection.Interact(null), Is.EqualTo("repeat"));
+            Assert.That(inspection.Interact(null), Is.Empty);
             world.CaptureSave(data);
             Assert.That(data.customData.Single(entry => entry.key == "future.unknown").value, Is.EqualTo("preserve"));
         }
@@ -261,16 +261,15 @@ namespace DiviniumShardana.Editor.Tests
         }
 
         [Test]
-        public void GuardsUseExactlyTheTwoApprovedLinesAndPreserveTheDestination()
+        public void GuardUsesTheRevisedApprovedConversationAndPreservesTheDestination()
         {
             var departure = AssetDatabase.LoadAssetAtPath<StorySequenceDefinition>("Assets/GameData/Story/Chapter01/Sequences/CellsDeparture.asset");
             Assert.That(departure.DestinationSceneName, Is.EqualTo("Chapter01_Arena"));
             Assert.That(departure.DestinationArrivalId, Is.EqualTo("arena_entry"));
-            Assert.That(departure.Slideshow.Slides.Count, Is.EqualTo(2));
-            Assert.That(departure.Slideshow.Slides[0].Body.EntryKey, Is.EqualTo("TXT_ND_C1_004_01"));
-            Assert.That(departure.Slideshow.Slides[0].Body.ItalianFallback, Is.EqualTo("È il tuo turno."));
-            Assert.That(departure.Slideshow.Slides[1].Body.EntryKey, Is.EqualTo("TXT_ND_C1_004_02"));
-            Assert.That(departure.Slideshow.Slides[1].Body.ItalianFallback, Is.EqualTo("Attento al gradino."));
+            Assert.That(departure.Slideshow, Is.Null);
+            Assert.That(departure.Dialogue.Nodes.Where(n => n.type == DiviniumShardana.Dialogue.DialogueNodeType.Line)
+                .Select(s => s.text.ItalianFallback), Is.EqualTo(ChapterOneCellsOpeningBuilder.DepartureLines));
+            Assert.That(departure.TransitionStyle, Is.EqualTo(DiviniumShardana.UI.LoadingTransitionStyle.Cinematic));
         }
 
         [Test]
@@ -345,7 +344,9 @@ namespace DiviniumShardana.Editor.Tests
             Assert.That(point.Description.Resolve(), Is.EqualTo("Una catena striscia oltre il muro. Qualcuno respira."));
             Assert.That(point.RepeatDescription.Resolve(), Is.EqualTo("Il respiro continua, dall'altra parte."));
             point.Interact(null);
-            Assert.That(point.Interact(null), Does.Contain("Il respiro continua, dall'altra parte."));
+            Assert.That(point.Interact(null), Is.Empty, "Inspections must not create discovery banners over mission notifications.");
+            Assert.That(point.IsDiscovered, Is.True);
+            Assert.That(point.RepeatDescription.Resolve(), Is.EqualTo("Il respiro continua, dall'altra parte."));
         }
 
         [Test]

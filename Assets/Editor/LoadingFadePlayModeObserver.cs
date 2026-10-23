@@ -40,6 +40,9 @@ namespace DiviniumShardana.Editor
             var loading = LoadingScreen.Instance;
             if (loading == null || !LoadingScreen.IsLoading) { previous = LoadingScreenPhase.Hidden; return; }
             var view = loading.GetComponentInChildren<LoadingScreenView>(true);
+            if (loading.ActiveTransitionStyle == LoadingTransitionStyle.Cinematic)
+                Require(view.ContentGroup.alpha == 0f && view.SpiralGroup.alpha == 0f,
+                    "A cinematic scene transfer exposed loading text, tips, progress or spiral.");
             Require(!PlayerInputReader.CanReadGameplayInput && Time.timeScale == 0f,
                 "Gameplay became interactive while a scene transition was still visible.");
             if (loading.Phase == LoadingScreenPhase.FadingOut || loading.Phase == LoadingScreenPhase.FadingIn)

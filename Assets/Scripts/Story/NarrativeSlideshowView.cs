@@ -2,6 +2,9 @@ using UnityEngine;
 using UnityEngine.UI;
 using DiviniumShardana.Settings;
 using UnityEngine.Serialization;
+using DiviniumShardana.Gameplay;
+using DiviniumShardana.UI;
+using UnityEngine.InputSystem;
 
 namespace DiviniumShardana.Story
 {
@@ -34,6 +37,8 @@ namespace DiviniumShardana.Story
         private Color previousBackdropColor;
         private bool dialogueOverWorld;
         private Color authoredBackdropColor;
+        private FontStyle? authoredBodyStyle;
+        private bool thoughtPresentation;
 
         public void SetWorldDialogue(bool enabled)
         {
@@ -44,14 +49,35 @@ namespace DiviniumShardana.Story
                 backdrop.color = enabled ? Color.clear : authoredBackdropColor;
             }
             dialogueOverWorld = enabled;
+            RefreshDialogueFrame();
+            previousCanvasScale = -1f;
             if (illustrationVeil != null) illustrationVeil.gameObject.SetActive(!enabled);
         }
 
-        public void SetContent(string speaker, string body)
+        public void SetContent(string speaker, string body, bool innerThought = false)
         {
+            authoredBodyStyle ??= bodyText.fontStyle;
+            if (thoughtPresentation != innerThought) previousCanvasScale = -1f;
+            thoughtPresentation = innerThought;
+            bodyText.fontStyle = innerThought ? FontStyle.Italic : authoredBodyStyle.Value;
             speakerNameText.text = speaker ?? string.Empty;
             speakerNameText.gameObject.SetActive(!string.IsNullOrWhiteSpace(speaker));
             bodyText.text = body ?? string.Empty;
+            RefreshDialogueFrame();
+            previousCanvasScale = -1f;
+        }
+
+        private bool UsesDialogueBox => dialogueOverWorld || (speakerNameText != null && !string.IsNullOrWhiteSpace(speakerNameText.text));
+        public GameObject dialogueFrame;
+
+        private void RefreshDialogueFrame()
+        {
+            bool boxed = (UsesDialogueBox || frameNarration) && !worldOverlayEnabled;
+            if (dialogueFrame != null) dialogueFrame.SetActive(boxed);
+            if (subtitleBackground == null || baseSubtitleBackgroundColor.a <= 0f) return;
+            Color color = boxed ? DiviniumShardana.UI.DiviniumUiPalette.Abyss(this) : baseSubtitleBackgroundColor;
+            color.a = subtitleBackground.color.a;
+            subtitleBackground.color = color;
         }
 
         public bool HasBlackBackdrop => root != null && root.GetComponent<Image>() != null;
@@ -77,6 +103,11 @@ namespace DiviniumShardana.Story
         public Text continueLabel;
         public Button skipButton;
         public Text skipLabel;
+        public InputGlyphDisplay skipGlyph;
+        public bool frameNarration;
+        public CompactLayoutElement[] narrationLayout = new CompactLayoutElement[0];
+        public CompactLayoutElement[] compactNarrationLayout = new CompactLayoutElement[0];
+        [Min(.15f)] public float advanceBlinkPeriod = .6f;
 
         [Header("Small Screen Readability")]
         public bool responsiveLayout = true;
@@ -85,6 +116,10 @@ namespace DiviniumShardana.Story
         [Min(1f)] public float minimumBodyPixels = 14f;
         [Min(1f)] public float minimumLabelPixels = 12f;
         public CompactLayoutElement[] compactLayout = new CompactLayoutElement[0];
+        public CompactLayoutElement[] thoughtLayout = new CompactLayoutElement[0];
+        public CompactLayoutElement[] compactThoughtLayout = new CompactLayoutElement[0];
+        public CompactLayoutElement[] worldDialogueLayout = new CompactLayoutElement[0];
+        public CompactLayoutElement[] compactWorldDialogueLayout = new CompactLayoutElement[0];
 
         [System.Serializable]
         public sealed class CompactLayoutElement
@@ -100,7 +135,7 @@ namespace DiviniumShardana.Story
 
             public void Apply(bool compact)
             {
-                if (target == null || (!compact && !captured)) return;
+                if (target == null) return;
                 if (!captured)
                 {
                     originalAnchorMin = target.anchorMin;
@@ -163,6 +198,23 @@ namespace DiviniumShardana.Story
             Canvas.willRenderCanvases -= RefreshResponsiveLayout;
         }
 
+        private void LateUpdate()
+        {
+            if (continueLabel != null && frameNarration)
+                continueLabel.enabled = continueButton != null && continueButton.gameObject.activeInHierarchy &&
+                    continueButton.interactable && (GameSettingsStore.ReduceMotion ||
+                    Time.unscaledTime % (advanceBlinkPeriod * 2) < advanceBlinkPeriod);
+            if (skipGlyph == null) return;
+            bool gamepad = PlayerInputReader.LastInputWasGamepadGlobally;
+            var cancel = InputSystem.actions?.FindAction("UI/Cancel", false);
+            string path = gamepad ? "<Gamepad>/buttonEast" : "<Keyboard>/escape";
+            if (cancel != null)
+                foreach (var control in cancel.controls)
+                    if (gamepad ? control.device is Gamepad : control.device is Keyboard)
+                    { path = control.path; break; }
+            skipGlyph.SetControlPath(path, gamepad ? "B" : "Esc");
+        }
+
         private void OnValidate()
         {
             previousCanvasScale = -1f;
@@ -194,7 +246,8 @@ namespace DiviniumShardana.Story
                 ? Color.white
                 : baseBodyColor;
 
-            Color backgroundColor = baseSubtitleBackgroundColor;
+            Color backgroundColor = (UsesDialogueBox || frameNarration) && !worldOverlayEnabled
+                ? DiviniumShardana.UI.DiviniumUiPalette.Abyss(this) : baseSubtitleBackgroundColor;
             backgroundColor.a = GameSettingsStore
                 .GetSubtitleBackgroundAlpha(
                     settings.subtitleBackgroundIndex);
@@ -232,6 +285,23 @@ namespace DiviniumShardana.Story
             previousResponsive = responsiveLayout;
             if (compactLayout != null)
                 foreach (var element in compactLayout) element?.Apply(compact && !worldOverlayEnabled);
+            if (frameNarration && responsiveLayout && !UsesDialogueBox && !worldOverlayEnabled)
+                foreach (var element in compact ? compactNarrationLayout : narrationLayout)
+                {
+                    if (element?.target == null) continue;
+                    element.target.anchorMin = element.anchorMin; element.target.anchorMax = element.anchorMax;
+                    element.target.offsetMin = element.target.offsetMax = Vector2.zero;
+                }
+            if (UsesDialogueBox && !worldOverlayEnabled)
+                foreach (var element in thoughtPresentation
+                    ? (compact ? compactThoughtLayout : thoughtLayout)
+                    : (compact ? compactWorldDialogueLayout : worldDialogueLayout))
+                {
+                    if (element?.target == null) continue;
+                    element.target.anchorMin = element.anchorMin;
+                    element.target.anchorMax = element.anchorMax;
+                    element.target.offsetMin = element.target.offsetMax = Vector2.zero;
+                }
             for (int i = 0; i < responsiveTexts.Length; i++)
             {
                 Text text = responsiveTexts[i];
@@ -246,6 +316,41 @@ namespace DiviniumShardana.Story
                 text.resizeTextMinSize = Mathf.Max(minimum, Mathf.RoundToInt(fonts.y * multiplier));
                 text.resizeTextMaxSize = Mathf.Max(text.resizeTextMinSize, Mathf.RoundToInt(fonts.z * multiplier));
             }
+            if (UsesDialogueBox && !worldOverlayEnabled) FitDialogueBox(canvasScale, viewport);
+            else if (frameNarration && responsiveLayout && !worldOverlayEnabled) FitNarrationBox(canvasScale, viewport, compact);
+        }
+
+        private void FitNarrationBox(float canvasScale, Vector2 viewport, bool compact)
+        {
+            float height = viewport.y / canvasScale;
+            var body = bodyText.rectTransform;
+            float width = viewport.x / canvasScale * (body.anchorMax.x - body.anchorMin.x);
+            var settings = bodyText.GetGenerationSettings(new Vector2(width, 0f)); settings.resizeTextForBestFit = false;
+            float preferred = bodyText.cachedTextGeneratorForLayout.GetPreferredHeight(bodyText.text, settings) /
+                bodyText.pixelsPerUnit / height;
+            float top = Mathf.Clamp(body.anchorMin.y + Mathf.Max(preferred, bodyText.fontSize * 1.4f / height) + .055f, .28f, .75f);
+            subtitleBackground.rectTransform.anchorMax = new Vector2(subtitleBackground.rectTransform.anchorMax.x, top);
+            body.anchorMax = new Vector2(body.anchorMax.x, top - .025f);
+            if (compact) backgroundImage.rectTransform.anchorMin = new Vector2(0, top + .02f);
+        }
+
+        private void FitDialogueBox(float canvasScale, Vector2 viewport)
+        {
+            float height = viewport.y / canvasScale;
+            var body = bodyText.rectTransform;
+            float width = viewport.x / canvasScale * (body.anchorMax.x - body.anchorMin.x);
+            var settings = bodyText.GetGenerationSettings(new Vector2(width, 0f));
+            settings.resizeTextForBestFit = false;
+            float textHeight = bodyText.cachedTextGeneratorForLayout.GetPreferredHeight(bodyText.text, settings) / bodyText.pixelsPerUnit / height;
+            float nameHeight = Mathf.Max(.04f, speakerNameText.fontSize * 1.3f / height);
+            float bodyHeight = Mathf.Max(textHeight, bodyText.fontSize * 1.3f / height) + .01f;
+            float top = Mathf.Clamp(body.anchorMin.y + bodyHeight + nameHeight + .055f, thoughtPresentation ? .25f : .28f, .75f);
+            var background = subtitleBackground.rectTransform;
+            background.anchorMax = new Vector2(background.anchorMax.x, top);
+            var name = speakerNameText.rectTransform;
+            name.anchorMax = new Vector2(name.anchorMax.x, top - .02f);
+            name.anchorMin = new Vector2(name.anchorMin.x, top - .02f - nameHeight);
+            body.anchorMax = new Vector2(body.anchorMax.x, name.anchorMin.y - .015f);
         }
 
         private void HandleSettingsSaved(GameSettingsData settings)
@@ -289,6 +394,7 @@ namespace DiviniumShardana.Story
         {
             CaptureResponsiveDefaults();
             worldOverlayEnabled = enabled;
+            RefreshDialogueFrame();
             SetActionFont(continueLabel, enabled, ref continueFontDefaults, ref continueLabelOffsets);
             SetActionFont(skipLabel, enabled, ref skipFontDefaults, ref skipLabelOffsets);
             if (overlayHiddenGraphics != null)

@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e8c89de5bc410d77b496fd039e7ff00, type: 3}
+  m_Name: CellsWakeup
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Dialogue.DialogueAsset
+  conversationId: gf01_cells_wakeup
+  presentationMode: 0
+  protagonistProfile: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
+  visualNovelBackground: {fileID: 0}
+  startNodeId: line_0
+  nodes:
+  - nodeId: line_0
+    type: 0
+    speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
+    text:
+      tableName: UI_Story
+      entryKey: cells.wakeup.01
+      englishFallback: "Dove mi hanno portato? Perch\xE9 mi tengono qui?"
+      italianFallback: "Dove mi hanno portato? Perch\xE9 mi tengono qui?"
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 1
+    autoAdvanceDelay: 2.5
+    minimumAdvanceDelay: 0.12
+    nextNodeId: line_1
+    choices: []
+    events: []
+  - nodeId: line_1
+    type: 0
+    speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
+    text:
+      tableName: UI_Story
+      entryKey: cells.wakeup.02
+      englishFallback: Devo capire cosa sta succedendo.
+      italianFallback: Devo capire cosa sta succedendo.
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 1
+    autoAdvanceDelay: 2.5
+    minimumAdvanceDelay: 0.12
+    nextNodeId: end
+    choices: []
+    events: []
+  - nodeId: end
+    type: 3
+    speaker: {fileID: 0}
+    text:
+      tableName: Dialogue
+      entryKey: 
+      englishFallback: 
+      italianFallback: 
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 2
+    minimumAdvanceDelay: 0
+    nextNodeId: 
+    choices: []
+    events: []
+  completionMessages: []

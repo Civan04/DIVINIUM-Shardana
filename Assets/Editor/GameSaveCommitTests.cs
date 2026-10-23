@@ -246,7 +246,7 @@ namespace DiviniumShardana.Editor.Tests
             };
             MethodInfo execute = typeof(DialogueController).GetMethod("ExecuteEvents", BindingFlags.Instance | BindingFlags.NonPublic);
             Action recordChoice = () => state.RecordChoice("test_dialogue", "start", 0);
-            Assert.That(execute.Invoke(controller, new object[] { effects, "start", recordChoice }), Is.False);
+            Assert.That(execute.Invoke(controller, new object[] { effects, "start", recordChoice, false }), Is.False);
             Assert.That(state.GetVariable("answer"), Is.Empty);
             Assert.That(state.HasExecutedEvent("test.variable"), Is.False);
             var save = new GameSaveData();
@@ -256,11 +256,11 @@ namespace DiviniumShardana.Editor.Tests
             effects[1].type = DialogueEventType.GiveItem;
             int cap = inventory.FindDefinition("linen_bandage").MaximumQuantity;
             inventory.AddItem("linen_bandage", cap);
-            Assert.That(execute.Invoke(controller, new object[] { effects, "start", recordChoice }), Is.True);
+            Assert.That(execute.Invoke(controller, new object[] { effects, "start", recordChoice, false }), Is.True);
             Assert.That(state.GetVariable("answer"), Is.EqualTo("yes"));
             Assert.That(state.HasExecutedEvent("test.item"), Is.True);
             Assert.That(inventory.PendingRewards.Single().quantity, Is.EqualTo(3));
-            Assert.That(execute.Invoke(controller, new object[] { effects, "start", recordChoice }), Is.True);
+            Assert.That(execute.Invoke(controller, new object[] { effects, "start", recordChoice, false }), Is.True);
             Assert.That(inventory.PendingRewards.Single().quantity, Is.EqualTo(3));
         }
 

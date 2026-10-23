@@ -47,6 +47,12 @@ namespace DiviniumShardana.Gameplay
             movementCamera = cameraTransform;
         }
 
+        public void StopMotion()
+        {
+            planarVelocity = Vector3.zero;
+            verticalVelocity = 0f;
+        }
+
         public void SimulateMovement(Vector2 moveInput, bool sprinting, float deltaTime)
         {
             if (!GameSaveSession.IsGameplayReady || characterController == null || !characterController.enabled || deltaTime <= 0f)

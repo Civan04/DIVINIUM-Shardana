@@ -116,6 +116,7 @@ namespace DiviniumShardana.Quests
         [SerializeField] private LocalizedGameText locationName = new LocalizedGameText();
         [SerializeField, Min(1)] private int expectedLevel = 1;
         [SerializeField] private bool autoCompleteWhenObjectivesComplete = true;
+        [SerializeField] private bool sequentialObjectives;
         [SerializeField] private List<QuestObjectiveDefinition> objectives = new List<QuestObjectiveDefinition>();
         [SerializeField] private QuestRewardDefinition rewards = new QuestRewardDefinition();
 
@@ -126,6 +127,8 @@ namespace DiviniumShardana.Quests
         public LocalizedGameText LocationName => locationName;
         public int ExpectedLevel => expectedLevel;
         public bool AutoCompleteWhenObjectivesComplete => autoCompleteWhenObjectivesComplete;
+        public bool SequentialObjectives => sequentialObjectives;
+        public void ConfigureSequentialObjectives(bool sequential) => sequentialObjectives = sequential;
         public IReadOnlyList<QuestObjectiveDefinition> Objectives => objectives;
         public QuestRewardDefinition Rewards => rewards;
 

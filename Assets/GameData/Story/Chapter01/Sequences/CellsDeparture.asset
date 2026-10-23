@@ -32,9 +32,13 @@ MonoBehaviour:
       questState: 2
       negate: 0
   repeatable: 0
-  slideshow: {fileID: 11400000, guid: 061560d87e22ba005807702bcb4eb260, type: 2}
+  slideshow: {fileID: 0}
+  dialogue: {fileID: 11400000, guid: b88b04f401417eaf1b975db654475388, type: 2}
   unlockFlags: []
-  questEffects: []
+  questEffects:
+  - questId: gf01_escape_from_atlantis
+    state: 1
+    trackWhenActivated: 1
   beginStoryDayId: 
   setTimeOfDayPhase: 0
   immediateTimeChange: 0
@@ -48,3 +52,4 @@ MonoBehaviour:
   destinationSceneName: Chapter01_Arena
   destinationArrivalId: arena_entry
   saveBeforeSceneTransition: 1
+  transitionStyle: 2

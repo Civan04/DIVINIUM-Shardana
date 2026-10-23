@@ -304,25 +304,12 @@ namespace DiviniumShardana.Editor
                 new Vector2(1f, 0.38f),
                 Surface);
             view.subtitleBackground = textBand.GetComponent<Image>();
-            CreatePanel(
-                slideContent.transform,
-                "Gold Rule",
-                new Vector2(0.08f, 0.375f),
-                new Vector2(0.49f, 0.38f),
-                Gold);
-            CreatePanel(
-                slideContent.transform,
-                "Cyan Rule",
-                new Vector2(0.51f, 0.375f),
-                new Vector2(0.92f, 0.38f),
-                Cyan);
-
             view.speakerNameText = CreateText(
                 slideContent.transform,
                 "Speaker Name",
                 "",
                 headingFont,
-                32,
+                40,
                 PrimaryText,
                 TextAnchor.MiddleLeft,
                 new Vector2(0.08f, 0.305f),
@@ -332,11 +319,12 @@ namespace DiviniumShardana.Editor
                 "Body",
                 "Narrative body",
                 bodyFont,
-                22,
+                32,
                 SecondaryText,
                 TextAnchor.UpperLeft,
                 new Vector2(0.08f, 0.16f),
                 new Vector2(0.92f, 0.30f));
+            view.bodyText.resizeTextMinSize = 28;
 
             view.skipButton = CreateButton(
                 overlay.transform,
@@ -359,8 +347,6 @@ namespace DiviniumShardana.Editor
             {
                 Compact(view.backgroundImage, 0f, .6f, 1f, 1f),
                 Compact(view.subtitleBackground, 0f, 0f, 1f, .6f),
-                Compact(slideContent.transform.Find("Gold Rule"), .06f, .595f, .49f, .6f),
-                Compact(slideContent.transform.Find("Cyan Rule"), .51f, .595f, .94f, .6f),
                 Compact(view.speakerNameText, .06f, .485f, .94f, .55f),
                 Compact(view.bodyText, .06f, .145f, .94f, .475f),
                 Compact(view.skipButton, .55f, .035f, .72f, .115f),
@@ -369,6 +355,7 @@ namespace DiviniumShardana.Editor
 
             root.GetComponent<NarrativeSlideshowController>()
                 .Configure(view, 0.28f, 0.18f);
+            ChapterOneCellsOpeningBuilder.ConfigureThoughtLayout(view);
             PrologueMusicBuilder.ConfigurePlayer(root);
             overlay.SetActive(false);
 

@@ -16,13 +16,14 @@ namespace DiviniumShardana.Story
             !LoadingScreen.IsLoading && !string.IsNullOrWhiteSpace(sceneName) &&
             !string.IsNullOrWhiteSpace(arrivalId) && Application.CanStreamedLevelBeLoaded(sceneName.Trim());
 
-        internal static bool TravelWithCommittedSnapshot(GameSaveData snapshot)
+        internal static bool TravelWithCommittedSnapshot(GameSaveData snapshot,
+            LoadingTransitionStyle style = LoadingTransitionStyle.Standard)
         {
             if (snapshot == null || !CanTravel(snapshot.sceneName,
                     SceneArrivalCoordinator.GetPendingArrival(snapshot)) ||
                 !GameSaveSession.QueueRestoreForNextScene(snapshot)) return false;
             pendingArrivalId = SceneArrivalCoordinator.GetPendingArrival(snapshot);
-            LoadingScreen.LoadScene(snapshot.sceneName);
+            LoadingScreen.LoadScene(snapshot.sceneName, style);
             return true;
         }
 

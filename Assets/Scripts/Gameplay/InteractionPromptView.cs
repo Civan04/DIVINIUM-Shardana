@@ -21,6 +21,8 @@ namespace DiviniumShardana.Gameplay
 
         public Image BindingIcon => bindingIcon;
         public InputGlyphCatalog InputGlyphCatalog => inputGlyphCatalog;
+        public bool HasVisibleMessage => messageRoot != null && messageRoot.activeInHierarchy;
+        public void HideMessage() { if (messageRoot != null) messageRoot.SetActive(false); }
 
         private void Awake()
         {

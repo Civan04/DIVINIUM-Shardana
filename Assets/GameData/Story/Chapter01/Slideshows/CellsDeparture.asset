@@ -28,14 +28,15 @@ MonoBehaviour:
       italianFallback: 
     body:
       tableName: UI_Story
-      entryKey: TXT_ND_C1_004_01
-      englishFallback: It's your turn.
-      italianFallback: "\xC8 il tuo turno."
+      entryKey: cells.departure.01
+      englishFallback: "Dove mi trovo? Perch\xE9 mi tenete qui?"
+      italianFallback: "Dove mi trovo? Perch\xE9 mi tenete qui?"
     speakerName:
       tableName: UI_Story
-      entryKey: gf01.speaker.guard
-      englishFallback: Guard
-      italianFallback: Guardia
+      entryKey: gf01.pact.speaker.kaelo
+      englishFallback: Kaelo
+      italianFallback: Kaelo
+    innerThought: 0
     minimumDuration: 0.15
     autoAdvanceDelay: 0
   - image: {fileID: 0}
@@ -46,13 +47,111 @@ MonoBehaviour:
       italianFallback: 
     body:
       tableName: UI_Story
-      entryKey: TXT_ND_C1_004_02
-      englishFallback: Mind the step.
-      italianFallback: Attento al gradino.
+      entryKey: cells.departure.02
+      englishFallback: Ad Atlantide. La regina Cleito ti ha scelto come prossimo
+        tributo.
+      italianFallback: Ad Atlantide. La regina Cleito ti ha scelto come prossimo
+        tributo.
     speakerName:
       tableName: UI_Story
       entryKey: gf01.speaker.guard
-      englishFallback: Guard
+      englishFallback: Guardia
       italianFallback: Guardia
+    innerThought: 0
+    minimumDuration: 0.15
+    autoAdvanceDelay: 0
+  - image: {fileID: 0}
+    title:
+      tableName: GameData
+      entryKey: 
+      englishFallback: 
+      italianFallback: 
+    body:
+      tableName: UI_Story
+      entryKey: cells.departure.03
+      englishFallback: E per questo mi rinchiudete?
+      italianFallback: E per questo mi rinchiudete?
+    speakerName:
+      tableName: UI_Story
+      entryKey: gf01.pact.speaker.kaelo
+      englishFallback: Kaelo
+      italianFallback: Kaelo
+    innerThought: 0
+    minimumDuration: 0.15
+    autoAdvanceDelay: 0
+  - image: {fileID: 0}
+    title:
+      tableName: GameData
+      entryKey: 
+      englishFallback: 
+      italianFallback: 
+    body:
+      tableName: UI_Story
+      entryKey: cells.departure.04
+      englishFallback: "Non sei qui per una punizione. \xC8 un onore essere scelti."
+      italianFallback: "Non sei qui per una punizione. \xC8 un onore essere scelti."
+    speakerName:
+      tableName: UI_Story
+      entryKey: gf01.speaker.guard
+      englishFallback: Guardia
+      italianFallback: Guardia
+    innerThought: 0
+    minimumDuration: 0.15
+    autoAdvanceDelay: 0
+  - image: {fileID: 0}
+    title:
+      tableName: GameData
+      entryKey: 
+      englishFallback: 
+      italianFallback: 
+    body:
+      tableName: UI_Story
+      entryKey: cells.departure.05
+      englishFallback: Io non ho scelto niente.
+      italianFallback: Io non ho scelto niente.
+    speakerName:
+      tableName: UI_Story
+      entryKey: gf01.pact.speaker.kaelo
+      englishFallback: Kaelo
+      italianFallback: Kaelo
+    innerThought: 0
+    minimumDuration: 0.15
+    autoAdvanceDelay: 0
+  - image: {fileID: 0}
+    title:
+      tableName: GameData
+      entryKey: 
+      englishFallback: 
+      italianFallback: 
+    body:
+      tableName: UI_Story
+      entryKey: cells.departure.06
+      englishFallback: La regina lo ha fatto per te. Reputati fortunato.
+      italianFallback: La regina lo ha fatto per te. Reputati fortunato.
+    speakerName:
+      tableName: UI_Story
+      entryKey: gf01.speaker.guard
+      englishFallback: Guardia
+      italianFallback: Guardia
+    innerThought: 0
+    minimumDuration: 0.15
+    autoAdvanceDelay: 0
+  - image: {fileID: 0}
+    title:
+      tableName: GameData
+      entryKey: 
+      englishFallback: 
+      italianFallback: 
+    body:
+      tableName: UI_Story
+      entryKey: cells.departure.07
+      englishFallback: "Su, rallegrati. \xC8 ora di andare."
+      italianFallback: "Su, rallegrati. \xC8 ora di andare."
+    speakerName:
+      tableName: UI_Story
+      entryKey: gf01.speaker.guard
+      englishFallback: Guardia
+      italianFallback: Guardia
+    innerThought: 0
     minimumDuration: 0.15
     autoAdvanceDelay: 0

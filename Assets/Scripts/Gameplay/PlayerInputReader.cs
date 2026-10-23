@@ -2,6 +2,7 @@ using DiviniumShardana.Investigation;
 using DiviniumShardana.Settings;
 using DiviniumShardana.UI;
 using DiviniumShardana.SaveSystem;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -104,7 +105,7 @@ namespace DiviniumShardana.Gameplay
 
         public string GetInteractBindingDisplayString()
         {
-            if (Application.isBatchMode || interactAction == null)
+            if (interactAction == null)
             {
                 return lastInputWasGamepad ? "Y" : "E";
             }
@@ -115,7 +116,7 @@ namespace DiviniumShardana.Gameplay
                 InputBinding binding = interactAction.bindings[i];
                 if (!binding.isComposite && !binding.isPartOfComposite && !string.IsNullOrEmpty(binding.groups) && binding.groups.Contains(group))
                 {
-                    return interactAction.GetBindingDisplayString(i);
+                    return GetBindingHintLabel(interactAction, i);
                 }
             }
 
@@ -143,6 +144,35 @@ namespace DiviniumShardana.Gameplay
             return string.IsNullOrEmpty(binding.effectivePath)
                 ? binding.path
                 : binding.effectivePath;
+        }
+
+        public void GetMoveBindingHints(List<string> paths, List<string> labels)
+        {
+            paths.Clear(); labels.Clear();
+            if (moveAction == null) return;
+            string group = lastInputWasGamepad ? "Gamepad" : "Keyboard&Mouse";
+            foreach (string part in new[] { "up", "left", "down", "right" })
+            {
+                for (int i = 0; i < moveAction.bindings.Count; i++)
+                {
+                    var binding = moveAction.bindings[i];
+                    if (binding.isComposite || string.IsNullOrEmpty(binding.effectivePath) ||
+                        string.IsNullOrEmpty(binding.groups) || !binding.groups.Contains(group) ||
+                        (!lastInputWasGamepad && binding.name != part)) continue;
+                    paths.Add(binding.effectivePath); labels.Add(GetBindingHintLabel(moveAction, i));
+                    break;
+                }
+                if (lastInputWasGamepad) break;
+            }
+        }
+
+        private static string GetBindingHintLabel(InputAction action, int index)
+        {
+            // Linux headless verification has no X display for the native keyboard-name query.
+            return Application.isBatchMode
+                ? InputControlPath.ToHumanReadableString(action.bindings[index].effectivePath,
+                    InputControlPath.HumanReadableStringOptions.OmitDevice | InputControlPath.HumanReadableStringOptions.UseShortNames)
+                : action.GetBindingDisplayString(index);
         }
 
         private void ResolveActions()

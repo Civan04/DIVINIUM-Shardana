@@ -1719,11 +1719,20 @@ namespace DiviniumShardana.Editor
                 {
                     Require(dialogue.CurrentNode?.text.EntryKey == "TXT_ND_C1_006_" + (i + 1).ToString("00"), "An approved Jonah line was skipped.");
                     Require(roster.FindMember("jonah") == null && !progress.HasFlag(GameProgressFlags.JonahJoined), "Recruitment occurred before the final spoken line.");
-                    if (!dialogue.IsCurrentLineComplete) Submit(dialogue.View.AdvanceButton, i % 2 == 0);
+                    if (!dialogue.IsCurrentLineComplete)
+                    {
+                        Submit(dialogue.View.AdvanceButton, i % 2 == 0);
+                        yield return null;
+                    }
                     Require(dialogue.View.LineText.text == ChapterOneVeinsContentBuilder.IntroductionLines[i], "Localized Jonah text is incorrect.");
                     Require(dialogue.View.SpeakerNameText.text == (i == 0 ? "Sconosciuto" :
                         i == 1 || i == 3 || i == 5 || i == 8 || i == 10 ? "Kaelo" : "Jonah"), "Speaker/channel attribution is incorrect.");
                     VerifyDialogueLayout(dialogue.View);
+                    if (i == 0)
+                    {
+                        yield return ChapterOnePanoramaPlayModeChecks.Capture("JonahDialogueBox.png", 1920, 1080);
+                        yield return ChapterOnePanoramaPlayModeChecks.Capture("JonahDialogueBoxLow.png", 640, 480);
+                    }
                     if (i == 10)
                     {
                         string before = File.ReadAllText(path);
@@ -1735,6 +1744,7 @@ namespace DiviniumShardana.Editor
                             "Failed End-node save left a recruitment, completion, notification or partial disk write.");
                         Require(dialogue.View.LineText.text != ChapterOneVeinsContentBuilder.IntroductionMessages[0], "Failure displayed successful recruitment.");
                         Directory.Delete(temporary);
+                        yield return null;
                     }
                     Submit(dialogue.View.AdvanceButton, i % 2 == 0);
                     yield return null;
@@ -2090,6 +2100,8 @@ namespace DiviniumShardana.Editor
             try
             {
                 Require(weight != null && !weight.IsCollected, "Fresh game already owns the protected weight or the deposit is missing.");
+                yield return VerifyCellsHudAndLegacy(session, player);
+                yield return VerifyNarrativeSkipBindings();
                 var music = Object.FindFirstObjectByType<SceneMusicController>();
                 double musicDeadline = EditorApplication.timeSinceStartup + 5d;
                 while (music != null && !music.Player.LoopSource.isPlaying && EditorApplication.timeSinceStartup < musicDeadline) yield return null;
@@ -2118,11 +2130,11 @@ namespace DiviniumShardana.Editor
                     var probe = new GameObject("Guard collision probe");
                     try
                     {
-                        probe.transform.position = new Vector3(guard.transform.position.x, .01f, -.2f);
+                        probe.transform.position = new Vector3(guard.transform.position.x, .01f, guard.transform.position.z - .7f);
                         var capsule = probe.AddComponent<CharacterController>(); capsule.center = Vector3.up * .8f;
                         capsule.height = 1.6f; capsule.radius = .25f;
                         Physics.SyncTransforms(); capsule.Move(Vector3.forward * 1.2f);
-                        Require(probe.transform.position.z < .1f, "CharacterController crossed a corridor guard.");
+                        Require(probe.transform.position.z < guard.transform.position.z - .35f, "CharacterController crossed a corridor guard.");
                     }
                     finally { Object.Destroy(probe); }
                 }
@@ -2144,6 +2156,13 @@ namespace DiviniumShardana.Editor
                 yield return ChapterOnePanoramaPlayModeChecks.Capture("CellsUprightGate.png", 1920, 1080);
                 yield return ChapterOnePanoramaPlayModeChecks.Capture("CellsUprightGateLow.png", 640, 480);
                 yield return ChapterOnePanoramaPlayModeChecks.Capture("CellsUprightGateWide.png", 2560, 1080);
+                Require(Object.FindFirstObjectByType<GameProgressSaveComponent>().HasFlag(CellsOpeningDirector.MovementLearnedFlag) &&
+                    GameSaveManager.Load(session.ActiveSlotIndex).unlockedFlags.Contains(CellsOpeningDirector.MovementLearnedFlag.ToLowerInvariant()),
+                    "Walking did not persist the movement tutorial completion.");
+                var cellsHelp = Object.FindFirstObjectByType<CellsOpeningDirector>().View;
+                Require(interaction.CurrentTarget != null && cellsHelp.tutorialText.gameObject.activeInHierarchy &&
+                    cellsHelp.directionLabels[0].text.Contains("interagire") && cellsHelp.glyphs.Count(g => g.gameObject.activeInHierarchy) == 1,
+                    "Movement help did not give way to the contextual interaction tutorial.");
                 Require(!story.CanBeginSequence(ChapterOneContentBuilder.CellsSequenceId), "Door ignores the required inspections.");
                 Vector3[] approaches = { new Vector3(-.4f, 0f, -1.9f), new Vector3(0f, 0f, -4.1f),
                     new Vector3(.2f, 0f, -5.8f), new Vector3(.75f, 0f, -3.2f) };
@@ -2156,6 +2175,8 @@ namespace DiviniumShardana.Editor
                     var point = points.Single(candidate => candidate.PointOfInterestId == ids[i]);
                     InteractWith(interaction, point);
                     Require(point.IsDiscovered, "Inspection was not reachable: " + ids[i]);
+                    Require(!Object.FindFirstObjectByType<InteractionPromptView>().HasVisibleMessage,
+                        "Point discovery still opened a banner over mission notifications.");
                     yield return null;
                     ChapterOneCellsArtPlayModeChecks.CaptureInspection(ids[i]);
                 }
@@ -2177,12 +2198,19 @@ namespace DiviniumShardana.Editor
                 Directory.Delete(temporary);
                 InteractWith(interaction, weight);
                 Require(weight.IsCollected && string.IsNullOrEmpty(weight.LastCommitError), "Weight retry did not commit.");
+                Require(!Object.FindFirstObjectByType<InteractionPromptView>().HasVisibleMessage,
+                    "Successful story-object inspection retained its old error/discovery banner.");
                 var after = GameSaveManager.Load(session.ActiveSlotIndex);
                 Require(after.inventory.Count == bag.inventory.Count && after.bronze == bag.bronze,
                     "Protected weight entered the ordinary bag or awarded Bronze.");
                 Require(after.customData.Any(entry => entry.key == "world.exploration.pickup." + weight.ObjectId && entry.value == "1"),
                     "Weight was not persisted under its single exploration identity.");
                 Require(session.LoadActiveSlot() && weight.IsCollected, "Weight was lost on reload.");
+                yield return null;
+                Require(!cellsHelp.panel.gameObject.activeSelf && Object.FindFirstObjectByType<QuestLogSaveComponent>()
+                    .FindQuest(CellsOpeningDirector.IntroQuestId).objectives.Single(o => o.objectiveId == "gf01_cell_weight").completed,
+                    "Reloading the protected Weight did not retain the grate objective or dismiss the learned tutorial.");
+                yield return VerifyCellMissionJournal("Raggiungi la grata e interagisci.", 2, "CellsMissionJournalAfterWeight.png");
                 int collected = world.CollectedPickupIds.Count;
                 InteractWith(interaction, weight);
                 Require(world.CollectedPickupIds.Count == collected, "Repeat inspection duplicated the weight.");
@@ -2198,37 +2226,72 @@ namespace DiviniumShardana.Editor
                 Require(session.SaveNow() && Object.FindFirstObjectByType<ScenePlayerPlacementBounds>().IsSafe(
                     GameSaveManager.Load(session.ActiveSlotIndex).player.position.ToVector3()), "Safe migrated placement did not persist.");
                 yield return WalkTo(player, new Vector3(0f, 0f, -2f));
+                var approach = door.GetComponent<StoryActorApproach>();
+                Vector3 guardStart = approach.Actor.position;
+                var guardPresenter = approach.Actor.GetComponentInChildren<PlayerSpritePresenter>();
+                Vector3 cameraToGuard = guardPresenter.Renderer.bounds.center - Camera.main.transform.position;
+                Require(Physics.Raycast(Camera.main.transform.position, cameraToGuard.normalized, cameraToGuard.magnitude - .4f,
+                    ~0, QueryTriggerInteraction.Ignore) || !GeometryUtility.TestPlanesAABB(GeometryUtility.CalculateFrustumPlanes(Camera.main), guardPresenter.Renderer.bounds),
+                    "The guard's authored starting point is visible from the Cells camera.");
                 InteractWith(interaction, door);
-                double deadline = EditorApplication.timeSinceStartup + 12d;
-                while (!NarrativeSlideshowController.IsPlaying)
+                Require(approach.IsApproaching && !NarrativeSlideshowController.IsPlaying && Time.timeScale == 0f,
+                    "The guard did not approach before the first spoken question.");
+                bool guardMoved = false;
+                double deadline = EditorApplication.timeSinceStartup + 25d;
+                while (!DialogueController.IsDialogueActive)
                 {
                     Require(EditorApplication.timeSinceStartup < deadline, "Guard presentation did not open.");
+                    Require(Time.timeScale == 0f && session.IsSavingSuspended, "Guard staging released gameplay or saving too early.");
+                    guardMoved |= Vector3.Distance(guardStart, approach.Actor.position) > .05f;
                     yield return null;
                 }
-                var slideshow = Object.FindFirstObjectByType<NarrativeSlideshowController>();
-                Require(slideshow.ActiveSlideshow.Slides.Count == 2, "Guard presentation has extra explanation or a missing line.");
-                while (slideshow.IsTransitioning) yield return null;
-                Require(slideshow.View.speakerNameText.text == (PlayerPrefs.GetString("divinium.language", "en") == "it" ? "Guardia" : "Guard") &&
-                    !slideshow.View.backgroundImage.enabled && !slideshow.View.illustrationVeil.gameObject.activeSelf &&
-                    slideshow.View.root.GetComponent<Image>().color.a == 0f,
+                Require(guardMoved && Vector3.Distance(approach.Actor.position, approach.Destination.position) < .02f,
+                    "Guard dialogue opened before its authored corridor approach finished.");
+                yield return null; yield return null;
+                Require(guardPresenter.Renderer.sprite == guardPresenter.AnimationProfile.Sample(PlayerSpriteDirection.Front, false, false, 0),
+                    "The arrived guard retained a walking/sideways sprite instead of its front idle.");
+                var dialogue = DialogueController.Instance;
+                Require(dialogue.ActiveDialogue.Nodes.Count(n => n.type == DialogueNodeType.Line) == 7,
+                    "Guard presentation does not contain the revised approved conversation.");
+                while (!dialogue.IsCurrentLineComplete) yield return null;
+                Require(!NarrativeSlideshowController.IsPlaying && dialogue.View.SpeakerNameText.text == "Kaelo" &&
+                    !dialogue.View.VisualNovelRoot.activeSelf,
                     "Guard dialogue still uses the placeholder backdrop or does not show a clean speaker name.");
+                deadline = EditorApplication.timeSinceStartup + 90d;
+                yield return VerifyDialogueShortcuts(dialogue);
                 yield return ChapterOnePanoramaPlayModeChecks.Capture("CellsGuardWorldDialogue.png", 1920, 1080);
+                yield return ChapterOnePanoramaPlayModeChecks.Capture("CellsGuardWorldDialogue720.png", 1280, 720);
                 yield return ChapterOnePanoramaPlayModeChecks.Capture("CellsGuardWorldDialogueLow.png", 640, 480);
+                yield return ChapterOnePanoramaPlayModeChecks.Capture("CellsGuardWorldDialogueWide.png", 2560, 1080);
+                for (int i = 0; i < 7; i++)
+                {
+                    while (!dialogue.IsCurrentLineComplete) yield return null;
+                    double canAdvanceAt = EditorApplication.timeSinceStartup + .15d;
+                    while (EditorApplication.timeSinceStartup < canAdvanceAt) yield return null;
+                    Require(dialogue.View.LineText.text == ChapterOneCellsOpeningBuilder.DepartureLines[i] &&
+                        dialogue.View.SpeakerNameText.text == (i == 0 || i == 2 || i == 4 ? "Kaelo" : "Guardia"),
+                        "Guard line mismatch at " + i + ": node=" + dialogue.CurrentNode.nodeId +
+                        ", speaker=" + dialogue.View.SpeakerNameText.text + ", text=" + dialogue.View.LineText.text);
+                    if (i == 6) break;
+                    Submit(dialogue.View.AdvanceButton, i % 2 == 0);
+                    double lineReadyAt = EditorApplication.timeSinceStartup + .25d;
+                    while (EditorApplication.timeSinceStartup < lineReadyAt) yield return null;
+                }
                 Directory.CreateDirectory(temporary);
                 while (string.IsNullOrEmpty(story.LastCommitError))
                 {
                     Require(EditorApplication.timeSinceStartup < deadline, "Guard departure did not attempt its commit.");
-                    slideshow.Skip();
+                    Submit(dialogue.View.AdvanceButton, true);
                     yield return null;
                 }
-                Require(NarrativeSlideshowController.IsPlaying && !LoadingScreen.IsLoading &&
+                Require(DialogueController.IsDialogueActive && !NarrativeSlideshowController.IsPlaying && !LoadingScreen.IsLoading &&
                     !story.State.IsSequenceCompleted(ChapterOneContentBuilder.CellsSequenceId) && weight.IsCollected,
                     "Failed guard departure closed the panel, lost the weight or started loading.");
                 Directory.Delete(temporary);
-                while (NarrativeSlideshowController.IsPlaying)
+                while (DialogueController.IsDialogueActive)
                 {
                     Require(EditorApplication.timeSinceStartup < deadline + 12d, "Guard retry did not close its presentation.");
-                    slideshow.Skip();
+                    Submit(dialogue.View.AdvanceButton, true);
                     yield return null;
                 }
                 Debug.Log("C1 Cells opening passed: physical motor/collisions, " +
@@ -2262,6 +2325,8 @@ namespace DiviniumShardana.Editor
             var saved = GameSaveManager.Load(session.ActiveSlotIndex);
             Require(saved.sceneName == "Chapter01_Arena" && saved.customData.All(entry => entry.key != "story.scene.pending_arrival"),
                 "Arena arrival did not clear its persisted pending destination.");
+            Require(saved.quests.Single(q => q.questId == CellsOpeningDirector.IntroQuestId).state == QuestSaveState.Completed &&
+                saved.trackedQuestId == ChapterOneContentBuilder.QuestId, "Cell mission did not close or restore tracking to the chapter quest.");
             Debug.Log("C1 Cells -> Arena real narrative transition passed; no cheat command or forced battle was used.");
         }
 
@@ -2270,10 +2335,205 @@ namespace DiviniumShardana.Editor
             var start = Object.FindObjectsByType<SceneArrivalPoint>(FindObjectsSortMode.None)
                 .Single(point => point.ArrivalId == "cells_start");
             var player = Object.FindFirstObjectByType<PlayerMotor>();
-            Require(Vector3.Distance(player.transform.position, start.ArrivalPosition) < 0.3f,
-                "New Game did not place Kaelo at cells_start.");
+            var director = Object.FindFirstObjectByType<CellsOpeningDirector>();
+            var seat = director.transform.Find("Seated Kaelo Position");
+            Require(Vector3.Distance(player.transform.position, seat.position) < 0.3f && !director.IsSeated &&
+                Object.FindFirstObjectByType<StoryFlowStateSaveComponent>().IsSequenceCompleted(CellsOpeningDirector.WakeSequenceId),
+                "New Game did not release Kaelo beside the bed after the approved waking sequence.");
             Require(string.IsNullOrEmpty(SceneArrivalCoordinator.GetPendingArrival(GameSaveManager.Load(session.ActiveSlotIndex))),
                 "New Game did not persist its resolved arrival.");
+        }
+
+        private static IEnumerator VerifyCellsHudAndLegacy(GameSaveSession session, PlayerMotor player)
+        {
+            var baseline = session.CaptureCurrentStateSnapshot();
+            var legacy = GameSaveManager.Clone(baseline);
+            legacy.unlockedFlags.RemoveAll(flag => flag == CellsOpeningDirector.OpeningFlag.ToLowerInvariant() ||
+                flag == CellsOpeningDirector.MovementLearnedFlag.ToLowerInvariant());
+            legacy.customData.RemoveAll(entry => entry.key == "story.flow.completed." + CellsOpeningDirector.WakeSequenceId);
+            legacy.quests.RemoveAll(q => q.questId == CellsOpeningDirector.IntroQuestId);
+            legacy.player.position = new SerializableVector3(new Vector3(0, .01f, -4.5f));
+            Require(GameSaveManager.Save(legacy) && session.LoadActiveSlot(), "Could not load the legacy Cells fixture.");
+            double settleAt = EditorApplication.timeSinceStartup + .4d;
+            while (EditorApplication.timeSinceStartup < settleAt) yield return null;
+            Require(!NarrativeSlideshowController.IsPlaying && !Object.FindFirstObjectByType<CellsOpeningDirector>().IsSeated &&
+                Vector3.Distance(player.transform.position, legacy.player.position.ToVector3()) < .15f,
+                "A legacy Cells save was forced back onto the bed or replayed the new opening.");
+            Require(GameSaveManager.Save(baseline) && session.LoadActiveSlot(), "Could not restore the natural route after the legacy fixture.");
+            yield return null;
+            var view = Object.FindFirstObjectByType<CellsOpeningDirector>().View;
+            Require(view.panel.gameObject.activeInHierarchy && view.titleText.text.Contains("Benvenuto") &&
+                view.tutorialText.text == "Usa:" && view.directionLabels[0].text.Contains("avanti"),
+                "Initial objective and movement tutorial are not shown after waking.");
+            yield return ChapterOnePanoramaPlayModeChecks.Capture("CellsTutorial.png", 1920, 1080);
+            yield return ChapterOnePanoramaPlayModeChecks.Capture("CellsTutorial720.png", 1280, 720);
+            yield return ChapterOnePanoramaPlayModeChecks.Capture("CellsTutorialLow.png", 640, 480);
+            yield return ChapterOnePanoramaPlayModeChecks.Capture("CellsTutorialWide.png", 2560, 1080);
+            yield return VerifyCellMissionJournal("Esamina il deposito e raccogli il Piccolo peso inciso.", 1, "CellsMissionJournal.png");
+            var director = Object.FindFirstObjectByType<CellsOpeningDirector>();
+            float elapsed = director.TutorialElapsed;
+            var pauseOwner = new GameObject("Tutorial pause probe");
+            GameplayTimeCoordinator.Pause(pauseOwner);
+            double pausedUntil = EditorApplication.timeSinceStartup + .5d;
+            while (EditorApplication.timeSinceStartup < pausedUntil) yield return null;
+            Require(Mathf.Abs(director.TutorialElapsed - elapsed) < .01f && !view.panel.gameObject.activeSelf,
+                "Tutorial timer advanced while the world was paused.");
+            GameplayTimeCoordinator.Resume(pauseOwner); Object.Destroy(pauseOwner);
+            double timeout = EditorApplication.timeSinceStartup + 30d;
+            while (director.TutorialStep != CellsOpeningDirector.TutorialKind.Interaction)
+            { Require(EditorApplication.timeSinceStartup < timeout, "Movement tutorial did not expire after 12 seconds."); yield return null; }
+            Require(director.TutorialDuration == 12f && GameSaveManager.Load(session.ActiveSlotIndex).unlockedFlags
+                .Contains(CellsOpeningDirector.MovementDismissedFlag), "Movement timeout was not persisted.");
+            while (director.TutorialStep != CellsOpeningDirector.TutorialKind.None || !view.noticePanel.gameObject.activeSelf)
+            { Require(EditorApplication.timeSinceStartup < timeout, "Interaction tutorial did not expire/show its queued mission notice."); yield return null; }
+            Require(GameSaveManager.Load(session.ActiveSlotIndex).unlockedFlags.Contains(CellsOpeningDirector.InteractionDismissedFlag) &&
+                view.noticeTitle.text == "Esamina la cella", "Second timeout or mission notification was lost.");
+            yield return ChapterOnePanoramaPlayModeChecks.Capture("CellsMissionNotice.png", 1920, 1080);
+            yield return ChapterOnePanoramaPlayModeChecks.Capture("CellsMissionNoticeLow.png", 640, 480);
+            Require(session.LoadActiveSlot(), "Could not reload the timed-out tutorials.");
+            yield return null; yield return null;
+            Require(director.TutorialStep == CellsOpeningDirector.TutorialKind.None && !view.panel.gameObject.activeSelf &&
+                !view.noticePanel.gameObject.activeSelf, "Reload replayed a dismissed tutorial or consumed mission notice.");
+            Require(GameSaveManager.Save(baseline) && session.LoadActiveSlot(), "Could not restore the natural route after timeout diagnostics.");
+            yield return null;
+            Debug.Log("CELLS HUD/LEGACY FIXTURE PASSED: old saves retain placement/no intro; both 12-second tutorial timeouts/pause/persistence, queued mission banner and natural route restored.");
+        }
+
+        private static IEnumerator VerifyNarrativeSkipBindings()
+        {
+            var fixture = ScriptableObject.CreateInstance<NarrativeSlideshowDefinition>();
+            var prologue = AssetDatabase.LoadAssetAtPath<NarrativeSlideshowDefinition>("Assets/GameData/Story/Chapter01/Slideshows/Prologue.asset");
+            var gamepad = InputSystem.AddDevice<Gamepad>();
+            int completed = 0;
+            try
+            {
+                foreach (bool controller in new[] { false, true })
+                {
+                    fixture.Configure("verify_skip_binding", true, new[] { prologue.Slides[0] });
+                    Require(NarrativeSlideshowController.Play(fixture, "", () => completed++), "Could not start the isolated narrative input fixture.");
+                    double ready = EditorApplication.timeSinceStartup + .7d;
+                    while (EditorApplication.timeSinceStartup < ready) yield return null;
+                    if (!controller)
+                    {
+                        yield return ChapterOnePanoramaPlayModeChecks.Capture("PrologueBoxFinal1080.png", 1920, 1080);
+                        yield return ChapterOnePanoramaPlayModeChecks.Capture("PrologueBoxFinalLow.png", 640, 480);
+                    }
+                    if (controller)
+                    {
+                        InputSystem.QueueStateEvent(gamepad, new GamepadState().WithButton(GamepadButton.East)); yield return null; yield return null;
+                        InputSystem.QueueStateEvent(gamepad, new GamepadState()); yield return null;
+                    }
+                    else yield return PressDialogueKey(Key.Escape);
+                    double deadline = EditorApplication.timeSinceStartup + 4d;
+                    while (NarrativeSlideshowController.IsPlaying)
+                    { Require(EditorApplication.timeSinceStartup < deadline, "Cancel did not skip the presentation."); yield return null; }
+                    Require(completed == (controller ? 2 : 1) && !Object.FindFirstObjectByType<PauseMenuController>().IsPaused,
+                        "Narrative cancel opened the pause menu or completed more than once.");
+                }
+                fixture.Configure("verify_unskippable_binding", false, new[] { prologue.Slides[0], prologue.Slides[1] });
+                Require(NarrativeSlideshowController.Play(fixture, "", () => completed++), "Could not start the unskippable input fixture.");
+                double armedAt = EditorApplication.timeSinceStartup + .7d;
+                while (EditorApplication.timeSinceStartup < armedAt) yield return null;
+                yield return PressDialogueKey(Key.Escape);
+                Require(NarrativeSlideshowController.IsPlaying && Object.FindFirstObjectByType<NarrativeSlideshowController>().SlideIndex == 0 &&
+                    completed == 2 && !Object.FindFirstObjectByType<PauseMenuController>().IsPaused,
+                    "Cancel skipped/advanced an unskippable presentation or opened Pause.");
+                NarrativeSlideshowController.CancelForSceneLoad();
+                Debug.Log("NARRATIVE SKIP PASSED: Escape and controller Cancel each finish once without opening Pause; an unskippable presentation neither advances nor closes.");
+            }
+            finally { NarrativeSlideshowController.CancelForSceneLoad(); InputSystem.RemoveDevice(gamepad); Object.Destroy(fixture); }
+        }
+
+        private static IEnumerator VerifyDialogueShortcuts(DialogueController dialogue)
+        {
+            var actions = InputSystem.actions;
+            string overrides = actions.SaveBindingOverridesAsJson();
+            var gamepad = InputSystem.AddDevice<Gamepad>();
+            var mouse = InputSystem.AddDevice<Mouse>();
+            string node = dialogue.CurrentNode.nodeId;
+            bool originalAuto = dialogue.IsAutoPlayEnabled, originalFast = dialogue.IsFastForwardEnabled;
+            try
+            {
+                var arrow = dialogue.View.AdvanceButton.GetComponentInChildren<Text>(true);
+                bool seenOn = false, seenOff = false;
+                double end = EditorApplication.timeSinceStartup + 1.5d;
+                while (EditorApplication.timeSinceStartup < end)
+                { seenOn |= arrow.enabled; seenOff |= !arrow.enabled; yield return null; }
+                Require(seenOn && seenOff && arrow.text == ">", "Completed dialogue does not show a blinking arrow.");
+                yield return PressDialogueKey(Key.L);
+                Require(dialogue.IsLogOpen && dialogue.View.LogContent.Contains(ChapterOneCellsOpeningBuilder.DepartureLines[0]),
+                    "Keyboard log binding did not open the current conversation log.");
+                yield return PressDialogueKey(Key.C); Require(dialogue.IsAutoPlayEnabled != originalAuto, "Keyboard Auto binding did not toggle.");
+                yield return PressDialogueKey(Key.C); Require(dialogue.IsAutoPlayEnabled == originalAuto, "Keyboard Auto toggle did not restore.");
+                yield return PressDialogueKey(Key.F); Require(dialogue.IsFastForwardEnabled != originalFast, "Keyboard fast forward binding did not toggle.");
+                yield return PressDialogueKey(Key.F); Require(dialogue.IsFastForwardEnabled == originalFast, "Keyboard fast forward toggle did not restore.");
+                InputSystem.QueueStateEvent(gamepad, new GamepadState().WithButton(GamepadButton.RightShoulder)); yield return null; yield return null;
+                Require(dialogue.IsAutoPlayEnabled != originalAuto, "Controller Auto binding did not toggle.");
+                InputSystem.QueueStateEvent(gamepad, new GamepadState()); yield return null; yield return null;
+                InputSystem.QueueStateEvent(gamepad, new GamepadState().WithButton(GamepadButton.RightShoulder)); yield return null; yield return null;
+                InputSystem.QueueStateEvent(gamepad, new GamepadState()); yield return null; yield return null;
+                Require(dialogue.IsAutoPlayEnabled == originalAuto, "Controller Auto toggle did not restore.");
+                InputSystem.QueueStateEvent(gamepad, new GamepadState { rightTrigger = 1 }); yield return null; yield return null;
+                Require(dialogue.IsFastForwardEnabled != originalFast, "Controller fast forward binding did not toggle.");
+                InputSystem.QueueStateEvent(gamepad, new GamepadState()); yield return null; yield return null;
+                InputSystem.QueueStateEvent(gamepad, new GamepadState { rightTrigger = 1 }); yield return null; yield return null;
+                InputSystem.QueueStateEvent(gamepad, new GamepadState()); yield return null; yield return null;
+                Require(dialogue.IsFastForwardEnabled == originalFast, "Controller fast forward toggle did not restore.");
+                var glyph = dialogue.View.AutoPlayButton.GetComponentInChildren<InputGlyphDisplay>(true);
+                Require(glyph.IconImage.sprite.name == InputGlyphCatalog.GetGlyphNameForControlPath("<Gamepad>/rightShoulder"),
+                    "Dialogue glyphs did not switch to the last-used controller.");
+                InputSystem.QueueStateEvent(gamepad, new GamepadState().WithButton(GamepadButton.RightStick)); yield return null; yield return null;
+                InputSystem.QueueStateEvent(gamepad, new GamepadState()); yield return null; yield return null;
+                Require(!dialogue.IsLogOpen, "Controller Log binding did not close the log.");
+                yield return PressDialogueKey(Key.L); Require(dialogue.IsLogOpen, "Keyboard log could not reopen after switching device.");
+                actions.FindAction("Player/DialogueAuto", true).ApplyBindingOverride(0, "<Mouse>/rightButton");
+                yield return PressDialogueKey(Key.C); Require(dialogue.IsAutoPlayEnabled == originalAuto, "Old Auto key remained active after rebinding.");
+                InputSystem.QueueStateEvent(mouse, new MouseState().WithButton(MouseButton.Right)); yield return null; yield return null;
+                InputSystem.QueueStateEvent(mouse, new MouseState()); yield return null; yield return null;
+                Require(dialogue.IsAutoPlayEnabled != originalAuto && glyph.IconImage.sprite.name == InputGlyphCatalog.GetGlyphNameForControlPath("<Mouse>/rightButton"),
+                    "Rebound mouse shortcut or its glyph was ignored.");
+                InputSystem.QueueStateEvent(mouse, new MouseState().WithButton(MouseButton.Right)); yield return null; yield return null;
+                InputSystem.QueueStateEvent(mouse, new MouseState()); yield return null; yield return null;
+                Require(dialogue.IsAutoPlayEnabled == originalAuto && dialogue.CurrentNode.nodeId == node,
+                    "Toggling tools while reading the log advanced the conversation.");
+                yield return PressDialogueKey(Key.L); Require(!dialogue.IsLogOpen, "Log did not close after rebinding a tool.");
+                Debug.Log("DIALOGUE SHORTCUTS PASSED: blinking arrow, real keyboard/controller action events, mouse rebind with obsolete key ignored, last-device glyphs and current-conversation log; no line skipped.");
+            }
+            finally
+            {
+                actions.LoadBindingOverridesFromJson(overrides);
+                InputSystem.RemoveDevice(gamepad); InputSystem.RemoveDevice(mouse);
+                if (dialogue.IsAutoPlayEnabled != originalAuto) dialogue.ToggleAutoPlay();
+                if (dialogue.IsFastForwardEnabled != originalFast) dialogue.ToggleFastForward();
+                if (dialogue.IsLogOpen) dialogue.CloseLog();
+            }
+        }
+
+        private static IEnumerator PressDialogueKey(Key key)
+        {
+            InputSystem.QueueStateEvent(testKeyboard, new KeyboardState(key)); yield return null; yield return null;
+            InputSystem.QueueStateEvent(testKeyboard, new KeyboardState()); yield return null; yield return null;
+        }
+
+        private static IEnumerator VerifyCellMissionJournal(string description, int visibleObjectives, string capture)
+        {
+            var menu = Object.FindFirstObjectByType<GameMenuController>();
+            menu.OpenGameMenu(); menu.ShowMissionsPanel();
+            double timeout = EditorApplication.timeSinceStartup + 5d;
+            while (!menu.View.missionsPanel.gameObject.activeInHierarchy || menu.View.missionsPanel.alpha < .99f)
+            { Require(EditorApplication.timeSinceStartup < timeout, "Mission journal did not open."); yield return null; }
+            var item = menu.View.GetComponentsInChildren<GameMenuQuestListItem>(true)
+                .First(i => i.gameObject.activeInHierarchy && i.gameObject.name.EndsWith(CellsOpeningDirector.IntroQuestId));
+            while (!item.Button.IsInteractable())
+            { Require(EditorApplication.timeSinceStartup < timeout, "Mission journal input remained blocked after its fade."); yield return null; }
+            Submit(item.Button, true); yield return null;
+            Require(menu.View.questNameText.text == "Esamina la cella" && menu.View.questDescriptionText.text == description &&
+                menu.View.questObjectivesContent.GetComponentsInChildren<GameMenuQuestObjectiveItem>().Count(i => i.gameObject.activeInHierarchy) == visibleObjectives,
+                "The mission journal did not show the current sequential goal or leaked a future objective.");
+            yield return ChapterOnePanoramaPlayModeChecks.Capture(capture, 1920, 1080);
+            menu.CloseGameMenu();
+            while (GameMenuController.IsAnyOpen || GameplayTimeCoordinator.IsPaused)
+            { Require(EditorApplication.timeSinceStartup < timeout, "Mission journal did not return control."); yield return null; }
         }
 
         private static IEnumerator WalkTo(PlayerMotor player, Vector3 destination)

@@ -1,6 +1,7 @@
 using System;
 using DiviniumShardana.Audio;
 using DiviniumShardana.Gameplay;
+using DiviniumShardana.GameData;
 using UnityEngine;
 
 namespace DiviniumShardana.Story
@@ -12,6 +13,10 @@ namespace DiviniumShardana.Story
     {
         [SerializeField] private StorySequenceDefinition sequence;
         [SerializeField] private StoryFlowController storyFlow;
+        [SerializeField] private StoryActorApproach actorApproach;
+        [SerializeField] private LocalizedGameText promptOverride = new LocalizedGameText();
+        public void ConfigureApproach(StoryActorApproach approach) => actorApproach = approach;
+        public void ConfigurePrompt(LocalizedGameText prompt) => promptOverride = prompt;
         [SerializeField] private Transform interactionPoint;
         [SerializeField] private GameObject availableVisual;
         [SerializeField] private Collider[] interactionColliders =
@@ -77,6 +82,7 @@ namespace DiviniumShardana.Story
 
         public string GetPrompt()
         {
+            if (promptOverride != null && !promptOverride.IsEmpty) return promptOverride.Resolve();
             string resolvedName =
                 sequence?.DisplayName?.Resolve();
             if (string.IsNullOrWhiteSpace(resolvedName))
@@ -94,7 +100,7 @@ namespace DiviniumShardana.Story
         {
             StoryFlowController flow = ResolveStoryFlow();
             if (sequence == null || flow == null ||
-                !flow.TryBeginSequence(sequence.SequenceId))
+                !(actorApproach != null ? actorApproach.TryBegin(flow, sequence, interactor) : flow.TryBeginSequence(sequence.SequenceId)))
             {
                 UIAudioService.Play(UISound.Error);
                 return StoryLocalization.Get(

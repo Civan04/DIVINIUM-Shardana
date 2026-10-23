@@ -9,6 +9,7 @@ using DiviniumShardana.Gameplay;
 using DiviniumShardana.Investigation;
 using DiviniumShardana.SaveSystem;
 using DiviniumShardana.Settings;
+using DiviniumShardana.Story;
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.EventSystems;
@@ -140,6 +141,7 @@ namespace DiviniumShardana.UI
                 Gamepad.current.buttonEast.wasPressedThisFrame;
             if (pausePressed || keyboardBackPressed || controllerBackPressed)
             {
+                if (NarrativeSlideshowController.TryHandleBackInput()) return;
                 if (InvestigationController.TryHandleBackInput())
                 {
                     return;

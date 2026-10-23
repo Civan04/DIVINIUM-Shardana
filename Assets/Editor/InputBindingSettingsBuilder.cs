@@ -34,7 +34,8 @@ namespace DiviniumShardana.Editor
             "interact Binding Row",
             "sprint Binding Row",
             "previous Binding Row",
-            "next Binding Row"
+            "next Binding Row",
+            "dialogue_auto Binding Row", "dialogue_fast Binding Row", "dialogue_log Binding Row"
         };
 
         private static readonly string[] ControllerRowNames =
@@ -45,7 +46,8 @@ namespace DiviniumShardana.Editor
             "interact Binding Row",
             "sprint Binding Row",
             "previous Binding Row",
-            "next Binding Row"
+            "next Binding Row",
+            "dialogue_auto Binding Row", "dialogue_fast Binding Row", "dialogue_log Binding Row"
         };
 
         [MenuItem("DIVINIUM/Settings/Complete Input Bindings")]
@@ -81,6 +83,8 @@ namespace DiviniumShardana.Editor
                     "Start",
                     "Changes the controller button used to open or close the pause menu.",
                     "Modifica il pulsante del controller usato per aprire o chiudere il menu di pausa.");
+
+                ConfigureDialogueRows(root);
 
                 NormalizeInputRows(keyboardContent);
                 NormalizeInputRows(controllerContent);
@@ -197,6 +201,43 @@ namespace DiviniumShardana.Editor
             }
             EditorUtility.SetDirty(localizedLabel);
             EditorUtility.SetDirty(row.gameObject);
+        }
+
+        public static void ConfigureDialogueRows(GameObject root)
+        {
+            string[] ids = { "dialogue_auto", "dialogue_fast", "dialogue_log" };
+            string[] english = { "Dialogue: auto advance", "Dialogue: fast forward", "Dialogue: conversation log" };
+            string[] italian = { "Dialoghi: avanzamento automatico", "Dialoghi: avanti veloce", "Dialoghi: registro" };
+            string[] keyboard = { "<Keyboard>/c", "<Keyboard>/f", "<Keyboard>/l" };
+            string[] controller = { "<Gamepad>/rightShoulder", "<Gamepad>/rightTrigger", "<Gamepad>/rightStickPress" };
+            var data = new SerializedObject(root.GetComponent<SettingsMenuView>());
+            var references = data.FindProperty("references");
+            foreach (bool gamepad in new[] { false, true })
+            {
+                var content = GetPageContent(root.transform, gamepad ? "Controller Bindings Page" : "Keyboard Bindings Page");
+                for (int i = 0; i < ids.Length; i++)
+                {
+                    var row = FindDirectChild(content, ids[i] + " Binding Row");
+                    if (row == null)
+                    {
+                        row = UnityEngine.Object.Instantiate(FindDirectChild(content, "next Binding Row").gameObject, content, false).transform;
+                        row.name = ids[i] + " Binding Row";
+                    }
+                    var label = GetDirectChildText(row, 0);
+                    label.GetComponent<MainMenuLocalizedText>().Configure(label, english[i], italian[i], SettingsTableName,
+                        "settings.binding." + ids[i] + ".label");
+                    var button = row.GetComponentInChildren<Button>(true); button.name = "Rebind " + ids[i];
+                    button.GetComponent<InputGlyphDisplay>().SetControlPath(gamepad ? controller[i] : keyboard[i], "?");
+                    foreach (var help in row.GetComponentsInChildren<MainMenuHelpTarget>(true))
+                        help.Configure("Changes this dialogue shortcut; press again to toggle it.",
+                            "Modifica questo comando dei dialoghi; premi di nuovo per attivarlo o disattivarlo.");
+                }
+                ConfigureBindingArray(references.FindPropertyRelative(gamepad ? "controllerBindingRows" : "keyboardBindingRows"),
+                    content, gamepad ? ControllerRowNames : KeyboardRowNames);
+            }
+            data.ApplyModifiedPropertiesWithoutUndo();
+            for (int i = 0; i < ids.Length; i++)
+                ChapterOneOpeningContentBuilder.AddText(SettingsTableName, "settings.binding." + ids[i] + ".label", english[i], italian[i]);
         }
 
         private static void NormalizeInputRows(RectTransform content)

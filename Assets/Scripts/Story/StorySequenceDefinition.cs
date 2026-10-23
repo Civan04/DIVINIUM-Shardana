@@ -1,8 +1,10 @@
 using System;
 using System.Collections.Generic;
+using DiviniumShardana.Dialogue;
 using DiviniumShardana.GameData;
 using DiviniumShardana.SaveSystem;
 using DiviniumShardana.World;
+using DiviniumShardana.UI;
 using UnityEngine;
 
 namespace DiviniumShardana.Story
@@ -20,16 +22,19 @@ namespace DiviniumShardana.Story
         [SerializeField] private string questId;
         [SerializeField] private QuestSaveState state =
             QuestSaveState.Active;
+        [SerializeField] private bool trackWhenActivated;
 
         public string QuestId => questId;
         public QuestSaveState State => state;
+        public bool TrackWhenActivated => trackWhenActivated && state == QuestSaveState.Active;
 
         public void Configure(
             string configuredQuestId,
-            QuestSaveState configuredState)
+            QuestSaveState configuredState, bool track = false)
         {
             questId = NormalizeId(configuredQuestId);
             state = configuredState;
+            trackWhenActivated = track;
         }
 
         private void OnValidate()
@@ -55,6 +60,7 @@ namespace DiviniumShardana.Story
             new StoryConditionSet();
         [SerializeField] private bool repeatable;
         [SerializeField] private NarrativeSlideshowDefinition slideshow;
+        [SerializeField] private DialogueAsset dialogue;
 
         [Header("Completion Effects")]
         [SerializeField] private List<string> unlockFlags =
@@ -77,12 +83,19 @@ namespace DiviniumShardana.Story
         [SerializeField] private string destinationSceneName;
         [SerializeField] private string destinationArrivalId;
         [SerializeField] private bool saveBeforeSceneTransition = true;
+        [SerializeField] private LoadingTransitionStyle transitionStyle;
 
         public string SequenceId => sequenceId;
         public LocalizedGameText DisplayName => displayName;
         public StoryConditionSet Prerequisites => prerequisites;
         public bool Repeatable => repeatable;
         public NarrativeSlideshowDefinition Slideshow => slideshow;
+        public DialogueAsset Dialogue => dialogue;
+        public void ConfigureDialogue(DialogueAsset conversation)
+        {
+            dialogue = conversation;
+            if (conversation != null) slideshow = null;
+        }
         public IReadOnlyList<string> UnlockFlags => unlockFlags;
         public IReadOnlyList<StoryQuestStateEffect> QuestEffects =>
             questEffects;
@@ -100,6 +113,8 @@ namespace DiviniumShardana.Story
         public string DestinationArrivalId => destinationArrivalId;
         public bool SaveBeforeSceneTransition =>
             saveBeforeSceneTransition;
+        public LoadingTransitionStyle TransitionStyle => transitionStyle;
+        public void ConfigureTransitionStyle(LoadingTransitionStyle style) => transitionStyle = style;
         public bool HasSceneTransition =>
             !string.IsNullOrWhiteSpace(destinationSceneName);
 
@@ -169,6 +184,11 @@ namespace DiviniumShardana.Story
             }
             if (slideshow != null && !slideshow.IsValid(out error))
             {
+                return false;
+            }
+            if (dialogue != null && (slideshow != null || !dialogue.IsValid(out error)))
+            {
+                error = "A story dialogue must be valid and cannot also be a slideshow.";
                 return false;
             }
             if (weatherEffect == StoryWeatherEffect.SetOverride &&

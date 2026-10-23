@@ -187,11 +187,11 @@ namespace DiviniumShardana.UI
             shadowQualityButton != null && shadowsButton != null && anisotropicButton != null && antialiasingButton != null &&
             resolutionButton != null && monitorButton != null && screenModeButton != null && vsyncButton != null && fpsButton != null &&
             brightnessButton != null &&
-            keyboardResetButton != null && keyboardCancelButton != null && HasBindingRows(keyboardBindingRows, 11) &&
+            keyboardResetButton != null && keyboardCancelButton != null && HasBindingRows(keyboardBindingRows, 14) &&
             controllerMoveButton != null && controllerVibrationButton != null &&
             controllerDeadzoneButton != null && controllerResetButton != null &&
             controllerCancelButton != null &&
-            HasBindingRows(controllerBindingRows, 7) && textScaleButton != null &&
+            HasBindingRows(controllerBindingRows, 10) && textScaleButton != null &&
             highContrastButton != null && reduceMotionButton != null && subtitlesButton != null &&
             cameraShakeButton != null && reduceFlashesButton != null &&
             subtitleSizeButton != null && subtitleBackgroundButton != null &&
@@ -521,7 +521,10 @@ namespace DiviniumShardana.UI
             new BindingDefinition("interact", "Interact", null, "<Keyboard>/e"),
             new BindingDefinition("sprint", "Sprint", null, "<Keyboard>/leftShift"),
             new BindingDefinition("previous", "Previous", null, "<Keyboard>/1"),
-            new BindingDefinition("next", "Next", null, "<Keyboard>/2")
+            new BindingDefinition("next", "Next", null, "<Keyboard>/2"),
+            new BindingDefinition("dialogue_auto", "DialogueAuto", null, "<Keyboard>/c"),
+            new BindingDefinition("dialogue_fast", "DialogueFastForward", null, "<Keyboard>/f"),
+            new BindingDefinition("dialogue_log", "DialogueLog", null, "<Keyboard>/l")
         };
 
         private static readonly BindingDefinition[] ControllerBindings =
@@ -532,7 +535,10 @@ namespace DiviniumShardana.UI
             new BindingDefinition("interact", "Interact", null, "<Gamepad>/buttonNorth"),
             new BindingDefinition("sprint", "Sprint", null, "<Gamepad>/leftStickPress"),
             new BindingDefinition("previous", "Previous", null, "<Gamepad>/dpad/left"),
-            new BindingDefinition("next", "Next", null, "<Gamepad>/dpad/right")
+            new BindingDefinition("next", "Next", null, "<Gamepad>/dpad/right"),
+            new BindingDefinition("dialogue_auto", "DialogueAuto", null, "<Gamepad>/rightShoulder"),
+            new BindingDefinition("dialogue_fast", "DialogueFastForward", null, "<Gamepad>/rightTrigger"),
+            new BindingDefinition("dialogue_log", "DialogueLog", null, "<Gamepad>/rightStickPress")
         };
 
         private readonly SettingsMenuReferences view;

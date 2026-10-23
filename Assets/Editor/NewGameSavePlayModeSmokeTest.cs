@@ -1,4 +1,5 @@
 using System;
+using DiviniumShardana.Dialogue;
 using System.Collections;
 using System.IO;
 using System.Linq;
@@ -37,6 +38,14 @@ namespace DiviniumShardana.Editor
         private static double readyAt;
         private static IEnumerator narrativeChecks;
         private static readonly System.Collections.Generic.HashSet<int> prologueSlides = new System.Collections.Generic.HashSet<int>();
+        private static readonly System.Collections.Generic.HashSet<int> wakeSlides = new System.Collections.Generic.HashSet<int>();
+        private static bool wakeFailureInjected;
+        private static bool standObserved;
+        private static bool standPauseChecked;
+        private static bool standResumed;
+        private static float pausedStandProgress;
+        private static double standResumeAt;
+        private static readonly System.Collections.Generic.HashSet<string> standFrames = new System.Collections.Generic.HashSet<string>();
 
         public static void RunIntegralChapterOneFromCommandLine()
         {
@@ -82,6 +91,11 @@ namespace DiviniumShardana.Editor
         public static void RunCellsOpeningFromCommandLine()
         {
             Run(false, checkCellsOpening: true);
+        }
+
+        public static void RunWakeupResumeFromCommandLine()
+        {
+            Run(false, checkCellsOpening: true, checkWakeResume: true);
         }
 
         public static void RunCellsWithoutOptionalInspectionsFromCommandLine()
@@ -192,13 +206,16 @@ namespace DiviniumShardana.Editor
             bool checkCellsOpening = false, bool checkOrdeal = false, bool checkJonah = false, bool checkFirstBattito = false,
             bool checkOutletGallery = false, bool checkReturnCheckpoint = false, bool checkThreeCurrents = false, bool checkOutletGuard = false,
             bool checkDam = false, bool checkMaintenanceElite = false, bool checkVeinsExit = false, bool checkVeinsExitOnly = false,
-            bool checkPanorama = false, bool checkPanoramaOnly = false, bool checkCrossroads = false, bool checkCrossroadsOnly = false, bool checkShelter = false, bool checkShelterOnly = false, bool checkMorningOnly = false, bool checkCellsMinimum = false, bool checkIntegral = false, bool checkCompletedChapter = false, bool checkPrologue = false)
+            bool checkPanorama = false, bool checkPanoramaOnly = false, bool checkCrossroads = false, bool checkCrossroadsOnly = false, bool checkShelter = false, bool checkShelterOnly = false, bool checkMorningOnly = false, bool checkCellsMinimum = false, bool checkIntegral = false, bool checkCompletedChapter = false, bool checkPrologue = false, bool checkWakeResume = false)
         {
             if (!Application.isBatchMode ||
                 Application.companyName != "Divinium Save Verification" ||
                 Application.productName != "Isolated C1 Save Tests")
                 throw new InvalidOperationException("Run this smoke test in an isolated batch project.");
             SessionState.SetBool(Prefix + "running", true);
+            SessionState.SetBool(Prefix + "checkWakeResume", checkWakeResume);
+            SessionState.SetBool(Prefix + "wakeResumeQueued", false);
+            SessionState.SetBool(Prefix + "wakeResumed", false);
             SessionState.SetBool(Prefix + "checkIntegral", checkIntegral);
             SessionState.SetBool(Prefix + "checkPrologue", checkPrologue);
             SessionState.SetBool(Prefix + "sawPrologueEndBlack", false);
@@ -211,6 +228,7 @@ namespace DiviniumShardana.Editor
                 var settings = GameSettingsStore.Load();
                 SessionState.SetString(Prefix + "integralSettings", JsonUtility.ToJson(settings));
                 settings.autoAdvanceNarrativeSequences = false;
+                settings.autoAdvanceDialogues = false;
                 settings.reduceMotion = false;
                 GameSettingsStore.Save(settings);
             }
@@ -304,6 +322,8 @@ namespace DiviniumShardana.Editor
                     expected = JsonUtility.FromJson<GameSaveData>(SessionState.GetString(Prefix + "completedExpected", ""));
                 newGameEvents = 0;
                 prologueSlides.Clear();
+                wakeSlides.Clear(); wakeFailureInjected = false;
+                standObserved = standPauseChecked = standResumed = false; standFrames.Clear();
                 deadline = EditorApplication.timeSinceStartup + (SessionState.GetBool(Prefix + "checkIntegral", false) ? 1500d : SessionState.GetBool(Prefix + "checkMaintenanceElite", false) ||
                     SessionState.GetBool(Prefix + "checkPanorama", false) ||
                     SessionState.GetBool(Prefix + "checkVeinsExit", false) ? 1200d :
@@ -406,6 +426,11 @@ namespace DiviniumShardana.Editor
                         Next();
                         break;
                     case 8:
+                        if (DialogueController.IsDialogueActive && DialogueController.Instance.ActiveDialogue.ConversationId == CellsOpeningDirector.WakeSequenceId)
+                        {
+                            VerifyWakeupFrame(DialogueController.Instance);
+                            return;
+                        }
                         if (NarrativeSlideshowController.IsPlaying)
                         {
                             NarrativeSlideshowController slideshow = Object.FindFirstObjectByType<NarrativeSlideshowController>();
@@ -447,6 +472,9 @@ namespace DiviniumShardana.Editor
                             }
                             return;
                         }
+                        var standingDirector = Object.FindFirstObjectByType<CellsOpeningDirector>();
+                        if (standingDirector != null && standingDirector.IsStandingUp)
+                        { VerifyStandUpFrame(standingDirector); return; }
                         if (SessionState.GetBool(Prefix + "checkIntegral", false))
                             Require(prologueSlides.Count == 12, "Integral route skipped prologue slides.");
                         if (SessionState.GetBool(Prefix + "checkPrologue", false))
@@ -460,6 +488,12 @@ namespace DiviniumShardana.Editor
                             "Prologue music remained scheduled after revealing Cells.");
                         GameSaveSession session = Object.FindFirstObjectByType<GameSaveSession>();
                         if (session == null || session.IsSavingSuspended) return;
+                        Require(standObserved && standResumed && standFrames.Any(name => name.EndsWith("_04_64x64")) &&
+                            standFrames.Any(name => name.EndsWith("_01_64x64")), "The one-shot stand-up did not finish before gameplay.");
+                        Require(wakeSlides.Count == 2 && Object.FindFirstObjectByType<StoryFlowStateSaveComponent>()
+                            .IsSequenceCompleted(CellsOpeningDirector.WakeSequenceId), "New Game did not complete both approved waking thoughts: visited=" +
+                            wakeSlides.Count + ", active=" + Object.FindFirstObjectByType<StoryFlowStateSaveComponent>().ActiveSequenceId +
+                            ", opening=" + Object.FindFirstObjectByType<GameProgressSaveComponent>().HasFlag(CellsOpeningDirector.OpeningFlag));
                         if (SessionState.GetBool(Prefix + "checkCellsOpening", false))
                             ChapterOneOpeningPlayModeChecks.VerifyInitialArrival(session);
                         Require(session.SaveNow(), "Could not save the real Cells runtime state.");
@@ -493,6 +527,16 @@ namespace DiviniumShardana.Editor
                         if (SceneManager.GetActiveScene().name != (SessionState.GetBool(Prefix + "checkCompletedChapter", false) ? expected.sceneName : CellsScene) || LoadingScreen.IsLoading) return;
                         GameSaveSession restored = Object.FindFirstObjectByType<GameSaveSession>();
                         if (restored == null || restored.CurrentSave == null) return;
+                        if (SessionState.GetBool(Prefix + "wakeResumeQueued", false) && !SessionState.GetBool(Prefix + "wakeResumed", false))
+                        {
+                            var wakeResumeView = DialogueController.Instance;
+                            if (wakeResumeView == null || !DialogueController.IsDialogueActive) return;
+                            Require(wakeResumeView.ActiveDialogue.ConversationId == CellsOpeningDirector.WakeSequenceId &&
+                                restored.CurrentSave.saveId == expected.saveId, "Pending waking load replayed the prologue or changed the save identity.");
+                            wakeSlides.Clear(); SessionState.SetBool(Prefix + "wakeResumed", true); stage = 8;
+                            Debug.Log("CELLS WAKE RESUME: loaded the durable prologue-to-wakeup handoff through Main Menu/Load without replaying the prologue.");
+                            break;
+                        }
                         Require(!NarrativeSlideshowController.IsPlaying, "Loading replayed the completed prologue.");
                         GameSaveData actual = restored.CaptureCurrentStateSnapshot();
                         Require(actual.saveId == expected.saveId, "Load changed the save identity.");
@@ -786,6 +830,78 @@ namespace DiviniumShardana.Editor
             return controller != null && view != null;
         }
 
+        private static void VerifyWakeupFrame(DialogueController dialogue)
+        {
+            var director = Object.FindFirstObjectByType<CellsOpeningDirector>();
+            var flow = Object.FindFirstObjectByType<StoryFlowController>();
+            Require(director != null && director.IsSeated && Time.timeScale == 0f,
+                "Waking dialogue did not keep Kaelo seated and gameplay suspended.");
+            var sprite = Object.FindFirstObjectByType<DiviniumShardana.Gameplay.PlayerMotor>().GetComponentInChildren<DiviniumShardana.Gameplay.PlayerSpritePresenter>();
+            Require(sprite.ActivePose == DiviniumShardana.Gameplay.PlayerSpritePose.Seated && sprite.Renderer.sprite.name.Contains("seduto_rialzato"),
+                "Waking dialogue has a staging flag but does not actually render the seated author sprite.");
+            Require(sprite.Renderer.sprite.name.EndsWith("_03_64x64"), "Kaelo animated a standing frame during his seated thoughts.");
+            if (wakeFailureInjected && flow.LastCommitError != null)
+            { Click(dialogue.View.AdvanceButton); return; }
+            if (!dialogue.IsCurrentLineComplete) { Click(dialogue.View.AdvanceButton); return; }
+            int index = dialogue.CurrentNode.nodeId == "line_0" ? 0 : 1;
+            Require(!NarrativeSlideshowController.IsPlaying && dialogue.View.SpeakerNameText.text == "Kaelo" && dialogue.CurrentNode.innerThought &&
+                dialogue.View.LineText.fontStyle == FontStyle.Italic && dialogue.View.LineText.text ==
+                ChapterOneCellsOpeningBuilder.Thoughts[index], "Waking thoughts changed or were attributed to an external speaker.");
+            if (wakeSlides.Add(index))
+            {
+                readyAt = EditorApplication.timeSinceStartup + (index == 0 ? 2.6 : .2);
+                return;
+            }
+            if (index == 1 && !wakeFailureInjected)
+            {
+                var session = Object.FindFirstObjectByType<GameSaveSession>();
+                string path = GameSaveManager.GetSaveSlotPath(session.ActiveSlotIndex), temporary = path + ".tmp";
+                string before = File.ReadAllText(path);
+                Directory.CreateDirectory(temporary);
+                Click(dialogue.View.AdvanceButton);
+                if (flow.LastCommitError != null)
+                {
+                    Require(!flow.State.IsSequenceCompleted(CellsOpeningDirector.WakeSequenceId) &&
+                        director.IsSeated && !session.SaveNow() && File.ReadAllText(path) == before,
+                        "Failed waking completion exposed gameplay or partially changed the save.");
+                    File.WriteAllText(Path.GetFullPath(Path.Combine(Application.dataPath, "..", "CellsWakeupPendingFixture.json")), before);
+                    Directory.Delete(temporary); wakeFailureInjected = true;
+                    if (SessionState.GetBool(Prefix + "checkWakeResume", false) && !SessionState.GetBool(Prefix + "wakeResumeQueued", false))
+                    {
+                        expected = GameSaveManager.Load(session.ActiveSlotIndex);
+                        SessionState.SetBool(Prefix + "wakeResumeQueued", true);
+                        LoadingScreen.LoadScene("MainMenu"); stage = 9;
+                    }
+                }
+                return;
+            }
+            EventSystem.current.SetSelectedGameObject(dialogue.View.AdvanceButton.gameObject);
+            ExecuteEvents.Execute(dialogue.View.AdvanceButton.gameObject, new BaseEventData(EventSystem.current), ExecuteEvents.submitHandler);
+        }
+
+        private static void VerifyStandUpFrame(CellsOpeningDirector director)
+        {
+            standObserved = true;
+            var session = Object.FindFirstObjectByType<GameSaveSession>();
+            var sprite = Object.FindFirstObjectByType<DiviniumShardana.Gameplay.PlayerMotor>().GetComponentInChildren<DiviniumShardana.Gameplay.PlayerSpritePresenter>();
+            Require(!DialogueController.IsDialogueActive && !DialogueController.Instance.View.gameObject.activeInHierarchy &&
+                Time.timeScale == 0 && session.IsSavingSuspended && !session.SaveNow() &&
+                !DiviniumShardana.Gameplay.PlayerInputReader.CanReadGameplayInput && !director.View.panel.gameObject.activeInHierarchy,
+                "Stand-up began before dialogue closed, exposed the tutorial, or released input/saving early.");
+            standFrames.Add(sprite.Renderer.sprite.name);
+            var pause = Object.FindFirstObjectByType<PauseMenuController>();
+            if (!standPauseChecked && director.StandUpProgress > .15f)
+            {
+                standPauseChecked = true; pausedStandProgress = director.StandUpProgress;
+                pause.OpenPauseMenu(); standResumeAt = EditorApplication.timeSinceStartup + .3d;
+            }
+            else if (standPauseChecked && !standResumed)
+            {
+                Require(Mathf.Abs(director.StandUpProgress - pausedStandProgress) < .001f, "Stand-up progressed under the pause menu.");
+                if (EditorApplication.timeSinceStartup >= standResumeAt) { pause.ResumeGame(); standResumed = true; }
+            }
+        }
+
         private static void ShowMenu()
         {
             typeof(MainMenuController).GetMethod("ShowMainMenu", BindingFlags.Instance | BindingFlags.NonPublic)
@@ -892,7 +1008,9 @@ namespace DiviniumShardana.Editor
                 else
                     Require(texture.GetPixels32().Select(pixel => ((int)pixel.r << 16) | ((int)pixel.g << 8) | pixel.b)
                         .Distinct().Take(40).Count() == 40, "Prologue image capture is blank.");
-                string directory = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "PrologueReadable_" + width + "x" + height + "_Size" + subtitleSize));
+                string directory = Path.GetFullPath(Path.Combine(Application.dataPath, "..",
+                    (slideshow.ActiveSlideshow.SlideshowId == CellsOpeningDirector.WakeSequenceId ? "CellsWakeupReadable_" : "PrologueReadable_") +
+                    width + "x" + height + "_Size" + subtitleSize));
                 Directory.CreateDirectory(directory);
                 File.WriteAllBytes(Path.Combine(directory, black ? "EndBlack.png" : (slideshow.SlideIndex + 1).ToString("00") + ".png"), texture.EncodeToPNG());
             }

@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using DiviniumShardana.Dialogue;
 using DiviniumShardana.GameData;
 using DiviniumShardana.Story;
 using UnityEditor;
@@ -16,18 +17,28 @@ namespace DiviniumShardana.Editor
         [MenuItem("DIVINIUM/Story/Update Simple Narrative Presentation")]
         public static void Apply()
         {
+            ApplyPanelStyle();
+            UpdateNarrativeContent();
+        }
+
+        [MenuItem("DIVINIUM/Story/Update Dialogue Panel Readability")]
+        public static void ApplyPanelStyle()
+        {
             GameObject root = PrefabUtility.LoadPrefabContents(PrefabPath);
             try
             {
                 var view = root.GetComponent<NarrativeSlideshowView>();
                 if (!view.HasCoreReferences) throw new InvalidOperationException("Preserve and repair the existing narrative references first.");
                 var content = view.bodyText.transform.parent;
-                foreach (string name in new[] { "Chapter", "Progress" })
+                foreach (string name in new[] { "Chapter", "Progress", "Gold Rule", "Cyan Rule" })
                     if (content.Find(name) != null) UnityEngine.Object.DestroyImmediate(content.Find(name).gameObject);
                 view.speakerNameText.name = "Speaker Name";
                 view.speakerNameText.text = "";
-                view.speakerNameText.fontSize = 32;
-                view.speakerNameText.resizeTextMaxSize = 32;
+                view.speakerNameText.fontSize = 40;
+                view.speakerNameText.resizeTextMaxSize = 40;
+                view.bodyText.fontSize = 32;
+                view.bodyText.resizeTextMinSize = 28;
+                view.bodyText.resizeTextMaxSize = 32;
                 Rect(view.speakerNameText.rectTransform, .08f, .305f, .92f, .355f);
                 Rect(view.bodyText.rectTransform, .08f, .16f, .92f, .30f);
                 view.illustrationVeil = content.Find("Image Veil").GetComponent<Graphic>();
@@ -44,14 +55,29 @@ namespace DiviniumShardana.Editor
             }
             finally { PrefabUtility.UnloadPrefabContents(root); }
 
-            var guard = AssetDatabase.LoadAssetAtPath<NarrativeSlideshowDefinition>(Slides + "CellsDeparture.asset");
-            foreach (var slide in guard.Slides)
+            const string dialoguePath = "Assets/Prefabs/UI/DialogueSystem.prefab";
+            root = PrefabUtility.LoadPrefabContents(dialoguePath);
+            try
             {
-                slide.Configure(null, null, slide.Body, slide.MinimumDuration, slide.AutoAdvanceDelay);
-                slide.ConfigureSpeaker(Text("gf01.speaker.guard", "Guard", "Guardia"));
+                var view = root.GetComponentInChildren<DialogueView>(true);
+                if (view == null || !view.HasCoreReferences)
+                    throw new InvalidOperationException("Preserve and repair the existing dialogue references first.");
+                var accent = view.SubtitleBackground.transform.Find("Gold Accent");
+                if (accent != null) UnityEngine.Object.DestroyImmediate(accent.gameObject);
+                view.SpeakerNameText.fontSize = 40;
+                view.SpeakerNameText.resizeTextMaxSize = 40;
+                view.LineText.fontSize = 32;
+                view.LineText.resizeTextMaxSize = 32;
+                PrefabUtility.SaveAsPrefabAsset(root, dialoguePath);
             }
-            guard.ConfigureWorldDialogue(true);
-            EditorUtility.SetDirty(guard);
+            finally { PrefabUtility.UnloadPrefabContents(root); }
+            AssetDatabase.SaveAssets();
+        }
+
+        private static void UpdateNarrativeContent()
+        {
+            var guard = AssetDatabase.LoadAssetAtPath<NarrativeSlideshowDefinition>(Slides + "CellsDeparture.asset");
+            ChapterOneCellsOpeningBuilder.ConfigureDeparture(guard);
             var pact = AssetDatabase.LoadAssetAtPath<NarrativeSlideshowDefinition>(Slides + "ArenaPact.asset");
             for (int i = 0; i < pact.Slides.Count; i++)
                 pact.Slides[i].ConfigureSpeaker(i % 2 == 0
@@ -67,6 +93,7 @@ namespace DiviniumShardana.Editor
         }
 
         public static void ApplyFromCommandLine() { Apply(); EditorApplication.Exit(0); }
+        public static void ApplyPanelStyleFromCommandLine() { ApplyPanelStyle(); EditorApplication.Exit(0); }
 
         private static LocalizedGameText Text(string key, string english, string italian)
         {

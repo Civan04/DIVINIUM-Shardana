@@ -118,19 +118,7 @@ namespace DiviniumShardana.World
             }
 
             UIAudioService.Play(UISound.Submit);
-            string repeated = !firstDiscovery ? repeatDescription?.Resolve() : null;
-            return ExplorationLocalization.Get(
-                firstDiscovery
-                    ? "poi.discovered"
-                    : "poi.inspected",
-                firstDiscovery
-                    ? "Point of interest discovered: {0}. {1}"
-                    : "{0}: {1}",
-                firstDiscovery
-                    ? "Punto di interesse scoperto: {0}. {1}"
-                    : "{0}: {1}",
-                ResolveName(),
-                !string.IsNullOrWhiteSpace(repeated) ? repeated : description?.Resolve() ?? string.Empty);
+            return string.Empty;
         }
 
         private string ResolveName()

@@ -872,7 +872,12 @@ namespace DiviniumShardana.UI
                 definition != null
                     ? Localize("missions.level", "Level", "Livello") + " " + definition.ExpectedLevel
                     : string.Empty);
-            SetText(activeView.questDescriptionText, definition?.Description?.Resolve());
+            string description = definition?.Description?.Resolve();
+            if (definition != null && definition.SequentialObjectives && quest.state == QuestSaveState.Active)
+                foreach (var goal in definition.Objectives)
+                    if (FindObjectiveState(quest, goal.ObjectiveId)?.completed != true)
+                    { description = goal.Description?.Resolve(); break; }
+            SetText(activeView.questDescriptionText, description);
             SetText(activeView.questProgressValueText, Mathf.Clamp(quest.progressPercent, 0, 100) + "%");
             activeView.questProgressSlider.SetValueWithoutNotify(
                 Mathf.Clamp01(quest.progressPercent / 100f));
@@ -937,6 +942,7 @@ namespace DiviniumShardana.UI
                     completed);
                 item.gameObject.SetActive(true);
                 questObjectiveItems.Add(item);
+                if (definition.SequentialObjectives && !completed) break;
             }
         }
 

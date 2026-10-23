@@ -27,6 +27,10 @@ namespace DiviniumShardana.Gameplay
         private PlayerSpritePose activePose;
         private float poseTimeRemaining;
         private Vector3 poseFacing;
+        private float poseCycle;
+        private Vector3 poseWorldOffset;
+        private Vector3 initialPoseOffset;
+        private bool manualPoseProgress;
         private Vector3 previousScenePosition;
         private bool cardinalFacing;
 
@@ -44,7 +48,7 @@ namespace DiviniumShardana.Gameplay
             ClearPose();
         }
 
-        public bool PlayPose(PlayerSpritePose pose, float duration, Vector3 worldFacing)
+        public bool PlayPose(PlayerSpritePose pose, float duration, Vector3 worldFacing, Vector3 worldOffset = default)
         {
             if (animationProfile == null || pose == PlayerSpritePose.None || duration <= 0f)
             {
@@ -52,6 +56,10 @@ namespace DiviniumShardana.Gameplay
                 return false;
             }
             activePose = pose;
+            poseWorldOffset = worldOffset;
+            initialPoseOffset = worldOffset;
+            manualPoseProgress = false;
+            poseCycle = 0f;
             poseTimeRemaining = duration;
             poseFacing = Vector3.ProjectOnPlane(worldFacing, Vector3.up);
             if (poseFacing.sqrMagnitude < 0.001f)
@@ -61,10 +69,20 @@ namespace DiviniumShardana.Gameplay
             return true;
         }
 
+        public void SetPoseProgress(float progress)
+        {
+            if (activePose != PlayerSpritePose.StandUp) return;
+            manualPoseProgress = true;
+            poseCycle = Mathf.Clamp01(progress);
+            poseWorldOffset = Vector3.Lerp(initialPoseOffset, Vector3.zero, poseCycle);
+        }
+
         public void ClearPose()
         {
             activePose = PlayerSpritePose.None;
+            poseWorldOffset = Vector3.zero;
             poseTimeRemaining = 0f;
+            manualPoseProgress = false;
         }
 
         public static void PlayInteractionPose(GameObject interactor, PlayerSpritePose pose, Vector3 targetPosition)
@@ -179,11 +197,13 @@ namespace DiviniumShardana.Gameplay
                 {
                     PlayerSpriteDirection poseDirection = ResolveDirection(poseFacing,
                         cameraTransform != null ? cameraTransform.rotation : Quaternion.identity);
-                    Sprite poseSprite = animationProfile.SamplePose(poseDirection, activePose);
+                    float poseDelta = activePose == PlayerSpritePose.Seated || manualPoseProgress ? 0f : deltaTime;
+                    if (!manualPoseProgress) poseCycle = Mathf.Clamp01(poseCycle + poseDelta / 1.2f);
+                    Sprite poseSprite = animationProfile.SamplePose(poseDirection, activePose, poseCycle);
                     if (poseSprite != null)
                     {
                         ApplySprite(poseSprite);
-                        poseTimeRemaining = Mathf.Max(0f, poseTimeRemaining - deltaTime);
+                        poseTimeRemaining = Mathf.Max(0f, poseTimeRemaining - poseDelta);
                         return;
                     }
                     ClearPose();
@@ -225,7 +245,9 @@ namespace DiviniumShardana.Gameplay
         private void ResetSpriteTransform()
         {
             if (spriteRenderer.flipX) spriteRenderer.flipX = false;
-            if (billboardRoot.localPosition != baseLocalPosition) billboardRoot.localPosition = baseLocalPosition;
+            Vector3 offset = billboardRoot.parent != null ? billboardRoot.parent.InverseTransformVector(poseWorldOffset) : poseWorldOffset;
+            Vector3 position = baseLocalPosition + offset;
+            if (billboardRoot.localPosition != position) billboardRoot.localPosition = position;
         }
 
         public static PlayerSpriteDirection ResolveDirection(Vector3 worldDirection, Quaternion cameraRotation)

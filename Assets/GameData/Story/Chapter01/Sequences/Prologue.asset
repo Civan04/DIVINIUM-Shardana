@@ -23,15 +23,20 @@ MonoBehaviour:
     conditions: []
   repeatable: 0
   slideshow: {fileID: 11400000, guid: dd8f7da307ca609fbabe1866ec111f2d, type: 2}
-  unlockFlags: []
+  unlockFlags:
+  - gf01_cells_opening
   questEffects: []
   beginStoryDayId: gf01_escape_day
   setTimeOfDayPhase: 0
+  immediateTimeChange: 0
   timeOfDayPhase: 4
   weatherEffect: 0
   weatherId: 
-  nextSequenceId: 
+  nextSequenceId: gf01_cells_wakeup
   autoSaveOnComplete: 1
+  fixedExperience: 0
+  experienceRecipients: []
   destinationSceneName: 
   destinationArrivalId: 
   saveBeforeSceneTransition: 1
+  transitionStyle: 0

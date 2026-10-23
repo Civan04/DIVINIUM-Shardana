@@ -89,7 +89,7 @@ namespace DiviniumShardana.Editor.Tests
                 6);
             AssertSelectionCount(
                 "Assets/Prefabs/UI/DialogueSystem.prefab",
-                8);
+                4); // Choices and log-close retain selection feedback; shortcuts have no button chrome.
             AssertSelectionCount(
                 "Assets/Prefabs/UI/GameOverView.prefab",
                 3);
@@ -101,7 +101,7 @@ namespace DiviniumShardana.Editor.Tests
                 3);
             AssertSelectionCount(
                 "Assets/Resources/UI/NarrativeSlideshow.prefab",
-                2);
+                0); // Narrative controls are unframed; no selection accent is required.
 
             AssertHoverCount(
                 "Assets/Prefabs/UI/CombatView.prefab",

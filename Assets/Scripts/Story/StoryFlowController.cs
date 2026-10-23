@@ -2,6 +2,8 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using DiviniumShardana.Combat;
+using DiviniumShardana.Dialogue;
+using DiviniumShardana.Investigation;
 using DiviniumShardana.Party;
 using DiviniumShardana.Quests;
 using DiviniumShardana.SaveSystem;
@@ -39,6 +41,7 @@ namespace DiviniumShardana.Story
         public StoryFlowStateSaveComponent State => state;
         public string LastCommitError { get; private set; }
         private float nextCompletionRetryAt;
+        private bool hasStartedPresentation;
         public bool HasActiveSequence =>
             state != null && state.HasActiveSequence;
 
@@ -92,7 +95,8 @@ namespace DiviniumShardana.Story
 
             while (!GameSaveSession.IsGameplayReady || LoadingScreen.BlocksScenePresentation) yield return null;
 
-            if (state.HasActiveSequence)
+            // A scene director may already have started the restored handoff in Update.
+            if (state.HasActiveSequence && !hasStartedPresentation)
             {
                 ResumeActiveSequence();
             }
@@ -110,7 +114,7 @@ namespace DiviniumShardana.Story
         private void Update()
         {
             if (GameSaveSession.IsGameplayReady && LastCommitError != null && HasActiveSequence &&
-                !NarrativeSlideshowController.IsPlaying && !LoadingScreen.IsLoading &&
+                !NarrativeSlideshowController.IsPlaying && !DialogueController.IsDialogueActive && !LoadingScreen.IsLoading &&
                 Time.unscaledTime >= nextCompletionRetryAt)
             {
                 nextCompletionRetryAt = Time.unscaledTime + 1f;
@@ -206,7 +210,7 @@ namespace DiviniumShardana.Story
         {
             // Let the originating dialogue finish recording its choice/node before taking the UI save blocker.
             yield return null;
-            while (NarrativeSlideshowController.IsPlaying || CombatController.IsCombatActive) yield return null;
+            while (NarrativeSlideshowController.IsPlaying || DialogueController.IsDialogueActive || CombatController.IsCombatActive) yield return null;
             if (state.ActiveSequenceId == sequence.SequenceId) PresentOrComplete(sequence, chapter);
         }
 
@@ -255,7 +259,8 @@ namespace DiviniumShardana.Story
             return CommitSequenceCompletion(sequence, chapter);
         }
 
-        private bool CommitSequenceCompletion(StorySequenceDefinition sequence, StoryChapterDefinition beginChapter = null)
+        private bool CommitSequenceCompletion(StorySequenceDefinition sequence, StoryChapterDefinition beginChapter = null,
+            Func<bool> dialogueCompletion = null, UnityEngine.Object savingOwner = null)
         {
             ResolveSceneReferences();
             if (sequence.FixedExperience > 0 && (state.IsSequenceCompleted(sequence.SequenceId) ||
@@ -275,9 +280,12 @@ namespace DiviniumShardana.Story
             PartyRosterComponent party = FindFirstObjectByType<PartyRosterComponent>();
             var owners = new IGameSaveParticipant[] { state, progress, quests,
                 environment != null ? environment.GetComponent<WorldEnvironmentSaveComponent>() : null,
-                FindFirstObjectByType<InventorySaveComponent>(), party };
+                FindFirstObjectByType<InventorySaveComponent>(), party,
+                FindFirstObjectByType<DialogueSaveComponent>(), FindFirstObjectByType<InvestigationStateSaveComponent>() };
             Func<bool> apply = () =>
             {
+                // Conversation and story effects share the destination snapshot and rollback boundary.
+                if (dialogueCompletion != null && !dialogueCompletion()) return false;
                 if (beginChapter != null)
                 {
                     if (!state.BeginSequence(beginChapter.ChapterId, sequence.SequenceId)) return false;
@@ -305,7 +313,7 @@ namespace DiviniumShardana.Story
                     FindFirstObjectByType<CombatController>(), owners, apply, out error);
             else
                 succeeded = GameSaveCommitCoordinator.TryExecute(saveSession, "story.complete." + sequence.SequenceId,
-                    owners, apply, out error, recordReceipt: sequence.FixedExperience > 0, prepareSnapshot: snapshot =>
+                    owners, apply, out error, savingOwner: savingOwner, recordReceipt: sequence.FixedExperience > 0, prepareSnapshot: snapshot =>
                     {
                         if (!sequence.HasSceneTransition) return;
                         snapshot.sceneName = sequence.DestinationSceneName.Trim();
@@ -326,10 +334,10 @@ namespace DiviniumShardana.Story
         private IEnumerator ContinueAfterPresentation(StorySequenceDefinition sequence, GameSaveData transition)
         {
             yield return null;
-            while (NarrativeSlideshowController.IsPlaying) yield return null;
+            while (NarrativeSlideshowController.IsPlaying || DialogueController.IsDialogueActive) yield return null;
             if (transition != null)
             {
-                if (!StorySceneTransitionService.TravelWithCommittedSnapshot(transition))
+                if (!StorySceneTransitionService.TravelWithCommittedSnapshot(transition, sequence.TransitionStyle))
                     Debug.LogWarning("Saved scene transition could not start; reload resumes the pending arrival.", this);
                 yield break;
             }
@@ -360,6 +368,19 @@ namespace DiviniumShardana.Story
             StorySequenceDefinition sequence,
             StoryChapterDefinition chapter)
         {
+            if (sequence.Dialogue != null)
+            {
+                bool dialogueStarted = DialogueController.PlayStoryDialogue(sequence.Dialogue,
+                    apply => CommitSequenceCompletion(sequence, dialogueCompletion: apply, savingOwner: DialogueController.Instance),
+                    () => LastCommitError);
+                hasStartedPresentation |= dialogueStarted;
+                if (!dialogueStarted)
+                {
+                    LastCommitError = "Story dialogue could not start: " + sequence.SequenceId;
+                    saveSession?.RejectUnsafeState(LastCommitError);
+                }
+                return dialogueStarted;
+            }
             if (sequence.Slideshow == null)
             {
                 return CompleteActiveSequence(sequence.SequenceId);
@@ -371,6 +392,7 @@ namespace DiviniumShardana.Story
                 sequence.Slideshow,
                 chapterTitle,
                 () => CompleteActiveSequence(sequence.SequenceId));
+            hasStartedPresentation |= started;
             if (!started)
             {
                 LastCommitError = "Narrative presentation could not start: " + sequence.SequenceId;
@@ -415,6 +437,7 @@ namespace DiviniumShardana.Story
                 {
                     return false;
                 }
+                if (effect.TrackWhenActivated && !quests.TrackQuest(effect.QuestId)) return false;
             }
 
             if (!string.IsNullOrWhiteSpace(
@@ -452,6 +475,7 @@ namespace DiviniumShardana.Story
             string nextSequenceId)
         {
             yield return null;
+            if (state.ActiveSequenceId == nextSequenceId) yield break;
             if (!TryBeginSequence(nextSequenceId))
             {
                 Debug.LogWarning(

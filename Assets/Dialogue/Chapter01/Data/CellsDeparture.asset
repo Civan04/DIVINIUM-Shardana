@@ -1,0 +1,159 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e8c89de5bc410d77b496fd039e7ff00, type: 3}
+  m_Name: CellsDeparture
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Dialogue.DialogueAsset
+  conversationId: gf01_cells_to_arena
+  presentationMode: 0
+  protagonistProfile: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
+  visualNovelBackground: {fileID: 0}
+  startNodeId: line_0
+  nodes:
+  - nodeId: line_0
+    type: 0
+    speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
+    text:
+      tableName: UI_Story
+      entryKey: cells.departure.01
+      englishFallback: "Dove mi trovo? Perch\xE9 mi tenete qui?"
+      italianFallback: "Dove mi trovo? Perch\xE9 mi tenete qui?"
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 2.5
+    minimumAdvanceDelay: 0.12
+    nextNodeId: line_1
+    choices: []
+    events: []
+  - nodeId: line_1
+    type: 0
+    speaker: {fileID: 11400000, guid: c9c08b5326087dc28b50407afd5bb612, type: 2}
+    text:
+      tableName: UI_Story
+      entryKey: cells.departure.02
+      englishFallback: Ad Atlantide. La regina Cleito ti ha scelto come prossimo
+        tributo.
+      italianFallback: Ad Atlantide. La regina Cleito ti ha scelto come prossimo
+        tributo.
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 2.5
+    minimumAdvanceDelay: 0.12
+    nextNodeId: line_2
+    choices: []
+    events: []
+  - nodeId: line_2
+    type: 0
+    speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
+    text:
+      tableName: UI_Story
+      entryKey: cells.departure.03
+      englishFallback: E per questo mi rinchiudete?
+      italianFallback: E per questo mi rinchiudete?
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 2.5
+    minimumAdvanceDelay: 0.12
+    nextNodeId: line_3
+    choices: []
+    events: []
+  - nodeId: line_3
+    type: 0
+    speaker: {fileID: 11400000, guid: c9c08b5326087dc28b50407afd5bb612, type: 2}
+    text:
+      tableName: UI_Story
+      entryKey: cells.departure.04
+      englishFallback: "Non sei qui per una punizione. \xC8 un onore essere scelti."
+      italianFallback: "Non sei qui per una punizione. \xC8 un onore essere scelti."
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 2.5
+    minimumAdvanceDelay: 0.12
+    nextNodeId: line_4
+    choices: []
+    events: []
+  - nodeId: line_4
+    type: 0
+    speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
+    text:
+      tableName: UI_Story
+      entryKey: cells.departure.05
+      englishFallback: Io non ho scelto niente.
+      italianFallback: Io non ho scelto niente.
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 2.5
+    minimumAdvanceDelay: 0.12
+    nextNodeId: line_5
+    choices: []
+    events: []
+  - nodeId: line_5
+    type: 0
+    speaker: {fileID: 11400000, guid: c9c08b5326087dc28b50407afd5bb612, type: 2}
+    text:
+      tableName: UI_Story
+      entryKey: cells.departure.06
+      englishFallback: La regina lo ha fatto per te. Reputati fortunato.
+      italianFallback: La regina lo ha fatto per te. Reputati fortunato.
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 2.5
+    minimumAdvanceDelay: 0.12
+    nextNodeId: line_6
+    choices: []
+    events: []
+  - nodeId: line_6
+    type: 0
+    speaker: {fileID: 11400000, guid: c9c08b5326087dc28b50407afd5bb612, type: 2}
+    text:
+      tableName: UI_Story
+      entryKey: cells.departure.07
+      englishFallback: "Su, rallegrati. \xC8 ora di andare."
+      italianFallback: "Su, rallegrati. \xC8 ora di andare."
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 2.5
+    minimumAdvanceDelay: 0.12
+    nextNodeId: end
+    choices: []
+    events: []
+  - nodeId: end
+    type: 3
+    speaker: {fileID: 0}
+    text:
+      tableName: Dialogue
+      entryKey: 
+      englishFallback: 
+      italianFallback: 
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 2
+    minimumAdvanceDelay: 0
+    nextNodeId: 
+    choices: []
+    events: []
+  completionMessages: []

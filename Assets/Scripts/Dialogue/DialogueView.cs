@@ -1,5 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.InputSystem;
+using System;
 using DiviniumShardana.Settings;
 using DiviniumShardana.UI;
 
@@ -36,6 +38,24 @@ namespace DiviniumShardana.Dialogue
         [SerializeField] private Image fastForwardBackground;
         [SerializeField] private Button logButton;
         [SerializeField] private Text logButtonLabel;
+        [SerializeField] private Text advanceIndicator;
+        [SerializeField] private InputGlyphDisplay[] toolGlyphs;
+        [SerializeField, Min(.15f)] private float blinkPeriod = .6f;
+        private bool advanceReady;
+        private bool reduceMotion;
+        private FontStyle normalLineStyle;
+        private bool capturedLineStyle;
+        private float subtitleScale = 1f;
+        [Serializable]
+        public sealed class LayoutElement
+        {
+            public RectTransform target;
+            public Vector2 minimum;
+            public Vector2 maximum;
+        }
+        [SerializeField] private LayoutElement[] wideLayout;
+        [SerializeField] private LayoutElement[] compactLayout;
+        [SerializeField] private GridLayoutGroup toolsLayout;
 
         [Header("Log")]
         [SerializeField] private GameObject logRoot;
@@ -157,6 +177,7 @@ namespace DiviniumShardana.Dialogue
             }
 
             CaptureAccessibilityDefaults();
+            subtitleScale = GameSettingsStore.GetSubtitleScale(settings.subtitleSizeIndex);
             lineText.fontSize = Mathf.Max(
                 1,
                 Mathf.RoundToInt(
@@ -172,6 +193,7 @@ namespace DiviniumShardana.Dialogue
                 .GetSubtitleBackgroundAlpha(
                     settings.subtitleBackgroundIndex);
             subtitleBackground.color = backgroundColor;
+            ApplyResponsiveLayout();
         }
 
         private void HandleSettingsSaved(GameSettingsData settings)
@@ -250,7 +272,80 @@ namespace DiviniumShardana.Dialogue
         {
             speakerNameText.text = speakerName ?? string.Empty;
             lineText.text = line ?? string.Empty;
+            ApplyResponsiveLayout();
         }
+
+        public void SetInnerThought(bool thought)
+        {
+            if (!capturedLineStyle) { normalLineStyle = lineText.fontStyle; capturedLineStyle = true; }
+            lineText.fontStyle = thought ? FontStyle.Italic : normalLineStyle;
+        }
+
+        public void SetAdvanceReady(bool ready, bool reducedMotion)
+        {
+            advanceReady = ready; reduceMotion = reducedMotion;
+        }
+
+        private void LateUpdate()
+        {
+            ApplyResponsiveLayout();
+            if (advanceIndicator != null)
+                advanceIndicator.enabled = advanceReady &&
+                    (reduceMotion || Time.unscaledTime % (blinkPeriod * 2) < blinkPeriod);
+        }
+
+        private void ApplyResponsiveLayout()
+        {
+            if (canvas == null) return;
+            bool compact = canvas.pixelRect.width < 960 || canvas.pixelRect.height < 600;
+            var layout = compact ? compactLayout : wideLayout;
+            if (layout != null)
+                foreach (var item in layout)
+                    if (item?.target != null)
+                    {
+                        item.target.anchorMin = item.minimum; item.target.anchorMax = item.maximum;
+                        item.target.offsetMin = item.target.offsetMax = Vector2.zero;
+                    }
+            if (toolsLayout != null)
+            {
+                float width = toolsLayout.GetComponent<RectTransform>().rect.width;
+                toolsLayout.constraintCount = compact ? 1 : 3;
+                toolsLayout.spacing = new Vector2(18, compact ? 4 : 0);
+                int font = Mathf.Max(26, Mathf.CeilToInt(14f / Mathf.Max(.01f, canvas.scaleFactor)));
+                toolsLayout.cellSize = new Vector2(compact ? Mathf.Min(650, width) : (width - 36) / 3, Mathf.Max(44, font * 1.5f + 4));
+            }
+            int minimum = Mathf.CeilToInt(14f / Mathf.Max(.01f, canvas.scaleFactor));
+            if (baseLineFontSize > 0) lineText.fontSize = Mathf.Max(Mathf.RoundToInt(baseLineFontSize * subtitleScale), minimum);
+            speakerNameText.fontSize = Mathf.Max(40, minimum);
+            foreach (var label in new[] { autoPlayLabel, fastForwardLabel, logButtonLabel })
+                if (label != null) label.fontSize = Mathf.Max(26, minimum);
+        }
+
+        public void SetToolBindings(InputAction autoAction, InputAction fastAction, InputAction logAction, bool gamepad)
+        {
+            if (toolGlyphs == null || toolGlyphs.Length != 3) return;
+            SetToolBinding(toolGlyphs[0], autoAction, gamepad);
+            SetToolBinding(toolGlyphs[1], fastAction, gamepad);
+            SetToolBinding(toolGlyphs[2], logAction, gamepad);
+        }
+
+        private static void SetToolBinding(InputGlyphDisplay glyph, InputAction action, bool gamepad)
+        {
+            if (glyph == null || action == null) return;
+            string group = gamepad ? "Gamepad" : "Keyboard&Mouse";
+            for (int i = 0; i < action.bindings.Count; i++)
+            {
+                var binding = action.bindings[i];
+                if (binding.isComposite || string.IsNullOrEmpty(binding.groups) || !binding.groups.Contains(group)) continue;
+                string label = PlayerBindingLabel(binding.effectivePath);
+                glyph.SetControlPath(binding.effectivePath, label);
+                return;
+            }
+            glyph.ShowFallback("?");
+        }
+
+        private static string PlayerBindingLabel(string path) => InputControlPath.ToHumanReadableString(path,
+            InputControlPath.HumanReadableStringOptions.OmitDevice | InputControlPath.HumanReadableStringOptions.UseShortNames);
 
         public void ShowChoices(int count)
         {
@@ -278,17 +373,15 @@ namespace DiviniumShardana.Dialogue
 
         public void SetToolStates(bool autoPlay, bool fastForward)
         {
-            autoPlayBackground.color = ToolColor(autoPlay);
-            fastForwardBackground.color = ToolColor(fastForward);
+            autoPlayLabel.color = ToolColor(autoPlay);
+            fastForwardLabel.color = ToolColor(fastForward);
         }
 
         private Color ToolColor(bool active)
         {
             return active
-                ? DiviniumUiPalette.NaturalAccent(this)
-                : DiviniumUiPalette.WithAlpha(
-                    DiviniumUiPalette.Abyss(this),
-                    0.96f);
+                ? DiviniumUiPalette.MutedGold(this)
+                : DiviniumUiPalette.PrimaryText(this);
         }
 
         public void SetLogVisible(bool visible, string title, string closeLabel, string content)

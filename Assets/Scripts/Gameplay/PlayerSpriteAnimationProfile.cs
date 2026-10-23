@@ -4,7 +4,7 @@ using UnityEngine;
 namespace DiviniumShardana.Gameplay
 {
     public enum PlayerSpriteDirection { Front, Back, Right, Left, FrontRight, FrontLeft, BackRight, BackLeft }
-    public enum PlayerSpritePose { None, Inspect, Pickup, Hurt, Kneel }
+    public enum PlayerSpritePose { None, Inspect, Pickup, Hurt, Kneel, Seated, StandUp }
 
     [CreateAssetMenu(menuName = "DIVINIUM/Gameplay/Player Sprite Animation Profile")]
     public sealed class PlayerSpriteAnimationProfile : ScriptableObject
@@ -19,6 +19,7 @@ namespace DiviniumShardana.Gameplay
             public Sprite pickup;
             public Sprite hurt;
             public Sprite kneel;
+            public Sprite[] seated = Array.Empty<Sprite>();
 
             public Sprite GetPose(PlayerSpritePose pose) => pose switch
             {
@@ -52,6 +53,8 @@ namespace DiviniumShardana.Gameplay
         [SerializeField] private DirectionFrames backLeft = new DirectionFrames();
         [SerializeField, Min(0.05f)] private float walkCycleDuration = 0.72f;
         [SerializeField, Min(0.05f)] private float runCycleDuration = 0.43f;
+        [SerializeField, Min(0)] private int seatedHoldFrame = 2;
+        [SerializeField] private int[] standUpFrames = { 2, 3, 0 };
 
         public float CycleDuration(bool running) => Mathf.Max(0.05f, running ? runCycleDuration : walkCycleDuration);
 
@@ -70,8 +73,19 @@ namespace DiviniumShardana.Gameplay
             };
         }
 
-        public Sprite SamplePose(PlayerSpriteDirection direction, PlayerSpritePose pose)
+        public Sprite SamplePose(PlayerSpriteDirection direction, PlayerSpritePose pose, float cycle = 0f)
         {
+            if (pose == PlayerSpritePose.Seated || pose == PlayerSpritePose.StandUp)
+            {
+                var seated = GetFrames(direction)?.seated;
+                if (seated == null || seated.Length == 0)
+                    seated = (direction == PlayerSpriteDirection.BackRight || direction == PlayerSpriteDirection.BackLeft ? back : front)?.seated;
+                if (seated == null || seated.Length == 0) return null;
+                int index = seatedHoldFrame;
+                if (pose == PlayerSpritePose.StandUp && standUpFrames?.Length > 0)
+                    index = standUpFrames[Mathf.Min(Mathf.FloorToInt(Mathf.Clamp01(cycle) * standUpFrames.Length), standUpFrames.Length - 1)];
+                return seated[Mathf.Clamp(index, 0, seated.Length - 1)];
+            }
             Sprite sprite = GetFrames(direction)?.GetPose(pose);
             if (sprite != null)
             {

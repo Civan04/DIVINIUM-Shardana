@@ -51,6 +51,22 @@ MonoBehaviour:
     m_Key: gf01.prompt.talk_jonah
     m_Metadata:
       m_Items: []
+  - m_Id: 36977989460135936
+    m_Key: dialogue.autoplay.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36977989460135937
+    m_Key: dialogue.fast.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36977989460135938
+    m_Key: dialogue.log.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36977989460135939
+    m_Key: dialogue.save_failed
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

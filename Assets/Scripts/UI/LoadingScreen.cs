@@ -12,7 +12,8 @@ namespace DiviniumShardana.UI
     public enum LoadingTransitionStyle
     {
         Standard,
-        NewGame
+        NewGame,
+        Cinematic
     }
 
     public enum LoadingScreenPhase { Hidden, FadingOut, Loading, WaitingForWorld, FadingIn }
@@ -47,6 +48,9 @@ namespace DiviniumShardana.UI
         [SerializeField] private float progressFillSpeed = 0.75f;
         [SerializeField] private float tipInterval = 5f;
         [SerializeField, Min(0f)] private float sceneFadeDuration = 0.3f;
+        [SerializeField, Min(0f)] private float cinematicFadeOutDuration = 0.8f;
+        [SerializeField, Min(0f)] private float cinematicBlackHoldDuration = 2f;
+        [SerializeField, Min(0f)] private float cinematicFadeInDuration = 1.2f;
         [SerializeField, Min(1f)] private float worldReadyTimeout = 20f;
         [SerializeField, Min(0f)] private float spiralDegreesPerSecond = 52f;
         [SerializeField, Min(0f)] private float newGamePreludeDuration = 0.85f;
@@ -206,6 +210,7 @@ namespace DiviniumShardana.UI
             GameplayTimeCoordinator.Pause(this);
             Phase = LoadingScreenPhase.Loading;
             PrepareSpiralPresentation(transitionStyle);
+            if (transitionStyle == LoadingTransitionStyle.Cinematic) SetLoadingContentVisible(false);
 
             if (transitionStyle == LoadingTransitionStyle.NewGame)
             {
@@ -228,19 +233,20 @@ namespace DiviniumShardana.UI
 
             while (!operation.isDone)
             {
-                UpdateSpiralMotion();
+                if (transitionStyle != LoadingTransitionStyle.Cinematic) UpdateSpiralMotion();
                 float targetProgress = Mathf.Clamp01(operation.progress / 0.9f);
                 displayedProgress = Mathf.MoveTowards(displayedProgress, targetProgress, progressFillSpeed * Time.unscaledDeltaTime);
                 UpdateProgress(displayedProgress);
 
-                if (ShouldAdvanceTip())
+                if (transitionStyle != LoadingTransitionStyle.Cinematic && ShouldAdvanceTip())
                 {
                     ShowNextTip();
                 }
 
                 bool canActivate = operation.progress >= 0.9f
                     && displayedProgress >= 0.99f
-                    && Time.unscaledTime - startedAt >= minimumDisplayTime;
+                    && Time.unscaledTime - startedAt >= (transitionStyle == LoadingTransitionStyle.Cinematic
+                        ? cinematicBlackHoldDuration : minimumDisplayTime);
 
                 if (canActivate)
                 {
@@ -323,7 +329,8 @@ namespace DiviniumShardana.UI
         private IEnumerator FadeTo(float alpha)
         {
             float from = sceneView.CanvasGroup.alpha;
-            float duration = reduceMotion ? 0f : sceneFadeDuration;
+            float duration = reduceMotion ? 0f : activeTransitionStyle == LoadingTransitionStyle.Cinematic
+                ? (alpha > from ? cinematicFadeOutDuration : cinematicFadeInDuration) : sceneFadeDuration;
             for (float elapsed = 0f; elapsed < duration;)
             {
                 elapsed += Time.unscaledDeltaTime;

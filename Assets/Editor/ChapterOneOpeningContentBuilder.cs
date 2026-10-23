@@ -247,21 +247,7 @@ namespace DiviniumShardana.Editor
         public static NarrativeSlideshowDefinition ConfigureGuardPresentation(
             NarrativeSlideshowDefinition slideshow, Sprite background)
         {
-            var first = new NarrativeSlide();
-            var second = new NarrativeSlide();
-            var title = new DiviniumShardana.GameData.LocalizedGameText();
-            title.Configure("gf01.speaker.guard", "Guard", "Guardia", "UI_Story");
-            var firstText = new DiviniumShardana.GameData.LocalizedGameText();
-            firstText.Configure("TXT_ND_C1_004_01", "It's your turn.", "È il tuo turno.", "UI_Story");
-            var secondText = new DiviniumShardana.GameData.LocalizedGameText();
-            secondText.Configure("TXT_ND_C1_004_02", "Mind the step.", "Attento al gradino.", "UI_Story");
-            first.Configure(null, null, firstText, 0.15f);
-            second.Configure(null, null, secondText, 0.15f);
-            first.ConfigureSpeaker(title); second.ConfigureSpeaker(title);
-            slideshow.Configure("gf01_cells_departure", true, new[] { first, second });
-            slideshow.ConfigureWorldDialogue(true);
-            EditorUtility.SetDirty(slideshow);
-            return slideshow;
+            return ChapterOneCellsOpeningBuilder.ConfigureDeparture(slideshow);
         }
 
         private static LocalizedWorldText Text(string key, string english, string italian)

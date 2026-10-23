@@ -71,7 +71,8 @@ namespace DiviniumShardana.Gameplay
 
             string message = currentTarget.Interact(gameObject);
             NotifyInteractionCompleted(currentTarget);
-            promptView?.ShowMessage(message);
+            if (string.IsNullOrEmpty(message)) promptView?.HideMessage();
+            else promptView?.ShowMessage(message);
             if (input != null && input.LastInputWasGamepad)
             {
                 ControllerVibration.Pulse(0.12f, 0.22f, 0.08f);

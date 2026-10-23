@@ -56,6 +56,13 @@ namespace DiviniumShardana.Story
         public bool IsTransitioning => changingSlide;
         public bool IsAutoAdvanceEnabled => autoAdvanceEnabled;
 
+        public static bool TryHandleBackInput()
+        {
+            if (!IsPlaying) return false;
+            if (instance.inputArmed) instance.Skip();
+            return true;
+        }
+
         public void ConfigureMusicPlayer(NarrativeMusicPlayer player) => musicPlayer = player;
 
         public static void CancelForSceneLoad()
@@ -238,6 +245,11 @@ namespace DiviniumShardana.Story
                 return;
             }
 
+            if (inputArmed && InputSystem.actions?.FindAction("UI/Cancel", false)?.WasPressedThisFrame() == true)
+            {
+                Skip();
+                return;
+            }
             if (inputArmed && TryHandleSelectedButtonSubmit())
             {
                 return;
@@ -539,23 +551,14 @@ namespace DiviniumShardana.Story
 
             sceneView.backgroundImage.sprite = slide.Image;
             sceneView.backgroundImage.enabled = slide.Image != null && !activeSlideshow.DialogueOverWorld;
-            sceneView.SetContent(slide.SpeakerName?.Resolve(), slide.Body?.Resolve());
+            sceneView.SetContent(slide.SpeakerName?.Resolve(), slide.Body?.Resolve(), slide.InnerThought);
             if (activeSlideshow.WorldOverlay)
             {
                 sceneView.SetWorldOverlay(true, slide.Image);
                 sceneView.backgroundImage.enabled = false;
                 sceneView.SetContent(string.Empty, string.Empty);
             }
-            sceneView.continueLabel.text =
-                slideIndex + 1 >= activeSlideshow.Slides.Count
-                    ? StoryLocalization.Get(
-                        "slideshow.finish",
-                        "Continue",
-                        "Continua")
-                    : StoryLocalization.Get(
-                        "slideshow.continue",
-                        "Next",
-                        "Avanti");
+            sceneView.continueLabel.text = ">";
             if (resetTiming)
             {
                 slideStartedAt = Time.unscaledTime;
@@ -584,10 +587,10 @@ namespace DiviniumShardana.Story
         {
             if (activeSlideshow?.WorldOverlay == true)
                 sceneView.SetWorldOverlay(true, CurrentSlide?.Image, true);
-            sceneView.bodyText.text = StoryLocalization.Get("slideshow.save_failed",
+            sceneView.SetContent(string.Empty, StoryLocalization.Get("slideshow.save_failed",
                 "The story could not be saved. Retry to continue.",
-                "Impossibile salvare la storia. Riprova per continuare.");
-            sceneView.continueLabel.text = StoryLocalization.Get("slideshow.retry", "Retry", "Riprova");
+                "Impossibile salvare la storia. Riprova per continuare."));
+            sceneView.continueLabel.text = ">";
         }
 
         private void HandleLocaleChanged(Locale locale)

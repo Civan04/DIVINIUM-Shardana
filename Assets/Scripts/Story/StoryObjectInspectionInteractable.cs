@@ -2,6 +2,7 @@ using DiviniumShardana.Audio;
 using DiviniumShardana.Gameplay;
 using DiviniumShardana.SaveSystem;
 using DiviniumShardana.World;
+using DiviniumShardana.Quests;
 using UnityEngine;
 
 namespace DiviniumShardana.Story
@@ -72,18 +73,24 @@ namespace DiviniumShardana.Story
         {
             LastCommitError = null;
             if (!CanInteract(interactor)) return FailedMessage();
-            if (IsCollected) return repeatText.Resolve();
+            if (IsCollected) return string.Empty;
 
+            var quests = FindFirstObjectByType<QuestLogSaveComponent>();
             bool succeeded = GameSaveCommitCoordinator.TryExecute(
                 FindFirstObjectByType<GameSaveSession>(), "story_object." + objectId,
-                new IGameSaveParticipant[] { state }, () => state.MarkPickupCollected(objectId),
+                new IGameSaveParticipant[] { state, quests }, () =>
+                {
+                    if (!state.MarkPickupCollected(objectId)) return false;
+                    quests?.ApplyObjectiveEvent(QuestObjectiveKind.Interaction, objectId);
+                    return true;
+                },
                 out string error, recordReceipt: false);
             LastCommitError = error;
             if (!succeeded) return FailedMessage();
 
             PlayerSpritePresenter.PlayInteractionPose(interactor, PlayerSpritePose.Inspect, transform.position);
             UIAudioService.Play(UISound.Submit);
-            return inspectionText.Resolve() + "\n" + collectedText.Resolve();
+            return string.Empty;
         }
 
         private string FailedMessage()

@@ -74,6 +74,7 @@ namespace DiviniumShardana.Dialogue
         public DialogueEmotion speakerEmotion = DialogueEmotion.Neutral;
         public DialogueEmotion protagonistEmotion = DialogueEmotion.Neutral;
         public Sprite backgroundOverride;
+        public bool innerThought;
         [Min(0f)] public float autoAdvanceDelay = 2f;
         [Min(0f)] public float minimumAdvanceDelay;
         public string nextNodeId;

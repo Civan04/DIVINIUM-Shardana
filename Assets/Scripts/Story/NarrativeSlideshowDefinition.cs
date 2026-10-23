@@ -14,6 +14,7 @@ namespace DiviniumShardana.Story
         [SerializeField] private LocalizedGameText body =
             new LocalizedGameText();
         [SerializeField] private LocalizedGameText speakerName = new LocalizedGameText();
+        [SerializeField] private bool innerThought;
         [SerializeField, Min(0f)] private float minimumDuration = 0.6f;
         [SerializeField, Min(0f)] private float autoAdvanceDelay;
 
@@ -21,6 +22,7 @@ namespace DiviniumShardana.Story
         public LocalizedGameText Title => title;
         public LocalizedGameText Body => body;
         public LocalizedGameText SpeakerName => speakerName;
+        public bool InnerThought => innerThought;
         public float MinimumDuration => minimumDuration;
         public float AutoAdvanceDelay => autoAdvanceDelay;
 
@@ -52,6 +54,7 @@ namespace DiviniumShardana.Story
         }
 
         public void ConfigureSpeaker(LocalizedGameText speaker) => speakerName = speaker ?? new LocalizedGameText();
+        public void ConfigureInnerThought(bool enabled) => innerThought = enabled;
     }
 
     [CreateAssetMenu(

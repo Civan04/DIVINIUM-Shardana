@@ -54,6 +54,12 @@ namespace DiviniumShardana.Dialogue
         private LocalizedDialogueText lastDisplayedText;
         private GameObject dialogueOwner;
         private InputAction interactAction;
+        private InputAction autoPlayAction;
+        private InputAction fastForwardAction;
+        private InputAction logAction;
+        private Func<Func<bool>, bool> storyCompletion;
+        private Func<string> storyCompletionError;
+        private int lastAdvanceFrame = -1;
         private PauseMenuController pauseMenu;
         private string currentLine = string.Empty;
         private float visibleCharacters;
@@ -80,6 +86,7 @@ namespace DiviniumShardana.Dialogue
         private float interactionBlockedUntil;
 
         public static bool IsDialogueActive => instance != null && instance.activeDialogue != null;
+        public static DialogueController Instance => instance;
         public static bool CanStartFromInteraction => instance == null || instance.CanAcceptWorldInteraction();
         public DialogueAsset ActiveDialogue => activeDialogue;
         public DialogueNodeData CurrentNode => currentNode;
@@ -124,6 +131,13 @@ namespace DiviniumShardana.Dialogue
 
             instance.CloseLog();
             return true;
+        }
+
+        public static bool PlayStoryDialogue(DialogueAsset dialogue, Func<Func<bool>, bool> completion, Func<string> error)
+        {
+            if (instance == null) instance = FindFirstObjectByType<DialogueController>(FindObjectsInactive.Include);
+            if (instance == null || completion == null) return false;
+            return instance.StartDialogueInternal(dialogue, null, completion, error);
         }
 
         private void Awake()
@@ -182,6 +196,11 @@ namespace DiviniumShardana.Dialogue
 
         private void Update()
         {
+            if (activeDialogue != null)
+            {
+                sceneView.SetToolBindings(autoPlayAction, fastForwardAction, logAction,
+                    PlayerInputReader.LastInputWasGamepadGlobally);
+            }
             if (activeDialogue == null || IsProgressionBlocked())
             {
                 return;
@@ -190,6 +209,17 @@ namespace DiviniumShardana.Dialogue
             if (!inputArmed)
             {
                 inputArmed = Time.unscaledTime >= inputAllowedAt && !IsAdvanceInputHeld();
+            }
+
+            if (inputArmed)
+            {
+                if (autoPlayAction?.WasPressedThisFrame() == true) ToggleAutoPlay();
+                if (fastForwardAction?.WasPressedThisFrame() == true) ToggleFastForward();
+                if (logAction?.WasPressedThisFrame() == true)
+                {
+                    if (logOpen) CloseLog(); else OpenLog();
+                    return;
+                }
             }
 
             if (pendingCommitRetry != null)
@@ -246,7 +276,20 @@ namespace DiviniumShardana.Dialogue
             saveState = dialogueSaveState;
         }
 
+        private void LateUpdate()
+        {
+            if (activeDialogue != null)
+                sceneView.SetAdvanceReady(!logOpen && !waitingForChoice &&
+                    (lineComplete || pendingCommitRetry != null), GameSettingsStore.ReduceMotion);
+        }
+
         public bool StartDialogue(DialogueAsset dialogue, GameObject owner = null)
+        {
+            return StartDialogueInternal(dialogue, owner, null, null);
+        }
+
+        private bool StartDialogueInternal(DialogueAsset dialogue, GameObject owner,
+            Func<Func<bool>, bool> completion, Func<string> completionError)
         {
             if (!enabled ||
                 dialogue == null ||
@@ -254,7 +297,7 @@ namespace DiviniumShardana.Dialogue
                 CombatController.IsCombatActive ||
                 InvestigationController.IsOpen ||
                 NarrativeSlideshowController.IsPlaying ||
-                LoadingScreen.IsLoading)
+                (completion == null ? LoadingScreen.IsLoading : LoadingScreen.BlocksScenePresentation))
             {
                 return false;
             }
@@ -271,6 +314,10 @@ namespace DiviniumShardana.Dialogue
             }
 
             activeDialogue = dialogue;
+            storyCompletion = completion;
+            storyCompletionError = completionError;
+            if (completion != null) FindFirstObjectByType<GameSaveSession>()?.SuspendSaving(this);
+            lastAdvanceFrame = -1;
             LastCompletedDialogue = null;
             LastCompletedEndNodeId = null;
             completionMessageIndex = -1;
@@ -313,6 +360,9 @@ namespace DiviniumShardana.Dialogue
 
         public void AdvanceDialogue()
         {
+            // Submit and the rebound advance action can refer to the same physical control.
+            if (lastAdvanceFrame == Time.frameCount) return;
+            lastAdvanceFrame = Time.frameCount;
             if (pendingCommitRetry != null && !logOpen && !IsProgressionBlocked())
             {
                 Action retry = pendingCommitRetry;
@@ -518,6 +568,7 @@ namespace DiviniumShardana.Dialogue
             lineComplete = currentLine.Length == 0;
             lineCompletedAt = Time.unscaledTime;
             sceneView.SetDialogueText(ResolveSpeakerName(node.speaker), lineComplete ? currentLine : string.Empty);
+            sceneView.SetInnerThought(node.innerThought);
             lastDisplayedSpeaker = node.speaker;
             lastDisplayedText = node.text;
             AppendLog(node.speaker, node.text, false);
@@ -540,6 +591,7 @@ namespace DiviniumShardana.Dialogue
             DialogueSpeakerProfile displayedSpeaker = node.speaker != null ? node.speaker : lastDisplayedSpeaker;
             currentLine = displayedText?.Resolve() ?? string.Empty;
             sceneView.SetDialogueText(ResolveSpeakerName(displayedSpeaker), currentLine);
+            sceneView.SetInnerThought(node.innerThought);
             if (hasOwnPrompt)
             {
                 lastDisplayedSpeaker = displayedSpeaker;
@@ -660,7 +712,7 @@ namespace DiviniumShardana.Dialogue
                     saveState.MarkCompleted(conversationId);
                     FindFirstObjectByType<QuestLogSaveComponent>()?.ApplyObjectiveEvent(
                         QuestObjectiveKind.CompleteDialogue, conversationId);
-                }))
+                }, completesDialogue: true))
             {
                 ShowCommitFailure(() => CompleteDialogue(events, sourceId));
                 return;
@@ -685,6 +737,7 @@ namespace DiviniumShardana.Dialogue
             sceneView.SetPresentation(DialoguePresentationMode.Standard, null);
             sceneView.HideChoices();
             sceneView.SetDialogueText(string.Empty, currentLine);
+            sceneView.SetInnerThought(false);
             Select(sceneView.AdvanceButton?.gameObject);
         }
 
@@ -699,9 +752,10 @@ namespace DiviniumShardana.Dialogue
         private void RenderCommitFailure()
         {
             sceneView.HideChoices();
+            sceneView.SetInnerThought(false);
             sceneView.SetDialogueText(string.Empty, DialogueLocalization.ResolveUi("dialogue.save_failed",
-                "The dialogue could not be saved. Press Continue to retry.",
-                "Impossibile salvare il dialogo. Premi Continua per riprovare."));
+                "Unable to save. Advance to retry.",
+                "Impossibile salvare. Avanza per riprovare."));
         }
 
         private void ReleaseDialogue(bool completed)
@@ -721,6 +775,8 @@ namespace DiviniumShardana.Dialogue
             waitForInteractionRelease = true;
             interactionBlockedUntil = Time.unscaledTime + interactionRestartDelay;
             activeDialogue = null;
+            storyCompletion = null;
+            storyCompletionError = null;
             completionMessageIndex = -1;
             pendingCommitRetry = null;
             currentNode = null;
@@ -733,6 +789,7 @@ namespace DiviniumShardana.Dialogue
             logOpen = false;
             logEntries.Clear();
             sceneView?.SetVisibleImmediate(false);
+            FindFirstObjectByType<GameSaveSession>()?.ResumeSaving(this);
             GameplayTimeCoordinator.Resume(this);
             CursorStateCoordinator.Release(this);
 
@@ -743,7 +800,7 @@ namespace DiviniumShardana.Dialogue
         }
 
         private bool ExecuteEvents(IReadOnlyList<DialogueEventData> events, string sourceId,
-            Action additionalEffect = null)
+            Action additionalEffect = null, bool completesDialogue = false)
         {
             if ((events == null || events.Count == 0) && additionalEffect == null) return true;
             return CommitDialogueEffects(sourceId, () =>
@@ -766,11 +823,17 @@ namespace DiviniumShardana.Dialogue
                 }
                 additionalEffect?.Invoke();
                 return true;
-            });
+            }, completesDialogue);
         }
 
-        private bool CommitDialogueEffects(string sourceId, Func<bool> apply)
+        private bool CommitDialogueEffects(string sourceId, Func<bool> apply, bool completesDialogue = false)
         {
+            if (completesDialogue && storyCompletion != null)
+            {
+                bool committed = saveState != null && storyCompletion(apply);
+                LastCommitError = committed ? null : storyCompletionError?.Invoke() ?? "Story dialogue could not be saved.";
+                return committed;
+            }
             var session = FindFirstObjectByType<GameSaveSession>();
             var rewards = FindFirstObjectByType<QuestRewardCoordinator>();
             var owners = new IGameSaveParticipant[] { saveState,
@@ -783,7 +846,7 @@ namespace DiviniumShardana.Dialogue
                 "dialogue." + activeDialogue.ConversationId + "." + sourceId, owners,
                 () => apply() && (rewards == null ||
                     rewards.ApplyPendingRewardsForCommit(new List<QuestRewardGrantResult>())),
-                out error, recordReceipt: false);
+                out error, savingOwner: storyCompletion != null ? this : null, recordReceipt: false);
             LastCommitError = saveState == null ? "Dialogue save state is missing." : error;
             return succeeded;
         }
@@ -969,13 +1032,9 @@ namespace DiviniumShardana.Dialogue
 
         private void RefreshToolLabels()
         {
-            string autoLabel = autoPlayEnabled
-                ? DialogueLocalization.ResolveUi("dialogue.autoplay.on", "AUTO: ON", "AUTO: SI")
-                : DialogueLocalization.ResolveUi("dialogue.autoplay.off", "AUTO: OFF", "AUTO: NO");
-            string fastLabel = fastForwardEnabled
-                ? DialogueLocalization.ResolveUi("dialogue.fast.on", ">> ON", ">> SI")
-                : DialogueLocalization.ResolveUi("dialogue.fast.off", ">> OFF", ">> NO");
-            string logLabel = DialogueLocalization.ResolveUi("dialogue.log.button", "LOG", "REGISTRO");
+            string autoLabel = DialogueLocalization.ResolveUi("dialogue.autoplay.label", "Auto advance", "Avanzamento automatico");
+            string fastLabel = DialogueLocalization.ResolveUi("dialogue.fast.label", "Fast forward", "Avanti veloce");
+            string logLabel = DialogueLocalization.ResolveUi("dialogue.log.label", "Log", "Registro");
             sceneView.SetToolLabels(autoLabel, fastLabel, logLabel);
             sceneView.SetToolStates(autoPlayEnabled, fastForwardEnabled);
         }
@@ -1045,23 +1104,20 @@ namespace DiviniumShardana.Dialogue
         {
             InputActionMap playerMap = InputSystem.actions?.FindActionMap("Player", false);
             interactAction = playerMap?.FindAction("Interact", false);
+            autoPlayAction = playerMap?.FindAction("DialogueAuto", false);
+            fastForwardAction = playerMap?.FindAction("DialogueFastForward", false);
+            logAction = playerMap?.FindAction("DialogueLog", false);
         }
 
         private bool WasAdvancePressedThisFrame()
         {
-            if (interactAction != null && interactAction.WasPressedThisFrame())
-            {
-                return true;
-            }
+            if (interactAction != null) return interactAction.WasPressedThisFrame();
             return Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame;
         }
 
         private bool IsAdvanceInputHeld()
         {
-            if (interactAction != null && interactAction.IsPressed())
-            {
-                return true;
-            }
+            if (interactAction != null) return interactAction.IsPressed();
             if (Keyboard.current != null && Keyboard.current.eKey.isPressed)
             {
                 return true;

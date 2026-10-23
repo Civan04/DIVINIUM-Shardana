@@ -12,13 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0525eb818c11cf708964da5d6216b0c6, type: 3}
   m_Name: ConcordGuard
   m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Dialogue.DialogueSpeakerProfile
-  speakerId: 
+  speakerId: concord_guard
   protagonist: 0
   displayName:
-    tableName: Dialogue
-    entryKey: 
-    englishFallback: 
-    italianFallback: 
+    tableName: UI_Story
+    entryKey: gf01.speaker.guard
+    englishFallback: Guard
+    italianFallback: Guardia
   neutral: {fileID: 0}
   happy: {fileID: 0}
   sad: {fileID: 0}

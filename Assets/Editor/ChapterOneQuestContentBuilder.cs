@@ -18,7 +18,7 @@ namespace DiviniumShardana.Editor
                 return quest.FindObjective(id) ?? Goal(id, text, kind, target);
             }
             var goals = new[] {
-                Goal("gf01_leave_cells", "Esamina il deposito degli oggetti confiscati e raggiungi l'Arena.",
+                Goal("gf01_leave_cells", "Esamina il deposito, raccogli il Piccolo peso inciso e raggiungi la grata.",
                     QuestObjectiveKind.CompleteStorySequence, ChapterOneContentBuilder.CellsSequenceId),
                 ExistingGoal("gf01_defeat_ordeal", "Sopravvivi alla prova del Guerriero dell'Ordalia.",
                     QuestObjectiveKind.CompleteEncounter, ChapterOneContentBuilder.OrdealEncounterId),

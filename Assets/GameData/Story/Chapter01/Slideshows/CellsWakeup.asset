@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9be863a1bf65c794684bb72cc5639558, type: 3}
+  m_Name: CellsWakeup
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Story.NarrativeSlideshowDefinition
+  slideshowId: gf01_cells_wakeup
+  skippable: 1
+  worldOverlay: 0
+  fadeThroughBlack: 0
+  dialogueOverWorld: 1
+  musicIntro: {fileID: 0}
+  musicLoop: {fileID: 0}
+  slides:
+  - image: {fileID: 0}
+    title:
+      tableName: GameData
+      entryKey: 
+      englishFallback: 
+      italianFallback: 
+    body:
+      tableName: UI_Story
+      entryKey: cells.wakeup.01
+      englishFallback: "Dove mi hanno portato? Perch\xE9 mi tengono qui?"
+      italianFallback: "Dove mi hanno portato? Perch\xE9 mi tengono qui?"
+    speakerName:
+      tableName: UI_Story
+      entryKey: gf01.pact.speaker.kaelo
+      englishFallback: Kaelo
+      italianFallback: Kaelo
+    innerThought: 1
+    minimumDuration: 0.15
+    autoAdvanceDelay: 0
+  - image: {fileID: 0}
+    title:
+      tableName: GameData
+      entryKey: 
+      englishFallback: 
+      italianFallback: 
+    body:
+      tableName: UI_Story
+      entryKey: cells.wakeup.02
+      englishFallback: Devo capire cosa sta succedendo.
+      italianFallback: Devo capire cosa sta succedendo.
+    speakerName:
+      tableName: UI_Story
+      entryKey: gf01.pact.speaker.kaelo
+      englishFallback: Kaelo
+      italianFallback: Kaelo
+    innerThought: 1
+    minimumDuration: 0.15
+    autoAdvanceDelay: 0

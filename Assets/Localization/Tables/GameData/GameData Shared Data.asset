@@ -1263,6 +1263,26 @@ MonoBehaviour:
     m_Key: quest.objective.gf01_close_first_evening.description
     m_Metadata:
       m_Items: []
+  - m_Id: 32955779711995904
+    m_Key: quest.gf01_examine_cell.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32955779737161728
+    m_Key: quest.gf01_examine_cell.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32955779737161729
+    m_Key: quest.gf01_examine_cell.location
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32955779737161730
+    m_Key: quest.objective.gf01_cell_weight.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32955779737161731
+    m_Key: quest.objective.gf01_cell_grate.description
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

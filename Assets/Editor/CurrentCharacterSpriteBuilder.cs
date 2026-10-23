@@ -103,6 +103,12 @@ namespace DiviniumShardana.Editor
                 SetPose(frames, entries, direction, "pickup", "pickup", 3);
                 SetPose(frames, entries, direction, "hurt", "hurt", 2);
                 SetPose(frames, entries, direction, "kneel", "kneel", 3);
+                var seated = entries.Where(e => e.action == "seduto_rialzato" && e.direction == direction).OrderBy(e => e.frame).ToArray();
+                if (seated.Length == 4)
+                {
+                    var sequenceFrames = frames.FindPropertyRelative("seated"); sequenceFrames.arraySize = seated.Length;
+                    for (int frame = 0; frame < seated.Length; frame++) sequenceFrames.GetArrayElementAtIndex(frame).objectReferenceValue = Load(seated[frame]);
+                }
             }
             if (created)
             {
