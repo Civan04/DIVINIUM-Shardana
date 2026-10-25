@@ -20,6 +20,9 @@ namespace DiviniumShardana.Dialogue
         [SerializeField] private Image backgroundImage;
         [SerializeField] private Image leftPortrait;
         [SerializeField] private Image rightPortrait;
+        [SerializeField] private GameObject presentationContent;
+        [SerializeField] private GameObject sceneShade;
+        private bool blackBackdrop;
 
         [Header("Dialogue")]
         [SerializeField] private Text speakerNameText;
@@ -79,6 +82,8 @@ namespace DiviniumShardana.Dialogue
         public Image LeftPortrait => leftPortrait;
         public Image RightPortrait => rightPortrait;
         public GameObject VisualNovelRoot => visualNovelRoot;
+        public Image BackgroundImage => backgroundImage;
+        public bool IsPresentationContentVisible => presentationContent == null || presentationContent.activeSelf;
         public GameObject LogRoot => logRoot;
         public string LogContent => logContentText != null ? logContentText.text : string.Empty;
 
@@ -236,6 +241,10 @@ namespace DiviniumShardana.Dialogue
 
         public void SetPresentation(DialoguePresentationMode mode, Sprite background)
         {
+            blackBackdrop = false;
+            if (sceneShade != null) sceneShade.SetActive(true);
+            backgroundImage.color = Color.white;
+            SetPresentationContentVisible(true);
             bool visualNovel = mode == DialoguePresentationMode.VisualNovel;
             visualNovelRoot.SetActive(visualNovel);
             SetBackground(background);
@@ -248,8 +257,24 @@ namespace DiviniumShardana.Dialogue
 
         public void SetBackground(Sprite background)
         {
+            if (blackBackdrop) return;
             backgroundImage.sprite = background;
             backgroundImage.gameObject.SetActive(visualNovelRoot.activeSelf && background != null);
+        }
+
+        public void SetBlackBackdrop(float opacity)
+        {
+            blackBackdrop = true;
+            if (sceneShade != null) sceneShade.SetActive(false);
+            visualNovelRoot.SetActive(true);
+            backgroundImage.sprite = null;
+            backgroundImage.color = new Color(0f, 0f, 0f, Mathf.Clamp01(opacity));
+            backgroundImage.gameObject.SetActive(true);
+        }
+
+        public void SetPresentationContentVisible(bool visible)
+        {
+            if (presentationContent != null) presentationContent.SetActive(visible);
         }
 
         public void SetPortraits(Sprite left, Sprite right, bool leftActive, bool rightActive)

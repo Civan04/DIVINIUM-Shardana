@@ -22,17 +22,22 @@ MonoBehaviour:
     matchMode: 0
     conditions: []
   repeatable: 0
-  slideshow: {fileID: 11400000, guid: 2f3c8f1b1989a0b9e980388020cabf10, type: 2}
+  slideshow: {fileID: 0}
+  dialogue: {fileID: 11400000, guid: ec6236c7e689fd72d8013cc26522f5fd, type: 2}
   unlockFlags:
   - gf01_pact_active
   questEffects: []
   beginStoryDayId: 
   setTimeOfDayPhase: 0
+  immediateTimeChange: 0
   timeOfDayPhase: 4
   weatherEffect: 0
   weatherId: 
   nextSequenceId: 
   autoSaveOnComplete: 0
+  fixedExperience: 0
+  experienceRecipients: []
   destinationSceneName: 
   destinationArrivalId: 
   saveBeforeSceneTransition: 1
+  transitionStyle: 0

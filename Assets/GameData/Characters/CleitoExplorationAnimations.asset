@@ -24,6 +24,11 @@ MonoBehaviour:
     pickup: {fileID: 21300000, guid: a7540d841e97526aa8a982c0de595ba1, type: 3}
     hurt: {fileID: 21300000, guid: 8f5b59d8ea32dcff7b85b1079215f521, type: 3}
     kneel: {fileID: 21300000, guid: dd4034da8ea58e901ae99acf7c8f588f, type: 3}
+    seated:
+    - {fileID: 21300000, guid: 5e4834c2765f7bd8fb3a4a26c05e0988, type: 3}
+    - {fileID: 21300000, guid: 75c34c8b5eafaea8c9d001dc7f927a2c, type: 3}
+    - {fileID: 21300000, guid: 073981b542778f68a84fbcbc5d498d03, type: 3}
+    - {fileID: 21300000, guid: da204cfa62100cae095d93e7e3893ba8, type: 3}
   back:
     idle: {fileID: 21300000, guid: fa036d6746d552ee1b073bf3c417fcc5, type: 3}
     walk:
@@ -36,6 +41,11 @@ MonoBehaviour:
     pickup: {fileID: 21300000, guid: 605be92254435a569a656131c16c154e, type: 3}
     hurt: {fileID: 21300000, guid: 355be6b2a5d2e6e6dbb22895bfedd79b, type: 3}
     kneel: {fileID: 21300000, guid: e7835749c035ba03a8937a5effefe287, type: 3}
+    seated:
+    - {fileID: 21300000, guid: fa23de5050acecfe9b31fef52120b894, type: 3}
+    - {fileID: 21300000, guid: 6c93f952291489cb3affdcb9a95e74a8, type: 3}
+    - {fileID: 21300000, guid: d1caac65783e028278732ecd4327c396, type: 3}
+    - {fileID: 21300000, guid: a41959a644b76854cb62118881846320, type: 3}
   right:
     idle: {fileID: 21300000, guid: 658912f6a4d1b2deba10dcdb01b8f901, type: 3}
     walk:
@@ -48,6 +58,11 @@ MonoBehaviour:
     pickup: {fileID: 21300000, guid: 45f7e8d4e7b56eab2a72453e44dc4657, type: 3}
     hurt: {fileID: 21300000, guid: 2096e95a7353fa4309f975d8709c9cc9, type: 3}
     kneel: {fileID: 21300000, guid: 0a3313e222332b7208181a37c7a1b7c7, type: 3}
+    seated:
+    - {fileID: 21300000, guid: 5b184199677fa44f98af7f55f27e1310, type: 3}
+    - {fileID: 21300000, guid: 597d51c3626674f95b0ea8574797c0bf, type: 3}
+    - {fileID: 21300000, guid: ff0b73969ad95edc8a54e4fec6641177, type: 3}
+    - {fileID: 21300000, guid: 930b573ab297c924593166fd3fc09b22, type: 3}
   left:
     idle: {fileID: 21300000, guid: 2316b5b9041c15f53a007cbf64b45acd, type: 3}
     walk:
@@ -60,6 +75,11 @@ MonoBehaviour:
     pickup: {fileID: 21300000, guid: 2c930ee7c76d3569595b98403254e71e, type: 3}
     hurt: {fileID: 21300000, guid: 99bd583dfefb18eeaa94eb49e24317a9, type: 3}
     kneel: {fileID: 21300000, guid: ead77d9230666b763824876909abead7, type: 3}
+    seated:
+    - {fileID: 21300000, guid: 5d69fe4c75985c2b5bf72e3b9d794230, type: 3}
+    - {fileID: 21300000, guid: 650f5cbb84954d520919f658b3442d2a, type: 3}
+    - {fileID: 21300000, guid: 777510636e65891b496b6884360d5487, type: 3}
+    - {fileID: 21300000, guid: 3fa83c44bebcf973a9be2da4b2ce24c1, type: 3}
   frontRight:
     idle: {fileID: 21300000, guid: 05d191c4af988af3ab717087505a7742, type: 3}
     walk:
@@ -72,6 +92,7 @@ MonoBehaviour:
     pickup: {fileID: 0}
     hurt: {fileID: 0}
     kneel: {fileID: 0}
+    seated: []
   frontLeft:
     idle: {fileID: 21300000, guid: 64fc000a5e56c9bdba5006b9fc4c6a20, type: 3}
     walk:
@@ -84,6 +105,7 @@ MonoBehaviour:
     pickup: {fileID: 0}
     hurt: {fileID: 0}
     kneel: {fileID: 0}
+    seated: []
   backRight:
     idle: {fileID: 21300000, guid: c416f3b576dc47dfca9eb66abb528674, type: 3}
     walk:
@@ -96,6 +118,7 @@ MonoBehaviour:
     pickup: {fileID: 0}
     hurt: {fileID: 0}
     kneel: {fileID: 0}
+    seated: []
   backLeft:
     idle: {fileID: 21300000, guid: b191df7e67fe9bcb48150654ee1e3234, type: 3}
     walk:
@@ -108,5 +131,8 @@ MonoBehaviour:
     pickup: {fileID: 0}
     hurt: {fileID: 0}
     kneel: {fileID: 0}
+    seated: []
   walkCycleDuration: 0.72
   runCycleDuration: 0.43
+  seatedHoldFrame: 2
+  standUpFrames: 020000000300000000000000

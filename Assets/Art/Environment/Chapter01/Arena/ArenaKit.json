@@ -1,0 +1,90 @@
+{
+  "units": "metres",
+  "source": "Original modular geometry authored in Blockbench",
+  "reference": "/mnt/01DA36695086D2D0/Documenti/UNIVERSITÀ/DIVINIUM SHARDANA/Amphitheater of Concord Background.jpg",
+  "sourcesAreCanonical": true,
+  "modules": [
+    {
+      "name": "ArenaFloorSector",
+      "blockbench": "5.2.2",
+      "elements": 21,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "ArenaSeatingSector",
+      "blockbench": "5.2.2",
+      "elements": 69,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "ArenaAisle",
+      "blockbench": "5.2.2",
+      "elements": 22,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "ArenaUpperWallSector",
+      "blockbench": "5.2.2",
+      "elements": 11,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "ArenaGateway",
+      "blockbench": "5.2.2",
+      "elements": 21,
+      "nativeRoundtrip": true,
+      "outwardFacesValidated": true
+    },
+    {
+      "name": "ArenaRib",
+      "blockbench": "5.2.2",
+      "elements": 5,
+      "nativeRoundtrip": true,
+      "outwardFacesValidated": true
+    },
+    {
+      "name": "ArenaOculusSector",
+      "blockbench": "5.2.2",
+      "elements": 6,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "ArenaRoyalPlatform",
+      "blockbench": "5.2.2",
+      "elements": 37,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "ArenaThrone",
+      "blockbench": "5.2.2",
+      "elements": 11,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "ArenaTributeStone",
+      "blockbench": "5.2.2",
+      "elements": 71,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "ArenaBreach",
+      "blockbench": "5.2.2",
+      "elements": 64,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "ArenaEntranceWallSector",
+      "blockbench": "5.2.2",
+      "elements": 26,
+      "nativeRoundtrip": true,
+      "outwardFacesValidated": true
+    },
+    {
+      "name": "ArenaRoofSector",
+      "blockbench": "5.2.2",
+      "elements": 36,
+      "nativeRoundtrip": true,
+      "outwardFacesValidated": true
+    }
+  ]
+}

@@ -1,0 +1,1398 @@
+{
+  "meta": {
+    "format_version": "5.0",
+    "model_format": "free",
+    "box_uv": false
+  },
+  "name": "source",
+  "model_identifier": "",
+  "visible_box": [
+    1,
+    1,
+    0
+  ],
+  "variable_placeholders": "",
+  "multi_file_ruleset": "",
+  "variable_placeholder_buttons": [],
+  "timeline_setups": [],
+  "unhandled_root_fields": {},
+  "resolution": {
+    "width": 256,
+    "height": 128
+  },
+  "elements": [
+    {
+      "name": "Structural rib 0",
+      "color": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "shading": "flat",
+      "export": true,
+      "visibility": true,
+      "locked": false,
+      "render_order": "default",
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "vertices": {
+        "v0": [
+          -5.6,
+          140.8,
+          454.4
+        ],
+        "v1": [
+          5.6,
+          140.8,
+          454.4
+        ],
+        "v2": [
+          5.6,
+          151.2,
+          454.4
+        ],
+        "v3": [
+          -5.6,
+          151.2,
+          454.4
+        ],
+        "v4": [
+          -5.6,
+          172.8,
+          416
+        ],
+        "v5": [
+          5.6,
+          172.8,
+          416
+        ],
+        "v6": [
+          5.6,
+          183.2,
+          416
+        ],
+        "v7": [
+          -5.6,
+          183.2,
+          416
+        ]
+      },
+      "faces": {
+        "16ctPTHb": {
+          "uv": {
+            "v0": [
+              2,
+              58
+            ],
+            "v1": [
+              58,
+              58
+            ],
+            "v2": [
+              58,
+              2
+            ],
+            "v3": [
+              2,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v0",
+            "v1",
+            "v2",
+            "v3"
+          ]
+        },
+        "wqjkuidp": {
+          "uv": {
+            "v7": [
+              2,
+              58
+            ],
+            "v6": [
+              58,
+              58
+            ],
+            "v5": [
+              58,
+              2
+            ],
+            "v4": [
+              2,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v7",
+            "v6",
+            "v5",
+            "v4"
+          ]
+        },
+        "zitWb43q": {
+          "uv": {
+            "v4": [
+              2,
+              58
+            ],
+            "v5": [
+              58,
+              58
+            ],
+            "v1": [
+              58,
+              2
+            ],
+            "v0": [
+              2,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v4",
+            "v5",
+            "v1",
+            "v0"
+          ]
+        },
+        "IfXAZ45K": {
+          "uv": {
+            "v5": [
+              2,
+              58
+            ],
+            "v6": [
+              58,
+              58
+            ],
+            "v2": [
+              58,
+              2
+            ],
+            "v1": [
+              2,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v5",
+            "v6",
+            "v2",
+            "v1"
+          ]
+        },
+        "T6jVbtKH": {
+          "uv": {
+            "v6": [
+              2,
+              58
+            ],
+            "v7": [
+              58,
+              58
+            ],
+            "v3": [
+              58,
+              2
+            ],
+            "v2": [
+              2,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v6",
+            "v7",
+            "v3",
+            "v2"
+          ]
+        },
+        "j6uQzAW0": {
+          "uv": {
+            "v7": [
+              2,
+              58
+            ],
+            "v4": [
+              58,
+              58
+            ],
+            "v0": [
+              58,
+              2
+            ],
+            "v3": [
+              2,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v7",
+            "v4",
+            "v0",
+            "v3"
+          ]
+        }
+      },
+      "type": "mesh",
+      "uuid": "0497c89b-1de8-e3f8-85bd-60e3f30f8ce0"
+    },
+    {
+      "name": "Structural rib 1",
+      "color": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "shading": "flat",
+      "export": true,
+      "visibility": true,
+      "locked": false,
+      "render_order": "default",
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "vertices": {
+        "v0": [
+          -5.6,
+          172.8,
+          416
+        ],
+        "v1": [
+          5.6,
+          172.8,
+          416
+        ],
+        "v2": [
+          5.6,
+          183.2,
+          416
+        ],
+        "v3": [
+          -5.6,
+          183.2,
+          416
+        ],
+        "v4": [
+          -5.6,
+          206.4,
+          364.8
+        ],
+        "v5": [
+          5.6,
+          206.4,
+          364.8
+        ],
+        "v6": [
+          5.6,
+          216.8,
+          364.8
+        ],
+        "v7": [
+          -5.6,
+          216.8,
+          364.8
+        ]
+      },
+      "faces": {
+        "2MazwzEe": {
+          "uv": {
+            "v0": [
+              2,
+              58
+            ],
+            "v1": [
+              58,
+              58
+            ],
+            "v2": [
+              58,
+              2
+            ],
+            "v3": [
+              2,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v0",
+            "v1",
+            "v2",
+            "v3"
+          ]
+        },
+        "77u4M06s": {
+          "uv": {
+            "v7": [
+              2,
+              58
+            ],
+            "v6": [
+              58,
+              58
+            ],
+            "v5": [
+              58,
+              2
+            ],
+            "v4": [
+              2,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v7",
+            "v6",
+            "v5",
+            "v4"
+          ]
+        },
+        "TpXxqyKb": {
+          "uv": {
+            "v4": [
+              2,
+              58
+            ],
+            "v5": [
+              58,
+              58
+            ],
+            "v1": [
+              58,
+              2
+            ],
+            "v0": [
+              2,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v4",
+            "v5",
+            "v1",
+            "v0"
+          ]
+        },
+        "4SOe2jY5": {
+          "uv": {
+            "v5": [
+              2,
+              58
+            ],
+            "v6": [
+              58,
+              58
+            ],
+            "v2": [
+              58,
+              2
+            ],
+            "v1": [
+              2,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v5",
+            "v6",
+            "v2",
+            "v1"
+          ]
+        },
+        "BEnXyilJ": {
+          "uv": {
+            "v6": [
+              2,
+              58
+            ],
+            "v7": [
+              58,
+              58
+            ],
+            "v3": [
+              58,
+              2
+            ],
+            "v2": [
+              2,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v6",
+            "v7",
+            "v3",
+            "v2"
+          ]
+        },
+        "dJ0OiUQf": {
+          "uv": {
+            "v7": [
+              2,
+              58
+            ],
+            "v4": [
+              58,
+              58
+            ],
+            "v0": [
+              58,
+              2
+            ],
+            "v3": [
+              2,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v7",
+            "v4",
+            "v0",
+            "v3"
+          ]
+        }
+      },
+      "type": "mesh",
+      "uuid": "c959c0bc-aac8-a097-7dae-15a94cd6fa71"
+    },
+    {
+      "name": "Structural rib 2",
+      "color": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "shading": "flat",
+      "export": true,
+      "visibility": true,
+      "locked": false,
+      "render_order": "default",
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "vertices": {
+        "v0": [
+          -5.6,
+          206.4,
+          364.8
+        ],
+        "v1": [
+          5.6,
+          206.4,
+          364.8
+        ],
+        "v2": [
+          5.6,
+          216.8,
+          364.8
+        ],
+        "v3": [
+          -5.6,
+          216.8,
+          364.8
+        ],
+        "v4": [
+          -5.6,
+          233.6,
+          304
+        ],
+        "v5": [
+          5.6,
+          233.6,
+          304
+        ],
+        "v6": [
+          5.6,
+          244,
+          304
+        ],
+        "v7": [
+          -5.6,
+          244,
+          304
+        ]
+      },
+      "faces": {
+        "dwSQkqjC": {
+          "uv": {
+            "v0": [
+              2,
+              58
+            ],
+            "v1": [
+              58,
+              58
+            ],
+            "v2": [
+              58,
+              2
+            ],
+            "v3": [
+              2,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v0",
+            "v1",
+            "v2",
+            "v3"
+          ]
+        },
+        "5YFuNzvQ": {
+          "uv": {
+            "v7": [
+              2,
+              58
+            ],
+            "v6": [
+              58,
+              58
+            ],
+            "v5": [
+              58,
+              2
+            ],
+            "v4": [
+              2,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v7",
+            "v6",
+            "v5",
+            "v4"
+          ]
+        },
+        "ufWJszON": {
+          "uv": {
+            "v4": [
+              2,
+              58
+            ],
+            "v5": [
+              58,
+              58
+            ],
+            "v1": [
+              58,
+              2
+            ],
+            "v0": [
+              2,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v4",
+            "v5",
+            "v1",
+            "v0"
+          ]
+        },
+        "EOpeLqRH": {
+          "uv": {
+            "v5": [
+              2,
+              58
+            ],
+            "v6": [
+              58,
+              58
+            ],
+            "v2": [
+              58,
+              2
+            ],
+            "v1": [
+              2,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v5",
+            "v6",
+            "v2",
+            "v1"
+          ]
+        },
+        "NjEXipcD": {
+          "uv": {
+            "v6": [
+              2,
+              58
+            ],
+            "v7": [
+              58,
+              58
+            ],
+            "v3": [
+              58,
+              2
+            ],
+            "v2": [
+              2,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v6",
+            "v7",
+            "v3",
+            "v2"
+          ]
+        },
+        "lWCDuGIe": {
+          "uv": {
+            "v7": [
+              2,
+              58
+            ],
+            "v4": [
+              58,
+              58
+            ],
+            "v0": [
+              58,
+              2
+            ],
+            "v3": [
+              2,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v7",
+            "v4",
+            "v0",
+            "v3"
+          ]
+        }
+      },
+      "type": "mesh",
+      "uuid": "2be82dab-1bcc-10a8-422c-7c88c7ce1224"
+    },
+    {
+      "name": "Structural rib 3",
+      "color": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "shading": "flat",
+      "export": true,
+      "visibility": true,
+      "locked": false,
+      "render_order": "default",
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "vertices": {
+        "v0": [
+          -5.6,
+          233.6,
+          304
+        ],
+        "v1": [
+          5.6,
+          233.6,
+          304
+        ],
+        "v2": [
+          5.6,
+          244,
+          304
+        ],
+        "v3": [
+          -5.6,
+          244,
+          304
+        ],
+        "v4": [
+          -5.6,
+          252.8,
+          232
+        ],
+        "v5": [
+          5.6,
+          252.8,
+          232
+        ],
+        "v6": [
+          5.6,
+          263.2,
+          232
+        ],
+        "v7": [
+          -5.6,
+          263.2,
+          232
+        ]
+      },
+      "faces": {
+        "7bHGN1Xb": {
+          "uv": {
+            "v0": [
+              2,
+              58
+            ],
+            "v1": [
+              58,
+              58
+            ],
+            "v2": [
+              58,
+              2
+            ],
+            "v3": [
+              2,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v0",
+            "v1",
+            "v2",
+            "v3"
+          ]
+        },
+        "TJCkIfuj": {
+          "uv": {
+            "v7": [
+              2,
+              58
+            ],
+            "v6": [
+              58,
+              58
+            ],
+            "v5": [
+              58,
+              2
+            ],
+            "v4": [
+              2,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v7",
+            "v6",
+            "v5",
+            "v4"
+          ]
+        },
+        "N7mh8VRT": {
+          "uv": {
+            "v4": [
+              2,
+              58
+            ],
+            "v5": [
+              58,
+              58
+            ],
+            "v1": [
+              58,
+              2
+            ],
+            "v0": [
+              2,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v4",
+            "v5",
+            "v1",
+            "v0"
+          ]
+        },
+        "TvzP6yFN": {
+          "uv": {
+            "v5": [
+              2,
+              58
+            ],
+            "v6": [
+              58,
+              58
+            ],
+            "v2": [
+              58,
+              2
+            ],
+            "v1": [
+              2,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v5",
+            "v6",
+            "v2",
+            "v1"
+          ]
+        },
+        "skmSFg9c": {
+          "uv": {
+            "v6": [
+              2,
+              58
+            ],
+            "v7": [
+              58,
+              58
+            ],
+            "v3": [
+              58,
+              2
+            ],
+            "v2": [
+              2,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v6",
+            "v7",
+            "v3",
+            "v2"
+          ]
+        },
+        "3nSlImIn": {
+          "uv": {
+            "v7": [
+              2,
+              58
+            ],
+            "v4": [
+              58,
+              58
+            ],
+            "v0": [
+              58,
+              2
+            ],
+            "v3": [
+              2,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v7",
+            "v4",
+            "v0",
+            "v3"
+          ]
+        }
+      },
+      "type": "mesh",
+      "uuid": "b3844e45-51ca-88d2-ae31-cc15be252a04"
+    },
+    {
+      "name": "Structural rib 4",
+      "color": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "shading": "flat",
+      "export": true,
+      "visibility": true,
+      "locked": false,
+      "render_order": "default",
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "vertices": {
+        "v0": [
+          -5.6,
+          252.8,
+          232
+        ],
+        "v1": [
+          5.6,
+          252.8,
+          232
+        ],
+        "v2": [
+          5.6,
+          263.2,
+          232
+        ],
+        "v3": [
+          -5.6,
+          263.2,
+          232
+        ],
+        "v4": [
+          -5.6,
+          260.8,
+          128
+        ],
+        "v5": [
+          5.6,
+          260.8,
+          128
+        ],
+        "v6": [
+          5.6,
+          271.2,
+          128
+        ],
+        "v7": [
+          -5.6,
+          271.2,
+          128
+        ]
+      },
+      "faces": {
+        "YJlcsl2m": {
+          "uv": {
+            "v0": [
+              2,
+              58
+            ],
+            "v1": [
+              58,
+              58
+            ],
+            "v2": [
+              58,
+              2
+            ],
+            "v3": [
+              2,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v0",
+            "v1",
+            "v2",
+            "v3"
+          ]
+        },
+        "3jr6AruR": {
+          "uv": {
+            "v7": [
+              2,
+              58
+            ],
+            "v6": [
+              58,
+              58
+            ],
+            "v5": [
+              58,
+              2
+            ],
+            "v4": [
+              2,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v7",
+            "v6",
+            "v5",
+            "v4"
+          ]
+        },
+        "Tld37IVo": {
+          "uv": {
+            "v4": [
+              2,
+              58
+            ],
+            "v5": [
+              58,
+              58
+            ],
+            "v1": [
+              58,
+              2
+            ],
+            "v0": [
+              2,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v4",
+            "v5",
+            "v1",
+            "v0"
+          ]
+        },
+        "AswbXUDQ": {
+          "uv": {
+            "v5": [
+              2,
+              58
+            ],
+            "v6": [
+              58,
+              58
+            ],
+            "v2": [
+              58,
+              2
+            ],
+            "v1": [
+              2,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v5",
+            "v6",
+            "v2",
+            "v1"
+          ]
+        },
+        "TZbcZXtX": {
+          "uv": {
+            "v6": [
+              2,
+              58
+            ],
+            "v7": [
+              58,
+              58
+            ],
+            "v3": [
+              58,
+              2
+            ],
+            "v2": [
+              2,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v6",
+            "v7",
+            "v3",
+            "v2"
+          ]
+        },
+        "nvBElgTj": {
+          "uv": {
+            "v7": [
+              2,
+              58
+            ],
+            "v4": [
+              58,
+              58
+            ],
+            "v0": [
+              58,
+              2
+            ],
+            "v3": [
+              2,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v7",
+            "v4",
+            "v0",
+            "v3"
+          ]
+        }
+      },
+      "type": "mesh",
+      "uuid": "d25f037f-712c-a612-1f63-a4d1fbc22df7"
+    }
+  ],
+  "groups": [
+    {
+      "name": "Structural rib 0",
+      "uuid": "16b3c231-8fdc-2e82-4718-7b6dcfbad35d",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "_static": {
+        "properties": {},
+        "temp_data": {}
+      },
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": false,
+      "primary_selected": false
+    },
+    {
+      "name": "Structural rib 1",
+      "uuid": "32122426-e8b9-c6fd-9f32-956694a8e671",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "_static": {
+        "properties": {},
+        "temp_data": {}
+      },
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": false,
+      "primary_selected": false
+    },
+    {
+      "name": "Structural rib 2",
+      "uuid": "2f777ef3-c3cd-fad5-0104-83c8945d0017",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "_static": {
+        "properties": {},
+        "temp_data": {}
+      },
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": false,
+      "primary_selected": false
+    },
+    {
+      "name": "Structural rib 3",
+      "uuid": "649fff84-91ef-8589-dcea-26ef48c1563f",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "_static": {
+        "properties": {},
+        "temp_data": {}
+      },
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": false,
+      "primary_selected": false
+    },
+    {
+      "name": "Structural rib 4",
+      "uuid": "236f32df-74af-b382-0e7d-c93c109c5ecf",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "_static": {
+        "properties": {},
+        "temp_data": {}
+      },
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": false,
+      "primary_selected": false
+    }
+  ],
+  "outliner": [
+    {
+      "uuid": "16b3c231-8fdc-2e82-4718-7b6dcfbad35d",
+      "isOpen": false,
+      "children": [
+        "0497c89b-1de8-e3f8-85bd-60e3f30f8ce0"
+      ]
+    },
+    {
+      "uuid": "32122426-e8b9-c6fd-9f32-956694a8e671",
+      "isOpen": false,
+      "children": [
+        "c959c0bc-aac8-a097-7dae-15a94cd6fa71"
+      ]
+    },
+    {
+      "uuid": "2f777ef3-c3cd-fad5-0104-83c8945d0017",
+      "isOpen": false,
+      "children": [
+        "2be82dab-1bcc-10a8-422c-7c88c7ce1224"
+      ]
+    },
+    {
+      "uuid": "649fff84-91ef-8589-dcea-26ef48c1563f",
+      "isOpen": false,
+      "children": [
+        "b3844e45-51ca-88d2-ae31-cc15be252a04"
+      ]
+    },
+    {
+      "uuid": "236f32df-74af-b382-0e7d-c93c109c5ecf",
+      "isOpen": false,
+      "children": [
+        "d25f037f-712c-a612-1f63-a4d1fbc22df7"
+      ]
+    }
+  ],
+  "textures": [
+    {
+      "name": "ArenaPalette.png",
+      "folder": "",
+      "namespace": "",
+      "id": "0",
+      "group": "",
+      "scope": 0,
+      "width": 256,
+      "height": 128,
+      "uv_width": 256,
+      "uv_height": 128,
+      "particle": false,
+      "use_as_default": false,
+      "layers_enabled": false,
+      "sync_to_project": "",
+      "file_format": "png",
+      "render_mode": "default",
+      "render_sides": "auto",
+      "wrap_mode": "limited",
+      "pbr_channel": "color",
+      "fps": 7,
+      "force_translucent": false,
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": false,
+      "uuid": "c4d72345-99e8-bbc4-7626-aa3f9bf019b2",
+      "source": "data:image/png;base64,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"
+    }
+  ]
+}

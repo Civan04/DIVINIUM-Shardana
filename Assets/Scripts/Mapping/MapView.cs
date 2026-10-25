@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using DiviniumShardana.Combat;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -30,6 +31,9 @@ namespace DiviniumShardana.Mapping
         private string selectedMarkerId;
         private float contentRotationDegrees;
         private float contentScale = 1f;
+        private Canvas explorationCanvas;
+        private bool suppressedForCombat;
+        private bool previousCanvasEnabled;
 
         public MapPresentationMode PresentationMode => presentationMode;
         public RawImage MapImage => mapImage;
@@ -47,12 +51,34 @@ namespace DiviniumShardana.Mapping
 
         private void OnEnable()
         {
+            if (presentationMode == MapPresentationMode.Minimap) explorationCanvas = GetComponentInParent<Canvas>();
             ResolveController()?.RegisterView(this);
         }
 
         private void OnDisable()
         {
+            RestoreExplorationCanvas();
             controller?.UnregisterView(this);
+        }
+
+        private void LateUpdate()
+        {
+            if (presentationMode != MapPresentationMode.Minimap) { RestoreExplorationCanvas(); return; }
+            explorationCanvas ??= GetComponentInParent<Canvas>();
+            if (explorationCanvas == null) return;
+            if (CombatController.IsCombatActive)
+            {
+                if (!suppressedForCombat) previousCanvasEnabled = explorationCanvas.enabled;
+                explorationCanvas.enabled = false;
+                suppressedForCombat = true;
+            }
+            else RestoreExplorationCanvas();
+        }
+
+        private void RestoreExplorationCanvas()
+        {
+            if (suppressedForCombat && explorationCanvas != null) explorationCanvas.enabled = previousCanvasEnabled;
+            suppressedForCombat = false;
         }
 
         public void Configure(

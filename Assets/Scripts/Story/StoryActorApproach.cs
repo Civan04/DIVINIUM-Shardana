@@ -1,7 +1,9 @@
 using System.Collections;
+using System;
 using DiviniumShardana.Gameplay;
 using DiviniumShardana.SaveSystem;
 using DiviniumShardana.UI;
+using DiviniumShardana.World;
 using UnityEngine;
 
 namespace DiviniumShardana.Story
@@ -32,11 +34,22 @@ namespace DiviniumShardana.Story
             session?.SuspendSaving(this);
             GameplayTimeCoordinator.Pause(this);
             interactor?.GetComponent<PlayerMotor>()?.StopMotion();
-            routine = StartCoroutine(Approach(flow, sequence, interactor));
+            routine = StartCoroutine(Approach(() => flow.TryBeginSequence(sequence.SequenceId), interactor, false));
             return true;
         }
 
-        private IEnumerator Approach(StoryFlowController flow, StorySequenceDefinition sequence, GameObject interactor)
+        public bool TryBeginEncounter(WorldEncounterActor encounter, GameObject interactor)
+        {
+            if (routine != null || actor == null || destination == null || encounter == null || !encounter.CanBeginEncounter) return false;
+            restingPosition = actor.position;
+            session = FindFirstObjectByType<GameSaveSession>();
+            session?.SuspendSaving(this); GameplayTimeCoordinator.Pause(this);
+            interactor?.GetComponent<PlayerMotor>()?.StopMotion();
+            routine = StartCoroutine(Approach(encounter.TryBeginEncounter, interactor, true));
+            return true;
+        }
+
+        private IEnumerator Approach(Func<bool> begin, GameObject interactor, bool releaseBeforeBegin)
         {
             // Yield once so even a zero-distance approach has a well-defined running handle.
             yield return null;
@@ -56,7 +69,8 @@ namespace DiviniumShardana.Story
                 Vector3 facing = Vector3.ProjectOnPlane(actor.position - interactor.transform.position, Vector3.up);
                 if (facing.sqrMagnitude > .001f) interactor.transform.rotation = Quaternion.LookRotation(facing);
             }
-            if (!flow.TryBeginSequence(sequence.SequenceId)) actor.position = restingPosition;
+            if (releaseBeforeBegin) Release();
+            if (!begin()) actor.position = restingPosition;
             routine = null;
             Release();
         }

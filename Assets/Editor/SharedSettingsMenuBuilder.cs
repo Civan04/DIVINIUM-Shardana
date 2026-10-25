@@ -554,6 +554,7 @@ namespace DiviniumShardana.Editor
                 row = clone.transform;
             }
             row.SetSiblingIndex(siblingIndex);
+            if (definition.buttonField == "autoOpenCombatLogButton") row.gameObject.SetActive(false);
 
             Transform labelTransform = row.Find("Label");
             Button button = row.GetComponentInChildren<Button>(true);

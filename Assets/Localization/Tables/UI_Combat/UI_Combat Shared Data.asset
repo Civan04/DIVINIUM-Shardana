@@ -767,6 +767,50 @@ MonoBehaviour:
     m_Key: gf01.maintenance.charge_cancelled
     m_Metadata:
       m_Items: []
+  - m_Id: 32719010332643328
+    m_Key: menu.action
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32719010357809152
+    m_Key: menu.escape
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32719010357809153
+    m_Key: menu.action_help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32719010357809154
+    m_Key: menu.unavailable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32719010357809155
+    m_Key: selection.choose_action
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32725731436367872
+    m_Key: hub.preview_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32725731461533696
+    m_Key: hub.preview_instruction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32725731461533697
+    m_Key: hub.preview_help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32725731461533698
+    m_Key: hub.confirm_turn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32725731461533699
+    m_Key: hub.technique_help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32725731461533700
+    m_Key: hub.inspect_vitals
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

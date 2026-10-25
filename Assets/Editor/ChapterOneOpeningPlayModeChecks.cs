@@ -1388,9 +1388,7 @@ namespace DiviniumShardana.Editor
                     Require(combat.Session.Outcome != CombatOutcome.Defeat, "The canonical introductory patrol defeated the prepared party.");
                     if (combat.CurrentSelectionMode == "Commands")
                     {
-                        var options = combat.View.optionsContent.GetComponentsInChildren<CombatOptionButtonView>()
-                            .Where(option => option.gameObject.activeInHierarchy && option.Button.interactable).ToArray();
-                        Submit(options.Single(option => option.Title == "Attacca" || option.Title == "Attack").Button, rounds % 2 == 0);
+                        Submit(FindCombatOption(combat, "Attacca").Button, rounds % 2 == 0);
                     }
                     else if (combat.CurrentSelectionMode == "Targets")
                     {
@@ -1514,6 +1512,13 @@ namespace DiviniumShardana.Editor
 
         private static CombatOptionButtonView FindCombatOption(CombatController combat, string title)
         {
+            if (combat.CurrentSelectionMode == "Commands" && !combat.IsActionMenuOpen &&
+                new[] { "Attacca", "Difendi", "Schiva", "Cura" }.Contains(title))
+            {
+                var action = combat.View.optionsContent.GetComponentsInChildren<CombatOptionButtonView>()
+                    .Single(o => o.gameObject.activeInHierarchy && (o.Title == "Azione" || o.Title == "Action"));
+                Submit(action.Button, false);
+            }
             string alternative = title == "Attacca" ? "Attack" : title == "Difendi" ? "Defend" : title == "Tecnica" ? "Technique" : title;
             return combat.View.optionsContent.GetComponentsInChildren<CombatOptionButtonView>()
                 .Single(option => option.gameObject.activeInHierarchy && option.Button.interactable &&
@@ -1823,6 +1828,7 @@ namespace DiviniumShardana.Editor
             var previousSettings = GameSettingsStore.Load();
             var settings = GameSettingsStore.Load();
             settings.autoAdvanceNarrativeSequences = false;
+            settings.autoAdvanceDialogues = false;
             settings.combatHints = false; // Required tutorial remains readable with optional hints disabled.
             settings.rememberPreviousCombatCommands = false;
             GameSettingsStore.Save(settings);
@@ -1840,8 +1846,25 @@ namespace DiviniumShardana.Editor
             string originalDisk = File.ReadAllText(GameSaveManager.GetSaveSlotPath(session.ActiveSlotIndex));
             try
             {
-                yield return WalkTo(player, new Vector3(0f, 0f, -1.2f));
-                InteractWith(interaction, actor);
+                Vector3 playerArrival = player.transform.position;
+                while (!DialogueController.IsDialogueActive)
+                {
+                    Require(EditorApplication.timeSinceStartup < deadline, "Cleito's introduction did not open.");
+                    yield return null;
+                }
+                yield return ReadArenaDialogue(ArenaOpeningDirector.IntroductionId, 4, "ArenaIntroduction");
+                bool approached = false;
+                Vector3 warriorStart = actor.transform.position;
+                while (!CombatController.IsCombatActive)
+                {
+                    Require(EditorApplication.timeSinceStartup < deadline, "The Warrior did not approach and start the fight automatically.");
+                    Require(!PlayerInputReader.CanReadGameplayInput && !session.SaveNow(), "Approach exposed input or saving.");
+                    Require(Vector3.Distance(player.transform.position, playerArrival) < .05f, "Kaelo had to move to start the Ordalia.");
+                    approached |= Vector3.Distance(actor.transform.position, warriorStart) > .1f;
+                    yield return null;
+                }
+                Require(approached, "The Warrior was teleported instead of walking to Kaelo.");
+                originalDisk = File.ReadAllText(GameSaveManager.GetSaveSlotPath(session.ActiveSlotIndex));
                 Require(combat.Session != null && combat.Session.Party.Count == 1 && combat.Session.Enemies.Count == 1,
                     "Ordalia did not start as a normal one-versus-one encounter.");
                 while (combat.View.presentationPlayer.IsOpening)
@@ -1864,16 +1887,20 @@ namespace DiviniumShardana.Editor
                     }
                     Require(EditorApplication.timeSinceStartup < deadline, "Ordalia timed out in " + diagnosticState +
                         "; presentation=" + combat.View.presentationPlayer.IsPresenting + "; commit=" + story.LastCommitError);
-                    if (NarrativeSlideshowController.IsPlaying)
+                    if (DialogueController.IsDialogueActive)
                     {
-                        var slideshow = Object.FindFirstObjectByType<NarrativeSlideshowController>();
-                        Require(slideshow.ActiveSlideshow.SlideshowId == "gf01_arena_pact", "Unexpected mid-battle presentation.");
+                        var dialogue = Object.FindFirstObjectByType<DialogueController>();
+                        Require(dialogue.ActiveDialogue.ConversationId == "gf01_arena_pact", "Unexpected mid-battle presentation.");
                         Require(!sawPact, "Pact repeated within the encounter.");
                         Require(!progress.HasFlag("gf01_pact_active"), "Pact became active before its presentation completed.");
                         Require(!session.SaveNow(), "A mid-battle save bypassed the combat blocker.");
                         Require(combat.Session.Party[0].CurrentHealth <= combat.Session.Party[0].MaximumHealth / 2,
                             "Pact opened before Kaelo's health threshold.");
-                        yield return ReadSlides(slideshow, 6);
+                        Require(!DialogueController.TryStartDialogue(dialogue.ActiveDialogue), "A world dialogue bypassed the combat restriction.");
+                        string beforePact = File.ReadAllText(GameSaveManager.GetSaveSlotPath(session.ActiveSlotIndex));
+                        yield return ReadArenaDialogue("gf01_arena_pact", 8, "ArenaPact");
+                        Require(File.ReadAllText(GameSaveManager.GetSaveSlotPath(session.ActiveSlotIndex)) == beforePact,
+                            "A Pact line wrote a mid-combat save instead of staging under the combat owner.");
                         Require(progress.HasFlag("gf01_pact_active"), "Pact completion did not unlock the technique.");
                         sawPact = true;
                         continue;
@@ -1916,6 +1943,13 @@ namespace DiviniumShardana.Editor
                             string[] english = { "Defend", "Dodge", "Attack", "Heal" };
                             string[] italian = { "Difendi", "Schiva", "Attacca", "Cura" };
                             int command = plannedRounds < 4 ? plannedRounds : 2;
+                            if (!combat.IsActionMenuOpen)
+                            {
+                                Submit(options.Single(o => o.Title == "Azione" || o.Title == "Action").Button, plannedRounds % 2 == 0);
+                                yield return null;
+                                options = combat.View.optionsContent.GetComponentsInChildren<CombatOptionButtonView>()
+                                    .Where(o => o.gameObject.activeInHierarchy && o.Button.interactable).ToArray();
+                            }
                             choice = options.Single(option => option.Title == english[command] || option.Title == italian[command]);
                         }
                         Submit(choice.Button, plannedRounds % 2 == 0);
@@ -1942,17 +1976,23 @@ namespace DiviniumShardana.Editor
                 savedArenaContinuation = GameSaveManager.Load(session.ActiveSlotIndex);
                 Require(savedArenaContinuation.customData.Any(entry => entry.key == "story.flow.active_sequence" && entry.value == "gf01_arena_pact_and_fall"),
                     "The scripted outcome did not atomically save its narrative continuation.");
-                while (!NarrativeSlideshowController.IsPlaying)
+                while (!DialogueController.IsDialogueActive || DialogueController.Instance.CurrentNode == null)
                 {
                     Require(EditorApplication.timeSinceStartup < deadline, "Fall presentation did not open.");
                     yield return null;
                 }
-                var fall = Object.FindFirstObjectByType<NarrativeSlideshowController>();
-                Require(fall.ActiveSlideshow.SlideshowId == "gf01_arena_fall", "Scripted battle did not start the escape.");
+                var fall = Object.FindFirstObjectByType<DialogueController>();
+                Require(fall.ActiveDialogue.BlackBackdrop && fall.View.BackgroundImage.color == Color.black,
+                    "The Court spoke before the screen was fully black.");
+                Require(fall.ActiveDialogue.ConversationId == "gf01_arena_pact_and_fall", "Scripted battle did not start the escape.");
+                Require(player.transform.position.y >= 0f && player.GetComponent<CharacterController>().enabled,
+                    "The narrative jump moved the physical save position under the floor.");
                 var roster = Object.FindFirstObjectByType<PartyRosterComponent>();
                 Require(roster.Members.All(member => member.currentHealth == roster.GetMaximumHealth(member)), "Ordalia did not fully heal the Party.");
-                yield return ReadSlides(fall, 2);
-                Debug.Log("C1 natural Ordalia passed: Defend, Dodge, Attack, Heal, explicit targets/confirmation, six Pact lines, executed Eye, warrior blow and scripted full recovery. No forced HP or outcome.");
+                yield return ReadArenaDialogue("gf01_arena_pact_and_fall", 3, "ArenaCourt");
+                Require(fall.View.Canvas.enabled && !fall.View.IsPresentationContentVisible && fall.View.BackgroundImage.color == Color.black,
+                    "The black Court backdrop was released before the scene loader covered it.");
+                Debug.Log("C1 natural Ordalia passed: automatic Warrior approach, Defend, Dodge, Attack, Heal, manual confirmation, eight Pact lines, executed Eye, warrior blow, full recovery and three Court voices on held black. No forced HP or outcome.");
             }
             finally
             {
@@ -1978,6 +2018,78 @@ namespace DiviniumShardana.Editor
                 yield return null;
             }
             Require(seen.Count == count, "Some approved narrative lines were skipped.");
+        }
+
+        private static IEnumerator ReadArenaDialogue(string id, int count, string capture = null)
+        {
+            var dialogue = DialogueController.Instance;
+            Require(dialogue.ActiveDialogue?.ConversationId == id, "Unexpected Arena conversation.");
+            for (int i = 0; i < count; i++)
+            {
+                Require(dialogue.CurrentNode?.nodeId == "line_" + i, "Arena dialogue skipped a line: " + id + "/" + i);
+                if (!dialogue.IsCurrentLineComplete) Submit(dialogue.View.AdvanceButton, false);
+                yield return new WaitForSecondsRealtime(.15f);
+                VerifyDialogueLayout(dialogue.View);
+                if (id == ArenaOpeningDirector.IntroductionId && i == 2)
+                {
+                    var pauseMenu = Object.FindFirstObjectByType<PauseMenuController>();
+                    pauseMenu.OpenPauseMenu(); yield return null;
+                    Vector3 pausedCamera = Camera.main.transform.position;
+                    yield return new WaitForSecondsRealtime(.35f);
+                    Require(Vector3.Distance(Camera.main.transform.position, pausedCamera) < .001f,
+                        "The Arena cinematic continued moving while the pause menu was open.");
+                    pauseMenu.ResumeGame();
+                    yield return new WaitForSecondsRealtime(3.8f);
+                    var cleito = Object.FindFirstObjectByType<StorySeatedActor>();
+                    Require(cleito != null && cleito.GetComponent<PlayerSpritePresenter>().ActivePose == PlayerSpritePose.Seated,
+                        "Cleito did not remain seated during her speech.");
+                    var cinematic = Object.FindFirstObjectByType<ArenaCinematicCamera>();
+                    var courtShot = new SerializedObject(cinematic).FindProperty("courtShot").objectReferenceValue as Transform;
+                    Require(cinematic.IsPresenting && Vector3.Distance(Camera.main.transform.position, courtShot.position) < .25f,
+                        "The introduction camera did not reach the authored Court shot.");
+                    ChapterOneArenaArtVisualChecks.VerifyRuntimeNight();
+                    yield return ChapterOnePanoramaPlayModeChecks.Capture("ArenaCourtShot1080.png", 1920, 1080);
+                    yield return ChapterOnePanoramaPlayModeChecks.Capture("ArenaCourtShotLow.png", 640, 480);
+                    yield return ChapterOnePanoramaPlayModeChecks.Capture("ArenaCourtShotUltrawide.png", 2560, 1080);
+                    yield return ChapterOneArenaArtVisualChecks.VerifyRuntimeGraphics();
+                    Debug.Log("ARENA STAGING PASS: Cleito held seated and camera reached Court; screenshots captured in three viewports.");
+                }
+                if (i == 0 && capture != null)
+                {
+                    yield return ChapterOnePanoramaPlayModeChecks.Capture(capture + "1080.png", 1920, 1080);
+                    yield return ChapterOnePanoramaPlayModeChecks.Capture(capture + "Low.png", 640, 480);
+                    if (dialogue.ActiveDialogue.BlackBackdrop)
+                    {
+                        var pixels = new Texture2D(2, 2);
+                        try
+                        {
+                            pixels.LoadImage(File.ReadAllBytes(Path.Combine(Application.dataPath, "..", capture + "Low.png")));
+                            for (int x = 0; x < pixels.width; x += 16)
+                                for (int y = pixels.height - 1; y > pixels.height * .7f; y -= 16)
+                                {
+                                    Color32 pixel = pixels.GetPixel(x, y);
+                                    Require(pixel.r <= 2 && pixel.g <= 2 && pixel.b <= 2, "Court background is tinted instead of black: " + pixel);
+                                }
+                        }
+                        finally { Object.Destroy(pixels); }
+                    }
+                }
+                bool courtRetry = id == ArenaOpeningDirector.FallId && capture != null && i == count - 1;
+                string slot = GameSaveManager.GetSaveSlotPath(GameSaveManager.ActiveSlotIndex);
+                string before = courtRetry ? File.ReadAllText(slot) : null;
+                if (courtRetry) Directory.CreateDirectory(slot + ".tmp");
+                Submit(dialogue.View.AdvanceButton, i % 2 == 0);
+                yield return null;
+                if (courtRetry)
+                {
+                    Require(DialogueController.IsDialogueActive && dialogue.LastCommitError != null &&
+                        dialogue.View.BackgroundImage.color == Color.black && File.ReadAllText(slot) == before,
+                        "Failed Court completion exposed the world, changed the save or lost the retry.");
+                    Directory.Delete(slot + ".tmp");
+                    Submit(dialogue.View.AdvanceButton, true); yield return null;
+                }
+            }
+            Require(!DialogueController.IsDialogueActive, "Arena conversation did not finish: " + id + "; error=" + dialogue.LastCommitError);
         }
 
         private static void Submit(Button button, bool pointer)
@@ -2049,7 +2161,7 @@ namespace DiviniumShardana.Editor
         private static IEnumerator VerifyResumedEscapePath(GameSaveSession session)
         {
             double deadline = EditorApplication.timeSinceStartup + 15d;
-            while (!NarrativeSlideshowController.IsPlaying)
+            while (!DialogueController.IsDialogueActive || DialogueController.Instance.CurrentNode == null)
             {
                 Require(EditorApplication.timeSinceStartup < deadline, "Reload did not resume the saved escape.");
                 yield return null;
@@ -2058,9 +2170,8 @@ namespace DiviniumShardana.Editor
             var world = Object.FindFirstObjectByType<ExplorationStateSaveComponent>();
             Require(story.ActiveSequenceId == "gf01_arena_pact_and_fall" && world.IsEncounterDefeated("gf01_arena_ordeal") && !CombatController.IsCombatActive,
                 "Reload repeated the fight or lost the active escape.");
-            var slideshow = Object.FindFirstObjectByType<NarrativeSlideshowController>();
-            Require(slideshow.ActiveSlideshow.SlideshowId == "gf01_arena_fall", "Reload presented the Pact instead of the saved escape.");
-            yield return ReadSlides(slideshow, 2);
+            Require(DialogueController.Instance.ActiveDialogue.ConversationId == "gf01_arena_pact_and_fall", "Reload presented the Pact instead of the saved escape.");
+            yield return ReadArenaDialogue("gf01_arena_pact_and_fall", 3);
         }
 
         public static void VerifyResumedVeinsArrival(GameSaveSession session)

@@ -848,6 +848,50 @@ MonoBehaviour:
     m_Localized: Scarico di manutenzione annullato.
     m_Metadata:
       m_Items: []
+  - m_Id: 32719010332643328
+    m_Localized: Azione
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32719010357809152
+    m_Localized: Fuga
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32719010357809153
+    m_Localized: Attacca, difendi, schiva o cura.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32719010357809154
+    m_Localized: Non disponibile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32719010357809155
+    m_Localized: Scegli un'azione.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32725731436367872
+    m_Localized: Conferma azioni
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32725731461533696
+    m_Localized: Controlla l'ordine, poi conferma il turno.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32725731461533697
+    m_Localized: Le azioni saranno eseguite soltanto dopo la conferma.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32725731461533698
+    m_Localized: Conferma turno
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32725731461533699
+    m_Localized: Spendi l'Energia del personaggio selezionato. Massimo 100 Energia.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32725731461533700
+    m_Localized: '{0} | PS {1}/{2} | Energia {3}/{4}'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

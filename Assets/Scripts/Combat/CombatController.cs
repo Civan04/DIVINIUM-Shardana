@@ -95,11 +95,14 @@ namespace DiviniumShardana.Combat
         private Coroutine closingCoroutine;
         private bool outcomeCommitted;
         private bool awaitingScriptedOutcome;
+        private bool narrativePresentationActive;
         private string pendingCompletionSequenceId;
         private bool combatLogOpen;
+        private bool actionMenuOpen;
         private int resolvedTimelineCount;
         private int lastUiScreenWidth = -1;
         private int lastUiScreenHeight = -1;
+        private Vector2 lastBattlefieldSize;
         private int handledBackInputFrame = -1;
         private bool tutorialLayoutAdjusted;
         private HorizontalWrapMode originalInstructionOverflow;
@@ -109,6 +112,7 @@ namespace DiviniumShardana.Combat
             instance != null &&
             instance.session != null &&
             instance.session.Phase != CombatPhase.Inactive;
+        public static bool IsNarrativePresentationActive => IsCombatActive && instance.narrativePresentationActive;
 
         public static bool CanStartFromInteraction =>
             instance != null &&
@@ -127,6 +131,7 @@ namespace DiviniumShardana.Combat
         public CombatMusicPlayer MusicPlayer => musicPlayer;
         public string CurrentSelectionMode => selectionMode.ToString();
         public bool IsCombatLogOpen => combatLogOpen;
+        public bool IsActionMenuOpen => actionMenuOpen;
         public float ActionPresentationDelay
         {
             get => actionPresentationDelay;
@@ -168,7 +173,7 @@ namespace DiviniumShardana.Combat
 
         public static bool TryHandleBackInput()
         {
-            if (!IsCombatActive)
+            if (!IsCombatActive || DialogueController.IsDialogueActive)
             {
                 return false;
             }
@@ -310,9 +315,11 @@ namespace DiviniumShardana.Combat
             }
 
             if (lastUiScreenWidth != Screen.width ||
-                lastUiScreenHeight != Screen.height)
+                lastUiScreenHeight != Screen.height || lastBattlefieldSize != sceneView.battlefieldBounds.rect.size)
             {
                 RefreshResponsiveOptionLayout();
+                LayoutCombatants();
+                lastBattlefieldSize = sceneView.battlefieldBounds.rect.size;
             }
 
             bool keyboardBack = Keyboard.current != null &&
@@ -685,6 +692,7 @@ namespace DiviniumShardana.Combat
             }
 
             selectionMode = SelectionMode.Commands;
+            actionMenuOpen = false;
             pendingTechnique = null;
             pendingItem = null;
             SetSelectionState(
@@ -708,6 +716,35 @@ namespace DiviniumShardana.Combat
             }
             ClearOptions();
 
+            CreateOption(Localize("menu.action", "Action", "Azione"), string.Empty, true,
+                () => ShowActions(actor), () => SetCombatHelp(Localize("menu.action_help", "Attack, defend, dodge or heal.", "Attacca, difendi, schiva o cura.")), PartyAccent);
+            AddCommandOption(actor, CombatCommandType.Item, "command.item", "Bag", "Borsa", "help.item",
+                "Use one combat item. One Bag action per party each round.", "Usa un consumabile. Una sola azione Borsa per party a round.",
+                !session.BagCommittedThisRound && HasCombatItem());
+            AddCommandOption(actor, CombatCommandType.Technique, "command.technique", "Technique", "Tecnica", "help.technique",
+                "Spend Energy to use a character's Technique.", "Spendi Energia per usare una Tecnica del personaggio.", HasAvailableTechnique(actor));
+            AddCommandOption(actor, CombatCommandType.Escape, "menu.escape", "Flee", "Fuga", "help.escape",
+                "Attempt to leave when the encounter allows it.", "Tenta di lasciare lo scontro, quando consentito.",
+                activeEncounter != null && activeEncounter.EscapeAllowed && !actor.IsDodgeOrEscapeBlocked &&
+                !session.PlayerActions.Any(a => a.Command == CombatCommandType.Escape));
+            RefreshButtons();
+            SelectFirstOption();
+            if (GetTutorialDirector() == null && session.RoundNumber == 1 &&
+                !string.IsNullOrWhiteSpace(activeEncounter?.OpeningInstruction?.EntryKey))
+                SetCombatHelp(activeEncounter.OpeningInstruction.Resolve());
+        }
+
+        private void ShowActions(CombatantState actor)
+        {
+            if (session == null || session.Phase != CombatPhase.PlayerSelection || actor != session.GetNextUnplannedPartyCombatant()) return;
+            selectionMode = SelectionMode.Commands;
+            actionMenuOpen = true;
+            SetSelectionState(Localize("selection.actor", "{0}'s action", "Azione di {0}", actor.DisplayName),
+                Localize("selection.choose_action", "Choose an action.", "Scegli un'azione."),
+                Localize("menu.action_help", "Attack, defend, dodge or heal.", "Attacca, difendi, schiva o cura."));
+            if (GetTutorialDirector() != null) sceneView.instructionText.text = GetTutorialText(1, sceneView.instructionText.text);
+            ClearOptions();
+
             AddCommandOption(
                 actor,
                 CombatCommandType.Attack,
@@ -718,16 +755,6 @@ namespace DiviniumShardana.Combat
                 "Deal Physical damage and gain 10 Energy.",
                 "Infligge danni fisici e fornisce 10 Energia.",
                 HasLivingCombatant(session.Enemies));
-            AddCommandOption(
-                actor,
-                CombatCommandType.Technique,
-                "command.technique",
-                "Technique",
-                "Tecnica",
-                "help.technique",
-                "Spend Energy to use one of this character's permanent Techniques.",
-                "Spendi Energia per usare una Tecnica permanente del personaggio.",
-                HasAvailableTechnique(actor));
             AddCommandOption(
                 actor,
                 CombatCommandType.Defend,
@@ -747,7 +774,7 @@ namespace DiviniumShardana.Combat
                 "help.dodge",
                 "Gain 35 Evasion until the next action and Energy when avoiding a hit.",
                 "Ottieni 35 Elusione fino alla prossima azione ed Energia se eviti un colpo.",
-                true);
+                !actor.IsDodgeOrEscapeBlocked);
             AddCommandOption(
                 actor,
                 CombatCommandType.Heal,
@@ -758,32 +785,9 @@ namespace DiviniumShardana.Combat
                 "Use the universal basic heal on one wounded ally.",
                 "Usa la cura base universale su un alleato ferito.",
                 CanUseUniversalHeal(actor));
-            AddCommandOption(
-                actor,
-                CombatCommandType.Item,
-                "command.item",
-                "Bag",
-                "Borsa",
-                "help.item",
-                "Use one combat item. The party may open the Bag once per round.",
-                "Usa un oggetto da combattimento. Il party puo aprire la Borsa una volta per round.",
-                !session.BagCommittedThisRound && HasCombatItem());
-            AddCommandOption(
-                actor,
-                CombatCommandType.Escape,
-                "command.escape",
-                "Escape",
-                "Fuggi",
-                "help.escape",
-                "Attempt to leave the encounter before other actions resolve.",
-                "Tenta di lasciare lo scontro prima che si risolvano le altre azioni.",
-                activeEncounter != null && activeEncounter.EscapeAllowed);
 
             RefreshButtons();
             SelectFirstOption();
-            if (GetTutorialDirector() == null && session.RoundNumber == 1 &&
-                !string.IsNullOrWhiteSpace(activeEncounter?.OpeningInstruction?.EntryKey))
-                SetCombatHelp(activeEncounter.OpeningInstruction.Resolve());
         }
 
         private void AddCommandOption(
@@ -799,6 +803,7 @@ namespace DiviniumShardana.Combat
         {
             string title = Localize(titleKey, titleEnglish, titleItalian);
             string help = Localize(helpKey, helpEnglish, helpItalian);
+            string unavailable = available ? string.Empty : Localize("menu.unavailable", "Unavailable", "Non disponibile");
             int tutorialIndex = command == CombatCommandType.Attack ? 4 :
                 command == CombatCommandType.Defend ? 5 :
                 command == CombatCommandType.Dodge ? 6 :
@@ -810,7 +815,7 @@ namespace DiviniumShardana.Combat
                 help = ResolveHint(activeEncounter?.TutorialHints?.chargeAdvice, help);
             CreateOption(
                 title,
-                help,
+                unavailable,
                 available,
                 () => SelectCommand(actor, command),
                 () => SetCombatHelp(help),
@@ -865,6 +870,7 @@ namespace DiviniumShardana.Combat
 
         private void ShowTechniques(CombatantState actor)
         {
+            actionMenuOpen = false;
             bool techniqueRequired = TryGetRequiredTechniqueId(
                 actor,
                 out string requiredTechniqueId);
@@ -886,9 +892,9 @@ namespace DiviniumShardana.Combat
                         ? "Usa la Tecnica appena risvegliata."
                         : "Scegli una Tecnica."),
                 Localize(
-                    "help.technique_list",
-                    "Energy is battle-only and resets after combat.",
-                    "L'Energia esiste solo in battaglia e si azzera al termine."));
+                    "hub.technique_help",
+                    "Spend the selected character's Energy. Maximum 100 Energy.",
+                    "Spendi l'Energia del personaggio selezionato. Massimo 100 Energia."));
             if (techniqueRequired)
             {
                 sceneView.instructionText.text = GetTutorialText(9, sceneView.instructionText.text);
@@ -1020,6 +1026,7 @@ namespace DiviniumShardana.Combat
 
         private void ShowItems(CombatantState actor)
         {
+            actionMenuOpen = false;
             selectionMode = SelectionMode.Items;
             SetSelectionState(
                 Localize(
@@ -1174,7 +1181,7 @@ namespace DiviniumShardana.Combat
                     detail,
                     true,
                     () => QueueTargetedAction(actor, selectedTarget),
-                    () => SetCombatHelp(targetHelp),
+                    () => { SetCombatHelp(targetHelp, true); sceneView.HighlightTarget(candidate.RuntimeId); },
                     candidate.Side == CombatSide.Party
                         ? PartyAccent
                         : EnemyAccent);
@@ -1339,17 +1346,17 @@ namespace DiviniumShardana.Combat
             selectionMode = SelectionMode.Preview;
             SetSelectionState(
                 Localize(
-                    "preview.title",
-                    "Projected timeline",
-                    "Sequenza prevista"),
+                    "hub.preview_title",
+                    "Confirm actions",
+                    "Conferma azioni"),
                 Localize(
-                    "preview.instruction",
+                    "hub.preview_instruction",
                     "Review the order, then confirm the round.",
                     "Controlla l'ordine, poi conferma il round."),
                 Localize(
-                    "preview.help",
-                    "Ties use natural Speed, side, slot and internal ID in that order.",
-                    "I pareggi usano Velocita naturale, fazione, slot e ID interno in quest'ordine."));
+                    "hub.preview_help",
+                    "Actions will only execute after your confirmation.",
+                    "Le azioni saranno eseguite soltanto dopo la conferma."));
             ClearOptions();
             resolvedTimelineCount = 0;
             RefreshAllState();
@@ -1613,8 +1620,12 @@ namespace DiviniumShardana.Combat
 
             if (request.Flow == CombatNarrativeFlow.ResumeCombat)
             {
+                narrativePresentationActive = true;
+                sceneView.SetVisibleImmediate(false);
                 if (!story.TryBeginSequence(request.SequenceId))
                 {
+                    narrativePresentationActive = false;
+                    sceneView.SetVisibleImmediate(true);
                     Debug.LogError(
                         "Combat could not start story sequence '" +
                         request.SequenceId + "'.",
@@ -1623,11 +1634,13 @@ namespace DiviniumShardana.Combat
                     yield break;
                 }
 
-                while (story.HasActiveSequence ||
+                while (story.HasActiveSequence || DialogueController.IsDialogueActive ||
                        NarrativeSlideshowController.IsPlaying)
                 {
                     yield return null;
                 }
+                narrativePresentationActive = false;
+                sceneView.SetVisibleImmediate(true);
 
                 bool sequenceCompleted =
                     story.State?.IsSequenceCompleted(
@@ -1743,6 +1756,7 @@ namespace DiviniumShardana.Combat
         private void PrepareTutorialLayout()
         {
             if (GetTutorialDirector() == null) return;
+            sceneView.expandedTutorial = true;
             originalInstructionOverflow = sceneView.instructionText.horizontalOverflow;
             sceneView.instructionText.horizontalOverflow = HorizontalWrapMode.Wrap;
             LayoutElement layout = sceneView.instructionText.GetComponent<LayoutElement>();
@@ -1756,6 +1770,7 @@ namespace DiviniumShardana.Combat
 
         private void RestoreTutorialLayout()
         {
+            if (sceneView != null) sceneView.expandedTutorial = false;
             if (!tutorialLayoutAdjusted || sceneView?.instructionText == null) return;
             sceneView.instructionText.horizontalOverflow = originalInstructionOverflow;
             LayoutElement layout = sceneView.instructionText.GetComponent<LayoutElement>();
@@ -2061,6 +2076,12 @@ namespace DiviniumShardana.Combat
 
             if (selectionMode == SelectionMode.Commands)
             {
+                if (actionMenuOpen)
+                {
+                    UIAudioService.Play(UISound.Back);
+                    ShowCommands();
+                    return;
+                }
                 if (session.PlayerActions.Count > 0)
                 {
                     UndoLastAction();
@@ -2083,11 +2104,20 @@ namespace DiviniumShardana.Combat
             }
 
             UIAudioService.Play(UISound.Back);
+            if (selectionMode == SelectionMode.Targets)
+            {
+                var actor = session.GetNextUnplannedPartyCombatant();
+                if (pendingCommand == CombatCommandType.Technique) ShowTechniques(actor);
+                else if (pendingCommand == CombatCommandType.Item) ShowItems(actor);
+                else ShowActions(actor);
+                return;
+            }
             ShowCommands();
         }
 
         private void CloseCombat(bool playSound)
         {
+            narrativePresentationActive = false;
             if (closingCoroutine != null)
             {
                 StopCoroutine(closingCoroutine);
@@ -2114,6 +2144,7 @@ namespace DiviniumShardana.Combat
             pendingItem = null;
             rememberedTargetIds.Clear();
             combatLogOpen = false;
+            actionMenuOpen = false;
             selectionMode = SelectionMode.None;
             outcomeCommitted = false;
             awaitingScriptedOutcome = false;
@@ -2153,6 +2184,7 @@ namespace DiviniumShardana.Combat
             }
             RefreshHeader();
             RefreshFormations();
+            LayoutCombatants();
             RefreshPlan();
             RefreshTimeline();
             RefreshButtons();
@@ -2257,7 +2289,9 @@ namespace DiviniumShardana.Combat
                     BuildIntentLabel(combatant),
                     currentActor == combatant);
                 combatantCards.Add(card);
+                card.SetInspection(() => InspectCombatant(combatant));
             }
+            LayoutCombatants();
         }
 
         private void ApplyCombatantCards(
@@ -2299,6 +2333,23 @@ namespace DiviniumShardana.Combat
                 }
             }
             return null;
+        }
+
+        private void LayoutCombatants()
+        {
+            if (combatantCards.Count != session.Party.Count + session.Enemies.Count) return;
+            sceneView.LayoutCombatants(combatantCards, session.Party.Concat(session.Enemies).ToArray(), session.GetNextUnplannedPartyCombatant());
+        }
+
+        private void InspectCombatant(CombatantState actor)
+        {
+            string detail = Localize("hub.inspect_vitals", "{0} | HP {1}/{2} | Energy {3}/{4}", "{0} | PS {1}/{2} | Energia {3}/{4}",
+                actor.DisplayName, actor.CurrentHealth, actor.MaximumHealth, actor.Energy, actor.MaximumEnergy);
+            detail += "\n" + BuildStatusLabel(actor);
+            string intent = BuildIntentLabel(actor);
+            if (!string.IsNullOrEmpty(intent)) detail += "\n" + intent;
+            if (actor.TalismanDefinition != null) detail += "\n" + actor.TalismanDefinition.DisplayName.Resolve();
+            SetCombatHelp(detail, true);
         }
 
         private string BuildStatusLabel(CombatantState combatant)
@@ -2438,7 +2489,7 @@ namespace DiviniumShardana.Combat
             timelineItems.Clear();
             bool hasTimeline = session.Timeline.Count > 0;
             sceneView.timelineRoot.SetActive(
-                hasTimeline && selectionMode != SelectionMode.Result);
+                hasTimeline && (selectionMode == SelectionMode.Preview || selectionMode == SelectionMode.Resolving));
             if (!hasTimeline)
             {
                 return;
@@ -2474,7 +2525,7 @@ namespace DiviniumShardana.Combat
             }
             bool resolving = selectionMode == SelectionMode.Resolving;
             bool result = selectionMode == SelectionMode.Result;
-            sceneView.confirmButton.gameObject.SetActive(!result);
+            sceneView.confirmButton.gameObject.SetActive(!result && selectionMode == SelectionMode.Preview);
             sceneView.undoButton.gameObject.SetActive(!result);
             sceneView.backButton.gameObject.SetActive(!result);
             sceneView.confirmButton.interactable =
@@ -2484,6 +2535,7 @@ namespace DiviniumShardana.Combat
                 !resolving &&
                 session.PlayerActions.Count > 0;
             sceneView.backButton.interactable = !resolving;
+            sceneView.SetCommandLayout(selectionMode == SelectionMode.Preview, resolving, result);
         }
 
         private void RefreshStaticText()
@@ -2505,9 +2557,9 @@ namespace DiviniumShardana.Combat
                 "Undo",
                 "Annulla");
             sceneView.confirmButtonLabel.text = Localize(
-                "button.confirm_round",
-                "Confirm round",
-                "Conferma round");
+                "hub.confirm_turn",
+                "Confirm turn",
+                "Conferma turno");
             sceneView.backButtonLabel.text = Localize(
                 "button.back",
                 "Back",
@@ -2547,12 +2599,13 @@ namespace DiviniumShardana.Combat
             option.gameObject.SetActive(true);
             option.Bind(
                 title,
-                detail,
+                detail?.Split('\n')[0].Split('|')[0],
                 interactable,
                 submit,
                 preview,
                 accent);
             optionViews.Add(option);
+            RefreshResponsiveOptionLayout();
             return option;
         }
 
@@ -2570,6 +2623,8 @@ namespace DiviniumShardana.Combat
                 sceneView.optionTemplate.gameObject);
             optionViews.Clear();
             sceneView.optionsScrollRect.verticalNormalizedPosition = 1f;
+            if (session != null && (selectionMode == SelectionMode.Commands || selectionMode == SelectionMode.Techniques || selectionMode == SelectionMode.Items))
+                LayoutCombatants();
         }
 
         private void RefreshResponsiveOptionLayout()
@@ -2591,7 +2646,8 @@ namespace DiviniumShardana.Combat
                 return;
             }
 
-            int columns = Screen.width >= 1100 ? 3 : 2;
+            int columns = selectionMode == SelectionMode.Commands ? 4 : 2;
+            sceneView.SetCommandLayout(selectionMode == SelectionMode.Preview, selectionMode == SelectionMode.Resolving, selectionMode == SelectionMode.Result);
             float availableWidth = Mathf.Max(1f, viewport.rect.width);
             float cellWidth = (
                 availableWidth -
@@ -2599,7 +2655,7 @@ namespace DiviniumShardana.Combat
                 columns;
             grid.constraintCount = columns;
             grid.cellSize = new Vector2(
-                Mathf.Max(210f, cellWidth),
+                Mathf.Max(1f, cellWidth),
                 grid.cellSize.y);
             LayoutRebuilder.MarkLayoutForRebuild(sceneView.optionsContent);
         }
@@ -2638,6 +2694,7 @@ namespace DiviniumShardana.Combat
 
         private void AddLog(string line)
         {
+            if (sceneView?.eventText != null) sceneView.eventText.text = line ?? string.Empty;
             if (string.IsNullOrWhiteSpace(line))
             {
                 return;
@@ -2663,6 +2720,7 @@ namespace DiviniumShardana.Combat
 
         private void SetCombatLogOpen(bool open, bool playSound)
         {
+            open = false; // Retain diagnostic history, not the removed on-screen log panel.
             combatLogOpen = open;
             if (sceneView?.logRoot != null)
             {
@@ -3550,19 +3608,22 @@ namespace DiviniumShardana.Combat
             sceneView.warningText.text = warning ?? string.Empty;
             sceneView.warningText.gameObject.SetActive(
                 !string.IsNullOrWhiteSpace(warning));
+            sceneView.RefreshCommandSizing();
         }
 
-        private void SetCombatHelp(string help)
+        private void SetCombatHelp(string help, bool required = false)
         {
             if (sceneView?.helpText == null)
             {
                 return;
             }
-            bool showHints = GameSettingsStore.CombatHints || GetTutorialDirector() != null;
+            bool showHints = required || GameSettingsStore.CombatHints || GetTutorialDirector() != null;
             sceneView.helpText.text = showHints
                 ? help ?? string.Empty
                 : string.Empty;
             sceneView.helpText.gameObject.SetActive(showHints);
+            var helpScroll = sceneView.helpText.GetComponentInParent<ScrollRect>(true);
+            if (helpScroll != null) helpScroll.verticalNormalizedPosition = 1;
         }
 
         private void HandleLocaleChanged(Locale locale)

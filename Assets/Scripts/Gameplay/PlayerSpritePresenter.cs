@@ -77,6 +77,8 @@ namespace DiviniumShardana.Gameplay
             poseWorldOffset = Vector3.Lerp(initialPoseOffset, Vector3.zero, poseCycle);
         }
 
+        public void SetNarrativeOffset(Vector3 worldOffset) => poseWorldOffset = worldOffset;
+
         public void ClearPose()
         {
             activePose = PlayerSpritePose.None;

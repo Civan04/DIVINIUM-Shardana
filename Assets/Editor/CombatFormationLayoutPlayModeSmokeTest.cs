@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Reflection;
 using DiviniumShardana.Combat;
@@ -8,6 +9,8 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Localization.Settings;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 namespace DiviniumShardana.Editor
 {
@@ -42,6 +45,8 @@ namespace DiviniumShardana.Editor
         private static int frame;
         private static float deadline;
         private static TestPhase phase;
+        private static readonly Stack<IEnumerator> diagnostics = new Stack<IEnumerator>();
+        private static readonly Dictionary<Canvas, bool> explorationCanvases = new Dictionary<Canvas, bool>();
 
         static CombatFormationLayoutPlayModeSmokeTest()
         {
@@ -56,6 +61,15 @@ namespace DiviniumShardana.Editor
             SessionState.SetBool(RunningKey, true);
             SessionState.EraseString(ErrorKey);
             EditorSceneManager.OpenScene(CheatRoomScenePath);
+            var session = UnityEngine.Object.FindFirstObjectByType<GameSaveSession>(FindObjectsInactive.Include);
+            if (session != null)
+            {
+                var data = new SerializedObject(session);
+                data.FindProperty("loadActiveSlotOnStart").boolValue = false;
+                data.FindProperty("autoSaveOnQuit").boolValue = false;
+                data.FindProperty("autoSaveOnPause").boolValue = false;
+                data.ApplyModifiedPropertiesWithoutUndo();
+            }
             EditorApplication.EnterPlaymode();
         }
 
@@ -94,14 +108,6 @@ namespace DiviniumShardana.Editor
         {
             try
             {
-                GameSaveSession saveSession =
-                    UnityEngine.Object.FindFirstObjectByType<GameSaveSession>(
-                        FindObjectsInactive.Include);
-                if (saveSession != null)
-                {
-                    saveSession.gameObject.SetActive(false);
-                }
-
                 LocalizationSettings.InitializationOperation.WaitForCompletion();
                 controller =
                     UnityEngine.Object.FindFirstObjectByType<CombatController>(
@@ -116,6 +122,13 @@ namespace DiviniumShardana.Editor
                     view != null && view.HasCoreReferences,
                     "CombatView references are incomplete.");
                 Require(party != null, "PartyRosterComponent is missing.");
+                explorationCanvases.Clear();
+                foreach (var map in UnityEngine.Object.FindObjectsByType<DiviniumShardana.Mapping.MapView>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+                {
+                    if (map.PresentationMode != DiviniumShardana.Mapping.MapPresentationMode.Minimap) continue;
+                    var canvas = map.GetComponentInParent<Canvas>(true);
+                    if (canvas != null) explorationCanvases[canvas] = canvas.enabled;
+                }
                 enemy = controller.ContentCatalog?.FindEnemy(
                     "training_sentinel");
                 Require(enemy != null, "Training Sentinel is missing.");
@@ -174,6 +187,7 @@ namespace DiviniumShardana.Editor
                     case TestPhase.SceneSettle:
                         if (++frame >= 4)
                         {
+                            Require(GameSaveSession.IsGameplayReady, "Formation fixture save owners did not initialize.");
                             phase = TestPhase.StartEncounter;
                         }
                         break;
@@ -188,6 +202,12 @@ namespace DiviniumShardana.Editor
                         if (!view.presentationPlayer.IsOpening)
                         {
                             ValidateCurrentFormation();
+                            if ((partyCount == 1 || partyCount == 4) && enemyCount == partyCount)
+                            {
+                                diagnostics.Push(VerifyCommandHub());
+                                phase = TestPhase.Diagnostics;
+                                break;
+                            }
                             CloseCurrentEncounter();
                             frame = 0;
                             deadline = Time.unscaledTime + 2f;
@@ -199,11 +219,26 @@ namespace DiviniumShardana.Editor
                             CurrentLabel() + " opening transition timed out.");
                         break;
 
+                    case TestPhase.Diagnostics:
+                        while (diagnostics.Count > 0)
+                        {
+                            var current = diagnostics.Peek();
+                            if (!current.MoveNext()) { (diagnostics.Pop() as IDisposable)?.Dispose(); continue; }
+                            if (current.Current is IEnumerator child) { diagnostics.Push(child); continue; }
+                            return;
+                        }
+                        CloseCurrentEncounter(); frame = 0; deadline = Time.unscaledTime + 2;
+                        phase = TestPhase.WaitForClose;
+                        break;
+
                     case TestPhase.WaitForClose:
                         if (!CombatController.IsCombatActive &&
                             !view.root.activeSelf &&
                             Time.timeScale > 0f)
                         {
+                            bool restored = true;
+                            foreach (var entry in explorationCanvases) restored &= entry.Key.enabled == entry.Value;
+                            if (!restored) { Require(Time.unscaledTime < deadline, "Exploration HUD was not restored after combat."); break; }
                             DestroyRuntimeEncounter();
                             if (!MoveNextFormation())
                             {
@@ -255,12 +290,18 @@ namespace DiviniumShardana.Editor
 
             Require(
                 controller.StartEncounter(runtimeEncounter),
-                "Could not start " + CurrentLabel() + ".");
+                "Could not start " + CurrentLabel() + ". enabled=" + controller.enabled +
+                ", paused=" + DiviniumShardana.Gameplay.GameplayTimeCoordinator.IsPaused +
+                ", dialogue=" + DiviniumShardana.Dialogue.DialogueController.IsDialogueActive +
+                ", menu=" + DiviniumShardana.UI.GameMenuController.IsAnyOpen +
+                ", console=" + DiviniumShardana.UI.CheatConsole.IsOpen +
+                ", loading=" + DiviniumShardana.UI.LoadingScreen.IsLoading);
         }
 
         private static void ValidateCurrentFormation()
         {
             Canvas.ForceUpdateCanvases();
+            foreach (var entry in explorationCanvases) Require(!entry.Key.enabled, "Exploration HUD overlaps the battle interface.");
             Require(
                 controller.Session != null &&
                 controller.Session.Party.Count == partyCount &&
@@ -286,6 +327,117 @@ namespace DiviniumShardana.Editor
             Debug.Log("Combat layout validated: " + CurrentLabel() + ".");
         }
 
+        private static IEnumerator VerifyCommandHub()
+        {
+            foreach (var size in new[] { new Vector2Int(640, 480), new Vector2Int(1920, 1080), new Vector2Int(2560, 1080) })
+                yield return ChapterOnePanoramaPlayModeChecks.Capture("CombatHub_" + CurrentLabel() + "_Home_" + size.x + ".png", size.x, size.y);
+            Require(Options().Length == 4, "Home must contain exactly four categories.");
+            var inspection = view.partyContent.GetComponentInChildren<CombatantCardView>();
+            EventSystem.current.SetSelectedGameObject(inspection.gameObject); yield return null;
+            Canvas.ForceUpdateCanvases();
+            var helpScroll = view.helpText.GetComponentInParent<ScrollRect>(true);
+            Require(helpScroll.content.rect.height > helpScroll.viewport.rect.height, "Detailed inspection is not available in scrollable help.");
+            double scrollDeadline = EditorApplication.timeSinceStartup + 3;
+            while (!helpScroll.verticalScrollbar.IsActive() || Mathf.Abs(helpScroll.verticalScrollbar.value - 1) > .01f)
+            {
+                Require(EditorApplication.timeSinceStartup < scrollDeadline, "Description scrollbar did not finish its layout.");
+                yield return null;
+            }
+            EventSystem.current.SetSelectedGameObject(helpScroll.verticalScrollbar.gameObject);
+            float beforeScroll = helpScroll.verticalNormalizedPosition;
+            Require(helpScroll.verticalScrollbar.IsActive() && helpScroll.verticalScrollbar.IsInteractable(), "Description scrollbar is unavailable: active=" + helpScroll.verticalScrollbar.IsActive() + ", interactable=" + helpScroll.verticalScrollbar.IsInteractable() + ", content=" + helpScroll.content.rect.height + ", viewport=" + helpScroll.viewport.rect.height);
+            ExecuteEvents.Execute(helpScroll.verticalScrollbar.gameObject, new AxisEventData(EventSystem.current) { moveDir = MoveDirection.Down, moveVector = Vector2.down }, ExecuteEvents.moveHandler);
+            Debug.Log("COMBAT DETAIL MOVE: bar=" + helpScroll.verticalScrollbar.value + ", scroll=" + helpScroll.verticalNormalizedPosition + ", size=" + helpScroll.verticalScrollbar.size);
+            yield return null;
+            Require(helpScroll.verticalNormalizedPosition < beforeScroll, "Directional navigation cannot scroll combat details: " + beforeScroll + " -> " + helpScroll.verticalNormalizedPosition + ".");
+            PressOption("Action", "Azione"); yield return null;
+            Require(controller.IsActionMenuOpen && Options().Length == 4, "Action must contain four basic commands.");
+            PressOption("Attack", "Attacca"); yield return null;
+            Require(controller.CurrentSelectionMode == "Targets" && Options().Length == enemyCount, "Attack target list is incomplete.");
+            Press(view.backButton); yield return null;
+            Require(controller.IsActionMenuOpen, "Target Back did not restore Action.");
+            Press(view.backButton); yield return null;
+            Require(!controller.IsActionMenuOpen && Options().Length == 4, "Action Back did not restore the category hub.");
+            if (partyCount == 4)
+            {
+                PressOption("Flee", "Fuga"); yield return null;
+                Require(controller.Session.PlayerActions.Count == 1, "Flee did not plan an action.");
+                Require(!FindOption("Flee", "Fuga").Button.interactable, "Second party member can plan a duplicate Flee.");
+                controller.UndoLastAction(); yield return null;
+                foreach (string action in new[] { "Attack", "Defend", "Dodge", "Heal" })
+                {
+                    controller.Session.Party[0].ApplyDamage(1);
+                    PressOption("Action", "Azione"); yield return null;
+                    PressOption(action, action == "Attack" ? "Attacca" : action == "Defend" ? "Difendi" : action == "Dodge" ? "Schiva" : "Cura");
+                    yield return null;
+                    if (controller.CurrentSelectionMode == "Targets") { Press(Options()[0].Button); yield return null; }
+                    Require(controller.Session.PlayerActions.Count == 1, "Basic command did not produce exactly one plan: " + action);
+                    controller.UndoLastAction(); yield return null;
+                }
+                var inventory = UnityEngine.Object.FindFirstObjectByType<InventorySaveComponent>();
+                inventory.AddItem("linen_bandage", 1);
+                int quantity = inventory.GetQuantity("linen_bandage");
+                PressOption("Action", "Azione"); Press(view.backButton); yield return null;
+                PressOption("Bag", "Borsa"); yield return null;
+                Press(Options()[0].Button); yield return null;
+                if (controller.CurrentSelectionMode == "Targets") { Press(Options()[0].Button); yield return null; }
+                Require(controller.Session.BagCommittedThisRound && !FindOption("Bag", "Borsa").Button.interactable, "Bag can be planned twice in one round.");
+                controller.UndoLastAction(); yield return null;
+                Require(!controller.Session.BagCommittedThisRound && inventory.GetQuantity("linen_bandage") == quantity, "Cancelled Bag consumed an item or kept its round commitment.");
+
+                controller.Session.Party[2].GainEnergy(100);
+                for (int member = 0; member < 2; member++) { PressOption("Action", "Azione"); PressOption("Defend", "Difendi"); yield return null; }
+                PressOption("Technique", "Tecnica"); yield return null;
+                Require(controller.CurrentSelectionMode == "Techniques", "Technique category did not open its list.");
+                foreach (var option in Options())
+                    if (option.Button.interactable) { Press(option.Button); break; }
+                yield return null;
+                if (controller.CurrentSelectionMode == "Targets") { Press(Options()[0].Button); yield return null; }
+                Require(controller.Session.PlayerActions.Count == 3 && controller.Session.PlayerActions[2].Command == CombatCommandType.Technique, "Technique could not be planned from the category hub.");
+                for (int action = 0; action < 3; action++) { controller.UndoLastAction(); yield return null; }
+            }
+            while (controller.CurrentSelectionMode == "Commands")
+            {
+                if (!controller.IsActionMenuOpen) PressOption("Action", "Azione");
+                PressOption("Defend", "Difendi"); yield return null;
+            }
+            Require(controller.CurrentSelectionMode == "Preview" && view.confirmButton.interactable, "Complete party has no manual confirmation.");
+            int round = controller.Session.RoundNumber;
+            yield return null;
+            Require(controller.Session.RoundNumber == round && controller.Session.Phase == CombatPhase.RoundPreview, "Turn ran without confirmation.");
+            foreach (var size in new[] { new Vector2Int(640, 480), new Vector2Int(1920, 1080), new Vector2Int(2560, 1080) })
+                yield return ChapterOnePanoramaPlayModeChecks.Capture("CombatHub_" + CurrentLabel() + "_Preview_" + size.x + ".png", size.x, size.y);
+            Press(view.confirmButton);
+            double until = EditorApplication.timeSinceStartup + 20;
+            while (controller.CurrentSelectionMode == "Resolving")
+            {
+                Require(EditorApplication.timeSinceStartup < until, "Round did not return control."); yield return null;
+            }
+            Require(controller.Session.RoundNumber > round &&
+                (controller.CurrentSelectionMode == "Commands" || controller.CurrentSelectionMode == "Preview"), "Next-round commands are blocked.");
+            Debug.Log("COMBAT HUB FLOW PASS " + CurrentLabel() + ": four categories, submenus/targets/Back, manual confirmation and next round, pointer/Submit events.");
+        }
+
+        private static CombatOptionButtonView[] Options() => view.optionsContent.GetComponentsInChildren<CombatOptionButtonView>(false);
+        private static CombatOptionButtonView FindOption(string english, string italian) => Array.Find(Options(), o => o.Title == english || o.Title == italian);
+        private static void PressOption(string english, string italian)
+        {
+            var option = FindOption(english, italian);
+            Require(option != null, "Missing option: " + english);
+            Press(option.Button);
+        }
+        private static void Press(Button button)
+        {
+            Require(button != null && button.isActiveAndEnabled && button.interactable, "Inactive combat control.");
+            if (frame++ % 2 == 0)
+                ExecuteEvents.Execute(button.gameObject, new PointerEventData(EventSystem.current) { button = PointerEventData.InputButton.Left }, ExecuteEvents.pointerClickHandler);
+            else
+            {
+                EventSystem.current.SetSelectedGameObject(button.gameObject);
+                ExecuteEvents.Execute(button.gameObject, new BaseEventData(EventSystem.current), ExecuteEvents.submitHandler);
+            }
+        }
+
         private static void ValidateRow(
             IReadOnlyList<CombatantCardView> cards,
             RectTransform row,
@@ -308,7 +460,7 @@ namespace DiviniumShardana.Editor
                     card,
                     CurrentLabel() + " " + rowName + " card " + (i + 1));
                 Require(
-                    rect.rect.width >= 150f && rect.rect.height >= 140f,
+                    rect.rect.width >= 150f && rect.rect.height >= 80f,
                     CurrentLabel() + " " + rowName + " card " + (i + 1) +
                     " is too small for readable combat data.");
                 if (expectedWidth < 0f)
@@ -414,6 +566,7 @@ namespace DiviniumShardana.Editor
             SceneSettle,
             StartEncounter,
             WaitForOpening,
+            Diagnostics,
             WaitForClose
         }
     }

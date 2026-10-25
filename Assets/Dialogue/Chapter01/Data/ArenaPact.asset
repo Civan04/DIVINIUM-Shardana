@@ -1,0 +1,180 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e8c89de5bc410d77b496fd039e7ff00, type: 3}
+  m_Name: ArenaPact
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Dialogue.DialogueAsset
+  conversationId: gf01_arena_pact
+  presentationMode: 1
+  protagonistProfile: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
+  visualNovelBackground: {fileID: 21300000, guid: 47b9de11e10e4dfda92fa36c682eb06e, type: 3}
+  blackBackdrop: 0
+  blackFadeDuration: 0.8
+  startNodeId: line_0
+  nodes:
+  - nodeId: line_0
+    type: 0
+    speaker: {fileID: 11400000, guid: 73329b7081314286190ec4cf5a8f4c2f, type: 2}
+    text:
+      tableName: UI_Story
+      entryKey: arena.pact.01
+      englishFallback: Questa arena non deve essere la tua tomba.
+      italianFallback: Questa arena non deve essere la tua tomba.
+    speakerEmotion: 0
+    protagonistEmotion: 4
+    backgroundOverride: {fileID: 0}
+    innerThought: 1
+    autoAdvanceDelay: 2.5
+    minimumAdvanceDelay: 0.12
+    nextNodeId: line_1
+    choices: []
+    events: []
+  - nodeId: line_1
+    type: 0
+    speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
+    text:
+      tableName: UI_Story
+      entryKey: arena.pact.02
+      englishFallback: Chi parla?
+      italianFallback: Chi parla?
+    speakerEmotion: 4
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 2.5
+    minimumAdvanceDelay: 0.12
+    nextNodeId: line_2
+    choices: []
+    events: []
+  - nodeId: line_2
+    type: 0
+    speaker: {fileID: 11400000, guid: 73329b7081314286190ec4cf5a8f4c2f, type: 2}
+    text:
+      tableName: UI_Story
+      entryKey: arena.pact.03
+      englishFallback: Non cercarmi sugli spalti. Esiste una vista oltre gli occhi.
+        Posso concedertela.
+      italianFallback: Non cercarmi sugli spalti. Esiste una vista oltre gli occhi.
+        Posso concedertela.
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 1
+    autoAdvanceDelay: 2.5
+    minimumAdvanceDelay: 0.12
+    nextNodeId: line_3
+    choices: []
+    events: []
+  - nodeId: line_3
+    type: 0
+    speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
+    text:
+      tableName: UI_Story
+      entryKey: arena.pact.04
+      englishFallback: "Pu\xF2 farmi uscire da qui?"
+      italianFallback: "Pu\xF2 farmi uscire da qui?"
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 2.5
+    minimumAdvanceDelay: 0.12
+    nextNodeId: line_4
+    choices: []
+    events: []
+  - nodeId: line_4
+    type: 0
+    speaker: {fileID: 11400000, guid: 73329b7081314286190ec4cf5a8f4c2f, type: 2}
+    text:
+      tableName: UI_Story
+      entryKey: arena.pact.05
+      englishFallback: "Pu\xF2 mostrarti ci\xF2 che ora ti \xE8 nascosto. Ma la via
+        dovrai aprirla tu."
+      italianFallback: "Pu\xF2 mostrarti ci\xF2 che ora ti \xE8 nascosto. Ma la via
+        dovrai aprirla tu."
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 1
+    autoAdvanceDelay: 2.5
+    minimumAdvanceDelay: 0.12
+    nextNodeId: line_5
+    choices: []
+    events: []
+  - nodeId: line_5
+    type: 0
+    speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
+    text:
+      tableName: UI_Story
+      entryKey: arena.pact.06
+      englishFallback: Che cosa devo fare?
+      italianFallback: Che cosa devo fare?
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 2.5
+    minimumAdvanceDelay: 0.12
+    nextNodeId: line_6
+    choices: []
+    events: []
+  - nodeId: line_6
+    type: 0
+    speaker: {fileID: 11400000, guid: 73329b7081314286190ec4cf5a8f4c2f, type: 2}
+    text:
+      tableName: UI_Story
+      entryKey: arena.pact.07
+      englishFallback: "Accetta il patto, e ti dar\xF2 il potere di tentare."
+      italianFallback: "Accetta il patto, e ti dar\xF2 il potere di tentare."
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 1
+    autoAdvanceDelay: 2.5
+    minimumAdvanceDelay: 0.12
+    nextNodeId: line_7
+    choices: []
+    events: []
+  - nodeId: line_7
+    type: 0
+    speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
+    text:
+      tableName: UI_Story
+      entryKey: arena.pact.08
+      englishFallback: Accetto.
+      italianFallback: Accetto.
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 2.5
+    minimumAdvanceDelay: 0.12
+    nextNodeId: end
+    choices: []
+    events: []
+  - nodeId: end
+    type: 3
+    speaker: {fileID: 0}
+    text:
+      tableName: Dialogue
+      entryKey: 
+      englishFallback: 
+      italianFallback: 
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 2
+    minimumAdvanceDelay: 0
+    nextNodeId: 
+    choices: []
+    events: []
+  completionMessages: []

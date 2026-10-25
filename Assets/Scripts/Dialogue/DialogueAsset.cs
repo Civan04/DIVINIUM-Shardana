@@ -89,6 +89,8 @@ namespace DiviniumShardana.Dialogue
         [SerializeField] private DialoguePresentationMode presentationMode;
         [SerializeField] private DialogueSpeakerProfile protagonistProfile;
         [SerializeField] private Sprite visualNovelBackground;
+        [SerializeField] private bool blackBackdrop;
+        [SerializeField, Min(0f)] private float blackFadeDuration = .8f;
         [SerializeField] private string startNodeId = "start";
         [SerializeField] private List<DialogueNodeData> nodes = new List<DialogueNodeData>();
         [SerializeField] private List<LocalizedDialogueText> completionMessages = new List<LocalizedDialogueText>();
@@ -97,6 +99,10 @@ namespace DiviniumShardana.Dialogue
         public DialoguePresentationMode PresentationMode => presentationMode;
         public DialogueSpeakerProfile ProtagonistProfile => protagonistProfile;
         public Sprite VisualNovelBackground => visualNovelBackground;
+        public bool BlackBackdrop => blackBackdrop;
+        public float BlackFadeDuration => blackFadeDuration;
+        public void ConfigureBlackBackdrop(bool enabled, float duration = .8f)
+        { blackBackdrop = enabled; blackFadeDuration = Mathf.Max(0f, duration); }
         public string StartNodeId => startNodeId;
         public IReadOnlyList<DialogueNodeData> Nodes => nodes;
         public IReadOnlyList<LocalizedDialogueText> CompletionMessages => completionMessages;

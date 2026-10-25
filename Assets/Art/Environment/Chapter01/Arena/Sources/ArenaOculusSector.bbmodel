@@ -1,0 +1,1665 @@
+{
+  "meta": {
+    "format_version": "5.0",
+    "model_format": "free",
+    "box_uv": false
+  },
+  "name": "ArenaOculusSector",
+  "model_identifier": "",
+  "visible_box": [
+    1,
+    1,
+    0
+  ],
+  "variable_placeholders": "",
+  "multi_file_ruleset": "",
+  "variable_placeholder_buttons": [],
+  "timeline_setups": [],
+  "unhandled_root_fields": {},
+  "resolution": {
+    "width": 256,
+    "height": 128
+  },
+  "elements": [
+    {
+      "name": "Open sky oculus 0",
+      "color": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "shading": "flat",
+      "export": true,
+      "visibility": true,
+      "locked": false,
+      "render_order": "default",
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "vertices": {
+        "v0": [
+          -15.97641,
+          260,
+          121.35285
+        ],
+        "v1": [
+          -17.64714,
+          260,
+          134.04335
+        ],
+        "v2": [
+          -5.89734,
+          260,
+          135.07132
+        ],
+        "v3": [
+          -5.33901,
+          260,
+          122.2835
+        ],
+        "v4": [
+          -15.97641,
+          270.4,
+          121.35285
+        ],
+        "v5": [
+          -17.64714,
+          270.4,
+          134.04335
+        ],
+        "v6": [
+          -5.89734,
+          270.4,
+          135.07132
+        ],
+        "v7": [
+          -5.33901,
+          270.4,
+          122.2835
+        ]
+      },
+      "faces": {
+        "iBqoyZq9": {
+          "uv": {
+            "v0": [
+              2,
+              58
+            ],
+            "v1": [
+              58,
+              58
+            ],
+            "v2": [
+              58,
+              2
+            ],
+            "v3": [
+              2,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v3",
+            "v2",
+            "v1",
+            "v0"
+          ]
+        },
+        "j0cwhIBy": {
+          "uv": {
+            "v7": [
+              2,
+              58
+            ],
+            "v6": [
+              58,
+              58
+            ],
+            "v5": [
+              58,
+              2
+            ],
+            "v4": [
+              2,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v4",
+            "v5",
+            "v6",
+            "v7"
+          ]
+        },
+        "tzy5CU0h": {
+          "uv": {
+            "v4": [
+              2,
+              58
+            ],
+            "v5": [
+              58,
+              58
+            ],
+            "v1": [
+              58,
+              2
+            ],
+            "v0": [
+              2,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v0",
+            "v1",
+            "v5",
+            "v4"
+          ]
+        },
+        "qJOwy7sR": {
+          "uv": {
+            "v5": [
+              2,
+              58
+            ],
+            "v6": [
+              58,
+              58
+            ],
+            "v2": [
+              58,
+              2
+            ],
+            "v1": [
+              2,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v1",
+            "v2",
+            "v6",
+            "v5"
+          ]
+        },
+        "mUMyrZ2s": {
+          "uv": {
+            "v6": [
+              2,
+              58
+            ],
+            "v7": [
+              58,
+              58
+            ],
+            "v3": [
+              58,
+              2
+            ],
+            "v2": [
+              2,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v2",
+            "v3",
+            "v7",
+            "v6"
+          ]
+        },
+        "3nsBJsYp": {
+          "uv": {
+            "v7": [
+              2,
+              58
+            ],
+            "v4": [
+              58,
+              58
+            ],
+            "v0": [
+              58,
+              2
+            ],
+            "v3": [
+              2,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v3",
+            "v0",
+            "v4",
+            "v7"
+          ]
+        }
+      },
+      "type": "mesh",
+      "uuid": "f842e6f6-2bcb-5267-63a5-bdae109da588"
+    },
+    {
+      "name": "Open sky oculus 1",
+      "color": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "shading": "flat",
+      "export": true,
+      "visibility": true,
+      "locked": false,
+      "render_order": "default",
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "vertices": {
+        "v0": [
+          -5.33901,
+          260,
+          122.2835
+        ],
+        "v1": [
+          -5.89734,
+          260,
+          135.07132
+        ],
+        "v2": [
+          5.89734,
+          260,
+          135.07132
+        ],
+        "v3": [
+          5.33901,
+          260,
+          122.2835
+        ],
+        "v4": [
+          -5.33901,
+          270.4,
+          122.2835
+        ],
+        "v5": [
+          -5.89734,
+          270.4,
+          135.07132
+        ],
+        "v6": [
+          5.89734,
+          270.4,
+          135.07132
+        ],
+        "v7": [
+          5.33901,
+          270.4,
+          122.2835
+        ]
+      },
+      "faces": {
+        "LbCSBuas": {
+          "uv": {
+            "v0": [
+              2,
+              58
+            ],
+            "v1": [
+              58,
+              58
+            ],
+            "v2": [
+              58,
+              2
+            ],
+            "v3": [
+              2,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v3",
+            "v2",
+            "v1",
+            "v0"
+          ]
+        },
+        "iSmL7lv9": {
+          "uv": {
+            "v7": [
+              2,
+              58
+            ],
+            "v6": [
+              58,
+              58
+            ],
+            "v5": [
+              58,
+              2
+            ],
+            "v4": [
+              2,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v4",
+            "v5",
+            "v6",
+            "v7"
+          ]
+        },
+        "hqL5yJ5B": {
+          "uv": {
+            "v4": [
+              2,
+              58
+            ],
+            "v5": [
+              58,
+              58
+            ],
+            "v1": [
+              58,
+              2
+            ],
+            "v0": [
+              2,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v0",
+            "v1",
+            "v5",
+            "v4"
+          ]
+        },
+        "uclKKdmd": {
+          "uv": {
+            "v5": [
+              2,
+              58
+            ],
+            "v6": [
+              58,
+              58
+            ],
+            "v2": [
+              58,
+              2
+            ],
+            "v1": [
+              2,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v1",
+            "v2",
+            "v6",
+            "v5"
+          ]
+        },
+        "7ewj3QnX": {
+          "uv": {
+            "v6": [
+              2,
+              58
+            ],
+            "v7": [
+              58,
+              58
+            ],
+            "v3": [
+              58,
+              2
+            ],
+            "v2": [
+              2,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v2",
+            "v3",
+            "v7",
+            "v6"
+          ]
+        },
+        "gO14fOHR": {
+          "uv": {
+            "v7": [
+              2,
+              58
+            ],
+            "v4": [
+              58,
+              58
+            ],
+            "v0": [
+              58,
+              2
+            ],
+            "v3": [
+              2,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v3",
+            "v0",
+            "v4",
+            "v7"
+          ]
+        }
+      },
+      "type": "mesh",
+      "uuid": "e01c66c5-2e6b-bdae-1c3f-e24349c42b12"
+    },
+    {
+      "name": "Open sky oculus 2",
+      "color": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "shading": "flat",
+      "export": true,
+      "visibility": true,
+      "locked": false,
+      "render_order": "default",
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "vertices": {
+        "v0": [
+          5.33901,
+          260,
+          122.2835
+        ],
+        "v1": [
+          5.89734,
+          260,
+          135.07132
+        ],
+        "v2": [
+          17.64714,
+          260,
+          134.04335
+        ],
+        "v3": [
+          15.97641,
+          260,
+          121.35285
+        ],
+        "v4": [
+          5.33901,
+          270.4,
+          122.2835
+        ],
+        "v5": [
+          5.89734,
+          270.4,
+          135.07132
+        ],
+        "v6": [
+          17.64714,
+          270.4,
+          134.04335
+        ],
+        "v7": [
+          15.97641,
+          270.4,
+          121.35285
+        ]
+      },
+      "faces": {
+        "B3K6v108": {
+          "uv": {
+            "v0": [
+              2,
+              58
+            ],
+            "v1": [
+              58,
+              58
+            ],
+            "v2": [
+              58,
+              2
+            ],
+            "v3": [
+              2,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v3",
+            "v2",
+            "v1",
+            "v0"
+          ]
+        },
+        "XqbuxKxE": {
+          "uv": {
+            "v7": [
+              2,
+              58
+            ],
+            "v6": [
+              58,
+              58
+            ],
+            "v5": [
+              58,
+              2
+            ],
+            "v4": [
+              2,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v4",
+            "v5",
+            "v6",
+            "v7"
+          ]
+        },
+        "qTP2uGth": {
+          "uv": {
+            "v4": [
+              2,
+              58
+            ],
+            "v5": [
+              58,
+              58
+            ],
+            "v1": [
+              58,
+              2
+            ],
+            "v0": [
+              2,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v0",
+            "v1",
+            "v5",
+            "v4"
+          ]
+        },
+        "hizf0M1G": {
+          "uv": {
+            "v5": [
+              2,
+              58
+            ],
+            "v6": [
+              58,
+              58
+            ],
+            "v2": [
+              58,
+              2
+            ],
+            "v1": [
+              2,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v1",
+            "v2",
+            "v6",
+            "v5"
+          ]
+        },
+        "0ZbxKk8O": {
+          "uv": {
+            "v6": [
+              2,
+              58
+            ],
+            "v7": [
+              58,
+              58
+            ],
+            "v3": [
+              58,
+              2
+            ],
+            "v2": [
+              2,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v2",
+            "v3",
+            "v7",
+            "v6"
+          ]
+        },
+        "5IAix2w9": {
+          "uv": {
+            "v7": [
+              2,
+              58
+            ],
+            "v4": [
+              58,
+              58
+            ],
+            "v0": [
+              58,
+              2
+            ],
+            "v3": [
+              2,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v3",
+            "v0",
+            "v4",
+            "v7"
+          ]
+        }
+      },
+      "type": "mesh",
+      "uuid": "cb5ebec2-1845-1018-aa7b-8418e249e583"
+    },
+    {
+      "name": "Oculus bronze rim 0",
+      "color": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "shading": "flat",
+      "export": true,
+      "visibility": true,
+      "locked": false,
+      "render_order": "default",
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "vertices": {
+        "v0": [
+          -15.87198,
+          259.84,
+          120.5597
+        ],
+        "v1": [
+          -16.08083,
+          259.84,
+          122.14601
+        ],
+        "v2": [
+          -5.37391,
+          259.84,
+          123.08274
+        ],
+        "v3": [
+          -5.30412,
+          259.84,
+          121.48426
+        ],
+        "v4": [
+          -15.87198,
+          270.56,
+          120.5597
+        ],
+        "v5": [
+          -16.08083,
+          270.56,
+          122.14601
+        ],
+        "v6": [
+          -5.37391,
+          270.56,
+          123.08274
+        ],
+        "v7": [
+          -5.30412,
+          270.56,
+          121.48426
+        ]
+      },
+      "faces": {
+        "OW0mZcpf": {
+          "uv": {
+            "v0": [
+              194,
+              58
+            ],
+            "v1": [
+              250,
+              58
+            ],
+            "v2": [
+              250,
+              2
+            ],
+            "v3": [
+              194,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v3",
+            "v2",
+            "v1",
+            "v0"
+          ]
+        },
+        "IaZHO9fm": {
+          "uv": {
+            "v7": [
+              194,
+              58
+            ],
+            "v6": [
+              250,
+              58
+            ],
+            "v5": [
+              250,
+              2
+            ],
+            "v4": [
+              194,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v4",
+            "v5",
+            "v6",
+            "v7"
+          ]
+        },
+        "YfeEnz8M": {
+          "uv": {
+            "v4": [
+              194,
+              58
+            ],
+            "v5": [
+              250,
+              58
+            ],
+            "v1": [
+              250,
+              2
+            ],
+            "v0": [
+              194,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v0",
+            "v1",
+            "v5",
+            "v4"
+          ]
+        },
+        "9jhI25cz": {
+          "uv": {
+            "v5": [
+              194,
+              58
+            ],
+            "v6": [
+              250,
+              58
+            ],
+            "v2": [
+              250,
+              2
+            ],
+            "v1": [
+              194,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v1",
+            "v2",
+            "v6",
+            "v5"
+          ]
+        },
+        "uEUlTXfr": {
+          "uv": {
+            "v6": [
+              194,
+              58
+            ],
+            "v7": [
+              250,
+              58
+            ],
+            "v3": [
+              250,
+              2
+            ],
+            "v2": [
+              194,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v2",
+            "v3",
+            "v7",
+            "v6"
+          ]
+        },
+        "5FiNgzU1": {
+          "uv": {
+            "v7": [
+              194,
+              58
+            ],
+            "v4": [
+              250,
+              58
+            ],
+            "v0": [
+              250,
+              2
+            ],
+            "v3": [
+              194,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v3",
+            "v0",
+            "v4",
+            "v7"
+          ]
+        }
+      },
+      "type": "mesh",
+      "uuid": "2f441189-af69-b208-b74e-5742f0f183c1"
+    },
+    {
+      "name": "Oculus bronze rim 1",
+      "color": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "shading": "flat",
+      "export": true,
+      "visibility": true,
+      "locked": false,
+      "render_order": "default",
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "vertices": {
+        "v0": [
+          -5.30412,
+          259.84,
+          121.48426
+        ],
+        "v1": [
+          -5.37391,
+          259.84,
+          123.08274
+        ],
+        "v2": [
+          5.37391,
+          259.84,
+          123.08274
+        ],
+        "v3": [
+          5.30412,
+          259.84,
+          121.48426
+        ],
+        "v4": [
+          -5.30412,
+          270.56,
+          121.48426
+        ],
+        "v5": [
+          -5.37391,
+          270.56,
+          123.08274
+        ],
+        "v6": [
+          5.37391,
+          270.56,
+          123.08274
+        ],
+        "v7": [
+          5.30412,
+          270.56,
+          121.48426
+        ]
+      },
+      "faces": {
+        "FZP7RtWd": {
+          "uv": {
+            "v0": [
+              194,
+              58
+            ],
+            "v1": [
+              250,
+              58
+            ],
+            "v2": [
+              250,
+              2
+            ],
+            "v3": [
+              194,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v3",
+            "v2",
+            "v1",
+            "v0"
+          ]
+        },
+        "F2dbnv4T": {
+          "uv": {
+            "v7": [
+              194,
+              58
+            ],
+            "v6": [
+              250,
+              58
+            ],
+            "v5": [
+              250,
+              2
+            ],
+            "v4": [
+              194,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v4",
+            "v5",
+            "v6",
+            "v7"
+          ]
+        },
+        "0LEkrGgF": {
+          "uv": {
+            "v4": [
+              194,
+              58
+            ],
+            "v5": [
+              250,
+              58
+            ],
+            "v1": [
+              250,
+              2
+            ],
+            "v0": [
+              194,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v0",
+            "v1",
+            "v5",
+            "v4"
+          ]
+        },
+        "18LZ2F3l": {
+          "uv": {
+            "v5": [
+              194,
+              58
+            ],
+            "v6": [
+              250,
+              58
+            ],
+            "v2": [
+              250,
+              2
+            ],
+            "v1": [
+              194,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v1",
+            "v2",
+            "v6",
+            "v5"
+          ]
+        },
+        "xQ4Gv42U": {
+          "uv": {
+            "v6": [
+              194,
+              58
+            ],
+            "v7": [
+              250,
+              58
+            ],
+            "v3": [
+              250,
+              2
+            ],
+            "v2": [
+              194,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v2",
+            "v3",
+            "v7",
+            "v6"
+          ]
+        },
+        "56zxm8iW": {
+          "uv": {
+            "v7": [
+              194,
+              58
+            ],
+            "v4": [
+              250,
+              58
+            ],
+            "v0": [
+              250,
+              2
+            ],
+            "v3": [
+              194,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v3",
+            "v0",
+            "v4",
+            "v7"
+          ]
+        }
+      },
+      "type": "mesh",
+      "uuid": "c3fd6ea8-84e3-3b90-4193-eea64382eda6"
+    },
+    {
+      "name": "Oculus bronze rim 2",
+      "color": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "shading": "flat",
+      "export": true,
+      "visibility": true,
+      "locked": false,
+      "render_order": "default",
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "vertices": {
+        "v0": [
+          5.30412,
+          259.84,
+          121.48426
+        ],
+        "v1": [
+          5.37391,
+          259.84,
+          123.08274
+        ],
+        "v2": [
+          16.08083,
+          259.84,
+          122.14601
+        ],
+        "v3": [
+          15.87198,
+          259.84,
+          120.5597
+        ],
+        "v4": [
+          5.30412,
+          270.56,
+          121.48426
+        ],
+        "v5": [
+          5.37391,
+          270.56,
+          123.08274
+        ],
+        "v6": [
+          16.08083,
+          270.56,
+          122.14601
+        ],
+        "v7": [
+          15.87198,
+          270.56,
+          120.5597
+        ]
+      },
+      "faces": {
+        "YU9Aqmwd": {
+          "uv": {
+            "v0": [
+              194,
+              58
+            ],
+            "v1": [
+              250,
+              58
+            ],
+            "v2": [
+              250,
+              2
+            ],
+            "v3": [
+              194,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v3",
+            "v2",
+            "v1",
+            "v0"
+          ]
+        },
+        "djfG74ZX": {
+          "uv": {
+            "v7": [
+              194,
+              58
+            ],
+            "v6": [
+              250,
+              58
+            ],
+            "v5": [
+              250,
+              2
+            ],
+            "v4": [
+              194,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v4",
+            "v5",
+            "v6",
+            "v7"
+          ]
+        },
+        "ivUgyPuL": {
+          "uv": {
+            "v4": [
+              194,
+              58
+            ],
+            "v5": [
+              250,
+              58
+            ],
+            "v1": [
+              250,
+              2
+            ],
+            "v0": [
+              194,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v0",
+            "v1",
+            "v5",
+            "v4"
+          ]
+        },
+        "99zasqbE": {
+          "uv": {
+            "v5": [
+              194,
+              58
+            ],
+            "v6": [
+              250,
+              58
+            ],
+            "v2": [
+              250,
+              2
+            ],
+            "v1": [
+              194,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v1",
+            "v2",
+            "v6",
+            "v5"
+          ]
+        },
+        "Aqio4Xyo": {
+          "uv": {
+            "v6": [
+              194,
+              58
+            ],
+            "v7": [
+              250,
+              58
+            ],
+            "v3": [
+              250,
+              2
+            ],
+            "v2": [
+              194,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v2",
+            "v3",
+            "v7",
+            "v6"
+          ]
+        },
+        "LYeeixWR": {
+          "uv": {
+            "v7": [
+              194,
+              58
+            ],
+            "v4": [
+              250,
+              58
+            ],
+            "v0": [
+              250,
+              2
+            ],
+            "v3": [
+              194,
+              2
+            ]
+          },
+          "texture": 0,
+          "vertices": [
+            "v3",
+            "v0",
+            "v4",
+            "v7"
+          ]
+        }
+      },
+      "type": "mesh",
+      "uuid": "b64c067e-f811-b365-3a58-e9f193da6ae1"
+    }
+  ],
+  "groups": [
+    {
+      "name": "Open sky oculus 0",
+      "uuid": "3e2bd204-30c6-0201-0023-bfabf8bc360c",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "_static": {
+        "properties": {},
+        "temp_data": {}
+      },
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": false,
+      "primary_selected": false
+    },
+    {
+      "name": "Open sky oculus 1",
+      "uuid": "a2ba4691-27e0-78cd-2faa-d55ba7dbeab4",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "_static": {
+        "properties": {},
+        "temp_data": {}
+      },
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": false,
+      "primary_selected": false
+    },
+    {
+      "name": "Open sky oculus 2",
+      "uuid": "54084af8-3c25-cb8a-5ae9-10d85100a480",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "_static": {
+        "properties": {},
+        "temp_data": {}
+      },
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": false,
+      "primary_selected": false
+    },
+    {
+      "name": "Oculus bronze rim 0",
+      "uuid": "5dd8f126-38d5-1e95-1b26-09ea637e1dc5",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "_static": {
+        "properties": {},
+        "temp_data": {}
+      },
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": false,
+      "primary_selected": false
+    },
+    {
+      "name": "Oculus bronze rim 1",
+      "uuid": "ce2dca07-27e6-a2a3-5d9e-1de7f37ecd7f",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "_static": {
+        "properties": {},
+        "temp_data": {}
+      },
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": false,
+      "primary_selected": false
+    },
+    {
+      "name": "Oculus bronze rim 2",
+      "uuid": "47002706-3722-8d3d-5ae7-0e12a975d942",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "_static": {
+        "properties": {},
+        "temp_data": {}
+      },
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": false,
+      "primary_selected": false
+    }
+  ],
+  "outliner": [
+    {
+      "uuid": "3e2bd204-30c6-0201-0023-bfabf8bc360c",
+      "isOpen": false,
+      "children": [
+        "f842e6f6-2bcb-5267-63a5-bdae109da588"
+      ]
+    },
+    {
+      "uuid": "a2ba4691-27e0-78cd-2faa-d55ba7dbeab4",
+      "isOpen": false,
+      "children": [
+        "e01c66c5-2e6b-bdae-1c3f-e24349c42b12"
+      ]
+    },
+    {
+      "uuid": "54084af8-3c25-cb8a-5ae9-10d85100a480",
+      "isOpen": false,
+      "children": [
+        "cb5ebec2-1845-1018-aa7b-8418e249e583"
+      ]
+    },
+    {
+      "uuid": "5dd8f126-38d5-1e95-1b26-09ea637e1dc5",
+      "isOpen": false,
+      "children": [
+        "2f441189-af69-b208-b74e-5742f0f183c1"
+      ]
+    },
+    {
+      "uuid": "ce2dca07-27e6-a2a3-5d9e-1de7f37ecd7f",
+      "isOpen": false,
+      "children": [
+        "c3fd6ea8-84e3-3b90-4193-eea64382eda6"
+      ]
+    },
+    {
+      "uuid": "47002706-3722-8d3d-5ae7-0e12a975d942",
+      "isOpen": false,
+      "children": [
+        "b64c067e-f811-b365-3a58-e9f193da6ae1"
+      ]
+    }
+  ],
+  "textures": [
+    {
+      "name": "ArenaPalette.png",
+      "folder": "",
+      "namespace": "",
+      "id": "0",
+      "group": "",
+      "scope": 0,
+      "width": 256,
+      "height": 128,
+      "uv_width": 256,
+      "uv_height": 128,
+      "particle": false,
+      "use_as_default": false,
+      "layers_enabled": false,
+      "sync_to_project": "",
+      "file_format": "png",
+      "render_mode": "default",
+      "render_sides": "auto",
+      "wrap_mode": "limited",
+      "pbr_channel": "color",
+      "fps": 7,
+      "force_translucent": false,
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": false,
+      "uuid": "8fe31858-92e3-ccb6-fa1c-14b62546fd1b",
+      "source": "data:image/png;base64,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"
+    }
+  ]
+}

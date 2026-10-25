@@ -1,11 +1,13 @@
 using DiviniumShardana.UI;
+using System;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace DiviniumShardana.Combat
 {
     [DisallowMultipleComponent]
-    public sealed class CombatantCardView : MonoBehaviour
+    public sealed class CombatantCardView : MonoBehaviour, IPointerEnterHandler, ISelectHandler
     {
         [SerializeField] private Image background;
         [SerializeField] private Image sideAccent;
@@ -27,6 +29,16 @@ namespace DiviniumShardana.Combat
         private bool presentationFocused;
         private bool defeated;
         private float focusScale = 1f;
+        private CombatStageActorView stageActor;
+        private Action inspect;
+        private string fullName, fullStatus, fullIntent;
+        private Vector2 lastSize;
+        private bool labelsDirty;
+
+        public void AttachStage(CombatStageActorView stage) { stageActor = stage; }
+        public void SetInspection(Action action) { inspect = action; }
+        public void OnPointerEnter(PointerEventData data) { inspect?.Invoke(); }
+        public void OnSelect(BaseEventData data) { inspect?.Invoke(); }
 
         public bool HasCoreReferences =>
             background != null &&
@@ -51,7 +63,7 @@ namespace DiviniumShardana.Combat
         public RectTransform RectTransform => transform as RectTransform;
         public float RestingAlpha => defeated ? 0.58f : 1f;
         public Vector3 FeedbackWorldPosition =>
-            feedbackAnchor.TransformPoint(feedbackAnchor.rect.center);
+            stageActor != null ? stageActor.FeedbackPosition : feedbackAnchor.TransformPoint(feedbackAnchor.rect.center);
 
         public void Configure(
             Image configuredBackground,
@@ -117,7 +129,8 @@ namespace DiviniumShardana.Combat
             portraitImage.color = combatant.Portrait != null
                 ? Color.white
                 : DiviniumUiPalette.WithAlpha(SideColor, 0.82f);
-            nameText.text = combatant.DisplayName;
+            fullName = combatant.DisplayName; nameText.text = fullName;
+            labelsDirty = true;
             roleText.text = combatant.RoleName;
             levelText.text = levelLabel + " " + combatant.Level;
             healthText.text = healthLabel + " " +
@@ -128,9 +141,9 @@ namespace DiviniumShardana.Combat
                 combatant.Energy + " / " + combatant.MaximumEnergy;
             energySlider.SetValueWithoutNotify(
                 combatant.Energy / (float)combatant.MaximumEnergy);
-            statusText.text = status ?? string.Empty;
+            fullStatus = status ?? string.Empty; statusText.text = fullStatus;
             statusText.gameObject.SetActive(!string.IsNullOrWhiteSpace(status));
-            intentText.text = intent ?? string.Empty;
+            fullIntent = intent ?? string.Empty; intentText.text = fullIntent;
             intentText.gameObject.SetActive(!string.IsNullOrWhiteSpace(intent));
             defeated = combatant.IsDefeated;
             presentationFocused = false;
@@ -140,6 +153,24 @@ namespace DiviniumShardana.Combat
                 SideColor.b,
                 0f);
             ResetPresentationState();
+        }
+
+        private void LateUpdate()
+        {
+            if (!labelsDirty && lastSize == RectTransform.rect.size) return;
+            labelsDirty = false; lastSize = RectTransform.rect.size;
+            FitLine(nameText, fullName); FitLine(statusText, fullStatus); FitLine(intentText, fullIntent);
+        }
+
+        private static void FitLine(Text text, string value)
+        {
+            if (string.IsNullOrEmpty(value) || !text.gameObject.activeInHierarchy) return;
+            string visible = value.Replace('\n', ' ');
+            var settings = text.GetGenerationSettings(text.rectTransform.rect.size);
+            float width = text.rectTransform.rect.width * text.pixelsPerUnit;
+            while (visible.Length > 4 && text.cachedTextGeneratorForLayout.GetPreferredWidth(visible, settings) > width)
+                visible = visible.Substring(0, visible.EndsWith("...") ? visible.Length - 4 : visible.Length - 1).TrimEnd() + "...";
+            text.text = visible;
         }
 
         public void SetPresentationFocus(
@@ -167,6 +198,11 @@ namespace DiviniumShardana.Combat
             float alpha)
         {
             float baseScale = presentationFocused ? focusScale : 1f;
+            if (stageActor != null)
+            {
+                stageActor.SetFrame(overlayColor, overlayAlpha, baseScale * Mathf.Max(.01f, scale), rotation, alpha);
+                return;
+            }
             feedbackAnchor.localScale =
                 Vector3.one * baseScale * Mathf.Max(0.01f, scale);
             feedbackAnchor.localRotation =
@@ -189,6 +225,8 @@ namespace DiviniumShardana.Combat
 
         public void ResetPresentationState()
         {
+            if (stageActor != null)
+                stageActor.SetFrame(restingOverlayColor, restingOverlayColor.a, presentationFocused ? focusScale : 1, 0, RestingAlpha);
             if (feedbackAnchor != null)
             {
                 feedbackAnchor.localScale =

@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c78f6046250c1535e9256048b1f259ff, type: 3}
+  m_Name: ArenaIntroduction
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Story.StorySequenceDefinition
+  sequenceId: gf01_arena_introduction
+  displayName:
+    tableName: UI_Story
+    entryKey: arena.introduction.title
+    englishFallback: L'Ordalia della Concordia
+    italianFallback: L'Ordalia della Concordia
+  prerequisites:
+    matchMode: 0
+    conditions: []
+  repeatable: 0
+  slideshow: {fileID: 0}
+  dialogue: {fileID: 11400000, guid: 8ae1f459964ba2701a4c67f5aba25d05, type: 2}
+  unlockFlags: []
+  questEffects: []
+  beginStoryDayId: 
+  setTimeOfDayPhase: 0
+  immediateTimeChange: 0
+  timeOfDayPhase: 4
+  weatherEffect: 0
+  weatherId: 
+  nextSequenceId: 
+  autoSaveOnComplete: 1
+  fixedExperience: 0
+  experienceRecipients: []
+  destinationSceneName: 
+  destinationArrivalId: 
+  saveBeforeSceneTransition: 1
+  transitionStyle: 0

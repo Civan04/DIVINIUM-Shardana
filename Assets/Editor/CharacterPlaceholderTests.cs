@@ -12,7 +12,7 @@ namespace DiviniumShardana.Editor.Tests
     public sealed class CharacterPlaceholderTests
     {
         [TestCase("Assets/Scenes/CheatRoom.unity", 3)]
-        [TestCase("Assets/Scenes/Story/Chapter01/Chapter01_Arena.unity", 1)]
+        [TestCase("Assets/Scenes/Story/Chapter01/Chapter01_Arena.unity", 131)]
         [TestCase("Assets/Scenes/Story/Chapter01/Chapter01_Veins.unity", 7)]
         [TestCase("Assets/Scenes/Story/Chapter01/Chapter01_Cells.unity", 3)]
         [TestCase("Assets/Scenes/Story/Chapter01/Chapter01_SaDomu.unity", 0)]
@@ -35,7 +35,10 @@ namespace DiviniumShardana.Editor.Tests
                     Assert.That(renderer.flipX, Is.False);
                     Assert.That(visual.transform.lossyScale.x, Is.EqualTo(1).Within(.001));
                     Assert.That(visual.transform.lossyScale.y, Is.EqualTo(1).Within(.001));
-                    Assert.That(visual.transform.position.y, Is.EqualTo(0).Within(.05), visual.name);
+                    var environment = nodes.SingleOrDefault(n => n.name == ChapterOneArenaArtBuilder.RootName);
+                    float supportHeight = environment != null && visual.transform.IsChildOf(environment)
+                        ? visual.transform.parent.position.y : 0;
+                    Assert.That(visual.transform.position.y, Is.EqualTo(supportHeight).Within(.05), visual.name);
                 }
                 foreach (var actor in nodes.Select(n => n.GetComponent<WorldEncounterActor>()).Where(a => a != null))
                 {

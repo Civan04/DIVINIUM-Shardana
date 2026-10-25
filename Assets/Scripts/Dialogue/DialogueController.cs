@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Text;
 using DiviniumShardana.Audio;
@@ -133,11 +134,12 @@ namespace DiviniumShardana.Dialogue
             return true;
         }
 
-        public static bool PlayStoryDialogue(DialogueAsset dialogue, Func<Func<bool>, bool> completion, Func<string> error)
+        public static bool PlayStoryDialogue(DialogueAsset dialogue, Func<Func<bool>, bool> completion, Func<string> error,
+            bool restoreOnBlack = false)
         {
             if (instance == null) instance = FindFirstObjectByType<DialogueController>(FindObjectsInactive.Include);
             if (instance == null || completion == null) return false;
-            return instance.StartDialogueInternal(dialogue, null, completion, error);
+            return instance.StartDialogueInternal(dialogue, null, completion, error, restoreOnBlack);
         }
 
         private void Awake()
@@ -289,12 +291,12 @@ namespace DiviniumShardana.Dialogue
         }
 
         private bool StartDialogueInternal(DialogueAsset dialogue, GameObject owner,
-            Func<Func<bool>, bool> completion, Func<string> completionError)
+            Func<Func<bool>, bool> completion, Func<string> completionError, bool restoreOnBlack = false)
         {
             if (!enabled ||
                 dialogue == null ||
                 activeDialogue != null ||
-                CombatController.IsCombatActive ||
+                (CombatController.IsCombatActive && (completion == null || !CombatController.IsNarrativePresentationActive)) ||
                 InvestigationController.IsOpen ||
                 NarrativeSlideshowController.IsPlaying ||
                 (completion == null ? LoadingScreen.IsLoading : LoadingScreen.BlocksScenePresentation))
@@ -316,7 +318,7 @@ namespace DiviniumShardana.Dialogue
             activeDialogue = dialogue;
             storyCompletion = completion;
             storyCompletionError = completionError;
-            if (completion != null) FindFirstObjectByType<GameSaveSession>()?.SuspendSaving(this);
+            if (completion != null && !CombatController.IsCombatActive) FindFirstObjectByType<GameSaveSession>()?.SuspendSaving(this);
             lastAdvanceFrame = -1;
             LastCompletedDialogue = null;
             LastCompletedEndNodeId = null;
@@ -354,8 +356,34 @@ namespace DiviniumShardana.Dialogue
             sceneView.HideChoices();
             sceneView.SetLogVisible(false, string.Empty, string.Empty, string.Empty);
             RefreshToolLabels();
-            EnterNode(dialogue.StartNodeId);
+            if (dialogue.BlackBackdrop) StartCoroutine(PresentOnBlack(dialogue, restoreOnBlack));
+            else EnterNode(dialogue.StartNodeId);
             return activeDialogue != null;
+        }
+
+        private bool presentingBackdrop;
+
+        private IEnumerator PresentOnBlack(DialogueAsset dialogue, bool restoreOnBlack)
+        {
+            presentingBackdrop = true;
+            sceneView.SetPortraits(null, null, false, false);
+            sceneView.SetPresentationContentVisible(false);
+            sceneView.SetBlackBackdrop(restoreOnBlack ? 1f : 0f);
+            float elapsed = 0f;
+            float duration = restoreOnBlack || GameSettingsStore.ReduceMotion ? 0f : dialogue.BlackFadeDuration;
+            while (activeDialogue == dialogue && elapsed < duration)
+            {
+                if (!IsPresentationPaused()) elapsed += Time.unscaledDeltaTime;
+                sceneView.SetBlackBackdrop(duration > 0f ? elapsed / duration : 1f);
+                yield return null;
+            }
+            if (activeDialogue != dialogue) yield break;
+            sceneView.SetBlackBackdrop(1f);
+            yield return null;
+            sceneView.SetPresentationContentVisible(true);
+            presentingBackdrop = false;
+            inputArmed = false; inputAllowedAt = Time.unscaledTime + initialInputDelay;
+            EnterNode(dialogue.StartNodeId);
         }
 
         public void AdvanceDialogue()
@@ -788,7 +816,10 @@ namespace DiviniumShardana.Dialogue
             lineComplete = false;
             logOpen = false;
             logEntries.Clear();
-            sceneView?.SetVisibleImmediate(false);
+            presentingBackdrop = false;
+            if (completed && finishedDialogue.BlackBackdrop && StoryFlowController.Instance?.IsTransitionPending == true)
+                sceneView?.SetPresentationContentVisible(false);
+            else sceneView?.SetVisibleImmediate(false);
             FindFirstObjectByType<GameSaveSession>()?.ResumeSaving(this);
             GameplayTimeCoordinator.Resume(this);
             CursorStateCoordinator.Release(this);
@@ -842,6 +873,13 @@ namespace DiviniumShardana.Dialogue
                 FindFirstObjectByType<WorldEnvironmentSaveComponent>(), FindFirstObjectByType<StoryFlowStateSaveComponent>(),
                 FindFirstObjectByType<InvestigationStateSaveComponent>() };
             string error = null;
+            if (storyCompletion != null && CombatController.IsCombatActive)
+            {
+                bool staged = saveState != null && GameSaveCommitCoordinator.TryStageDuringCombat(session,
+                    FindFirstObjectByType<CombatController>(), owners, apply, out error);
+                LastCommitError = staged ? null : error ?? "Dialogue save state is missing.";
+                return staged;
+            }
             bool succeeded = saveState != null && GameSaveCommitCoordinator.TryExecute(session,
                 "dialogue." + activeDialogue.ConversationId + "." + sourceId, owners,
                 () => apply() && (rewards == null ||
@@ -1086,13 +1124,20 @@ namespace DiviniumShardana.Dialogue
 
         private bool IsProgressionBlocked()
         {
-            if (CombatController.IsCombatActive ||
+            if (presentingBackdrop || (CombatController.IsCombatActive &&
+                (storyCompletion == null || !CombatController.IsNarrativePresentationActive)) ||
                 LoadingScreen.IsLoading ||
                 CheatConsole.IsOpen ||
                 NarrativeSlideshowController.IsPlaying)
             {
                 return true;
             }
+            return IsPresentationPaused();
+        }
+
+        private bool IsPresentationPaused()
+        {
+            if (LoadingScreen.IsLoading || CheatConsole.IsOpen) return true;
             if (pauseMenu == null)
             {
                 pauseMenu = FindFirstObjectByType<PauseMenuController>(FindObjectsInactive.Include);

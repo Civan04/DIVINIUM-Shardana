@@ -210,7 +210,9 @@ namespace DiviniumShardana.Editor
                 foreach (var label in Object.FindObjectsByType<Text>(FindObjectsSortMode.None)
                     .Where(value => value.isActiveAndEnabled && value.GetComponentInParent<Canvas>()?.worldCamera == camera))
                     Require(label.cachedTextGenerator.characterCountVisible >= label.text.TrimEnd().Length,
-                        "Presentation text clipped at " + width + "x" + height + ": " + label.name);
+                        "Presentation text clipped at " + width + "x" + height + ": " + label.name +
+                        ", parent=" + label.transform.parent.name + ", font=" + label.fontSize +
+                        ", rect=" + label.rectTransform.rect + ", text=" + label.text);
                 Canvas.ForceUpdateCanvases(); RenderTexture.active = target;
                 texture.ReadPixels(new Rect(0, 0, width, height), 0, 0); texture.Apply();
                 Require(texture.GetPixels32().Select(value => ((int)value.r << 16) | ((int)value.g << 8) | value.b).Distinct().Take(40).Count() == 40,

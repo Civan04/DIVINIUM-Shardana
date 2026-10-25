@@ -1,0 +1,95 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e8c89de5bc410d77b496fd039e7ff00, type: 3}
+  m_Name: ArenaCourt
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Dialogue.DialogueAsset
+  conversationId: gf01_arena_pact_and_fall
+  presentationMode: 1
+  protagonistProfile: {fileID: 0}
+  visualNovelBackground: {fileID: 0}
+  blackBackdrop: 1
+  blackFadeDuration: 0.8
+  startNodeId: line_0
+  nodes:
+  - nodeId: line_0
+    type: 0
+    speaker: {fileID: 11400000, guid: d20fc4aeceb2b5288b9af7335af7af52, type: 2}
+    text:
+      tableName: UI_Story
+      entryKey: arena.court.01
+      englishFallback: Guardie, riprendete il fuggitivo. Lo voglio vivo.
+      italianFallback: Guardie, riprendete il fuggitivo. Lo voglio vivo.
+    speakerEmotion: 3
+    protagonistEmotion: 4
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 2.5
+    minimumAdvanceDelay: 0.12
+    nextNodeId: line_1
+    choices: []
+    events: []
+  - nodeId: line_1
+    type: 0
+    speaker: {fileID: 11400000, guid: d03892db2ad384feba9ed675d8c289bd, type: 2}
+    text:
+      tableName: UI_Story
+      entryKey: arena.court.02
+      englishFallback: "Forse potremmo invitarlo a risalire. Spiegargli che c'\xE8
+        stato un malinteso\u2026"
+      italianFallback: "Forse potremmo invitarlo a risalire. Spiegargli che c'\xE8
+        stato un malinteso\u2026"
+    speakerEmotion: 4
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 2.5
+    minimumAdvanceDelay: 0.12
+    nextNodeId: line_2
+    choices: []
+    events: []
+  - nodeId: line_2
+    type: 0
+    speaker: {fileID: 11400000, guid: 71dd2a4d252952097a4c0322b7b37603, type: 2}
+    text:
+      tableName: UI_Story
+      entryKey: arena.court.03
+      englishFallback: "Si \xE8 gettato sotto l'arena, Chamuel. Le sue intenzioni
+        mi sembrano piuttosto chiare."
+      italianFallback: "Si \xE8 gettato sotto l'arena, Chamuel. Le sue intenzioni
+        mi sembrano piuttosto chiare."
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 2.5
+    minimumAdvanceDelay: 0.12
+    nextNodeId: end
+    choices: []
+    events: []
+  - nodeId: end
+    type: 3
+    speaker: {fileID: 0}
+    text:
+      tableName: Dialogue
+      entryKey: 
+      englishFallback: 
+      italianFallback: 
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 2
+    minimumAdvanceDelay: 0
+    nextNodeId: 
+    choices: []
+    events: []
+  completionMessages: []

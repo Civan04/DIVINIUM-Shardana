@@ -74,6 +74,15 @@ namespace DiviniumShardana.Editor
             SessionState.SetBool(RunningKey, true);
             SessionState.EraseString(ErrorKey);
             EditorSceneManager.OpenScene(CheatRoomScenePath);
+            var session = UnityEngine.Object.FindFirstObjectByType<GameSaveSession>(FindObjectsInactive.Include);
+            if (session != null)
+            {
+                var data = new SerializedObject(session);
+                data.FindProperty("loadActiveSlotOnStart").boolValue = false;
+                data.FindProperty("autoSaveOnQuit").boolValue = false;
+                data.FindProperty("autoSaveOnPause").boolValue = false;
+                data.ApplyModifiedPropertiesWithoutUndo();
+            }
             EditorApplication.EnterPlaymode();
         }
 
@@ -113,14 +122,6 @@ namespace DiviniumShardana.Editor
             try
             {
                 Debug.Log("Combat smoke: entering Play Mode setup.");
-                GameSaveSession saveSession =
-                    UnityEngine.Object.FindFirstObjectByType<GameSaveSession>(
-                        FindObjectsInactive.Include);
-                if (saveSession != null)
-                {
-                    saveSession.gameObject.SetActive(false);
-                }
-
                 LocalizationSettings.InitializationOperation.WaitForCompletion();
                 Debug.Log("Combat smoke: Localization initialized.");
                 originalLocale = LocalizationSettings.SelectedLocale;
@@ -229,6 +230,7 @@ namespace DiviniumShardana.Editor
                     case TestPhase.Capture16By9:
                         if (++frame >= 5)
                         {
+                            Require(GameSaveSession.IsGameplayReady, "Combat fixture save owners did not initialize.");
                             Debug.Log("Combat smoke: starting English encounter.");
                             StartEnglishCombat();
                             ValidateOpenCombat();
@@ -500,19 +502,19 @@ namespace DiviniumShardana.Editor
                     view.presentationPlayer.IsOpening ? 0f : 1f),
                 "Combat opening transition exposed the world canvas.");
             Require(
-                ActiveOptions().Length == 7 &&
-                FindOption("Attack") != null,
-                "The complete English command list is not visible.");
+                ActiveOptions().Length == 4 &&
+                FindOption("Action") != null,
+                "The four English command categories are not visible.");
             Require(
                 EventSystem.current != null &&
                 EventSystem.current.currentSelectedGameObject != null,
                 "Combat has no keyboard/controller focus.");
             Require(
-                view.logRoot.activeSelf &&
-                controller.IsCombatLogOpen &&
+                !view.logRoot.activeSelf &&
+                !controller.IsCombatLogOpen &&
                 view.helpText.gameObject.activeSelf &&
                 !string.IsNullOrWhiteSpace(view.helpText.text),
-                "Saved combat log or hint preferences were not applied.");
+                "The removed combat log resurfaced or hints are missing.");
             Require(
                 inventory.GetQuantity("linen_bandage") == 3 &&
                 inventory.GetQuantity("waking_salts") == 1,
@@ -724,16 +726,11 @@ namespace DiviniumShardana.Editor
                 party.FindMember("jonah").experience > 0,
                 "Active party members did not receive Experience.");
             PartyMemberSaveData kaelo = party.FindMember("kaelo");
-            CombatMemberRewardResult kaeloReward =
-                controller.LastOutcomeResult.Members.Find(
-                    reward => reward.CharacterId == "kaelo");
-            int expectedKaeloHealth =
-                kaeloReward != null && kaeloReward.LeveledUp
-                    ? party.GetMaximumHealth(kaelo)
-                    : controller.Session.Party[0].CurrentHealth;
+            int expectedKaeloHealth = Mathf.Clamp(
+                controller.Session.Party[0].CurrentHealth, 1, party.GetMaximumHealth(kaelo));
             Require(
                 kaelo.currentHealth == expectedKaeloHealth,
-                "Post-combat Health or level-up healing was not persisted.");
+                "Combat Health was not carried over without an unintended full heal.");
             QuestSaveData combatQuest =
                 questLog.FindQuest("prototype_combat_trials");
             Require(
@@ -767,11 +764,11 @@ namespace DiviniumShardana.Editor
                 "Disabled combat hints or auto-open log preference was ignored.");
             view.logToggleButton.onClick.Invoke();
             Require(
-                view.logRoot.activeSelf && controller.IsCombatLogOpen,
-                "The combat log could not be opened manually.");
+                !view.logRoot.activeSelf && !controller.IsCombatLogOpen,
+                "An obsolete log control reopened the removed panel.");
             Require(
                 view.encounterTitleText.text == "Prova delle Sentinelle" &&
-                FindOption("Attacca") != null,
+                FindOption("Azione") != null,
                 "Combat did not use the saved Italian locale.");
             ClickOption("Fuggi");
             ClickOption("Difendi");
@@ -888,6 +885,14 @@ namespace DiviniumShardana.Editor
 
         private static CombatOptionButtonView FindOption(string title)
         {
+            if (controller.CurrentSelectionMode == "Commands" && !controller.IsActionMenuOpen &&
+                Array.Exists(new[] { "Attack", "Defend", "Dodge", "Heal", "Attacca", "Difendi", "Schiva", "Cura" }, value => value == title))
+            {
+                var category = Array.Find(ActiveOptions(), value => value.Title == "Action" || value.Title == "Azione");
+                category?.Button.onClick.Invoke();
+            }
+            if (title == "Escape") title = "Flee";
+            if (title == "Fuggi") title = "Fuga";
             CombatOptionButtonView[] options = ActiveOptions();
             for (int i = 0; i < options.Length; i++)
             {
@@ -951,21 +956,18 @@ namespace DiviniumShardana.Editor
                 view.enemyContent.parent as RectTransform;
             RectTransform timeline =
                 view.timelineRoot.GetComponent<RectTransform>();
-            RectTransform log =
-                view.logTitleText.transform.parent as RectTransform;
             Require(
                 overlay.rect.width > 0f &&
                 overlay.rect.height > 0f &&
                 selection.rect.width >= 650f &&
-                selection.rect.height >= 260f,
+                selection.rect.height >= 150f,
                 "Combat command layout collapsed at " +
                 Screen.width + "x" + Screen.height + ".");
             Require(
                 formation != null &&
                 formation.rect.width >= 600f &&
                 timeline.rect.width >= 240f &&
-                log != null &&
-                log.rect.width >= 320f,
+                !view.logRoot.activeSelf,
                 "Combat battlefield columns collapsed at " +
                 Screen.width + "x" + Screen.height + ".");
             Require(
@@ -992,8 +994,8 @@ namespace DiviniumShardana.Editor
                 Require(
                     card != null &&
                     cardParent != null &&
-                    card.rect.width >= 250f &&
-                    card.rect.height >= 140f &&
+                    card.rect.width >= 150f &&
+                    card.rect.height >= 80f &&
                     IsInside(card, cardParent),
                     "Combatant card " + i +
                     " collapsed or escaped its row at " +

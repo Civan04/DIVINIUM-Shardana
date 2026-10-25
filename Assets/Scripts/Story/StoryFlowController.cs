@@ -40,6 +40,7 @@ namespace DiviniumShardana.Story
         public IReadOnlyList<StoryChapterDefinition> Chapters => chapters;
         public StoryFlowStateSaveComponent State => state;
         public string LastCommitError { get; private set; }
+        public bool IsTransitionPending { get; private set; }
         private float nextCompletionRetryAt;
         private bool hasStartedPresentation;
         public bool HasActiveSequence =>
@@ -104,6 +105,7 @@ namespace DiviniumShardana.Story
 
         private void OnDestroy()
         {
+            DiviniumShardana.Gameplay.GameplayTimeCoordinator.Resume(this);
             saveSession?.ResumeSaving(this);
             if (instance == this)
             {
@@ -326,7 +328,12 @@ namespace DiviniumShardana.Story
                 Debug.LogWarning("Story completion remains pending: " + error, this);
                 return false;
             }
-            if (transition != null) saveSession.SuspendSaving(this);
+            if (transition != null)
+            {
+                IsTransitionPending = true;
+                saveSession.SuspendSaving(this);
+                DiviniumShardana.Gameplay.GameplayTimeCoordinator.Pause(this);
+            }
             StartCoroutine(ContinueAfterPresentation(sequence, transition));
             return true;
         }
@@ -366,13 +373,13 @@ namespace DiviniumShardana.Story
 
         private bool PresentOrComplete(
             StorySequenceDefinition sequence,
-            StoryChapterDefinition chapter)
+            StoryChapterDefinition chapter, bool resuming = false)
         {
             if (sequence.Dialogue != null)
             {
                 bool dialogueStarted = DialogueController.PlayStoryDialogue(sequence.Dialogue,
                     apply => CommitSequenceCompletion(sequence, dialogueCompletion: apply, savingOwner: DialogueController.Instance),
-                    () => LastCommitError);
+                    () => LastCommitError, resuming);
                 hasStartedPresentation |= dialogueStarted;
                 if (!dialogueStarted)
                 {
@@ -414,7 +421,7 @@ namespace DiviniumShardana.Story
                 else Debug.LogWarning(LastCommitError, this);
                 return;
             }
-            PresentOrComplete(sequence, chapter);
+            PresentOrComplete(sequence, chapter, true);
         }
 
         private bool ApplyCompletionEffects(
