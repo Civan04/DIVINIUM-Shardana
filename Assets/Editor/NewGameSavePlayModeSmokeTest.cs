@@ -167,6 +167,11 @@ namespace DiviniumShardana.Editor
             Run(false, checkVeinsExitOnly: true);
         }
 
+        public static void RunMaintenanceEliteFixtureFromCommandLine()
+        {
+            Run(false, checkVeinsExitOnly: true, checkMaintenanceElite: true);
+        }
+
         public static void RunPanoramaFixtureFromCommandLine()
         {
             Run(false, checkVeinsExitOnly: true, checkPanorama: true);
@@ -230,6 +235,8 @@ namespace DiviniumShardana.Editor
                 settings.autoAdvanceNarrativeSequences = false;
                 settings.autoAdvanceDialogues = false;
                 settings.reduceMotion = false;
+                // Batch mode is unfocused; music checks need an advancing DSP clock.
+                if (checkOrdeal || checkIntegral) settings.muteAudioWhenUnfocused = false;
                 GameSettingsStore.Save(settings);
             }
             SessionState.SetBool(Prefix + "checkRestore", checkRestore);
@@ -809,6 +816,12 @@ namespace DiviniumShardana.Editor
                             stage = 31;
                             break;
                         }
+                        if (SessionState.GetBool(Prefix + "checkMaintenanceElite", false))
+                        {
+                            narrativeChecks = ChapterOneOpeningPlayModeChecks.VerifyMaintenanceElite(fixtureSession);
+                            stage = 29;
+                            break;
+                        }
                         narrativeChecks = SessionState.GetBool(Prefix + "checkPanorama", false)
                             ? ChapterOnePanoramaPlayModeChecks.Verify(fixtureSession, !SessionState.GetBool(Prefix + "checkPanoramaOnly", false))
                             : ChapterOneOpeningPlayModeChecks.VerifyVeinsExit(fixtureSession);
@@ -1006,8 +1019,13 @@ namespace DiviniumShardana.Editor
                     Require(texture.GetPixels32().All(pixel => pixel.r <= 2 && pixel.g <= 2 && pixel.b <= 2),
                         "The prologue black frame still contains visible UI or world pixels.");
                 else
+                {
                     Require(texture.GetPixels32().Select(pixel => ((int)pixel.r << 16) | ((int)pixel.g << 8) | pixel.b)
                         .Distinct().Take(40).Count() == 40, "Prologue image capture is blank.");
+                    Require(slideshow.View.backgroundImage.color == Color.white && slideshow.View.illustrationVeil.color.a == 0,
+                        "Slideshow illustration is still tinted or darkened.");
+                    if (subtitleSize == 0) VerifyUnfilteredIllustration(slideshow, camera, texture, width, height);
+                }
                 string directory = Path.GetFullPath(Path.Combine(Application.dataPath, "..",
                     (slideshow.ActiveSlideshow.SlideshowId == CellsOpeningDirector.WakeSequenceId ? "CellsWakeupReadable_" : "PrologueReadable_") +
                     width + "x" + height + "_Size" + subtitleSize));
@@ -1030,6 +1048,34 @@ namespace DiviniumShardana.Editor
                 Object.DestroyImmediate(target);
                 Object.DestroyImmediate(texture);
                 Canvas.ForceUpdateCanvases();
+            }
+        }
+
+        private static void VerifyUnfilteredIllustration(NarrativeSlideshowController slideshow, Camera camera,
+            Texture2D texture, int width, int height)
+        {
+            var actual = texture.GetPixels32();
+            var veil = slideshow.View.illustrationVeil;
+            bool wasEnabled = veil.enabled;
+            try
+            {
+                veil.enabled = false;
+                Canvas.ForceUpdateCanvases(); camera.Render();
+                texture.ReadPixels(new Rect(0, 0, width, height), 0, 0); texture.Apply();
+                var unfiltered = texture.GetPixels32();
+                for (int y = 45; y <= 85; y += 10)
+                    for (int x = 10; x <= 90; x += 10)
+                    {
+                        int index = (height * y / 100) * width + width * x / 100;
+                        var a = actual[index]; var b = unfiltered[index];
+                        Require(Mathf.Abs(a.r - b.r) <= 2 && Mathf.Abs(a.g - b.g) <= 2 && Mathf.Abs(a.b - b.b) <= 2,
+                            "Slideshow differs from its unfiltered rendering: slide " + slideshow.SlideIndex + ", " + width + "x" + height);
+                    }
+            }
+            finally
+            {
+                veil.enabled = wasEnabled;
+                texture.SetPixels32(actual); texture.Apply();
             }
         }
 

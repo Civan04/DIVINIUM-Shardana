@@ -1,0 +1,26 @@
+{
+  "status": "Human_and_Demonic_approved_as_direction_references_Atlantis_retained",
+  "measure": "ffmpeg ebur128 of retained reference files",
+  "no_Unity_integration": true,
+  "studies": {
+    "Atlantis": {
+      "reference_file": "Atlantis/Atlantis_Reference.wav",
+      "reference_sha256": "ea0501a2cd3e15b0149c15c1ac4da330a712a45ecac2be56e5f8fa946e42067f",
+      "integrated_lufs": -26.5,
+      "true_peak_dbfs": -16.1
+    },
+    "Human": {
+      "reference_file": "Human/Human_Reference.wav",
+      "reference_sha256": "cc480506d78dcb8ced98a8f57a414cc9563032924a3bd80d0be70d8da965e0ce",
+      "integrated_lufs": -26.2,
+      "true_peak_dbfs": -16.9
+    },
+    "Demonic": {
+      "reference_file": "Demonic/Demonic_Reference.wav",
+      "reference_sha256": "6c11a86bb5c4ba360c296b62f3ae3498785c81f85734263515e22b15b766f891",
+      "integrated_lufs": -26.4,
+      "true_peak_dbfs": -15.5
+    }
+  },
+  "spread_lu": 0.3000000000000007
+}

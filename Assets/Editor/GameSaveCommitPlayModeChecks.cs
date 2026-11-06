@@ -70,6 +70,8 @@ namespace DiviniumShardana.Editor
                 ShowResult(combat);
                 Require(!combat.LastOutcomeResult.CommitSucceeded && combat.View.resultRoot.activeInHierarchy,
                     "Failed victory did not leave a retry result on screen.");
+                Require(combat.View.rewardsView.Rows.Count == 0 && !combat.View.rewardsView.bronzeSection.activeSelf &&
+                    !combat.View.rewardsView.scroll.gameObject.activeSelf, "Failed save displayed phantom reward rows.");
                 Require(inventory.Bronze == 1000 && inventory.PendingRewards.Count == 0 &&
                     party.FindMember("kaelo").experience == experienceBefore &&
                     !world.IsEncounterDefeated(actor.WorldEncounterId) && !quests.FindQuest(quest.QuestId).rewardsClaimed,
@@ -79,6 +81,7 @@ namespace DiviniumShardana.Editor
                 combat.ContinueAfterResultImmediate();
                 Require(CombatController.IsCombatActive && !combat.LastOutcomeResult.CommitSucceeded,
                     "Continue released an unpersisted victory.");
+                RequireExclusiveResultHud(combat);
                 Directory.Delete(temporary);
                 combat.ContinueAfterResultImmediate();
                 CombatOutcomeCommitResult result = combat.LastOutcomeResult;
@@ -87,6 +90,9 @@ namespace DiviniumShardana.Editor
                 Require(grantNotifications == 1 && inventory.Bronze == 1000 + battle.BronzeReward + 40 &&
                     inventory.PendingRewards.Sum(item => item.quantity) == 5 && world.IsEncounterDefeated(actor.WorldEncounterId),
                     "Victory did not grant once with overflow retained.");
+                Require(combat.View.rewardsView.Rows.Count == result.Members.Count + result.Items.Count &&
+                    combat.View.rewardsView.Rows.Any(row => row.detailText.text.Contains("In attesa di spazio")),
+                    "Retried result did not show committed members/items or pending inventory quantities.");
                 int bronzeAfter = inventory.Bronze;
                 int experienceAfter = party.FindMember("kaelo").experience;
                 Require(ReferenceEquals(result, CombatOutcomeCommitter.Commit(battle, encounter, party, inventory, quests, questRewards, saveSession, actor)),
@@ -214,8 +220,20 @@ namespace DiviniumShardana.Editor
         private static void SetOutcome(CombatSession battle, CombatOutcome outcome) =>
             typeof(CombatSession).GetProperty("Outcome").SetValue(battle, outcome);
 
-        private static void ShowResult(CombatController combat) =>
+        private static void ShowResult(CombatController combat)
+        {
             typeof(CombatController).GetMethod("ShowResult", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(combat, null);
+            RequireExclusiveResultHud(combat);
+        }
+
+        private static void RequireExclusiveResultHud(CombatController combat)
+        {
+            var view = combat.View;
+            Require(view.resultRoot.activeInHierarchy && !view.partyContent.gameObject.activeSelf &&
+                !view.enemyContent.gameObject.activeSelf && !view.commandPanel.gameObject.activeSelf &&
+                !view.logRoot.activeSelf && !view.panels.inputShield.activeSelf,
+                "Result/retry overlaps live combat HUD or is blocked by an obsolete input shield.");
+        }
 
         private static void Require(bool condition, string message)
         {

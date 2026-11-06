@@ -16,18 +16,25 @@ MonoBehaviour:
   displayName:
     tableName: GameData
     entryKey: item.medicinal_poultice.name
-    englishFallback: Medicinal Poultice
-    italianFallback: Impacco medicinale
+    englishFallback: Helichrysum Poultice
+    italianFallback: Impacco d'elicriso
   description:
     tableName: GameData
     entryKey: item.medicinal_poultice.description
-    englishFallback: Restores 50% of one party member's maximum HP.
-    italianFallback: Ripristina il 50% degli HP massimi di un membro.
+    englishFallback: 'A fragrant herbal poultice wrapped in linen.
+
+      Restores
+      50% of a conscious ally''s maximum HP, in or out of battle.'
+    italianFallback: 'Un impacco di erbe profumate avvolto nel lino.
+
+      Ripristina
+      il 50% degli HP massimi di un alleato cosciente, in battaglia e durante l''esplorazione.'
   category: 0
   rarity: 0
   maximumQuantity: 20
   purchasePrice: 110
-  icon: {fileID: 0}
+  salePrice: 55
+  icon: {fileID: 21300000, guid: d4f037f1426b0a543ae9925fefa2a85f, type: 3}
   usageContext: 3
   target: 1
   effectKind: 0

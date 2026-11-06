@@ -12,6 +12,8 @@ namespace DiviniumShardana.Combat
         [SerializeField] private LocalizedGameText description = new LocalizedGameText();
         [SerializeField] private StatusCategory category;
         [SerializeField, Min(0)] private int defaultDurationRounds;
+        [Tooltip("Count the activation round for effects whose duration explicitly includes it.")]
+        [SerializeField] private bool countApplicationRound;
         [SerializeField] private StatusStackPolicy stackPolicy = StatusStackPolicy.RefreshAndKeepStrongest;
         [SerializeField] private StatusDispelGroup dispelGroup;
         [SerializeField] private StatusPersistence persistence;
@@ -25,6 +27,7 @@ namespace DiviniumShardana.Combat
         public LocalizedGameText Description => description;
         public StatusCategory Category => category;
         public int DefaultDurationRounds => defaultDurationRounds;
+        public bool CountApplicationRound => countApplicationRound;
         public StatusStackPolicy StackPolicy => stackPolicy;
         public StatusDispelGroup DispelGroup => dispelGroup;
         public StatusPersistence Persistence => persistence;
@@ -46,13 +49,15 @@ namespace DiviniumShardana.Combat
             StatusStackPolicy configuredStackPolicy =
                 StatusStackPolicy.RefreshAndKeepStrongest,
             StatusPersistence configuredPersistence =
-                StatusPersistence.CombatOnly)
+                StatusPersistence.CombatOnly,
+            bool configuredCountApplicationRound = false)
         {
             statusId = configuredId;
             displayName.Configure("status." + configuredId + ".name", englishName, italianName);
             description.Configure("status." + configuredId + ".description", englishDescription, italianDescription);
             category = configuredCategory;
             defaultDurationRounds = Mathf.Max(0, configuredDuration);
+            countApplicationRound = configuredCountApplicationRound;
             stackPolicy = configuredStackPolicy;
             dispelGroup = configuredDispelGroup;
             persistence = configuredPersistence;

@@ -194,7 +194,8 @@ namespace DiviniumShardana.Editor.Tests
             var after = new GameSaveData();
             inventory.CaptureSave(after);
             Assert.That(JsonUtility.ToJson(after), Is.EqualTo(JsonUtility.ToJson(before)));
-            Assert.That(inventory.FindDefinition(ChapterOneOpeningContentBuilder.WeightId), Is.Null);
+            Assert.That(inventory.FindDefinition(ChapterOneOpeningContentBuilder.WeightId), Is.TypeOf<KeyItemDefinition>());
+            Assert.That(((KeyItemDefinition)inventory.FindDefinition(ChapterOneOpeningContentBuilder.WeightId)).IsProtectedStoryObject, Is.True);
             Assert.That(notifications, Is.EqualTo(1));
             Assert.That(world.CollectedPickupIds.Count, Is.EqualTo(1));
         }
@@ -326,7 +327,7 @@ namespace DiviniumShardana.Editor.Tests
             if (executed)
             {
                 Assert.That(actor.Energy, Is.EqualTo(5));
-                Assert.That(enemy.HasStatus("abyssal_mark") && enemy.IntentRevealed, Is.True);
+                Assert.That(enemy.HasStatus("abyssal_mark") && enemy.IsAnalyzed, Is.True);
             }
             if (silence) Assert.That(actor.Energy, Is.EqualTo(30), "A blocked technique spent Energy.");
             var attack = new CombatActionSelection(enemy.RuntimeId, CombatCommandType.Attack, new[] { actor.RuntimeId });

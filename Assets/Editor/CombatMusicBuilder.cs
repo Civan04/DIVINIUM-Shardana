@@ -1,6 +1,10 @@
 using System;
+using System.Linq;
+using DiviniumShardana.Audio;
 using DiviniumShardana.Combat;
+using DiviniumShardana.Story;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Audio;
 
@@ -10,15 +14,19 @@ namespace DiviniumShardana.Editor
     {
         private const string CombatPrefabPath =
             "Assets/Prefabs/UI/CombatView.prefab";
-        private const string BattleTrackPath =
-            "Assets/Audio/Music/Bronze and Dust - Generic Battle Theme.mp3";
+        public const string BattleTrackPath = "Assets/Audio/Music/Battle/Battle_Loop.wav";
+        public const string BattleIntroPath = "Assets/Audio/Music/Battle/Battle_Intro.wav";
+        public const string OrdealTrackPath = "Assets/Audio/Music/Ordeal/Ordeal_Loop.wav";
+        public const string OrdealIntroPath = "Assets/Audio/Music/Ordeal/Ordeal_Intro.wav";
+        public const string ArenaTrackPath = "Assets/Audio/Music/Arena/Arena_Loop.wav";
+        public const string ArenaIntroPath = "Assets/Audio/Music/Arena/Arena_Intro.wav";
         private const string MixerPath = "Assets/Audio/MainAudioMixer.mixer";
 
         [MenuItem("DIVINIUM/Combat/Configure Generic Battle Music")]
         public static void Build()
         {
-            AudioClip battleTrack = AssetDatabase.LoadAssetAtPath<AudioClip>(
-                BattleTrackPath);
+            AudioClip battleTrack = PrologueMusicBuilder.Import(BattleTrackPath);
+            AudioClip battleIntro = PrologueMusicBuilder.Import(BattleIntroPath);
             AudioMixer mixer = AssetDatabase.LoadAssetAtPath<AudioMixer>(
                 MixerPath);
             if (battleTrack == null || mixer == null)
@@ -64,9 +72,10 @@ namespace DiviniumShardana.Editor
                     source,
                     battleTrack,
                     groups[0],
-                    1f,
-                    0.75f,
-                    0.45f);
+                    player.TargetVolume,
+                    player.FadeInDuration,
+                    player.FadeOutDuration);
+                player.ConfigureIntro(player.IntroSource ?? root.AddComponent<AudioSource>(), battleIntro);
                 controller.ConfigureMusicPlayer(player);
                 EditorUtility.SetDirty(player);
                 EditorUtility.SetDirty(controller);
@@ -80,6 +89,43 @@ namespace DiviniumShardana.Editor
 
             AssetDatabase.SaveAssets();
             Debug.Log("Configured generic combat music on CombatView.prefab.");
+        }
+
+        [MenuItem("DIVINIUM/Story/Assign Approved Arena and Battle Music (preserve layout)")]
+        public static void BuildApprovedPackage()
+        {
+            Build();
+            var ordeal = AssetDatabase.LoadAssetAtPath<EncounterDefinition>("Assets/GameData/Combat/Encounters/gf01_ordeal.asset");
+            if (ordeal == null) throw new InvalidOperationException("Ordalia encounter is missing.");
+            ordeal.ConfigureMusic(EncounterMusicMode.Override,
+                PrologueMusicBuilder.Import(OrdealIntroPath), PrologueMusicBuilder.Import(OrdealTrackPath));
+            EditorUtility.SetDirty(ordeal);
+            var opening = PrologueMusicBuilder.Import(ArenaIntroPath);
+            var loop = PrologueMusicBuilder.Import(ArenaTrackPath);
+            var scene = EditorSceneManager.OpenScene("Assets/Scenes/Story/Chapter01/Chapter01_Arena.unity");
+            var root = scene.GetRootGameObjects().FirstOrDefault(value => value.name == "Arena Music");
+            if (root == null) root = new GameObject("Arena Music");
+            var player = root.GetComponent<NarrativeMusicPlayer>() ?? root.AddComponent<NarrativeMusicPlayer>();
+            var mixer = AssetDatabase.LoadAssetAtPath<AudioMixer>(MixerPath);
+            player.Configure(player.IntroSource ?? root.AddComponent<AudioSource>(),
+                player.LoopSource ?? root.AddComponent<AudioSource>(), mixer.FindMatchingGroups("Music")[0]);
+            var controller = root.GetComponent<SceneMusicController>() ?? root.AddComponent<SceneMusicController>();
+            controller.Configure(player, loop);
+            controller.ConfigureIntro(opening, true);
+            EditorSceneManager.MarkSceneDirty(scene);
+            if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("Could not save Arena music.");
+            AssetDatabase.SaveAssets();
+        }
+
+        public static void RunApprovedPackageFromCommandLine()
+        {
+            try
+            {
+                if (Application.companyName != "Divinium Save Verification")
+                    throw new InvalidOperationException("Use the isolated verification project.");
+                BuildApprovedPackage(); EditorApplication.Exit(0);
+            }
+            catch (Exception exception) { Debug.LogException(exception); EditorApplication.Exit(1); }
         }
 
         public static void RunFromCommandLine()

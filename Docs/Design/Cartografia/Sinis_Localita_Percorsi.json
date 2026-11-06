@@ -1,0 +1,679 @@
+{
+  "canvas": [
+    3200,
+    1800
+  ],
+  "bounds": [
+    8.25,
+    39.85,
+    8.876,
+    40.12
+  ],
+  "projection": "Equirectangular local study near 40 N; illustrative, not navigation cartography",
+  "locations": [
+    {
+      "id": "salinas",
+      "name": "Salinas de Putzu Idu",
+      "lon": 8.4098033,
+      "lat": 40.0240303,
+      "kind": "inn",
+      "status": "originale",
+      "label": [
+        560,
+        400
+      ],
+      "align": "ra",
+      "chapter_content_added_by_cartography": false,
+      "review_marker_visible": true,
+      "game_marker_policy": "after_discovery",
+      "icon_color": "#d9b66f"
+    },
+    {
+      "id": "ft_sa_domu",
+      "name": "Sa domu de Mari Ermi",
+      "lon": 8.4023,
+      "lat": 39.9678,
+      "kind": "home",
+      "status": "originale",
+      "label": [
+        670,
+        1073
+      ],
+      "align": "ra",
+      "chapter_content_added_by_cartography": false,
+      "review_marker_visible": true,
+      "game_marker_policy": "after_discovery",
+      "icon_color": "#d9b66f"
+    },
+    {
+      "id": "maimoni",
+      "name": "Memòria de Maimoni",
+      "lon": 8.4013907,
+      "lat": 39.9140834,
+      "kind": "inn",
+      "status": "originale",
+      "label": [
+        650,
+        1460
+      ],
+      "align": "ra",
+      "chapter_content_added_by_cartography": false,
+      "review_marker_visible": true,
+      "game_marker_policy": "after_discovery",
+      "icon_color": "#d9b66f"
+    },
+    {
+      "id": "donigala",
+      "name": "Cisternas de Donigàla",
+      "lon": 8.5732444,
+      "lat": 39.9356611,
+      "kind": "inn",
+      "status": "originale",
+      "label": [
+        1830,
+        1280
+      ],
+      "align": "la",
+      "chapter_content_added_by_cartography": false,
+      "review_marker_visible": true,
+      "game_marker_policy": "after_discovery",
+      "icon_color": "#d9b66f"
+    },
+    {
+      "id": "sarchittu",
+      "name": "Piscadoris de S’Archittu",
+      "lon": 8.4921135,
+      "lat": 40.0898857,
+      "kind": "inn",
+      "status": "approvata",
+      "label": [
+        1095,
+        186
+      ],
+      "align": "ra",
+      "chapter_content_added_by_cartography": false,
+      "review_marker_visible": true,
+      "game_marker_policy": "after_discovery",
+      "icon_color": "#d9b66f"
+    },
+    {
+      "id": "malu_entu",
+      "name": "S’Abissu de Malu Entu",
+      "lon": 8.309,
+      "lat": 39.993,
+      "kind": "demonic_city",
+      "status": "approvata",
+      "label": [
+        200,
+        990
+      ],
+      "align": "la",
+      "chapter_content_added_by_cartography": false,
+      "review_marker_visible": true,
+      "game_marker_policy": "after_discovery_and_identity_reveal",
+      "icon_color": "#d9b66f",
+      "marker_file": "Sinis_Demoniaco_Marker.png"
+    },
+    {
+      "id": "agartha",
+      "name": "Sa Cità de is Corrus",
+      "lon": 8.73359,
+      "lat": 40.062078,
+      "kind": "demonic_city",
+      "status": "approvata",
+      "label": [
+        2585,
+        440
+      ],
+      "align": "la",
+      "chapter_content_added_by_cartography": false,
+      "review_marker_visible": true,
+      "game_marker_policy": "after_discovery_and_identity_reveal",
+      "icon_color": "#d9b66f",
+      "marker_file": "Sinis_Demoniaco_Marker.png"
+    },
+    {
+      "id": "campo_entroterra",
+      "name": "Sa domu de Milis",
+      "lon": 8.605,
+      "lat": 40.061,
+      "kind": "home",
+      "status": "approvata",
+      "label": [
+        1815,
+        260
+      ],
+      "align": "ma",
+      "chapter_content_added_by_cartography": false,
+      "review_marker_visible": true,
+      "game_marker_policy": "after_discovery",
+      "icon_color": "#d9b66f"
+    },
+    {
+      "id": "atlantide",
+      "name": "Atlantide",
+      "lon": 8.501,
+      "lat": 39.967,
+      "kind": "capital",
+      "status": "originale",
+      "label": [
+        1440,
+        970
+      ],
+      "align": "la",
+      "chapter_content_added_by_cartography": false,
+      "review_marker_visible": true,
+      "game_marker_policy": "after_discovery",
+      "icon_color": "#d9b66f",
+      "marker_file": "Sinis_Atlantide_Marker.png"
+    }
+  ],
+  "routes": [
+    {
+      "id": "sa_domu_salinas",
+      "category": "base",
+      "coordinates": [
+        [
+          8.4023,
+          39.9678
+        ],
+        [
+          8.416,
+          39.978
+        ],
+        [
+          8.422,
+          39.996
+        ],
+        [
+          8.415,
+          40.012
+        ],
+        [
+          8.4098033,
+          40.0240303
+        ]
+      ],
+      "style": "solid",
+      "approval": "author_approved_cartographic_connection",
+      "traversal_added_by_cartography": false
+    },
+    {
+      "id": "donigala_maimoni",
+      "category": "base",
+      "coordinates": [
+        [
+          8.5732444,
+          39.9356611
+        ],
+        [
+          8.575,
+          39.923
+        ],
+        [
+          8.55,
+          39.92
+        ],
+        [
+          8.522,
+          39.916
+        ],
+        [
+          8.476,
+          39.916
+        ],
+        [
+          8.432,
+          39.915
+        ],
+        [
+          8.4013907,
+          39.9140834
+        ]
+      ],
+      "style": "solid",
+      "approval": "author_approved_cartographic_connection",
+      "traversal_added_by_cartography": false
+    },
+    {
+      "id": "sa_domu_maimoni",
+      "category": "base",
+      "coordinates": [
+        [
+          8.4023,
+          39.9678
+        ],
+        [
+          8.41,
+          39.943
+        ],
+        [
+          8.4013907,
+          39.9140834
+        ]
+      ],
+      "style": "solid",
+      "approval": "author_approved_cartographic_connection",
+      "traversal_added_by_cartography": false
+    },
+    {
+      "id": "maimoni_atlantide",
+      "category": "base",
+      "coordinates": [
+        [
+          8.4013907,
+          39.9140834
+        ],
+        [
+          8.419,
+          39.922
+        ],
+        [
+          8.436,
+          39.933
+        ],
+        [
+          8.448,
+          39.944
+        ],
+        [
+          8.457,
+          39.954
+        ],
+        [
+          8.463,
+          39.964
+        ],
+        [
+          8.478,
+          39.968
+        ],
+        [
+          8.49,
+          39.968
+        ],
+        [
+          8.501,
+          39.967
+        ]
+      ],
+      "style": "solid",
+      "approval": "author_approved_cartographic_connection",
+      "traversal_added_by_cartography": false
+    },
+    {
+      "id": "salinas_sarchittu",
+      "category": "ampliamento_approvato",
+      "coordinates": [
+        [
+          8.4098033,
+          40.0240303
+        ],
+        [
+          8.438,
+          40.044
+        ],
+        [
+          8.467,
+          40.061
+        ],
+        [
+          8.479,
+          40.077
+        ],
+        [
+          8.4921135,
+          40.0898857
+        ]
+      ],
+      "style": "solid",
+      "approval": "author_approved_cartographic_connection",
+      "traversal_added_by_cartography": false
+    },
+    {
+      "id": "sarchittu_campo",
+      "category": "ampliamento_approvato",
+      "coordinates": [
+        [
+          8.4921135,
+          40.0898857
+        ],
+        [
+          8.521,
+          40.079
+        ],
+        [
+          8.56,
+          40.071
+        ],
+        [
+          8.605,
+          40.061
+        ]
+      ],
+      "style": "solid",
+      "approval": "author_approved_cartographic_connection",
+      "traversal_added_by_cartography": false
+    },
+    {
+      "id": "campo_agartha",
+      "category": "ampliamento_approvato",
+      "coordinates": [
+        [
+          8.605,
+          40.061
+        ],
+        [
+          8.648,
+          40.069
+        ],
+        [
+          8.689,
+          40.067
+        ],
+        [
+          8.73359,
+          40.062078
+        ]
+      ],
+      "style": "solid",
+      "approval": "author_approved_cartographic_connection",
+      "traversal_added_by_cartography": false
+    },
+    {
+      "id": "campo_donigala",
+      "category": "ampliamento_approvato",
+      "coordinates": [
+        [
+          8.605,
+          40.061
+        ],
+        [
+          8.614,
+          40.031
+        ],
+        [
+          8.613,
+          39.998
+        ],
+        [
+          8.601,
+          39.966
+        ],
+        [
+          8.5732444,
+          39.9356611
+        ]
+      ],
+      "style": "solid",
+      "approval": "author_approved_cartographic_connection",
+      "traversal_added_by_cartography": false
+    },
+    {
+      "id": "sa_domu_malu_entu",
+      "category": "marittima_approvata",
+      "coordinates": [
+        [
+          8.4023,
+          39.9678
+        ],
+        [
+          8.389,
+          39.9695
+        ],
+        [
+          8.362,
+          39.9745
+        ],
+        [
+          8.332,
+          39.9805
+        ],
+        [
+          8.309,
+          39.993
+        ]
+      ],
+      "style": "solid",
+      "approval": "author_approved_cartographic_connection",
+      "traversal_added_by_cartography": false
+    }
+  ],
+  "labels": [
+    {
+      "id": "salinas",
+      "bbox": [
+        229,
+        404,
+        563,
+        434
+      ],
+      "subtitle": "Comunità del sale",
+      "subtitle_bbox": [
+        394,
+        451,
+        563,
+        477
+      ],
+      "marker_bounds": [
+        786.8858785942505,
+        609.7979999999942,
+        846.8858785942505,
+        669.7979999999942
+      ]
+    },
+    {
+      "id": "ft_sa_domu",
+      "bbox": [
+        323,
+        1077,
+        673,
+        1108
+      ],
+      "subtitle": "Casa sullo stagno",
+      "subtitle_bbox": [
+        509,
+        1124,
+        673,
+        1155
+      ],
+      "marker_bounds": [
+        748.5303514377019,
+        984.6666666666853,
+        808.5303514377019,
+        1044.6666666666852
+      ]
+    },
+    {
+      "id": "maimoni",
+      "bbox": [
+        313,
+        1460,
+        653,
+        1495
+      ],
+      "subtitle": "Comunità della memoria",
+      "subtitle_bbox": [
+        419,
+        1511,
+        653,
+        1537
+      ],
+      "marker_bounds": [
+        743.882172523964,
+        1342.777333333319,
+        803.882172523964,
+        1402.777333333319
+      ]
+    },
+    {
+      "id": "donigala",
+      "bbox": [
+        1827,
+        1279,
+        2193,
+        1315
+      ],
+      "subtitle": "Comunità delle cisterne",
+      "subtitle_bbox": [
+        1827,
+        1331,
+        2046,
+        1357
+      ],
+      "marker_bounds": [
+        1622.3675399361043,
+        1198.9260000000193,
+        1682.3675399361043,
+        1258.9260000000193
+      ]
+    },
+    {
+      "id": "atlantide",
+      "bbox": [
+        1437,
+        976,
+        1644,
+        1012
+      ],
+      "subtitle": "",
+      "subtitle_bbox": null,
+      "marker_bounds": [
+        1229.0670926517555,
+        966.0000000000064,
+        1337.0670926517555,
+        1074.0000000000064
+      ]
+    },
+    {
+      "id": "sarchittu",
+      "bbox": [
+        698,
+        190,
+        1098,
+        221
+      ],
+      "subtitle": "Comunità costiera",
+      "subtitle_bbox": [
+        926,
+        237,
+        1098,
+        263
+      ],
+      "marker_bounds": [
+        1207.6408945686928,
+        170.7619999999625,
+        1267.6408945686928,
+        230.7619999999625
+      ]
+    },
+    {
+      "id": "malu_entu",
+      "bbox": [
+        197,
+        994,
+        554,
+        1024
+      ],
+      "subtitle": "Isola di Mal di Ventre",
+      "subtitle_bbox": [
+        197,
+        1041,
+        397,
+        1067
+      ],
+      "marker_bounds": [
+        247.5974440894534,
+        792.6666666666481,
+        355.5974440894534,
+        900.6666666666481
+      ]
+    },
+    {
+      "id": "agartha",
+      "bbox": [
+        2582,
+        439,
+        2895,
+        475
+      ],
+      "subtitle": "Agartha / accesso di Santa Cristina",
+      "subtitle_bbox": [
+        2580,
+        491,
+        2906,
+        522
+      ],
+      "marker_bounds": [
+        2418.025559105431,
+        332.1466666666577,
+        2526.025559105431,
+        440.1466666666577
+      ]
+    },
+    {
+      "id": "campo_entroterra",
+      "bbox": [
+        1679,
+        264,
+        1951,
+        294
+      ],
+      "subtitle": "Rifugio dell’entroterra",
+      "subtitle_bbox": [
+        1712,
+        310,
+        1918,
+        342
+      ],
+      "marker_bounds": [
+        1784.696485623007,
+        363.33333333332246,
+        1844.696485623007,
+        423.33333333332246
+      ]
+    }
+  ],
+  "geography_sources": [
+    "https://www.openstreetmap.org/copyright",
+    "https://www.naturalearthdata.com/about/terms-of-use/"
+  ],
+  "village_positions": "Geographic anchors for a fictional settlement, not exact real building entrances",
+  "new_content_status": "Author accepted Sarchittu, Sa domu de Milis, Agartha and Malu Entu; scene content remains chapter-specific, runtime integration status is in Nota_Operativa",
+  "removed_connections": [
+    "salinas_donigala",
+    "atlantide_sa_domu"
+  ],
+  "chapter_one_escape_is_not_an_overworld_route": true,
+  "replaced_connections": [
+    {
+      "previous": "rotta_malu_entu",
+      "current": "sa_domu_malu_entu",
+      "departure": "ft_sa_domu",
+      "arrival": "malu_entu"
+    }
+  ],
+  "atlantis_marker": {
+    "radius": 54,
+    "standard_radius": 30,
+    "icon": "Sinis_Atlantide_Marker.png",
+    "emblem": "simplified_wings_and_halo"
+  },
+  "demonic_marker": {
+    "radius": 54,
+    "icon": "Sinis_Demoniaco_Marker.png",
+    "emblem": "membranous_wings_and_horns",
+    "locations": [
+      "agartha",
+      "malu_entu"
+    ],
+    "reveal": "discovery_and_identity_reveal"
+  },
+  "unity_export": {
+    "file": "Sinis_Mappa_Unity.png",
+    "labels_baked": false,
+    "markers_baked": false,
+    "routes": "solid",
+    "runtime_asset": "Assets/Art/UI/WorldMap/DiviniumShardanaWorld.png"
+  }
+}

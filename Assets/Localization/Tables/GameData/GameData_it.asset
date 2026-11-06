@@ -23,8 +23,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 684167168
-    m_Localized: Rivela tipo, resistenze e intenzione, poi applica Marchio Abissale
-      per tre round. Il prossimo attacco di Kaelo non manca.
+    m_Localized: Analizza affinita e resistenze della formazione nemica presente.
+      Marchia un nemico per tre round. Il prossimo attacco di Kaelo contro quel nemico
+      non manca.
     m_Metadata:
       m_Items: []
   - m_Id: 684167169
@@ -32,8 +33,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 684167170
-    m_Localized: Infligge 2,20 ATK Fisico. Su un bersaglio Marchiato consuma il Marchio,
-      ignora il 35% DEF e applica Frattura.
+    m_Localized: Infligge 2,20 ATK non elementale. Su un bersaglio Marchiato consuma
+      il Marchio, ignora il 35% DEF e applica Frattura.
     m_Metadata:
       m_Items: []
   - m_Id: 688361472
@@ -41,7 +42,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 688361473
-    m_Localized: "Colpisce una volta con danno Fisico e una con danno Demoniaco.
+    m_Localized: "Colpisce una volta con danno non elementale e una con danno Neikos.
       I Marchiati subiscono il 15% di danni in pi\xF9 e conservano il Marchio."
     m_Metadata:
       m_Items: []
@@ -68,7 +69,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 688361479
-    m_Localized: Infligge 1,00 TEC Demoniaco a tutti i nemici, riduce ATK e VEL e
+    m_Localized: Infligge 1,00 TEC da Acqua a tutti i nemici, riduce ATK e VEL e
       ritarda le azioni caricate.
     m_Metadata:
       m_Items: []
@@ -86,7 +87,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 688361483
-    m_Localized: Infligge danno Demoniaco a tutti i nemici, rimuove un buff da ciascuno
+    m_Localized: Infligge danno da Acqua a tutti i nemici, rimuove un buff da ciascuno
       e potenzia il party.
     m_Metadata:
       m_Items: []
@@ -95,8 +96,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 688361485
-    m_Localized: Infligge 0,70 ATK Fisico a tutti i nemici, li Provoca e riduce ATK
-      per un round.
+    m_Localized: Infligge 0,70 ATK da Terra a tutti i nemici, li Provoca e riduce
+      ATK per un round. Provocato influenza le successive scelte compatibili, non
+      le azioni gia scelte.
     m_Metadata:
       m_Items: []
   - m_Id: 688361486
@@ -166,8 +168,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 688361501
-    m_Localized: Rimuove un controllo, anticipa un alleato nella timeline e gli concede
-      Schiva.
+    m_Localized: Rimuove un controllo, anticipa di 25 Iniziativa l'azione ancora
+      pendente di un alleato e gli concede 15 Schivata fino alla prossima azione.
     m_Metadata:
       m_Items: []
   - m_Id: 688361502
@@ -175,8 +177,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 688361503
-    m_Localized: Infligge 1,10 ATK Fisico e applica Legato per due round, in forma
-      ridotta sui boss.
+    m_Localized: Infligge 1,10 ATK non elementale e applica Legato per due round,
+      in forma ridotta sui boss.
     m_Metadata:
       m_Items: []
   - m_Id: 688361504
@@ -193,8 +195,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 688361507
-    m_Localized: Rimuove tutti i controlli e riordina le azioni alleate rimanenti
-      senza concedere turni extra.
+    m_Localized: Rimuove i controlli e fa agire subito dopo Tiria gli alleati ancora
+      in attesa. Chi ha gia agito riceve 20 Energia. Non concede turni extra.
     m_Metadata:
       m_Items: []
   - m_Id: 688361508
@@ -271,15 +273,21 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 688361524
-    m_Localized: Ripristina il 25% degli HP massimi di un membro.
+    m_Localized: 'Una fascia di lino a trama fitta.
+
+      Ripristina il 25% degli
+      HP massimi di un alleato cosciente, in battaglia e durante l''esplorazione.'
     m_Metadata:
       m_Items: []
   - m_Id: 688361525
-    m_Localized: Impacco medicinale
+    m_Localized: Impacco d'elicriso
     m_Metadata:
       m_Items: []
   - m_Id: 688361526
-    m_Localized: Ripristina il 50% degli HP massimi di un membro.
+    m_Localized: 'Un impacco di erbe profumate avvolto nel lino.
+
+      Ripristina
+      il 50% degli HP massimi di un alleato cosciente, in battaglia e durante l''esplorazione.'
     m_Metadata:
       m_Items: []
   - m_Id: 688361527
@@ -287,23 +295,34 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 688361528
-    m_Localized: Ripristina completamente gli HP di un membro.
+    m_Localized: 'Un preparato conservato con cura.
+
+      Ripristina tutti gli HP
+      di un alleato cosciente, in battaglia e durante l''esplorazione. Non rianima.'
     m_Metadata:
       m_Items: []
   - m_Id: 688361529
-    m_Localized: Infuso Chiaro
+    m_Localized: Infuso di mirto
     m_Metadata:
       m_Items: []
   - m_Id: 688361530
-    m_Localized: Rimuove uno status comune.
+    m_Localized: 'Una piccola ampolla d''infuso di mirto.
+
+      Rimuove un malus
+      comune, in battaglia e durante l''esplorazione. Non rimuove controlli o effetti
+      unici.'
     m_Metadata:
       m_Items: []
   - m_Id: 688361531
-    m_Localized: Sale Purificato
+    m_Localized: Sale delle saline
     m_Metadata:
       m_Items: []
   - m_Id: 688361532
-    m_Localized: Rimuove tutti gli status comuni.
+    m_Localized: 'Grani chiari raccolti nelle saline.
+
+      Rimuove tutti i malus
+      comuni, in battaglia e durante l''esplorazione. Non rimuove controlli o effetti
+      unici.'
     m_Metadata:
       m_Items: []
   - m_Id: 688361533
@@ -311,7 +330,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 688361534
-    m_Localized: Rianima un membro KO al 25% HP.
+    m_Localized: 'Sali dall''odore pungente, chiusi in un piccolo recipiente.
+
+      In
+      battaglia, rianimano un alleato KO con il 25% degli HP massimi.'
     m_Metadata:
       m_Items: []
   - m_Id: 688361535
@@ -319,7 +341,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 688361536
-    m_Localized: Rianima un membro KO al 50% HP.
+    m_Localized: 'Un respiro custodito in un recipiente sigillato.
+
+      In battaglia,
+      rianima un alleato KO con il 50% degli HP massimi.'
     m_Metadata:
       m_Items: []
   - m_Id: 688361537
@@ -327,7 +352,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 688361538
-    m_Localized: Ripristina 30 Energia.
+    m_Localized: 'Un frammento che vibra appena al tocco.
+
+      In battaglia, ripristina
+      30 Energia a un alleato cosciente, entro il suo massimo.'
     m_Metadata:
       m_Items: []
   - m_Id: 688361539
@@ -335,7 +363,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 688361540
-    m_Localized: Ripristina 60 Energia.
+    m_Localized: 'Un nucleo denso recuperato nelle Vene.
+
+      In battaglia, ripristina
+      60 Energia a un alleato cosciente, entro il suo massimo.'
     m_Metadata:
       m_Items: []
   - m_Id: 688361541
@@ -343,31 +374,41 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 688361542
-    m_Localized: Applica Vigore per tre round.
+    m_Localized: 'Polvere fine di bronzo raccolta in un sacchetto.
+
+      In battaglia,
+      conferisce Vigore: Attacco +20% per tre round.'
     m_Metadata:
       m_Items: []
   - m_Id: 688361543
-    m_Localized: Acqua ferma
+    m_Localized: Acqua di fonte
     m_Metadata:
       m_Items: []
   - m_Id: 688361544
-    m_Localized: Aumenta la DEF del 20% per tre round.
+    m_Localized: 'Acqua limpida di fonte conservata in una fiasca chiusa.
+
+      In
+      battaglia, aumenta la Difesa del 20% per tre round.'
     m_Metadata:
       m_Items: []
   - m_Id: 688361545
-    m_Localized: Sorso Dorato
+    m_Localized: Sorso di corbezzolo
     m_Metadata:
       m_Items: []
   - m_Id: 688361546
-    m_Localized: Applica Concentrazione per tre round.
+    m_Localized: 'Un preparato ambrato al corbezzolo custodito in un''ampolla.
+
+      In
+      battaglia, conferisce Concentrazione: Tecnica +20% per tre round.'
     m_Metadata:
       m_Items: []
   - m_Id: 688361547
-    m_Localized: Corda tesa
+    m_Localized: Corda d'asfodelo
     m_Metadata:
       m_Items: []
   - m_Id: 688361548
-    m_Localized: "Applica Celerit\xE0 per tre round."
+    m_Localized: "Una corda intrecciata con fibre secche d'asfodelo.\nIn battaglia,
+      conferisce Rapidit\xE0: Velocit\xE0 +20% per tre round."
     m_Metadata:
       m_Items: []
   - m_Id: 688361549
@@ -375,7 +416,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 688361550
-    m_Localized: Aumenta di un livello un membro idoneo fuori dalla battaglia.
+    m_Localized: 'Un frammento che custodisce l''eco di un ricordo.
+
+      Fuori
+      dalla battaglia, concede un livello entro il limite attuale, conservando l''EXP
+      residua. Non utilizzabile su Jonah; non cura e non rianima.'
     m_Metadata:
       m_Items: []
   - m_Id: 688361551
@@ -391,7 +436,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 688361554
-    m_Localized: DEF +10%.
+    m_Localized: "Difesa +10% mentre \xE8 equipaggiata."
     m_Metadata:
       m_Items: []
   - m_Id: 688361555
@@ -399,7 +444,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 688361556
-    m_Localized: ATK +10%.
+    m_Localized: "Attacco +10% mentre \xE8 equipaggiato."
     m_Metadata:
       m_Items: []
   - m_Id: 688361557
@@ -407,7 +452,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 688361558
-    m_Localized: TEC +10%.
+    m_Localized: "Tecnica +10% mentre \xE8 equipaggiato."
     m_Metadata:
       m_Items: []
   - m_Id: 688361559
@@ -415,7 +460,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 688361560
-    m_Localized: Schiva +8.
+    m_Localized: "Elusione +8 punti mentre \xE8 equipaggiato."
     m_Metadata:
       m_Items: []
   - m_Id: 688361561
@@ -423,7 +468,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 688361562
-    m_Localized: "Precisione +5 e probabilit\xE0 di critico +3%."
+    m_Localized: "Precisione +5 punti e probabilit\xE0 di critico +3 punti percentuali."
     m_Metadata:
       m_Items: []
   - m_Id: 688361563
@@ -451,7 +496,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 688361569
-    m_Localized: Coppa Comune
+    m_Localized: Coppa del ristoro
     m_Metadata:
       m_Items: []
   - m_Id: 688361570
@@ -475,11 +520,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 688361575
-    m_Localized: Frammento Bianco
+    m_Localized: Scheggia bianca
     m_Metadata:
       m_Items: []
   - m_Id: 688361576
-    m_Localized: Danni Angelici ricevuti -15%.
+    m_Localized: Danni da Fuoco e Aria ricevuti -15%.
     m_Metadata:
       m_Items: []
   - m_Id: 688361577
@@ -487,23 +532,23 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 688361578
-    m_Localized: Danni Demoniaci ricevuti -15%.
+    m_Localized: Danni da Acqua e Neikos ricevuti -15%.
     m_Metadata:
       m_Items: []
   - m_Id: 688361579
-    m_Localized: Pietra Nuda
+    m_Localized: Pietra di basalto
     m_Metadata:
       m_Items: []
   - m_Id: 688361580
-    m_Localized: Danni Fisici ricevuti -12%.
+    m_Localized: Danni non elementali ricevuti -12%.
     m_Metadata:
       m_Items: []
   - m_Id: 688361581
-    m_Localized: Corda del Guidatore
+    m_Localized: Corda del nocchiero
     m_Metadata:
       m_Items: []
   - m_Id: 688361582
-    m_Localized: Annulla il primo controllo di ogni battaglia.
+    m_Localized: Annulla il primo controllo compatibile di ogni battaglia.
     m_Metadata:
       m_Items: []
   - m_Id: 688361583
@@ -656,7 +701,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 731527760023570
-    m_Localized: Velocita +20%, Schiva +10 e annulla il prossimo controllo.
+    m_Localized: Velocita +20% e Schiva +10 per due round. Previene il primo rallentamento,
+      immobilita o ritardo senza rimuovere i bonus.
     m_Metadata:
       m_Items: []
   - m_Id: 731527760023571
@@ -801,7 +847,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 731527764217879
-    m_Localized: Attacco e Velocita -15%; le Tecniche in attesa perdono 20 Iniziativa.
+    m_Localized: Attacco e Velocita -15%; le tecniche caricate ancora in attesa perdono
+      20 Iniziativa.
     m_Metadata:
       m_Items: []
   - m_Id: 731527764217880
@@ -825,7 +872,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 731527764217885
-    m_Localized: Un colpo fisico che causa Sanguinamento.
+    m_Localized: Un colpo non elementale che causa Sanguinamento.
     m_Metadata:
       m_Items: []
   - m_Id: 731527764217886
@@ -857,7 +904,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 731527768412163
-    m_Localized: Danno Angelico al party che applica Rallentato.
+    m_Localized: Danno da Aria al party che applica Rallentato.
     m_Metadata:
       m_Items: []
   - m_Id: 731527768412164
@@ -881,7 +928,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 731527768412169
-    m_Localized: Un pesante colpo Angelico che causa Frattura.
+    m_Localized: Un pesante colpo da Acqua che causa Frattura.
     m_Metadata:
       m_Items: []
   - m_Id: 731527768412170
@@ -999,15 +1046,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1347314329817088
-    m_Localized: Salinas
+    m_Localized: Salinas de Putzu Idu
     m_Metadata:
       m_Items: []
   - m_Id: 1347314334011392
-    m_Localized: "Donig\xE0la"
+    m_Localized: "Cisternas de Donig\xE0la"
     m_Metadata:
       m_Items: []
   - m_Id: 1347314334011393
-    m_Localized: Maimoni
+    m_Localized: "Mem\xF2ria de Maimoni"
     m_Metadata:
       m_Items: []
   - m_Id: 1347314334011394
@@ -1325,6 +1372,118 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 32955779737161731
     m_Localized: Raggiungi la grata e interagisci.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34328723835031552
+    m_Localized: Non elementale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34328723868585984
+    m_Localized: Fuoco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34328723868585985
+    m_Localized: Acqua
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34328723868585986
+    m_Localized: Terra
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34328723868585987
+    m_Localized: Aria
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34328723868585988
+    m_Localized: Philotes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34328723868585989
+    m_Localized: Neikos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34328723868585990
+    m_Localized: Elemento non verificato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34328723868585991
+    m_Localized: Non verificata
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34328723868585992
+    m_Localized: Umano
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34328723868585993
+    m_Localized: Angelico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34328723868585994
+    m_Localized: Demoniaco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34328723868585995
+    m_Localized: Umano / Angelico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34328723868585996
+    m_Localized: Umano / Demoniaco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34328723868585997
+    m_Localized: Angelico / Demoniaco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34328723868585998
+    m_Localized: Costrutto artificiale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37308818216423424
+    m_Localized: Piscadoris de S'Archittu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37308818245783552
+    m_Localized: Piscadoris de S'Archittu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37308818245783553
+    m_Localized: Scorte di prova. Disponibilita provvisoria, non bilanciamento definitivo
+      della campagna.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37308818556162048
+    m_Localized: "Sa Cit\xE0 de is Corrus"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37308818556162049
+    m_Localized: "Sa Cit\xE0 de is Corrus"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37308818556162050
+    m_Localized: Scorte di prova. Disponibilita provvisoria, non bilanciamento definitivo
+      della campagna.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37308818820403200
+    m_Localized: S'Abissu de Malu Entu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37308818820403201
+    m_Localized: S'Abissu de Malu Entu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37308818820403202
+    m_Localized: Scorte di prova. Disponibilita provvisoria, non bilanciamento definitivo
+      della campagna.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37585394837458944
+    m_Localized: Piccolo peso inciso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37585394862624768
+    m_Localized: Un piccolo peso recuperato dal deposito della cella. Le incisioni
+      si sentono sotto il pollice.
     m_Metadata:
       m_Items: []
   references:

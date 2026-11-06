@@ -21,13 +21,20 @@ MonoBehaviour:
   description:
     tableName: GameData
     entryKey: item.linen_bandage.description
-    englishFallback: Restores 25% of one party member's maximum HP.
-    italianFallback: Ripristina il 25% degli HP massimi di un membro.
+    englishFallback: 'A strip of tightly woven linen.
+
+      Restores 25% of a conscious
+      ally''s maximum HP, in or out of battle.'
+    italianFallback: 'Una fascia di lino a trama fitta.
+
+      Ripristina il 25%
+      degli HP massimi di un alleato cosciente, in battaglia e durante l''esplorazione.'
   category: 0
   rarity: 0
   maximumQuantity: 20
   purchasePrice: 40
-  icon: {fileID: 0}
+  salePrice: 20
+  icon: {fileID: 21300000, guid: c5ccd8952ee5914598acce3aeffc4512, type: 3}
   usageContext: 3
   target: 1
   effectKind: 0

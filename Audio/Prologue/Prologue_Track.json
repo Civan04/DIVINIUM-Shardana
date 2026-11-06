@@ -1,0 +1,29 @@
+{
+  "stem": "Prologue",
+  "title": "Memorie nella pietra - Prologo",
+  "speed": 12,
+  "pattern_rows": 48,
+  "quarter_rows": 4,
+  "bar_rows": 12,
+  "time_signature": "6/8",
+  "instrument_count": 4,
+  "sample_count": 6,
+  "module_sha256": "854f44c889b6a734f984ca791ac0faa56af057e23773e563c28910d4495d6946",
+  "sample_manifest": "Samples/Sources.json",
+  "sample_manifest_sha256": "b8176d32c855d13fff8b6f449ecd70b8962357446ffafc2d4a4b6cee6f8e2e0d",
+  "additional_sample_manifests": [
+    {
+      "path": "../Studies/Samples/Sources.json",
+      "sha256": "03aef53e4377d3d704624156638792d7f1a90592b566318ed8d8c425df5e6ebb"
+    }
+  ],
+  "sample_tuning_cents": {
+    "cello_d3.wav": -16,
+    "viola_c5.wav": 2,
+    "harp_c4.wav": 4
+  },
+  "concept_approval_date": "2026-11-06",
+  "presentation_policy": "One continuous cue for all twelve slides; no slide timestamps, forced reading tempo or per-slide restart.",
+  "audio_origin": "Original revised prologue arrangement; unchanged piano melody/events/PCM, shared CC0 VCSL/VSCO-2-CE harp and sparse strings. No vocals, organ, percussion, marimba or authenticated Sardinian recordings. Native Furnace YMZ280B.",
+  "status": "approved_full_track_integrated"
+}

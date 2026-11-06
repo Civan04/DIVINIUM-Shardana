@@ -35,3 +35,6 @@ MonoBehaviour:
   escapeChance: 0
   itemRewards: []
   deterministicSeed: 1101
+  musicMode: 2
+  battleMusicOverride: {fileID: 8300000, guid: 91f97943a6e4a9bad8bc846d90674db2, type: 3}
+  battleMusicIntroOverride: {fileID: 8300000, guid: c3cb0b0d4a56fb46ba7649edb4e93916, type: 3}

@@ -21,8 +21,8 @@ MonoBehaviour:
   description:
     tableName: GameData
     entryKey: status.concordant_steps.description
-    englishFallback: Speed +20%, Evasion +10 and cancels the next control.
-    italianFallback: Velocita +20%, Schiva +10 e annulla il prossimo controllo.
+    englishFallback: Speed +20% and Evasion +10 for two rounds. Prevents the first slow, immobilize or delay without removing the bonuses.
+    italianFallback: Velocita +20% e Schiva +10 per due round. Previene il primo rallentamento, immobilita o ritardo senza rimuovere i bonus.
   category: 0
   defaultDurationRounds: 2
   stackPolicy: 0
@@ -34,6 +34,6 @@ MonoBehaviour:
     value: 0.2
   - effectKind: 5
     value: 10
-  - effectKind: 15
+  - effectKind: 22
     value: 0
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 0999c0f3fc7d3588bb031cd6df9efb54, type: 3}

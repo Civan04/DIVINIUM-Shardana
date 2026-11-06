@@ -30,8 +30,8 @@ SOURCES = [
 ]
 
 
-def download(repo, path, cache):
-    commit, author = REPOSITORIES[repo]
+def download(repo, path, cache, repositories=REPOSITORIES):
+    commit, author = repositories[repo]
     url = f"https://raw.githubusercontent.com/sgossner/{repo}/{commit}/{quote(path)}"
     target = cache / repo / path
     target.parent.mkdir(parents=True, exist_ok=True)

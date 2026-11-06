@@ -186,7 +186,8 @@ namespace DiviniumShardana.Editor
             yield return Wait(() => !LoadingScreen.IsLoading && GameSaveSession.IsGameplayReady &&
                 Object.FindFirstObjectByType<GameSaveSession>() != previous, "Panorama restore timed out.", 25d);
         }
-        public static IEnumerator Capture(string filename, int width = 1280, int height = 720)
+        public static IEnumerator Capture(string filename, int width = 1280, int height = 720, Action beforeRead = null,
+            Action<Texture2D> afterRead = null)
         {
             var camera = Camera.main;
             var previousTarget = camera.targetTexture;
@@ -207,8 +208,10 @@ namespace DiviniumShardana.Editor
                     canvas.planeDistance = camera.nearClipPlane + 0.1f;
                 }
                 yield return Delay(0.35f);
+                beforeRead?.Invoke();
+                if (afterRead != null) yield return Delay(.05f);
                 foreach (var label in Object.FindObjectsByType<Text>(FindObjectsSortMode.None)
-                    .Where(value => value.isActiveAndEnabled && value.GetComponentInParent<Canvas>()?.worldCamera == camera))
+                    .Where(value => value.isActiveAndEnabled && !value.canvasRenderer.cull && value.GetComponentInParent<Canvas>()?.worldCamera == camera))
                     Require(label.cachedTextGenerator.characterCountVisible >= label.text.TrimEnd().Length,
                         "Presentation text clipped at " + width + "x" + height + ": " + label.name +
                         ", parent=" + label.transform.parent.name + ", font=" + label.fontSize +
@@ -218,6 +221,7 @@ namespace DiviniumShardana.Editor
                 Require(texture.GetPixels32().Select(value => ((int)value.r << 16) | ((int)value.g << 8) | value.b).Distinct().Take(40).Count() == 40,
                     "Panorama render is blank.");
                 File.WriteAllBytes(Path.GetFullPath(Path.Combine(Application.dataPath, "..", filename)), texture.EncodeToPNG());
+                afterRead?.Invoke(texture);
             }
             finally
             {

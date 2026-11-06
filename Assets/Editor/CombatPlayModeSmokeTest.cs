@@ -1,6 +1,8 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Reflection;
 using DiviniumShardana.Combat;
 using DiviniumShardana.Party;
@@ -54,9 +56,10 @@ namespace DiviniumShardana.Editor
         private static int originalAutoOpenLogPreference;
         private static string rememberedTargetTitle;
         private static int frame;
-        private static int attackRoundCount;
+        private static int lastTickFrame = -1;
         private static float transitionDeadline;
         private static TestPhase phase;
+        private static IEnumerator inputRoutine;
         private static readonly Dictionary<string, int>
             initialCombatantCardIds =
                 new Dictionary<string, int>(StringComparer.Ordinal);
@@ -214,8 +217,16 @@ namespace DiviniumShardana.Editor
                 return;
             }
 
+            if (lastTickFrame == Time.frameCount) return;
+            lastTickFrame = Time.frameCount;
             try
             {
+                if (view != null && view.panels.IsTransitioning) return;
+                if (inputRoutine != null)
+                {
+                    if (!inputRoutine.MoveNext()) inputRoutine = null;
+                    return;
+                }
                 switch (phase)
                 {
                     case TestPhase.SceneSettle:
@@ -318,8 +329,7 @@ namespace DiviniumShardana.Editor
                         if (++frame >= 5)
                         {
                             ValidateResponsiveLayout();
-                            ValidateBackInputIsConsumedOnce();
-                            PlanFirstRound();
+                            inputRoutine = PlanFirstRound();
                             frame = 0;
                             phase = TestPhase.CaptureActionFeedback;
                         }
@@ -360,18 +370,16 @@ namespace DiviniumShardana.Editor
                         break;
 
                     case TestPhase.WaitFirstRound:
-                        if (IsPreviewRound(2))
+                        if (IsPlanningRound(2))
                         {
                             Debug.Log("Combat smoke: first round resolved.");
                             ValidatePresentationAfterFirstRound();
                             ValidateRememberedRoundPlan();
-                            controller.UndoLastAction();
-                            controller.UndoLastAction();
                             Require(
                                 controller.Session.PlayerActions.Count == 0 &&
                                 controller.CurrentSelectionMode == "Commands",
                                 "Remembered commands could not be cleared for replanning.");
-                            PlanItemRound();
+                            inputRoutine = Flatten(PlanItemRound());
                             phase = TestPhase.WaitItemRound;
                         }
                         break;
@@ -381,14 +389,11 @@ namespace DiviniumShardana.Editor
                         {
                             Debug.Log("Combat smoke: Bag round resolved.");
                             Require(
-                                controller.Session.PlayerActions.Count == 1 &&
-                                controller.Session.PlayerActions[0].Command ==
-                                CombatCommandType.Attack,
-                                "Items should not be repeated with remembered combat commands.");
+                                controller.Session.PlayerActions.Count == 0,
+                                "Remembered combat commands must never queue actions.");
                             Require(
                                 inventory.GetQuantity("linen_bandage") == 2,
                                 "The combat Bag action did not consume one Linen Bandage.");
-                            attackRoundCount = 0;
                             phase = TestPhase.FinishBattle;
                         }
                         break;
@@ -415,7 +420,7 @@ namespace DiviniumShardana.Editor
                     case TestPhase.StartItalianCombat:
                         if (++frame >= 4)
                         {
-                            StartItalianEscape();
+                            inputRoutine = StartItalianEscape();
                             phase = TestPhase.WaitItalianEscape;
                         }
                         break;
@@ -533,47 +538,38 @@ namespace DiviniumShardana.Editor
             CaptureInitialCombatantCards();
         }
 
-        private static void PlanFirstRound()
+        private static IEnumerator PlanFirstRound()
         {
-            ClickOption("Attack");
+            ClickOption("Action"); yield return null;
+            ClickOption("Defend"); yield return null;
+            Require(controller.Session.PlayerActions.Count == 1, "Could not prepare Back test.");
+            CombatController.TryHandleBackInput(); CombatController.TryHandleBackInput();
+            Require(controller.Session.PlayerActions.Count == 0, "Back consumed twice or did not undo.");
+            yield return null;
+            ClickOption("Action"); yield return null;
+            ClickOption("Attack"); yield return null;
             CombatOptionButtonView[] targets = ActiveOptions();
             Require(
                 targets.Length == 2,
                 "The target-memory test requires two living enemies.");
             rememberedTargetTitle = targets[1].Title;
-            targets[1].Button.onClick.Invoke();
+            targets[1].Button.onClick.Invoke(); yield return null;
+            ClickOption("Action"); yield return null;
             ClickOption("Defend");
             Require(
-                controller.Session.Phase == CombatPhase.RoundPreview &&
+                controller.Session.Phase == CombatPhase.Resolving &&
                 controller.Session.Timeline.Count == 4,
-                "The first full-party plan did not create a four-action timeline.");
+                "The last choice did not start the four-action round.");
             Require(
                 controller.Session.Timeline[0].Command ==
                 CombatCommandType.Defend,
-                "Defend priority was not reflected in the projected timeline.");
+                "Defend priority was not retained in the internal action order.");
             Require(
-                view.confirmButton.interactable,
-                "The complete round plan did not enable confirmation.");
-            view.confirmButton.onClick.Invoke();
+                !view.confirmButton.gameObject.activeInHierarchy && !view.timelineRoot.activeInHierarchy,
+                "Removed confirmation/order preview is visible.");
             Require(
                 controller.Session.Phase == CombatPhase.Resolving,
-                "Round confirmation did not begin deterministic resolution.");
-        }
-
-        private static void ValidateBackInputIsConsumedOnce()
-        {
-            ClickOption("Defend");
-            Require(
-                controller.Session.PlayerActions.Count == 1,
-                "Could not prepare the combat Back input test.");
-            Require(
-                CombatController.TryHandleBackInput() &&
-                CombatController.TryHandleBackInput(),
-                "Combat did not consume Back input.");
-            Require(
-                controller.Session.PlayerActions.Count == 0 &&
-                controller.CurrentSelectionMode == "Commands",
-                "Back input was processed more than once in the same frame.");
+                "The last choice did not begin deterministic resolution.");
         }
 
         private static void CaptureInitialCombatantCards()
@@ -619,18 +615,20 @@ namespace DiviniumShardana.Editor
         private static void ValidateRememberedRoundPlan()
         {
             Require(
-                controller.Session.PlayerActions.Count == 2 &&
-                controller.Session.PlayerActions[0].Command ==
-                    CombatCommandType.Attack &&
-                controller.Session.PlayerActions[1].Command ==
-                    CombatCommandType.Defend &&
-                view.confirmButton.interactable,
-                "The previous valid combat plan was not restored for review.");
+                controller.Session.PlayerActions.Count == 0 &&
+                controller.CurrentSelectionMode == "Commands" &&
+                EventSystem.current.currentSelectedGameObject == FindOption("Action").Button.gameObject,
+                "Previous commands should only preselect options, not restore a plan.");
         }
 
-        private static void PlanItemRound()
+        private static IEnumerator PlanItemRound()
         {
-            ClickOption("Attack");
+            for (int i = 0; i < 6; i++) yield return null;
+            Require(controller.Session.PlayerActions.Count == 0, "Remembered actions auto-started the next turn.");
+            ClickOption("Action"); yield return null;
+            Require(EventSystem.current.currentSelectedGameObject == FindOption("Attack").Button.gameObject,
+                "Previous Attack was not preselected.");
+            ClickOption("Attack"); yield return null;
             CombatOptionButtonView rememberedTarget =
                 FindOption(rememberedTargetTitle);
             Require(
@@ -638,17 +636,38 @@ namespace DiviniumShardana.Editor
                 EventSystem.current.currentSelectedGameObject ==
                     rememberedTarget.Button.gameObject,
                 "The last valid target was not preselected.");
-            rememberedTarget.Button.onClick.Invoke();
-            ClickOption("Bag");
-            ClickOption("Linen Bandage");
+            rememberedTarget.Button.onClick.Invoke(); yield return null;
+            ClickOption("Bag"); yield return null;
+            Require(view.actorText.text == "Bag" && !view.instructionText.gameObject.activeSelf &&
+                view.root.GetComponentsInChildren<CombatOptionButtonView>().All(option => option.GetComponentsInChildren<Text>().Length == 1) &&
+                view.helpText.text.Contains("Quantity:"), "Bag quantity must appear only in the selected item's details.");
+            foreach (var size in new[] { new Vector2Int(640, 480), new Vector2Int(1920, 1080), new Vector2Int(2560, 1080) })
+                yield return ChapterOnePanoramaPlayModeChecks.Capture("CombatCompact_Bag_" + size.x + ".png", size.x, size.y,
+                    () => UiTextReadabilityAssertions.AssertVisibleTextFits(view.panels.information, "Bag list"));
+            ClickOption("Linen Bandage"); yield return null;
             ClickOption("Kaelo");
             Require(
-                controller.Session.Phase == CombatPhase.RoundPreview,
-                "The Bag round did not reach timeline preview.");
+                controller.Session.Phase == CombatPhase.Resolving,
+                "The Bag round did not start immediately.");
             Require(
                 controller.Session.BagCommittedThisRound,
                 "The once-per-round Bag commitment was not recorded.");
-            view.confirmButton.onClick.Invoke();
+        }
+
+        private static IEnumerator Flatten(IEnumerator routine)
+        {
+            var stack = new Stack<IEnumerator>(); stack.Push(routine);
+            try
+            {
+                while (stack.Count > 0)
+                {
+                    var current = stack.Peek();
+                    if (!current.MoveNext()) { (stack.Pop() as IDisposable)?.Dispose(); continue; }
+                    if (current.Current is IEnumerator child) stack.Push(child);
+                    else yield return current.Current;
+                }
+            }
+            finally { while (stack.Count > 0) (stack.Pop() as IDisposable)?.Dispose(); }
         }
 
         private static void TickAttackRounds()
@@ -664,9 +683,7 @@ namespace DiviniumShardana.Editor
             {
                 Debug.Log("Combat smoke: victory reached.");
                 ValidateVictory();
-                view.resultContinueButton.onClick.Invoke();
-                frame = 0;
-                transitionDeadline = Time.unscaledTime + 2f;
+                inputRoutine = Flatten(CaptureVictoryThenContinue());
                 phase = TestPhase.WaitVictoryClose;
                 return;
             }
@@ -676,38 +693,21 @@ namespace DiviniumShardana.Editor
                 return;
             }
 
-            if (controller.Session.Phase == CombatPhase.RoundPreview &&
-                controller.CurrentSelectionMode == "Preview")
-            {
-                Require(
-                    ++attackRoundCount <= 8,
-                    "The balanced prototype encounter did not finish within eight attack rounds.");
-                view.confirmButton.onClick.Invoke();
-                return;
-            }
-            if (controller.Session.Phase != CombatPhase.PlayerSelection ||
-                controller.CurrentSelectionMode != "Commands")
+            if (controller.Session.Phase != CombatPhase.PlayerSelection)
             {
                 return;
             }
             Require(
-                ++attackRoundCount <= 8,
-                "The balanced prototype encounter did not finish within eight attack rounds.");
-            while (controller.Session.Phase ==
-                CombatPhase.PlayerSelection)
-            {
-                ClickOption("Attack");
-                ClickFirstOption();
-            }
-            Require(
-                controller.Session.Phase == CombatPhase.RoundPreview,
-                "An all-Attack party plan did not reach preview.");
-            view.confirmButton.onClick.Invoke();
+                controller.Session.RoundNumber <= 12,
+                "The balanced prototype encounter did not finish within twelve rounds.");
+            if (controller.CurrentSelectionMode == "Commands") ClickOption(controller.IsActionMenuOpen ? "Attack" : "Action");
+            else if (controller.CurrentSelectionMode == "Targets") ClickFirstOption();
         }
 
         private static void ValidateVictory()
         {
             Require(view.resultRoot.activeSelf, "Victory result is hidden.");
+            ValidateResultPresentation();
             ValidateBattleMusicStopping();
             Require(
                 view.resultTitleText.text == "Victory",
@@ -744,11 +744,54 @@ namespace DiviniumShardana.Editor
                 controller.LastOutcomeResult.QuestRewards.Count == 1,
                 "The committed outcome did not record mission progress and rewards.");
             Require(
-                view.resultBodyText.text.Contains("Mission completed"),
+                view.rewardsView.questsText.text.Contains("Mission completed"),
                 "Victory summary does not report the completed mission.");
+            var result = controller.LastOutcomeResult;
+            Require(view.rewardsView.bronzeValue.text == "+" + result.BronzeGained &&
+                view.rewardsView.Rows.Count == result.Members.Count + result.Items.Count,
+                "Structured rewards differ from the committed result.");
+            foreach (var member in result.Members)
+                Require(view.rewardsView.Rows.Any(row => row.nameText.text == member.DisplayName &&
+                    row.amountText.text.Contains(member.Experience.ToString()) && row.detailText.text.Contains(member.CurrentLevel.ToString())),
+                    "Experience or final level is absent from the committed member row: " + member.CharacterId);
         }
 
-        private static void StartItalianEscape()
+        private static IEnumerator CaptureVictoryThenContinue()
+        {
+            foreach (int width in new[] { 640, 1920, 2560 })
+                yield return ChapterOnePanoramaPlayModeChecks.Capture(
+                    "CombatRewards_LiveVictory_" + width + ".png", width, width == 640 ? 480 : 1080,
+                    beforeRead: ValidateResultPresentation);
+            var result = controller.LastOutcomeResult;
+            int bronze = inventory.Bronze;
+            SetLocale("it");
+            yield return null;
+            yield return ChapterOnePanoramaPlayModeChecks.Capture(
+                "CombatRewards_LiveVictory_IT_1920.png", 1920, 1080, beforeRead: ValidateResultPresentation);
+            Require(ReferenceEquals(controller.LastOutcomeResult, result) && inventory.Bronze == bronze &&
+                view.rewardsView.Rows.Count == result.Members.Count + result.Items.Count,
+                "Changing result language duplicated rewards or rebuilt the committed outcome.");
+            SetLocale("en");
+            view.resultContinueButton.onClick.Invoke();
+            frame = 0;
+            transitionDeadline = Time.unscaledTime + 2f;
+        }
+
+        private static void ValidateResultPresentation()
+        {
+            Require(!view.partyContent.gameObject.activeSelf && !view.enemyContent.gameObject.activeSelf,
+                "Live combatant names/HP/Energy overlap the result.");
+            Require(!view.commandPanel.gameObject.activeSelf && !view.logRoot.activeSelf &&
+                !view.timelineRoot.activeSelf && view.panels.Page == CombatPanelPage.Hidden && !view.panels.inputShield.activeSelf,
+                "Live commands or an input shield remain active over the result.");
+            Require(view.resultRoot.transform.GetSiblingIndex() == view.resultRoot.transform.parent.childCount - 1,
+                "The result is not the frontmost combat panel.");
+            Require(view.resultContinueButton.IsActive() && view.resultContinueButton.interactable &&
+                EventSystem.current.currentSelectedGameObject == view.resultContinueButton.gameObject,
+                "Result confirmation lost its keyboard/controller focus.");
+        }
+
+        private static IEnumerator StartItalianEscape()
         {
             PlayerPrefs.SetInt(GameSettingsKeys.CombatHints, 0);
             PlayerPrefs.SetInt(GameSettingsKeys.AutoOpenCombatLog, 0);
@@ -757,6 +800,8 @@ namespace DiviniumShardana.Editor
                 "Combat Trial Console did not reactivate after victory.");
             interactable.Interact(null);
             ValidateBattleMusicPlaying();
+            Require(view.partyContent.gameObject.activeSelf && view.enemyContent.gameObject.activeSelf && !view.resultRoot.activeSelf,
+                "The next encounter did not restore the live HUD after the result.");
             Require(
                 !view.helpText.gameObject.activeSelf &&
                 !view.logRoot.activeSelf &&
@@ -770,16 +815,26 @@ namespace DiviniumShardana.Editor
                 view.encounterTitleText.text == "Prova delle Sentinelle" &&
                 FindOption("Azione") != null,
                 "Combat did not use the saved Italian locale.");
-            ClickOption("Fuggi");
+            while (view.presentationPlayer.IsOpening) yield return null;
+            yield return null;
+            Debug.Log("Escape fixture ready: frame=" + Time.frameCount + ", transition=" + view.panels.IsTransitioning +
+                ", release=" + typeof(CombatController).GetField("submitReleaseRequired", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).GetValue(controller) +
+                ", lastSubmit=" + typeof(CombatController).GetField("lastOptionSubmitFrame", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).GetValue(controller));
+            ClickOption("Fuggi"); yield return null;
+            ClickOption("Azione"); yield return null;
             ClickOption("Difendi");
+            double resolutionDeadline = EditorApplication.timeSinceStartup + 5;
+            while (controller.Session.Phase != CombatPhase.Resolving && controller.Session.Outcome != CombatOutcome.Escaped &&
+                EditorApplication.timeSinceStartup < resolutionDeadline) yield return null;
             Require(
-                controller.Session.Phase == CombatPhase.RoundPreview,
-                "Italian Escape plan did not reach preview.");
-            view.confirmButton.onClick.Invoke();
+                controller.Session.Phase == CombatPhase.Resolving || controller.Session.Outcome == CombatOutcome.Escaped,
+                "Italian Escape plan did not start directly: " + controller.CurrentSelectionMode + ", actions=" +
+                string.Join(",", controller.Session.PlayerActions.Select(action => action.ActorRuntimeId + ":" + action.Command)));
         }
 
         private static void ValidateItalianEscape()
         {
+            ValidateResultPresentation();
             ValidateBattleMusicStopping();
             Require(
                 view.resultTitleText.text == "Fuga riuscita",
@@ -809,7 +864,7 @@ namespace DiviniumShardana.Editor
                 music.AudioSource.outputAudioMixerGroup ==
                     music.MusicMixerGroup &&
                 music.AudioSource.loop &&
-                music.AudioSource.ignoreListenerPause,
+                !music.AudioSource.ignoreListenerPause,
                 "Battle music is not routed or configured correctly.");
         }
 
@@ -829,16 +884,6 @@ namespace DiviniumShardana.Editor
                 controller.Session.Phase == CombatPhase.PlayerSelection &&
                 controller.Session.RoundNumber == round &&
                 controller.CurrentSelectionMode == "Commands" &&
-                !view.presentationPlayer.IsPresenting;
-        }
-
-        private static bool IsPreviewRound(int round)
-        {
-            return controller.Session != null &&
-                controller.Session.Outcome == CombatOutcome.None &&
-                controller.Session.Phase == CombatPhase.RoundPreview &&
-                controller.Session.RoundNumber == round &&
-                controller.CurrentSelectionMode == "Preview" &&
                 !view.presentationPlayer.IsPresenting;
         }
 
@@ -885,12 +930,6 @@ namespace DiviniumShardana.Editor
 
         private static CombatOptionButtonView FindOption(string title)
         {
-            if (controller.CurrentSelectionMode == "Commands" && !controller.IsActionMenuOpen &&
-                Array.Exists(new[] { "Attack", "Defend", "Dodge", "Heal", "Attacca", "Difendi", "Schiva", "Cura" }, value => value == title))
-            {
-                var category = Array.Find(ActiveOptions(), value => value.Title == "Action" || value.Title == "Azione");
-                category?.Button.onClick.Invoke();
-            }
             if (title == "Escape") title = "Flee";
             if (title == "Fuggi") title = "Fuga";
             CombatOptionButtonView[] options = ActiveOptions();
@@ -934,7 +973,7 @@ namespace DiviniumShardana.Editor
 
         private static CombatOptionButtonView[] ActiveOptions()
         {
-            return view.optionsContent.GetComponentsInChildren<
+            return view.root.GetComponentsInChildren<
                 CombatOptionButtonView>(false);
         }
 
@@ -960,9 +999,10 @@ namespace DiviniumShardana.Editor
                 overlay.rect.width > 0f &&
                 overlay.rect.height > 0f &&
                 selection.rect.width >= 650f &&
-                selection.rect.height >= 150f,
+                selection.rect.height > 0f,
                 "Combat command layout collapsed at " +
                 Screen.width + "x" + Screen.height + ".");
+            UiTextReadabilityAssertions.AssertVisibleTextFits(view.commandPanel, "Compact command hub");
             Require(
                 formation != null &&
                 formation.rect.width >= 600f &&
@@ -995,7 +1035,7 @@ namespace DiviniumShardana.Editor
                     card != null &&
                     cardParent != null &&
                     card.rect.width >= 150f &&
-                    card.rect.height >= 80f &&
+                    card.rect.height + 1 >= LayoutUtility.GetPreferredHeight(card) &&
                     IsInside(card, cardParent),
                     "Combatant card " + i +
                     " collapsed or escaped its row at " +

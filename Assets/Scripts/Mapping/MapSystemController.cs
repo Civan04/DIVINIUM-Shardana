@@ -27,6 +27,14 @@ namespace DiviniumShardana.Mapping
         [SerializeField, Range(0f, 1f)] private float exploredFogAlpha = 0.48f;
         [SerializeField, Range(0f, 1f)] private float unexploredFogAlpha = 0.94f;
         [SerializeField, Min(0f)] private float currentAreaFeather = 1.25f;
+        [SerializeField] private bool respectSightObstacles = true;
+        [SerializeField, Min(.1f)] private float sightHeight = 1.1f;
+        [SerializeField, Range(128, 2048)] private int sightSamples = 720;
+        [SerializeField] private LayerMask sightLayers = ~0;
+        private readonly MapVisibilityField visibility = new MapVisibilityField();
+        private Vector3 visibilityPosition;
+        private float visibilityRadius;
+        private bool hasVisibility;
 
         private readonly HashSet<MapView> views = new HashSet<MapView>();
         private RenderTexture mapTexture;
@@ -243,6 +251,7 @@ namespace DiviniumShardana.Mapping
             int centerY = Mathf.RoundToInt(normalized.y * (fogResolution - 1));
             int radiusX = Mathf.CeilToInt(revealRadius / bounds.size.x * fogResolution);
             int radiusY = Mathf.CeilToInt(revealRadius / bounds.size.z * fogResolution);
+            UpdateVisibility(worldPosition, revealRadius + currentAreaFeather);
             bool changed = false;
 
             for (int y = Mathf.Max(0, centerY - radiusY); y <= Mathf.Min(fogResolution - 1, centerY + radiusY); y++)
@@ -254,7 +263,7 @@ namespace DiviniumShardana.Mapping
                         (y + 0.5f) / fogResolution);
                     Vector3 cellWorld = areaDefinition.NormalizedToWorld(cellNormalized, worldPosition.y);
                     Vector2 delta = new Vector2(cellWorld.x - worldPosition.x, cellWorld.z - worldPosition.z);
-                    if (delta.sqrMagnitude > revealRadius * revealRadius)
+                    if (delta.sqrMagnitude > revealRadius * revealRadius || !IsInSight(cellWorld))
                     {
                         continue;
                     }
@@ -364,6 +373,7 @@ namespace DiviniumShardana.Mapping
 
         public void RefreshFogNow()
         {
+            if (player != null && areaDefinition != null) UpdateVisibility(player.position, areaDefinition.RevealRadius + currentAreaFeather);
             RefreshFogTexture(true);
             UpdateMapPresentation();
         }
@@ -474,6 +484,8 @@ namespace DiviniumShardana.Mapping
             Vector3 playerPosition = player != null ? player.position : areaDefinition.WorldBounds.center;
             float revealRadius = areaDefinition.RevealRadius;
             float featherEnd = revealRadius + currentAreaFeather;
+            if (!hasVisibility || visibilityPosition != playerPosition || !Mathf.Approximately(visibilityRadius, featherEnd))
+                UpdateVisibility(playerPosition, featherEnd);
             byte exploredAlpha = (byte)Mathf.RoundToInt(exploredFogAlpha * 255f);
             byte unexploredAlpha = (byte)Mathf.RoundToInt(unexploredFogAlpha * 255f);
             var fogColor = new Color32(4, 8, 12, 255);
@@ -490,11 +502,12 @@ namespace DiviniumShardana.Mapping
                         new Vector2(world.x, world.z),
                         new Vector2(playerPosition.x, playerPosition.z));
                     byte alpha;
-                    if (distance <= revealRadius)
+                    bool visible = IsInSight(world);
+                    if (visible && distance <= revealRadius)
                     {
                         alpha = 0;
                     }
-                    else if (currentAreaFeather > 0f && distance < featherEnd)
+                    else if (visible && currentAreaFeather > 0f && distance < featherEnd)
                     {
                         alpha = (byte)Mathf.RoundToInt(baseAlpha * Mathf.InverseLerp(revealRadius, featherEnd, distance));
                     }
@@ -512,6 +525,15 @@ namespace DiviniumShardana.Mapping
             fogTexture.Apply(false, false);
             fogDirty = false;
         }
+
+        private void UpdateVisibility(Vector3 position, float radius)
+        {
+            visibilityPosition = position; visibilityRadius = radius; hasVisibility = true;
+            if (respectSightObstacles)
+                visibility.Rebuild(position + Vector3.up * sightHeight, radius, sightSamples, sightLayers);
+        }
+
+        private bool IsInSight(Vector3 position) => !respectSightObstacles || visibility.IsVisible(position);
 
         private void UpdateMapPresentation()
         {

@@ -144,7 +144,8 @@ namespace DiviniumShardana.Editor
                     Stock(catalog, "medicinal_poultice"),
                     Stock(catalog, "golden_sip"),
                     Stock(catalog, "taut_cord"),
-                    Stock(catalog, "purified_salt", 3)
+                    Stock(catalog, "purified_salt", 3),
+                    Stock(catalog, "waking_salts", 2)
                 });
             ShopDefinition maimoniShop = CreateOrUpdateShop(
                 ShopsFolder + "/maimoni_shop.asset",
@@ -168,15 +169,16 @@ namespace DiviniumShardana.Editor
                     Stock(
                         catalog,
                         "three_villages_preparation",
-                        2)
+                        2,
+                        GameProgressFlags.MaimoniAllied)
                 });
 
             CityDefinition salinas = CreateOrUpdateCity(
                 CitiesFolder + "/salinas_city.asset",
                 "salinas",
                 1,
-                "Salinas",
-                "Salinas",
+                "Salinas de Putzu Idu",
+                "Salinas de Putzu Idu",
                 GameProgressFlags.SalinasAllied,
                 40,
                 salinasShop);
@@ -184,8 +186,8 @@ namespace DiviniumShardana.Editor
                 CitiesFolder + "/donigala_city.asset",
                 "donigala",
                 2,
-                "Donig\u00e0la",
-                "Donig\u00e0la",
+                "Cisternas de Donig\u00e0la",
+                "Cisternas de Donig\u00e0la",
                 GameProgressFlags.DonigalaAllied,
                 80,
                 donigalaShop);
@@ -193,8 +195,8 @@ namespace DiviniumShardana.Editor
                 CitiesFolder + "/maimoni_city.asset",
                 "maimoni",
                 3,
-                "Maimoni",
-                "Maimoni",
+                "Mem\u00f2ria de Maimoni",
+                "Mem\u00f2ria de Maimoni",
                 GameProgressFlags.MaimoniAllied,
                 120,
                 maimoniShop);
@@ -1349,14 +1351,14 @@ namespace DiviniumShardana.Editor
                 new Dictionary<string, LocalizedPair>
                 {
                     ["city.salinas.name"] = Pair(
-                        "Salinas",
-                        "Salinas"),
+                        "Salinas de Putzu Idu",
+                        "Salinas de Putzu Idu"),
                     ["city.donigala.name"] = Pair(
-                        "Donig\u00e0la",
-                        "Donig\u00e0la"),
+                        "Cisternas de Donig\u00e0la",
+                        "Cisternas de Donig\u00e0la"),
                     ["city.maimoni.name"] = Pair(
-                        "Maimoni",
-                        "Maimoni"),
+                        "Mem\u00f2ria de Maimoni",
+                        "Mem\u00f2ria de Maimoni"),
                     ["shop.salinas_shop.name"] = Pair(
                         "Salinas Provisioner",
                         "Rifornitore di Salinas"),

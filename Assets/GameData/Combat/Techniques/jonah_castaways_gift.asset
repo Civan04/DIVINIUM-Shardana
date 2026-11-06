@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: jonah_castaways_gift
   m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Combat.TechniqueDefinition
   techniqueId: jonah.castaways_gift
+  element: 2
   displayName:
     tableName: GameData
     entryKey: technique.jonah.castaways_gift.name
@@ -26,11 +27,14 @@ MonoBehaviour:
     italianFallback: Un alleato ottiene 45 Energia e il 15% HP, ma diventa Esposto
       per due round.
   unlockLevel: 9
+  requiredProgressFlag: 
   energyCost: 60
   initiativePriority: 0
   target: 1
   allowSelfTarget: 0
   oncePerBattle: 0
+  requiresPreparation: 0
+  allowCritical: 1
   hits: []
   effects:
   - effectKind: 0

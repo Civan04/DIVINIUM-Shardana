@@ -8,7 +8,46 @@ namespace DiviniumShardana.Combat
         Biological,
         Construct,
         Divine,
-        Manifestation
+        Manifestation,
+        // IDs 0-3 are reserved for previously serialized assets.
+        Human,
+        Angelic,
+        Demonic,
+        HumanAngelic,
+        HumanDemonic,
+        AngelicDemonic,
+        Unspecified
+    }
+
+    public enum CombatBodyKind
+    {
+        Organic,
+        Artificial,
+        Manifested
+    }
+
+    public enum CombatElement
+    {
+        None,
+        Fire,
+        Water,
+        Earth,
+        Air,
+        Philotes,
+        Neikos
+    }
+
+    [Flags]
+    public enum CombatElementMask
+    {
+        None = 0,
+        NonElemental = 1,
+        Fire = 2,
+        Water = 4,
+        Earth = 8,
+        Air = 16,
+        Philotes = 32,
+        Neikos = 64
     }
 
     public enum DamageType
@@ -41,7 +80,9 @@ namespace DiviniumShardana.Combat
         CheckpointPole,
         OutletRegulator,
         OutletPulsator,
-        MaintenanceElite
+        MaintenanceElite,
+        Marbas,
+        Vepar
     }
 
     public enum CombatSide
@@ -70,7 +111,8 @@ namespace DiviniumShardana.Combat
         Heal,
         Item,
         Technique,
-        Escape
+        Escape,
+        Switch
     }
 
     public enum CombatOutcome
@@ -104,7 +146,8 @@ namespace DiviniumShardana.Combat
         Barrier,
         ChargePrepared,
         ChargeReleased,
-        ChargeCancelled
+        ChargeCancelled,
+        Switched
     }
 
     public enum CombatModifierKind
@@ -121,7 +164,8 @@ namespace DiviniumShardana.Combat
         AbyssalMark,
         NextAttackInfallible,
         TechniqueCostReduction,
-        InitiativeShift
+        InitiativeShift,
+        EvasionUntilNextAction
     }
 
     public enum TechniqueEffectKind
@@ -129,7 +173,7 @@ namespace DiviniumShardana.Combat
         Heal,
         RestoreEnergy,
         ApplyModifier,
-        RevealIntent,
+        AnalyzeFormation,
         RemoveCommonNegativeModifier,
         Revive,
         ApplyStatus,
@@ -140,7 +184,7 @@ namespace DiviniumShardana.Combat
         RemoveOnePositiveStatus,
         ApplyBarrier,
         AdjustPendingInitiative,
-        AdjustPendingTechniqueInitiative,
+        AdjustPendingChargeInitiative,
         ReorderPendingAllies
     }
 
@@ -222,7 +266,8 @@ namespace DiviniumShardana.Combat
         RedirectDamagePercent,
         RedirectedDamageTakenPercent,
         SurviveLethalHit,
-        DelayImmunity
+        DelayImmunity,
+        NegateNextMovementControl
     }
 
     public enum CombatEnergyGainSource
@@ -306,6 +351,7 @@ namespace DiviniumShardana.Combat
     {
         [SerializeField] private CombatScalingStat scalingStat;
         [SerializeField] private DamageType damageType = DamageType.Neutral;
+        [SerializeField] private CombatElement element;
         [SerializeField, Min(0f)] private float coefficient;
         [SerializeField, Range(0, 200)] private int baseAccuracy = 100;
         [SerializeField] private bool infallible;
@@ -318,6 +364,7 @@ namespace DiviniumShardana.Combat
 
         public CombatScalingStat ScalingStat => scalingStat;
         public DamageType DamageType => damageType;
+        public CombatElement Element => element;
         public float Coefficient => coefficient;
         public int BaseAccuracy => baseAccuracy;
         public bool Infallible => infallible;
@@ -329,6 +376,8 @@ namespace DiviniumShardana.Combat
         public bool ConsumeConditionalStatus => consumeConditionalStatus;
         public bool CriticalWhenConditionalStatus =>
             criticalWhenConditionalStatus;
+
+        public void ConfigureElement(CombatElement value) => element = value;
 
         public void Configure(
             CombatScalingStat configuredScalingStat,
@@ -373,17 +422,46 @@ namespace DiviniumShardana.Combat
 
         public static CombatStatBlock Interpolate(CombatStatBlock levelOne, CombatStatBlock levelThirty, int level)
         {
-            float progress = Mathf.Clamp(level - 1, 0, 29) / 29f;
+            int clamped = Mathf.Clamp(level, 1, CombatBalanceProfile.SupportedMaximumLevel);
+            float progress = (clamped - 1) / (float)(CombatBalanceProfile.LegacyGrowthAnchorLevel - 1);
+            var result = Blend(levelOne, levelThirty, progress);
+            return clamped > CombatBalanceProfile.LegacyGrowthAnchorLevel ? GrowthFloor(levelThirty, result) : result;
+        }
+
+        public static CombatStatBlock Interpolate(CombatStatBlock levelOne, CombatStatBlock levelThirty,
+            CombatStatBlock levelHundred, int level)
+        {
+            if (level <= CombatBalanceProfile.LegacyGrowthAnchorLevel) return Interpolate(levelOne, levelThirty, level);
+            int clamped = Mathf.Clamp(level, CombatBalanceProfile.LegacyGrowthAnchorLevel, CombatBalanceProfile.SupportedMaximumLevel);
+            float progress = (clamped - CombatBalanceProfile.LegacyGrowthAnchorLevel) /
+                (float)(CombatBalanceProfile.SupportedMaximumLevel - CombatBalanceProfile.LegacyGrowthAnchorLevel);
+            return Blend(levelThirty, GrowthFloor(levelThirty, levelHundred), progress);
+        }
+
+        private static CombatStatBlock Blend(CombatStatBlock start, CombatStatBlock end, float progress)
+        {
+            // Core stats continue past the legacy anchor; accuracy/evasion do not extrapolate.
             return new CombatStatBlock
             {
-                maxHealth = Mathf.RoundToInt(Mathf.Lerp(levelOne.maxHealth, levelThirty.maxHealth, progress)),
-                attack = Mathf.RoundToInt(Mathf.Lerp(levelOne.attack, levelThirty.attack, progress)),
-                defense = Mathf.RoundToInt(Mathf.Lerp(levelOne.defense, levelThirty.defense, progress)),
-                technique = Mathf.RoundToInt(Mathf.Lerp(levelOne.technique, levelThirty.technique, progress)),
-                speed = Mathf.RoundToInt(Mathf.Lerp(levelOne.speed, levelThirty.speed, progress)),
-                accuracy = Mathf.RoundToInt(Mathf.Lerp(levelOne.accuracy, levelThirty.accuracy, progress)),
-                evasion = Mathf.RoundToInt(Mathf.Lerp(levelOne.evasion, levelThirty.evasion, progress))
+                maxHealth = Mathf.RoundToInt(Mathf.LerpUnclamped(start.maxHealth, end.maxHealth, progress)),
+                attack = Mathf.RoundToInt(Mathf.LerpUnclamped(start.attack, end.attack, progress)),
+                defense = Mathf.RoundToInt(Mathf.LerpUnclamped(start.defense, end.defense, progress)),
+                technique = Mathf.RoundToInt(Mathf.LerpUnclamped(start.technique, end.technique, progress)),
+                speed = Mathf.RoundToInt(Mathf.LerpUnclamped(start.speed, end.speed, progress)),
+                accuracy = Mathf.RoundToInt(Mathf.Lerp(start.accuracy, end.accuracy, progress)),
+                evasion = Mathf.RoundToInt(Mathf.Lerp(start.evasion, end.evasion, progress))
             };
         }
+
+        private static CombatStatBlock GrowthFloor(CombatStatBlock anchor, CombatStatBlock value) => new CombatStatBlock
+        {
+            maxHealth = Mathf.Max(1, Mathf.Max(anchor.maxHealth, value.maxHealth)),
+            attack = Mathf.Max(0, Mathf.Max(anchor.attack, value.attack)),
+            defense = Mathf.Max(0, Mathf.Max(anchor.defense, value.defense)),
+            technique = Mathf.Max(0, Mathf.Max(anchor.technique, value.technique)),
+            speed = Mathf.Max(0, Mathf.Max(anchor.speed, value.speed)),
+            accuracy = Mathf.Max(0, Mathf.Max(anchor.accuracy, value.accuracy)),
+            evasion = Mathf.Max(0, Mathf.Max(anchor.evasion, value.evasion))
+        };
     }
 }

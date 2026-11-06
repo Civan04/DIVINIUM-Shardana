@@ -127,6 +127,74 @@ MonoBehaviour:
     m_Key: rarity.unique
     m_Metadata:
       m_Items: []
+  - m_Id: 36468756188729344
+    m_Key: mode.buy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36468756213895168
+    m_Key: mode.sell
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36468756213895169
+    m_Key: bag
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36468756213895170
+    m_Key: empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36468756213895171
+    m_Key: sell_price
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36468756213895172
+    m_Key: sell
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36468756213895173
+    m_Key: back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36468756213895174
+    m_Key: confirm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36468756213895175
+    m_Key: cancel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36468756213895176
+    m_Key: confirm.buy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36468756213895177
+    m_Key: confirm.sell
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36468756213895178
+    m_Key: feedback.sold
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36468756213895179
+    m_Key: not_sellable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36468756213895180
+    m_Key: equipped
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36468756213895181
+    m_Key: bronze_full
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36468756213895182
+    m_Key: changed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36468756213895183
+    m_Key: sellable_quantity
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

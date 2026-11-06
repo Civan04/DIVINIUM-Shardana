@@ -19,8 +19,11 @@ namespace DiviniumShardana.UI
         [SerializeField] private Text healthText;
         [SerializeField] private Slider healthSlider;
         [SerializeField] private Text emptyText;
+        [SerializeField] private Text conditionText;
 
         public Button Button => button;
+        public Text NameText => nameText;
+        public Text ConditionText => conditionText;
         public bool HasCoreReferences =>
             button != null &&
             background != null &&
@@ -44,7 +47,8 @@ namespace DiviniumShardana.UI
             string health,
             float healthNormalized,
             Sprite portrait,
-            bool selected)
+            bool selected,
+            string conditions = "")
         {
             memberContentRoot.SetActive(true);
             emptyContentRoot.SetActive(false);
@@ -53,6 +57,11 @@ namespace DiviniumShardana.UI
             roleText.text = role ?? string.Empty;
             levelText.text = level ?? string.Empty;
             healthText.text = health ?? string.Empty;
+            if (conditionText != null)
+            {
+                conditionText.text = conditions ?? string.Empty;
+                conditionText.gameObject.SetActive(!string.IsNullOrWhiteSpace(conditions));
+            }
             healthSlider.SetValueWithoutNotify(Mathf.Clamp01(healthNormalized));
             portraitImage.sprite = portrait;
             portraitImage.preserveAspect = true;
@@ -75,11 +84,10 @@ namespace DiviniumShardana.UI
         {
             background.color = selected
                 ? DiviniumUiPalette.Slate(this)
-                : DiviniumUiPalette.WithAlpha(
-                    DiviniumUiPalette.Abyss(this),
-                    0.96f);
+                : DiviniumUiPalette.WithAlpha(DiviniumUiPalette.Slate(this), 0.36f);
             selectionAccent.color = DiviniumUiPalette.Bronze(this);
-            selectionAccent.gameObject.SetActive(selected);
+            selectionAccent.gameObject.SetActive(true);
+            selectionAccent.enabled = selected;
         }
     }
 }

@@ -29,7 +29,12 @@ MonoBehaviour:
     englishFallback: A pressure engine that delays and weakens intruders.
     italianFallback: Un motore di pressione che rallenta e indebolisce gli intrusi.
   level: 4
-  nature: 1
+  nature: 10
+  identityConfigured: 1
+  bodyKind: 1
+  element: 4
+  basicAttackElement: 4
+  natureRevealFlag: 
   affinityType: 2
   basicAttackType: 2
   baseCriticalChance: 0.04

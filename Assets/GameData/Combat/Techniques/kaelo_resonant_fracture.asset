@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: kaelo_resonant_fracture
   m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Combat.TechniqueDefinition
   techniqueId: kaelo.resonant_fracture
+  element: 0
   displayName:
     tableName: GameData
     entryKey: technique.kaelo.resonant_fracture.name
@@ -21,19 +22,23 @@ MonoBehaviour:
   description:
     tableName: GameData
     entryKey: technique.kaelo.resonant_fracture.description
-    englishFallback: Deals 2.20 ATK Physical damage. Against a Marked target it consumes
-      the Mark, ignores 35% DEF and applies Fracture.
-    italianFallback: Infligge 2,20 ATK Fisico. Su un bersaglio Marchiato consuma
-      il Marchio, ignora il 35% DEF e applica Frattura.
+    englishFallback: Deals 2.20 ATK non-elemental damage. Against a Marked target
+      it consumes the Mark, ignores 35% DEF and applies Fracture.
+    italianFallback: Infligge 2,20 ATK non elementale. Su un bersaglio Marchiato
+      consuma il Marchio, ignora il 35% DEF e applica Frattura.
   unlockLevel: 7
+  requiredProgressFlag: 
   energyCost: 40
   initiativePriority: 0
   target: 3
   allowSelfTarget: 1
   oncePerBattle: 0
+  requiresPreparation: 0
+  allowCritical: 1
   hits:
   - scalingStat: 1
     damageType: 1
+    element: 0
     coefficient: 2.2
     baseAccuracy: 105
     infallible: 0

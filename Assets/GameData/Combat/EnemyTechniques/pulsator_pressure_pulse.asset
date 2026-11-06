@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: pulsator_pressure_pulse
   m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Combat.TechniqueDefinition
   techniqueId: enemy.pulsator_pressure_pulse
+  element: 4
   displayName:
     tableName: GameData
     entryKey: technique.enemy.pulsator_pressure_pulse.name
@@ -21,17 +22,21 @@ MonoBehaviour:
   description:
     tableName: GameData
     entryKey: technique.enemy.pulsator_pressure_pulse.description
-    englishFallback: Angelic damage to the party that applies Slowed.
-    italianFallback: Danno Angelico al party che applica Rallentato.
+    englishFallback: Air damage to the party that applies Slowed.
+    italianFallback: Danno da Aria al party che applica Rallentato.
   unlockLevel: 1
+  requiredProgressFlag: 
   energyCost: 25
   initiativePriority: 5
   target: 4
   allowSelfTarget: 1
   oncePerBattle: 0
+  requiresPreparation: 0
+  allowCritical: 1
   hits:
   - scalingStat: 2
     damageType: 2
+    element: 4
     coefficient: 0.65
     baseAccuracy: 100
     infallible: 0

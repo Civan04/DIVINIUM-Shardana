@@ -1,12 +1,17 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using System.IO;
+using DiviniumShardana.Inventory;
+using DiviniumShardana.SaveSystem;
+using DiviniumShardana.World;
 using DiviniumShardana.Gameplay;
 using DiviniumShardana.Dialogue;
 using DiviniumShardana.Story;
 using DiviniumShardana.UI;
 using NUnit.Framework;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -15,6 +20,99 @@ namespace DiviniumShardana.Editor.Tests
 {
     public sealed class ChapterOneCellsOpeningTests
     {
+        [Test]
+        public void ProtectedWeightIsVisibleFromLegacyOwnershipWithoutCreatingOrChangingBagData()
+        {
+            var root = new GameObject("Protected story inventory fixture"); root.SetActive(false);
+            try
+            {
+                var inventory = root.AddComponent<InventorySaveComponent>();
+                inventory.Configure(AssetDatabase.LoadAssetAtPath<ItemCatalog>("Assets/GameData/Items/ItemCatalog.asset"));
+                var world = root.AddComponent<ExplorationStateSaveComponent>();
+                var menu = root.AddComponent<GameMenuController>();
+                typeof(GameMenuController).GetField("inventory", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(menu, inventory);
+                typeof(GameMenuController).GetField("inventoryExploration", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(menu, world);
+                var find = typeof(GameMenuController).GetMethod("FindInventorySaveItem", BindingFlags.NonPublic | BindingFlags.Instance);
+                var key = inventory.FindDefinition(CellsOpeningDirector.WeightId) as KeyItemDefinition;
+                Assert.That(key, Is.Not.Null); Assert.That(key.IsProtectedStoryObject, Is.True);
+                Assert.That(key.IsSellable || key.IsPurchasable, Is.False);
+                Assert.That(find.Invoke(menu, new object[] { key.ItemId }), Is.Null);
+                var legacy = new GameSaveData();
+                legacy.customData.Add(new SaveKeyValue { key = "world.exploration.pickup." + key.ItemId, value = "1" });
+                world.RestoreSave(legacy); inventory.RestoreSave(legacy);
+                string before = JsonUtility.ToJson(legacy);
+                for (int i = 0; i < 3; i++)
+                {
+                    var owned = (InventoryItemSaveData)find.Invoke(menu, new object[] { key.ItemId });
+                    Assert.That(owned.quantity, Is.EqualTo(1)); Assert.That(owned.itemId, Is.EqualTo(key.ItemId));
+                }
+                Assert.That(JsonUtility.ToJson(legacy), Is.EqualTo(before));
+                Assert.That(inventory.Items.Any(item => item.itemId == key.ItemId), Is.False);
+                world.RestoreSave(new GameSaveData());
+                Assert.That(find.Invoke(menu, new object[] { key.ItemId }), Is.Null);
+            }
+            finally { Object.DestroyImmediate(root); }
+        }
+
+        [Test]
+        public void CellsKeepOnlyDepositAndGrateInteractionsAndPreserveDecorativeObjects()
+        {
+            var setup = EditorSceneManager.GetSceneManagerSetup();
+            try
+            {
+                var scene = EditorSceneManager.OpenScene(ChapterOneCellsOpeningBuilder.ScenePath);
+                var nodes = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<Transform>(true)).ToArray();
+                var interactions = nodes.SelectMany(node => node.GetComponents<MonoBehaviour>()).OfType<IInteractable>().ToArray();
+                Assert.That(interactions.Length, Is.EqualTo(2));
+                Assert.That(interactions.OfType<StoryObjectInspectionInteractable>().Single().ObjectId, Is.EqualTo(CellsOpeningDirector.WeightId));
+                Assert.That(interactions.OfType<StorySequenceInteractable>().Single().Sequence.SequenceId, Is.EqualTo(CellsOpeningDirector.DepartureId));
+                foreach (string name in new[] { "Interrupted Names", "Worn Bowl", "Floor Chains", "Neighboring Cell" })
+                {
+                    var decoration = nodes.Single(node => node.name == name);
+                    Assert.That(decoration.GetComponent<WorldPointOfInterestInteractable>(), Is.Null);
+                    Assert.That(decoration.GetComponent<DiviniumShardana.Quests.QuestObjectiveProgressOnInteraction>(), Is.Null);
+                    Assert.That(decoration.GetComponents<Collider>().Any(collider => collider.isTrigger), Is.False);
+                }
+            }
+            finally { RestoreScenes(setup); }
+        }
+
+        [Test]
+        public void CellsClosureMigrationIsIdempotent()
+        {
+            var setup = EditorSceneManager.GetSceneManagerSetup();
+            string[] paths = { ChapterOneCellsOpeningBuilder.ScenePath, CellsClosureBuilder.WeightPath, "Assets/GameData/Items/ItemCatalog.asset" };
+            var before = paths.ToDictionary(path => path, File.ReadAllText);
+            try
+            {
+                CellsClosureBuilder.Build();
+                foreach (var pair in before) Assert.That(File.ReadAllText(pair.Key), Is.EqualTo(pair.Value), pair.Key);
+            }
+            finally { RestoreScenes(setup); }
+        }
+
+        private static void RestoreScenes(SceneSetup[] setup)
+        {
+            if (setup.Any(scene => scene.isLoaded && scene.isActive && !string.IsNullOrEmpty(scene.path)))
+                EditorSceneManager.RestoreSceneManagerSetup(setup);
+            else EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+        }
+
+        [Test]
+        public void NativeCleanupKeepsStrippedPrefabRecordsAndUnrelatedDefaultsVerbatim()
+        {
+            const string header = "%YAML 1.1\n";
+            const string owner = "--- !u!1 &1\nGameObject:\n  m_Component: [{component: {fileID: 3}}]\n";
+            const string changed = "--- !u!1 &1\nGameObject:\n  m_Component: []\n";
+            const string stripped = "--- !u!4 &2 stripped\nTransform:\n  m_PrefabInstance: {fileID: 9}\n";
+            const string collider = "--- !u!135 &3\nSphereCollider:\n  m_IsTrigger: 1\n";
+            const string untouched = "--- !u!114 &4\nMonoBehaviour:\n  originalValue: 5\n";
+            string result = CellsClosureBuilder.MergeSceneRecords(header + owner + stripped + collider + untouched,
+                header + changed + stripped + untouched + "  newSerializedDefault: 9\n",
+                new HashSet<string> { "1" }, new HashSet<string> { "3" });
+            Assert.That(result, Is.EqualTo(header + changed + stripped + untouched));
+        }
+
         [Test]
         public void WakeupHasTheApprovedPrivateThoughtsAndDurableNewGameHandoff()
         {
@@ -90,6 +188,16 @@ namespace DiviniumShardana.Editor.Tests
             var interact = actions.FindAction("Player/Interact", true);
             typeof(PlayerInputReader).GetField("moveAction", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(input, move);
             typeof(PlayerInputReader).GetField("interactAction", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(input, interact);
+            foreach (var pair in new[] { ("sprintAction", "Sprint"), ("openGameMenuAction", "OpenGameMenu"), ("pauseAction", "Pause") })
+            {
+                var action = actions.FindAction("Player/" + pair.Item2, true);
+                typeof(PlayerInputReader).GetField(pair.Item1, BindingFlags.Instance | BindingFlags.NonPublic)
+                    .SetValue(input, action);
+                int index = action.bindings.ToList().FindIndex(binding => binding.groups.Contains("Keyboard&Mouse"));
+                action.ApplyBindingOverride(index, "<Keyboard>/" + (pair.Item2 == "Sprint" ? "r" : pair.Item2 == "Pause" ? "p" : "m"));
+                index = action.bindings.ToList().FindIndex(binding => binding.groups.Contains("Gamepad"));
+                action.ApplyBindingOverride(index, "<Gamepad>/" + (pair.Item2 == "Sprint" ? "rightStickPress" : pair.Item2 == "Pause" ? "rightShoulder" : "leftShoulder"));
+            }
             var cameraObject = new GameObject("Tutorial layout camera", typeof(Camera));
             var target = new RenderTexture(width, height, 24);
             try
@@ -112,9 +220,15 @@ namespace DiviniumShardana.Editor.Tests
                 Assert.That(paths, Is.EqualTo(new[] { "<Keyboard>/i", "<Keyboard>/a", "<Keyboard>/s", "<Keyboard>/d" }));
                 Assert.That(input.GetInteractBindingPath(), Is.EqualTo("<Keyboard>/f"));
                 Assert.That(input.GetInteractBindingDisplayString().ToLowerInvariant(), Is.EqualTo("f"));
+                input.GetUtilityBindingHints(paths, labels);
+                Assert.That(paths, Is.EqualTo(new[] { "<Keyboard>/f", "<Keyboard>/r", "<Keyboard>/m", "<Keyboard>/p" }));
                 foreach (bool controller in new[] { false, true })
                 {
                     typeof(PlayerInputReader).GetField("lastInputWasGamepad", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(input, controller);
+                    input.GetUtilityBindingHints(paths, labels);
+                    Assert.That(paths, Is.EqualTo(controller
+                        ? new[] { "<Gamepad>/buttonNorth", "<Gamepad>/rightStickPress", "<Gamepad>/leftShoulder", "<Gamepad>/rightShoulder" }
+                        : new[] { "<Keyboard>/f", "<Keyboard>/r", "<Keyboard>/m", "<Keyboard>/p" }));
                     foreach (bool movement in new[] { true, false })
                     {
                         Canvas.ForceUpdateCanvases();
@@ -123,7 +237,7 @@ namespace DiviniumShardana.Editor.Tests
                             : "Premi {INTERAZIONE} vicino a persone e oggetti per interagire o raccogliere ci\u00f2 che trovi.", movement, input);
                         Canvas.ForceUpdateCanvases();
                         Assert.That(view.tutorialText.text, Does.Not.Contain("{MOVIMENTO}").And.Not.Contain("{INTERAZIONE}"));
-                        Assert.That(view.glyphs.Count(g => g.gameObject.activeSelf), Is.EqualTo(movement && !controller ? 4 : 1));
+                        Assert.That(view.glyphs.Count(g => g.gameObject.activeSelf), Is.EqualTo(movement && controller ? 1 : 4));
                         if (movement && !controller)
                             Assert.That(view.directionLabels.Select(t => t.text), Is.EqualTo(new[] {
                                 DialogueLocalization.Resolve("UI_Story", "cells.tutorial.forward", "to move forward", "per andare avanti"),

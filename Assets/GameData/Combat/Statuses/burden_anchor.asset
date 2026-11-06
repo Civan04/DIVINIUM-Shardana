@@ -26,6 +26,7 @@ MonoBehaviour:
     italianFallback: Dimezza i danni diretti e trasferiti e previene un colpo letale.
   category: 0
   defaultDurationRounds: 1
+  countApplicationRound: 1
   stackPolicy: 0
   dispelGroup: 3
   persistence: 0
@@ -37,4 +38,4 @@ MonoBehaviour:
     value: -0.5
   - effectKind: 20
     value: 0
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 5a431bfad8a83d695911b685095a5723, type: 3}

@@ -245,8 +245,9 @@ namespace DiviniumShardana.Story
                 return;
             }
 
-            if (inputArmed && InputSystem.actions?.FindAction("UI/Cancel", false)?.WasPressedThisFrame() == true)
+            if (inputArmed && UIInputHints.CancelPressedThisFrame)
             {
+                UIInputHints.ConsumeBackInput();
                 Skip();
                 return;
             }

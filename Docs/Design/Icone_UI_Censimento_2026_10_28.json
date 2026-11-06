@@ -1,0 +1,839 @@
+{
+  "schema_version": 1,
+  "scope": "Serialized definitions, not runtime-created markers, imported subassets or Play Mode",
+  "summary": {
+    "items": 31,
+    "catalog_item_references": 31,
+    "consumables": 14,
+    "talismans": 17,
+    "items_without_icon": 31,
+    "status_definitions": 30,
+    "status_pngs": 35,
+    "statuses_without_icon": 0,
+    "map_areas": 5,
+    "serialized_map_markers": 6,
+    "map_markers_without_icon": 6,
+    "input_glyphs": 127,
+    "input_glyphs_without_icon": 0
+  },
+  "items": [
+    {
+      "id": "bronze_powder",
+      "name_it": "Polvere di bronzo",
+      "category": 0,
+      "path": "Assets/GameData/Items/Consumables/bronze_powder.asset",
+      "in_catalog": true,
+      "icon": {
+        "assigned": false,
+        "path": null
+      }
+    },
+    {
+      "id": "clear_infusion",
+      "name_it": "Infuso Chiaro",
+      "category": 0,
+      "path": "Assets/GameData/Items/Consumables/clear_infusion.asset",
+      "in_catalog": true,
+      "icon": {
+        "assigned": false,
+        "path": null
+      }
+    },
+    {
+      "id": "golden_sip",
+      "name_it": "Sorso Dorato",
+      "category": 0,
+      "path": "Assets/GameData/Items/Consumables/golden_sip.asset",
+      "in_catalog": true,
+      "icon": {
+        "assigned": false,
+        "path": null
+      }
+    },
+    {
+      "id": "linen_bandage",
+      "name_it": "Fascia di lino",
+      "category": 0,
+      "path": "Assets/GameData/Items/Consumables/linen_bandage.asset",
+      "in_catalog": true,
+      "icon": {
+        "assigned": false,
+        "path": null
+      }
+    },
+    {
+      "id": "medicinal_poultice",
+      "name_it": "Impacco medicinale",
+      "category": 0,
+      "path": "Assets/GameData/Items/Consumables/medicinal_poultice.asset",
+      "in_catalog": true,
+      "icon": {
+        "assigned": false,
+        "path": null
+      }
+    },
+    {
+      "id": "memory_fragment",
+      "name_it": "Frammento di Memoria",
+      "category": 0,
+      "path": "Assets/GameData/Items/Consumables/memory_fragment.asset",
+      "in_catalog": true,
+      "icon": {
+        "assigned": false,
+        "path": null
+      }
+    },
+    {
+      "id": "preserved_breath",
+      "name_it": "Respiro Conservato",
+      "category": 0,
+      "path": "Assets/GameData/Items/Consumables/preserved_breath.asset",
+      "in_catalog": true,
+      "icon": {
+        "assigned": false,
+        "path": null
+      }
+    },
+    {
+      "id": "purified_salt",
+      "name_it": "Sale Purificato",
+      "category": 0,
+      "path": "Assets/GameData/Items/Consumables/purified_salt.asset",
+      "in_catalog": true,
+      "icon": {
+        "assigned": false,
+        "path": null
+      }
+    },
+    {
+      "id": "resonant_fragment",
+      "name_it": "Frammento Risonante",
+      "category": 0,
+      "path": "Assets/GameData/Items/Consumables/resonant_fragment.asset",
+      "in_catalog": true,
+      "icon": {
+        "assigned": false,
+        "path": null
+      }
+    },
+    {
+      "id": "still_water",
+      "name_it": "Acqua ferma",
+      "category": 0,
+      "path": "Assets/GameData/Items/Consumables/still_water.asset",
+      "in_catalog": true,
+      "icon": {
+        "assigned": false,
+        "path": null
+      }
+    },
+    {
+      "id": "taut_cord",
+      "name_it": "Corda tesa",
+      "category": 0,
+      "path": "Assets/GameData/Items/Consumables/taut_cord.asset",
+      "in_catalog": true,
+      "icon": {
+        "assigned": false,
+        "path": null
+      }
+    },
+    {
+      "id": "three_villages_preparation",
+      "name_it": "Preparato dei Tre Villaggi",
+      "category": 0,
+      "path": "Assets/GameData/Items/Consumables/three_villages_preparation.asset",
+      "in_catalog": true,
+      "icon": {
+        "assigned": false,
+        "path": null
+      }
+    },
+    {
+      "id": "vein_core",
+      "name_it": "Nucleo delle Vene",
+      "category": 0,
+      "path": "Assets/GameData/Items/Consumables/vein_core.asset",
+      "in_catalog": true,
+      "icon": {
+        "assigned": false,
+        "path": null
+      }
+    },
+    {
+      "id": "waking_salts",
+      "name_it": "Sali del Risveglio",
+      "category": 0,
+      "path": "Assets/GameData/Items/Consumables/waking_salts.asset",
+      "in_catalog": true,
+      "icon": {
+        "assigned": false,
+        "path": null
+      }
+    },
+    {
+      "id": "abyss_scale",
+      "name_it": "Scaglia dell'Abisso",
+      "category": 1,
+      "path": "Assets/GameData/Items/Talismans/abyss_scale.asset",
+      "in_catalog": true,
+      "icon": {
+        "assigned": false,
+        "path": null
+      }
+    },
+    {
+      "id": "amber_thread",
+      "name_it": "Filo d'Ambra",
+      "category": 1,
+      "path": "Assets/GameData/Items/Talismans/amber_thread.asset",
+      "in_catalog": true,
+      "icon": {
+        "assigned": false,
+        "path": null
+      }
+    },
+    {
+      "id": "amber_vial",
+      "name_it": "Ampolla d'Ambra",
+      "category": 1,
+      "path": "Assets/GameData/Items/Talismans/amber_vial.asset",
+      "in_catalog": true,
+      "icon": {
+        "assigned": false,
+        "path": null
+      }
+    },
+    {
+      "id": "bare_stone",
+      "name_it": "Pietra Nuda",
+      "category": 1,
+      "path": "Assets/GameData/Items/Talismans/bare_stone.asset",
+      "in_catalog": true,
+      "icon": {
+        "assigned": false,
+        "path": null
+      }
+    },
+    {
+      "id": "broken_mask",
+      "name_it": "Maschera Infranta",
+      "category": 1,
+      "path": "Assets/GameData/Items/Talismans/broken_mask.asset",
+      "in_catalog": true,
+      "icon": {
+        "assigned": false,
+        "path": null
+      }
+    },
+    {
+      "id": "broken_seal",
+      "name_it": "Sigillo Spezzato",
+      "category": 1,
+      "path": "Assets/GameData/Items/Talismans/broken_seal.asset",
+      "in_catalog": true,
+      "icon": {
+        "assigned": false,
+        "path": null
+      }
+    },
+    {
+      "id": "bulkhead_stone",
+      "name_it": "Pietra di Paratia",
+      "category": 1,
+      "path": "Assets/GameData/Items/Talismans/bulkhead_stone.asset",
+      "in_catalog": true,
+      "icon": {
+        "assigned": false,
+        "path": null
+      }
+    },
+    {
+      "id": "common_cup",
+      "name_it": "Coppa Comune",
+      "category": 1,
+      "path": "Assets/GameData/Items/Talismans/common_cup.asset",
+      "in_catalog": true,
+      "icon": {
+        "assigned": false,
+        "path": null
+      }
+    },
+    {
+      "id": "current_ring",
+      "name_it": "Anello delle Correnti",
+      "category": 1,
+      "path": "Assets/GameData/Items/Talismans/current_ring.asset",
+      "in_catalog": true,
+      "icon": {
+        "assigned": false,
+        "path": null
+      }
+    },
+    {
+      "id": "drivers_rope",
+      "name_it": "Corda del Guidatore",
+      "category": 1,
+      "path": "Assets/GameData/Items/Talismans/drivers_rope.asset",
+      "in_catalog": true,
+      "icon": {
+        "assigned": false,
+        "path": null
+      }
+    },
+    {
+      "id": "open_knot",
+      "name_it": "Nodo Aperto",
+      "category": 1,
+      "path": "Assets/GameData/Items/Talismans/open_knot.asset",
+      "in_catalog": true,
+      "icon": {
+        "assigned": false,
+        "path": null
+      }
+    },
+    {
+      "id": "pit_tooth",
+      "name_it": "Dente della Fossa",
+      "category": 1,
+      "path": "Assets/GameData/Items/Talismans/pit_tooth.asset",
+      "in_catalog": true,
+      "icon": {
+        "assigned": false,
+        "path": null
+      }
+    },
+    {
+      "id": "resonant_stone",
+      "name_it": "Pietra Risonante",
+      "category": 1,
+      "path": "Assets/GameData/Items/Talismans/resonant_stone.asset",
+      "in_catalog": true,
+      "icon": {
+        "assigned": false,
+        "path": null
+      }
+    },
+    {
+      "id": "salt_crystal",
+      "name_it": "Cristallo delle Saline",
+      "category": 1,
+      "path": "Assets/GameData/Items/Talismans/salt_crystal.asset",
+      "in_catalog": true,
+      "icon": {
+        "assigned": false,
+        "path": null
+      }
+    },
+    {
+      "id": "salt_eye",
+      "name_it": "Occhio di Sale",
+      "category": 1,
+      "path": "Assets/GameData/Items/Talismans/salt_eye.asset",
+      "in_catalog": true,
+      "icon": {
+        "assigned": false,
+        "path": null
+      }
+    },
+    {
+      "id": "unbroken_thread",
+      "name_it": "Filo Intatto",
+      "category": 1,
+      "path": "Assets/GameData/Items/Talismans/unbroken_thread.asset",
+      "in_catalog": true,
+      "icon": {
+        "assigned": false,
+        "path": null
+      }
+    },
+    {
+      "id": "white_fragment",
+      "name_it": "Frammento Bianco",
+      "category": 1,
+      "path": "Assets/GameData/Items/Talismans/white_fragment.asset",
+      "in_catalog": true,
+      "icon": {
+        "assigned": false,
+        "path": null
+      }
+    }
+  ],
+  "statuses": [
+    {
+      "id": "protected",
+      "name_it": "Protetto",
+      "path": "Assets/GameData/Combat/Statuses/protected.asset",
+      "icon": {
+        "assigned": true,
+        "path": "Assets/Art/UI/Combat/StatusIcons/protected.png"
+      }
+    },
+    {
+      "id": "vigor",
+      "name_it": "Vigore",
+      "path": "Assets/GameData/Combat/Statuses/vigor.asset",
+      "icon": {
+        "assigned": true,
+        "path": "Assets/Art/UI/Combat/StatusIcons/vigor.png"
+      }
+    },
+    {
+      "id": "focus",
+      "name_it": "Concentrazione",
+      "path": "Assets/GameData/Combat/Statuses/focus.asset",
+      "icon": {
+        "assigned": true,
+        "path": "Assets/Art/UI/Combat/StatusIcons/focus.png"
+      }
+    },
+    {
+      "id": "haste",
+      "name_it": "Rapidita",
+      "path": "Assets/GameData/Combat/Statuses/haste.asset",
+      "icon": {
+        "assigned": true,
+        "path": "Assets/Art/UI/Combat/StatusIcons/haste.png"
+      }
+    },
+    {
+      "id": "clarity",
+      "name_it": "Lucidita",
+      "path": "Assets/GameData/Combat/Statuses/clarity.asset",
+      "icon": {
+        "assigned": true,
+        "path": "Assets/Art/UI/Combat/StatusIcons/clarity.png"
+      }
+    },
+    {
+      "id": "control_resistance",
+      "name_it": "Resistenza al Controllo",
+      "path": "Assets/GameData/Combat/Statuses/control_resistance.asset",
+      "icon": {
+        "assigned": true,
+        "path": "Assets/Art/UI/Combat/StatusIcons/control_resistance.png"
+      }
+    },
+    {
+      "id": "thread",
+      "name_it": "Filo",
+      "path": "Assets/GameData/Combat/Statuses/thread.asset",
+      "icon": {
+        "assigned": true,
+        "path": "Assets/Art/UI/Combat/StatusIcons/thread.png"
+      }
+    },
+    {
+      "id": "defense_up",
+      "name_it": "Saldezza",
+      "path": "Assets/GameData/Combat/Statuses/defense_up.asset",
+      "icon": {
+        "assigned": true,
+        "path": "Assets/Art/UI/Combat/StatusIcons/defense_up.png"
+      }
+    },
+    {
+      "id": "dike_guard",
+      "name_it": "Guardia degli Argini",
+      "path": "Assets/GameData/Combat/Statuses/dike_guard.asset",
+      "icon": {
+        "assigned": true,
+        "path": "Assets/Art/UI/Combat/StatusIcons/dike_guard.png"
+      }
+    },
+    {
+      "id": "concordant_steps",
+      "name_it": "Passi Concordi",
+      "path": "Assets/GameData/Combat/Statuses/concordant_steps.asset",
+      "icon": {
+        "assigned": true,
+        "path": "Assets/Art/UI/Combat/StatusIcons/concordant_steps.png"
+      }
+    },
+    {
+      "id": "shared_burden",
+      "name_it": "Peso Condiviso",
+      "path": "Assets/GameData/Combat/Statuses/shared_burden.asset",
+      "icon": {
+        "assigned": true,
+        "path": "Assets/Art/UI/Combat/StatusIcons/shared_burden.png"
+      }
+    },
+    {
+      "id": "bearer_burden",
+      "name_it": "Peso della Portatrice",
+      "path": "Assets/GameData/Combat/Statuses/bearer_burden.asset",
+      "icon": {
+        "assigned": true,
+        "path": "Assets/Art/UI/Combat/StatusIcons/bearer_burden.png"
+      }
+    },
+    {
+      "id": "burden_anchor",
+      "name_it": "Fulcro del Peso",
+      "path": "Assets/GameData/Combat/Statuses/burden_anchor.asset",
+      "icon": {
+        "assigned": true,
+        "path": "Assets/Art/UI/Combat/StatusIcons/burden_anchor.png"
+      }
+    },
+    {
+      "id": "unsevered_thread",
+      "name_it": "Filo Non Reciso",
+      "path": "Assets/GameData/Combat/Statuses/unsevered_thread.asset",
+      "icon": {
+        "assigned": true,
+        "path": "Assets/Art/UI/Combat/StatusIcons/unsevered_thread.png"
+      }
+    },
+    {
+      "id": "delay_immunity",
+      "name_it": "Tempo Libero",
+      "path": "Assets/GameData/Combat/Statuses/delay_immunity.asset",
+      "icon": {
+        "assigned": true,
+        "path": "Assets/Art/UI/Combat/StatusIcons/delay_immunity.png"
+      }
+    },
+    {
+      "id": "exposed",
+      "name_it": "Esposto",
+      "path": "Assets/GameData/Combat/Statuses/exposed.asset",
+      "icon": {
+        "assigned": true,
+        "path": "Assets/Art/UI/Combat/StatusIcons/exposed.png"
+      }
+    },
+    {
+      "id": "fracture",
+      "name_it": "Frattura",
+      "path": "Assets/GameData/Combat/Statuses/fracture.asset",
+      "icon": {
+        "assigned": true,
+        "path": "Assets/Art/UI/Combat/StatusIcons/fracture.png"
+      }
+    },
+    {
+      "id": "slowed",
+      "name_it": "Rallentato",
+      "path": "Assets/GameData/Combat/Statuses/slowed.asset",
+      "icon": {
+        "assigned": true,
+        "path": "Assets/Art/UI/Combat/StatusIcons/slowed.png"
+      }
+    },
+    {
+      "id": "bound",
+      "name_it": "Legato",
+      "path": "Assets/GameData/Combat/Statuses/bound.asset",
+      "icon": {
+        "assigned": true,
+        "path": "Assets/Art/UI/Combat/StatusIcons/bound.png"
+      }
+    },
+    {
+      "id": "immobilized",
+      "name_it": "Immobilizzato",
+      "path": "Assets/GameData/Combat/Statuses/immobilized.asset",
+      "icon": {
+        "assigned": true,
+        "path": "Assets/Art/UI/Combat/StatusIcons/immobilized.png"
+      }
+    },
+    {
+      "id": "silenced",
+      "name_it": "Silenziato",
+      "path": "Assets/GameData/Combat/Statuses/silenced.asset",
+      "icon": {
+        "assigned": true,
+        "path": "Assets/Art/UI/Combat/StatusIcons/silenced.png"
+      }
+    },
+    {
+      "id": "reduced_healing",
+      "name_it": "Cure Ridotte",
+      "path": "Assets/GameData/Combat/Statuses/reduced_healing.asset",
+      "icon": {
+        "assigned": true,
+        "path": "Assets/Art/UI/Combat/StatusIcons/reduced_healing.png"
+      }
+    },
+    {
+      "id": "bleeding",
+      "name_it": "Sanguinamento",
+      "path": "Assets/GameData/Combat/Statuses/bleeding.asset",
+      "icon": {
+        "assigned": true,
+        "path": "Assets/Art/UI/Combat/StatusIcons/bleeding.png"
+      }
+    },
+    {
+      "id": "stunned",
+      "name_it": "Stordito",
+      "path": "Assets/GameData/Combat/Statuses/stunned.asset",
+      "icon": {
+        "assigned": true,
+        "path": "Assets/Art/UI/Combat/StatusIcons/stunned.png"
+      }
+    },
+    {
+      "id": "provoked",
+      "name_it": "Provocato",
+      "path": "Assets/GameData/Combat/Statuses/provoked.asset",
+      "icon": {
+        "assigned": true,
+        "path": "Assets/Art/UI/Combat/StatusIcons/provoked.png"
+      }
+    },
+    {
+      "id": "off_balance",
+      "name_it": "Sbilanciato",
+      "path": "Assets/GameData/Combat/Statuses/off_balance.asset",
+      "icon": {
+        "assigned": true,
+        "path": "Assets/Art/UI/Combat/StatusIcons/off_balance.png"
+      }
+    },
+    {
+      "id": "weakened",
+      "name_it": "Indebolito",
+      "path": "Assets/GameData/Combat/Statuses/weakened.asset",
+      "icon": {
+        "assigned": true,
+        "path": "Assets/Art/UI/Combat/StatusIcons/weakened.png"
+      }
+    },
+    {
+      "id": "countercurrent",
+      "name_it": "Marea Contraria",
+      "path": "Assets/GameData/Combat/Statuses/countercurrent.asset",
+      "icon": {
+        "assigned": true,
+        "path": "Assets/Art/UI/Combat/StatusIcons/countercurrent.png"
+      }
+    },
+    {
+      "id": "abyssal_mark",
+      "name_it": "Marchio Abissale",
+      "path": "Assets/GameData/Combat/Statuses/abyssal_mark.asset",
+      "icon": {
+        "assigned": true,
+        "path": "Assets/Art/UI/Combat/StatusIcons/abyssal_mark.png"
+      }
+    },
+    {
+      "id": "exhausted",
+      "name_it": "Stremato",
+      "path": "Assets/GameData/Combat/Statuses/exhausted.asset",
+      "icon": {
+        "assigned": true,
+        "path": "Assets/Art/UI/Combat/StatusIcons/exhausted.png"
+      }
+    }
+  ],
+  "maps": [
+    {
+      "id": "gameplay_cheat_room",
+      "path": "Assets/Mapping/Prototype/MapArea_GameplayCheatRoom.asset",
+      "markers": [
+        {
+          "id": "central_hall",
+          "name_it": "Sala centrale",
+          "category": 0,
+          "fast_travel": true,
+          "icon": {
+            "assigned": false,
+            "path": null
+          }
+        },
+        {
+          "id": "shard_console",
+          "name_it": "Console del frammento",
+          "category": 1,
+          "fast_travel": true,
+          "icon": {
+            "assigned": false,
+            "path": null
+          }
+        },
+        {
+          "id": "weather_terminal",
+          "name_it": "Terminale meteorologico",
+          "category": 1,
+          "fast_travel": true,
+          "icon": {
+            "assigned": false,
+            "path": null
+          }
+        },
+        {
+          "id": "memory_stone",
+          "name_it": "Pietra della memoria",
+          "category": 0,
+          "fast_travel": false,
+          "icon": {
+            "assigned": false,
+            "path": null
+          }
+        },
+        {
+          "id": "route_rest_site",
+          "name_it": "Luogo di sosta",
+          "category": 1,
+          "fast_travel": false,
+          "icon": {
+            "assigned": false,
+            "path": null
+          }
+        },
+        {
+          "id": "route_shortcut",
+          "name_it": "Scorciatoia di manutenzione",
+          "category": 0,
+          "fast_travel": false,
+          "icon": {
+            "assigned": false,
+            "path": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "chapter01_arena",
+      "path": "Assets/Mapping/Story/Chapter01/MapArea_Chapter01_Arena.asset",
+      "markers": []
+    },
+    {
+      "id": "chapter01_cells",
+      "path": "Assets/Mapping/Story/Chapter01/MapArea_Chapter01_Cells.asset",
+      "markers": []
+    },
+    {
+      "id": "chapter01_sa_domu",
+      "path": "Assets/Mapping/Story/Chapter01/MapArea_Chapter01_SaDomu.asset",
+      "markers": []
+    },
+    {
+      "id": "chapter01_veins",
+      "path": "Assets/Mapping/Story/Chapter01/MapArea_Chapter01_Veins.asset",
+      "markers": []
+    }
+  ],
+  "status_pngs": [
+    "Assets/Art/UI/Combat/StatusIcons/abyssal_mark.png",
+    "Assets/Art/UI/Combat/StatusIcons/barrier.png",
+    "Assets/Art/UI/Combat/StatusIcons/bearer_burden.png",
+    "Assets/Art/UI/Combat/StatusIcons/bleeding.png",
+    "Assets/Art/UI/Combat/StatusIcons/bound.png",
+    "Assets/Art/UI/Combat/StatusIcons/burden_anchor.png",
+    "Assets/Art/UI/Combat/StatusIcons/charging.png",
+    "Assets/Art/UI/Combat/StatusIcons/clarity.png",
+    "Assets/Art/UI/Combat/StatusIcons/concordant_steps.png",
+    "Assets/Art/UI/Combat/StatusIcons/control_resistance.png",
+    "Assets/Art/UI/Combat/StatusIcons/countercurrent.png",
+    "Assets/Art/UI/Combat/StatusIcons/defending.png",
+    "Assets/Art/UI/Combat/StatusIcons/defense_up.png",
+    "Assets/Art/UI/Combat/StatusIcons/delay_immunity.png",
+    "Assets/Art/UI/Combat/StatusIcons/dike_guard.png",
+    "Assets/Art/UI/Combat/StatusIcons/dodging.png",
+    "Assets/Art/UI/Combat/StatusIcons/exhausted.png",
+    "Assets/Art/UI/Combat/StatusIcons/exposed.png",
+    "Assets/Art/UI/Combat/StatusIcons/focus.png",
+    "Assets/Art/UI/Combat/StatusIcons/fracture.png",
+    "Assets/Art/UI/Combat/StatusIcons/haste.png",
+    "Assets/Art/UI/Combat/StatusIcons/immobilized.png",
+    "Assets/Art/UI/Combat/StatusIcons/modifier.png",
+    "Assets/Art/UI/Combat/StatusIcons/off_balance.png",
+    "Assets/Art/UI/Combat/StatusIcons/protected.png",
+    "Assets/Art/UI/Combat/StatusIcons/provoked.png",
+    "Assets/Art/UI/Combat/StatusIcons/reduced_healing.png",
+    "Assets/Art/UI/Combat/StatusIcons/shared_burden.png",
+    "Assets/Art/UI/Combat/StatusIcons/silenced.png",
+    "Assets/Art/UI/Combat/StatusIcons/slowed.png",
+    "Assets/Art/UI/Combat/StatusIcons/stunned.png",
+    "Assets/Art/UI/Combat/StatusIcons/thread.png",
+    "Assets/Art/UI/Combat/StatusIcons/unsevered_thread.png",
+    "Assets/Art/UI/Combat/StatusIcons/vigor.png",
+    "Assets/Art/UI/Combat/StatusIcons/weakened.png"
+  ],
+  "status_pngs_not_referenced_by_status_definitions": [
+    "Assets/Art/UI/Combat/StatusIcons/barrier.png",
+    "Assets/Art/UI/Combat/StatusIcons/charging.png",
+    "Assets/Art/UI/Combat/StatusIcons/defending.png",
+    "Assets/Art/UI/Combat/StatusIcons/dodging.png",
+    "Assets/Art/UI/Combat/StatusIcons/modifier.png"
+  ],
+  "player_marker": "Assets/Art/UI/Map/PlayerMapMarker.png",
+  "source_sha256": {
+    "Assets/GameData/Combat/CombatContentCatalog.asset": "33d36e2d78b80233dd6d25e754cfa80df9e048e148de1c2bbe0952809a1056bf",
+    "Assets/GameData/Combat/Statuses/abyssal_mark.asset": "6fd4cc00dcfd2efd95eab2e0df1c74603df53c87ae8ab34b24249ac714309f9c",
+    "Assets/GameData/Combat/Statuses/bearer_burden.asset": "452ebd031a7343b6ccb744ff33242186f9998fcf7fc487c1a7e8ab5ccf79f77a",
+    "Assets/GameData/Combat/Statuses/bleeding.asset": "9346309b4419219e26cf828a7643242382ce01038d69aeef305a6a5d6a8ad01c",
+    "Assets/GameData/Combat/Statuses/bound.asset": "d223403ffba0dbae8023062cedd648a3b4fc1165fb2049e465d6c2b1c86023b5",
+    "Assets/GameData/Combat/Statuses/burden_anchor.asset": "13aa95b48cdf5a297c7b9abf58d320984c8349fcdf549caf59f3f2d6af37cc80",
+    "Assets/GameData/Combat/Statuses/clarity.asset": "4e815e675b9742f29d53bcc4b80be162847662c7880b85cf75d213382a9ef35b",
+    "Assets/GameData/Combat/Statuses/concordant_steps.asset": "0537bd4086b4747145f7e837f075bf4d1e81844c6bc45c87f761415b4eb11fe9",
+    "Assets/GameData/Combat/Statuses/control_resistance.asset": "bdc228bca97de79779a8d203b06572a378ffab9d1670e870b7be5e39d6130274",
+    "Assets/GameData/Combat/Statuses/countercurrent.asset": "a6bdd80f4f27bc31bbb2465deaae0ce57b5cc92d98fe8f5afaf95f3bffb943c9",
+    "Assets/GameData/Combat/Statuses/defense_up.asset": "961163e4f12b05965bc30b8fdfcf010deed59c7c3f0ba226c9e7ea43efe2bdf0",
+    "Assets/GameData/Combat/Statuses/delay_immunity.asset": "63dbd8d7a57c204ca69cf102d572737c7415a8b29e4220201048b4b3cee2b23f",
+    "Assets/GameData/Combat/Statuses/dike_guard.asset": "2bbc4ffb9289eac1441d4cbcfbf96b7169aeb392ffcb09f7a1876e65b78b4aa2",
+    "Assets/GameData/Combat/Statuses/exhausted.asset": "bb27737b0d2a94ad7705f95bd64bd68ce67499408c84cc76aae954f169e45019",
+    "Assets/GameData/Combat/Statuses/exposed.asset": "f6c7965b9196e7ad8e138f812f6962ee430f4173a4707f94f225ba46086c1fb7",
+    "Assets/GameData/Combat/Statuses/focus.asset": "78eadc79063a60a139c8b155853316cb539a294fbd388bf665bad5fbc016fd14",
+    "Assets/GameData/Combat/Statuses/fracture.asset": "9fa97565f6126af2f0fab66be70bd2700dda3971a8192fdbdca4e5ed48d0709a",
+    "Assets/GameData/Combat/Statuses/haste.asset": "a97b49ac5b9a784e56d5d1f27ccb04bbf9d76d2a74ebcad268ab5df4d063c4b8",
+    "Assets/GameData/Combat/Statuses/immobilized.asset": "22089591aac04ee4fb527461e6d42933a571ca16b303b3963e64f4c8176b14d3",
+    "Assets/GameData/Combat/Statuses/off_balance.asset": "72485df151c3235f881934cf84f517e9a59db04ce23c95a468b119abc2e0bef3",
+    "Assets/GameData/Combat/Statuses/protected.asset": "07870f73621736145b7647a003a5a3503e7a35a11d34a2e116069fb27fb4eaf2",
+    "Assets/GameData/Combat/Statuses/provoked.asset": "e37fd5566cd70aeb368853e36c1de90d247c7dd8035c0fb3746afc1a8cf383f9",
+    "Assets/GameData/Combat/Statuses/reduced_healing.asset": "4eaeeab45bba2ed62c04aa747dbd1714b28e22a37c6bdbaf85c0d8ab7aa861ed",
+    "Assets/GameData/Combat/Statuses/shared_burden.asset": "94654479a1c84abb96c56e1b18e471a4a60cc680b71e0a4f15c71d66b5491777",
+    "Assets/GameData/Combat/Statuses/silenced.asset": "8f3beb4d3c2be3c441a46e282a129be58bc6b3a7033453a7a2ede417bc7574f8",
+    "Assets/GameData/Combat/Statuses/slowed.asset": "16965bc3bccefb404091bc4d114b622f358f3895ee42379331420eb7d1d1b9be",
+    "Assets/GameData/Combat/Statuses/stunned.asset": "8ae4d75660fad7e5e3d3e2bfd34cdb283637428d7f94363e9ee77c865edac748",
+    "Assets/GameData/Combat/Statuses/thread.asset": "c86f1f4863bfc4a8c05c2fe496e8cc1871816392e06f05fa0f0f2856b79f9d04",
+    "Assets/GameData/Combat/Statuses/unsevered_thread.asset": "a4cb1424bbaee4416be10fa7bb777f520f43e07a3910ee3f3918941ca25d2a41",
+    "Assets/GameData/Combat/Statuses/vigor.asset": "3dec6a3e2212acdd0519e729a3a62b10df8bf56c8dbecd934c41164c3d7b3b20",
+    "Assets/GameData/Combat/Statuses/weakened.asset": "b55abd6ccb40c2ed99f0b1d59189a3312f76f6d939cedecb95bb40489c79f391",
+    "Assets/GameData/Items/Consumables/bronze_powder.asset": "c76aa684bee0076c461336f9d360c50896995efe2af2d96f10d42ab8125ce1b7",
+    "Assets/GameData/Items/Consumables/clear_infusion.asset": "02fc2885758d6872d0f13eff440b2a937575ce6239e4e9b87bd0d6ba7fe37e3a",
+    "Assets/GameData/Items/Consumables/golden_sip.asset": "35984321b1454ff2c98bdca327e76e50fb95b13f05a368a47536564512f3203c",
+    "Assets/GameData/Items/Consumables/linen_bandage.asset": "d19ae52b828b801e52abf550cce2fe27295631af738116059eecf9b4025d059a",
+    "Assets/GameData/Items/Consumables/medicinal_poultice.asset": "fbfd965882087ac264403bbfa98952ae28d02c6b6ad2560b8cc9b196514fd24a",
+    "Assets/GameData/Items/Consumables/memory_fragment.asset": "5c4623d08463f3d2d85deac95b62e2164883e2bd3ac988c87a203aebfb0da36e",
+    "Assets/GameData/Items/Consumables/preserved_breath.asset": "8940653243f29e594cfb94f0071034ec91b780ddfb89f2e2016fa61e32f4aeb6",
+    "Assets/GameData/Items/Consumables/purified_salt.asset": "777726fbb1f984f6f56561a50a8fd3fd201f6f449ecff335655c969406be7e25",
+    "Assets/GameData/Items/Consumables/resonant_fragment.asset": "1eae4c1a23c709a31f6b06d7f3d6ee1cea17dfc1deb98ceb1880c866cfc94524",
+    "Assets/GameData/Items/Consumables/still_water.asset": "6e03e776503b43edd907815ef31a4508a77574eef4ad7553ebb259cd2e85c61c",
+    "Assets/GameData/Items/Consumables/taut_cord.asset": "ce4151b87f3d5e4101958d7ce704356fc91a954b23fd70c82b849008a9ab3098",
+    "Assets/GameData/Items/Consumables/three_villages_preparation.asset": "856a75fbcef584f03c242874fd6a74df0104766f48b0b3e59a3de93f2a82c7f8",
+    "Assets/GameData/Items/Consumables/vein_core.asset": "3eade73a676fb9ca0ef46bbdcbc4a43723c15a019f7f82aaa80c783cd7fabff5",
+    "Assets/GameData/Items/Consumables/waking_salts.asset": "41a1db81a415be24f220382b5a1726cbd398dc53fbf3b76736291a3f27ca9f9b",
+    "Assets/GameData/Items/ItemCatalog.asset": "069e1c6765d8c7aac1c5061365a8bf2d50026b4e252ffdf80ab3f9342cb7ecc5",
+    "Assets/GameData/Items/Talismans/abyss_scale.asset": "4d581e8da03a3c7ff2c4d0cada9e64cd2f10ff055480328ae2f4f29f841dcbfb",
+    "Assets/GameData/Items/Talismans/amber_thread.asset": "bbecfcefb75208e99eb50635f4fc0590caa9e760c10707d8c3a63d90b24dadb8",
+    "Assets/GameData/Items/Talismans/amber_vial.asset": "cead37ba107edb161c22423a3b61d3fcaad7c37f070ad020bfedc4cfe7cd7259",
+    "Assets/GameData/Items/Talismans/bare_stone.asset": "0c7ab9f7686768b29df33185c4cb94276b105fdc34ae8f0572b366b242f64cfd",
+    "Assets/GameData/Items/Talismans/broken_mask.asset": "df8cbae9e21dea81201dd6e0dfcf4ed58e62ad2d1cdd2bdaf93f61dc6f67ea37",
+    "Assets/GameData/Items/Talismans/broken_seal.asset": "2bfccaec832843ee0f7427a68729105b732fe6b9a2b61004f2b707dc6838cc54",
+    "Assets/GameData/Items/Talismans/bulkhead_stone.asset": "9c997532d62721f98a7d1524053eea0b69334f8bf0fc22bafd5335ffe986d959",
+    "Assets/GameData/Items/Talismans/common_cup.asset": "b85ab7d11a9e6e543428cd6437b1baa7ad5a44265be016ae3134ccc64a8c1598",
+    "Assets/GameData/Items/Talismans/current_ring.asset": "187d0b35c03b7625a4dbb0c0ae0f9bde8bc4c06285ba198cba7214cd1cf07aa6",
+    "Assets/GameData/Items/Talismans/drivers_rope.asset": "28d5be2f4e4ff7d605bc7fe1cfbbd5aa8f0168d52952a7a56c530e244bc1162a",
+    "Assets/GameData/Items/Talismans/open_knot.asset": "749db141fd6e8d7702326ea3be1f04152d2254fc829e1c5ae34a6584606a0683",
+    "Assets/GameData/Items/Talismans/pit_tooth.asset": "8ec2a909185272daecf83f9533a8d66dbf9ed7caaa9dab57e83db91cfce6f8a8",
+    "Assets/GameData/Items/Talismans/resonant_stone.asset": "3599b51a235d12edc93c43f59abf11a897c4f068d75040bc923f3ed5467e8f4b",
+    "Assets/GameData/Items/Talismans/salt_crystal.asset": "ab3cbf56e63f5206da8ab724098ac54377e188ec060a1b8b26d8a3418804877c",
+    "Assets/GameData/Items/Talismans/salt_eye.asset": "c2fff45916440aae9d365e4bd46b4ffa69a2f07eeb5f0a35ff6897c3cf4faa3d",
+    "Assets/GameData/Items/Talismans/unbroken_thread.asset": "753e01a7b5d147a9de4097657e9a6d6a0daca34809513ae334c4353896a712be",
+    "Assets/GameData/Items/Talismans/white_fragment.asset": "b2b4a45d89a8614e1dcd5f118a7676ca3832f2d7ed7b4af7c610c09b20d854d8",
+    "Assets/Mapping/Prototype/MapArea_GameplayCheatRoom.asset": "aa38c2dd74eec393bf79e4f17f9a1d64b3f7839872f335d326cc547b97a16b19",
+    "Assets/Mapping/Story/Chapter01/MapArea_Chapter01_Arena.asset": "2a40ca124b2571d9b27faab74db30354cdd6b71bcd73819323ae0df92d0e94ed",
+    "Assets/Mapping/Story/Chapter01/MapArea_Chapter01_Cells.asset": "74bfb6a232a767f067dd8ccd3ac1aceb7815b3157b780f2a58c2c8e083ebff18",
+    "Assets/Mapping/Story/Chapter01/MapArea_Chapter01_SaDomu.asset": "d96e7aa255862fc1ecfaa043099087c2879255ed66308bac46cbb52b13cd6bf0",
+    "Assets/Mapping/Story/Chapter01/MapArea_Chapter01_Veins.asset": "2e0eb827a3f651da41754097f0c4f42c5d1ec5249bd4b696e79af9ccf7a1d943",
+    "Assets/Resources/UI/InputGlyphCatalog.asset": "8454196b419c45a651f9c1c7bfd05fde9d6b41a2ece1c778b0b21417eccd2287"
+  },
+  "problems": []
+}

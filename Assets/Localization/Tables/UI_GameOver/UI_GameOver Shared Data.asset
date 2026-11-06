@@ -43,6 +43,26 @@ MonoBehaviour:
     m_Key: main_menu
     m_Metadata:
       m_Items: []
+  - m_Id: 32988310117257216
+    m_Key: last_save_label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32988310142423040
+    m_Key: save_unavailable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32988310142423041
+    m_Key: recovery_unavailable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32988310142423042
+    m_Key: recovery_failed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32988310142423043
+    m_Key: recovery_scene_unavailable
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

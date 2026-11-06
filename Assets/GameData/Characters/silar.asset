@@ -29,11 +29,16 @@ MonoBehaviour:
     englishFallback: Calm, morbidly ironic and compassionate without offering false
       reassurance, Silar never promises an impossible cure. Under pressure he becomes
       coldly precise.
-    italianFallback: Calmo, macabramente ironico e compassionevole senza offrire false
-      rassicurazioni, Silar non promette cure impossibili. Sotto pressione diventa
-      freddamente preciso.
+    italianFallback: Calmo, macabramente ironico e compassionevole senza offrire
+      false rassicurazioni, Silar non promette cure impossibili. Sotto pressione
+      diventa freddamente preciso.
   role: 3
-  nature: 0
+  nature: 4
+  identityConfigured: 1
+  bodyKind: 0
+  element: 5
+  basicAttackElement: 0
+  natureRevealFlag: 
   affinityType: 1
   basicAttackType: 1
   baseCriticalChance: 0.05
@@ -52,6 +57,15 @@ MonoBehaviour:
     defense: 72
     technique: 100
     speed: 47
+    accuracy: 106
+    evasion: 9
+  useCustomLevelHundredStats: 1
+  levelHundredStats:
+    maxHealth: 991
+    attack: 97
+    defense: 101
+    technique: 271
+    speed: 124
     accuracy: 106
     evasion: 9
   techniques:

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4db105bba4b36e4f193e37de86d64c68, type: 3}
   m_Name: CombatBalance_Normal
   m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Combat.CombatBalanceProfile
-  maximumLevel: 30
+  maximumLevel: 100
   maximumEnergy: 100
   battleStartEnergy: 30
   maximumCombatantsPerSide: 4

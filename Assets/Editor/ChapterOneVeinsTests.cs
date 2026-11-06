@@ -231,15 +231,15 @@ namespace DiviniumShardana.Editor.Tests
             Assert.That(session.EnemyActions.All(action => action.Command == CombatCommandType.Attack &&
                 action.TargetRuntimeIds.Single() == party[1].RuntimeId), Is.True);
             Assert.That(session.EnemyActions.Intersect(intentions), Is.Empty);
-            enemies[0].IntentRevealed = true;
+            enemies[0].IsAnalyzed = true;
             foreach (var combatant in party)
                 session.TryQueuePlayerAction(new CombatActionSelection(combatant.RuntimeId, CombatCommandType.Defend), out _);
             session.PrepareRound();
-            Assert.That(enemies[0].IntentRevealed, Is.True, "Analysis should remain available during the next selection/preview.");
+            Assert.That(enemies[0].IsAnalyzed, Is.True, "Analysis should remain available during the next selection.");
             session.ReturnToSelection(); session.PrepareRound();
-            Assert.That(enemies[0].IntentRevealed, Is.True, "Undo must not consume analysis.");
+            Assert.That(enemies[0].IsAnalyzed, Is.True, "Undo must not consume analysis.");
             session.BeginResolution();
-            Assert.That(enemies[0].IntentRevealed, Is.False, "Analysis expires at the next confirmation, not battle end.");
+            Assert.That(enemies[0].IsAnalyzed, Is.False, "Analysis expires when the next round starts resolving, not battle end.");
         }
 
         [Test]

@@ -184,8 +184,10 @@ namespace DiviniumShardana.Editor.Tests
         [Test]
         public void OrdinaryTechniquesKeepTheirExistingDefaults()
         {
+            var newKitIds = ExpandedCombatRosterBuilder.ReadContract().techniques.Select(move => move.id).ToArray();
             var techniques = AssetDatabase.FindAssets("t:TechniqueDefinition", new[] { "Assets/GameData/Combat" })
                 .Select(guid => AssetDatabase.LoadAssetAtPath<TechniqueDefinition>(AssetDatabase.GUIDToAssetPath(guid)))
+                .Where(technique => !newKitIds.Contains(technique.TechniqueId))
                 .Where(technique => technique.TechniqueId != "c1.checkpoint_lunge" && technique.TechniqueId != "c1.outlet_discharge" &&
                     technique.TechniqueId != "c1.maintenance_discharge");
             foreach (var technique in techniques)

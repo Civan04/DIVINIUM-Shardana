@@ -22,7 +22,8 @@ namespace DiviniumShardana.UI
         Display,
         Keyboard,
         Controller,
-        Accessibility
+        Accessibility,
+        Language
     }
 
     [Serializable]
@@ -55,6 +56,7 @@ namespace DiviniumShardana.UI
         public Button keyboardCategoryButton;
         public Button controllerCategoryButton;
         public Button accessibilityCategoryButton;
+        public Button languageCategoryButton;
         public Button hubBackButton;
         public MainMenuSettingsPageView audioPage;
         public MainMenuSettingsPageView gameplayPage;
@@ -63,6 +65,7 @@ namespace DiviniumShardana.UI
         public MainMenuSettingsPageView keyboardPage;
         public MainMenuSettingsPageView controllerPage;
         public MainMenuSettingsPageView accessibilityPage;
+        public MainMenuSettingsPageView languagePage;
         public Slider masterVolumeSlider;
         public Slider musicVolumeSlider;
         public Slider sfxVolumeSlider;
@@ -171,6 +174,7 @@ namespace DiviniumShardana.UI
             controllerCategoryButton != null && accessibilityCategoryButton != null && hubBackButton != null &&
             HasPage(audioPage) && HasPage(gameplayPage) && HasPage(graphicsPage) && HasPage(displayPage) &&
             HasPage(keyboardPage) && HasPage(controllerPage) && HasPage(accessibilityPage) &&
+            languageCategoryButton != null && HasPage(languagePage) &&
             masterVolumeSlider != null && musicVolumeSlider != null && sfxVolumeSlider != null && uiVolumeSlider != null &&
             audioOutputButton != null && dynamicRangeButton != null &&
             muteAudioWhenUnfocusedButton != null && autoAdvanceButton != null &&
@@ -555,6 +559,8 @@ namespace DiviniumShardana.UI
         private GameSettingsData displayRollback;
         private SharedSettingsPage? activePage;
         private SharedSettingsPage? pendingBackPage;
+        private bool savedItalian;
+        private bool draftItalian;
         private CanvasGroup unsavedReturnGroup;
         private CanvasGroup displayReturnGroup;
         private IDisposable rebindSubscription;
@@ -578,6 +584,7 @@ namespace DiviniumShardana.UI
             RefreshDisplayOptions();
             saved = LoadSettings();
             draft = saved.Clone();
+            savedItalian = draftItalian = host.isItalian?.Invoke() == true;
             ApplyAll(saved);
             WireView();
             RefreshLanguage();
@@ -597,6 +604,7 @@ namespace DiviniumShardana.UI
             RefreshDisplayOptions();
             saved = LoadSettings();
             draft = saved.Clone();
+            savedItalian = draftItalian = host.isItalian?.Invoke() == true;
             isOpen = true;
             Show(view.root, true);
             ShowHub();
@@ -706,6 +714,9 @@ namespace DiviniumShardana.UI
             RegisterPage(SharedSettingsPage.Accessibility, view.accessibilityPage,
                 "Adjust readability, motion, contrast, and subtitle preferences.",
                 "Regola leggibilita, movimento, contrasto e preferenze sottotitoli.");
+            RegisterPage(SharedSettingsPage.Language, view.languagePage,
+                "Choose the interface and text language, then confirm to apply it.",
+                "Scegli la lingua dell'interfaccia e dei testi, poi conferma per applicarla.");
         }
 
         private void RegisterPage(SharedSettingsPage page, MainMenuSettingsPageView pageView, string englishHelp, string italianHelp)
@@ -716,8 +727,9 @@ namespace DiviniumShardana.UI
 
         private void WireView()
         {
-            BindButton(view.englishButton, () => host.setItalian?.Invoke(false));
-            BindButton(view.italianButton, () => host.setItalian?.Invoke(true));
+            BindButton(view.englishButton, () => Change(SharedSettingsPage.Language, () => draftItalian = false));
+            BindButton(view.italianButton, () => Change(SharedSettingsPage.Language, () => draftItalian = true));
+            BindButton(view.languageCategoryButton, () => OpenPage(SharedSettingsPage.Language));
             BindButton(view.audioCategoryButton, () => OpenPage(SharedSettingsPage.Audio));
             BindButton(view.gameplayCategoryButton, () => OpenPage(SharedSettingsPage.Gameplay));
             BindButton(view.graphicsCategoryButton, () => OpenPage(SharedSettingsPage.Graphics));
@@ -912,7 +924,7 @@ namespace DiviniumShardana.UI
             Show(view.displayConfirmDialog, false);
             Show(view.hub, true);
             UpdateLanguageButtons();
-            Select(view.audioCategoryButton);
+            Select(view.gameplayCategoryButton);
         }
 
         private void Close()
@@ -971,6 +983,7 @@ namespace DiviniumShardana.UI
             if (pendingBackPage.HasValue)
             {
                 CopyPage(saved, draft, pendingBackPage.Value);
+                if (pendingBackPage.Value == SharedSettingsPage.Language) draftItalian = savedItalian;
                 host.setStatus?.Invoke("Changes discarded.", "Modifiche scartate.");
             }
 
@@ -1003,6 +1016,17 @@ namespace DiviniumShardana.UI
 
         private void ApplyPage(SharedSettingsPage page)
         {
+            if (page == SharedSettingsPage.Language)
+            {
+                savedItalian = draftItalian;
+                host.setItalian?.Invoke(savedItalian);
+                RefreshPage(page);
+                SetPageHelp(page, new HelpCopy("Settings applied.", "Impostazioni confermate."));
+                host.setStatus?.Invoke("Settings applied.", "Impostazioni confermate.");
+                if (view.languagePage?.group != null && view.languagePage.group.gameObject.activeInHierarchy)
+                    Select(view.languagePage.applyButton);
+                return;
+            }
             bool wasDirty = IsPageDirty(page);
             if (page == SharedSettingsPage.Display && wasDirty)
             {
@@ -1038,6 +1062,10 @@ namespace DiviniumShardana.UI
         {
             switch (page)
             {
+                case SharedSettingsPage.Language:
+                    UpdateLanguageButtons();
+                    if (view.languagePage != null) view.languagePage.firstSelectable = draftItalian ? view.italianButton : view.englishButton;
+                    break;
                 case SharedSettingsPage.Audio:
                     RefreshAudioControls();
                     break;
@@ -1251,6 +1279,8 @@ namespace DiviniumShardana.UI
 
             switch (page)
             {
+                case SharedSettingsPage.Language:
+                    return draftItalian != savedItalian;
                 case SharedSettingsPage.Audio:
                     return !FloatEqual(draft.masterVolume, saved.masterVolume) || !FloatEqual(draft.musicVolume, saved.musicVolume) ||
                            !FloatEqual(draft.sfxVolume, saved.sfxVolume) || !FloatEqual(draft.uiVolume, saved.uiVolume) ||
@@ -2181,7 +2211,7 @@ namespace DiviniumShardana.UI
 
         private void UpdateLanguageButtons()
         {
-            bool italian = host.isItalian?.Invoke() == true;
+            bool italian = draftItalian;
             SetLanguageButtonVisual(view.englishButton, !italian);
             SetLanguageButtonVisual(view.italianButton, italian);
         }

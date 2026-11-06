@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: kaelo_hunt_in_the_dark
   m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Combat.TechniqueDefinition
   techniqueId: kaelo.hunt_in_the_dark
+  element: 6
   displayName:
     tableName: GameData
     entryKey: technique.kaelo.hunt_in_the_dark.name
@@ -21,19 +22,23 @@ MonoBehaviour:
   description:
     tableName: GameData
     entryKey: technique.kaelo.hunt_in_the_dark.description
-    englishFallback: Strikes once with Physical damage and once with Demonic damage.
-      Marked targets take 15% more damage and keep the Mark.
-    italianFallback: "Colpisce una volta con danno Fisico e una con danno Demoniaco.
-      I Marchiati subiscono il 15% di danni in pi\xF9 e conservano il Marchio."
+    englishFallback: Strikes once with non-elemental damage and once with Neikos
+      damage. Marked targets take 15% more damage and keep the Mark.
+    italianFallback: "Colpisce una volta con danno non elementale e una con danno
+      Neikos. I Marchiati subiscono il 15% di danni in pi\xF9 e conservano il Marchio."
   unlockLevel: 14
+  requiredProgressFlag: 
   energyCost: 60
   initiativePriority: 0
   target: 3
   allowSelfTarget: 1
   oncePerBattle: 0
+  requiresPreparation: 0
+  allowCritical: 1
   hits:
   - scalingStat: 1
     damageType: 1
+    element: 0
     coefficient: 1.2
     baseAccuracy: 100
     infallible: 0
@@ -45,6 +50,7 @@ MonoBehaviour:
     criticalWhenConditionalStatus: 0
   - scalingStat: 1
     damageType: 3
+    element: 6
     coefficient: 1.2
     baseAccuracy: 100
     infallible: 0

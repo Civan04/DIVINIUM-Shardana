@@ -47,6 +47,26 @@ MonoBehaviour:
     m_Localized: Return to main menu
     m_Metadata:
       m_Items: []
+  - m_Id: 32988310117257216
+    m_Localized: Last save
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32988310142423040
+    m_Localized: No save available
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32988310142423041
+    m_Localized: No recovery point is available.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32988310142423042
+    m_Localized: Recovery failed. Your saved data has not been overwritten.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32988310142423043
+    m_Localized: This scene is unavailable. Choose another recovery option.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

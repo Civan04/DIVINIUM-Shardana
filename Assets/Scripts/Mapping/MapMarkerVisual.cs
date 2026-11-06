@@ -18,6 +18,7 @@ namespace DiviniumShardana.Mapping
         public MapMarkerDefinition Definition => definition;
         public Button Button => button;
         public Text Label => label;
+        public Image IconImage => markerImage;
 
         public void ConfigureReferences(
             Button configuredButton,

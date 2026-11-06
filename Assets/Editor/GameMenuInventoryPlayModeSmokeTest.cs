@@ -49,6 +49,15 @@ namespace DiviniumShardana.Editor
             SessionState.SetBool(RunningKey, true);
             SessionState.EraseString(ErrorKey);
             EditorSceneManager.OpenScene(CheatRoomScenePath);
+            var saveSession = UnityEngine.Object.FindFirstObjectByType<GameSaveSession>(FindObjectsInactive.Include);
+            if (saveSession != null)
+            {
+                var data = new SerializedObject(saveSession);
+                data.FindProperty("loadActiveSlotOnStart").boolValue = false;
+                data.FindProperty("autoSaveOnQuit").boolValue = false;
+                data.FindProperty("autoSaveOnPause").boolValue = false;
+                data.ApplyModifiedPropertiesWithoutUndo();
+            }
             EditorApplication.EnterPlaymode();
         }
 
@@ -389,10 +398,13 @@ namespace DiviniumShardana.Editor
             view.inventoryTargetDropdown.value = 0;
             Require(view.inventoryUseButton.interactable,
                 "Memory Fragment should be valid for Kaelo.");
+            int healthBeforeLevel = party.FindMember("kaelo").currentHealth;
             view.inventoryUseButton.onClick.Invoke();
             Require(inventory.GetQuantity("memory_fragment") == 0 &&
                     party.FindMember("kaelo").level == 2,
                 "Memory Fragment did not grant one level or was not consumed.");
+            Require(party.FindMember("kaelo").currentHealth == healthBeforeLevel,
+                "A level-up unexpectedly healed Kaelo.");
 
             FindInventoryItem("clear_infusion").Button.onClick.Invoke();
             Require(!view.inventoryUseButton.interactable,
@@ -441,7 +453,7 @@ namespace DiviniumShardana.Editor
             Require(
                 party.FindMember("kaelo").level == 2 &&
                 party.FindMember("kaelo").currentHealth ==
-                    party.GetMaximumHealth(party.FindMember("kaelo")) &&
+                    save.party.members.Find(member => member.characterId == "kaelo").currentHealth &&
                 party.FindMember("kaelo").equippedTalismanId == "salt_crystal",
                 "Inventory-related party state did not survive the save round trip.");
         }

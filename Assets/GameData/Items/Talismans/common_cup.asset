@@ -16,8 +16,8 @@ MonoBehaviour:
   displayName:
     tableName: GameData
     entryKey: item.common_cup.name
-    englishFallback: Coppa Comune
-    italianFallback: Coppa Comune
+    englishFallback: Cup of Rest
+    italianFallback: Coppa del ristoro
   description:
     tableName: GameData
     entryKey: item.common_cup.description
@@ -27,7 +27,7 @@ MonoBehaviour:
   rarity: 2
   maximumQuantity: 1
   purchasePrice: -1
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 0a31478fe3550f7a9a8da1a4eadf8bd5, type: 3}
   effectKind: 9
   primaryValue: 0.15
   secondaryValue: 0

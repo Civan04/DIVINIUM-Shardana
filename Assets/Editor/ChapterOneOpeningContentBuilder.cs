@@ -22,7 +22,7 @@ namespace DiviniumShardana.Editor
             "E farmi uscire?", "Posso darti il potere di provarci. Se accetti il patto.", "Accetto."
         };
         public static readonly string[] TutorialLines = {
-            "Scegli un comando per Kaelo, poi conferma. L'ordine delle azioni dipende dalla Velocità e dal comando scelto.",
+            "Scegli un comando per Kaelo e il bersaglio, se richiesto. Il turno parte dopo l'ultima scelta. Puoi tornare indietro prima di completarla.",
             "Gli HP indicano quanta resistenza ti rimane. Controllali prima di scegliere la prossima azione.",
             "Le tecniche consumano Energia. Attacco, Difendi e Schiva permettono di recuperarla; Cura non ne genera.",
             "Attacco colpisce un avversario e genera 10 Energia.",
@@ -31,7 +31,7 @@ namespace DiviniumShardana.Editor
             "Cura recupera una parte degli HP. Kaelo può usarla una sola volta in questo combattimento.",
             "Occhio dell'Abisso è disponibile tra le tecniche. Costo: 25 Energia.",
             "Seleziona Occhio dell'Abisso e scegli il Guerriero come bersaglio del Marchio. La lettura riguarda la formazione avversaria presente.",
-            "Occhio rivela i dettagli delle intenzioni fino alla conferma della tua prossima selezione. Il Marchio sul bersaglio dura 3 round. Il prossimo attacco di Kaelo contro di lui non mancherà."
+            "Occhio analizza affinita e resistenze della formazione presente, non le azioni future. Il Marchio sul bersaglio dura 3 round. Il prossimo attacco di Kaelo contro di lui non manchera."
         };
 
         public static void ConfigureCellObservations(WorldPointOfInterestInteractable point)

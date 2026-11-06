@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: c1_checkpoint_lunge
   m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Combat.TechniqueDefinition
   techniqueId: c1.checkpoint_lunge
+  element: 0
   displayName:
     tableName: GameData
     entryKey: technique.c1.checkpoint_lunge.name
@@ -35,6 +36,7 @@ MonoBehaviour:
   hits:
   - scalingStat: 1
     damageType: 1
+    element: 0
     coefficient: 1.5
     baseAccuracy: 100
     infallible: 0

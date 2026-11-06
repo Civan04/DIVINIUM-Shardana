@@ -1,0 +1,70 @@
+{
+  "status": "user_approved_full_ordeal_track_integrated",
+  "furnace_version": "0.6.8.3",
+  "native_format": 127,
+  "module_sha256": "20f0c70a5c003fe59d61acfa3a85cdb062dc0ef25d9a947de2a9a778547bdd0d",
+  "sample_manifest_sha256": "03aef53e4377d3d704624156638792d7f1a90592b566318ed8d8c425df5e6ebb",
+  "audio_origin": "Original full Ordalia score; strings, quiet organ, pizzicato and frame drums from CC0 VCSL/VSCO-2-CE. Approved relative tuning, no piano, vocals or claimed authentic Sardinian recordings. Native Furnace YMZ280B.",
+  "sample_rate": 44100,
+  "channels": 2,
+  "pcm_bits": 16,
+  "time_signature": "4/4",
+  "quarter_bpm": 112.5,
+  "intro_seconds": 8.533333333333333,
+  "cycle_seconds": 68.26666666666667,
+  "runtime_opening_seconds": 76.8,
+  "runtime_opening_wrap_delta_full_scale": [
+    0.0,
+    0.0
+  ],
+  "postprocessing": "Exact cycle trimming; 4s preview-only fade, no loop fade or export normalization",
+  "checks": {
+    "preview": {
+      "duration_seconds": 85.33333333333333,
+      "peak_dbfs": -13.156318996194196,
+      "rms_dbfs": -29.47091993203844,
+      "clipped_samples": 0,
+      "stereo_difference_samples": 3646188
+    },
+    "loop": {
+      "duration_seconds": 68.26666666666667,
+      "peak_dbfs": -13.174420891536707,
+      "rms_dbfs": -29.081254462307413,
+      "clipped_samples": 0,
+      "stereo_difference_samples": 2920402,
+      "wrap_delta_full_scale": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "not_verified_by_renderer": [
+    "Artistic approval and physical speaker/headphone audition",
+    "Unity playback and integration: see operational note"
+  ],
+  "Ordeal_Preview.wav_sha256": "7577155c264e0e5efa4e2bd4361e47af23cbba95cbcf6ac9a28c77ec90a8125e",
+  "Ordeal_Loop.wav_sha256": "3f64439ae49d1e68f8fcbb1da7a1ce4352d237498a5121cff36e79e3cf391d0c",
+  "Ordeal_Intro.wav_sha256": "acfff9997ab5311e1cd131bef0e778e64db6ad5167602d43919c5fd39e725d94",
+  "retained_reference": {
+    "file": "Ordeal_Reference.wav",
+    "sha256": "7577155c264e0e5efa4e2bd4361e47af23cbba95cbcf6ac9a28c77ec90a8125e"
+  },
+  "replaced_rejected_master_sha256": "a40a237ba343a36678247420c7383f9ce3b292341a93725356c3dad2126f2ecf",
+  "metering": {
+    "integrated_lufs": -27.5,
+    "true_peak_dbfs": -13.2,
+    "loop_phrase_rms_dbfs": [
+      -29.542701729377676,
+      -28.898161004408177,
+      -29.810628476868757,
+      -28.94431315511853,
+      -28.586732534237914,
+      -28.47208087573189,
+      -28.77449837219697,
+      -29.854212121645602
+    ],
+    "section_rms_spread_db": 1.3821312459137118
+  },
+  "export_retention": "Only the approved reference is retained. Native cycles and derived Intro/Loop WAVs were deleted with the temporary directory.",
+  "approval_date": "2026-11-06"
+}

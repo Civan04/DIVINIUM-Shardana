@@ -7,6 +7,8 @@ namespace DiviniumShardana.SaveSystem
     public static class GameProgressFlags
     {
         public const string PactActive = "GF01_PACT_ACTIVE";
+        // Granted only by the authored identity reveal, not recruitment or ordinary analysis.
+        public const string JonahNatureRevealed = "knowledge.nature.jonah";
         public const string JonahJoined = "GF01_JONAH_JOINED";
         public const string VeinsPatrolActive = "GF01_VEINS_PATROL_ACTIVE";
         public const string VeinsCleared = "GF01_VEINS_CLEARED";

@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: c1_outlet_redistribution
   m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Combat.TechniqueDefinition
   techniqueId: c1.outlet_redistribution
+  element: 2
   displayName:
     tableName: GameData
     entryKey: technique.c1.outlet_redistribution.name

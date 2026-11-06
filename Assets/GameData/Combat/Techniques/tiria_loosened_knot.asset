@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: tiria_loosened_knot
   m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Combat.TechniqueDefinition
   techniqueId: tiria.loosened_knot
+  element: 4
   displayName:
     tableName: GameData
     entryKey: technique.tiria.loosened_knot.name
@@ -21,16 +22,19 @@ MonoBehaviour:
   description:
     tableName: GameData
     entryKey: technique.tiria.loosened_knot.description
-    englishFallback: Removes one control effect, advances an ally in the timeline
-      and grants Evasion.
-    italianFallback: Rimuove un controllo, anticipa un alleato nella timeline e gli
-      concede Schiva.
+    englishFallback: Removes one control effect, advances an ally's pending action
+      by 25 Initiative and grants 15 Evasion until their next action.
+    italianFallback: Rimuove un controllo, anticipa di 25 Iniziativa l'azione ancora
+      pendente di un alleato e gli concede 15 Schivata fino alla prossima azione.
   unlockLevel: 1
+  requiredProgressFlag: 
   energyCost: 25
   initiativePriority: 0
   target: 1
   allowSelfTarget: 1
   oncePerBattle: 0
+  requiresPreparation: 0
+  allowCritical: 1
   hits: []
   effects:
   - effectKind: 9
@@ -40,16 +44,6 @@ MonoBehaviour:
     primaryValue: 0
     secondaryValue: 0
     durationRounds: 0
-    requiresSuccessfulHit: 0
-    requiresConditionalHit: 0
-    excludeActor: 0
-  - effectKind: 2
-    recipient: 0
-    modifierKind: 12
-    status: {fileID: 0}
-    primaryValue: 25
-    secondaryValue: 0
-    durationRounds: 1
     requiresSuccessfulHit: 0
     requiresConditionalHit: 0
     excludeActor: 0
@@ -65,7 +59,7 @@ MonoBehaviour:
     excludeActor: 0
   - effectKind: 2
     recipient: 0
-    modifierKind: 5
+    modifierKind: 13
     status: {fileID: 0}
     primaryValue: 15
     secondaryValue: 0

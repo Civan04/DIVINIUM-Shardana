@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: silar_recall_of_breaths
   m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Combat.TechniqueDefinition
   techniqueId: silar.recall_of_breaths
+  element: 5
   displayName:
     tableName: GameData
     entryKey: technique.silar.recall_of_breaths.name
@@ -26,11 +27,14 @@ MonoBehaviour:
     italianFallback: "Una volta per battaglia rianima tutti gli alleati KO. Se \xE8
       uno solo, ritorna con pi\xF9 salute."
   unlockLevel: 22
+  requiredProgressFlag: 
   energyCost: 100
   initiativePriority: 0
   target: 2
   allowSelfTarget: 1
   oncePerBattle: 1
+  requiresPreparation: 0
+  allowCritical: 1
   hits: []
   effects:
   - effectKind: 5

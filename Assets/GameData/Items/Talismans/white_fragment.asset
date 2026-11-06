@@ -16,20 +16,22 @@ MonoBehaviour:
   displayName:
     tableName: GameData
     entryKey: item.white_fragment.name
-    englishFallback: Frammento Bianco
-    italianFallback: Frammento Bianco
+    englishFallback: White Shard
+    italianFallback: Scheggia bianca
   description:
     tableName: GameData
     entryKey: item.white_fragment.description
-    englishFallback: Angelic damage received -15%.
-    italianFallback: Danni Angelici ricevuti -15%.
+    englishFallback: Fire and Air damage received -15%.
+    italianFallback: Danni da Fuoco e Aria ricevuti -15%.
   category: 1
   rarity: 2
   maximumQuantity: 1
   purchasePrice: -1
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: d547ceed5f9939e6e84a15803ec8a1c9, type: 3}
   effectKind: 12
   primaryValue: 0.15
   secondaryValue: 0
   affectedDamageType: 2
+  elementalResistanceConfigured: 1
+  affectedElements: 18
   conditionId: 

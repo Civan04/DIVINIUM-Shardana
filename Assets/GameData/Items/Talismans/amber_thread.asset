@@ -21,15 +21,18 @@ MonoBehaviour:
   description:
     tableName: GameData
     entryKey: item.amber_thread.description
-    englishFallback: TEC +10%.
-    italianFallback: TEC +10%.
+    englishFallback: Technique +10% while equipped.
+    italianFallback: "Tecnica +10% mentre \xE8 equipaggiato."
   category: 1
   rarity: 2
   maximumQuantity: 1
   purchasePrice: -1
-  icon: {fileID: 0}
+  salePrice: -1
+  icon: {fileID: 21300000, guid: 44f0332fdf8fcc85688ad9e1f186b4fa, type: 3}
   effectKind: 3
   primaryValue: 0.1
   secondaryValue: 0
   affectedDamageType: 0
+  elementalResistanceConfigured: 0
+  affectedElements: 0
   conditionId: 

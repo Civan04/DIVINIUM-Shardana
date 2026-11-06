@@ -1,0 +1,133 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d4b12e028b145506a2535ebb4fd937f, type: 3}
+  m_Name: GameIconCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.UI.GameIconCatalog
+  icons:
+  - id: abyss_scale
+    sprite: {fileID: 21300000, guid: 06efb9e0bf91295c6ae67fc72f2c25e7, type: 3}
+  - id: amber_thread
+    sprite: {fileID: 21300000, guid: 44f0332fdf8fcc85688ad9e1f186b4fa, type: 3}
+  - id: amber_vial
+    sprite: {fileID: 21300000, guid: 67ec36946812d367fa078ce539cce593, type: 3}
+  - id: bare_stone
+    sprite: {fileID: 21300000, guid: face0c41465d6fca9848402774852fb1, type: 3}
+  - id: broken_mask
+    sprite: {fileID: 21300000, guid: 67e8cebfff67302d39f8a2acdad8cd12, type: 3}
+  - id: broken_seal
+    sprite: {fileID: 21300000, guid: 6a954a3736f72ca59a49a62780cd37d7, type: 3}
+  - id: bronze
+    sprite: {fileID: 21300000, guid: a9be33e27631ed88a90a1ddb14816354, type: 3}
+  - id: bronze_powder
+    sprite: {fileID: 21300000, guid: feb010f02853b35bcaafcc7d2d85db85, type: 3}
+  - id: bulkhead_stone
+    sprite: {fileID: 21300000, guid: df16f3dde06f9d17cb11a151dd66070b, type: 3}
+  - id: clear_infusion
+    sprite: {fileID: 21300000, guid: da940d3ba98da7ade826af838253532d, type: 3}
+  - id: common_cup
+    sprite: {fileID: 21300000, guid: 0a31478fe3550f7a9a8da1a4eadf8bd5, type: 3}
+  - id: current_ring
+    sprite: {fileID: 21300000, guid: a7d89f7e097e29b2ca25aa7c842c7fc5, type: 3}
+  - id: drivers_rope
+    sprite: {fileID: 21300000, guid: 4c59d9569201a2295a8e32e7d5b60d60, type: 3}
+  - id: element_air
+    sprite: {fileID: 21300000, guid: 959c3a1102539ee428068c022a32d421, type: 3}
+  - id: element_earth
+    sprite: {fileID: 21300000, guid: 48b9b92961498339e8a27c6ba6a35e6e, type: 3}
+  - id: element_fire
+    sprite: {fileID: 21300000, guid: 5acc490ee7e1f4fa38116124c7971b8a, type: 3}
+  - id: element_neikos
+    sprite: {fileID: 21300000, guid: c94379530d4a3a17680a44c0f9181aff, type: 3}
+  - id: element_neutral
+    sprite: {fileID: 21300000, guid: 4f9041a0b5289fd359201712948c9e32, type: 3}
+  - id: element_philotes
+    sprite: {fileID: 21300000, guid: 49c9fed58d77418238c0ddee157df535, type: 3}
+  - id: element_water
+    sprite: {fileID: 21300000, guid: 457cb7f24531b9386b47825ce4cc9296, type: 3}
+  - id: experience
+    sprite: {fileID: 21300000, guid: a4a041df50277d0ff866127b081b4e46, type: 3}
+  - id: gf01_inscribed_weight
+    sprite: {fileID: 21300000, guid: ffc427a5761adeea385c5abfd5f43782, type: 3}
+  - id: golden_sip
+    sprite: {fileID: 21300000, guid: 2aa40ea6c17e7e4d59b2698231fc02d2, type: 3}
+  - id: identity_unknown
+    sprite: {fileID: 21300000, guid: a53e8e86739cc02d38f1daddc281cf01, type: 3}
+  - id: linen_bandage
+    sprite: {fileID: 21300000, guid: c5ccd8952ee5914598acce3aeffc4512, type: 3}
+  - id: map_camp
+    sprite: {fileID: 21300000, guid: e0e20c8c4456766059d207ca71eaa8ca, type: 3}
+  - id: map_city
+    sprite: {fileID: 21300000, guid: 800c867a003217cf3b56256df9dc6047, type: 3}
+  - id: map_exit
+    sprite: {fileID: 21300000, guid: 5623452a6eb2ec76d88ab3064cfe9e9e, type: 3}
+  - id: map_home
+    sprite: {fileID: 21300000, guid: c891c61913e4fd044aa2084ffe04dbaa, type: 3}
+  - id: map_inn
+    sprite: {fileID: 21300000, guid: 8cdeddffee2e4b65883c79a0391bec41, type: 3}
+  - id: map_landmark
+    sprite: {fileID: 21300000, guid: 2c914cc7174fd6995906c49f62f4e0ac, type: 3}
+  - id: map_npc
+    sprite: {fileID: 21300000, guid: a673bbcc8101be055b92254dd176dd26, type: 3}
+  - id: map_quest
+    sprite: {fileID: 21300000, guid: c1ccbf65a8d3a57fa94eb2af5e15caa9, type: 3}
+  - id: map_selection
+    sprite: {fileID: 21300000, guid: 51bd4c113bd0cff469301c3af7d28061, type: 3}
+  - id: map_shop
+    sprite: {fileID: 21300000, guid: fa4761aa8dbb63ae1adec6a44786ff24, type: 3}
+  - id: medicinal_poultice
+    sprite: {fileID: 21300000, guid: d4f037f1426b0a543ae9925fefa2a85f, type: 3}
+  - id: memory_fragment
+    sprite: {fileID: 21300000, guid: 6d909d1066991f4fe98df575cf84bba5, type: 3}
+  - id: nature_angelic
+    sprite: {fileID: 21300000, guid: 916c29e3ea7f2a7dea60466adb0ed564, type: 3}
+  - id: nature_angelic_demonic
+    sprite: {fileID: 21300000, guid: c3024120e2949caa39aab5bb0fc175e9, type: 3}
+  - id: nature_demonic
+    sprite: {fileID: 21300000, guid: f2153e0b1a231e97598be50a1a3f0d0a, type: 3}
+  - id: nature_human
+    sprite: {fileID: 21300000, guid: 6ed58f89e95d6d5d4817648c2b295260, type: 3}
+  - id: nature_human_angelic
+    sprite: {fileID: 21300000, guid: 1117948597acefe6caae33a152ea1381, type: 3}
+  - id: nature_human_demonic
+    sprite: {fileID: 21300000, guid: 3fa4a2a560d94715697c3834dd68c376, type: 3}
+  - id: open_knot
+    sprite: {fileID: 21300000, guid: c569aecaa97c1ce80857b4525f882921, type: 3}
+  - id: pit_tooth
+    sprite: {fileID: 21300000, guid: c4b568da2f6aa9a4eae5fea88d7558d0, type: 3}
+  - id: preserved_breath
+    sprite: {fileID: 21300000, guid: ffd1a357b85a337328b5e132dae3026e, type: 3}
+  - id: purified_salt
+    sprite: {fileID: 21300000, guid: 9003569f20cecbd34a431e311d23fb9e, type: 3}
+  - id: resonant_fragment
+    sprite: {fileID: 21300000, guid: 57cc285d16f01275683dd784b95f32a7, type: 3}
+  - id: resonant_stone
+    sprite: {fileID: 21300000, guid: 0bed254d80aa829efa55e682b8e64d58, type: 3}
+  - id: salt_crystal
+    sprite: {fileID: 21300000, guid: 21534ea537ae10753b8e08feb484c0b1, type: 3}
+  - id: salt_eye
+    sprite: {fileID: 21300000, guid: af3d3a6ecf74f5071923ea6d10f800a7, type: 3}
+  - id: still_water
+    sprite: {fileID: 21300000, guid: 1cca527b0245b0cf786acbe30db0a7ab, type: 3}
+  - id: structure_artificial
+    sprite: {fileID: 21300000, guid: 277c4bd76f5290f9ca609ba99dd778b1, type: 3}
+  - id: taut_cord
+    sprite: {fileID: 21300000, guid: 52017c047e0184be49714ccaab4a146d, type: 3}
+  - id: three_villages_preparation
+    sprite: {fileID: 21300000, guid: 7f0cc55778695431dbfa27d0e5f3c1cf, type: 3}
+  - id: unbroken_thread
+    sprite: {fileID: 21300000, guid: 90d43508a1ebd123b827185f84d3036c, type: 3}
+  - id: vein_core
+    sprite: {fileID: 21300000, guid: b36061f95a15228ff92336cc0bd45a74, type: 3}
+  - id: waking_salts
+    sprite: {fileID: 21300000, guid: 79d8dffe90806fd2c84a1a9edba5d32b, type: 3}
+  - id: white_fragment
+    sprite: {fileID: 21300000, guid: d547ceed5f9939e6e84a15803ec8a1c9, type: 3}

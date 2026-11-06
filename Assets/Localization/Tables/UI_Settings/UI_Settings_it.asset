@@ -31,11 +31,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000004
-    m_Localized: Binding tastiera
+    m_Localized: Tastiera
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000005
-    m_Localized: Binding controller
+    m_Localized: Controller
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000006
@@ -447,8 +447,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 13683257330077696
-    m_Localized: Precompila i comandi validi Attacco, Tecnica, Cura, Difendi e Schiva
-      del turno precedente. Oggetti e Fuga non vengono mai ripetuti.
+    m_Localized: Preseleziona il comando o la Tecnica precedente senza eseguirli.
+      Devi sempre scegliere ogni azione. Borsa e Fuga non vengono ricordate.
     m_Metadata:
       m_Items: []
   - m_Id: 13683257330077697
@@ -474,8 +474,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 13743338922938370
-    m_Localized: Mostra spiegazioni contestuali per comandi, Tecniche, oggetti, bersagli
-      e sequenza prevista.
+    m_Localized: Mostra spiegazioni contestuali per comandi, Tecniche, oggetti e
+      bersagli.
     m_Metadata:
       m_Items: []
   - m_Id: 13743338922938371
@@ -632,6 +632,11 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 41663500862853121
     m_Localized: 'Dialoghi: registro'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 43314917738516480
+    m_Localized: Scegli la lingua dell'interfaccia e dei testi, poi conferma per
+      applicarla.
     m_Metadata:
       m_Items: []
   references:

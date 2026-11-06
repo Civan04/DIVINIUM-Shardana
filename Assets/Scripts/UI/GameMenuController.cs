@@ -1,11 +1,13 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 using DiviniumShardana.Audio;
 using DiviniumShardana.Combat;
 using DiviniumShardana.Dialogue;
 using DiviniumShardana.Gameplay;
+using DiviniumShardana.GameData;
 using DiviniumShardana.Inventory;
 using DiviniumShardana.Mapping;
 using DiviniumShardana.Party;
@@ -54,11 +56,14 @@ namespace DiviniumShardana.UI
         private readonly List<QuestItemBinding> questListItems = new List<QuestItemBinding>();
         private readonly List<GameMenuQuestObjectiveItem> questObjectiveItems =
             new List<GameMenuQuestObjectiveItem>();
+        private readonly List<CombatRewardRowView> questRewardItems = new List<CombatRewardRowView>();
         private readonly List<InventoryItemBinding> inventoryListItems =
             new List<InventoryItemBinding>();
         private readonly List<string> inventoryTargetIds = new List<string>();
         private readonly List<GameMenuPartySlotItem> partySlotItems =
             new List<GameMenuPartySlotItem>();
+        private readonly List<GameMenuPartySlotItem> partyReserveItems = new List<GameMenuPartySlotItem>();
+        private readonly List<string> partyReserveIds = new List<string>();
         private readonly List<PartyRosterBinding> partyRosterItems =
             new List<PartyRosterBinding>();
         private readonly List<GameMenuPartyStatItem> partyStatItems =
@@ -68,11 +73,20 @@ namespace DiviniumShardana.UI
         private readonly List<string> partyTalismanIds = new List<string>();
         private GameMenuView activeView;
         private PanelTransitionCoordinator panelTransitions;
+        private PanelTransitionCoordinator rootTransitions;
+        private PanelTransitionCoordinator mapTransitions;
+        private PanelTransitionCoordinator partyTransitions;
+        private bool worldMapMode;
+        private WorldMapLocation selectedWorldLocation;
+        private bool preparingRoot;
+        private bool closingRoot;
         private MapMarkerDefinition selectedMarker;
         private string selectedQuestId;
         private string selectedInventoryItemId;
+        private DiviniumShardana.World.ExplorationStateSaveComponent inventoryExploration;
         private string selectedInventoryTargetId;
         private string inventoryActionFeedback;
+        private Vector2 inventoryViewportSize;
         private string selectedPartyCharacterId;
         private int selectedPartySlotIndex = -1;
         private string selectedPartyTechniqueId;
@@ -86,11 +100,19 @@ namespace DiviniumShardana.UI
         private bool completedSectionExpanded = true;
         private bool suppressPartyTalismanEvents;
         private bool partyTechniqueDetailsOpen;
+        private bool partyCharacterDetailsOpen;
+        private string pendingPartyReplacementId;
         private bool isOpen;
         private int selectionRequestVersion;
+        private InputAction mapZoomInAction, mapZoomOutAction;
+        private readonly HashSet<InputAction> ownedMapActions = new HashSet<InputAction>();
+        private int mapZoomDirection;
+        private float nextMapZoomRepeat;
 
-        public static bool IsAnyOpen => instance != null && instance.isOpen;
+        public static bool IsAnyOpen => instance != null && (instance.isOpen || instance.closingRoot);
         public bool IsOpen => isOpen;
+        public bool IsTransitioning => rootTransitions?.IsTransitioning == true || panelTransitions?.IsTransitioning == true ||
+            mapTransitions?.IsTransitioning == true || partyTransitions?.IsTransitioning == true;
         public GameMenuView View => activeView;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -105,11 +127,32 @@ namespace DiviniumShardana.UI
             {
                 return false;
             }
+            if (instance.closingRoot) return true;
+            if (instance.activeView.mapSelectionPanel != null && instance.activeView.mapSelectionPanel.gameObject.activeSelf &&
+                instance.activeView.mapPanel.gameObject.activeSelf)
+            { instance.CloseMapSelection(); return true; }
+            if (instance.activeView.mapDestinationsPopup != null && instance.activeView.mapDestinationsPopup.gameObject.activeInHierarchy)
+            {
+                if (!instance.activeView.mapDestinationsPinned)
+                { instance.SetMapDestinationsOpen(false); return true; }
+                var selection = EventSystem.current?.currentSelectedGameObject;
+                if (selection != null && selection.transform.IsChildOf(instance.activeView.markerListContent))
+                { instance.Select(instance.activeView.worldMapButton); return true; }
+            }
 
             if (instance.partyTechniqueDetailsOpen)
             {
                 instance.ClosePartyTechniqueDetails();
                 return true;
+            }
+
+            if (instance.activeView.partyPanel.gameObject.activeSelf && instance.activeView.HasPartyOverview)
+            {
+                if (instance.partyTransitions?.IsTransitioning == true) return true;
+                if (!string.IsNullOrEmpty(instance.pendingPartyReplacementId))
+                { instance.CancelPartyReplacement(); return true; }
+                if (instance.partyCharacterDetailsOpen)
+                { instance.ClosePartyCharacterDetails(); return true; }
             }
 
             instance.CloseGameMenu();
@@ -159,6 +202,15 @@ namespace DiviniumShardana.UI
                 () => usePanelTransitions,
                 () => panelTransitionDuration,
                 () => GameSettingsStore.ReduceMotion);
+            rootTransitions = new PanelTransitionCoordinator(
+                this,
+                () => usePanelTransitions,
+                () => panelTransitionDuration,
+                () => GameSettingsStore.ReduceMotion);
+            mapTransitions = new PanelTransitionCoordinator(this, () => usePanelTransitions,
+                () => panelTransitionDuration, () => GameSettingsStore.ReduceMotion);
+            partyTransitions = new PanelTransitionCoordinator(this, () => usePanelTransitions,
+                () => panelTransitionDuration, () => GameSettingsStore.ReduceMotion);
             EnsureEventSystem();
 
             if (activeView == null || !activeView.HasCoreReferences())
@@ -194,7 +246,7 @@ namespace DiviniumShardana.UI
 
             BindInterface();
             RefreshLocalizedText();
-            SetRootVisible(false);
+            PanelTransitionCoordinator.SetVisibleImmediate(activeView.rootGroup, false);
         }
 
         private void OnEnable()
@@ -225,6 +277,7 @@ namespace DiviniumShardana.UI
 
         private void OnDisable()
         {
+            DisableMapActions();
             LocalizationSettings.SelectedLocaleChanged -= HandleLocaleChanged;
             if (mapSystem != null)
             {
@@ -251,14 +304,19 @@ namespace DiviniumShardana.UI
             {
                 CloseGameMenu(false);
             }
+            if (closingRoot) FinishRootClose();
             selectionRequestVersion++;
             CursorStateCoordinator.Release(this);
         }
 
         private void OnDestroy()
         {
+            partyTransitions?.Dispose();
+            mapTransitions?.Dispose();
             panelTransitions?.Dispose();
             panelTransitions = null;
+            rootTransitions?.Dispose();
+            rootTransitions = null;
             if (instance == this)
             {
                 instance = null;
@@ -267,6 +325,12 @@ namespace DiviniumShardana.UI
 
         private void Update()
         {
+            if (closingRoot)
+            {
+                if (rootTransitions?.IsTransitioning != true) FinishRootClose();
+                return;
+            }
+            if (UIInputHints.BackHandledThisFrame) return;
             if (activeView == null ||
                 CombatController.IsCombatActive ||
                 CheatConsole.IsOpen ||
@@ -278,6 +342,7 @@ namespace DiviniumShardana.UI
             bool togglePressed = inputReader != null && inputReader.OpenGameMenuTogglePressedThisFrame;
             if (isOpen)
             {
+                RefreshLocalMapNavigation();
                 if (partyTechniqueDetailsOpen)
                 {
                     HandlePartyTechniqueDetailsScrollInput();
@@ -288,19 +353,12 @@ namespace DiviniumShardana.UI
                     HandleInventoryDetailsScrollInput();
                     HandlePartyDetailsScrollInput();
                 }
-                bool controllerBackPressed = Gamepad.current != null &&
-                    Gamepad.current.buttonEast.wasPressedThisFrame;
-                if (togglePressed || controllerBackPressed)
+                if (togglePressed || UIInputHints.CancelPressedThisFrame)
                 {
-                    if (partyTechniqueDetailsOpen)
-                    {
-                        ClosePartyTechniqueDetails();
-                    }
-                    else
-                    {
-                        CloseGameMenu();
-                    }
+                    UIInputHints.ConsumeBackInput();
+                    TryHandleBackInput();
                 }
+                else HandleMapShortcuts();
                 return;
             }
 
@@ -310,9 +368,21 @@ namespace DiviniumShardana.UI
             }
         }
 
+        private void LateUpdate()
+        {
+            if (!isOpen || activeView?.inventoryPanel == null || !activeView.inventoryPanel.gameObject.activeInHierarchy ||
+                activeView.inventoryListScrollRect == null) return;
+            Vector2 size = activeView.inventoryListScrollRect.viewport.rect.size;
+            if ((size - inventoryViewportSize).sqrMagnitude < .01f) return;
+            inventoryViewportSize = size;
+            var selected = EventSystem.current?.currentSelectedGameObject?.GetComponent<GameMenuInventoryListItem>();
+            if (selected != null)
+                activeView.inventoryListScrollRect.GetComponent<SettingsScrollView>()?.EnsureVisible(selected.Button);
+        }
+
         public void OpenGameMenu()
         {
-            if (isOpen || activeView == null ||
+            if (isOpen || closingRoot || activeView == null ||
                 CombatController.IsCombatActive ||
                 GameplayTimeCoordinator.IsPaused ||
                 DialogueController.IsDialogueActive ||
@@ -323,10 +393,16 @@ namespace DiviniumShardana.UI
             }
 
             isOpen = true;
+            EnableMapActions();
             GameplayTimeCoordinator.Pause(this);
             CursorStateCoordinator.RequestVisible(this);
+            panelTransitions?.Dispose();
+            mapTransitions?.Dispose();
+            worldMapMode = false;
+            preparingRoot = true;
+            try { ShowMapPanel(); }
+            finally { preparingRoot = false; }
             SetRootVisible(true);
-            ShowMapPanel();
             mapSystem?.ResetFullMapView();
             mapSystem?.SetFullMapMode(true);
             fastTravel?.RefreshVisitedDestinations();
@@ -357,12 +433,13 @@ namespace DiviniumShardana.UI
             SetTabSelected(activeView.missionsTabButton, false);
             SetTabSelected(activeView.inventoryTabButton, false);
             SetTabSelected(activeView.partyTabButton, false);
-            mapSystem?.SetFullMapMode(true);
+            mapSystem?.SetFullMapMode(!worldMapMode);
             RefreshMapContent(false);
         }
 
         public void ShowMissionsPanel()
         {
+            CloseMapOverlays();
             if (!missionsAvailable || activeView == null || !activeView.HasMissionReferences())
             {
                 return;
@@ -384,6 +461,7 @@ namespace DiviniumShardana.UI
 
         public void ShowInventoryPanel()
         {
+            CloseMapOverlays();
             if (!inventoryAvailable || activeView == null || !activeView.HasInventoryReferences())
             {
                 return;
@@ -405,12 +483,14 @@ namespace DiviniumShardana.UI
 
         public void ShowPartyPanel()
         {
+            CloseMapOverlays();
             if (!partyAvailable || activeView == null || !activeView.HasPartyReferences())
             {
                 return;
             }
 
             ClosePartyTechniqueDetails(false, false);
+            ResetPartyPresentation();
             SetPanelVisible(activeView.mapPanel, false);
             SetPanelVisible(activeView.missionsPanel, false);
             SetPanelVisible(activeView.inventoryPanel, false);
@@ -433,17 +513,62 @@ namespace DiviniumShardana.UI
 
             ClosePartyTechniqueDetails(false, false);
             isOpen = false;
+            DisableMapActions();
             selectionRequestVersion++;
             selectedMarker = null;
+            closingRoot = true;
             SetRootVisible(false);
             mapSystem?.SetFullMapMode(false);
             mapSystem?.ResetFullMapView();
-            GameplayTimeCoordinator.Resume(this);
-            CursorStateCoordinator.Release(this);
+            if (rootTransitions?.IsTransitioning != true) FinishRootClose();
             if (playSound)
             {
                 UIAudioService.Play(UISound.Back);
             }
+        }
+
+        private void FinishRootClose()
+        {
+            CloseMapOverlays();
+            rootTransitions?.Dispose();
+            panelTransitions?.Dispose();
+            mapTransitions?.Dispose();
+            ResetPartyPresentation();
+            PanelTransitionCoordinator.SetVisibleImmediate(activeView?.rootGroup, false);
+            closingRoot = false;
+            GameplayTimeCoordinator.Resume(this);
+            CursorStateCoordinator.Release(this);
+        }
+
+        private void EnableMapActions()
+        {
+            mapZoomInAction = UIInputHints.FindAction("UI/MapZoomIn");
+            mapZoomOutAction = UIInputHints.FindAction("UI/MapZoomOut");
+            foreach (var action in new[] { mapZoomInAction, mapZoomOutAction })
+                if (action != null && !action.enabled) { action.Enable(); ownedMapActions.Add(action); }
+            mapZoomDirection = 0;
+        }
+
+        private void DisableMapActions()
+        {
+            foreach (var action in ownedMapActions) action.Disable();
+            ownedMapActions.Clear(); mapZoomDirection = 0;
+        }
+
+        private void HandleMapShortcuts()
+        {
+            if (IsTransitioning || activeView.mapPanel?.gameObject.activeInHierarchy != true) { mapZoomDirection = 0; return; }
+            if ((!activeView.mapDestinationsPinned && activeView.mapDestinationsPopup.gameObject.activeSelf) || activeView.mapSelectionPanel.gameObject.activeSelf)
+            { mapZoomDirection = 0; return; }
+            int direction = (mapZoomInAction?.IsPressed() == true ? 1 : 0) - (mapZoomOutAction?.IsPressed() == true ? 1 : 0);
+            if (direction == 0) { mapZoomDirection = 0; return; }
+            bool initial = direction != mapZoomDirection;
+            if (initial || Time.unscaledTime >= nextMapZoomRepeat)
+            {
+                activeView.mapZoomSlider.value = Mathf.Clamp01(activeView.mapZoomSlider.value + direction * .1f);
+                nextMapZoomRepeat = Time.unscaledTime + (initial ? .35f : .1f);
+            }
+            mapZoomDirection = direction;
         }
 
         private void BindInterface()
@@ -470,6 +595,21 @@ namespace DiviniumShardana.UI
                 HandleFastTravelRequested,
                 false);
             activeView.fullMapView.MarkerSelected += HandleMarkerSelected;
+            if (activeView.worldMapView != null)
+            {
+                BindButton(activeView.mapDestinationsButton, () => SetMapDestinationsOpen(true));
+                BindButton(activeView.mapDestinationsCloseButton, () => SetMapDestinationsOpen(false), false);
+                BindButton(activeView.mapDestinationsBackdropButton, () => SetMapDestinationsOpen(false), false);
+                BindButton(activeView.mapSelectionCloseButton, CloseMapSelection, false);
+                BindButton(activeView.mapZoomInButton, () => activeView.mapZoomSlider.value = Mathf.Clamp01(activeView.mapZoomSlider.value + .1f));
+                BindButton(activeView.mapZoomOutButton, () => activeView.mapZoomSlider.value = Mathf.Clamp01(activeView.mapZoomSlider.value - .1f));
+                BindButton(activeView.localMapButton, () => ShowWorldMap(false));
+                BindButton(activeView.worldMapButton, () => ShowWorldMap(true));
+                activeView.worldMapView.LocationSelected += HandleWorldLocationSelected;
+                activeView.worldMapView.ZoomChanged += value => {
+                    activeView.mapZoomSlider.SetValueWithoutNotify(value); RefreshZoomText(value);
+                };
+            }
             activeView.markerListItemTemplate.gameObject.SetActive(false);
 
             if (activeView.HasMissionReferences())
@@ -478,6 +618,7 @@ namespace DiviniumShardana.UI
                 BindButton(activeView.assignedQuestSection.headerButton, ToggleAssignedQuestSection);
                 BindButton(activeView.completedQuestSection.headerButton, ToggleCompletedQuestSection);
                 BindButton(activeView.questTrackButton, ToggleSelectedQuestTracking);
+                BindButton(activeView.questBackButton, CloseGameMenu, false);
                 activeView.trackedQuestSection.itemTemplate.gameObject.SetActive(false);
                 activeView.assignedQuestSection.itemTemplate.gameObject.SetActive(false);
                 activeView.completedQuestSection.itemTemplate.gameObject.SetActive(false);
@@ -497,6 +638,7 @@ namespace DiviniumShardana.UI
                 activeView.inventoryTargetDropdown.onValueChanged.AddListener(
                     HandleInventoryTargetChanged);
                 BindButton(activeView.inventoryUseButton, UseSelectedInventoryItem);
+                BindButton(activeView.inventoryBackButton, CloseGameMenu);
                 EnsureSelectableFeedback(activeView.inventoryCategoryDropdown);
                 EnsureSelectableFeedback(activeView.inventoryUsageDropdown);
                 EnsureSelectableFeedback(activeView.inventorySortDropdown);
@@ -507,6 +649,9 @@ namespace DiviniumShardana.UI
 
             if (activeView.HasPartyReferences())
             {
+                BindButton(activeView.partyOverviewBackButton, HandlePartyOverviewBack);
+                BindButton(activeView.partyDetailsBackButton, ClosePartyCharacterDetails);
+                BindButton(activeView.partyMoveButton, BeginPartyReplacement);
                 activeView.partyTalismanDropdown.onValueChanged.AddListener(
                     HandlePartyTalismanChanged);
                 BindButton(activeView.partyCompositionButton, ApplyPartyCompositionAction);
@@ -549,6 +694,14 @@ namespace DiviniumShardana.UI
             {
                 return;
             }
+            if (selectable.GetComponent<MapDestinationRow>() != null || selectable.GetComponent<GameMenuQuestListItem>() != null ||
+                selectable.GetComponent<GameMenuInventoryListItem>() != null || selectable.GetComponent<GameMenuPartySlotItem>() != null ||
+                selectable.GetComponent<GameMenuPartyTechniqueItem>() != null)
+            {
+                if (selectable.GetComponent<UISelectableAudioFeedback>() == null)
+                    selectable.gameObject.AddComponent<UISelectableAudioFeedback>();
+                return;
+            }
 
             EventTrigger trigger = selectable.GetComponent<EventTrigger>();
             if (trigger == null)
@@ -569,6 +722,21 @@ namespace DiviniumShardana.UI
             {
                 return;
             }
+
+            if (activeView.localMapRoot != null)
+            {
+                if (preparingRoot)
+                {
+                    PanelTransitionCoordinator.SetVisibleImmediate(activeView.localMapRoot, !worldMapMode);
+                    PanelTransitionCoordinator.SetVisibleImmediate(activeView.worldMapRoot, worldMapMode);
+                }
+                SetTabSelected(activeView.localMapButton, !worldMapMode);
+                SetTabSelected(activeView.worldMapButton, worldMapMode);
+            }
+            activeView.mapDestinationsButton.gameObject.SetActive(worldMapMode);
+            if (activeView.mapDestinationsPinned)
+                PanelTransitionCoordinator.SetVisibleImmediate(activeView.mapDestinationsPopup, worldMapMode);
+            if (worldMapMode) { RefreshWorldMapContent(); return; }
 
             MapAreaDefinition area = mapSystem.AreaDefinition;
             SetText(activeView.mapAreaNameText, ResolveAreaName(area));
@@ -627,6 +795,7 @@ namespace DiviniumShardana.UI
 
         private void HandleMarkerSelected(MapMarkerDefinition marker)
         {
+            PanelTransitionCoordinator.SetVisibleImmediate(activeView.mapSelectionPanel, true);
             selectedMarker = marker;
             activeView.fullMapView.SelectMarker(marker?.MarkerId);
             if (marker != null)
@@ -635,6 +804,30 @@ namespace DiviniumShardana.UI
             }
             RefreshSelectedMarker();
             UpdateMarkerListSelection();
+            Select(activeView.mapSelectionCloseButton);
+        }
+
+        private void RefreshLocalMapNavigation()
+        {
+            if (worldMapMode || IsTransitioning || !activeView.mapPanel.gameObject.activeInHierarchy ||
+                activeView.fullMapView.MarkerContainer == null) return;
+            var navigation = activeView.localMapButton.navigation;
+            if (navigation.selectOnDown != null && navigation.selectOnDown.gameObject.activeInHierarchy &&
+                navigation.selectOnDown.GetComponent<MapMarkerVisual>() != null) return;
+            Selectable destination = activeView.mapZoomSlider;
+            foreach (Transform child in activeView.fullMapView.MarkerContainer)
+            {
+                if (!child.gameObject.activeInHierarchy || !child.TryGetComponent<MapMarkerVisual>(out var marker) ||
+                    marker.Button == null || !marker.Button.interactable) continue;
+                destination = marker.Button;
+                var markerNavigation = marker.Button.navigation;
+                markerNavigation.mode = Navigation.Mode.Automatic;
+                marker.Button.navigation = markerNavigation;
+                break;
+            }
+            if (navigation.selectOnDown == destination) return;
+            navigation.selectOnDown = destination;
+            activeView.localMapButton.navigation = navigation;
         }
 
         private void RefreshSelectedMarker()
@@ -664,27 +857,142 @@ namespace DiviniumShardana.UI
                 return;
             }
 
-            bool isFastTravelPoint =
-                selectedMarker != null &&
-                selectedMarker.FastTravelPoint;
+            bool isFastTravelPoint = worldMapMode && selectedWorldLocation?.IsTravelDestination == true;
             activeView.mapFastTravelButton.gameObject.SetActive(
                 isFastTravelPoint);
             activeView.mapFastTravelStatusText.gameObject.SetActive(
                 isFastTravelPoint);
             if (!isFastTravelPoint)
             {
+                activeView.mapFastTravelButton.interactable = false;
                 return;
             }
 
             FastTravelAvailability availability =
                 fastTravel != null
-                    ? fastTravel.GetAvailability(selectedMarker)
+                    ? fastTravel.GetAvailability(selectedWorldLocation)
                     : FastTravelAvailability.Unavailable;
             activeView.mapFastTravelButton.interactable =
                 availability == FastTravelAvailability.Available;
             SetText(
                 activeView.mapFastTravelStatusText,
                 LocalizeFastTravelAvailability(availability));
+        }
+
+        public void ShowWorldMap(bool value)
+        {
+            if (!isOpen || IsTransitioning || activeView.worldMapView == null) return;
+            CloseMapOverlays();
+            worldMapMode = value;
+            mapTransitions.SetVisible(value ? activeView.localMapRoot : activeView.worldMapRoot, false);
+            mapTransitions.SetVisible(value ? activeView.worldMapRoot : activeView.localMapRoot, true);
+            mapSystem?.SetFullMapMode(!value);
+            activeView.mapZoomSlider.SetValueWithoutNotify(value ? activeView.worldMapView.Zoom : 0);
+            if (!value) mapSystem?.ResetFullMapView();
+            RefreshMapContent(false);
+        }
+
+        private void RefreshWorldMapContent()
+        {
+            var definition = activeView.worldMapView.definition;
+            SetText(activeView.mapAreaNameText, Localize("map.world", "World", "Mondo"));
+            int known = 0;
+            foreach (var button in markerListButtons) if (button != null) { button.gameObject.SetActive(false); Destroy(button.gameObject); }
+            markerListButtons.Clear();
+            if (definition != null)
+                foreach (var location in definition.Locations)
+                {
+                    if (location == null || !activeView.worldMapView.IsKnown(location, fastTravel)) continue;
+                    known++;
+                    if (selectedWorldLocation == null) selectedWorldLocation = location;
+                    var button = Instantiate(activeView.markerListItemTemplate, activeView.markerListContent);
+                    button.gameObject.name = "Destination - " + location.Id;
+                    SetText(button.GetComponentInChildren<Text>(true), location.Name);
+                    var row = button.GetComponent<MapDestinationRow>();
+                    if (row != null) row.icon.sprite = location.MarkerIcon != null ? location.MarkerIcon : Resources.Load<GameIconCatalog>("UI/GameIconCatalog")?.Find(location.IconId);
+                    var captured = location;
+                    BindButton(button, () => HandleWorldLocationSelected(captured));
+                    button.gameObject.SetActive(true); markerListButtons.Add(button);
+                }
+            if (selectedWorldLocation != null && !activeView.worldMapView.IsKnown(selectedWorldLocation, fastTravel))
+                selectedWorldLocation = null;
+            SetText(activeView.mapExplorationText, Localize("map.discovered_destinations", "Destinations discovered", "Destinazioni scoperte") + ": " + known);
+            SetText(activeView.knownLocationsTitleText, known > 0 ? Localize("map.destinations", "Destinations", "Destinazioni") :
+                Localize("map.no_destinations", "No destinations discovered", "Nessuna destinazione scoperta"));
+            if (activeView.mapDestinationsPinned) activeView.knownLocationsTitleText.gameObject.SetActive(known == 0);
+            activeView.worldMapView.Refresh(fastTravel, selectedWorldLocation?.Id);
+            var destinationsNavigation = activeView.mapDestinationsButton.navigation;
+            destinationsNavigation.selectOnLeft = activeView.worldMapView.FirstMarkerButton;
+            destinationsNavigation.selectOnDown = activeView.mapDestinationsPinned && markerListButtons.Count > 0 ? markerListButtons[0] : activeView.worldMapView.FirstMarkerButton != null
+                ? (Selectable)activeView.worldMapView.FirstMarkerButton : activeView.mapZoomSlider;
+            activeView.mapDestinationsButton.navigation = destinationsNavigation;
+            if (activeView.mapDestinationsPinned && markerListButtons.Count > 0)
+            {
+                for (int i = 0; i < markerListButtons.Count; i++)
+                    markerListButtons[i].navigation = new Navigation { mode = Navigation.Mode.Explicit,
+                        selectOnUp = i > 0 ? markerListButtons[i - 1] : activeView.mapDestinationsButton,
+                        selectOnDown = i + 1 < markerListButtons.Count ? markerListButtons[i + 1] : activeView.mapZoomOutButton,
+                        selectOnLeft = activeView.worldMapView.FirstMarkerButton, selectOnRight = activeView.mapZoomSlider };
+            }
+            RefreshWorldLocationDetails(); RefreshZoomText(activeView.worldMapView.Zoom);
+        }
+
+        private void HandleWorldLocationSelected(WorldMapLocation location)
+        {
+            SetMapDestinationsOpen(false);
+            PanelTransitionCoordinator.SetVisibleImmediate(activeView.mapSelectionPanel, true);
+            selectedWorldLocation = location;
+            activeView.worldMapView.Select(location?.Id);
+            RefreshWorldLocationDetails();
+            Select(activeView.mapFastTravelButton.interactable ? activeView.mapFastTravelButton : activeView.mapSelectionCloseButton);
+        }
+
+        private void RefreshWorldLocationDetails()
+        {
+            string category = selectedWorldLocation?.Kind == WorldMapLocationKind.Landmark ? Localize("map.landmark", "Location", "Localit\u00e0") :
+                selectedWorldLocation?.Kind == WorldMapLocationKind.Home ? Localize("map.home", "Home", "Casa") :
+                selectedWorldLocation?.Kind == WorldMapLocationKind.Camp ? Localize("map.camp", "Camp", "Accampamento") : Localize("map.inn", "Inn", "Locanda");
+            SetText(activeView.selectedMarkerCategoryText, category);
+            SetText(activeView.selectedMarkerNameText, selectedWorldLocation?.Name ??
+                Localize("map.no_destinations", "No destinations discovered", "Nessuna destinazione scoperta"));
+            SetText(activeView.selectedMarkerDescriptionText, string.Empty);
+            RefreshFastTravelControls();
+            foreach (var button in markerListButtons)
+                SetTabSelected(button, button.name == "Destination - " + selectedWorldLocation?.Id);
+        }
+
+        public void SetMapDestinationsOpen(bool open)
+        {
+            if (activeView?.mapDestinationsPopup == null) return;
+            open &= isOpen && worldMapMode && !IsTransitioning && activeView.mapPanel.gameObject.activeSelf;
+            if (activeView.mapDestinationsPinned)
+            {
+                if (open)
+                {
+                    PanelTransitionCoordinator.SetVisibleImmediate(activeView.mapSelectionPanel, false);
+                    Select(markerListButtons.Count > 0 ? markerListButtons[0] : activeView.mapDestinationsButton);
+                }
+                return;
+            }
+            PanelTransitionCoordinator.SetVisibleImmediate(activeView.mapDestinationsPopup, open);
+            if (open)
+            {
+                RefreshWorldMapContent();
+                Select(markerListButtons.Count > 0 ? markerListButtons[0] : activeView.mapDestinationsCloseButton);
+            }
+            else if (isOpen && worldMapMode) Select(activeView.mapDestinationsButton);
+        }
+
+        private void CloseMapSelection()
+        {
+            PanelTransitionCoordinator.SetVisibleImmediate(activeView?.mapSelectionPanel, false);
+            if (isOpen) Select(worldMapMode ? activeView.mapDestinationsButton : activeView.localMapButton);
+        }
+
+        private void CloseMapOverlays()
+        {
+            PanelTransitionCoordinator.SetVisibleImmediate(activeView?.mapDestinationsPopup, false);
+            PanelTransitionCoordinator.SetVisibleImmediate(activeView?.mapSelectionPanel, false);
         }
 
         private void UpdateMarkerListSelection()
@@ -805,7 +1113,7 @@ namespace DiviniumShardana.UI
             string category = definition != null
                 ? LocalizeQuestCategory(definition.Category)
                 : Localize("missions.category.mission", "Mission", "Missione");
-            string metadata = category + " | " + Mathf.Clamp(quest.progressPercent, 0, 100) + "%";
+            string metadata = category + (quest.state == QuestSaveState.Active ? string.Empty : " | " + LocalizeQuestState(quest));
             bool selected = string.Equals(
                 selectedQuestId,
                 quest.questId,
@@ -846,6 +1154,7 @@ namespace DiviniumShardana.UI
         private void RefreshQuestDetails()
         {
             ClearQuestObjectiveItems();
+            ClearQuestRewardItems();
             QuestSaveData quest = questLog?.FindQuest(selectedQuestId);
             if (quest == null)
             {
@@ -884,6 +1193,7 @@ namespace DiviniumShardana.UI
 
             RebuildQuestObjectives(quest, definition);
             SetText(activeView.questRewardsText, BuildQuestRewards(definition));
+            RefreshQuestRewardIcons(definition);
 
             bool active = quest.state == QuestSaveState.Active;
             activeView.questTrackButton.gameObject.SetActive(active);
@@ -898,6 +1208,26 @@ namespace DiviniumShardana.UI
                     tracked
                         ? Localize("missions.untrack", "Stop tracking", "Smetti di seguire")
                         : Localize("missions.track", "Track mission", "Segui missione"));
+            }
+            RefreshQuestNavigation();
+        }
+
+        private void RefreshQuestNavigation()
+        {
+            var sections = new[] { activeView.trackedQuestSection, activeView.assignedQuestSection, activeView.completedQuestSection };
+            Selectable command = activeView.questTrackButton.gameObject.activeSelf ? activeView.questTrackButton : activeView.questBackButton;
+            for (int index = 0; index < sections.Length; index++)
+            {
+                var section = sections[index];
+                var rows = section.listContent.GetComponentsInChildren<GameMenuQuestListItem>();
+                Selectable next = index + 1 < sections.Length ? sections[index + 1].headerButton : activeView.questBackButton;
+                section.headerButton.navigation = new Navigation { mode = Navigation.Mode.Explicit,
+                    selectOnUp = index > 0 ? sections[index - 1].headerButton : activeView.missionsTabButton,
+                    selectOnDown = rows.Length > 0 ? rows[0].Button : next, selectOnRight = command };
+                for (int i = 0; i < rows.Length; i++)
+                    rows[i].Button.navigation = new Navigation { mode = Navigation.Mode.Explicit,
+                        selectOnUp = i > 0 ? rows[i - 1].Button : section.headerButton,
+                        selectOnDown = i + 1 < rows.Length ? rows[i + 1].Button : next, selectOnRight = command };
             }
         }
 
@@ -939,7 +1269,8 @@ namespace DiviniumShardana.UI
                 item.Apply(
                     objectiveDefinition.Description?.Resolve(),
                     currentAmount + " / " + requiredAmount,
-                    completed);
+                    completed,
+                    requiredAmount > 1);
                 item.gameObject.SetActive(true);
                 questObjectiveItems.Add(item);
                 if (definition.SequentialObjectives && !completed) break;
@@ -998,6 +1329,44 @@ namespace DiviniumShardana.UI
             return builder.Length > 0
                 ? builder.ToString().TrimEnd()
                 : Localize("missions.rewards.none", "No rewards", "Nessuna ricompensa");
+        }
+
+        private void ClearQuestRewardItems()
+        {
+            foreach (var row in questRewardItems)
+                if (row != null) { row.gameObject.SetActive(false); Destroy(row.gameObject); }
+            questRewardItems.Clear();
+        }
+
+        private void RefreshQuestRewardIcons(QuestDefinition definition)
+        {
+            if (activeView.questRewardTemplate == null || activeView.questRewardsContent == null) return;
+            var rewards = definition?.Rewards;
+            var icons = Resources.Load<GameIconCatalog>("UI/GameIconCatalog");
+            void Add(string label, string amount, Sprite icon)
+            {
+                var row = Instantiate(activeView.questRewardTemplate, activeView.questRewardsContent);
+                row.name = "Mission Reward - " + label;
+                row.Bind(label, string.Empty, amount, icon);
+                questRewardItems.Add(row);
+            }
+            if (rewards != null)
+            {
+                if (rewards.FixedExperience > 0)
+                    Add(Localize("missions.rewards.experience", "Experience", "Esperienza"), rewards.FixedExperience.ToString(), icons?.Find("experience"));
+                if (rewards.ExpectedLevelExperienceFraction > 0)
+                    Add(Localize("missions.rewards.level_experience", "Expected-level experience", "Esperienza del livello previsto"),
+                        Mathf.RoundToInt(rewards.ExpectedLevelExperienceFraction * 100) + "%", icons?.Find("experience"));
+                if (rewards.Bronze > 0)
+                    Add(Localize("missions.rewards.bronze", "Bronze", "Bronzo"), rewards.Bronze.ToString(), icons?.Find("bronze"));
+                foreach (var reward in rewards.Items)
+                {
+                    if (reward == null || string.IsNullOrWhiteSpace(reward.ItemId)) continue;
+                    var item = inventory?.FindDefinition(reward.ItemId);
+                    Add(item?.DisplayName?.Resolve() ?? HumanizeId(reward.ItemId), "x" + Mathf.Max(1, reward.Quantity), item?.Icon);
+                }
+            }
+            activeView.questRewardsText.gameObject.SetActive(questRewardItems.Count == 0);
         }
 
         private static void AppendReward(StringBuilder builder, string label, string value)
@@ -1109,6 +1478,7 @@ namespace DiviniumShardana.UI
             activeView.trackedQuestSection.SetExpanded(trackedSectionExpanded);
             activeView.assignedQuestSection.SetExpanded(assignedSectionExpanded);
             activeView.completedQuestSection.SetExpanded(completedSectionExpanded);
+            RefreshQuestNavigation();
         }
 
         private void ClearQuestListItems()
@@ -1146,6 +1516,7 @@ namespace DiviniumShardana.UI
                 return;
             }
 
+            bool restoreListFocus = EventSystem.current?.currentSelectedGameObject?.GetComponent<GameMenuInventoryListItem>() != null;
             SetText(activeView.inventoryBronzeValueText, inventory.Bronze.ToString("N0"));
             var visibleItems = new List<InventoryEntry>();
             for (int i = 0; i < inventory.Items.Count; i++)
@@ -1156,6 +1527,7 @@ namespace DiviniumShardana.UI
                     : null;
                 if (savedItem == null ||
                     definition == null ||
+                    definition is KeyItemDefinition { IsProtectedStoryObject: true } ||
                     savedItem.quantity <= 0 ||
                     !MatchesInventoryFilters(definition))
                 {
@@ -1164,6 +1536,12 @@ namespace DiviniumShardana.UI
                 visibleItems.Add(new InventoryEntry(savedItem, definition));
             }
 
+            if (inventory.Catalog != null)
+                foreach (var key in inventory.Catalog.Items.OfType<KeyItemDefinition>())
+                {
+                    var owned = FindProtectedStoryItem(key);
+                    if (owned != null && MatchesInventoryFilters(key)) visibleItems.Add(new InventoryEntry(owned, key));
+                }
             SortInventoryItems(visibleItems);
             bool selectionChanged = resetSelection ||
                 !ContainsInventoryItem(visibleItems, selectedInventoryItemId);
@@ -1197,6 +1575,7 @@ namespace DiviniumShardana.UI
                 visibleItems.Count + " " +
                 Localize("inventory.items", "items", "oggetti"));
             RefreshInventoryDetails();
+            if (restoreListFocus) Select(GetPreferredInventorySelection());
         }
 
         private bool MatchesInventoryFilters(ItemDefinition definition)
@@ -1271,8 +1650,7 @@ namespace DiviniumShardana.UI
                 StringComparison.OrdinalIgnoreCase);
             item.Apply(
                 ResolveItemName(entry.Definition),
-                LocalizeItemCategory(entry.Definition.Category) + " | " +
-                    BuildItemUsageSummary(entry.Definition),
+                LocalizeItemCategory(entry.Definition.Category),
                 entry.SavedItem.quantity,
                 string.IsNullOrEmpty(equippedCharacterId)
                     ? string.Empty
@@ -1316,6 +1694,7 @@ namespace DiviniumShardana.UI
                 activeView.inventoryTargetRoot.SetActive(false);
                 activeView.inventoryUseButton.gameObject.SetActive(false);
                 SetText(activeView.inventoryFeedbackText, string.Empty);
+                RefreshInventoryNavigation();
                 return;
             }
 
@@ -1334,7 +1713,10 @@ namespace DiviniumShardana.UI
                 activeView.inventoryQuantityValueText,
                 savedItem.quantity + " / " + definition.MaximumQuantity);
             SetText(activeView.inventoryUsageValueText, BuildItemUsageSummary(definition));
-            SetText(activeView.inventoryEffectValueText, BuildItemEffectSummary(definition));
+            string effectSummary = BuildItemEffectSummary(definition);
+            SetText(activeView.inventoryEffectValueText, effectSummary);
+            activeView.inventoryEffectValueText.transform.parent.gameObject.SetActive(
+                !string.IsNullOrWhiteSpace(effectSummary) && !string.Equals(effectSummary, definition.Description?.Resolve(), StringComparison.Ordinal));
             SetText(
                 activeView.inventoryPriceValueText,
                 definition.IsPurchasable
@@ -1352,8 +1734,38 @@ namespace DiviniumShardana.UI
                     ? string.Empty
                     : Localize("inventory.equipped_by", "Equipped by", "Equipaggiato da") +
                         " " + ResolveCharacterName(equippedCharacterId));
+            activeView.inventoryEquippedText.gameObject.SetActive(!string.IsNullOrEmpty(equippedCharacterId));
 
             RefreshInventoryAction(definition);
+            RefreshInventoryNavigation();
+        }
+
+        private void RefreshInventoryNavigation()
+        {
+            if (activeView.inventoryBackButton == null) return;
+            var filters = new[] { activeView.inventoryCategoryDropdown, activeView.inventoryUsageDropdown, activeView.inventorySortDropdown };
+            var rows = inventoryListItems.Where(binding => binding.Item != null).Select(binding => binding.Item.Button).ToArray();
+            Selectable first = rows.Length > 0 ? rows[0] : activeView.inventoryBackButton;
+            bool targetAvailable = activeView.inventoryTargetRoot.activeSelf && activeView.inventoryTargetDropdown.interactable;
+            bool useAvailable = activeView.inventoryUseButton.gameObject.activeSelf && activeView.inventoryUseButton.interactable;
+            Selectable target = targetAvailable
+                ? activeView.inventoryTargetDropdown : useAvailable
+                    ? activeView.inventoryUseButton : activeView.inventoryBackButton;
+            for (int i = 0; i < filters.Length; i++)
+                filters[i].navigation = new Navigation { mode = Navigation.Mode.Explicit, selectOnUp = activeView.inventoryTabButton,
+                    selectOnDown = first, selectOnLeft = i > 0 ? filters[i - 1] : null, selectOnRight = i + 1 < filters.Length ? filters[i + 1] : null };
+            for (int i = 0; i < rows.Length; i++)
+                rows[i].navigation = new Navigation { mode = Navigation.Mode.Explicit, selectOnUp = i > 0 ? rows[i - 1] : filters[0],
+                    selectOnDown = i + 1 < rows.Length ? rows[i + 1] : activeView.inventoryBackButton, selectOnRight = target };
+            activeView.inventoryTargetDropdown.navigation = new Navigation { mode = Navigation.Mode.Explicit,
+                selectOnLeft = GetPreferredInventorySelection(), selectOnUp = filters[2],
+                selectOnDown = useAvailable ? activeView.inventoryUseButton : activeView.inventoryBackButton };
+            activeView.inventoryBackButton.navigation = new Navigation { mode = Navigation.Mode.Explicit,
+                selectOnUp = GetPreferredInventorySelection(), selectOnRight = useAvailable
+                    ? activeView.inventoryUseButton : null };
+            activeView.inventoryUseButton.navigation = new Navigation { mode = Navigation.Mode.Explicit,
+                selectOnLeft = activeView.inventoryBackButton, selectOnUp = targetAvailable
+                    ? activeView.inventoryTargetDropdown : GetPreferredInventorySelection() };
         }
 
         private void RefreshInventoryAction(ItemDefinition definition)
@@ -1457,14 +1869,23 @@ namespace DiviniumShardana.UI
             if (member == null)
             {
                 SetText(activeView.inventoryTargetHealthText, string.Empty);
+                if (activeView.inventoryTargetHealthSlider != null) activeView.inventoryTargetHealthSlider.gameObject.SetActive(false);
+                SetText(activeView.inventoryTargetStatusText, string.Empty);
                 return;
             }
 
+            bool separateStatus = activeView.inventoryTargetStatusText != null;
             SetText(
                 activeView.inventoryTargetHealthText,
                 Localize("inventory.level_short", "LV", "LIV") + " " + member.level +
                 " | HP " + member.currentHealth + " / " + party.GetMaximumHealth(member) +
-                BuildConditionSuffix(member, false, 1));
+                (separateStatus ? string.Empty : BuildConditionSuffix(member, false, 1)));
+            SetText(activeView.inventoryTargetStatusText, BuildConditionSuffix(member, true, int.MaxValue).TrimStart(' ', '|'));
+            if (activeView.inventoryTargetHealthSlider != null)
+            {
+                activeView.inventoryTargetHealthSlider.gameObject.SetActive(true);
+                activeView.inventoryTargetHealthSlider.SetValueWithoutNotify((float)member.currentHealth / Mathf.Max(1, party.GetMaximumHealth(member)));
+            }
         }
 
         private void UseSelectedInventoryItem()
@@ -1491,7 +1912,7 @@ namespace DiviniumShardana.UI
                     " " + targetName + "."
                 : LocalizeInventoryUseResult(result);
             RefreshInventoryContent(false);
-            Select(activeView.inventoryUseButton.interactable
+            Select(activeView.inventoryUseButton.IsActive() && activeView.inventoryUseButton.IsInteractable()
                 ? activeView.inventoryUseButton
                 : GetPreferredInventorySelection());
         }
@@ -1560,6 +1981,8 @@ namespace DiviniumShardana.UI
             {
                 return null;
             }
+            if (inventory.FindDefinition(itemId) is KeyItemDefinition { IsProtectedStoryObject: true } key)
+                return FindProtectedStoryItem(key);
             for (int i = 0; i < inventory.Items.Count; i++)
             {
                 InventoryItemSaveData item = inventory.Items[i];
@@ -1570,6 +1993,17 @@ namespace DiviniumShardana.UI
                 }
             }
             return null;
+        }
+
+        private InventoryItemSaveData FindProtectedStoryItem(KeyItemDefinition key)
+        {
+            // The narrative pickup remains the sole saved source of ownership, including old saves.
+            if (inventoryExploration == null)
+                inventoryExploration = FindFirstObjectByType<DiviniumShardana.World.ExplorationStateSaveComponent>();
+            return key.IsProtectedStoryObject &&
+                inventoryExploration?.IsPickupCollected(key.ItemId) == true
+                ? new InventoryItemSaveData { itemId = key.ItemId, quantity = 1 }
+                : null;
         }
 
         private string FindEquippedCharacterId(string itemId)
@@ -1744,7 +2178,7 @@ namespace DiviniumShardana.UI
                     return "+" + Mathf.RoundToInt(consumable.EffectValue) + " " +
                         Localize("inventory.effect.energy", "Energy", "Energia");
                 case ConsumableEffectKind.ApplyStatus:
-                    return HumanizeId(consumable.StatusId) + " | " +
+                    return (party?.FindStatusDefinition(consumable.StatusId)?.DisplayName?.Resolve() ?? HumanizeId(consumable.StatusId)) + " | " +
                         Mathf.RoundToInt(consumable.EffectValue) + " " +
                         Localize("inventory.effect.rounds", "rounds", "round");
                 case ConsumableEffectKind.GainLevel:
@@ -1879,6 +2313,8 @@ namespace DiviniumShardana.UI
             }
 
             var availableMembers = new List<PartyMemberSaveData>();
+            bool restoreOverviewFocus = activeView.HasPartyOverview && !partyCharacterDetailsOpen &&
+                EventSystem.current?.currentSelectedGameObject?.GetComponent<GameMenuPartySlotItem>() != null;
             for (int i = 0; i < party.Members.Count; i++)
             {
                 PartyMemberSaveData member = party.Members[i];
@@ -1888,6 +2324,8 @@ namespace DiviniumShardana.UI
                 }
             }
             availableMembers.Sort(ComparePartyMembers);
+            if (activeView.HasPartyOverview && !string.IsNullOrEmpty(selectedPartyCharacterId) &&
+                !ContainsPartyMember(availableMembers, selectedPartyCharacterId)) ResetPartyPresentation();
 
             if (resetSelection ||
                 !ContainsPartyMember(availableMembers, selectedPartyCharacterId))
@@ -1921,8 +2359,11 @@ namespace DiviniumShardana.UI
                 Localize("party.members", "members", "membri"));
 
             RebuildPartySlots();
-            RebuildPartyRoster(availableMembers);
+            if (activeView.HasPartyOverview) RebuildPartyReserves(availableMembers);
+            else RebuildPartyRoster(availableMembers);
             RefreshPartyDetails();
+            RefreshPartyOverviewNavigation();
+            if (restoreOverviewFocus) Select(GetPreferredPartySelection());
         }
 
         private void RebuildPartySlots()
@@ -1938,13 +2379,14 @@ namespace DiviniumShardana.UI
                 BindButton(item.Button, () => SelectPartySlot(capturedSlotIndex));
                 item.gameObject.SetActive(true);
                 partySlotItems.Add(item);
+                item.Button.interactable = !activeView.HasPartyOverview || slotIndex < party.ActiveCharacterIds.Count;
 
                 if (slotIndex >= party.ActiveCharacterIds.Count)
                 {
                     item.ApplyEmpty(
                         slotIndex,
                         Localize("party.empty_slot", "Empty slot", "Slot vuoto"),
-                        selectedPartySlotIndex == slotIndex);
+                        !activeView.HasPartyOverview && selectedPartySlotIndex == slotIndex);
                     continue;
                 }
 
@@ -1958,7 +2400,7 @@ namespace DiviniumShardana.UI
                     item.ApplyEmpty(
                         slotIndex,
                         Localize("party.empty_slot", "Empty slot", "Slot vuoto"),
-                        selectedPartySlotIndex == slotIndex);
+                        !activeView.HasPartyOverview && selectedPartySlotIndex == slotIndex);
                     continue;
                 }
 
@@ -1973,7 +2415,41 @@ namespace DiviniumShardana.UI
                         : member.currentHealth + " / " + maximumHealth,
                     maximumHealth > 0 ? member.currentHealth / (float)maximumHealth : 0f,
                     definition.Portrait,
-                    selectedPartySlotIndex == slotIndex);
+                    activeView.HasPartyOverview
+                        ? string.Equals(selectedPartyCharacterId, member.characterId, StringComparison.OrdinalIgnoreCase)
+                        : selectedPartySlotIndex == slotIndex,
+                    BuildConditionSuffix(member, false, 1).TrimStart(' ', '|'));
+            }
+        }
+
+        private void RebuildPartyReserves(IReadOnlyList<PartyMemberSaveData> availableMembers)
+        {
+            foreach (var old in partyReserveItems)
+                if (old != null) { old.gameObject.SetActive(false); Destroy(old.gameObject); }
+            partyReserveItems.Clear(); partyReserveIds.Clear();
+            var reserves = availableMembers.Where(member => member.activeSlotIndex < 0).Take(4).ToArray();
+            SetText(activeView.partyReserveCountText, reserves.Length + " / 4");
+            SetText(activeView.partyOverviewStatusText, string.IsNullOrEmpty(pendingPartyReplacementId) ? string.Empty :
+                Localize("party.choose_replacement", "Choose an active slot", "Scegli uno slot attivo") + ": " + ResolveCharacterName(pendingPartyReplacementId));
+            for (int i = 0; i < 4; i++)
+            {
+                var item = Instantiate(activeView.partySlotTemplate, activeView.partyReserveSlotsContent);
+                item.name = "Reserve Party Slot " + (i + 1); item.gameObject.SetActive(true); partyReserveItems.Add(item);
+                if (i >= reserves.Length)
+                {
+                    item.ApplyEmpty(i + 4, Localize("party.empty_slot", "Empty slot", "Slot vuoto"), false);
+                    item.Button.interactable = false; continue;
+                }
+                var member = reserves[i]; var definition = party.FindDefinition(member.characterId);
+                string id = member.characterId; partyReserveIds.Add(id);
+                BindButton(item.Button, () => SelectPartyMember(id));
+                item.Button.interactable = string.IsNullOrEmpty(pendingPartyReplacementId);
+                int max = party.GetMaximumHealth(member);
+                item.ApplyMember(i + 4, ResolveCharacterName(id), ResolveCharacterRole(definition),
+                    Localize("party.level_short", "LV", "LIV") + " " + member.level,
+                    member.currentHealth + " / " + max, (float)member.currentHealth / Mathf.Max(1, max), definition.Portrait,
+                    string.Equals(selectedPartyCharacterId, id, StringComparison.OrdinalIgnoreCase),
+                    BuildConditionSuffix(member, false, 1).TrimStart(' ', '|'));
             }
         }
 
@@ -2022,6 +2498,12 @@ namespace DiviniumShardana.UI
 
         private void SelectPartySlot(int slotIndex)
         {
+            if (activeView.HasPartyOverview)
+            {
+                if (!string.IsNullOrEmpty(pendingPartyReplacementId)) CompletePartyReplacement(slotIndex);
+                else if (slotIndex >= 0 && slotIndex < party.ActiveCharacterIds.Count) SelectPartyMember(party.ActiveCharacterIds[slotIndex]);
+                return;
+            }
             selectedPartySlotIndex = Mathf.Clamp(
                 slotIndex,
                 0,
@@ -2033,6 +2515,93 @@ namespace DiviniumShardana.UI
             partyActionFeedback = string.Empty;
             ResetPartyDetailsScroll();
             RefreshPartyContent(false);
+        }
+
+        private void ResetPartyPresentation()
+        {
+            partyTransitions?.Dispose();
+            partyCharacterDetailsOpen = false; pendingPartyReplacementId = null;
+            if (activeView?.HasPartyOverview != true) return;
+            PanelTransitionCoordinator.SetVisibleImmediate(activeView.partyCharacterPanel, false);
+            PanelTransitionCoordinator.SetVisibleImmediate(activeView.partyOverviewPanel, true);
+        }
+
+        private void ShowPartyCharacterDetails()
+        {
+            if (!activeView.HasPartyOverview) return;
+            partyCharacterDetailsOpen = true;
+            partyTransitions.SetVisible(activeView.partyOverviewPanel, false);
+            partyTransitions.SetVisible(activeView.partyCharacterPanel, true);
+            Select(activeView.partyDetailsBackButton);
+        }
+
+        private void ClosePartyCharacterDetails()
+        {
+            if (!activeView.HasPartyOverview || !partyCharacterDetailsOpen) return;
+            ClosePartyTechniqueDetails(false, false);
+            partyCharacterDetailsOpen = false;
+            partyTransitions.SetVisible(activeView.partyCharacterPanel, false);
+            partyTransitions.SetVisible(activeView.partyOverviewPanel, true);
+            Select(GetPreferredPartySelection()); UIAudioService.Play(UISound.Back);
+        }
+
+        private void HandlePartyOverviewBack()
+        {
+            if (!string.IsNullOrEmpty(pendingPartyReplacementId)) CancelPartyReplacement();
+            else CloseGameMenu();
+        }
+
+        private void BeginPartyReplacement()
+        {
+            if (!activeView.HasPartyOverview || IsTransitioning || string.IsNullOrEmpty(selectedPartyCharacterId)) return;
+            pendingPartyReplacementId = selectedPartyCharacterId;
+            partyCharacterDetailsOpen = false;
+            RefreshPartyContent(false);
+            partyTransitions.SetVisible(activeView.partyCharacterPanel, false);
+            partyTransitions.SetVisible(activeView.partyOverviewPanel, true);
+            Select(partySlotItems.FirstOrDefault(item => item.Button.interactable)?.Button);
+        }
+
+        private void CompletePartyReplacement(int slotIndex)
+        {
+            string id = pendingPartyReplacementId;
+            if (string.IsNullOrEmpty(id)) return;
+            bool success = party.TryAssignActiveSlot(id, slotIndex);
+            pendingPartyReplacementId = null;
+            selectedPartyCharacterId = id;
+            partyActionFeedback = success ? string.Empty : Localize("party.action.failed", "The active party could not be changed.", "Non e stato possibile modificare il party attivo.");
+            RefreshPartyContent(false); ShowPartyCharacterDetails();
+        }
+
+        private void CancelPartyReplacement()
+        {
+            pendingPartyReplacementId = null;
+            RefreshPartyContent(false); ShowPartyCharacterDetails(); UIAudioService.Play(UISound.Back);
+        }
+
+        private void RefreshPartyOverviewNavigation()
+        {
+            if (!activeView.HasPartyOverview) return;
+            for (int i = 0; i < partySlotItems.Count; i++)
+            {
+                var left = partySlotItems[i].Button;
+                var right = partyReserveItems.Count > i && partyReserveItems[i].Button.interactable ? partyReserveItems[i].Button : null;
+                left.navigation = new Navigation { mode = Navigation.Mode.Explicit, selectOnUp = i > 0 ? partySlotItems[i - 1].Button : activeView.partyTabButton,
+                    selectOnDown = i + 1 < party.ActiveCharacterIds.Count ? partySlotItems[i + 1].Button : activeView.partyOverviewBackButton, selectOnRight = right };
+                if (right != null) right.navigation = new Navigation { mode = Navigation.Mode.Explicit,
+                    selectOnLeft = left.interactable ? left : partySlotItems.FirstOrDefault(item => item.Button.interactable)?.Button,
+                    selectOnUp = i > 0 ? partyReserveItems[i - 1].Button : activeView.partyTabButton,
+                    selectOnDown = i + 1 < partyReserveIds.Count ? partyReserveItems[i + 1].Button : activeView.partyOverviewBackButton };
+            }
+            activeView.partyOverviewBackButton.navigation = new Navigation { mode = Navigation.Mode.Explicit, selectOnUp = GetPreferredPartySelection() };
+            activeView.partyDetailsBackButton.navigation = new Navigation { mode = Navigation.Mode.Explicit,
+                selectOnUp = activeView.partyTalismanDropdown, selectOnRight = activeView.partyCompositionButton.interactable
+                    ? activeView.partyCompositionButton : activeView.partyMoveButton };
+            activeView.partyCompositionButton.navigation = new Navigation { mode = Navigation.Mode.Explicit,
+                selectOnLeft = activeView.partyDetailsBackButton, selectOnRight = activeView.partyMoveButton, selectOnUp = activeView.partyTalismanDropdown };
+            if (activeView.partyMoveButton != null) activeView.partyMoveButton.navigation = new Navigation { mode = Navigation.Mode.Explicit,
+                selectOnLeft = activeView.partyCompositionButton.interactable ? activeView.partyCompositionButton : activeView.partyDetailsBackButton,
+                selectOnUp = activeView.partyTalismanDropdown };
         }
 
         private void SelectPartyMember(string characterId)
@@ -2051,6 +2620,7 @@ namespace DiviniumShardana.UI
             partyActionFeedback = string.Empty;
             ResetPartyDetailsScroll();
             RefreshPartyContent(false);
+            if (activeView.HasPartyOverview) ShowPartyCharacterDetails();
         }
 
         private void RefreshPartyDetails()
@@ -2068,6 +2638,8 @@ namespace DiviniumShardana.UI
                 activeView.partyDetailsRoot.SetActive(false);
                 activeView.partyEmptyStateText.gameObject.SetActive(true);
                 SetText(activeView.partyFeedbackText, string.Empty);
+                if (activeView.HasPartyOverview && partyCharacterDetailsOpen)
+                { ResetPartyPresentation(); Select(GetPreferredPartySelection()); }
                 return;
             }
 
@@ -2081,7 +2653,10 @@ namespace DiviniumShardana.UI
             SetText(activeView.partyNameText, ResolveCharacterName(member.characterId));
             SetText(
                 activeView.partyRoleText,
-                ResolveCharacterRole(definition));
+                ResolveCharacterRole(definition) + " | " + CombatIdentityText.Character(definition,
+                    flag => progress != null && progress.HasFlag(flag)));
+            activeView.partyIdentityIcons?.Present(definition,
+                flag => progress != null && progress.HasFlag(flag));
             SetText(
                 activeView.partyLevelText,
                 Localize("party.level", "Level", "Livello") + " " + member.level);
@@ -2465,7 +3040,7 @@ namespace DiviniumShardana.UI
                             "FIXED",
                             "FISSA");
                 string value = hit.Coefficient.ToString("0.##") + " x " +
-                    scaling + " (" + LocalizeDamageType(hit.DamageType) + ")";
+                    scaling + " (" + CombatIdentityText.Element(hit.Element) + ")";
                 if (hit.DefenseIgnorePercent > 0f)
                 {
                     value += " | " + Mathf.RoundToInt(
@@ -2545,7 +3120,19 @@ namespace DiviniumShardana.UI
                     continue;
                 }
                 string value = LocalizeTechniqueEffect(effect);
-                if (effect.DurationRounds > 0)
+                if (effect.EffectKind == TechniqueEffectKind.ApplyModifier &&
+                    effect.ModifierKind == CombatModifierKind.EvasionUntilNextAction)
+                {
+                    value += " (" + Localize("party.technique.until_next_action",
+                        "until the next action", "fino alla prossima azione") + ")";
+                }
+                else if (effect.EffectKind == TechniqueEffectKind.ApplyModifier &&
+                    effect.ModifierKind == CombatModifierKind.TechniqueCostReduction)
+                {
+                    value += " (" + Localize("party.technique.until_next_technique",
+                        "until the next executed technique", "fino alla prossima tecnica eseguita") + ")";
+                }
+                else if (effect.DurationRounds > 0)
                 {
                     value += " (" + effect.DurationRounds + " " +
                         Localize(
@@ -2571,6 +3158,7 @@ namespace DiviniumShardana.UI
         private string BuildTechniqueProperties(TechniqueDefinition technique)
         {
             var values = new List<string>();
+            values.Add(CombatIdentityText.Element(technique.Element));
             if (technique.OncePerBattle)
             {
                 values.Add(Localize(
@@ -2673,11 +3261,11 @@ namespace DiviniumShardana.UI
                         "Recupero Energia");
                 case TechniqueEffectKind.ApplyModifier:
                     return LocalizeModifierKind(effect.ModifierKind);
-                case TechniqueEffectKind.RevealIntent:
+                case TechniqueEffectKind.AnalyzeFormation:
                     return Localize(
-                        "party.technique.effect.reveal_intent",
-                        "Reveal intent",
-                        "Rivela intenzione");
+                        "party.technique.effect.analyze_formation",
+                        "Analyze formation",
+                        "Analizza la formazione");
                 case TechniqueEffectKind.RemoveCommonNegativeModifier:
                     return Localize(
                         "party.technique.effect.remove_modifier",
@@ -2735,11 +3323,11 @@ namespace DiviniumShardana.UI
                         "party.technique.effect.initiative",
                         "Initiative shift",
                         "Spostamento iniziativa");
-                case TechniqueEffectKind.AdjustPendingTechniqueInitiative:
+                case TechniqueEffectKind.AdjustPendingChargeInitiative:
                     return Localize(
                         "party.technique.effect.technique_initiative",
-                        "Technique initiative shift",
-                        "Spostamento iniziativa tecnica");
+                        "Charge initiative shift",
+                        "Spostamento iniziativa carica");
                 default:
                     return Localize(
                         "party.technique.effect.reorder_allies",
@@ -2778,6 +3366,7 @@ namespace DiviniumShardana.UI
                         "Accuracy modifier",
                         "Modificatore Precisione");
                 case CombatModifierKind.EvasionFlat:
+                case CombatModifierKind.EvasionUntilNextAction:
                     return Localize(
                         "party.technique.modifier.evasion",
                         "Evasion modifier",
@@ -2922,6 +3511,20 @@ namespace DiviniumShardana.UI
 
         private void RefreshPartyCompositionAction(PartyMemberSaveData member)
         {
+            if (activeView.HasPartyOverview)
+            {
+                bool active = member.activeSlotIndex >= 0;
+                int reserves = party.Members.Count(candidate => candidate != null && candidate.isAvailable && candidate.activeSlotIndex < 0);
+                activeView.partyCompositionButton.interactable = !active || party.ActiveCharacterIds.Count > 1 && reserves < 4;
+                SetText(activeView.partyCompositionButtonLabel, active
+                    ? reserves >= 4 ? Localize("party.reserves_full", "Reserves full", "Riserve complete")
+                        : Localize("party.send_to_reserve", "Move to reserves", "Metti in riserva")
+                    : party.ActiveCharacterIds.Count < party.MaximumActiveMembers
+                        ? Localize("party.action.add", "Add to party", "Aggiungi al party")
+                        : Localize("party.swap_member", "Swap member", "Scambia membro"));
+                activeView.partyMoveButton.gameObject.SetActive(active && party.ActiveCharacterIds.Count > 1);
+                return;
+            }
             if (member.activeSlotIndex >= 0)
             {
                 activeView.partyCompositionButton.interactable = false;
@@ -2958,6 +3561,18 @@ namespace DiviniumShardana.UI
         private void ApplyPartyCompositionAction()
         {
             PartyMemberSaveData member = party?.FindMember(selectedPartyCharacterId);
+            if (activeView.HasPartyOverview)
+            {
+                if (member == null || !member.isAvailable || IsTransitioning) return;
+                if (member.activeSlotIndex < 0 && party.ActiveCharacterIds.Count >= party.MaximumActiveMembers)
+                { BeginPartyReplacement(); return; }
+                bool changed = member.activeSlotIndex >= 0
+                    ? party.ActiveCharacterIds.Count > 1 && party.Members.Count(candidate => candidate != null && candidate.isAvailable && candidate.activeSlotIndex < 0) < 4 &&
+                        party.SetActiveParty(party.ActiveCharacterIds.Where(id => !string.Equals(id, member.characterId, StringComparison.OrdinalIgnoreCase)).ToArray())
+                    : party.TryAddToActiveParty(member.characterId);
+                partyActionFeedback = changed ? string.Empty : Localize("party.action.failed", "The active party could not be changed.", "Non e stato possibile modificare il party attivo.");
+                RefreshPartyContent(false); Select(activeView.partyDetailsBackButton); return;
+            }
             if (member == null || !member.isAvailable || member.activeSlotIndex >= 0)
             {
                 return;
@@ -3005,6 +3620,14 @@ namespace DiviniumShardana.UI
 
         private Selectable GetPreferredPartySelection()
         {
+            if (activeView.HasPartyOverview)
+            {
+                for (int i = 0; i < party.ActiveCharacterIds.Count && i < partySlotItems.Count; i++)
+                    if (string.Equals(party.ActiveCharacterIds[i], selectedPartyCharacterId, StringComparison.OrdinalIgnoreCase)) return partySlotItems[i].Button;
+                int reserveIndex = partyReserveIds.FindIndex(id => string.Equals(id, selectedPartyCharacterId, StringComparison.OrdinalIgnoreCase));
+                if (reserveIndex >= 0 && reserveIndex < partyReserveItems.Count && partyReserveItems[reserveIndex].Button.interactable) return partyReserveItems[reserveIndex].Button;
+                return partySlotItems.FirstOrDefault(item => item.Button.interactable)?.Button ?? activeView.partyOverviewBackButton;
+            }
             if (selectedPartySlotIndex >= 0 &&
                 selectedPartySlotIndex < partySlotItems.Count &&
                 partySlotItems[selectedPartySlotIndex] != null)
@@ -3111,39 +3734,6 @@ namespace DiviniumShardana.UI
                         "party.role.attacker",
                         "Attacker",
                         "Attaccante");
-            }
-        }
-
-        private string LocalizeNature(CombatantNature nature)
-        {
-            switch (nature)
-            {
-                case CombatantNature.Construct:
-                    return Localize("party.nature.construct", "Construct", "Costrutto");
-                case CombatantNature.Divine:
-                    return Localize("party.nature.divine", "Divine", "Divino");
-                case CombatantNature.Manifestation:
-                    return Localize(
-                        "party.nature.manifestation",
-                        "Manifestation",
-                        "Manifestazione");
-                default:
-                    return Localize("party.nature.biological", "Biological", "Biologico");
-            }
-        }
-
-        private string LocalizeDamageType(DamageType damageType)
-        {
-            switch (damageType)
-            {
-                case DamageType.Physical:
-                    return Localize("party.damage.physical", "Physical", "Fisico");
-                case DamageType.Angelic:
-                    return Localize("party.damage.angelic", "Angelic", "Angelico");
-                case DamageType.Demonic:
-                    return Localize("party.damage.demonic", "Demonic", "Demonico");
-                default:
-                    return Localize("party.damage.neutral", "Neutral", "Neutrale");
             }
         }
 
@@ -3372,15 +3962,16 @@ namespace DiviniumShardana.UI
 
         private void HandleMapZoomChanged(float value)
         {
-            mapSystem?.SetFullMapZoom(value);
+            if (worldMapMode) activeView.worldMapView.SetZoom(value);
+            else mapSystem?.SetFullMapZoom(value);
             RefreshZoomText(value);
         }
 
         private void HandleFastTravelRequested()
         {
             if (fastTravel == null ||
-                selectedMarker == null ||
-                !fastTravel.TryFastTravel(selectedMarker))
+                !worldMapMode || selectedWorldLocation == null ||
+                !fastTravel.TryFastTravel(selectedWorldLocation))
             {
                 UIAudioService.Play(UISound.Error);
                 RefreshFastTravelControls();
@@ -3440,7 +4031,16 @@ namespace DiviniumShardana.UI
                 return;
             }
 
-            SetText(activeView.titleText, Localize("menu.title", "Journal", "Diario"));
+            SetText(activeView.titleText, string.Empty);
+            foreach (var label in activeView.GetComponentsInChildren<MainMenuLocalizedText>(true))
+            {
+                var text = new LocalizedGameText();
+                text.Configure(label.EntryKey, label.English, label.Italian, label.TableName);
+                SetText(label.TargetText, text.Resolve());
+            }
+            SetText(activeView.localMapLabel, Localize("map.zone", "Zone", "Zona"));
+            SetText(activeView.worldMapLabel, Localize("map.world", "World", "Mondo"));
+            SetText(activeView.mapDestinationsLabel, Localize("map.destinations", "Destinations", "Destinazioni"));
             SetText(activeView.mapTabLabel, Localize("tab.map", "Map", "Mappa"));
             SetText(activeView.missionsTabLabel, Localize("tab.missions", "Missions", "Missioni"));
             SetText(activeView.inventoryTabLabel, Localize("tab.inventory", "Inventory", "Inventario"));
@@ -3516,6 +4116,9 @@ namespace DiviniumShardana.UI
             }
             if (activeView.HasPartyReferences())
             {
+                SetText(activeView.partyReserveTitleText, Localize("party.reserves", "Reserves", "Riserve"));
+                if (activeView.partyMoveButton != null)
+                    SetText(activeView.partyMoveButton.GetComponentInChildren<Text>(true), Localize("party.reorder", "Change position", "Cambia posizione"));
                 SetText(
                     activeView.partyActiveTitleText,
                     Localize("party.active_party", "Active party", "Party attivo"));
@@ -3606,16 +4209,16 @@ namespace DiviniumShardana.UI
         {
             switch (availability)
             {
+                case FastTravelAvailability.Locked:
+                case FastTravelAvailability.StoryBlocked:
+                    return Localize("map.story_blocked", "Travel is not permitted at this point in the story.", "La storia non consente di viaggiare in questo momento.");
+                case FastTravelAvailability.ArrivalUnavailable:
+                    return Localize("map.destination_unavailable", "The destination area is not available yet.", "La zona di arrivo non \u00e8 ancora disponibile.");
                 case FastTravelAvailability.Available:
                     return Localize(
                         "map.fast_travel.available",
                         "Fast travel is available.",
                         "Il viaggio rapido \u00e8 disponibile.");
-                case FastTravelAvailability.Locked:
-                    return Localize(
-                        "map.fast_travel.locked",
-                        "Fast travel unlocks after Donig\u00e0la.",
-                        "Il viaggio rapido si sblocca dopo Donig\u00e0la.");
                 case FastTravelAvailability.NotVisited:
                     return Localize(
                         "map.fast_travel.not_visited",
@@ -3690,7 +4293,8 @@ namespace DiviniumShardana.UI
                 activeView?.mapPanel != null &&
                 activeView.mapPanel.gameObject.activeSelf)
             {
-                RefreshFastTravelControls();
+                if (worldMapMode) RefreshWorldMapContent();
+                else RefreshFastTravelControls();
             }
         }
 
@@ -3747,10 +4351,8 @@ namespace DiviniumShardana.UI
                 return;
             }
 
-            activeView.rootGroup.alpha = visible ? 1f : 0f;
-            activeView.rootGroup.interactable = visible;
-            activeView.rootGroup.blocksRaycasts = visible;
-            activeView.rootGroup.gameObject.SetActive(visible);
+            if (rootTransitions != null) rootTransitions.SetVisible(activeView.rootGroup, visible);
+            else PanelTransitionCoordinator.SetVisibleImmediate(activeView.rootGroup, visible);
         }
 
         private void SetPanelVisible(CanvasGroup panel, bool visible)
@@ -3760,7 +4362,7 @@ namespace DiviniumShardana.UI
                 return;
             }
 
-            if (panelTransitions != null)
+            if (panelTransitions != null && !preparingRoot)
             {
                 panelTransitions.SetVisible(panel, visible);
                 return;
@@ -3769,7 +4371,7 @@ namespace DiviniumShardana.UI
             PanelTransitionCoordinator.SetVisibleImmediate(panel, visible);
         }
 
-        private static void SetTabSelected(Button button, bool selected)
+        private void SetTabSelected(Button button, bool selected)
         {
             if (button == null)
             {
@@ -3783,6 +4385,8 @@ namespace DiviniumShardana.UI
                     DiviniumUiPalette.Abyss(button),
                     0.96f);
             button.colors = colors;
+            if (selected && activeView != null && (button == activeView.mapTabButton || button == activeView.missionsTabButton ||
+                button == activeView.inventoryTabButton || button == activeView.partyTabButton)) activeView.SelectTabUnderline(button);
         }
 
         private static void SetTabAvailability(Button button, Text label, bool available)

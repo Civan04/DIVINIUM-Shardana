@@ -42,6 +42,7 @@ namespace DiviniumShardana.Inventory
         [SerializeField] private ItemRarity rarity;
         [SerializeField, Min(1)] private int maximumQuantity = 20;
         [SerializeField, Min(-1)] private int purchasePrice = -1;
+        [SerializeField, Min(-1)] private int salePrice = -1;
         [SerializeField] private Sprite icon;
 
         public string ItemId => itemId;
@@ -52,7 +53,11 @@ namespace DiviniumShardana.Inventory
         public int MaximumQuantity => maximumQuantity;
         public int PurchasePrice => purchasePrice;
         public bool IsPurchasable => purchasePrice >= 0;
+        public int SalePrice => salePrice;
+        public bool IsSellable => category == ItemCategory.Consumable && salePrice > 0;
         public Sprite Icon => icon;
+
+        public void ConfigureSalePrice(int value) => salePrice = Mathf.Max(-1, value);
 
         public void ConfigureCommon(
             string configuredId,
@@ -79,6 +84,7 @@ namespace DiviniumShardana.Inventory
             itemId = itemId?.Trim();
             maximumQuantity = Mathf.Max(1, maximumQuantity);
             purchasePrice = Mathf.Max(-1, purchasePrice);
+            salePrice = Mathf.Max(-1, salePrice);
         }
     }
 

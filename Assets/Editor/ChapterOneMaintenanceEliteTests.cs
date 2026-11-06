@@ -149,7 +149,7 @@ namespace DiviniumShardana.Editor.Tests
             Assert.That(new[] { enemy.Stats.attack, enemy.Stats.defense, enemy.Stats.technique, enemy.Stats.speed, enemy.Stats.accuracy, enemy.Stats.evasion },
                 Is.EqualTo(new[] { 18, 27, 18, 12, 99, 2 }));
             Assert.That(enemy.IsElite && enemy.StatusResistance == 0.25f && enemy.BaseCriticalChance == 0.03f, Is.True);
-            Assert.That(enemy.Nature, Is.EqualTo(CombatantNature.Construct)); Assert.That(enemy.BasicAttackType, Is.EqualTo(DamageType.Angelic));
+            Assert.That(enemy.BodyKind, Is.EqualTo(CombatBodyKind.Artificial)); Assert.That(enemy.Nature, Is.EqualTo(CombatantNature.Unspecified)); Assert.That(enemy.BasicAttackType, Is.EqualTo(DamageType.Angelic));
             var technique = enemy.Techniques.Single(); Assert.That(technique.RequiresPreparation && technique.OncePerBattle && !technique.AllowCritical, Is.True);
             Assert.That(technique.Target, Is.EqualTo(TechniqueTarget.AllEnemies)); Assert.That(technique.EnergyCost, Is.EqualTo(40));
             Assert.That(technique.Hits.Single().DamageType, Is.EqualTo(DamageType.Neutral)); Assert.That(technique.Hits.Single().Coefficient, Is.EqualTo(1.8f));
@@ -183,16 +183,17 @@ namespace DiviniumShardana.Editor.Tests
         }
 
         [Test]
-        public void WhiteFragmentOnlyReducesAngelicDamageAndIsNotAConsumable()
+        public void WhiteFragmentOnlyReducesFireAndAirAndIsNotAConsumable()
         {
             var item = AssetDatabase.LoadAssetAtPath<TalismanDefinition>("Assets/GameData/Items/Talismans/white_fragment.asset");
             var f = Create(); var original = f.party[0];
             var equipped = CombatantState.CreatePartyMember(original.RuntimeId, 0, original.CharacterDefinition, original.Level,
                 original.BaseStats, original.CurrentHealth, 30, 100, "white_fragment", item);
             Assert.That(item.MaximumQuantity, Is.EqualTo(1));
-            Assert.That(equipped.GetDamageTypeResistanceMultiplier(DamageType.Angelic), Is.EqualTo(0.85f).Within(0.001f));
-            Assert.That(equipped.GetDamageTypeResistanceMultiplier(DamageType.Neutral), Is.EqualTo(1f));
-            Assert.That(equipped.GetDamageTypeResistanceMultiplier(DamageType.Physical), Is.EqualTo(1f));
+            Assert.That(equipped.GetElementResistanceMultiplier(CombatElement.Fire), Is.EqualTo(0.85f).Within(0.001f));
+            Assert.That(equipped.GetElementResistanceMultiplier(CombatElement.Air), Is.EqualTo(0.85f).Within(0.001f));
+            Assert.That(equipped.GetElementResistanceMultiplier(CombatElement.Water), Is.EqualTo(1f));
+            Assert.That(equipped.GetElementResistanceMultiplier(CombatElement.None), Is.EqualTo(1f));
         }
 
         [Test]

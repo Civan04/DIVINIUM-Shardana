@@ -8,15 +8,17 @@ namespace DiviniumShardana.Combat
     public sealed class TechniqueDefinition : ScriptableObject
     {
         [SerializeField] private string techniqueId;
+        [SerializeField] private CombatElement element;
         [SerializeField] private LocalizedGameText displayName = new LocalizedGameText();
         [SerializeField] private LocalizedGameText description = new LocalizedGameText();
-        [SerializeField, Range(1, 30)] private int unlockLevel = 1;
+        [SerializeField, Range(1, CombatBalanceProfile.SupportedMaximumLevel)] private int unlockLevel = 1;
         [SerializeField] private string requiredProgressFlag;
         [SerializeField, Range(0, 100)] private int energyCost = 25;
         [SerializeField] private int initiativePriority;
         [SerializeField] private TechniqueTarget target = TechniqueTarget.SingleEnemy;
         [SerializeField] private bool allowSelfTarget = true;
         [SerializeField] private bool oncePerBattle;
+        [SerializeField] private string selectionRule;
         [Tooltip("Enemy technique: prepare now and release on the next round, keeping the target.")]
         [SerializeField] private bool requiresPreparation;
         [SerializeField] private bool allowCritical = true;
@@ -26,6 +28,7 @@ namespace DiviniumShardana.Combat
         [SerializeField] private Sprite icon;
 
         public string TechniqueId => techniqueId;
+        public CombatElement Element => element;
         public LocalizedGameText DisplayName => displayName;
         public LocalizedGameText Description => description;
         public int UnlockLevel => unlockLevel;
@@ -35,6 +38,8 @@ namespace DiviniumShardana.Combat
         public TechniqueTarget Target => target;
         public bool AllowSelfTarget => allowSelfTarget;
         public bool OncePerBattle => oncePerBattle;
+        public string SelectionRule => selectionRule ?? string.Empty;
+        public void ConfigureSelectionRule(string rule) => selectionRule = rule?.Trim();
         public bool RequiresPreparation => requiresPreparation;
         public bool AllowCritical => allowCritical;
         public IReadOnlyList<TechniqueHitProfile> Hits => hits;
@@ -42,6 +47,8 @@ namespace DiviniumShardana.Combat
         public bool HasDirectDamage => hits != null && hits.Count > 0;
         public bool HasResolvableEffects => effects != null && effects.Count > 0;
         public Sprite Icon => icon;
+
+        public void ConfigureElement(CombatElement value) => element = value;
 
         public void ConfigurePreparation(bool required, bool criticalAllowed = true)
         {
@@ -68,7 +75,7 @@ namespace DiviniumShardana.Combat
             techniqueId = configuredId;
             displayName.Configure("technique." + configuredId + ".name", englishName, italianName);
             description.Configure("technique." + configuredId + ".description", englishDescription, italianDescription);
-            unlockLevel = Mathf.Clamp(configuredUnlockLevel, 1, 30);
+            unlockLevel = Mathf.Clamp(configuredUnlockLevel, 1, CombatBalanceProfile.SupportedMaximumLevel);
             requiredProgressFlag = configuredRequiredProgressFlag?.Trim();
             energyCost = Mathf.Clamp(configuredEnergyCost, 0, 100);
             initiativePriority = configuredPriority;
@@ -87,7 +94,7 @@ namespace DiviniumShardana.Combat
         {
             techniqueId = techniqueId?.Trim();
             requiredProgressFlag = requiredProgressFlag?.Trim();
-            unlockLevel = Mathf.Clamp(unlockLevel, 1, 30);
+            unlockLevel = Mathf.Clamp(unlockLevel, 1, CombatBalanceProfile.SupportedMaximumLevel);
             energyCost = Mathf.Clamp(energyCost, 0, 100);
             hits ??= new List<TechniqueHitProfile>();
             hits.RemoveAll(hit => hit == null);

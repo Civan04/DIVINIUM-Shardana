@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using DiviniumShardana.Combat;
 using DiviniumShardana.Inventory;
 using DiviniumShardana.SaveSystem;
@@ -37,6 +38,15 @@ namespace DiviniumShardana.Editor
             SessionState.SetBool(RunningKey, true);
             SessionState.EraseString(ErrorKey);
             EditorSceneManager.OpenScene(CheatRoomScenePath);
+            var saveSession = UnityEngine.Object.FindFirstObjectByType<GameSaveSession>(FindObjectsInactive.Include);
+            if (saveSession != null)
+            {
+                var data = new SerializedObject(saveSession);
+                data.FindProperty("loadActiveSlotOnStart").boolValue = false;
+                data.FindProperty("autoSaveOnQuit").boolValue = false;
+                data.FindProperty("autoSaveOnPause").boolValue = false;
+                data.ApplyModifiedPropertiesWithoutUndo();
+            }
             EditorApplication.EnterPlaymode();
         }
 
@@ -54,13 +64,6 @@ namespace DiviniumShardana.Editor
             }
             if (state == PlayModeStateChange.EnteredPlayMode)
             {
-                GameSaveSession saveSession =
-                    UnityEngine.Object.FindFirstObjectByType<GameSaveSession>(
-                        FindObjectsInactive.Include);
-                if (saveSession != null)
-                {
-                    saveSession.gameObject.SetActive(false);
-                }
                 frame = 0;
                 EditorApplication.update -= Tick;
                 EditorApplication.update += Tick;
@@ -125,8 +128,8 @@ namespace DiviniumShardana.Editor
                 content.Statuses.Count == 30,
                 "Combat content should contain 30 status definitions.");
             Require(
-                content.Enemies.Count == 5,
-                "Combat content should contain four family enemies and the training sentinel.");
+                content.FindEnemy("training_sentinel") != null,
+                "Combat content should contain the training sentinel.");
             Require(
                 content.Encounters.Count >= 4,
                 "Combat content should contain the three advanced " +
@@ -253,6 +256,13 @@ namespace DiviniumShardana.Editor
         private static void ValidateEnemyContent(
             CombatContentCatalog content)
         {
+            foreach (string id in new[] { "ordeal_warrior", "concord_guard", "vein_pulsator", "pressure_regulator" })
+            {
+                EnemyDefinition prototype = content.FindEnemy(id);
+                Require(
+                    prototype != null && prototype.Techniques.Count >= 2,
+                    id + " should expose at least two configurable Techniques.");
+            }
             for (int i = 0; i < content.Enemies.Count; i++)
             {
                 EnemyDefinition enemy = content.Enemies[i];
@@ -264,10 +274,6 @@ namespace DiviniumShardana.Editor
                 {
                     continue;
                 }
-                Require(
-                    enemy.Techniques.Count >= 2,
-                    enemy.EnemyId +
-                    " should expose at least two configurable Techniques.");
                 for (int techniqueIndex = 0;
                      techniqueIndex < enemy.Techniques.Count;
                      techniqueIndex++)
@@ -435,12 +441,12 @@ namespace DiviniumShardana.Editor
                 items.Find<TalismanDefinition>("white_fragment"));
             Require(
                 Mathf.Approximately(
-                    whiteFragment.GetDamageTypeResistanceMultiplier(
-                        DamageType.Angelic),
+                    whiteFragment.GetElementResistanceMultiplier(
+                        CombatElement.Air),
                     0.85f) &&
                 Mathf.Approximately(
-                    whiteFragment.GetDamageTypeResistanceMultiplier(
-                        DamageType.Physical),
+                    whiteFragment.GetElementResistanceMultiplier(
+                        CombatElement.None),
                     1f),
                 "White Fragment damage resistance is incorrect.");
 
@@ -517,7 +523,7 @@ namespace DiviniumShardana.Editor
             eyeSession.ResolveAction(eyeAction);
             Require(
                 enemy.HasStatus("abyssal_mark") &&
-                enemy.IntentRevealed &&
+                enemy.IsAnalyzed &&
                 kaelo.HasModifier(CombatModifierKind.NextAttackInfallible),
                 "Eye of the Abyss did not apply its three canonical effects.");
 
@@ -789,6 +795,11 @@ namespace DiviniumShardana.Editor
             {
                 CombatCommandType command =
                     (CombatCommandType)commands.GetValue(commandIndex);
+                if (command == CombatCommandType.Switch)
+                {
+                    ValidateReserveConfirmation(encounter, content, partyDefinition, enemyDefinition, balance);
+                    continue;
+                }
                 CombatantState firstActor = CreatePartyMember(
                     partyDefinition,
                     7,
@@ -874,6 +885,24 @@ namespace DiviniumShardana.Editor
                     command +
                     " left confirmation enabled during resolution.");
             }
+        }
+
+        private static void ValidateReserveConfirmation(EncounterDefinition encounter, CombatContentCatalog content,
+            CharacterDefinition definition, EnemyDefinition opponent, CombatBalanceProfile balance)
+        {
+            var outgoing = CreatePartyMember(definition, 7, balance, null, 100, 0);
+            var reserveDefinition = AssetDatabase.LoadAssetAtPath<CharacterDefinition>("Assets/GameData/Characters/jonah.asset");
+            var incoming = CreatePartyMember(reserveDefinition, 7, balance, null, 100, 1);
+            var enemy = CombatantState.CreateEnemy("enemy.reserve.confirm", "Probe", 0, opponent, 30, 100);
+            var session = new CombatSession(balance, 5010, content);
+            session.Start(encounter, new[] { outgoing }, new[] { enemy }, new[] { incoming });
+            Require(session.TryQueuePlayerAction(new CombatActionSelection(outgoing.RuntimeId, CombatCommandType.Switch,
+                new[] { incoming.RuntimeId }), out string error), error);
+            Require(session.Phase == CombatPhase.PlayerSelection && !session.CanConfirmRound(), "Switch skipped round preparation.");
+            Require(session.PrepareRound() && session.CanConfirmRound(), "Switch cannot complete a round.");
+            session.BeginResolution(); session.ResolveAction(session.PlayerActions[0]);
+            Require(session.Party[0] == incoming && !session.Timeline.Any(action => action.ActorRuntimeId == incoming.RuntimeId),
+                "Switch failed or granted an extra incoming action.");
         }
 
         private static CombatActionSelection BuildConfirmationAction(

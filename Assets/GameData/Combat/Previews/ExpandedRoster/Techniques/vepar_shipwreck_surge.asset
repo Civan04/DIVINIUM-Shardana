@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30af2e12d150a5bf69f4181ca53c9c3f, type: 3}
+  m_Name: vepar_shipwreck_surge
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Combat.TechniqueDefinition
+  techniqueId: vepar.shipwreck_surge
+  element: 2
+  displayName:
+    tableName: GameData
+    entryKey: technique.vepar.shipwreck_surge.name
+    englishFallback: Shipwreck Surge
+    italianFallback: Risacca del naufragio
+  description:
+    tableName: GameData
+    entryKey: technique.vepar.shipwreck_surge.description
+    englishFallback: Once per battle, pay 60 Energy to prepare. Next round, use the
+      normal action to release one Water hit at 1.8 TEC on the fixed targets still
+      valid, without a second cost or critical hits. Interrupted preparation is not
+      refunded; no replacement targets.
+    italianFallback: Una volta per battaglia, paga 60 Energia alla preparazione.
+      Nel round successivo usa l'azione ordinaria per un colpo Acqua da 1,8 TEC sui
+      bersagli fissati ancora validi, senza secondo costo o critici. Interruzione
+      senza rimborso; nessun nuovo bersaglio.
+  unlockLevel: 1
+  requiredProgressFlag: 
+  energyCost: 60
+  initiativePriority: 0
+  target: 4
+  allowSelfTarget: 0
+  oncePerBattle: 1
+  selectionRule: snapshot_conscious_enemy_formation
+  requiresPreparation: 1
+  allowCritical: 0
+  hits:
+  - scalingStat: 2
+    damageType: 1
+    element: 2
+    coefficient: 1.8
+    baseAccuracy: 100
+    infallible: 0
+    defenseIgnorePercent: 0
+    conditionalStatusId: 
+    conditionalDamagePercent: 0
+    conditionalDefenseIgnorePercent: 0
+    consumeConditionalStatus: 0
+    criticalWhenConditionalStatus: 0
+  effects: []
+  icon: {fileID: 0}

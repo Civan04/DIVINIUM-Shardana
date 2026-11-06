@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: arua_shared_burden
   m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Combat.TechniqueDefinition
   techniqueId: arua.shared_burden
+  element: 3
   displayName:
     tableName: GameData
     entryKey: technique.arua.shared_burden.name
@@ -26,11 +27,14 @@ MonoBehaviour:
     italianFallback: Trasferisce ad Arua il 75% dei danni diretti di un alleato per
       due round e aumenta la DEF di Arua.
   unlockLevel: 14
+  requiredProgressFlag: 
   energyCost: 60
   initiativePriority: 0
   target: 1
   allowSelfTarget: 0
   oncePerBattle: 0
+  requiresPreparation: 0
+  allowCritical: 1
   hits: []
   effects:
   - effectKind: 6

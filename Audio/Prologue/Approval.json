@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-06",
+  "scope": "Full revised prologue Memorie nella pietra approved at listening; one uninterrupted cue for twelve slides, unchanged piano melody with harp and sparse strings",
+  "master": "Prologue.fur",
+  "master_sha256": "854f44c889b6a734f984ca791ac0faa56af057e23773e563c28910d4495d6946",
+  "reference": "Prologue_Reference.wav",
+  "reference_sha256": "0e022d4170a0485512f2a91d9d6469fa328895110d31d233f8f88ba7914e5834",
+  "runtime_exports": {
+    "opening": {
+      "path": "Assets/Audio/Music/Prologue/Prologue_Intro.wav",
+      "sha256": "d4f8d88c2e3fae3911f7ad375d8bad996ead487b7a9d69b4abbb4c8edd9414ed"
+    },
+    "loop": {
+      "path": "Assets/Audio/Music/Prologue/Prologue_Loop.wav",
+      "sha256": "73447da9f92b7ad95461dd164a3a7fd78aa2a8054d275ddd15bb23c814b904e0"
+    }
+  },
+  "status": "user_approved_full_track"
+}

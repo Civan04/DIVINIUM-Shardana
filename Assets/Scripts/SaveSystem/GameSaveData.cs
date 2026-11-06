@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using DiviniumShardana.Combat;
 using UnityEngine;
 
 namespace DiviniumShardana.SaveSystem
@@ -208,8 +209,9 @@ namespace DiviniumShardana.SaveSystem
                 }
 
                 member.characterId = member.characterId.Trim().ToLowerInvariant();
-                member.level = Mathf.Clamp(member.level, 1, 30);
+                member.level = Mathf.Clamp(member.level, 1, CombatBalanceProfile.SupportedMaximumLevel);
                 member.experience = Mathf.Max(0, member.experience);
+                if (member.level == CombatBalanceProfile.SupportedMaximumLevel) member.experience = 0;
                 member.currentHealth = Mathf.Max(0, member.currentHealth);
                 member.activeSlotIndex = Mathf.Clamp(member.activeSlotIndex, -1, 3);
                 member.equippedTalismanId ??= string.Empty;

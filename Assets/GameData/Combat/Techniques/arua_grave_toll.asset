@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: arua_grave_toll
   m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Combat.TechniqueDefinition
   techniqueId: arua.grave_toll
+  element: 3
   displayName:
     tableName: GameData
     entryKey: technique.arua.grave_toll.name
@@ -21,24 +22,30 @@ MonoBehaviour:
   description:
     tableName: GameData
     entryKey: technique.arua.grave_toll.description
-    englishFallback: Deals 0.70 ATK Physical damage to all enemies, Provokes them
-      and reduces ATK for one round.
-    italianFallback: Infligge 0,70 ATK Fisico a tutti i nemici, li Provoca e riduce
-      ATK per un round.
+    englishFallback: Deals 0.70 ATK Earth damage to all enemies, Provokes them and
+      lowers ATK for one round. Provoke affects subsequent compatible choices, not
+      actions already chosen.
+    italianFallback: Infligge 0,70 ATK da Terra a tutti i nemici, li Provoca e riduce
+      ATK per un round. Provocato influenza le successive scelte compatibili, non
+      le azioni gia scelte.
   unlockLevel: 1
+  requiredProgressFlag: 
   energyCost: 25
   initiativePriority: 0
   target: 4
   allowSelfTarget: 1
   oncePerBattle: 0
+  requiresPreparation: 0
+  allowCritical: 1
   hits:
   - scalingStat: 1
     damageType: 1
+    element: 3
     coefficient: 0.7
     baseAccuracy: 100
     infallible: 0
     defenseIgnorePercent: 0
-    conditionalStatusId:
+    conditionalStatusId: 
     conditionalDamagePercent: 0
     conditionalDefenseIgnorePercent: 0
     consumeConditionalStatus: 0

@@ -1003,7 +1003,7 @@ namespace DiviniumShardana.Editor
 
             SetEntry(english, italian, "party.technique.effect.heal", "Healing", "Cura");
             SetEntry(english, italian, "party.technique.effect.energy", "Energy recovery", "Recupero Energia");
-            SetEntry(english, italian, "party.technique.effect.reveal_intent", "Reveal intent", "Rivela intenzione");
+            SetEntry(english, italian, "party.technique.effect.analyze_formation", "Analyze formation", "Analizza la formazione");
             SetEntry(english, italian, "party.technique.effect.remove_modifier", "Remove one negative effect", "Rimuove un effetto negativo");
             SetEntry(english, italian, "party.technique.effect.revive", "Revival", "Rianimazione");
             SetEntry(english, italian, "party.technique.effect.apply_status", "Apply", "Applica");
@@ -1015,7 +1015,7 @@ namespace DiviniumShardana.Editor
             SetEntry(english, italian, "party.technique.effect.remove_positive", "Remove one positive status", "Rimuove uno status positivo");
             SetEntry(english, italian, "party.technique.effect.barrier", "Barrier", "Barriera");
             SetEntry(english, italian, "party.technique.effect.initiative", "Initiative shift", "Spostamento iniziativa");
-            SetEntry(english, italian, "party.technique.effect.technique_initiative", "Technique initiative shift", "Spostamento iniziativa tecnica");
+            SetEntry(english, italian, "party.technique.effect.technique_initiative", "Charge initiative shift", "Spostamento iniziativa carica");
             SetEntry(english, italian, "party.technique.effect.reorder_allies", "Reorder allied actions", "Riordina le azioni alleate");
 
             SetEntry(english, italian, "party.technique.modifier.attack", "Attack modifier", "Modificatore Attacco");

@@ -142,7 +142,7 @@ namespace DiviniumShardana.Editor
             }
             var victory = CreateConversation("MaintenanceEliteVictory", "gf01_maintenance_elite_victory",
                 new[] { "TXT_ND_C1_012_08" }, new[] { "Torniamo al bivio." }, new[] { kaelo });
-            const string rewardInfo = "Frammento Bianco — Talismano. Riduce del 15% i danni Angelici ricevuti dal portatore. Si equipaggia fuori combattimento.";
+            const string rewardInfo = "Scheggia bianca - Talismano. Riduce del 15% i danni da Fuoco e Aria ricevuti dal portatore. Si equipaggia fuori combattimento.";
             victory.ConfigureCompletionMessages(new[] { Text("TXT_ND_C1_012_UI_08", rewardInfo) }); AddText("TXT_ND_C1_012_UI_08", rewardInfo);
             var discharge = LoadOrCreate<TechniqueDefinition>("Assets/GameData/Combat/Techniques/c1_maintenance_discharge.asset");
             var hit = new TechniqueHitProfile(); hit.Configure(CombatScalingStat.Technique, DamageType.Neutral, 1.8f, 100);
@@ -202,11 +202,11 @@ namespace DiviniumShardana.Editor
             Debug.Log("Optional maintenance elite added without changing mandatory encounters, Node, Dam or exit.");
         }
         public static readonly string[] PatrolTutorialLines = {
-            "Controlla chi riceverà l'effetto prima di confermare. Gli attacchi e i comandi di supporto non hanno gli stessi bersagli.",
+            "Controlla il bersaglio prima di sceglierlo. Gli attacchi e i comandi di supporto non hanno gli stessi destinatari.",
             "Con Consiglio del Re Caduto, Jonah può sostenere Kaelo invece di attaccare. Costa 25 Energia e non è una cura. Puoi anche scegliere un'altra azione.",
             "ATK e VEL dell'alleato +20% per 2 round; prossima tecnica -10 Energia. Non puoi scegliere Jonah come bersaglio.",
-            "Controlla la previsione delle azioni: scegliere Consiglio non garantisce che Jonah agisca prima di Kaelo.",
-            "Il Regolatore ha scelto Valvola Chiusa. La protezione entrerà in effetto quando eseguirà il comando.",
+            "Velocita e priorita determinano chi agisce prima: scegliere Consiglio non garantisce che Jonah anticipi Kaelo.",
+            "Le protezioni hanno effetto soltanto dopo che il comando e stato eseguito.",
             "Il Regolatore è in difesa: i danni che riceve sono ridotti fino alla sua prossima azione."
         };
         public static readonly string[] IntroductionLines = {
@@ -991,7 +991,7 @@ namespace DiviniumShardana.Editor
             serialized.FindProperty("escapeChance").floatValue = 0.75f;
             serialized.ApplyModifiedPropertiesWithoutUndo();
             encounter.FieldConditionName.Configure("", "", "");
-            var advice = new LocalizedGameText(); string line = "Scegli un'azione per ogni alleato in grado di agire, poi conferma il gruppo. L'ordine di esecuzione dipende da Velocità e comando, non dall'ordine in cui li selezioni.";
+            var advice = new LocalizedGameText(); string line = "Scegli un'azione per ogni alleato in grado di agire. Dopo l'ultima scelta valida il turno parte. Velocita e comando determinano chi agisce prima.";
             advice.Configure("TXT_ND_C1_008_UI_05", line, line, "UI_Combat"); encounter.ConfigureOpeningInstruction(advice);
             ChapterOneOpeningContentBuilder.AddText("UI_Combat", "TXT_ND_C1_008_UI_05", line, line);
             ConfigurePatrolTutorial(encounter);

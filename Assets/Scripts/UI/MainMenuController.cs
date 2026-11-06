@@ -460,6 +460,7 @@ namespace DiviniumShardana.UI
             if (hasEnteredMainMenu && !enteredMainMenuThisFrame &&
                 BackButtonWasPressed())
             {
+                UIInputHints.ConsumeBackInput();
                 HandleBackPressed();
             }
         }
@@ -1608,10 +1609,7 @@ namespace DiviniumShardana.UI
 
         private bool BackButtonWasPressed()
         {
-            return (Keyboard.current != null &&
-                    Keyboard.current.escapeKey.wasPressedThisFrame) ||
-                (Gamepad.current != null &&
-                    Gamepad.current.buttonEast.wasPressedThisFrame);
+            return UIInputHints.CancelPressedThisFrame;
         }
 
         private void HandleBackPressed()
@@ -1977,6 +1975,12 @@ namespace DiviniumShardana.UI
                 "Google AI Studio by Google\n" +
                 "Kenney UI Audio by Kenney - Creative Commons CC0\n" +
                 "Kenney Interface Sounds by Kenney - Creative Commons CC0\n\n" +
+                "Geographic data\n" +
+                "\u00a9 OpenStreetMap contributors - Open Database License (ODbL) 1.0\n" +
+                "https://www.openstreetmap.org/copyright\n" +
+                "https://opendatacommons.org/licenses/odbl/1-0/\n" +
+                "Natural Earth - public domain\n" +
+                "https://www.naturalearthdata.com/about/terms-of-use/\n\n" +
                 "Version {version}\n" +
                 "Unity {unityVersion}";
 
@@ -2016,6 +2020,12 @@ namespace DiviniumShardana.UI
                 "Google AI Studio by Google\n" +
                 "Kenney UI Audio by Kenney - Creative Commons CC0\n" +
                 "Kenney Interface Sounds by Kenney - Creative Commons CC0\n\n" +
+                "Dati geografici\n" +
+                "\u00a9 OpenStreetMap contributors - Open Database License (ODbL) 1.0\n" +
+                "https://www.openstreetmap.org/copyright\n" +
+                "https://opendatacommons.org/licenses/odbl/1-0/\n" +
+                "Natural Earth - pubblico dominio\n" +
+                "https://www.naturalearthdata.com/about/terms-of-use/\n\n" +
                 "Versione {version}\n" +
                 "Unity {unityVersion}";
 

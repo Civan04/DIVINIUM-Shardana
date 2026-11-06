@@ -43,9 +43,7 @@ namespace DiviniumShardana.UI
             equippedText.gameObject.SetActive(!string.IsNullOrWhiteSpace(equipped));
             background.color = selected
                 ? DiviniumUiPalette.Slate(this)
-                : DiviniumUiPalette.WithAlpha(
-                    DiviniumUiPalette.Abyss(this),
-                    0.96f);
+                : Color.clear;
             categoryAccent.color = CategoryColor(category);
             iconImage.sprite = icon;
             iconImage.color = icon != null ? Color.white : CategoryColor(category);

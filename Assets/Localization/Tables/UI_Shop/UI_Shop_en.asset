@@ -130,6 +130,74 @@ MonoBehaviour:
     m_Localized: Unique
     m_Metadata:
       m_Items: []
+  - m_Id: 36468756188729344
+    m_Localized: Buy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36468756213895168
+    m_Localized: Sell
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36468756213895169
+    m_Localized: Your goods
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36468756213895170
+    m_Localized: There are no goods here.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36468756213895171
+    m_Localized: Sale price
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36468756213895172
+    m_Localized: Sell - {0} Bronze
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36468756213895173
+    m_Localized: Back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36468756213895174
+    m_Localized: Confirm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36468756213895175
+    m_Localized: Cancel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36468756213895176
+    m_Localized: Buy {0} x{1} for {2} Bronze?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36468756213895177
+    m_Localized: Sell {0} x{1} for {2} Bronze?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36468756213895178
+    m_Localized: Sale completed.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36468756213895179
+    m_Localized: This good cannot be sold.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36468756213895180
+    m_Localized: Unequip this Talisman before selling it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36468756213895181
+    m_Localized: You cannot carry any more Bronze.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36468756213895182
+    m_Localized: The goods or price have changed. Check the transaction again.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36468756213895183
+    m_Localized: '{0} available'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

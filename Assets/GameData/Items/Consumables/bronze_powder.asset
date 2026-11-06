@@ -21,13 +21,20 @@ MonoBehaviour:
   description:
     tableName: GameData
     entryKey: item.bronze_powder.description
-    englishFallback: Applies Vigor for three rounds.
-    italianFallback: Applica Vigore per tre round.
+    englishFallback: 'Fine bronze dust in a small pouch.
+
+      In battle, grants
+      Vigor: Attack +20% for three rounds.'
+    italianFallback: 'Polvere fine di bronzo raccolta in un sacchetto.
+
+      In
+      battaglia, conferisce Vigore: Attacco +20% per tre round.'
   category: 0
   rarity: 0
   maximumQuantity: 20
   purchasePrice: 90
-  icon: {fileID: 0}
+  salePrice: 45
+  icon: {fileID: 21300000, guid: feb010f02853b35bcaafcc7d2d85db85, type: 3}
   usageContext: 1
   target: 1
   effectKind: 5

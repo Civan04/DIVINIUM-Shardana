@@ -92,8 +92,8 @@ namespace DiviniumShardana.Editor
                 "settings.game.remember_combat_commands.help",
                 "Remember Previous Turn Commands",
                 "Ricorda comandi del turno precedente",
-                "Prefills valid Attack, Technique, Heal, Defend, and Dodge commands from the previous turn. Items and Escape are never repeated.",
-                "Precompila i comandi validi Attacco, Tecnica, Cura, Difendi e Schiva del turno precedente. Oggetti e Fuga non vengono mai ripetuti."),
+                "Preselects the previous command or Technique without executing it. Every action still needs your input. Bag and Flee are not remembered.",
+                "Preseleziona il comando o la Tecnica precedente senza eseguirli. Devi sempre scegliere ogni azione. Borsa e Fuga non vengono ricordate."),
             new GameplaySettingRow(
                 "Combat Presentation Speed Row",
                 "Combat Presentation Speed Value Button",
@@ -125,8 +125,8 @@ namespace DiviniumShardana.Editor
                 "settings.game.combat_hints.help",
                 "Combat Hints",
                 "Suggerimenti di combattimento",
-                "Shows contextual explanations for commands, Techniques, items, targets, and the projected timeline.",
-                "Mostra spiegazioni contestuali per comandi, Tecniche, oggetti, bersagli e sequenza prevista."),
+                "Shows contextual help for commands, Techniques, items and targets.",
+                "Mostra spiegazioni contestuali per comandi, Tecniche, oggetti e bersagli."),
             new GameplaySettingRow(
                 "Auto Open Combat Log Row",
                 "Auto Open Combat Log Value Button",

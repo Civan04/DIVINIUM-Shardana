@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Runtime.CompilerServices;
 using DiviniumShardana.Party;
 using DiviniumShardana.Quests;
@@ -138,7 +139,7 @@ namespace DiviniumShardana.Combat
             PartyRosterComponent party, InventorySaveComponent inventory, QuestLogSaveComponent questLog,
             QuestRewardCoordinator questRewards, CombatOutcomeCommitResult result)
         {
-            foreach (CombatantState member in session.Party)
+            foreach (CombatantState member in session.Participants)
                 if (party.FindMember(member.DefinitionId) == null || party.FindDefinition(member.DefinitionId) == null)
                     throw new InvalidOperationException("Missing party reward recipient: " + member.DefinitionId);
             if (session.Outcome == CombatOutcome.Victory && encounter != null)
@@ -147,6 +148,9 @@ namespace DiviniumShardana.Combat
                         throw new InvalidOperationException("Invalid encounter item reward: " + encounter.EncounterId);
 
             PersistPartyState(session, party);
+            var formation = session.Party.Select(member => member.DefinitionId).ToArray();
+            if (!party.ActiveCharacterIds.SequenceEqual(formation, StringComparer.OrdinalIgnoreCase) && !party.SetActiveParty(formation))
+                throw new InvalidOperationException("Could not persist the battle formation.");
             if (session.Outcome == CombatOutcome.Scripted)
             {
                 ApplyScriptedEncounterProgress(
@@ -183,10 +187,10 @@ namespace DiviniumShardana.Combat
             PartyRosterComponent party)
         {
             for (int memberIndex = 0;
-                 memberIndex < session.Party.Count;
+                 memberIndex < session.Participants.Count;
                  memberIndex++)
             {
-                CombatantState combatant = session.Party[memberIndex];
+                CombatantState combatant = session.Participants[memberIndex];
                 var persistentStatuses =
                     new List<PartyStatusSaveData>();
                 for (int statusIndex = 0;
@@ -237,10 +241,10 @@ namespace DiviniumShardana.Combat
             CombatOutcomeCommitResult result)
         {
             for (int memberIndex = 0;
-                 memberIndex < session.Party.Count;
+                 memberIndex < session.Participants.Count;
                  memberIndex++)
             {
-                CombatantState combatant = session.Party[memberIndex];
+                CombatantState combatant = session.Participants[memberIndex];
                 PartyMemberSaveData member =
                     party.FindMember(combatant.DefinitionId);
                 if (member == null)

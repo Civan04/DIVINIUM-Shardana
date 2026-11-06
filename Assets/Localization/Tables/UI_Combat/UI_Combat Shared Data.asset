@@ -811,6 +811,146 @@ MonoBehaviour:
     m_Key: hub.inspect_vitals
     m_Metadata:
       m_Items: []
+  - m_Id: 32919440836759552
+    m_Key: analysis.affinities
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32919440866119680
+    m_Key: status.charging
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32921052930084864
+    m_Key: modifier.analysis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33243008267161600
+    m_Key: result.rewards.experience
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33243008296521728
+    m_Key: result.rewards.items
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33243008296521729
+    m_Key: result.rewards.quests
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33243008296521730
+    m_Key: result.rewards.bronze
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33243008296521731
+    m_Key: result.rewards.bronze_lost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33243008296521732
+    m_Key: result.rewards.scripted_body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33243008296521733
+    m_Key: result.rewards.level_change
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33243008296521734
+    m_Key: result.rewards.level
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33243008296521735
+    m_Key: result.rewards.experience_amount
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33243008296521736
+    m_Key: result.rewards.received
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33243008296521737
+    m_Key: result.rewards.pending
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33243008296521738
+    m_Key: result.rewards.no_items
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33243868195950592
+    m_Key: result.rewards.all_grants
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33255368197378048
+    m_Key: status.details.rounds
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33255368218349568
+    m_Key: status.details.value
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33269835656302592
+    m_Key: inspect.no_effects
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33269835677274112
+    m_Key: inspect.unknown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33269835677274113
+    m_Key: inspect.nature.Biological
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33269835677274114
+    m_Key: inspect.nature.Construct
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33269835677274115
+    m_Key: inspect.nature.Divine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33269835677274116
+    m_Key: inspect.nature.Manifestation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33269835677274117
+    m_Key: inspect.affinity.Neutral
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33269835677274118
+    m_Key: inspect.affinity.Physical
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33269835677274119
+    m_Key: inspect.affinity.Angelic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33269835677274120
+    m_Key: inspect.affinity.Demonic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33269835677274121
+    m_Key: inspect.vitals
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33343264925388800
+    m_Key: button.confirm_target
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33343264954748928
+    m_Key: technique.locked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33432090070978560
+    m_Key: status.details.until_next_action
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33432090075172864
+    m_Key: status.details.movement_protection_ready
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33432090075172865
+    m_Key: status.details.movement_protection_spent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33442279532761088
+    m_Key: status.details.until_next_technique
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -13,7 +13,10 @@ namespace DiviniumShardana.Economy
         NotPurchasable,
         OutOfStock,
         InventoryFull,
-        InsufficientBronze
+        InsufficientBronze,
+        NotSellable,
+        InsufficientItems,
+        BronzeFull
     }
 
     public sealed class ShopPurchaseResult
@@ -34,6 +37,7 @@ namespace DiviniumShardana.Economy
         [SerializeField] private GameProgressSaveComponent progress;
         [SerializeField] private List<ShopPurchaseSaveData> purchases =
             new List<ShopPurchaseSaveData>();
+        private bool tradeInProgress;
 
         public InventorySaveComponent Inventory => inventory;
         public event Action Changed;
@@ -239,41 +243,56 @@ namespace DiviniumShardana.Economy
             }
 
             int price = (int)totalPrice;
-            if (!inventory.TrySpendBronze(price))
+            if (tradeInProgress) { result.Failure = ShopPurchaseFailure.InvalidRequest; return result; }
+            tradeInProgress = true;
+            ShopPurchaseSaveData purchase = entry.IsLimited ? GetOrCreatePurchase(shop.ShopId, entry.Item.ItemId) : null;
+            try
             {
-                result.Failure = ShopPurchaseFailure.InsufficientBronze;
-                return result;
-            }
-            if (!inventory.TryAddItem(
-                    entry.Item.ItemId,
-                    quantity,
-                    out int accepted,
-                    out int overflow) ||
-                accepted != quantity ||
-                overflow != 0)
-            {
-                inventory.AddBronze(price);
-                if (accepted > 0)
+                if (purchase != null) purchase.purchasedQuantity += quantity;
+                if (!inventory.TryExchangeItem(entry.Item.ItemId, quantity, -price))
                 {
-                    inventory.RemoveItem(entry.Item.ItemId, accepted);
+                    if (purchase != null) purchase.purchasedQuantity -= quantity;
+                    result.Failure = ShopPurchaseFailure.InvalidRequest;
+                    return result;
                 }
-                result.Failure = ShopPurchaseFailure.InventoryFull;
+                result.Success = true;
+                result.TotalPrice = price;
+                Changed?.Invoke();
                 return result;
             }
+            finally { tradeInProgress = false; }
+        }
 
-            if (entry.IsLimited)
+        public int GetMaximumSellableQuantity(string itemId, int displayLimit = 99)
+        {
+            var item = inventory != null ? inventory.FindDefinition(itemId) : null;
+            if (item == null || !item.IsSellable) return 0;
+            return Mathf.Min(Mathf.Max(1, displayLimit), inventory.GetQuantity(item.ItemId),
+                (int.MaxValue - inventory.Bronze) / item.SalePrice);
+        }
+
+        public ShopPurchaseResult TrySell(ShopDefinition shop, string itemId, int quantity)
+        {
+            var result = new ShopPurchaseResult { ItemId = itemId ?? string.Empty, Quantity = Mathf.Max(0, quantity) };
+            var item = inventory != null ? inventory.FindDefinition(itemId) : null;
+            if (tradeInProgress || shop == null || item == null || quantity <= 0)
+            { result.Failure = ShopPurchaseFailure.InvalidRequest; return result; }
+            if (!item.IsSellable) { result.Failure = ShopPurchaseFailure.NotSellable; return result; }
+            if (inventory.GetQuantity(item.ItemId) < quantity)
+            { result.Failure = ShopPurchaseFailure.InsufficientItems; return result; }
+            long price = (long)item.SalePrice * quantity;
+            if (price > int.MaxValue - inventory.Bronze)
+            { result.Failure = ShopPurchaseFailure.BronzeFull; return result; }
+            tradeInProgress = true;
+            try
             {
-                ShopPurchaseSaveData purchase = GetOrCreatePurchase(
-                    shop.ShopId,
-                    entry.Item.ItemId);
-                purchase.purchasedQuantity += quantity;
+                if (!inventory.TryExchangeItem(item.ItemId, -quantity, (int)price))
+                { result.Failure = ShopPurchaseFailure.InvalidRequest; return result; }
+                result.Success = true; result.TotalPrice = (int)price;
+                Changed?.Invoke();
+                return result;
             }
-
-            result.Success = true;
-            result.Failure = ShopPurchaseFailure.None;
-            result.TotalPrice = price;
-            Changed?.Invoke();
-            return result;
+            finally { tradeInProgress = false; }
         }
 
         private ShopPurchaseSaveData GetOrCreatePurchase(

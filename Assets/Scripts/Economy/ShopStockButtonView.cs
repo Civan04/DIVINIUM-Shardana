@@ -10,7 +10,8 @@ namespace DiviniumShardana.Economy
     [DisallowMultipleComponent]
     public sealed class ShopStockButtonView : MonoBehaviour,
         IPointerEnterHandler,
-        ISelectHandler
+        ISelectHandler,
+        IScrollHandler
     {
         [SerializeField] private Button button;
         [SerializeField] private Image background;
@@ -24,6 +25,7 @@ namespace DiviniumShardana.Economy
         private bool wired;
 
         public Button Button => button;
+        public string ItemId { get; private set; }
         public bool HasCoreReferences =>
             button != null &&
             background != null &&
@@ -90,6 +92,8 @@ namespace DiviniumShardana.Economy
             gameObject.SetActive(true);
         }
 
+        public void SetItemId(string id) => ItemId = id;
+
         public void OnPointerEnter(PointerEventData eventData)
         {
             if (button != null && button.interactable)
@@ -107,6 +111,8 @@ namespace DiviniumShardana.Economy
                 select?.Invoke();
             }
         }
+
+        public void OnScroll(PointerEventData eventData) => GetComponentInParent<ScrollRect>()?.OnScroll(eventData);
 
         private void Wire()
         {

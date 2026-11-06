@@ -1,0 +1,70 @@
+{
+  "status": "user_approved_full_arena_track_integrated",
+  "furnace_version": "0.6.8.3",
+  "native_format": 127,
+  "module_sha256": "d447da737b2b88b31669ad7c696df8d7d7b74c829d5d77e71f4272e33ead12be",
+  "sample_manifest_sha256": "03aef53e4377d3d704624156638792d7f1a90592b566318ed8d8c425df5e6ebb",
+  "audio_origin": "Original full Arena score; quiet organ, strings and sparse harp from CC0 VCSL/VSCO-2-CE. Approved relative tuning, no piano, vocals or claimed authentic Sardinian recordings. Native Furnace YMZ280B.",
+  "sample_rate": 44100,
+  "channels": 2,
+  "pcm_bits": 16,
+  "time_signature": "4/4",
+  "quarter_bpm": 90.0,
+  "intro_seconds": 10.666666666666666,
+  "cycle_seconds": 85.33333333333333,
+  "runtime_opening_seconds": 96.0,
+  "runtime_opening_wrap_delta_full_scale": [
+    0.0,
+    0.0
+  ],
+  "postprocessing": "Exact cycle trimming; 4s preview-only fade, no loop fade or export normalization",
+  "checks": {
+    "preview": {
+      "duration_seconds": 106.66666666666667,
+      "peak_dbfs": -16.310510644344824,
+      "rms_dbfs": -30.30581384081278,
+      "clipped_samples": 0,
+      "stereo_difference_samples": 4560541
+    },
+    "loop": {
+      "duration_seconds": 85.33333333333333,
+      "peak_dbfs": -16.310510644344824,
+      "rms_dbfs": -30.10781996264859,
+      "clipped_samples": 0,
+      "stereo_difference_samples": 3673872,
+      "wrap_delta_full_scale": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "not_verified_by_renderer": [
+    "Artistic approval and physical speaker/headphone audition",
+    "Unity playback and integration: see operational note"
+  ],
+  "Arena_Preview.wav_sha256": "901c11c9058b8ce1ac161a39d9f20b3a1dc14dcc1de712d251db146aa6c9c809",
+  "Arena_Loop.wav_sha256": "6c85a9329f0a31d60eb5515b90a7995fa91183276c00f2ceda8e23b8b283a382",
+  "Arena_Intro.wav_sha256": "6a77e351452b413bfa677e90a5fcce468bf10db842dcc996313c345da64b8da6",
+  "replaced_rejected_master_sha256": "b8211ac7e6253ee51616d42940771b566db1d7df0c90e606c41222f815cc3ab8",
+  "metering": {
+    "integrated_lufs": -28.0,
+    "true_peak_dbfs": -16.3,
+    "loop_phrase_rms_dbfs": [
+      -28.884873154655555,
+      -30.708530542293563,
+      -32.80557757879062,
+      -32.278059056201286,
+      -28.04387847555102,
+      -30.200372295765476,
+      -28.758450852758575,
+      -31.61641193110524
+    ],
+    "section_rms_spread_db": 4.7616991032396
+  },
+  "export_retention": "One approved reference retained. Native cycles and derived Intro/Loop WAVs remain reproducible; no temporary audio duplicates retained.",
+  "retained_reference": {
+    "file": "Arena_Reference.wav",
+    "sha256": "901c11c9058b8ce1ac161a39d9f20b3a1dc14dcc1de712d251db146aa6c9c809"
+  },
+  "approval_date": "2026-11-06"
+}

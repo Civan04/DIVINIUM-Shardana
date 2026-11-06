@@ -21,15 +21,18 @@ MonoBehaviour:
   description:
     tableName: GameData
     entryKey: item.pit_tooth.description
-    englishFallback: ATK +10%.
-    italianFallback: ATK +10%.
+    englishFallback: Attack +10% while equipped.
+    italianFallback: "Attacco +10% mentre \xE8 equipaggiato."
   category: 1
   rarity: 2
   maximumQuantity: 1
   purchasePrice: -1
-  icon: {fileID: 0}
+  salePrice: -1
+  icon: {fileID: 21300000, guid: c4b568da2f6aa9a4eae5fea88d7558d0, type: 3}
   effectKind: 2
   primaryValue: 0.1
   secondaryValue: 0
   affectedDamageType: 0
+  elementalResistanceConfigured: 0
+  affectedElements: 0
   conditionId: 

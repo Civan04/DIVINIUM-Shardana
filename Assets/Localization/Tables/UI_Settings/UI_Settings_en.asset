@@ -31,11 +31,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000004
-    m_Localized: Keyboard Bindings
+    m_Localized: Keyboard
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000005
-    m_Localized: Controller Bindings
+    m_Localized: Controller
     m_Metadata:
       m_Items: []
   - m_Id: 2100000000006
@@ -449,8 +449,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 13683257330077696
-    m_Localized: Prefills valid Attack, Technique, Heal, Defend, and Dodge commands
-      from the previous turn. Items and Escape are never repeated.
+    m_Localized: Preselects the previous command or Technique without executing it.
+      Every action still needs your input. Bag and Flee are not remembered.
     m_Metadata:
       m_Items: []
   - m_Id: 13683257330077697
@@ -476,8 +476,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 13743338922938370
-    m_Localized: Shows contextual explanations for commands, Techniques, items, targets,
-      and the projected timeline.
+    m_Localized: Shows contextual help for commands, Techniques, items and targets.
     m_Metadata:
       m_Items: []
   - m_Id: 13743338922938371
@@ -629,6 +628,10 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 41663500862853121
     m_Localized: 'Dialogue: conversation log'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 43314917738516480
+    m_Localized: Choose the interface and text language, then confirm to apply it.
     m_Metadata:
       m_Items: []
   references:

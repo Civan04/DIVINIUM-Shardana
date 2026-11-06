@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30af2e12d150a5bf69f4181ca53c9c3f, type: 3}
+  m_Name: coren_herd_shelter
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Combat.TechniqueDefinition
+  techniqueId: coren.herd_shelter
+  element: 1
+  displayName:
+    tableName: GameData
+    entryKey: technique.coren.herd_shelter.name
+    englishFallback: Hearth Shelter
+    italianFallback: Riparo del focolare
+  description:
+    tableName: GameData
+    entryKey: technique.coren.herd_shelter.description
+    englishFallback: 'Each conscious active ally gains a two-round barrier: 12% maximum
+      HP + 0.3 TEC. Barriers do not add together.'
+    italianFallback: 'Ogni alleato attivo cosciente riceve una barriera per due round:
+      12% HP massimi + 0,3 TEC. Le barriere non si sommano.'
+  unlockLevel: 7
+  requiredProgressFlag: 
+  energyCost: 40
+  initiativePriority: 0
+  target: 2
+  allowSelfTarget: 1
+  oncePerBattle: 0
+  selectionRule: at_least_one_conscious_ally_with_weaker_barrier
+  requiresPreparation: 0
+  allowCritical: 0
+  hits: []
+  effects:
+  - effectKind: 12
+    recipient: 0
+    modifierKind: 0
+    status: {fileID: 0}
+    primaryValue: 0.12
+    secondaryValue: 0.3
+    durationRounds: 2
+    requiresSuccessfulHit: 0
+    requiresConditionalHit: 0
+    excludeActor: 0
+  icon: {fileID: 0}

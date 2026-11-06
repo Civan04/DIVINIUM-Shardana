@@ -49,6 +49,15 @@ namespace DiviniumShardana.Editor
             SessionState.SetBool(RunningKey, true);
             SessionState.EraseString(ErrorKey);
             EditorSceneManager.OpenScene(CheatRoomScenePath);
+            var saveSession = UnityEngine.Object.FindFirstObjectByType<GameSaveSession>(FindObjectsInactive.Include);
+            if (saveSession != null)
+            {
+                var data = new SerializedObject(saveSession);
+                data.FindProperty("loadActiveSlotOnStart").boolValue = false;
+                data.FindProperty("autoSaveOnQuit").boolValue = false;
+                data.FindProperty("autoSaveOnPause").boolValue = false;
+                data.ApplyModifiedPropertiesWithoutUndo();
+            }
             EditorApplication.EnterPlaymode();
         }
 
@@ -334,9 +343,37 @@ namespace DiviniumShardana.Editor
                 view.partyHealthValueText.text == "40 / 118",
                 "Initial Kaelo details are incorrect.");
             Require(
-                view.partyRoleText.text == "Attacker" &&
+                view.partyRoleText.text == "Attacker | Human | Neikos" &&
                 view.partyDescriptionText.text.Contains("Cautious"),
-                "Party details still expose a tactical subtitle instead of character data.");
+                "Party details do not show the approved role, nature and element.");
+            var iconCatalog = AssetDatabase.LoadAssetAtPath<GameIconCatalog>(GameIconsBuilder.CatalogPath);
+            Require(view.partyIdentityIcons != null &&
+                view.partyIdentityIcons.NatureIcon.sprite == iconCatalog.Find("nature_human") &&
+                view.partyIdentityIcons.ElementIcon.sprite == iconCatalog.Find("element_neikos"), "Party identity icons are missing.");
+            var originalKnowledge = new GameSaveData();
+            progress.CaptureSave(originalKnowledge);
+            try
+            {
+                FindRosterMember("jonah").Button.onClick.Invoke();
+                Require(view.partyRoleText.text == "Support | Unverified | Water", "Recruitment exposed Jonah's nature.");
+                Require(view.partyIdentityIcons.NatureIcon.sprite == iconCatalog.Find("identity_unknown"), "Recruitment leaked Jonah through his icon.");
+                progress.UnlockFlag(GameProgressFlags.JonahNatureRevealed);
+                var revealed = new GameSaveData(); progress.CaptureSave(revealed);
+                progress.RestoreSave(JsonUtility.FromJson<GameSaveData>(JsonUtility.ToJson(revealed)));
+                FindRosterMember("kaelo").Button.onClick.Invoke();
+                FindRosterMember("jonah").Button.onClick.Invoke();
+                Require(view.partyRoleText.text == "Support | Demonic | Water", "Explicit saved revelation did not reach the Party UI.");
+                Require(view.partyIdentityIcons.NatureIcon.sprite == iconCatalog.Find("nature_demonic"), "Saved revelation did not update Jonah's icon.");
+            }
+            finally
+            {
+                progress.RestoreSave(originalKnowledge);
+                FindRosterMember("kaelo").Button.onClick.Invoke();
+                FindRosterMember("jonah").Button.onClick.Invoke();
+                Require(view.partyRoleText.text == "Support | Unverified | Water", "Restoring an older save leaked the revelation.");
+                Require(view.partyIdentityIcons.NatureIcon.sprite == iconCatalog.Find("identity_unknown"), "Older save retained Jonah's revealed icon.");
+                FindRosterMember("kaelo").Button.onClick.Invoke();
+            }
             Require(
                 view.partyStatRadarGraphic.HasData &&
                 view.partyStatRadarGraphic.RingCount == 4 &&
@@ -630,9 +667,12 @@ namespace DiviniumShardana.Editor
                 view.partyTalismanDropdown.options[0].text == "Nessun Talismano",
                 "Talisman dropdown did not localize to Italian.");
             Require(
-                view.partyRoleText.text == "Supporto" &&
+                view.partyRoleText.text == "Supporto | Umano | Aria" &&
                 view.partyDescriptionText.text.Contains("Brillante"),
-                "Generic role or personality description did not localize to Italian.");
+                "Role/nature/element or personality did not localize to Italian: " + view.partyRoleText.text);
+            FindRosterMember("jonah").Button.onClick.Invoke();
+            Require(view.partyRoleText.text == "Supporto | Non verificata | Acqua", "Italian Party UI exposed Jonah's nature.");
+            FindRosterMember("tiria").Button.onClick.Invoke();
             Require(
                 view.partyStatRadarAxisLabels[0].text == "ATT" &&
                 view.partyStatRadarAxisLabels[1].text == "DIF" &&

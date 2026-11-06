@@ -75,6 +75,11 @@ namespace DiviniumShardana.Editor
             {
                 SessionState.SetInt(StageKey, 2);
                 EditorSceneManager.OpenScene(CheatRoomScenePath);
+                var session = UnityEngine.Object.FindFirstObjectByType<DiviniumShardana.SaveSystem.GameSaveSession>();
+                var settings = new SerializedObject(session);
+                foreach (string field in new[] { "loadActiveSlotOnStart", "autoSaveOnQuit", "autoSaveOnPause" })
+                    settings.FindProperty(field).boolValue = false;
+                settings.ApplyModifiedPropertiesWithoutUndo();
                 EditorApplication.delayCall +=
                     EditorApplication.EnterPlaymode;
                 return;
@@ -199,6 +204,9 @@ namespace DiviniumShardana.Editor
             {
                 Require(IsVisible(view.creditsGroup),
                     "Submit did not open Credits.");
+                Require(view.creditsBodyText.text.Contains("OpenStreetMap contributors") &&
+                    view.creditsBodyText.text.Contains("openstreetmap.org/copyright") &&
+                    view.creditsBodyText.text.Contains("Natural Earth"), "Existing Credits are missing geographic attribution.");
                 RequireSelected(view.creditsBackButton,
                     "Credits did not focus their Back command.");
             }
@@ -226,9 +234,9 @@ namespace DiviniumShardana.Editor
 
             yield return Click(view.settingsButton);
 
-            Button mainAudioCategory = GetSettingsReference<Button>(
+            Button mainInitialCategory = GetSettingsReference<Button>(
                 view.sharedSettingsView,
-                "audioCategoryButton");
+                "gameplayCategoryButton");
             CanvasGroup mainSettingsRoot =
                 GetSettingsReference<CanvasGroup>(
                     view.sharedSettingsView,
@@ -237,7 +245,7 @@ namespace DiviniumShardana.Editor
             {
                 Require(IsVisible(mainSettingsRoot),
                     "Mouse click did not open Main Menu Settings.");
-                RequireSelected(mainAudioCategory,
+                RequireSelected(mainInitialCategory,
                     "Main Menu Settings did not receive initial focus.");
             }
             catch (Exception exception)
@@ -396,9 +404,9 @@ namespace DiviniumShardana.Editor
 
             yield return Click(view.settingsButton);
 
-            Button pauseAudioCategory = GetSettingsReference<Button>(
+            Button pauseInitialCategory = GetSettingsReference<Button>(
                 view.sharedSettingsView,
-                "audioCategoryButton");
+                "gameplayCategoryButton");
             CanvasGroup pauseSettingsRoot =
                 GetSettingsReference<CanvasGroup>(
                     view.sharedSettingsView,
@@ -407,7 +415,7 @@ namespace DiviniumShardana.Editor
             {
                 Require(IsVisible(pauseSettingsRoot),
                     "Mouse click did not open Pause Menu Settings.");
-                RequireSelected(pauseAudioCategory,
+                RequireSelected(pauseInitialCategory,
                     "Pause Menu Settings did not receive initial focus.");
             }
             catch (Exception exception)

@@ -16,20 +16,23 @@ MonoBehaviour:
   displayName:
     tableName: GameData
     entryKey: item.drivers_rope.name
-    englishFallback: Corda del Guidatore
-    italianFallback: Corda del Guidatore
+    englishFallback: Helmsman's Rope
+    italianFallback: Corda del nocchiero
   description:
     tableName: GameData
     entryKey: item.drivers_rope.description
-    englishFallback: Negates the first control effect each battle.
-    italianFallback: Annulla il primo controllo di ogni battaglia.
+    englishFallback: Negates the first compatible control effect in each battle.
+    italianFallback: Annulla il primo controllo compatibile di ogni battaglia.
   category: 1
   rarity: 2
   maximumQuantity: 1
   purchasePrice: -1
-  icon: {fileID: 0}
+  salePrice: -1
+  icon: {fileID: 21300000, guid: 4c59d9569201a2295a8e32e7d5b60d60, type: 3}
   effectKind: 13
   primaryValue: 1
   secondaryValue: 0
   affectedDamageType: 0
+  elementalResistanceConfigured: 0
+  affectedElements: 0
   conditionId: 

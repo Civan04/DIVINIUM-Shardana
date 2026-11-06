@@ -296,7 +296,7 @@ namespace DiviniumShardana.Editor
                 "Image Veil",
                 Vector2.zero,
                 Vector2.one,
-                new Color(0.002f, 0.005f, 0.008f, 0.48f)).GetComponent<Image>();
+                Color.clear).GetComponent<Image>();
             GameObject textBand = CreatePanel(
                 slideContent.transform,
                 "Text Band",

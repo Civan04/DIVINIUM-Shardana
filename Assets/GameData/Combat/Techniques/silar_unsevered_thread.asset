@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: silar_unsevered_thread
   m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Combat.TechniqueDefinition
   techniqueId: silar.unsevered_thread
+  element: 5
   displayName:
     tableName: GameData
     entryKey: technique.silar.unsevered_thread.name
@@ -26,11 +27,14 @@ MonoBehaviour:
     italianFallback: Crea una barriera su un alleato; il primo KO lo lascia a 1 HP
       e termina l'effetto.
   unlockLevel: 14
+  requiredProgressFlag: 
   energyCost: 60
   initiativePriority: 0
   target: 1
   allowSelfTarget: 1
   oncePerBattle: 0
+  requiresPreparation: 0
+  allowCritical: 1
   hits: []
   effects:
   - effectKind: 12

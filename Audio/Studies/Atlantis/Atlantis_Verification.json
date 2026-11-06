@@ -1,0 +1,55 @@
+{
+  "status": "native_render_verified_see_README_for_approval_and_integration",
+  "furnace_version": "0.6.8.3",
+  "native_format": 127,
+  "module_sha256": "766e85bc29a88405e1f1f2f9b41c42b507b4e73186ed6f8881d13d0c83ede890",
+  "sample_manifest_sha256": "03aef53e4377d3d704624156638792d7f1a90592b566318ed8d8c425df5e6ebb",
+  "audio_origin": "Original score; CC0 VCSL and VSCO-2-CE samples, native Furnace YMZ280B; no piano, vocals or authenticated Sardinian recordings",
+  "sample_rate": 44100,
+  "channels": 2,
+  "pcm_bits": 16,
+  "time_signature": "4/4",
+  "quarter_bpm": 90.0,
+  "intro_seconds": 2.6666666666666665,
+  "cycle_seconds": 21.333333333333332,
+  "runtime_opening_seconds": 24.0,
+  "runtime_opening_wrap_delta_full_scale": [
+    0.0,
+    0.0
+  ],
+  "postprocessing": "Exact cycle trimming; 4s preview-only fade, no loop fade or export normalization",
+  "checks": {
+    "preview": {
+      "duration_seconds": 26.666666666666668,
+      "peak_dbfs": -16.081291117225327,
+      "rms_dbfs": -29.05954554555978,
+      "clipped_samples": 0,
+      "stereo_difference_samples": 1079236
+    },
+    "loop": {
+      "duration_seconds": 21.333333333333332,
+      "peak_dbfs": -16.081291117225327,
+      "rms_dbfs": -28.576098064681112,
+      "clipped_samples": 0,
+      "stereo_difference_samples": 865826,
+      "wrap_delta_full_scale": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "not_verified_by_renderer": [
+    "Artistic approval and physical speaker/headphone audition",
+    "Unity playback and integration: see operational note"
+  ],
+  "Atlantis_Preview.wav_sha256": "ea0501a2cd3e15b0149c15c1ac4da330a712a45ecac2be56e5f8fa946e42067f",
+  "Atlantis_Loop.wav_sha256": "bce0ca840213aba89e8b626fae749f091980c3d70266e17aa4a2a36022286f7c",
+  "Atlantis_Intro.wav_sha256": "c25bcf870cdc789dad92d430489e41c794afa37fdaeb7a3f9513a2acbb2ccb85",
+  "retained_reference": {
+    "file": "Atlantis_Reference.wav",
+    "sha256": "ea0501a2cd3e15b0149c15c1ac4da330a712a45ecac2be56e5f8fa946e42067f",
+    "matches_approved_or_retained_preview_byte_for_byte": true
+  },
+  "export_retention": "Only the reference WAV is retained. Preview/Intro/Loop exports and native render cache are reproducible and removed after approval.",
+  "artistic_status": "retained_reference_atmosphere_positive_artifact_absent_not_final_track_approval"
+}

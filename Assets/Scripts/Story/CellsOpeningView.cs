@@ -47,29 +47,32 @@ namespace DiviniumShardana.Story
             tutorialText.fontSize = Mathf.Max(26, Mathf.CeilToInt(minimumTextPixels / scale));
             titleText.text = movement
                 ? StoryLocalization.Get("cells.tutorial.welcome", "Benvenuto in DIVINIUM: SHARDANA", "Benvenuto in DIVINIUM: SHARDANA")
-                : StoryLocalization.Get("cells.tutorial.interaction", "Interagire con il mondo", "Interagire con il mondo");
+                : StoryLocalization.Get("cells.tutorial.utilities", "Useful controls", "Comandi utili");
             if (movement) input.GetMoveBindingHints(paths, labels);
             else
             {
-                paths.Clear(); labels.Clear();
-                paths.Add(input.GetInteractBindingPath()); labels.Add(input.GetInteractBindingDisplayString());
+                input.GetUtilityBindingHints(paths, labels);
             }
             tutorialText.text = movement
                 ? StoryLocalization.Get("cells.tutorial.use", "Use:", "Usa:")
-                : StoryLocalization.Get("cells.tutorial.nearby", "Near people and objects:", "Vicino a persone e oggetti:");
+                : StoryLocalization.Get("cells.tutorial.use", "Use:", "Usa:");
             string[] keys = { "forward", "left", "back", "right" };
             string[] italian = { "per andare avanti", "per andare a sinistra", "per andare indietro", "per andare a destra" };
             string[] english = { "to move forward", "to move left", "to move backward", "to move right" };
+            string[] utilityKeys = { "collect", "sprint", "journal", "pause" };
+            string[] utilityItalian = { "per interagire e raccogliere", "per correre", "per aprire il Diario", "per mettere in pausa" };
+            string[] utilityEnglish = { "to interact and collect", "to run", "to open the Journal", "to pause" };
             for (int i = 0; i < glyphs.Length; i++)
             {
-                glyphs[i].gameObject.SetActive(i < paths.Count);
-                if (i < paths.Count) glyphs[i].SetControlPath(paths[i], labels[i]);
+                bool available = i < paths.Count && !string.IsNullOrEmpty(paths[i]);
+                glyphs[i].gameObject.SetActive(available);
+                if (available) glyphs[i].SetControlPath(paths[i], labels[i]);
                 if (directionLabels != null && i < directionLabels.Length && directionLabels[i] != null)
                 {
-                    directionLabels[i].transform.parent.gameObject.SetActive(i < paths.Count);
+                    directionLabels[i].transform.parent.gameObject.SetActive(available);
                     directionLabels[i].fontSize = Mathf.Max(26, Mathf.CeilToInt(minimumTextPixels / scale));
                     directionLabels[i].text = !movement
-                        ? StoryLocalization.Get("cells.tutorial.collect", "to interact and collect", "per interagire e raccogliere")
+                        ? StoryLocalization.Get("cells.tutorial." + utilityKeys[i], utilityEnglish[i], utilityItalian[i])
                         : input.LastInputWasGamepad
                             ? StoryLocalization.Get("cells.tutorial.stick", "to move in any direction", "per muoverti in ogni direzione")
                             : StoryLocalization.Get("cells.tutorial." + keys[i], english[i], italian[i]);

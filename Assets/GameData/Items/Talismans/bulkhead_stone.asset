@@ -21,15 +21,18 @@ MonoBehaviour:
   description:
     tableName: GameData
     entryKey: item.bulkhead_stone.description
-    englishFallback: DEF +10%.
-    italianFallback: DEF +10%.
+    englishFallback: Defense +10% while equipped.
+    italianFallback: "Difesa +10% mentre \xE8 equipaggiata."
   category: 1
   rarity: 2
   maximumQuantity: 1
   purchasePrice: -1
-  icon: {fileID: 0}
+  salePrice: -1
+  icon: {fileID: 21300000, guid: df16f3dde06f9d17cb11a151dd66070b, type: 3}
   effectKind: 1
   primaryValue: 0.1
   secondaryValue: 0
   affectedDamageType: 0
+  elementalResistanceConfigured: 0
+  affectedElements: 0
   conditionId: 

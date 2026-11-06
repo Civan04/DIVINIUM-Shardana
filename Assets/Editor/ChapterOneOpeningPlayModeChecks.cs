@@ -30,7 +30,7 @@ namespace DiviniumShardana.Editor
         private static GameSaveData savedArenaContinuation;
         private static GameSaveData firstVeinsResult;
         public static IEnumerator Verify(GameSaveSession session) => Flatten(VerifyPath(session));
-        public static IEnumerator VerifyWithoutOptionalInspections(GameSaveSession session) => Flatten(VerifyPath(session, false));
+        public static IEnumerator VerifyWithoutOptionalInspections(GameSaveSession session) => Flatten(VerifyPath(session));
         public static IEnumerator VerifyOrdeal(GameSaveSession session) => Flatten(VerifyOrdealPath(session));
         public static IEnumerator VerifyJonah(GameSaveSession session) => Flatten(VerifyJonahPath(session));
         public static IEnumerator VerifyFirstBattito(GameSaveSession session) => Flatten(VerifyFirstBattitoPath(session));
@@ -255,6 +255,7 @@ namespace DiviniumShardana.Editor
             var dialogue = Object.FindFirstObjectByType<DialogueController>();
             Require(dialogue.ActiveDialogue?.ConversationId == "gf01_maintenance_elite_confirmation", "Missing repeated elite confirmation.");
             if (!dialogue.IsCurrentLineComplete) Submit(dialogue.View.AdvanceButton, false);
+            yield return new WaitForSecondsRealtime(Mathf.Max(.15f, dialogue.CurrentNode.minimumAdvanceDelay));
             VerifyDialogueLayout(dialogue.View);
             Require(dialogue.View.LineText.text.Contains("non potrai usare Fuga"), "No warning before elite engagement.");
             Submit(dialogue.View.AdvanceButton, true); yield return null;
@@ -351,25 +352,26 @@ namespace DiviniumShardana.Editor
                                 var card = combat.View.GetComponentsInChildren<CombatantCardView>().Single(value => value.RuntimeId == member.RuntimeId);
                                 var label = (Text)typeof(CombatantCardView).GetField("intentText", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(card);
                                 Canvas.ForceUpdateCanvases();
-                                Require(label.isActiveAndEnabled && label.text.Contains("Scarico") && label.cachedTextGenerator.characterCountVisible >= label.text.Length, "Party charge warning hidden/clipped.");
+                                Require(string.IsNullOrEmpty(label.text), "Party HUD leaks a future enemy action.");
                             }
                             sawWarning = true;
                         }
+                        if (!Directory.Exists(temporary)) Directory.CreateDirectory(temporary);
                         var current = combat.Session.GetNextUnplannedPartyCombatant();
-                        var heal = combat.View.optionsContent.GetComponentsInChildren<CombatOptionButtonView>().FirstOrDefault(value => (value.Title == "Cura" || value.Title == "Heal") && value.Button.interactable);
+                        var heal = combat.View.root.GetComponentsInChildren<CombatOptionButtonView>().FirstOrDefault(value => (value.Title == "Cura" || value.Title == "Heal") && value.Button.interactable);
                         Submit((charges.Count > 0 ? FindCombatOption(combat, "Difendi") : current.CurrentHealth < current.MaximumHealth / 2 && heal != null ? heal : FindCombatOption(combat, "Attacca")).Button, rounds % 2 == 0);
                     }
                     else if (combat.CurrentSelectionMode == "Targets")
                     {
-                        var options = combat.View.optionsContent.GetComponentsInChildren<CombatOptionButtonView>().Where(value => value.gameObject.activeInHierarchy && value.Button.interactable).ToArray();
+                        var options = combat.View.root.GetComponentsInChildren<CombatOptionButtonView>().Where(value => value.gameObject.activeInHierarchy && value.Button.interactable).ToArray();
                         var current = combat.Session.GetNextUnplannedPartyCombatant();
                         Submit((options.FirstOrDefault(value => value.Title == current.DisplayName) ?? options.First()).Button, rounds % 2 != 0);
                     }
-                    else if (combat.CurrentSelectionMode == "Preview")
+                    else if (combat.CurrentSelectionMode == "Resolving")
                     {
-                        Require(combat.Session.PlayerActions.Count == combat.Session.Party.Count(value => !value.IsDefeated), "Elite omitted explicit party confirmation.");
-                        if (!Directory.Exists(temporary)) Directory.CreateDirectory(temporary);
-                        Submit(combat.View.confirmButton, rounds % 2 == 0); rounds++;
+                        rounds = combat.Session.RoundNumber;
+                        Require(!combat.View.timelineRoot.activeInHierarchy && !combat.View.confirmButton.gameObject.activeInHierarchy,
+                            "Elite showed removed preview controls.");
                     }
                     else if (combat.CurrentSelectionMode == "Result" && combat.LastOutcomeResult?.CommitSucceeded != true)
                     {
@@ -640,9 +642,7 @@ namespace DiviniumShardana.Editor
                 var regulator = combat.Session.Enemies.Single(value => value.EnemyDefinition.AiProfile == EnemyAiProfile.OutletRegulator);
                 var regulatorCard = combat.View.GetComponentsInChildren<CombatantCardView>().Single(value => value.RuntimeId == regulator.RuntimeId);
                 var planned = (Text)typeof(CombatantCardView).GetField("intentText", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(regulatorCard);
-                Require((planned.text.Contains("Sostegno") || planned.text.Contains("Support")) && planned.text.Contains("Pulsatore") &&
-                    !planned.text.Contains("Protetto") && !planned.text.Contains("Protected"),
-                    "Announced support/category/target is incorrect: " + planned.text);
+                Require(string.IsNullOrEmpty(planned.text), "Unexecuted support/category/target leaked into the HUD: " + planned.text);
                 int rounds = 0; bool sawWarning = false, sawProtection = false, failedVictory = false;
                 Dictionary<string, int> expectedHealth = null;
                 while (CombatController.IsCombatActive)
@@ -657,31 +657,31 @@ namespace DiviniumShardana.Editor
                             var label = (Text)typeof(CombatantCardView).GetField("intentText", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(card);
                             Canvas.ForceUpdateCanvases();
                             Require(charge.TargetRuntimeId == combat.Session.Party.Single(value => value.DefinitionId == "jonah").RuntimeId &&
-                                label.isActiveAndEnabled && label.text.Contains("Scarica") && label.cachedTextGenerator.characterCountVisible >= label.text.Length,
-                                "Mandatory Scarica target warning hidden, clipped, or incorrectly says Affondo."); sawWarning = true;
+                                string.IsNullOrEmpty(label.text), "A future target leaked into the party HUD."); sawWarning = true;
                         }
                         sawProtection |= combat.Session.Enemies.Any(value => value.HasStatus("protected"));
                         if (rounds == 1)
                             Require(combat.View.logText.text.Contains("Scarica preparata su Jonah") &&
                                 combat.View.logText.text.Contains("Il KO del Regolatore non rimuove la protezione"),
                                 "Approved actual charge/protection messages are missing with optional hints disabled.");
+                        if (!Directory.Exists(temporary)) Directory.CreateDirectory(temporary);
                         var current = combat.Session.GetNextUnplannedPartyCombatant();
-                        var heal = combat.View.optionsContent.GetComponentsInChildren<CombatOptionButtonView>()
+                        var heal = combat.View.root.GetComponentsInChildren<CombatOptionButtonView>()
                             .FirstOrDefault(value => (value.Title == "Cura" || value.Title == "Heal") && value.Button.interactable);
                         Submit((current != null && current.CurrentHealth < current.MaximumHealth / 2 && heal != null
                             ? heal : FindCombatOption(combat, "Attacca")).Button, rounds % 2 == 0);
                     }
                     else if (combat.CurrentSelectionMode == "Targets")
                     {
-                        var options = combat.View.optionsContent.GetComponentsInChildren<CombatOptionButtonView>()
+                        var options = combat.View.root.GetComponentsInChildren<CombatOptionButtonView>()
                             .Where(value => value.gameObject.activeInHierarchy && value.Button.interactable).ToArray();
                         Submit((options.FirstOrDefault(value => value.Title.Contains("Pulsatore")) ?? options.First()).Button, rounds % 2 != 0);
                     }
-                    else if (combat.CurrentSelectionMode == "Preview")
+                    else if (combat.CurrentSelectionMode == "Resolving")
                     {
-                        Require(combat.Session.PlayerActions.Count == combat.Session.Party.Count(value => !value.IsDefeated), "Outlet omitted manual turn confirmation.");
-                        if (!Directory.Exists(temporary)) Directory.CreateDirectory(temporary);
-                        Submit(combat.View.confirmButton, rounds % 2 == 0); rounds++;
+                        rounds = combat.Session.RoundNumber;
+                        Require(!combat.View.timelineRoot.activeInHierarchy && !combat.View.confirmButton.gameObject.activeInHierarchy,
+                            "Outlet showed removed preview controls.");
                     }
                     else if (combat.CurrentSelectionMode == "Result" && combat.LastOutcomeResult?.CommitSucceeded != true)
                     {
@@ -939,23 +939,23 @@ namespace DiviniumShardana.Editor
                             var card = combat.View.GetComponentsInChildren<CombatantCardView>().Single(value => value.RuntimeId == charge.TargetRuntimeId);
                             var label = (Text)typeof(CombatantCardView).GetField("intentText", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(card);
                             Canvas.ForceUpdateCanvases();
-                            Require(label.isActiveAndEnabled && label.text.Contains("[!]") && label.cachedTextGenerator.characterCountVisible >= label.text.Length,
-                                "Charge signal is hidden, clipped, or depends on optional hints/Eye.");
+                            Require(string.IsNullOrEmpty(label.text), "A future enemy action leaked into the party HUD.");
                             sawWarning = true;
                         }
+                        if (!Directory.Exists(temporary)) Directory.CreateDirectory(temporary);
                         Submit(FindCombatOption(combat, "Attacca").Button, rounds % 2 == 0);
                     }
                     else if (combat.CurrentSelectionMode == "Targets")
                     {
-                        var options = combat.View.optionsContent.GetComponentsInChildren<CombatOptionButtonView>()
+                        var options = combat.View.root.GetComponentsInChildren<CombatOptionButtonView>()
                             .Where(value => value.gameObject.activeInHierarchy && value.Button.interactable).ToArray();
                         Submit((options.FirstOrDefault(value => value.Title.Contains("asta")) ?? options.First()).Button, rounds % 2 != 0);
                     }
-                    else if (combat.CurrentSelectionMode == "Preview")
+                    else if (combat.CurrentSelectionMode == "Resolving")
                     {
-                        Require(combat.Session.PlayerActions.Count == combat.Session.Party.Count(value => !value.IsDefeated), "Checkpoint omitted manual party confirmation.");
-                        if (!Directory.Exists(temporary)) Directory.CreateDirectory(temporary);
-                        Submit(combat.View.confirmButton, rounds % 2 == 0); rounds++;
+                        rounds = combat.Session.RoundNumber;
+                        Require(!combat.View.timelineRoot.activeInHierarchy && !combat.View.confirmButton.gameObject.activeInHierarchy,
+                            "Checkpoint showed removed preview controls.");
                     }
                     else if (combat.CurrentSelectionMode == "Result" && combat.LastOutcomeResult?.CommitSucceeded != true)
                     {
@@ -1376,7 +1376,7 @@ namespace DiviniumShardana.Editor
                     Mathf.Abs(recovery.player.position.ToVector3().z + 9.5f) < 0.1f,
                     "Patrol checkpoint did not retain the preparation and safe-side position.");
                 var prebattle = GameSaveManager.Load(session.ActiveSlotIndex);
-                VerifyPatrolContextualHelp(combat);
+                yield return VerifyPatrolContextualHelp(combat);
                 int rounds = 0;
                 bool failedVictory = false;
                 bool sawActiveDefense = false;
@@ -1388,25 +1388,19 @@ namespace DiviniumShardana.Editor
                     Require(combat.Session.Outcome != CombatOutcome.Defeat, "The canonical introductory patrol defeated the prepared party.");
                     if (combat.CurrentSelectionMode == "Commands")
                     {
+                        if (!Directory.Exists(temporary)) Directory.CreateDirectory(temporary);
                         Submit(FindCombatOption(combat, "Attacca").Button, rounds % 2 == 0);
                     }
                     else if (combat.CurrentSelectionMode == "Targets")
                     {
-                        Submit(combat.View.optionsContent.GetComponentsInChildren<CombatOptionButtonView>()
+                        Submit(combat.View.root.GetComponentsInChildren<CombatOptionButtonView>()
                             .First(option => option.gameObject.activeInHierarchy && option.Button.interactable).Button, rounds % 2 != 0);
-                    }
-                    else if (combat.CurrentSelectionMode == "Preview")
-                    {
-                        Require(combat.View.helpText.text == ChapterOneVeinsContentBuilder.PatrolTutorialLines[3],
-                            "The order-preview hint is missing.");
-                        Require(combat.Session.PlayerActions.Count == combat.Session.Party.Count(member => !member.IsDefeated),
-                            "Manual confirmation omitted an able party member.");
-                        if (!Directory.Exists(temporary)) Directory.CreateDirectory(temporary);
-                        Submit(combat.View.confirmButton, rounds % 2 == 0);
-                        rounds++;
                     }
                     else if (combat.CurrentSelectionMode == "Resolving")
                     {
+                        rounds = combat.Session.RoundNumber;
+                        Require(!combat.View.timelineRoot.activeInHierarchy && !combat.View.confirmButton.gameObject.activeInHierarchy,
+                            "Patrol showed removed preview controls.");
                         var regulator = combat.Session.Enemies.Single(enemy => enemy.DefinitionId == "pressure_regulator_c1_patrol");
                         if (combat.View.helpText.text == ChapterOneVeinsContentBuilder.PatrolTutorialLines[5])
                         {
@@ -1462,7 +1456,7 @@ namespace DiviniumShardana.Editor
             }
         }
 
-        private static void VerifyPatrolContextualHelp(CombatController combat)
+        private static IEnumerator VerifyPatrolContextualHelp(CombatController combat)
         {
             var session = combat.Session;
             var intentions = session.EnemyActions.ToArray();
@@ -1471,40 +1465,51 @@ namespace DiviniumShardana.Editor
             Require(combat.View.helpText.text == session.Encounter.OpeningInstruction.Resolve(), "Initial collaboration help is missing.");
             foreach (var card in combat.View.enemyContent.GetComponentsInChildren<CombatantCardView>())
                 if (card.gameObject.activeInHierarchy)
-                    Require(card.GetComponentsInChildren<Text>().Any(text => (text.text.Contains("Intento:") || text.text.Contains("Intent:")) &&
-                        (text.text.Contains("Kaelo") || text.text.Contains("Difendi") || text.text.Contains("Defend"))), "Enemy intent/category/target is hidden during selection: " +
+                    Require(!card.GetComponentsInChildren<Text>().Any(text => text.text.Contains("Intento:") || text.text.Contains("Intent:")), "Enemy intent/category/target leaked during selection: " +
                         card.name + " | " + string.Join(" | ", card.GetComponentsInChildren<Text>(true).Select(text => text.name + "=" + text.text)));
             Submit(FindCombatOption(combat, "Attacca").Button, false);
-            var regulator = combat.View.optionsContent.GetComponentsInChildren<CombatOptionButtonView>()
+            yield return null;
+            Submit(FindCombatOption(combat, "Attacca").Button, false);
+            yield return null;
+            var regulator = combat.View.root.GetComponentsInChildren<CombatOptionButtonView>()
                 .Single(option => option.gameObject.activeInHierarchy && option.Title.Contains("Regolatore"));
             EventSystem.current.SetSelectedGameObject(regulator.Button.gameObject);
             Require(combat.View.helpText.text.Contains(ChapterOneVeinsContentBuilder.PatrolTutorialLines[0]) &&
-                combat.View.helpText.text.Contains(ChapterOneVeinsContentBuilder.PatrolTutorialLines[4]) &&
+                !combat.View.helpText.text.Contains(ChapterOneVeinsContentBuilder.PatrolTutorialLines[4]) &&
                 !combat.View.helpText.text.Contains(ChapterOneVeinsContentBuilder.PatrolTutorialLines[5]), "Target help confuses planned and active defense.");
             Canvas.ForceUpdateCanvases();
-            Require(combat.View.helpText.cachedTextGenerator.characterCountVisible >= combat.View.helpText.text.TrimEnd().Length,
-                "Patrol help is truncated at " + Screen.width + "x" + Screen.height);
-            Submit(combat.View.backButton, false);
+            Require(combat.View.panels.targetText.text.Contains(ChapterOneVeinsContentBuilder.PatrolTutorialLines[0]), "Target tutorial is not visible in the compact prompt.");
+            UiTextReadabilityAssertions.AssertVisibleTextFits(combat.View.panels.targets, "Patrol target prompt");
+            Submit(combat.View.ContextBackButton, false);
+            yield return null;
             Require(combat.CurrentSelectionMode == "Commands", "Could not cancel target selection.");
             Submit(FindCombatOption(combat, "Attacca").Button, true);
-            Submit(combat.View.optionsContent.GetComponentsInChildren<CombatOptionButtonView>()
+            yield return null;
+            Submit(combat.View.root.GetComponentsInChildren<CombatOptionButtonView>()
                 .First(option => option.gameObject.activeInHierarchy && option.Button.interactable).Button, false);
+            yield return null;
             var technique = FindCombatOption(combat, "Tecnica");
             EventSystem.current.SetSelectedGameObject(technique.Button.gameObject);
             Require(combat.View.helpText.text == ChapterOneVeinsContentBuilder.PatrolTutorialLines[1], "Optional support suggestion is missing.");
             Submit(technique.Button, true);
+            yield return null;
             var counsel = FindCombatOption(combat, session.Party[1].CharacterDefinition.Techniques
                 .Single(value => value.TechniqueId == "jonah.fallen_kings_counsel").DisplayName.Resolve());
             EventSystem.current.SetSelectedGameObject(counsel.Button.gameObject);
             Require(combat.View.helpText.text == ChapterOneVeinsContentBuilder.PatrolTutorialLines[2], "Support description is missing.");
             Submit(counsel.Button, false);
-            var targets = combat.View.optionsContent.GetComponentsInChildren<CombatOptionButtonView>()
+            yield return null;
+            var targets = combat.View.root.GetComponentsInChildren<CombatOptionButtonView>()
                 .Where(option => option.gameObject.activeInHierarchy && option.Button.interactable).ToArray();
             Require(targets.Length == 1 && targets[0].Title == "Kaelo" && session.Party[1].Energy == 30 &&
                 session.Party[0].Modifiers.Count == 0, "Support selection targets Jonah or prematurely applies cost/buffs.");
             Require(combat.View.helpText.text.Contains(ChapterOneVeinsContentBuilder.PatrolTutorialLines[0]) &&
                 combat.View.helpText.text.Contains(ChapterOneVeinsContentBuilder.PatrolTutorialLines[2]), "Support target help is missing.");
-            Submit(combat.View.backButton, true);
+            Submit(combat.View.ContextBackButton, true);
+            yield return null;
+            Require(combat.CurrentSelectionMode == "Techniques", "Could not return to the technique list.");
+            Submit(combat.View.ContextBackButton, true);
+            yield return null;
             Require(combat.CurrentSelectionMode == "Commands", "Could not leave support selection.");
             combat.UndoLastAction();
             Require(session.PlayerActions.Count == 0 && session.EnemyActions.SequenceEqual(intentions), "Cancel rerolled intentions or kept actions.");
@@ -1515,12 +1520,12 @@ namespace DiviniumShardana.Editor
             if (combat.CurrentSelectionMode == "Commands" && !combat.IsActionMenuOpen &&
                 new[] { "Attacca", "Difendi", "Schiva", "Cura" }.Contains(title))
             {
-                var action = combat.View.optionsContent.GetComponentsInChildren<CombatOptionButtonView>()
+                var action = combat.View.root.GetComponentsInChildren<CombatOptionButtonView>()
                     .Single(o => o.gameObject.activeInHierarchy && (o.Title == "Azione" || o.Title == "Action"));
-                Submit(action.Button, false);
+                return action;
             }
             string alternative = title == "Attacca" ? "Attack" : title == "Difendi" ? "Defend" : title == "Tecnica" ? "Technique" : title;
-            return combat.View.optionsContent.GetComponentsInChildren<CombatOptionButtonView>()
+            return combat.View.root.GetComponentsInChildren<CombatOptionButtonView>()
                 .Single(option => option.gameObject.activeInHierarchy && option.Button.interactable &&
                     (option.Title == title || option.Title == alternative));
         }
@@ -1542,7 +1547,6 @@ namespace DiviniumShardana.Editor
             {
                 Require(EditorApplication.timeSinceStartup < deadline, "Defeat test timed out.");
                 if (combat.CurrentSelectionMode == "Commands") Submit(FindCombatOption(combat, "Difendi").Button, false);
-                else if (combat.CurrentSelectionMode == "Preview") Submit(combat.View.confirmButton, true);
                 yield return null;
             }
             Require(combat.Session.Outcome == CombatOutcome.Defeat && combat.Session.Party.All(member => member.IsDefeated) &&
@@ -1599,6 +1603,7 @@ namespace DiviniumShardana.Editor
             {
                 Require(dialogue.CurrentNode?.type == DialogueNodeType.Line, "Missing spoken line in " + id);
                 if (!dialogue.IsCurrentLineComplete) Submit(dialogue.View.AdvanceButton, false);
+                yield return new WaitForSecondsRealtime(.15f);
                 VerifyDialogueLayout(dialogue.View);
                 Submit(dialogue.View.AdvanceButton, i % 2 == 0);
                 yield return null;
@@ -1854,6 +1859,9 @@ namespace DiviniumShardana.Editor
                 }
                 yield return ReadArenaDialogue(ArenaOpeningDirector.IntroductionId, 4, "ArenaIntroduction");
                 bool approached = false;
+                bool preludeMusic = false, preludeCamera = false;
+                double preludeLoopAt = 0;
+                float preludeMusicTime = 0, firstPreludeFov = 0, minimumPreludeFov = 180;
                 Vector3 warriorStart = actor.transform.position;
                 while (!CombatController.IsCombatActive)
                 {
@@ -1861,17 +1869,56 @@ namespace DiviniumShardana.Editor
                     Require(!PlayerInputReader.CanReadGameplayInput && !session.SaveNow(), "Approach exposed input or saving.");
                     Require(Vector3.Distance(player.transform.position, playerArrival) < .05f, "Kaelo had to move to start the Ordalia.");
                     approached |= Vector3.Distance(actor.transform.position, warriorStart) > .1f;
+                    var approach = Object.FindFirstObjectByType<ArenaOpeningDirector>().GetComponent<StoryActorApproach>();
+                    if (approach != null && approach.IsApproaching)
+                    {
+                        preludeMusic |= combat.MusicPlayer != null && combat.MusicPlayer.IsPlaying;
+                        if (preludeLoopAt == 0 && combat.MusicPlayer != null) preludeLoopAt = combat.MusicPlayer.LoopStartsAt;
+                        if (combat.MusicPlayer != null) preludeMusicTime = combat.MusicPlayer.AudioSource.time;
+                        preludeCamera |= approach.HasPreludeCamera;
+                        if (approach.HasPreludeCamera)
+                        {
+                            if (firstPreludeFov == 0) firstPreludeFov = Camera.main.fieldOfView;
+                            minimumPreludeFov = Mathf.Min(minimumPreludeFov, Camera.main.fieldOfView);
+                        }
+                        Require(!combat.View.root.activeInHierarchy, "Battle HUD appeared before the approach ended.");
+                    }
                     yield return null;
                 }
                 Require(approached, "The Warrior was teleported instead of walking to Kaelo.");
+                Require(preludeMusic && (settings.reduceMotion || preludeCamera), "Approach did not begin the music/camera prelude.");
+                Require(settings.reduceMotion || minimumPreludeFov < firstPreludeFov - .1f, "Approach camera did not ease in.");
+                Require(combat.MusicPlayer.AudioSource.time >= preludeMusicTime - .05f, "Combat restarted the approach music.");
+                Require(preludeLoopAt > 0 && combat.MusicPlayer.LoopStartsAt == preludeLoopAt &&
+                    combat.MusicPlayer.CurrentClip == combat.Session.Encounter.ResolveBattleMusic(combat.MusicPlayer.GenericBattleClip),
+                    "Ordalia restarted or lost its scheduled approved cue.");
+                var arenaMusic = Object.FindFirstObjectByType<SceneMusicController>();
+                Require(arenaMusic != null && !arenaMusic.Player.IntroSource.isPlaying && !arenaMusic.Player.LoopSource.isPlaying,
+                    "Arena ceremony music overlapped the Ordalia.");
                 originalDisk = File.ReadAllText(GameSaveManager.GetSaveSlotPath(session.ActiveSlotIndex));
                 Require(combat.Session != null && combat.Session.Party.Count == 1 && combat.Session.Enemies.Count == 1,
                     "Ordalia did not start as a normal one-versus-one encounter.");
+                bool coveredHandoff = false;
+                float musicPosition = combat.MusicPlayer.AudioSource.time;
                 while (combat.View.presentationPlayer.IsOpening)
                 {
                     Require(EditorApplication.timeSinceStartup < deadline, "Combat opening did not finish.");
+                    if (combat.WorldStage.IsActive)
+                        coveredHandoff |= combat.View.presentationPlayer.OpeningCurtainAlpha >= .999f &&
+                            combat.View.presentationPlayer.OpeningMask.Coverage >= .999f;
                     yield return null;
                 }
+                Require(coveredHandoff && combat.MusicPlayer.AudioSource.time >= musicPosition,
+                    "Battle camera did not switch on black, or the approach music restarted.");
+                Require(combat.WorldStage != null && combat.WorldStage.IsActive && combat.View.UsesWorldStage,
+                    "The natural Ordalia did not hand over to the native world stage.");
+                Require(player.GetComponentsInChildren<Renderer>(true).Concat(actor.GetComponentsInChildren<Renderer>(true))
+                    .All(renderer => renderer.forceRenderingOff), "Exploration fighters remained visible during the Ordalia.");
+                Require(!Camera.main.GetComponent<ZoneCameraController>().enabled &&
+                    combat.WorldStage.PartySlots.Count(slot => slot.gameObject.activeSelf) == 1 &&
+                    combat.WorldStage.EnemySlots.Count(slot => slot.gameObject.activeSelf) == 1,
+                    "The world battle did not own the camera and exactly two fighters.");
+                yield return ChapterOnePanoramaPlayModeChecks.Capture("ArenaWorldOrdalia_1920.png", 1920, 1080);
                 VerifyTutorialLayout(combat.View);
                 Require(combat.View.helpText.gameObject.activeInHierarchy, "Required tutorial was hidden by optional combat hints.");
                 Require(combat.View.logText.text.Contains(ChapterOneOpeningContentBuilder.TutorialLines[1]), "HP tutorial is missing from the current log.");
@@ -1899,6 +1946,9 @@ namespace DiviniumShardana.Editor
                         Require(!DialogueController.TryStartDialogue(dialogue.ActiveDialogue), "A world dialogue bypassed the combat restriction.");
                         string beforePact = File.ReadAllText(GameSaveManager.GetSaveSlotPath(session.ActiveSlotIndex));
                         yield return ReadArenaDialogue("gf01_arena_pact", 8, "ArenaPact");
+                        yield return new WaitForSecondsRealtime(.5f);
+                        Require(!combat.MusicPlayer.IsNarrativeMuted && combat.MusicPlayer.IsPlaying && combat.MusicPlayer.AudioSource.volume > 0,
+                            "Ordalia music did not return after the Pact.");
                         Require(File.ReadAllText(GameSaveManager.GetSaveSlotPath(session.ActiveSlotIndex)) == beforePact,
                             "A Pact line wrote a mid-combat save instead of staging under the combat owner.");
                         Require(progress.HasFlag("gf01_pact_active"), "Pact completion did not unlock the technique.");
@@ -1928,7 +1978,7 @@ namespace DiviniumShardana.Editor
                     }
                     if (combat.CurrentSelectionMode == "Commands" || combat.CurrentSelectionMode == "Techniques")
                     {
-                        var options = combat.View.optionsContent.GetComponentsInChildren<CombatOptionButtonView>()
+                        var options = combat.View.root.GetComponentsInChildren<CombatOptionButtonView>()
                             .Where(option => option.gameObject.activeInHierarchy && option.Button.interactable).ToArray();
                         CombatOptionButtonView choice;
                         if (combat.CurrentSelectionMode == "Techniques")
@@ -1947,7 +1997,7 @@ namespace DiviniumShardana.Editor
                             {
                                 Submit(options.Single(o => o.Title == "Azione" || o.Title == "Action").Button, plannedRounds % 2 == 0);
                                 yield return null;
-                                options = combat.View.optionsContent.GetComponentsInChildren<CombatOptionButtonView>()
+                                options = combat.View.root.GetComponentsInChildren<CombatOptionButtonView>()
                                     .Where(o => o.gameObject.activeInHierarchy && o.Button.interactable).ToArray();
                             }
                             choice = options.Single(option => option.Title == english[command] || option.Title == italian[command]);
@@ -1956,18 +2006,13 @@ namespace DiviniumShardana.Editor
                         yield return null;
                         if (combat.CurrentSelectionMode == "Targets")
                         {
-                            var target = combat.View.optionsContent.GetComponentsInChildren<CombatOptionButtonView>()
+                            var target = combat.View.root.GetComponentsInChildren<CombatOptionButtonView>()
                                 .First(option => option.gameObject.activeInHierarchy && option.Button.interactable);
                             Submit(target.Button, plannedRounds % 2 != 0);
                             yield return null;
                         }
-                        Require(combat.CurrentSelectionMode == "Preview" && combat.View.confirmButton.interactable,
-                            "A selected action did not reach manual round confirmation.");
-                        int round = combat.Session.RoundNumber;
-                        yield return null;
-                        Require(combat.Session.RoundNumber == round && combat.Session.Phase == CombatPhase.RoundPreview,
-                            "A round was executed without manual confirmation.");
-                        Submit(combat.View.confirmButton, plannedRounds % 2 == 0);
+                        Require(combat.CurrentSelectionMode == "Resolving" && !combat.View.confirmButton.gameObject.activeInHierarchy &&
+                            !combat.View.timelineRoot.activeInHierarchy, "The last selected action did not start the turn without preview.");
                         plannedRounds++;
                     }
                     yield return null;
@@ -1982,6 +2027,9 @@ namespace DiviniumShardana.Editor
                     yield return null;
                 }
                 var fall = Object.FindFirstObjectByType<DialogueController>();
+                Require(!combat.WorldStage.IsActive && !combat.View.UsesWorldStage &&
+                    Camera.main.GetComponent<ZoneCameraController>().enabled,
+                    "The battle stage/camera survived into the Court escape sequence.");
                 Require(fall.ActiveDialogue.BlackBackdrop && fall.View.BackgroundImage.color == Color.black,
                     "The Court spoke before the screen was fully black.");
                 Require(fall.ActiveDialogue.ConversationId == "gf01_arena_pact_and_fall", "Scripted battle did not start the escape.");
@@ -1992,7 +2040,7 @@ namespace DiviniumShardana.Editor
                 yield return ReadArenaDialogue("gf01_arena_pact_and_fall", 3, "ArenaCourt");
                 Require(fall.View.Canvas.enabled && !fall.View.IsPresentationContentVisible && fall.View.BackgroundImage.color == Color.black,
                     "The black Court backdrop was released before the scene loader covered it.");
-                Debug.Log("C1 natural Ordalia passed: automatic Warrior approach, Defend, Dodge, Attack, Heal, manual confirmation, eight Pact lines, executed Eye, warrior blow, full recovery and three Court voices on held black. No forced HP or outcome.");
+                Debug.Log("C1 natural Ordalia passed: automatic Warrior approach, Defend, Dodge, Attack, Heal, direct round start, eight Pact lines, executed Eye, warrior blow, full recovery and three Court voices on held black. No forced HP or outcome.");
             }
             finally
             {
@@ -2024,11 +2072,38 @@ namespace DiviniumShardana.Editor
         {
             var dialogue = DialogueController.Instance;
             Require(dialogue.ActiveDialogue?.ConversationId == id, "Unexpected Arena conversation.");
+            double transitionDeadline = EditorApplication.timeSinceStartup + 3;
+            while (dialogue.IsBackgroundTransitioning)
+            {
+                Require(EditorApplication.timeSinceStartup < transitionDeadline, "Arena dialogue entry fade timed out.");
+                yield return null;
+            }
+            if (id == "gf01_arena_pact")
+            {
+                var combat = Object.FindFirstObjectByType<CombatController>();
+                Require(combat.View.root.activeInHierarchy && !combat.View.presentationPlayer.CombatCanvasGroup.interactable,
+                    "Pact hid the battle or left its controls interactable.");
+                yield return new WaitForSecondsRealtime(.4f);
+                Require(combat.MusicPlayer.IsNarrativeMuted && combat.MusicPlayer.IntroSource.volume == 0 && combat.MusicPlayer.AudioSource.volume == 0,
+                    "Ordalia music was not silent during the Pact background.");
+            }
+            if (id == ArenaOpeningDirector.IntroductionId)
+            {
+                yield return new WaitForSecondsRealtime(.4f);
+                var music = Object.FindFirstObjectByType<SceneMusicController>();
+                Require(music != null && music.Player.IntroSource.isPlaying &&
+                    music.Player.IntroSource.clip == AssetDatabase.LoadAssetAtPath<AudioClip>(CombatMusicBuilder.ArenaIntroPath),
+                    "Cleito's introduction did not use the approved Arena opening. loading=" + LoadingScreen.IsLoading +
+                    ", blocked=" + LoadingScreen.BlocksScenePresentation + ", listenerPaused=" + AudioListener.pause +
+                    ", playing=" + (music != null && music.Player.IntroSource.isPlaying));
+            }
             for (int i = 0; i < count; i++)
             {
                 Require(dialogue.CurrentNode?.nodeId == "line_" + i, "Arena dialogue skipped a line: " + id + "/" + i);
+                yield return NextPlayerFrame();
                 if (!dialogue.IsCurrentLineComplete) Submit(dialogue.View.AdvanceButton, false);
                 yield return new WaitForSecondsRealtime(.15f);
+                yield return NextPlayerFrame();
                 VerifyDialogueLayout(dialogue.View);
                 if (id == ArenaOpeningDirector.IntroductionId && i == 2)
                 {
@@ -2089,7 +2164,27 @@ namespace DiviniumShardana.Editor
                     Submit(dialogue.View.AdvanceButton, true); yield return null;
                 }
             }
-            Require(!DialogueController.IsDialogueActive, "Arena conversation did not finish: " + id + "; error=" + dialogue.LastCommitError);
+            transitionDeadline = EditorApplication.timeSinceStartup + 3;
+            while (dialogue.IsBackgroundTransitioning)
+            {
+                Require(EditorApplication.timeSinceStartup < transitionDeadline, "Arena dialogue exit fade timed out.");
+                yield return null;
+            }
+            Require(!DialogueController.IsDialogueActive, "Arena conversation did not finish: " + id +
+                "; node=" + dialogue.CurrentNode?.nodeId + "; lineComplete=" + dialogue.IsCurrentLineComplete +
+                "; error=" + dialogue.LastCommitError);
+        }
+
+        private static IEnumerator NextPlayerFrame()
+        {
+            // EditorApplication.update can tick more than once per player frame.
+            int frame = Time.frameCount;
+            double deadline = EditorApplication.timeSinceStartup + 3;
+            while (Time.frameCount == frame)
+            {
+                Require(EditorApplication.timeSinceStartup < deadline, "Player frame did not advance.");
+                yield return null;
+            }
         }
 
         private static void Submit(Button button, bool pointer)
@@ -2185,7 +2280,7 @@ namespace DiviniumShardana.Editor
             Debug.Log("C1 interrupted Ordalia escape resumed after a real scene reload; battle, Pact and rewards were not repeated.");
         }
 
-        private static IEnumerator VerifyPath(GameSaveSession session, bool inspectOptionalPoints = true)
+        private static IEnumerator VerifyPath(GameSaveSession session)
         {
             var player = Object.FindFirstObjectByType<PlayerMotor>();
             var interaction = player.GetComponent<PlayerInteraction>();
@@ -2272,25 +2367,13 @@ namespace DiviniumShardana.Editor
                     "Walking did not persist the movement tutorial completion.");
                 var cellsHelp = Object.FindFirstObjectByType<CellsOpeningDirector>().View;
                 Require(interaction.CurrentTarget != null && cellsHelp.tutorialText.gameObject.activeInHierarchy &&
-                    cellsHelp.directionLabels[0].text.Contains("interagire") && cellsHelp.glyphs.Count(g => g.gameObject.activeInHierarchy) == 1,
+                    cellsHelp.directionLabels[0].text.Contains("interagire") && cellsHelp.glyphs.Count(g => g.gameObject.activeInHierarchy) == 4,
                     "Movement help did not give way to the contextual interaction tutorial.");
-                Require(!story.CanBeginSequence(ChapterOneContentBuilder.CellsSequenceId), "Door ignores the required inspections.");
-                Vector3[] approaches = { new Vector3(-.4f, 0f, -1.9f), new Vector3(0f, 0f, -4.1f),
-                    new Vector3(.2f, 0f, -5.8f), new Vector3(.75f, 0f, -3.2f) };
-                string[] ids = { "gf01_cell_wall", "gf01_cell_bowl", "gf01_cell_chains", "gf01_neighboring_cell" };
-                for (int i = 0; inspectOptionalPoints && i < ids.Length; i++)
-                {
-                    yield return WalkTo(player, new Vector3(0f, 0f, player.transform.position.z));
-                    yield return WalkTo(player, new Vector3(0f, 0f, approaches[i].z));
-                    yield return WalkTo(player, approaches[i]);
-                    var point = points.Single(candidate => candidate.PointOfInterestId == ids[i]);
-                    InteractWith(interaction, point);
-                    Require(point.IsDiscovered, "Inspection was not reachable: " + ids[i]);
-                    Require(!Object.FindFirstObjectByType<InteractionPromptView>().HasVisibleMessage,
-                        "Point discovery still opened a banner over mission notifications.");
-                    yield return null;
-                    ChapterOneCellsArtPlayModeChecks.CaptureInspection(ids[i]);
-                }
+                Require(!story.CanBeginSequence(ChapterOneContentBuilder.CellsSequenceId), "Grate ignores the required Weight.");
+                foreach (int width in new[] { 640, 1920, 2560 })
+                    yield return ChapterOnePanoramaPlayModeChecks.Capture("CellsUtilityTutorial_" + width + ".png", width, width == 640 ? 480 : 1080);
+                Require(points.Length == 0, "An obsolete Cells inspection is still selectable.");
+                string[] ids = CellsClosureBuilder.RetiredIds;
                 yield return WalkTo(player, new Vector3(0f, 0f, -3.2f));
                 yield return WalkTo(player, new Vector3(0f, 0f, -2f));
                 InteractWith(interaction, door);
@@ -2322,17 +2405,28 @@ namespace DiviniumShardana.Editor
                     .FindQuest(CellsOpeningDirector.IntroQuestId).objectives.Single(o => o.objectiveId == "gf01_cell_weight").completed,
                     "Reloading the protected Weight did not retain the grate objective or dismiss the learned tutorial.");
                 yield return VerifyCellMissionJournal("Raggiungi la grata e interagisci.", 2, "CellsMissionJournalAfterWeight.png");
+                var menu = Object.FindFirstObjectByType<GameMenuController>();
+                menu.OpenGameMenu(); yield return ChapterOneCrossroadsPlayModeChecks.Wait(() => menu.IsOpen && !menu.IsTransitioning, "Inventory did not open.");
+                menu.ShowInventoryPanel(); yield return ChapterOneCrossroadsPlayModeChecks.Wait(() => !menu.IsTransitioning, "Inventory panel did not settle.");
+                var weightRow = menu.View.inventoryListContent.GetComponentsInChildren<GameMenuInventoryListItem>()
+                    .Single(row => row.GetComponentsInChildren<Text>().Any(text => text.text == "Piccolo peso inciso"));
+                weightRow.Button.onClick.Invoke(); yield return null;
+                Require(menu.View.inventoryNameText.text == "Piccolo peso inciso" &&
+                    menu.View.inventoryQuantityValueText.text == "1 / 1" && !menu.View.inventoryUseButton.gameObject.activeInHierarchy,
+                    "Collected Weight is missing, duplicated or usable in the real inventory after reload.");
+                foreach (int width in new[] { 640, 1920, 2560 })
+                    yield return ChapterOnePanoramaPlayModeChecks.Capture("CellsProtectedWeight_" + width + ".png", width, width == 640 ? 480 : 1080);
+                menu.CloseGameMenu(); yield return ChapterOneCrossroadsPlayModeChecks.Wait(() => !menu.IsOpen && !menu.IsTransitioning, "Inventory did not close.");
                 int collected = world.CollectedPickupIds.Count;
                 InteractWith(interaction, weight);
                 Require(world.CollectedPickupIds.Count == collected, "Repeat inspection duplicated the weight.");
                 Require(story.CanBeginSequence(ChapterOneContentBuilder.CellsSequenceId), "Door remained locked after all prerequisites.");
-                if (!inspectOptionalPoints)
-                    Require(ids.All(id => !world.IsPointOfInterestDiscovered(id)), "Minimum Cells route unexpectedly inspected an optional point.");
+                Require(ids.All(id => !world.IsPointOfInterestDiscovered(id)), "A retired Cells inspection was still recorded.");
                 var legacy = GameSaveManager.Clone(after);
                 legacy.player.position = new SerializableVector3(new Vector3(0f, 0f, 6f));
                 Require(GameSaveManager.Save(legacy) && session.LoadActiveSlot(), "Could not exercise an old-layout save.");
                 Require(Vector3.Distance(player.transform.position, new Vector3(0f, 0f, -6f)) < .1f && weight.IsCollected &&
-                    ids.All(id => world.IsPointOfInterestDiscovered(id) == inspectOptionalPoints),
+                    ids.All(id => !world.IsPointOfInterestDiscovered(id)),
                     "Old-layout restore stranded the player or changed progression.");
                 Require(session.SaveNow() && Object.FindFirstObjectByType<ScenePlayerPlacementBounds>().IsSafe(
                     GameSaveManager.Load(session.ActiveSlotIndex).player.position.ToVector3()), "Safe migrated placement did not persist.");
@@ -2405,9 +2499,8 @@ namespace DiviniumShardana.Editor
                     Submit(dialogue.View.AdvanceButton, true);
                     yield return null;
                 }
-                Debug.Log("C1 Cells opening passed: physical motor/collisions, " +
-                    (inspectOptionalPoints ? "four reachable optional inspections" : "all four optional inspections skipped") +
-                    ", mandatory weight, failed writes/retry, old-layout restore, Music routing, solid gates/guards and guard departure.");
+                Debug.Log("C1 Cells opening passed: physical motor/collisions, only deposit/grate interactions, protected Weight visible in inventory after reload, " +
+                    "failed writes/retry, old-layout restore, Music routing, solid gates/guards and guard departure.");
             }
             finally
             {
@@ -2423,7 +2516,9 @@ namespace DiviniumShardana.Editor
         public static void VerifyArrival(GameSaveSession session)
         {
             ChapterOneCellsArtPlayModeChecks.FinishRouteCapture();
-            Require(Object.FindFirstObjectByType<SceneMusicController>() == null, "Cells music leaked into the Arena.");
+            var arenaMusic = Object.FindFirstObjectByType<SceneMusicController>();
+            Require(arenaMusic != null && arenaMusic.Loop == AssetDatabase.LoadAssetAtPath<AudioClip>(CombatMusicBuilder.ArenaTrackPath),
+                "Cells music leaked into the Arena, or approved Arena cue is missing.");
             var world = Object.FindFirstObjectByType<ExplorationStateSaveComponent>();
             var story = Object.FindFirstObjectByType<StoryFlowStateSaveComponent>();
             var player = Object.FindFirstObjectByType<PlayerMotor>();
@@ -2453,6 +2548,7 @@ namespace DiviniumShardana.Editor
                 "New Game did not release Kaelo beside the bed after the approved waking sequence.");
             Require(string.IsNullOrEmpty(SceneArrivalCoordinator.GetPendingArrival(GameSaveManager.Load(session.ActiveSlotIndex))),
                 "New Game did not persist its resolved arrival.");
+            MapOcclusionPlayModeChecks.VerifyCells();
         }
 
         private static IEnumerator VerifyCellsHudAndLegacy(GameSaveSession session, PlayerMotor player)
@@ -2681,6 +2777,11 @@ namespace DiviniumShardana.Editor
             {
                 while (stack.Count > 0)
                 {
+                    if (CombatController.IsCombatActive)
+                    {
+                        var deck = Object.FindFirstObjectByType<CombatPanelDeck>();
+                        if (deck != null && deck.IsTransitioning) { yield return null; continue; }
+                    }
                     IEnumerator current = stack.Peek();
                     if (!current.MoveNext())
                     {

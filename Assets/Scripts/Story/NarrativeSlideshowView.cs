@@ -205,14 +205,8 @@ namespace DiviniumShardana.Story
                     continueButton.interactable && (GameSettingsStore.ReduceMotion ||
                     Time.unscaledTime % (advanceBlinkPeriod * 2) < advanceBlinkPeriod);
             if (skipGlyph == null) return;
-            bool gamepad = PlayerInputReader.LastInputWasGamepadGlobally;
-            var cancel = InputSystem.actions?.FindAction("UI/Cancel", false);
-            string path = gamepad ? "<Gamepad>/buttonEast" : "<Keyboard>/escape";
-            if (cancel != null)
-                foreach (var control in cancel.controls)
-                    if (gamepad ? control.device is Gamepad : control.device is Keyboard)
-                    { path = control.path; break; }
-            skipGlyph.SetControlPath(path, gamepad ? "B" : "Esc");
+            string path = UIInputHints.ResolvePath(UIInputHints.CancelAction, UIInputHints.UsesGamepad);
+            skipGlyph.SetControlPath(path, UIInputHints.Label(path));
         }
 
         private void OnValidate()

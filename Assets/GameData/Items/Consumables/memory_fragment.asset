@@ -21,13 +21,22 @@ MonoBehaviour:
   description:
     tableName: GameData
     entryKey: item.memory_fragment.description
-    englishFallback: Raises one eligible party member by one level outside battle.
-    italianFallback: Aumenta di un livello un membro idoneo fuori dalla battaglia.
+    englishFallback: 'A fragment holding the echo of a memory.
+
+      Outside battle,
+      grants one level up to the current level cap, preserving remaining EXP. Cannot
+      be used on Jonah and does not heal or revive.'
+    italianFallback: 'Un frammento che custodisce l''eco di un ricordo.
+
+      Fuori
+      dalla battaglia, concede un livello entro il limite attuale, conservando l''EXP
+      residua. Non utilizzabile su Jonah; non cura e non rianima.'
   category: 0
   rarity: 1
   maximumQuantity: 5
   purchasePrice: -1
-  icon: {fileID: 0}
+  salePrice: 250
+  icon: {fileID: 21300000, guid: 6d909d1066991f4fe98df575cf84bba5, type: 3}
   usageContext: 2
   target: 1
   effectKind: 6

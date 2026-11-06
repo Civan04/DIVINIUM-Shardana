@@ -1,0 +1,35 @@
+{
+  "title": "Passi sulla terra",
+  "pattern_rows": 24,
+  "speed": 8,
+  "time_signature": "6/8",
+  "quarter_rows": 4,
+  "bar_rows": 12,
+  "score_gain": 0.45,
+  "sample_tuning_cents": {
+    "recorder_c5.wav": -5,
+    "cello_d3.wav": -16,
+    "viola_c5.wav": 2,
+    "pizz_c4.wav": -9,
+    "harp_c4.wav": 4
+  },
+  "palette": "Flauto dolce, arpa, basso pizzicato e tamburo a cornice; niente piano o voce",
+  "names": [
+    "Flauto tema",
+    "Pizzicato basso",
+    "Arpa bassa",
+    "Arpa media",
+    "Arpa risposta",
+    "Pelle grave",
+    "Pelle piccola",
+    "Spazio"
+  ],
+  "stem": "Human",
+  "module_sha256": "1cef7995a85dd23e3dc143beca0dd4c923ee726938a3ff1ce7ef5247a2cb27a7",
+  "sample_manifest": "../Samples/Sources.json",
+  "instrument_count": 8,
+  "sample_count": 9,
+  "sample_manifest_sha256": "03aef53e4377d3d704624156638792d7f1a90592b566318ed8d8c425df5e6ebb",
+  "audio_origin": "Original score; CC0 VCSL and VSCO-2-CE samples, native Furnace YMZ280B; no piano, vocals or authenticated Sardinian recordings",
+  "status": "user_approved_direction_reference_not_integrated"
+}

@@ -19,219 +19,220 @@ MonoBehaviour:
     m_Items: []
   m_TableData:
   - m_Id: 2000000000001
-    m_Localized: "Apply"
+    m_Localized: Apply
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000002
-    m_Localized: "Back"
+    m_Localized: Back
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000003
-    m_Localized: "Cancel"
+    m_Localized: Cancel
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000004
-    m_Localized: "Discard"
+    m_Localized: Discard
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000005
-    m_Localized: "Keep"
+    m_Localized: Keep
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000006
-    m_Localized: "Revert"
+    m_Localized: Revert
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000007
-    m_Localized: "Reset"
+    m_Localized: Reset
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000008
-    m_Localized: "Rebind"
+    m_Localized: Rebind
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000009
-    m_Localized: "Start"
+    m_Localized: Start
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000010
-    m_Localized: "Exit"
+    m_Localized: Exit
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000011
-    m_Localized: "Language"
+    m_Localized: Language
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000012
-    m_Localized: "English"
+    m_Localized: English
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000013
-    m_Localized: "Italiano"
+    m_Localized: Italiano
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000014
-    m_Localized: "On"
+    m_Localized: On
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000015
-    m_Localized: "Off"
+    m_Localized: Off
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000016
-    m_Localized: "Default"
+    m_Localized: Default
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000017
-    m_Localized: "System Default"
+    m_Localized: System Default
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000018
-    m_Localized: "Main Display"
+    m_Localized: Main Display
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000019
-    m_Localized: "Display"
+    m_Localized: Screen
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000020
-    m_Localized: "Exclusive Fullscreen"
+    m_Localized: Exclusive Fullscreen
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000021
-    m_Localized: "Fullscreen Window"
+    m_Localized: Fullscreen Window
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000022
-    m_Localized: "Maximized Window"
+    m_Localized: Maximized Window
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000023
-    m_Localized: "Windowed"
+    m_Localized: Windowed
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000024
-    m_Localized: "Unlimited"
+    m_Localized: Unlimited
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000025
-    m_Localized: "Unassigned"
+    m_Localized: Unassigned
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000026
-    m_Localized: "Unsaved changes"
+    m_Localized: Unsaved changes
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000027
-    m_Localized: "Unsaved Changes"
+    m_Localized: Unsaved Changes
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000028
-    m_Localized: "Low"
+    m_Localized: Low
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000029
-    m_Localized: "Medium"
+    m_Localized: Medium
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000030
-    m_Localized: "High"
+    m_Localized: High
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000031
-    m_Localized: "Ultra"
+    m_Localized: Ultra
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000032
-    m_Localized: "Small"
+    m_Localized: Small
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000033
-    m_Localized: "Normal"
+    m_Localized: Normal
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000034
-    m_Localized: "Large"
+    m_Localized: Large
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000035
-    m_Localized: "Starting new game..."
+    m_Localized: Starting new game...
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000036
-    m_Localized: "Continuing game..."
+    m_Localized: Continuing game...
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000037
-    m_Localized: "Loading game..."
+    m_Localized: Loading game...
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000038
-    m_Localized: "No save system is connected yet."
+    m_Localized: No save system is connected yet.
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000039
-    m_Localized: "New game prepared."
+    m_Localized: New game prepared.
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000040
-    m_Localized: "Quitting game..."
+    m_Localized: Quitting game...
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000041
-    m_Localized: "Settings applied."
+    m_Localized: Settings applied.
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000042
-    m_Localized: "Changes discarded."
+    m_Localized: Changes discarded.
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000043
-    m_Localized: "Listening for a new input..."
+    m_Localized: Listening for a new input...
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000044
-    m_Localized: "Input is already assigned."
+    m_Localized: Input is already assigned.
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000045
-    m_Localized: "Rebind canceled."
+    m_Localized: Rebind canceled.
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000046
-    m_Localized: "Bindings reset."
+    m_Localized: Bindings reset.
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000047
-    m_Localized: "Start New Game"
+    m_Localized: Start New Game
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000048
-    m_Localized: "A save slot will be used for this new game. Continue?"
+    m_Localized: A save slot will be used for this new game. Continue?
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000049
-    m_Localized: "Are you sure you want to quit?"
+    m_Localized: Are you sure you want to quit?
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000050
-    m_Localized: "Overwrite"
+    m_Localized: Overwrite
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000051
-    m_Localized: "Progress"
+    m_Localized: Progress
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000052
-    m_Localized: "Playtime"
+    m_Localized: Playtime
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000053
-    m_Localized: "Overwrite Save Slot"
+    m_Localized: Overwrite Save Slot
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000054
-    m_Localized: "This save slot already contains progress. Starting a new game will overwrite it."
+    m_Localized: This save slot already contains progress. Starting a new game will
+      overwrite it.
     m_Metadata:
       m_Items: []
   references:

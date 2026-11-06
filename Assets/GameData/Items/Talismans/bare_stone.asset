@@ -16,20 +16,22 @@ MonoBehaviour:
   displayName:
     tableName: GameData
     entryKey: item.bare_stone.name
-    englishFallback: Pietra Nuda
-    italianFallback: Pietra Nuda
+    englishFallback: Basalt Stone
+    italianFallback: Pietra di basalto
   description:
     tableName: GameData
     entryKey: item.bare_stone.description
-    englishFallback: Physical damage received -12%.
-    italianFallback: Danni Fisici ricevuti -12%.
+    englishFallback: Non-elemental damage received -12%.
+    italianFallback: Danni non elementali ricevuti -12%.
   category: 1
   rarity: 2
   maximumQuantity: 1
   purchasePrice: -1
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: face0c41465d6fca9848402774852fb1, type: 3}
   effectKind: 12
   primaryValue: 0.12
   secondaryValue: 0
   affectedDamageType: 1
+  elementalResistanceConfigured: 1
+  affectedElements: 1
   conditionId: 

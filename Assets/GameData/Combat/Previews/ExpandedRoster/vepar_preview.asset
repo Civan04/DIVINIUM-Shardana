@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7be6156b60ba95b5f95d4186f69966f1, type: 3}
+  m_Name: vepar_preview
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Combat.EnemyDefinition
+  enemyId: vepar_preview
+  displayName:
+    tableName: GameData
+    entryKey: enemy.vepar_preview.name
+    englishFallback: Vepar (Preview)
+    italianFallback: Vepar (Anteprima)
+  archetypeName:
+    tableName: GameData
+    entryKey: enemy.vepar_preview.archetype
+    englishFallback: Attacker
+    italianFallback: Attaccante
+  description:
+    tableName: GameData
+    entryKey: enemy.vepar_preview.description
+    englishFallback: Isolated kit preview, not a campaign encounter or a certified
+      boss balance profile.
+    italianFallback: Anteprima isolata del kit, non incontro di campagna o profilo
+      boss bilanciato e certificato.
+  level: 30
+  nature: 6
+  identityConfigured: 1
+  bodyKind: 0
+  element: 6
+  basicAttackElement: 0
+  natureRevealFlag: 
+  affinityType: 1
+  basicAttackType: 1
+  baseCriticalChance: 0.03
+  stats:
+    maxHealth: 394
+    attack: 91
+    defense: 53
+    technique: 92
+    speed: 68
+    accuracy: 108
+    evasion: 13
+  aiProfile: 14
+  elite: 0
+  statusResistance: 0
+  techniques:
+  - {fileID: 11400000, guid: 5fa2d078317233e4fb37f012f02d7ace, type: 2}
+  - {fileID: 11400000, guid: 27c81021a7b10ba9bb6eceba1c077d65, type: 2}
+  - {fileID: 11400000, guid: a7f8d656c72e6ac899b0880ad7ffa783, type: 2}
+  - {fileID: 11400000, guid: 042f1a0c0c2e5958082abcbae6baa7fc, type: 2}
+  experienceReward: 0
+  bronzeReward: 0
+  portrait: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}

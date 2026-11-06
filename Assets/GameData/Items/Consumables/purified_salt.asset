@@ -16,18 +16,27 @@ MonoBehaviour:
   displayName:
     tableName: GameData
     entryKey: item.purified_salt.name
-    englishFallback: Purified Salt
-    italianFallback: Sale Purificato
+    englishFallback: Saltpan Salt
+    italianFallback: Sale delle saline
   description:
     tableName: GameData
     entryKey: item.purified_salt.description
-    englishFallback: Removes all common statuses.
-    italianFallback: Rimuove tutti gli status comuni.
+    englishFallback: 'Pale grains gathered from the saltpans.
+
+      Removes all
+      common negative modifiers, in or out of battle. Does not remove control or
+      unique effects.'
+    italianFallback: 'Grani chiari raccolti nelle saline.
+
+      Rimuove tutti i
+      malus comuni, in battaglia e durante l''esplorazione. Non rimuove controlli
+      o effetti unici.'
   category: 0
   rarity: 1
   maximumQuantity: 5
   purchasePrice: 150
-  icon: {fileID: 0}
+  salePrice: 75
+  icon: {fileID: 21300000, guid: 9003569f20cecbd34a431e311d23fb9e, type: 3}
   usageContext: 3
   target: 1
   effectKind: 2

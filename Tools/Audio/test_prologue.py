@@ -1,10 +1,12 @@
 from pathlib import Path
 import hashlib
+import json
 import struct
 import subprocess
 import sys
 import tempfile
 import unittest
+import wave
 
 import build_prologue as music
 
@@ -150,6 +152,142 @@ class PrologueTests(unittest.TestCase):
                     bass = p[1][row // 12 * 12]
                     self.assertEqual(event[0], bass[0])
                     self.assertEqual(event[1], bass[1] + 1)
+
+
+class PrologueRevisionTests(unittest.TestCase):
+    def test_revision_preserves_every_original_lead_event_and_reading_independent_timing(self):
+        old, new = music.score(), music.proposal_score()
+        self.assertEqual([phrase[0] for phrase in new], [phrase[0] for phrase in old])
+        self.assertEqual(len(new), 9)
+        self.assertEqual(music.ROWS * music.SPEED * 8 / 60, 76.8)
+        path = music.ROOT / 'Audio/Prologue/Prologue.fur'
+        spec = music.proposal_spec(music.proposal_data(), path)
+        self.assertIn('One continuous cue for all twelve slides', spec['presentation_policy'])
+        self.assertNotIn('sections', spec)
+
+    def test_piano_only_carries_the_melody_and_strings_leave_breathing_space(self):
+        score = music.proposal_score()
+        count = lambda source, instrument: sum(1 for phrase in source for channel in phrase for row in channel
+            if 1 <= row[0] <= 12 and row[2] == instrument)
+        self.assertLess(count(score, 0), count(music.score(), 0) / 2)
+        self.assertGreater(count(score, 1), 60)
+        for phrase in score:
+            for channel in phrase[1:]:
+                self.assertFalse(any(1 <= row[0] <= 12 and row[2] == 0 for row in channel))
+            for channel in (6, 7):
+                self.assertFalse(any(1 <= row[0] <= 12 for row in phrase[channel]))
+            self.assertEqual(sum(1 <= row[0] <= 12 for row in phrase[1]), 2)
+            self.assertEqual(sum(1 <= row[0] <= 12 for row in phrase[4]), 1 if phrase is score[0] else 2)
+        for instrument in (0, 1, 2, 3): self.assertGreater(count(score, instrument), 0)
+
+    def test_bank_keeps_piano_pcm_and_single_release_without_organ_or_percussion(self):
+        import build_sound_studies as studies
+        patches, recordings = music.proposal_bank()
+        self.assertEqual(len(patches), 4)
+        self.assertEqual(len(recordings), 6)
+        self.assertEqual(recordings[:3], music.samples()[:3])
+        source = studies.bank(tuning_cents=studies.APPROVED_TUNING_CENTS)[1]
+        self.assertEqual(recordings[3:], [source[8], source[3], source[4]])
+        for instrument in patches:
+            cursor, macro = 12, None
+            while cursor < len(instrument):
+                tag, length = struct.unpack_from('<2sH', instrument, cursor)
+                if tag == b'MA': macro = instrument[cursor + 4:cursor + 4 + length]
+                cursor += 4 + length
+            self.assertIsNotNone(macro)
+            self.assertEqual(macro[4], 255)
+            self.assertEqual(macro[-2], 0)
+
+    def test_releases_and_recorded_samples_fit_even_at_the_loop_return(self):
+        import build_sound_studies as studies
+        piano = json.loads((music.SAMPLE_DIR / 'Sources.json').read_text())['samples']
+        strings = json.loads((studies.SAMPLES / 'Sources.json').read_text())['samples']
+        score = music.proposal_score()
+        for channel in range(8):
+            held = None
+            previous_release = None
+            previous_release_ticks = 0
+            for index, phrase in enumerate(score + score[1:2]):
+                for row, (key, octave, instrument, volume, fx, arg) in enumerate(phrase[channel]):
+                    position = index * 48 + row
+                    if 1 <= key <= 12:
+                        self.assertIsNone(held)
+                        self.assertIn(key % 12, {0, 2, 4, 5, 7, 9, 10})
+                        self.assertIn(instrument, (0, 1, 2, 3))
+                        self.assertLessEqual(volume, 200)
+                        if previous_release is not None:
+                            self.assertGreaterEqual((position - previous_release) * 12, previous_release_ticks)
+                        midi = octave * 12 + key
+                        if instrument == 0:
+                            entry, cents = piano[0 if midi < 42 else 1 if midi < 54 else 2], 0
+                        else:
+                            entry = strings[{1: 8, 2: 4, 3: 3}[instrument]]
+                            cents = studies.APPROVED_TUNING_CENTS.get(Path(entry['file']).name, 0)
+                        ratio = 2 ** ((midi - music.number(entry['root_note'])) / 12 + cents / 1200)
+                        held = position, entry['duration_seconds'] / ratio, 10 if instrument == 0 else 9
+                    elif key == 101:
+                        self.assertIsNotNone(held)
+                        start, duration, ticks = held
+                        self.assertLess((position - start) * 12 / 60 + ticks / 60, duration)
+                        previous_release, previous_release_ticks, held = position, ticks, None
+                    self.assertNotEqual(fx, 0xFA)
+            self.assertIsNone(held)
+
+    def test_native_layout_and_both_source_manifests_match_the_revision(self):
+        data = music.proposal_data()
+        self.assertEqual(data[:16], b'-Furnace module-')
+        self.assertEqual(data.count(b'INS2'), 4)
+        self.assertEqual(data.count(b'SMP2'), 6)
+        self.assertEqual(struct.unpack_from('<H', data, 48)[0], 48)
+        output = music.ROOT / 'Audio/Prologue/Prologue.fur'
+        spec = music.proposal_spec(data, output)
+        for entry in [{'path': spec['sample_manifest'], 'sha256': spec['sample_manifest_sha256']},
+                      *spec['additional_sample_manifests']]:
+            self.assertEqual(hashlib.sha256((output.parent / entry['path']).read_bytes()).hexdigest(), entry['sha256'])
+
+    def test_cli_protects_manual_and_approved_masters_with_both_replacement_modes(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / 'Prologue.fur'
+            path.write_bytes(b'manual author edits')
+            for flags in ([], ['--replace-generated'], ['--proposal'], ['--proposal', '--replace-generated']):
+                result = subprocess.run([sys.executable, '-B', music.__file__, str(path), *flags], capture_output=True)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(path.read_bytes(), b'manual author edits')
+            (path.parent / 'Prologue_Track.json').write_text(json.dumps({
+                'module_sha256': hashlib.sha256(path.read_bytes()).hexdigest(), 'status': 'approved'}))
+            result = subprocess.run([sys.executable, '-B', music.__file__, str(path), '--proposal', '--replace-generated'], capture_output=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertEqual(path.read_bytes(), b'manual author edits')
+
+    def test_approved_revision_and_runtime_match_the_single_current_master(self):
+        folder = music.ROOT / 'Audio/Prologue'
+        path = folder / 'Prologue.fur'
+        self.assertEqual(path.read_bytes(), music.proposal_data())
+        spec = music.proposal_spec(path.read_bytes(), path)
+        spec['status'] = 'approved_full_track_integrated'
+        self.assertEqual(json.loads((folder / 'Prologue_Track.json').read_text()), spec)
+        report = json.loads((folder / 'Prologue_Verification.json').read_text())
+        self.assertEqual(report['module_sha256'], hashlib.sha256(path.read_bytes()).hexdigest())
+        self.assertEqual(report['status'], 'user_approved_full_prologue_track_integrated')
+        audio = folder / report['retained_reference']['file']
+        self.assertEqual(hashlib.sha256(audio.read_bytes()).hexdigest(), report['retained_reference']['sha256'])
+        approval = json.loads((folder / 'Approval.json').read_text())
+        self.assertEqual(approval['master_sha256'], report['module_sha256'])
+        self.assertEqual(approval['reference_sha256'], report['retained_reference']['sha256'])
+        self.assertEqual(report['checks']['loop']['clipped_samples'], 0)
+        self.assertEqual(report['checks']['loop']['wrap_delta_full_scale'], [0, 0])
+        self.assertEqual(report['runtime_opening_wrap_delta_full_scale'], [0, 0])
+        self.assertLess(report['metering']['phrase_rms_spread_db'], 8)
+        with wave.open(str(audio)) as source:
+            self.assertEqual(source.getparams()[:3], (2, 2, 44100))
+            self.assertEqual(source.getnframes() / 44100, 96)
+        self.assertEqual(list(folder.glob('*.wav')), [audio])
+        self.assertFalse((folder / 'Proposal').exists())
+        for part, name in (('opening', 'Prologue_Intro.wav'), ('loop', 'Prologue_Loop.wav')):
+            runtime = report['runtime_exports'][part]
+            self.assertEqual(hashlib.sha256((music.ROOT / runtime).read_bytes()).hexdigest(), report[name + '_sha256'])
+            self.assertEqual(approval['runtime_exports'][part]['path'], runtime)
+            self.assertEqual(approval['runtime_exports'][part]['sha256'], report[name + '_sha256'])
 
 
 if __name__ == "__main__":

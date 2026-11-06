@@ -26,9 +26,9 @@ MonoBehaviour:
       pressione.
   fieldConditionName:
     tableName: GameData
-    entryKey:
-    englishFallback:
-    italianFallback:
+    entryKey: 
+    englishFallback: 
+    italianFallback: 
   enemies:
   - enemy: {fileID: 11400000, guid: 2ce3f5f7ad43533dba27861e1e207c65, type: 2}
     count: 1
@@ -45,12 +45,10 @@ MonoBehaviour:
   openingInstruction:
     tableName: UI_Combat
     entryKey: TXT_ND_C1_008_UI_05
-    englishFallback: "Scegli un'azione per ogni alleato in grado di agire, poi conferma
-      il gruppo. L'ordine di esecuzione dipende da Velocit\xE0 e comando, non dall'ordine
-      in cui li selezioni."
-    italianFallback: "Scegli un'azione per ogni alleato in grado di agire, poi conferma
-      il gruppo. L'ordine di esecuzione dipende da Velocit\xE0 e comando, non dall'ordine
-      in cui li selezioni."
+    englishFallback: Choose an action for each conscious ally. The last valid choice
+      starts the turn. Speed and command determine who acts first.
+    italianFallback: Scegli un'azione per ogni alleato in grado di agire. Dopo l'ultima
+      scelta valida il turno parte. Velocita e comando determinano chi agisce prima.
   requiredPartyIds:
   - kaelo
   - jonah
@@ -67,10 +65,10 @@ MonoBehaviour:
     targetSelection:
       tableName: UI_Combat
       entryKey: TXT_ND_C1_008_UI_06
-      englishFallback: "Controlla chi ricever\xE0 l'effetto prima di confermare.
-        Gli attacchi e i comandi di supporto non hanno gli stessi bersagli."
-      italianFallback: "Controlla chi ricever\xE0 l'effetto prima di confermare.
-        Gli attacchi e i comandi di supporto non hanno gli stessi bersagli."
+      englishFallback: Check the target before selecting it. Attacks and support
+        commands have different recipients.
+      italianFallback: Controlla il bersaglio prima di sceglierlo. Gli attacchi e
+        i comandi di supporto non hanno gli stessi destinatari.
     supportSuggestion:
       tableName: UI_Combat
       entryKey: TXT_ND_C1_008_UI_07
@@ -90,17 +88,16 @@ MonoBehaviour:
     timelinePreview:
       tableName: UI_Combat
       entryKey: TXT_ND_C1_008_UI_09
-      englishFallback: 'Controlla la previsione delle azioni: scegliere Consiglio
-        non garantisce che Jonah agisca prima di Kaelo.'
-      italianFallback: 'Controlla la previsione delle azioni: scegliere Consiglio
-        non garantisce che Jonah agisca prima di Kaelo.'
+      englishFallback: 'Speed and priority determine who acts first: choosing Counsel
+        does not guarantee Jonah will precede Kaelo.'
+      italianFallback: 'Velocita e priorita determinano chi agisce prima: scegliere
+        Consiglio non garantisce che Jonah anticipi Kaelo.'
     defensePlanned:
       tableName: UI_Combat
       entryKey: TXT_ND_C1_008_UI_10
-      englishFallback: "Il Regolatore ha scelto Valvola Chiusa. La protezione entrer\xE0
-        in effetto quando eseguir\xE0 il comando."
-      italianFallback: "Il Regolatore ha scelto Valvola Chiusa. La protezione entrer\xE0
-        in effetto quando eseguir\xE0 il comando."
+      englishFallback: Protections take effect only after the command is executed.
+      italianFallback: Le protezioni hanno effetto soltanto dopo che il comando e
+        stato eseguito.
     defenseActive:
       tableName: UI_Combat
       entryKey: TXT_ND_C1_008_UI_11
@@ -108,3 +105,33 @@ MonoBehaviour:
         fino alla sua prossima azione."
       italianFallback: "Il Regolatore \xE8 in difesa: i danni che riceve sono ridotti
         fino alla sua prossima azione."
+    chargePrepared:
+      tableName: GameData
+      entryKey: 
+      englishFallback: 
+      italianFallback: 
+    chargeAdvice:
+      tableName: GameData
+      entryKey: 
+      englishFallback: 
+      italianFallback: 
+    chargeCancelled:
+      tableName: GameData
+      entryKey: 
+      englishFallback: 
+      italianFallback: 
+    protectedApplied:
+      tableName: GameData
+      entryKey: 
+      englishFallback: 
+      italianFallback: 
+    slowedApplied:
+      tableName: GameData
+      entryKey: 
+      englishFallback: 
+      italianFallback: 
+    eyeAdvice:
+      tableName: GameData
+      entryKey: 
+      englishFallback: 
+      italianFallback: 

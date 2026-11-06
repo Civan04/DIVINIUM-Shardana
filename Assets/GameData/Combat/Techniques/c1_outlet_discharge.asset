@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: c1_outlet_discharge
   m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Combat.TechniqueDefinition
   techniqueId: c1.outlet_discharge
+  element: 4
   displayName:
     tableName: GameData
     entryKey: technique.c1.outlet_discharge.name
@@ -35,6 +36,7 @@ MonoBehaviour:
   hits:
   - scalingStat: 2
     damageType: 2
+    element: 4
     coefficient: 1.4
     baseAccuracy: 100
     infallible: 0

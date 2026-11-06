@@ -166,6 +166,25 @@ namespace DiviniumShardana.Gameplay
             }
         }
 
+        public void GetUtilityBindingHints(List<string> paths, List<string> labels)
+        {
+            paths.Clear(); labels.Clear();
+            string group = lastInputWasGamepad ? "Gamepad" : "Keyboard&Mouse";
+            foreach (var action in new[] { interactAction, sprintAction, openGameMenuAction, pauseAction })
+            {
+                string path = string.Empty, label = string.Empty;
+                if (action != null)
+                    for (int i = 0; i < action.bindings.Count; i++)
+                    {
+                        var binding = action.bindings[i];
+                        if (binding.isComposite || binding.isPartOfComposite || string.IsNullOrEmpty(binding.effectivePath) ||
+                            string.IsNullOrEmpty(binding.groups) || !binding.groups.Contains(group)) continue;
+                        path = binding.effectivePath; label = GetBindingHintLabel(action, i); break;
+                    }
+                paths.Add(path); labels.Add(label);
+            }
+        }
+
         private static string GetBindingHintLabel(InputAction action, int index)
         {
             // Linux headless verification has no X display for the native keyboard-name query.

@@ -21,15 +21,17 @@ MonoBehaviour:
   description:
     tableName: GameData
     entryKey: item.abyss_scale.description
-    englishFallback: Demonic damage received -15%.
-    italianFallback: Danni Demoniaci ricevuti -15%.
+    englishFallback: Water and Neikos damage received -15%.
+    italianFallback: Danni da Acqua e Neikos ricevuti -15%.
   category: 1
   rarity: 2
   maximumQuantity: 1
   purchasePrice: -1
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 06efb9e0bf91295c6ae67fc72f2c25e7, type: 3}
   effectKind: 12
   primaryValue: 0.15
   secondaryValue: 0
   affectedDamageType: 3
+  elementalResistanceConfigured: 1
+  affectedElements: 68
   conditionId: 

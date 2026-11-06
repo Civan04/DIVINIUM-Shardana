@@ -7,7 +7,7 @@ using UnityEngine.UI;
 namespace DiviniumShardana.Combat
 {
     [DisallowMultipleComponent]
-    public sealed class CombatantCardView : MonoBehaviour, IPointerEnterHandler, ISelectHandler
+    public sealed class CombatantCardView : MonoBehaviour, IPointerClickHandler, ISubmitHandler
     {
         [SerializeField] private Image background;
         [SerializeField] private Image sideAccent;
@@ -24,6 +24,16 @@ namespace DiviniumShardana.Combat
         [SerializeField] private CanvasGroup canvasGroup;
         [SerializeField] private Image feedbackOverlay;
         [SerializeField] private RectTransform feedbackAnchor;
+        [Header("Single Status Badge")]
+        [SerializeField] private Image statusIcon;
+        [SerializeField] private Text additionalStatusText;
+        [SerializeField] private Sprite defendingIcon, dodgingIcon, barrierIcon, chargingIcon, modifierIcon;
+        public Image StatusIcon => statusIcon;
+        public Text AdditionalStatusText => additionalStatusText;
+        public string DisplayedStatusId { get; private set; }
+        public int AdditionalStatusCount { get; private set; }
+        public bool HasStatusBadgeReferences => statusIcon != null && additionalStatusText != null &&
+            defendingIcon != null && dodgingIcon != null && barrierIcon != null && chargingIcon != null && modifierIcon != null;
 
         private Color restingOverlayColor = Color.clear;
         private bool presentationFocused;
@@ -36,9 +46,14 @@ namespace DiviniumShardana.Combat
         private bool labelsDirty;
 
         public void AttachStage(CombatStageActorView stage) { stageActor = stage; }
+        public CombatStageActorView StageActor => stageActor;
+        public void ResetApproach() { stageActor?.ResetApproach(); }
         public void SetInspection(Action action) { inspect = action; }
-        public void OnPointerEnter(PointerEventData data) { inspect?.Invoke(); }
-        public void OnSelect(BaseEventData data) { inspect?.Invoke(); }
+        public Button InspectionButton => GetComponent<Button>();
+        public void OnPointerClick(PointerEventData data) { if (data.button == PointerEventData.InputButton.Left) inspect?.Invoke(); }
+        public void OnSubmit(BaseEventData data) { inspect?.Invoke(); }
+        public Sprite ConditionIcon(string id) => id == "defending" ? defendingIcon : id == "dodging" ? dodgingIcon :
+            id == "barrier" ? barrierIcon : id == "charging" ? chargingIcon : modifierIcon;
 
         public bool HasCoreReferences =>
             background != null &&
@@ -62,6 +77,7 @@ namespace DiviniumShardana.Combat
         public Color SideColor { get; private set; } = Color.white;
         public RectTransform RectTransform => transform as RectTransform;
         public float RestingAlpha => defeated ? 0.58f : 1f;
+        public Camera FeedbackCamera => stageActor != null ? stageActor.WorldCamera : null;
         public Vector3 FeedbackWorldPosition =>
             stageActor != null ? stageActor.FeedbackPosition : feedbackAnchor.TransformPoint(feedbackAnchor.rect.center);
 
@@ -134,17 +150,19 @@ namespace DiviniumShardana.Combat
             roleText.text = combatant.RoleName;
             levelText.text = levelLabel + " " + combatant.Level;
             healthText.text = healthLabel + " " +
-                combatant.CurrentHealth + " / " + combatant.MaximumHealth;
+                combatant.CurrentHealth + "/" + combatant.MaximumHealth;
             healthSlider.SetValueWithoutNotify(
                 combatant.CurrentHealth / (float)combatant.MaximumHealth);
             energyText.text = energyLabel + " " +
-                combatant.Energy + " / " + combatant.MaximumEnergy;
+                combatant.Energy + "/" + combatant.MaximumEnergy;
             energySlider.SetValueWithoutNotify(
                 combatant.Energy / (float)combatant.MaximumEnergy);
             fullStatus = status ?? string.Empty; statusText.text = fullStatus;
             statusText.gameObject.SetActive(!string.IsNullOrWhiteSpace(status));
+            LayoutRebuilder.MarkLayoutForRebuild(RectTransform);
             fullIntent = intent ?? string.Empty; intentText.text = fullIntent;
-            intentText.gameObject.SetActive(!string.IsNullOrWhiteSpace(intent));
+            // Analysis details remain available in inspection, not a second tiny HUD row.
+            intentText.gameObject.SetActive(false);
             defeated = combatant.IsDefeated;
             presentationFocused = false;
             restingOverlayColor = new Color(
@@ -153,6 +171,41 @@ namespace DiviniumShardana.Combat
                 SideColor.b,
                 0f);
             ResetPresentationState();
+        }
+
+        public void ApplyStatusBadge(CombatantState actor, bool charging)
+        {
+            if (!HasStatusBadgeReferences) return;
+            Sprite sprite = null; int count = 0;
+            DisplayedStatusId = null;
+            if (!actor.IsDefeated)
+            {
+                foreach (var status in actor.Statuses)
+                {
+                    if (status?.Definition == null) continue;
+                    if (count == 0) { sprite = status.Definition.Icon; DisplayedStatusId = status.Definition.StatusId; }
+                    count++;
+                }
+                void AddCondition(bool active, Sprite icon, string id)
+                {
+                    if (!active) return;
+                    if (count == 0) { sprite = icon; DisplayedStatusId = id; }
+                    count++;
+                }
+                AddCondition(actor.IsGuarding, defendingIcon, "defending");
+                AddCondition(actor.IsDodging, dodgingIcon, "dodging");
+                AddCondition(actor.BarrierHealth > 0, barrierIcon, "barrier");
+                AddCondition(charging, chargingIcon, "charging");
+                foreach (var modifier in actor.Modifiers) AddCondition(true, modifierIcon, modifier.Kind.ToString());
+            }
+            AdditionalStatusCount = Mathf.Max(0, count - 1);
+            statusIcon.sprite = sprite;
+            statusIcon.gameObject.SetActive(sprite != null);
+            additionalStatusText.text = AdditionalStatusCount > 0 ? "+" + AdditionalStatusCount : string.Empty;
+            additionalStatusText.gameObject.SetActive(sprite != null && AdditionalStatusCount > 0);
+            // An unconfigured custom status keeps the textual fallback instead of disappearing.
+            statusText.gameObject.SetActive(actor.IsDefeated || sprite == null && count > 0);
+            LayoutRebuilder.MarkLayoutForRebuild(RectTransform);
         }
 
         private void LateUpdate()

@@ -83,6 +83,7 @@ namespace DiviniumShardana.Combat
         [SerializeField] private EncounterMusicMode musicMode =
             EncounterMusicMode.Generic;
         [SerializeField] private AudioClip battleMusicOverride;
+        [SerializeField] private AudioClip battleMusicIntroOverride;
         [SerializeField] private LocalizedGameText openingInstruction = new LocalizedGameText();
         public LocalizedGameText OpeningInstruction => openingInstruction;
         public void ConfigureOpeningInstruction(LocalizedGameText text) => openingInstruction = text ?? new LocalizedGameText();
@@ -120,6 +121,17 @@ namespace DiviniumShardana.Combat
         public int DeterministicSeed => deterministicSeed;
         public EncounterMusicMode MusicMode => musicMode;
         public AudioClip BattleMusicOverride => battleMusicOverride;
+        public AudioClip BattleMusicIntroOverride => battleMusicIntroOverride;
+
+        public void ConfigureMusic(EncounterMusicMode mode, AudioClip intro, AudioClip loop)
+        { musicMode = mode; battleMusicIntroOverride = intro; battleMusicOverride = loop; }
+
+        public AudioClip ResolveBattleMusicIntro(AudioClip genericIntro)
+        {
+            if (musicMode == EncounterMusicMode.Silent) return null;
+            return musicMode == EncounterMusicMode.Override && battleMusicOverride != null
+                ? battleMusicIntroOverride : genericIntro;
+        }
 
         public int TotalEnemyCount
         {
@@ -178,6 +190,7 @@ namespace DiviniumShardana.Combat
             deterministicSeed = configuredSeed;
             musicMode = configuredMusicMode;
             battleMusicOverride = configuredMusicOverride;
+            battleMusicIntroOverride = null;
         }
 
         public AudioClip ResolveBattleMusic(AudioClip genericBattleClip)

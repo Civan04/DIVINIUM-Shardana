@@ -141,7 +141,7 @@ namespace DiviniumShardana.Inventory
                 case ConsumableEffectKind.RemoveAllCommonStatuses:
                     return party.CountPersistentStatuses(
                             member.characterId,
-                            StatusDispelGroup.Common) > 0
+                            StatusDispelGroup.Common, true) > 0
                         ? ExplorationItemUseResult.Success
                         : ExplorationItemUseResult.NoRemovableStatus;
 
@@ -196,13 +196,13 @@ namespace DiviniumShardana.Inventory
                     return party.RemovePersistentStatuses(
                             member.characterId,
                             StatusDispelGroup.Common,
-                            false) > 0;
+                            false, true) > 0;
 
                 case ConsumableEffectKind.RemoveAllCommonStatuses:
                     return party.RemovePersistentStatuses(
                             member.characterId,
                             StatusDispelGroup.Common,
-                            true) > 0;
+                            true, true) > 0;
 
                 default:
                     return false;

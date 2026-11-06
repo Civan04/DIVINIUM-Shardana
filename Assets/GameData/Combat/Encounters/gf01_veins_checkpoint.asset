@@ -97,14 +97,27 @@ MonoBehaviour:
     chargeAdvice:
       tableName: UI_Combat
       entryKey: TXT_ND_C1_012_UI_02
-      englishFallback: "Il bersaglio dell'Affondo pu\xF2 usare Difendi o Schiva.
-        Puoi anche mettere KO la guardia con asta prima del rilascio. Controlla l'ordine
-        delle azioni."
-      italianFallback: "Il bersaglio dell'Affondo pu\xF2 usare Difendi o Schiva.
-        Puoi anche mettere KO la guardia con asta prima del rilascio. Controlla l'ordine
-        delle azioni."
+      englishFallback: Defend or Dodge can help against a prepared Lunge. Defeating
+        its caster before release cancels it.
+      italianFallback: Difendi o Schiva possono aiutare contro un Affondo preparato.
+        Mettere KO la guardia con asta prima del rilascio lo annulla.
     chargeCancelled:
       tableName: UI_Combat
       entryKey: TXT_ND_C1_012_UI_03
       englishFallback: Affondo di arresto annullato.
       italianFallback: Affondo di arresto annullato.
+    protectedApplied:
+      tableName: GameData
+      entryKey: 
+      englishFallback: 
+      italianFallback: 
+    slowedApplied:
+      tableName: GameData
+      entryKey: 
+      englishFallback: 
+      italianFallback: 
+    eyeAdvice:
+      tableName: GameData
+      entryKey: 
+      englishFallback: 
+      italianFallback: 

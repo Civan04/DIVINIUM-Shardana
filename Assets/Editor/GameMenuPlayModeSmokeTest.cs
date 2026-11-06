@@ -40,6 +40,14 @@ namespace DiviniumShardana.Editor
             SessionState.SetBool(RunningKey, true);
             SessionState.EraseString(ErrorKey);
             EditorSceneManager.OpenScene(CheatRoomScenePath);
+            var saveSession = UnityEngine.Object.FindFirstObjectByType<GameSaveSession>(FindObjectsInactive.Include);
+            if (saveSession != null)
+            {
+                var data = new SerializedObject(saveSession);
+                foreach (string field in new[] { "loadActiveSlotOnStart", "autoSaveOnQuit", "autoSaveOnPause" })
+                    data.FindProperty(field).boolValue = false;
+                data.ApplyModifiedPropertiesWithoutUndo();
+            }
             EditorApplication.EnterPlaymode();
         }
 
@@ -126,13 +134,14 @@ namespace DiviniumShardana.Editor
                 switch (phase)
                 {
                     case TestPhase.OpenSettle:
-                        if (++frame >= 10)
+                        if (!controller.IsTransitioning)
                         {
                             TestOpenState();
                             view.mapZoomSlider.value = 0.65f;
                             frame = 0;
                             phase = TestPhase.ZoomSettle;
                         }
+                        else Require(++frame < 240, "Game menu opening fade did not settle.");
                         break;
 
                     case TestPhase.ZoomSettle:
@@ -150,7 +159,7 @@ namespace DiviniumShardana.Editor
                         break;
 
                     case TestPhase.CloseSettle:
-                        if (++frame >= 3)
+                        if (!controller.IsTransitioning && !GameMenuController.IsAnyOpen && !view.rootGroup.gameObject.activeSelf)
                         {
                             TestClosedState();
                             controller.OpenGameMenu();
@@ -159,6 +168,7 @@ namespace DiviniumShardana.Editor
                             Require(!controller.IsOpen, "Shared back handling did not close the game menu.");
                             Complete();
                         }
+                        else Require(++frame < 240, "Game menu closing fade did not settle.");
                         break;
                 }
             }

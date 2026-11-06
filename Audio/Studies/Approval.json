@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-05",
+  "scope": "musical direction studies, not finished scene soundtracks or Unity integration",
+  "retention": "one editable master and one reference WAV per study; superseded previews and isolated renders removed after verification",
+  "studies": {
+    "Atlantis": {
+      "status": "retained_reference_atmosphere_positive_artifact_absent_not_final_track_approval",
+      "master": "Atlantis/Atlantis.fur",
+      "master_sha256": "766e85bc29a88405e1f1f2f9b41c42b507b4e73186ed6f8881d13d0c83ede890",
+      "reference": "Atlantis/Atlantis_Reference.wav",
+      "reference_sha256": "ea0501a2cd3e15b0149c15c1ac4da330a712a45ecac2be56e5f8fa946e42067f",
+      "sample_tuning_cents": {}
+    },
+    "Human": {
+      "status": "user_approved_direction_reference",
+      "master": "Human/Human.fur",
+      "master_sha256": "1cef7995a85dd23e3dc143beca0dd4c923ee726938a3ff1ce7ef5247a2cb27a7",
+      "reference": "Human/Human_Reference.wav",
+      "reference_sha256": "cc480506d78dcb8ced98a8f57a414cc9563032924a3bd80d0be70d8da965e0ce",
+      "sample_tuning_cents": {
+        "recorder_c5.wav": -5,
+        "cello_d3.wav": -16,
+        "viola_c5.wav": 2,
+        "pizz_c4.wav": -9,
+        "harp_c4.wav": 4
+      }
+    },
+    "Demonic": {
+      "status": "user_approved_direction_reference",
+      "master": "Demonic/Demonic.fur",
+      "master_sha256": "370c5c94218c7daa1693eb92e3ae24ff4535181db607ad01bb457f7dcb1cf435",
+      "reference": "Demonic/Demonic_Reference.wav",
+      "reference_sha256": "6c11a86bb5c4ba360c296b62f3ae3498785c81f85734263515e22b15b766f891",
+      "sample_tuning_cents": {
+        "recorder_c5.wav": -5,
+        "cello_d3.wav": -16,
+        "viola_c5.wav": 2,
+        "pizz_c4.wav": -9,
+        "harp_c4.wav": 4
+      }
+    }
+  }
+}

@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: c1_outlet_pressure_impulse
   m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Combat.TechniqueDefinition
   techniqueId: c1.outlet_pressure_impulse
+  element: 4
   displayName:
     tableName: GameData
     entryKey: technique.c1.outlet_pressure_impulse.name
@@ -37,6 +38,7 @@ MonoBehaviour:
   hits:
   - scalingStat: 2
     damageType: 2
+    element: 4
     coefficient: 0.6
     baseAccuracy: 100
     infallible: 0

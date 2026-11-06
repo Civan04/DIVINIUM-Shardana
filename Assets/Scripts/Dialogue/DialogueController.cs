@@ -46,6 +46,10 @@ namespace DiviniumShardana.Dialogue
         [SerializeField, Min(0f)] private float fastForwardAdvanceDelay = 0.08f;
         [SerializeField, Min(0f)] private float initialInputDelay = 0.12f;
         [SerializeField, Min(0f)] private float interactionRestartDelay = 0.25f;
+        [SerializeField, Min(0f)] private float combatBackgroundFadeDuration = .28f;
+        private bool combatBackgroundTransitions;
+        private Coroutine backgroundTransition;
+        public bool IsBackgroundTransitioning => backgroundTransition != null || presentingBackdrop;
 
         private readonly List<LogEntry> logEntries = new List<LogEntry>();
         private DialogueAsset activeDialogue;
@@ -198,6 +202,12 @@ namespace DiviniumShardana.Dialogue
 
         private void Update()
         {
+            if (activeDialogue != null && logOpen && UIInputHints.CancelPressedThisFrame)
+            {
+                UIInputHints.ConsumeBackInput();
+                CloseLog();
+                return;
+            }
             if (activeDialogue != null)
             {
                 sceneView.SetToolBindings(autoPlayAction, fastForwardAction, logAction,
@@ -281,7 +291,7 @@ namespace DiviniumShardana.Dialogue
         private void LateUpdate()
         {
             if (activeDialogue != null)
-                sceneView.SetAdvanceReady(!logOpen && !waitingForChoice &&
+                sceneView.SetAdvanceReady(!presentingBackdrop && !logOpen && !waitingForChoice &&
                     (lineComplete || pendingCommitRetry != null), GameSettingsStore.ReduceMotion);
         }
 
@@ -352,7 +362,11 @@ namespace DiviniumShardana.Dialogue
             GameplayTimeCoordinator.Pause(this);
             CursorStateCoordinator.RequestVisible(this);
             sceneView.SetVisibleImmediate(true);
-            sceneView.SetPresentation(dialogue.PresentationMode, dialogue.VisualNovelBackground);
+            combatBackgroundTransitions = CombatController.IsNarrativePresentationActive && !dialogue.BlackBackdrop &&
+                dialogue.PresentationMode == DialoguePresentationMode.VisualNovel && sceneView.TransitionCurtain != null;
+            sceneView.SetTransitionOpacity(0);
+            sceneView.SetPresentation(dialogue.PresentationMode, combatBackgroundTransitions ? null : dialogue.VisualNovelBackground);
+            if (combatBackgroundTransitions && dialogue.VisualNovelBackground != null) sceneView.SetPresentationContentVisible(false);
             sceneView.HideChoices();
             sceneView.SetLogVisible(false, string.Empty, string.Empty, string.Empty);
             RefreshToolLabels();
@@ -362,6 +376,67 @@ namespace DiviniumShardana.Dialogue
         }
 
         private bool presentingBackdrop;
+
+        private bool NeedsBackgroundTransition(DialogueNodeData node)
+        {
+            if (!combatBackgroundTransitions || sceneView.TransitionCurtain == null ||
+                activeDialogue.PresentationMode != DialoguePresentationMode.VisualNovel) return false;
+            var next = node.backgroundOverride != null ? node.backgroundOverride : activeDialogue.VisualNovelBackground;
+            return sceneView.BackgroundImage.sprite != next;
+        }
+
+        private void TransitionBackground(Sprite background, Action present)
+        {
+            if (lastDisplayedText == null)
+            {
+                sceneView.SetPresentationContentVisible(false);
+                sceneView.SetPortraits(null, null, false, false);
+            }
+            presentingBackdrop = true;
+            backgroundTransition = StartCoroutine(ChangeCombatBackground(background, present));
+        }
+
+        private IEnumerator ChangeCombatBackground(Sprite background, Action present)
+        {
+            yield return FadeCombatBackdrop(0, 1);
+            // Replace artwork and render the pending node only while the screen is covered.
+            sceneView.SetBackground(background);
+            sceneView.SetPresentationContentVisible(true);
+            present();
+            yield return null;
+            yield return FadeCombatBackdrop(1, 0);
+            backgroundTransition = null;
+            presentingBackdrop = false;
+            inputArmed = false;
+            inputAllowedAt = Time.unscaledTime + initialInputDelay;
+        }
+
+        private IEnumerator FadeCombatBackdrop(float from, float to)
+        {
+            float duration = combatBackgroundFadeDuration;
+            float elapsed = 0;
+            sceneView.SetTransitionOpacity(from);
+            while (elapsed < duration)
+            {
+                if (!IsPresentationPaused()) elapsed += Time.unscaledDeltaTime;
+                float progress = Mathf.Clamp01(elapsed / duration);
+                sceneView.SetTransitionOpacity(Mathf.Lerp(from, to, progress * progress * (3 - 2 * progress)));
+                yield return null;
+            }
+            sceneView.SetTransitionOpacity(to);
+        }
+
+        private IEnumerator FinishCombatBackground()
+        {
+            yield return FadeCombatBackdrop(0, 1);
+            sceneView.HideContentForBattleReturn();
+            yield return null;
+            yield return FadeCombatBackdrop(1, 0);
+            backgroundTransition = null;
+            presentingBackdrop = false;
+            combatBackgroundTransitions = false;
+            ReleaseDialogue(true);
+        }
 
         private IEnumerator PresentOnBlack(DialogueAsset dialogue, bool restoreOnBlack)
         {
@@ -499,7 +574,7 @@ namespace DiviniumShardana.Dialogue
 
         public void OpenLog()
         {
-            if (activeDialogue == null || logOpen)
+            if (activeDialogue == null || logOpen || IsProgressionBlocked())
             {
                 return;
             }
@@ -551,6 +626,13 @@ namespace DiviniumShardana.Dialogue
                     return;
                 }
 
+                if ((node.type == DialogueNodeType.Line || node.type == DialogueNodeType.Choice) && NeedsBackgroundTransition(node))
+                {
+                    string pendingNode = node.nodeId;
+                    var background = node.backgroundOverride != null ? node.backgroundOverride : activeDialogue.VisualNovelBackground;
+                    TransitionBackground(background, () => EnterNode(pendingNode));
+                    return;
+                }
                 currentNode = node;
                 if (node.type == DialogueNodeType.End)
                 {
@@ -758,6 +840,11 @@ namespace DiviniumShardana.Dialogue
 
         private void PresentCompletionMessage()
         {
+            if (combatBackgroundTransitions && sceneView.BackgroundImage.sprite != null && sceneView.TransitionCurtain != null)
+            {
+                TransitionBackground(null, PresentCompletionMessage);
+                return;
+            }
             currentNode = null;
             lineComplete = true;
             waitingForChoice = false;
@@ -792,6 +879,17 @@ namespace DiviniumShardana.Dialogue
             {
                 return;
             }
+
+            if (completed && combatBackgroundTransitions && !presentingBackdrop &&
+                sceneView.TransitionCurtain != null && sceneView.BackgroundImage.sprite != null)
+            {
+                presentingBackdrop = true;
+                backgroundTransition = StartCoroutine(FinishCombatBackground());
+                return;
+            }
+            if (backgroundTransition != null) StopCoroutine(backgroundTransition);
+            backgroundTransition = null;
+            combatBackgroundTransitions = false;
 
             DialogueAsset finishedDialogue = activeDialogue;
             if (!completed)

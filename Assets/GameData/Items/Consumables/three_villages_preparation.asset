@@ -21,13 +21,20 @@ MonoBehaviour:
   description:
     tableName: GameData
     entryKey: item.three_villages_preparation.description
-    englishFallback: Fully restores one party member's HP.
-    italianFallback: Ripristina completamente gli HP di un membro.
+    englishFallback: 'A carefully sealed preparation.
+
+      Fully restores one conscious
+      ally''s HP, in or out of battle. Does not revive.'
+    italianFallback: 'Un preparato conservato con cura.
+
+      Ripristina tutti gli
+      HP di un alleato cosciente, in battaglia e durante l''esplorazione. Non rianima.'
   category: 0
   rarity: 1
   maximumQuantity: 5
   purchasePrice: 280
-  icon: {fileID: 0}
+  salePrice: 140
+  icon: {fileID: 21300000, guid: 7f0cc55778695431dbfa27d0e5f3c1cf, type: 3}
   usageContext: 3
   target: 1
   effectKind: 0

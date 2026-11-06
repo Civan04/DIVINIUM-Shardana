@@ -126,6 +126,8 @@ namespace DiviniumShardana.UI
 
             sharedSettingsController?.Tick();
 
+            if (UIInputHints.BackHandledThisFrame) return;
+
             bool pausePressed = inputReader != null &&
                 inputReader.isActiveAndEnabled
                 ? inputReader.PausePressedThisFrame
@@ -133,14 +135,12 @@ namespace DiviniumShardana.UI
                     Keyboard.current.escapeKey.wasPressedThisFrame) ||
                   (Gamepad.current != null &&
                     Gamepad.current.startButton.wasPressedThisFrame);
-            bool keyboardBackPressed = isPaused &&
-                Keyboard.current != null &&
-                Keyboard.current.escapeKey.wasPressedThisFrame;
-            bool controllerBackPressed = isPaused &&
-                Gamepad.current != null &&
-                Gamepad.current.buttonEast.wasPressedThisFrame;
-            if (pausePressed || keyboardBackPressed || controllerBackPressed)
+            bool backPressed = UIInputHints.CancelPressedThisFrame &&
+                (isPaused || GameMenuController.IsAnyOpen || ShopController.IsOpen || CombatController.IsCombatActive ||
+                 DialogueController.IsDialogueActive || NarrativeSlideshowController.IsPlaying);
+            if (pausePressed || backPressed)
             {
+                UIInputHints.ConsumeBackInput();
                 if (NarrativeSlideshowController.TryHandleBackInput()) return;
                 if (InvestigationController.TryHandleBackInput())
                 {
@@ -162,7 +162,7 @@ namespace DiviniumShardana.UI
                 {
                     return;
                 }
-                HandleEscapePressed();
+                if (pausePressed || isPaused) HandleEscapePressed();
             }
 
         }

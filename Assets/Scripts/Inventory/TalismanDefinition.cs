@@ -29,13 +29,22 @@ namespace DiviniumShardana.Inventory
         [SerializeField] private float primaryValue;
         [SerializeField] private float secondaryValue;
         [SerializeField] private DamageType affectedDamageType = DamageType.Neutral;
+        [SerializeField] private bool elementalResistanceConfigured;
+        [SerializeField] private CombatElementMask affectedElements;
         [SerializeField] private string conditionId;
 
         public TalismanEffectKind EffectKind => effectKind;
         public float PrimaryValue => primaryValue;
         public float SecondaryValue => secondaryValue;
         public DamageType AffectedDamageType => affectedDamageType;
+        public CombatElementMask AffectedElements => elementalResistanceConfigured
+            ? affectedElements : CombatElements.LegacyResistance(affectedDamageType);
         public string ConditionId => conditionId;
+
+        public void ConfigureElementResistance(CombatElementMask elements)
+        {
+            affectedElements = elements; elementalResistanceConfigured = true;
+        }
 
         public void Configure(
             string configuredId,

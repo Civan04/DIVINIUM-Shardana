@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using DiviniumShardana.UI;
 using DiviniumShardana.Gameplay;
 using DiviniumShardana.Settings;
@@ -14,18 +15,24 @@ namespace DiviniumShardana.Combat
         [Header("Scene-Driven References")]
         [SerializeField] private CanvasGroup combatCanvasGroup;
         [SerializeField] private CanvasGroup openingCurtain;
+        [SerializeField] private CombatTransitionMask openingMask;
         [SerializeField] private RectTransform feedbackLayer;
         [SerializeField] private CombatFloatingTextView floatingTextTemplate;
 
         [Header("Timing")]
-        [SerializeField, Min(0f)] private float openingDuration = 0.18f;
+        [SerializeField, Min(0f)] private float openingDuration = 0.65f;
+        [SerializeField, Min(0f)] private float coveredHoldDuration = .22f;
         [SerializeField, Min(0.1f)] private float floatingTextDuration = 0.52f;
         [SerializeField, Min(0f)] private float floatingTextRise = 52f;
+        [SerializeField, Min(.1f)] private float knockoutDuration = .65f;
 
         [Header("Motion")]
         [SerializeField, Range(1f, 1.15f)] private float actorFocusScale = 1.035f;
         [SerializeField, Range(0f, 4f)] private float impactRotation = 0.9f;
         [SerializeField, Range(0f, 5f)] private float dodgeRotation = 1.6f;
+        [SerializeField, Min(0)] private float maximumApproachDistance = 3;
+        [SerializeField, Min(0)] private float approachStopDistance = 1;
+        [SerializeField, Range(0, 1)] private float uiApproachFraction = .7f;
 
         [Header("Palette")]
         [SerializeField] private Color actionColor =
@@ -62,6 +69,7 @@ namespace DiviniumShardana.Combat
         public bool HasCoreReferences =>
             combatCanvasGroup != null &&
             openingCurtain != null &&
+            openingMask != null &&
             feedbackLayer != null &&
             floatingTextTemplate != null &&
             floatingTextTemplate.HasCoreReferences;
@@ -69,6 +77,9 @@ namespace DiviniumShardana.Combat
         public bool IsPresenting { get; private set; }
         public bool IsOpening { get; private set; }
         public bool IsClosing { get; private set; }
+        public bool UsesPixelatedOpening => !GameSettingsStore.ReduceMotion && !GameSettingsStore.ReduceFlashes;
+        public CombatTransitionMask OpeningMask => openingMask;
+        public CanvasGroup CombatCanvasGroup => combatCanvasGroup;
         public int ActiveFloatingTextCount => floatingTexts.Count;
         public int PresentedCueCount => presentedCueCount;
         public int SpawnedFloatingTextCount => spawnedFloatingTextCount;
@@ -95,6 +106,7 @@ namespace DiviniumShardana.Combat
         {
             combatCanvasGroup = configuredCanvasGroup;
             openingCurtain = configuredOpeningCurtain;
+            openingMask = configuredOpeningCurtain != null ? configuredOpeningCurtain.GetComponent<CombatTransitionMask>() : null;
             feedbackLayer = configuredFeedbackLayer;
             floatingTextTemplate = configuredFloatingTextTemplate;
             audioSource = configuredAudioSource;
@@ -102,14 +114,15 @@ namespace DiviniumShardana.Combat
 
         public void PrepareForEncounter(
             IReadOnlyList<CombatantCardView> cards,
-            bool immediateOpening)
+            bool immediateOpening,
+            Action coveredTransition = null)
         {
             ResetImmediate(cards);
             presentedCueCount = 0;
             spawnedFloatingTextCount = 0;
             gameObject.SetActive(true);
 
-            bool immediate = immediateOpening || ReduceMotionEnabled;
+            bool immediate = immediateOpening;
             combatCanvasGroup.interactable = immediate;
             combatCanvasGroup.blocksRaycasts = immediate;
             combatCanvasGroup.alpha = immediate ? 1f : 0f;
@@ -117,17 +130,20 @@ namespace DiviniumShardana.Combat
             IsClosing = false;
             openingCurtain.gameObject.SetActive(!immediate);
             openingCurtain.ignoreParentGroups = !immediate;
+            openingCurtain.blocksRaycasts = !immediate;
             openingCurtain.alpha = 0f;
             if (!immediate)
             {
-                StartCoroutine(AnimateOpening());
+                StartCoroutine(AnimateOpening(coveredTransition));
             }
+            else coveredTransition?.Invoke();
         }
 
-        public IEnumerator PlayClosing()
+        public IEnumerator PlayClosing(Action coveredTransition = null)
         {
-            if (ReduceMotionEnabled || openingDuration <= 0f)
+            if (openingDuration <= 0f)
             {
+                coveredTransition?.Invoke();
                 yield break;
             }
 
@@ -139,13 +155,18 @@ namespace DiviniumShardana.Combat
             combatCanvasGroup.blocksRaycasts = false;
             combatCanvasGroup.alpha = 1f;
             openingCurtain.ignoreParentGroups = true;
+            openingCurtain.blocksRaycasts = true;
             openingCurtain.gameObject.SetActive(true);
             openingCurtain.alpha = 0f;
 
             yield return AnimateCurtain(0f, 1f);
+            coveredTransition?.Invoke();
             combatCanvasGroup.alpha = 0f;
             yield return AnimateCurtain(1f, 0f);
 
+            openingCurtain.ignoreParentGroups = false;
+            openingCurtain.blocksRaycasts = false;
+            openingCurtain.gameObject.SetActive(false);
             IsClosing = false;
         }
 
@@ -163,40 +184,63 @@ namespace DiviniumShardana.Combat
                 cards,
                 action?.ActorRuntimeId);
             float safeDuration = GetEffectiveDuration(duration);
+            Vector3 approach = CalculateApproach(actor, events, cards);
+            bool moves = !ReduceMotionEnabled && safeDuration > .02f && approach.sqrMagnitude > .0001f;
+            float travelTime = moves ? safeDuration * .22f : 0;
             int eventCount = CountPresentableEvents(events);
             int stepCount = Mathf.Max(1, eventCount + 1);
-            float stepDuration = safeDuration / stepCount;
+            float stepDuration = (safeDuration - 2 * travelTime) / stepCount;
 
-            if (actor != null)
+            try
             {
-                actor.SetPresentationFocus(
-                    true,
-                    actor.SideColor,
-                    actorFocusScale);
-                SpawnFloatingText(actor, actionLabel, actionColor);
-                PlayClip(actionClip);
-                LastPresentedKind = CombatEventKind.Action;
-                presentedCueCount++;
-                yield return AnimateCue(
-                    actor,
-                    CombatEventKind.Action,
-                    actionColor,
-                    false,
-                    stepDuration);
+                if (moves) yield return MoveAttacker(actor.StageActor, approach, travelTime, false);
+                if (actor != null)
+                {
+                    actor.SetPresentationFocus(true, actor.SideColor, actorFocusScale);
+                    SpawnFloatingText(actor, actionLabel, actionColor);
+                    PlayClip(actionClip);
+                    LastPresentedKind = CombatEventKind.Action;
+                    presentedCueCount++;
+                    yield return AnimateCue(actor, CombatEventKind.Action, actionColor, false, stepDuration);
+                }
+                yield return PresentEvents(events, cards, actor, feedbackTextResolver, stepDuration);
+                if (moves) yield return MoveAttacker(actor.StageActor, approach, travelTime, true);
             }
+            finally
+            {
+                if (actor != null) { actor.ResetApproach(); actor.SetPresentationFocus(false, actor.SideColor, actorFocusScale); }
+                IsPresenting = false;
+            }
+        }
 
-            yield return PresentEvents(
-                events,
-                cards,
-                actor,
-                feedbackTextResolver,
-                stepDuration);
+        private Vector3 CalculateApproach(CombatantCardView actor, IReadOnlyList<CombatEvent> events, IReadOnlyList<CombatantCardView> cards)
+        {
+            if (actor?.StageActor == null || events == null) return Vector3.zero;
+            var targets = events.Where(value => value.ActorRuntimeId == actor.RuntimeId &&
+                (value.Kind == CombatEventKind.Damage || value.Kind == CombatEventKind.Miss || value.Kind == CombatEventKind.Dodge || value.Kind == CombatEventKind.Barrier))
+                .Select(value => FindCard(cards, value.TargetRuntimeId))
+                .Where(value => value != null && value.Side != actor.Side && value.StageActor != null).Distinct().ToArray();
+            if (targets.Length == 0) return Vector3.zero;
+            Vector3 destination = targets.Aggregate(Vector3.zero, (sum, value) => sum + value.StageActor.MotionPosition) / targets.Length;
+            Vector3 delta = destination - actor.StageActor.MotionPosition;
+            if (actor.StageActor.IsWorldFighter)
+            {
+                delta.y = 0;
+                return delta.normalized * Mathf.Min(maximumApproachDistance, Mathf.Max(0, delta.magnitude - approachStopDistance));
+            }
+            return actor.StageActor.ToMotionVector(delta) * uiApproachFraction;
+        }
 
-            actor?.SetPresentationFocus(
-                false,
-                actor.SideColor,
-                actorFocusScale);
-            IsPresenting = false;
+        private static IEnumerator MoveAttacker(CombatStageActorView actor, Vector3 offset, float duration, bool returning)
+        {
+            float elapsed = 0;
+            while (elapsed < duration)
+            {
+                float value = Mathf.SmoothStep(0, 1, Mathf.Clamp01(elapsed / duration));
+                actor.SetApproachOffset(offset * (returning ? 1 - value : value));
+                elapsed += Time.unscaledDeltaTime; yield return null;
+            }
+            actor.SetApproachOffset(returning ? Vector3.zero : offset);
         }
 
         public IEnumerator PlayEvents(
@@ -222,6 +266,7 @@ namespace DiviniumShardana.Combat
 
         public void ResetImmediate(IReadOnlyList<CombatantCardView> cards)
         {
+            if (cards != null) foreach (var card in cards) card?.ResetApproach();
             StopAllCoroutines();
             IsPresenting = false;
             IsOpening = false;
@@ -234,8 +279,10 @@ namespace DiviniumShardana.Combat
             }
             if (openingCurtain != null)
             {
+                openingMask?.SetCoverage(0);
                 openingCurtain.alpha = 0f;
                 openingCurtain.ignoreParentGroups = false;
+                openingCurtain.blocksRaycasts = false;
                 openingCurtain.gameObject.SetActive(false);
             }
 
@@ -254,6 +301,7 @@ namespace DiviniumShardana.Combat
             }
             for (int i = 0; i < cards.Count; i++)
             {
+                cards[i]?.StageActor?.SetKnockoutProgress(1);
                 cards[i]?.ResetPresentationState();
             }
         }
@@ -327,23 +375,30 @@ namespace DiviniumShardana.Combat
             }
         }
 
-        private IEnumerator AnimateOpening()
+        private IEnumerator AnimateOpening(Action coveredTransition)
         {
-            yield return AnimateCurtain(0f, 1f);
+            yield return AnimateCurtain(0f, 1f, UsesPixelatedOpening);
+            yield return null;
+            coveredTransition?.Invoke();
+            float coveredUntil = Time.unscaledTime + coveredHoldDuration;
+            while (Time.unscaledTime < coveredUntil) yield return null;
             combatCanvasGroup.alpha = 1f;
             yield return AnimateCurtain(1f, 0f);
 
             openingCurtain.ignoreParentGroups = false;
+            openingCurtain.blocksRaycasts = false;
             openingCurtain.gameObject.SetActive(false);
             combatCanvasGroup.interactable = true;
             combatCanvasGroup.blocksRaycasts = true;
             IsOpening = false;
         }
 
-        private IEnumerator AnimateCurtain(float from, float to)
+        private IEnumerator AnimateCurtain(float from, float to, bool pixelated = false)
         {
-            float duration = GetEffectiveDuration(openingDuration);
+            // Scene handoffs keep their own pace, independently of action playback speed.
+            float duration = Mathf.Max(0, openingDuration);
             float elapsed = 0f;
+            openingMask.SetCoverage(pixelated ? from : 1f);
             while (elapsed < duration)
             {
                 elapsed += Time.unscaledDeltaTime;
@@ -352,10 +407,13 @@ namespace DiviniumShardana.Combat
                     : 1f;
                 float eased =
                     progress * progress * (3f - 2f * progress);
-                openingCurtain.alpha = Mathf.Lerp(from, to, eased);
+                float value = Mathf.Lerp(from, to, eased);
+                openingMask.SetCoverage(pixelated ? value : 1f);
+                openingCurtain.alpha = pixelated ? 1f : value;
                 yield return null;
             }
-            openingCurtain.alpha = to;
+            openingMask.SetCoverage(pixelated ? to : 1f);
+            openingCurtain.alpha = pixelated ? 1f : to;
         }
 
         private IEnumerator AnimateCue(
@@ -370,6 +428,29 @@ namespace DiviniumShardana.Combat
                 if (duration > 0f)
                 {
                     yield return new WaitForSecondsRealtime(duration);
+                }
+                yield break;
+            }
+
+            if (kind == CombatEventKind.Knockout && card.StageActor != null)
+            {
+                var fighter = card.StageActor;
+                if (!fighter.BeginKnockout()) yield break;
+                float knockoutTime = ReduceMotionEnabled ? 0 : GetEffectiveDuration(knockoutDuration);
+                float elapsedKnockout = 0;
+                try
+                {
+                    while (elapsedKnockout < knockoutTime)
+                    {
+                        fighter.SetKnockoutProgress(Mathf.SmoothStep(0, 1, elapsedKnockout / knockoutTime));
+                        elapsedKnockout += Time.unscaledDeltaTime;
+                        yield return null;
+                    }
+                }
+                finally
+                {
+                    fighter.SetKnockoutProgress(1);
+                    card.ResetPresentationState();
                 }
                 yield break;
             }
@@ -525,7 +606,7 @@ namespace DiviniumShardana.Combat
             }
 
             Vector2 localPosition = WorldToFeedbackPosition(
-                card.FeedbackWorldPosition);
+                card.FeedbackWorldPosition, card.FeedbackCamera);
             SpawnText(value, color, localPosition);
         }
 
@@ -588,7 +669,7 @@ namespace DiviniumShardana.Combat
             }
         }
 
-        private Vector2 WorldToFeedbackPosition(Vector3 worldPosition)
+        private Vector2 WorldToFeedbackPosition(Vector3 worldPosition, Camera sourceCamera = null)
         {
             Canvas canvas = feedbackLayer.GetComponentInParent<Canvas>();
             Camera camera = canvas != null &&
@@ -596,7 +677,7 @@ namespace DiviniumShardana.Combat
                     ? canvas.worldCamera
                     : null;
             Vector2 screen = RectTransformUtility.WorldToScreenPoint(
-                camera,
+                sourceCamera != null ? sourceCamera : camera,
                 worldPosition);
             RectTransformUtility.ScreenPointToLocalPointInRectangle(
                 feedbackLayer,

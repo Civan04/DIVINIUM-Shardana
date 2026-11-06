@@ -1,0 +1,27 @@
+{
+  "title": "Ordine di luce",
+  "pattern_rows": 16,
+  "speed": 10,
+  "time_signature": "4/4",
+  "quarter_rows": 4,
+  "bar_rows": 16,
+  "palette": "Organo quieto, archi sostenuti e arpa rada; niente piano o voce",
+  "names": [
+    "Organo tema",
+    "Organo basso",
+    "Organo quinta",
+    "Organo terza",
+    "Viole",
+    "Violoncelli",
+    "Arpa",
+    "Spazio"
+  ],
+  "stem": "Atlantis",
+  "module_sha256": "766e85bc29a88405e1f1f2f9b41c42b507b4e73186ed6f8881d13d0c83ede890",
+  "sample_manifest": "../Samples/Sources.json",
+  "instrument_count": 8,
+  "sample_count": 9,
+  "sample_manifest_sha256": "03aef53e4377d3d704624156638792d7f1a90592b566318ed8d8c425df5e6ebb",
+  "audio_origin": "Original score; CC0 VCSL and VSCO-2-CE samples, native Furnace YMZ280B; no piano, vocals or authenticated Sardinian recordings",
+  "status": "listening_study_not_approved_not_integrated"
+}

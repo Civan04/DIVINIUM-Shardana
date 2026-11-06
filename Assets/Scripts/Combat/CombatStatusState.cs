@@ -4,6 +4,8 @@ namespace DiviniumShardana.Combat
 {
     public sealed class CombatStatusState
     {
+        private bool movementControlNegationConsumed;
+
         public CombatStatusState(
             StatusDefinition definition,
             float strength,
@@ -29,7 +31,8 @@ namespace DiviniumShardana.Combat
 
         public float GetEffectValue(StatusEffectKind effectKind)
         {
-            if (Definition?.Effects == null)
+            if (Definition?.Effects == null ||
+                effectKind == StatusEffectKind.NegateNextMovementControl && movementControlNegationConsumed)
             {
                 return 0f;
             }
@@ -47,7 +50,8 @@ namespace DiviniumShardana.Combat
 
         public bool HasEffect(StatusEffectKind effectKind)
         {
-            if (Definition?.Effects == null)
+            if (Definition?.Effects == null ||
+                effectKind == StatusEffectKind.NegateNextMovementControl && movementControlNegationConsumed)
             {
                 return false;
             }
@@ -60,6 +64,16 @@ namespace DiviniumShardana.Combat
                 }
             }
             return false;
+        }
+
+        public bool TryConsumeMovementControlProtection()
+        {
+            if (!HasEffect(StatusEffectKind.NegateNextMovementControl))
+            {
+                return false;
+            }
+            movementControlNegationConsumed = true;
+            return true;
         }
 
         public bool Refresh(
@@ -102,13 +116,15 @@ namespace DiviniumShardana.Combat
                     RemainingRounds,
                     durationRounds);
             }
+            movementControlNegationConsumed = false;
             AppliedRound = appliedRound;
             return true;
         }
 
         public bool TickAtRoundEnd(int roundNumber)
         {
-            if (!ExpiresByRound || roundNumber <= AppliedRound)
+            if (!ExpiresByRound || roundNumber < AppliedRound ||
+                roundNumber == AppliedRound && !Definition.CountApplicationRound)
             {
                 return false;
             }

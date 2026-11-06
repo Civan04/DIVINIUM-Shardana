@@ -6,6 +6,13 @@ Shader "Divinium/Characters/World Sprite"
         _Color ("Tint", Color) = (1,1,1,1)
         _MinimumLight ("Minimum readability", Range(0,1)) = .3
         _LightingStrength ("World lighting", Range(0,1)) = .85
+        [PerRendererData] _CombatFlash ("Combat feedback", Color) = (0,0,0,0)
+        [PerRendererData] _CombatOutline ("Combat outline", Color) = (0,0,0,0)
+        [PerRendererData] _CombatOutlineWidth ("Combat outline width", Float) = 1
+        [PerRendererData] _CombatOutlineUv ("Combat sprite UV bounds", Vector) = (0,0,1,1)
+        [PerRendererData] _CombatSink ("KO visual descent", Float) = 0
+        [PerRendererData] _CombatGroundY ("KO ground height", Float) = 0
+        [PerRendererData] _CombatKnockoutClip ("KO ground clipping", Float) = 0
     }
     SubShader
     {
@@ -16,10 +23,16 @@ Shader "Divinium/Characters/World Sprite"
         #include "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/Core2D.hlsl"
         #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
         TEXTURE2D(_MainTex); SAMPLER(sampler_MainTex);
+        float4 _MainTex_TexelSize;
         CBUFFER_START(UnityPerMaterial)
             half4 _Color;
             half _MinimumLight;
             half _LightingStrength;
+            half4 _CombatFlash;
+            half4 _CombatOutline;
+            float _CombatOutlineWidth;
+            float4 _CombatOutlineUv;
+            float _CombatSink, _CombatGroundY, _CombatKnockoutClip;
         CBUFFER_END
         struct Attributes
         {
@@ -48,6 +61,7 @@ Shader "Divinium/Characters/World Sprite"
             SetUpSpriteInstanceProperties();
             input.positionOS = UnityFlipSprite(input.positionOS, unity_SpriteProps.xy);
             output.positionWS = TransformObjectToWorld(input.positionOS);
+            output.positionWS.y -= _CombatSink;
             output.positionCS = TransformWorldToHClip(output.positionWS);
             output.normalWS = TransformObjectToWorldNormal(float3(0,0,-1));
             output.uv = input.uv;
@@ -57,8 +71,23 @@ Shader "Divinium/Characters/World Sprite"
         }
         half4 SampleSprite(Varyings input)
         {
+            if (_CombatKnockoutClip > .5) clip(input.positionWS.y - _CombatGroundY);
             half4 texel = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv) * input.color;
-            clip(texel.a - .5h);
+            half alpha = texel.a;
+            if (_CombatOutline.a > 0 && alpha < .5h)
+            {
+                float2 stepUV = _MainTex_TexelSize.xy * _CombatOutlineWidth;
+                // Sample whole sprite pixels, bounded to this frame when an atlas is used.
+                for (int x = -1; x <= 1; x++)
+                    for (int y = -1; y <= 1; y++)
+                    {
+                        float2 uv = input.uv + float2(x, y) * stepUV;
+                        half inside = step(_CombatOutlineUv.x, uv.x) * step(uv.x, _CombatOutlineUv.z) *
+                            step(_CombatOutlineUv.y, uv.y) * step(uv.y, _CombatOutlineUv.w);
+                        alpha = max(alpha, SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, uv).a * inside * input.color.a);
+                    }
+            }
+            clip(alpha - .5h);
             return texel;
         }
         ENDHLSL
@@ -82,6 +111,8 @@ Shader "Divinium/Characters/World Sprite"
                 UNITY_SETUP_INSTANCE_ID(input);
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(input);
                 half4 texel = SampleSprite(input);
+                if (texel.a < .5h)
+                    return half4(MixFog(_CombatOutline.rgb * _CombatOutline.a, input.fog), 1);
                 InputData lighting = (InputData)0;
                 lighting.positionWS = input.positionWS;
                 lighting.positionCS = input.positionCS;
@@ -98,6 +129,7 @@ Shader "Divinium/Characters/World Sprite"
                 surface.occlusion = 1;
                 half3 lit = UniversalFragmentBlinnPhong(lighting, surface).rgb;
                 half3 color = lerp(texel.rgb, max(lit, texel.rgb * _MinimumLight), _LightingStrength);
+                color = lerp(color, _CombatFlash.rgb, saturate(_CombatFlash.a));
                 return half4(MixFog(color, input.fog), texel.a);
             }
             ENDHLSL

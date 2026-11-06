@@ -21,15 +21,18 @@ MonoBehaviour:
   description:
     tableName: GameData
     entryKey: item.salt_eye.description
-    englishFallback: Accuracy +5 and critical chance +3%.
-    italianFallback: Precisione +5 e probabilità di critico +3%.
+    englishFallback: Accuracy +5 points and critical chance +3 percentage points.
+    italianFallback: "Precisione +5 punti e probabilit\xE0 di critico +3 punti percentuali."
   category: 1
   rarity: 2
   maximumQuantity: 1
   purchasePrice: -1
-  icon: {fileID: 0}
+  salePrice: -1
+  icon: {fileID: 21300000, guid: af3d3a6ecf74f5071923ea6d10f800a7, type: 3}
   effectKind: 5
   primaryValue: 5
   secondaryValue: 0.03
   affectedDamageType: 0
+  elementalResistanceConfigured: 0
+  affectedElements: 0
   conditionId: 

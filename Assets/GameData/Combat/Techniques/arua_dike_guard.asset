@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: arua_dike_guard
   m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Combat.TechniqueDefinition
   techniqueId: arua.dike_guard
+  element: 3
   displayName:
     tableName: GameData
     entryKey: technique.arua.dike_guard.name
@@ -26,11 +27,14 @@ MonoBehaviour:
     italianFallback: Il party subisce il 30% di danni in meno e ottiene resistenza
       agli status per il round; le aree non infliggono critici.
   unlockLevel: 7
+  requiredProgressFlag: 
   energyCost: 40
   initiativePriority: 35
   target: 2
   allowSelfTarget: 1
   oncePerBattle: 0
+  requiresPreparation: 0
+  allowCritical: 1
   hits: []
   effects:
   - effectKind: 6

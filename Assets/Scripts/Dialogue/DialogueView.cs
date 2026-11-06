@@ -22,6 +22,7 @@ namespace DiviniumShardana.Dialogue
         [SerializeField] private Image rightPortrait;
         [SerializeField] private GameObject presentationContent;
         [SerializeField] private GameObject sceneShade;
+        [SerializeField] private Image transitionCurtain;
         private bool blackBackdrop;
 
         [Header("Dialogue")]
@@ -85,6 +86,8 @@ namespace DiviniumShardana.Dialogue
         public Image BackgroundImage => backgroundImage;
         public bool IsPresentationContentVisible => presentationContent == null || presentationContent.activeSelf;
         public GameObject LogRoot => logRoot;
+        public Image TransitionCurtain => transitionCurtain;
+        public float TransitionOpacity => transitionCurtain != null && transitionCurtain.gameObject.activeSelf ? transitionCurtain.color.a : 0;
         public string LogContent => logContentText != null ? logContentText.text : string.Empty;
 
         public bool HasCoreReferences =>
@@ -223,6 +226,7 @@ namespace DiviniumShardana.Dialogue
 
         public void SetVisibleImmediate(bool visible)
         {
+            if (!visible) SetTransitionOpacity(0);
             if (visible)
             {
                 gameObject.SetActive(true);
@@ -260,6 +264,22 @@ namespace DiviniumShardana.Dialogue
             if (blackBackdrop) return;
             backgroundImage.sprite = background;
             backgroundImage.gameObject.SetActive(visualNovelRoot.activeSelf && background != null);
+        }
+
+        public void SetTransitionOpacity(float opacity)
+        {
+            if (transitionCurtain == null) return;
+            opacity = Mathf.Clamp01(opacity);
+            transitionCurtain.color = new Color(0, 0, 0, opacity);
+            transitionCurtain.gameObject.SetActive(opacity > 0);
+        }
+
+        public void HideContentForBattleReturn()
+        {
+            SetBackground(null);
+            SetPortraits(null, null, false, false);
+            SetPresentationContentVisible(false);
+            if (sceneShade != null) sceneShade.SetActive(false);
         }
 
         public void SetBlackBackdrop(float opacity)

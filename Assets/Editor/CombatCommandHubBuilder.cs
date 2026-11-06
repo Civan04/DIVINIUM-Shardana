@@ -1,9 +1,12 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using DiviniumShardana.Combat;
 using DiviniumShardana.Gameplay;
 using DiviniumShardana.UI;
 using UnityEditor;
+using UnityEditor.Localization;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
 using Object = UnityEngine.Object;
@@ -13,6 +16,46 @@ namespace DiviniumShardana.Editor
     public static class CombatCommandHubBuilder
     {
         public const string PrefabPath = "Assets/Prefabs/UI/CombatView.prefab";
+
+        public static void ApplyJonahLabelsFromCommandLine()
+        {
+            try
+            {
+                if (!Application.isBatchMode || Application.companyName != "Divinium Save Verification" ||
+                    Application.productName != "Isolated C1 Save Tests")
+                    throw new InvalidOperationException("Run the Jonah label migration in the isolated verification project.");
+                ChapterOneOpeningContentBuilder.AddText("UI_GameMenu", "party.technique.until_next_technique",
+                    "until the next executed technique", "fino alla prossima tecnica eseguita");
+                ChapterOneOpeningContentBuilder.AddText("UI_Combat", "status.details.until_next_technique",
+                    "Until the next executed technique", "Fino alla prossima tecnica eseguita");
+                AssetDatabase.SaveAssets();
+                Debug.Log("JONAH LABELS: updated only next-technique timing entries.");
+                EditorApplication.Exit(0);
+            }
+            catch (Exception error) { Debug.LogException(error); EditorApplication.Exit(1); }
+        }
+
+        public static void ApplyTiriaLabelsFromCommandLine()
+        {
+            try
+            {
+                if (!Application.isBatchMode || Application.companyName != "Divinium Save Verification" ||
+                    Application.productName != "Isolated C1 Save Tests")
+                    throw new InvalidOperationException("Run the Tiria label migration in the isolated verification project.");
+                ChapterOneOpeningContentBuilder.AddText("UI_GameMenu", "party.technique.until_next_action",
+                    "until the next action", "fino alla prossima azione");
+                ChapterOneOpeningContentBuilder.AddText("UI_Combat", "status.details.until_next_action",
+                    "Until the next action", "Fino alla prossima azione");
+                ChapterOneOpeningContentBuilder.AddText("UI_Combat", "status.details.movement_protection_ready",
+                    "Movement protection: ready", "Protezione movimento: disponibile");
+                ChapterOneOpeningContentBuilder.AddText("UI_Combat", "status.details.movement_protection_spent",
+                    "Movement protection: spent", "Protezione movimento: consumata");
+                AssetDatabase.SaveAssets();
+                Debug.Log("TIRIA LABELS: updated only timing and protection-charge entries.");
+                EditorApplication.Exit(0);
+            }
+            catch (Exception error) { Debug.LogException(error); EditorApplication.Exit(1); }
+        }
 
         public static void ApplyFromCommandLine()
         {
@@ -156,9 +199,123 @@ namespace DiviniumShardana.Editor
             catch (Exception error) { Debug.LogException(error); EditorApplication.Exit(1); }
         }
 
+        public static void ApplyDirectFlowFromCommandLine()
+        {
+            try
+            {
+                if (!Application.isBatchMode || Application.companyName != "Divinium Save Verification" ||
+                    Application.productName != "Isolated C1 Save Tests")
+                    throw new InvalidOperationException("Run the direct-flow migration in the isolated verification project.");
+                ApplyDirectFlow();
+                EditorApplication.Exit(0);
+            }
+            catch (Exception error) { Debug.LogException(error); EditorApplication.Exit(1); }
+        }
+
+        internal static void ApplyDirectFlow()
+        {
+            var texts = new Dictionary<string, (string en, string it)>();
+            void Text(string table, string key, string en, string it)
+            {
+                var collection = LocalizationEditorSettings.GetStringTableCollection(table);
+                foreach (var translation in collection.StringTables)
+                {
+                    string value = translation.LocaleIdentifier.Code == "it" ? it : en;
+                    var entry = translation.GetEntry(key);
+                    if (entry != null) entry.Value = value;
+                    else translation.AddEntry(key, value);
+                    EditorUtility.SetDirty(translation);
+                }
+                EditorUtility.SetDirty(collection.SharedData);
+                texts[key] = (en, it);
+            }
+            Text("UI_Combat", "TXT_ND_C1_005_UI_01",
+                "Choose Kaelo's command and a target if needed. The last choice starts the turn. You can go back before completing it.",
+                ChapterOneOpeningContentBuilder.TutorialLines[0]);
+            Text("UI_Combat", "TXT_ND_C1_005_UI_10",
+                "Eye analyzes the current formation's affinities and resistances, not future actions. The Mark lasts 3 rounds; Kaelo's next attack against that enemy cannot miss.",
+                ChapterOneOpeningContentBuilder.TutorialLines[9]);
+            Text("UI_Combat", "TXT_ND_C1_008_UI_05",
+                "Choose an action for each conscious ally. The last valid choice starts the turn. Speed and command determine who acts first.",
+                "Scegli un'azione per ogni alleato in grado di agire. Dopo l'ultima scelta valida il turno parte. Velocita e comando determinano chi agisce prima.");
+            foreach (int index in new[] { 0, 3, 4 })
+                Text("UI_Combat", "TXT_ND_C1_008_UI_" + (index + 6).ToString("00"),
+                    index == 0 ? "Check the target before selecting it. Attacks and support commands have different recipients." :
+                    index == 3 ? "Speed and priority determine who acts first: choosing Counsel does not guarantee Jonah will precede Kaelo." :
+                    "Protections take effect only after the command is executed.", ChapterOneVeinsContentBuilder.PatrolTutorialLines[index]);
+            Text("UI_Combat", "TXT_ND_C1_012_UI_02",
+                "Defend or Dodge can help against a prepared Lunge. Defeating its caster before release cancels it.",
+                "Difendi o Schiva possono aiutare contro un Affondo preparato. Mettere KO la guardia con asta prima del rilascio lo annulla.");
+            Text("UI_Combat", "resolution.help", "Actions resolve according to Speed and priority.",
+                "Le azioni si risolvono in base a Velocita e priorita.");
+            Text("UI_Combat", "analysis.affinities", "Physical x{0} | Angelic x{1} | Demonic x{2}",
+                "Fisico x{0} | Angelico x{1} | Demoniaco x{2}");
+            Text("UI_Combat", "status.charging", "Charging", "In carica");
+            Text("UI_Combat", "modifier.analysis", "Formation analyzed", "Formazione analizzata");
+            Text("GameData", "technique.kaelo.eye_of_the_abyss.description",
+                "Analyzes the current enemy formation's affinities and resistances. Marks one enemy for three rounds. Kaelo's next attack against that enemy cannot miss.",
+                "Analizza affinita e resistenze della formazione nemica presente. Marchia un nemico per tre round. Il prossimo attacco di Kaelo contro quel nemico non manca.");
+            Text("GameData", "technique.tiria.loosened_knot.description",
+                "Removes one control effect, advances an ally's pending action by 25 Initiative and grants 15 Evasion until their next action.",
+                "Rimuove un controllo, anticipa di 25 Iniziativa l'azione ancora pendente di un alleato e gli concede 15 Schivata fino alla prossima azione.");
+            Text("GameData", "technique.tiria.open_way.description",
+                "Removes controls and moves allies who have yet to act immediately after Tiria. Allies who already acted gain 20 Energy. No extra turns.",
+                "Rimuove i controlli e fa agire subito dopo Tiria gli alleati ancora in attesa. Chi ha gia agito riceve 20 Energia. Non concede turni extra.");
+            Text("GameData", "technique.arua.grave_toll.description",
+                "Deals 0.70 ATK Physical damage to all enemies, Provokes them and lowers ATK for one round. Provoke affects subsequent compatible choices, not actions already chosen.",
+                "Infligge 0,70 ATK Fisico a tutti i nemici, li Provoca e riduce ATK per un round. Provocato influenza le successive scelte compatibili, non le azioni gia scelte.");
+            Text("GameData", "status.countercurrent.description", "Attack and Speed -15%; pending charged techniques lose 20 Initiative.",
+                "Attacco e Velocita -15%; le tecniche caricate ancora in attesa perdono 20 Iniziativa.");
+            Text("UI_GameMenu", "party.technique.effect.analyze_formation", "Analyze formation", "Analizza la formazione");
+            Text("UI_GameMenu", "party.technique.effect.technique_initiative", "Charge initiative shift", "Spostamento iniziativa carica");
+            Text("UI_Settings", "settings.game.remember_combat_commands.help",
+                "Preselects the previous command or Technique without executing it. Every action still needs your input. Bag and Flee are not remembered.",
+                "Preseleziona il comando o la Tecnica precedente senza eseguirli. Devi sempre scegliere ogni azione. Borsa e Fuga non vengono ricordate.");
+            Text("UI_Settings", "settings.game.combat_hints.help", "Shows contextual help for commands, Techniques, items and targets.",
+                "Mostra spiegazioni contestuali per comandi, Tecniche, oggetti e bersagli.");
+
+            // Update only text fallbacks addressed above, never rebuild a scene or a catalogue.
+            foreach (string type in new[] { "TechniqueDefinition", "StatusDefinition", "EncounterDefinition" })
+                foreach (string guid in AssetDatabase.FindAssets("t:" + type, new[] { "Assets/GameData/Combat" }))
+                {
+                    var asset = AssetDatabase.LoadMainAssetAtPath(AssetDatabase.GUIDToAssetPath(guid));
+                    var data = new SerializedObject(asset);
+                    var iterator = data.GetIterator();
+                    bool changed = false;
+                    while (iterator.Next(true))
+                        if (iterator.name == "entryKey" && iterator.propertyType == SerializedPropertyType.String &&
+                            texts.TryGetValue(iterator.stringValue, out var value))
+                        {
+                            string prefix = iterator.propertyPath.Substring(0, iterator.propertyPath.LastIndexOf('.') + 1);
+                            data.FindProperty(prefix + "englishFallback").stringValue = value.en;
+                            data.FindProperty(prefix + "italianFallback").stringValue = value.it;
+                            changed = true;
+                        }
+                    if (changed) { data.ApplyModifiedPropertiesWithoutUndo(); EditorUtility.SetDirty(asset); }
+                }
+            var root = PrefabUtility.LoadPrefabContents(PrefabPath);
+            try
+            {
+                var view = root.GetComponent<CombatView>();
+                view.confirmButton.gameObject.SetActive(false);
+                view.confirmButton.interactable = false;
+                view.timelineRoot.SetActive(false);
+                PrefabUtility.SaveAsPrefabAsset(root, PrefabPath);
+            }
+            finally { PrefabUtility.UnloadPrefabContents(root); }
+            var scene = EditorSceneManager.OpenScene("Assets/Scenes/Story/Chapter01/Chapter01_Arena.unity");
+            var director = scene.GetRootGameObjects().SelectMany(go => go.GetComponentsInChildren<CombatNarrativeDirector>(true)).Single();
+            ChapterOneOpeningContentBuilder.ConfigureOrdealTutorial(director);
+            EditorSceneManager.MarkSceneDirty(scene);
+            if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("Could not save the revised Ordeal tutorial.");
+            AssetDatabase.SaveAssets();
+            Debug.Log("DIRECT FLOW: revised tutorial, technique descriptions and hidden legacy controls; Inspector layouts preserved.");
+        }
+
         private static void CompactCard(CombatantCardView card)
         {
             var data = new SerializedObject(card);
+            ((Image)data.FindProperty("background").objectReferenceValue).raycastTarget = true;
             RemoveLayoutElements(card.transform);
             foreach (string field in new[] { "roleText", "portraitImage" })
                 ((Component)data.FindProperty(field).objectReferenceValue).gameObject.SetActive(false);

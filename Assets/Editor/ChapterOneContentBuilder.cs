@@ -1629,8 +1629,8 @@ namespace DiviniumShardana.Editor
                 world,
                 "Sa Domu Rest",
                 "gf01_sa_domu_rest",
-                "Sa domu",
-                "Sa domu",
+                "Sa domu de Mari Ermi",
+                "Sa domu de Mari Ermi",
                 new Vector3(5.2f, 0f, 3.8f),
                 materials.wood,
                 materials.accent);
@@ -1667,8 +1667,8 @@ namespace DiviniumShardana.Editor
             {
                 Marker(
                     "sa_domu_rest",
-                    "Sa domu",
-                    "Sa domu",
+                    "Sa domu de Mari Ermi",
+                    "Sa domu de Mari Ermi",
                     new Vector3(5.2f, 0f, 3.8f),
                     MapMarkerCategory.Service,
                     new Color(0.78f, 0.57f, 0.17f, 1f)),
@@ -2829,7 +2829,7 @@ namespace DiviniumShardana.Editor
             AddPair(tables, "UI_World", "poi.gf01_sa_domu_house.name", "Abandoned Fisher House", "Casa di pescatori abbandonata");
             AddPair(tables, "UI_World", "poi.gf01_sa_domu_house.description", "The owners left no demand, oath or condition behind. Their fate remains unknown.", "I proprietari non hanno lasciato richieste, giuramenti o condizioni. Il loro destino resta ignoto.");
             AddPair(tables, "UI_World", "shortcut.gf01_veins_shortcut.name", "Maintenance Passage", "Passaggio di manutenzione");
-            AddPair(tables, "UI_World", "rest_site.gf01_sa_domu_rest.name", "Sa domu", "Sa domu");
+            AddPair(tables, "UI_World", "rest_site.gf01_sa_domu_rest.name", "Sa domu de Mari Ermi", "Sa domu de Mari Ermi");
         }
 
         private static void SetStringTableEntries(

@@ -5,8 +5,11 @@ namespace DiviniumShardana.Combat
     [CreateAssetMenu(menuName = "DIVINIUM/Combat/Balance Profile", fileName = "CombatBalance")]
     public sealed class CombatBalanceProfile : ScriptableObject
     {
+        public const int SupportedMaximumLevel = 100;
+        public const int LegacyGrowthAnchorLevel = 30;
+
         [Header("System Canon")]
-        [SerializeField, Min(1)] private int maximumLevel = 30;
+        [SerializeField, Range(1, SupportedMaximumLevel)] private int maximumLevel = SupportedMaximumLevel;
         [SerializeField, Min(1)] private int maximumEnergy = 100;
         [SerializeField, Min(0)] private int battleStartEnergy = 30;
         [SerializeField, Min(1)] private int maximumCombatantsPerSide = 4;
@@ -17,7 +20,7 @@ namespace DiviniumShardana.Combat
         [SerializeField] private Vector2 damageVariation = new Vector2(0.97f, 1.03f);
         [SerializeField] private Vector2Int hitChanceRange = new Vector2Int(25, 99);
 
-        public int MaximumLevel => maximumLevel;
+        public int MaximumLevel => Mathf.Clamp(maximumLevel, 1, SupportedMaximumLevel);
         public int MaximumEnergy => maximumEnergy;
         public int BattleStartEnergy => battleStartEnergy;
         public int MaximumCombatantsPerSide => maximumCombatantsPerSide;
@@ -28,7 +31,14 @@ namespace DiviniumShardana.Combat
 
         public int ExperienceToNextLevel(int currentLevel)
         {
-            int level = Mathf.Clamp(currentLevel, 1, maximumLevel);
+            return DefaultExperienceToNextLevel(currentLevel, MaximumLevel);
+        }
+
+        public static int DefaultExperienceToNextLevel(int currentLevel, int maximumLevel = SupportedMaximumLevel)
+        {
+            int maximum = Mathf.Clamp(maximumLevel, 1, SupportedMaximumLevel);
+            if (currentLevel >= maximum) return 0;
+            int level = Mathf.Clamp(currentLevel, 1, maximum);
             return Mathf.RoundToInt(45f + 18f * level + 2.5f * level * level);
         }
 
@@ -57,7 +67,7 @@ namespace DiviniumShardana.Combat
 
         public void ConfigureCanonDefaults()
         {
-            maximumLevel = 30;
+            maximumLevel = SupportedMaximumLevel;
             maximumEnergy = 100;
             battleStartEnergy = 30;
             maximumCombatantsPerSide = 4;
@@ -69,7 +79,7 @@ namespace DiviniumShardana.Combat
 
         private void OnValidate()
         {
-            maximumLevel = Mathf.Max(1, maximumLevel);
+            maximumLevel = Mathf.Clamp(maximumLevel, 1, SupportedMaximumLevel);
             maximumEnergy = Mathf.Max(1, maximumEnergy);
             battleStartEnergy = Mathf.Clamp(battleStartEnergy, 0, maximumEnergy);
             maximumCombatantsPerSide = Mathf.Max(1, maximumCombatantsPerSide);

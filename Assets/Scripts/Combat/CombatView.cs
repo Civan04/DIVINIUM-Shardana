@@ -20,6 +20,7 @@ namespace DiviniumShardana.Combat
         public RectTransform battlefieldBounds;
         public RectTransform commandPanel;
         public RectTransform stageBounds;
+        public RectTransform worldFrame;
         public Text eventText;
         public CombatStageActorView[] partyStageSlots = Array.Empty<CombatStageActorView>();
         public CombatStageActorView[] enemyStageSlots = Array.Empty<CombatStageActorView>();
@@ -32,6 +33,29 @@ namespace DiviniumShardana.Combat
         [SerializeField] private bool automaticStagePositions = true;
         [NonSerialized] public bool expandedTutorial;
         private bool compact;
+        private CombatWorldStage worldStage;
+        private Color originalBackdrop;
+        private bool backdropCaptured;
+        public bool UsesWorldStage => worldStage != null && worldStage.IsActive;
+        public IEnumerable<CombatStageActorView> ActiveStageSlots => UsesWorldStage
+            ? worldStage.PartySlots.Concat(worldStage.EnemySlots) : partyStageSlots.Concat(enemyStageSlots);
+        public CombatSelectionFeedback selectionFeedback;
+        public CombatPanelDeck panels;
+        public bool IsBagPage => panels.Page == CombatPanelPage.List;
+        public bool IsHorizontalPage => panels.Page == CombatPanelPage.Commands || panels.Page == CombatPanelPage.Actions || panels.Page == CombatPanelPage.Techniques;
+        public Button ContextBackButton => panels.Page == CombatPanelPage.Targets ? panels.targetBack :
+            panels.Page == CombatPanelPage.Inspection ? panels.inspectionView.closeButton : backButton;
+
+        public void SetWorldStage(CombatWorldStage stage)
+        {
+            worldStage = stage;
+            var backdrop = root.GetComponent<Image>();
+            if (!backdropCaptured) { originalBackdrop = backdrop.color; backdropCaptured = true; }
+            backdrop.color = UsesWorldStage ? new Color(0, 0, 0, 0) : originalBackdrop;
+            if (UsesWorldStage)
+                foreach (var slot in partyStageSlots.Concat(enemyStageSlots)) slot.gameObject.SetActive(false);
+            selectionFeedback?.Refresh();
+        }
 
         [Header("Root")]
         public GameObject root;
@@ -87,12 +111,13 @@ namespace DiviniumShardana.Combat
         public Text resultBodyText;
         public Button resultContinueButton;
         public Text resultContinueLabel;
+        public CombatRewardsView rewardsView;
 
         [Header("Presentation")]
         public CombatPresentationPlayer presentationPlayer;
 
         public bool HasCoreReferences =>
-            commandPanel != null && battlefieldBounds != null && stageBounds != null && eventText != null &&
+            panels != null && panels.HasCoreReferences && commandPanel != null && battlefieldBounds != null && stageBounds != null && eventText != null &&
             partyStageSlots != null && enemyStageSlots != null &&
             partyStageSlots.Length == 4 && enemyStageSlots.Length == 4 &&
             partyStageSlots.Concat(enemyStageSlots).All(slot => slot != null && slot.HasCoreReferences) &&
@@ -105,7 +130,7 @@ namespace DiviniumShardana.Combat
             enemyContent != null &&
             partyFormationTitleText != null &&
             partyContent != null &&
-            combatantCardTemplate != null &&
+            combatantCardTemplate != null && combatantCardTemplate.HasStatusBadgeReferences &&
             timelineRoot != null &&
             timelineTitleText != null &&
             timelineContent != null &&
@@ -116,6 +141,7 @@ namespace DiviniumShardana.Combat
             helpText != null &&
             warningText != null &&
             optionsScrollRect != null &&
+            optionsScrollRect.viewport != null &&
             optionsContent != null &&
             optionTemplate != null &&
             planTitleText != null &&
@@ -137,11 +163,14 @@ namespace DiviniumShardana.Combat
             resultBodyText != null &&
             resultContinueButton != null &&
             resultContinueLabel != null &&
+            rewardsView != null && rewardsView.HasCoreReferences &&
             presentationPlayer != null &&
-            presentationPlayer.HasCoreReferences;
+            presentationPlayer.HasCoreReferences && selectionFeedback != null && selectionFeedback.HasCoreReferences;
 
         public void SetVisibleImmediate(bool visible)
         {
+            if (!visible) panels?.HideImmediate();
+            if (!visible) selectionFeedback?.Clear();
             if (!visible)
                 foreach (var slot in partyStageSlots.Concat(enemyStageSlots))
                     if (slot != null) slot.gameObject.SetActive(false);
@@ -151,24 +180,50 @@ namespace DiviniumShardana.Combat
             }
         }
 
-        public void SetCommandLayout(bool preview, bool resolving, bool result)
+        public void SetCommandLayout(bool resolving, bool result)
         {
             var viewport = GetComponent<Canvas>().pixelRect;
             compact = viewport.width < 1000 || viewport.height < 650;
             float split = expandedTutorial ? (compact ? compactTutorialCommandHeight : tutorialCommandHeight) : (compact ? compactCommandHeight : commandHeight);
             battlefieldBounds.anchorMin = new Vector2(0, split);
             battlefieldBounds.anchorMax = Vector2.one;
-            commandPanel.anchorMax = new Vector2(.98f, split);
-            optionsScrollRect.gameObject.SetActive(!preview && !resolving && !result);
+            if (resolving || result) panels.HideImmediate();
+            partyContent.gameObject.SetActive(!result);
+            enemyContent.gameObject.SetActive(!result);
+            if (result)
+            {
+                selectionFeedback?.Clear();
+                logRoot.SetActive(false);
+                resultRoot.transform.SetAsLastSibling();
+            }
+            commandPanel.anchorMin = new Vector2(compact ? .02f : .16f, 0);
+            commandPanel.anchorMax = new Vector2(compact ? .98f : .84f, 0);
+            commandPanel.pivot = new Vector2(.5f, 0);
+            if (!panels.IsTransitioning) commandPanel.anchoredPosition = Vector2.zero;
+            var footer = backButton.transform.parent.gameObject;
+            footer.SetActive(!resolving && !result &&
+                (backButton.gameObject.activeSelf || undoButton.gameObject.activeSelf || confirmButton.gameObject.activeSelf));
+            optionsScrollRect.gameObject.SetActive(!resolving && !result);
             eventText.gameObject.SetActive(resolving);
             helpText.fontSize = compact ? 21 : 22;
             instructionText.fontSize = compact ? 21 : 22;
             actorText.fontSize = compact ? 24 : 22;
-            helpText.transform.parent.parent.gameObject.SetActive(!preview && !resolving && !result);
+            timelineRoot.SetActive(false);
+            ConfigurePanelContents();
             RefreshCommandSizing();
-            var timeline = timelineContent.GetComponent<GridLayoutGroup>();
-            if (timeline != null)
-                timeline.cellSize = new Vector2(Mathf.Max(1, (timelineContent.rect.width - timeline.spacing.x * 3) / 4), timeline.cellSize.y);
+            panels.RefreshTargetLayout();
+        }
+
+        public void FitOptionColumns(int columns)
+        {
+            var grid = optionsContent.GetComponent<GridLayoutGroup>();
+            if (grid == null || columns <= 0 || optionsScrollRect.viewport == null) return;
+            // Read the viewport only after its parent layout has settled, including footer changes.
+            LayoutRebuilder.ForceRebuildLayoutImmediate(commandPanel);
+            grid.constraintCount = columns;
+            float available = optionsScrollRect.viewport.rect.width - grid.padding.horizontal - grid.spacing.x * (columns - 1);
+            grid.cellSize = new Vector2(Mathf.Max(1, available / columns), grid.cellSize.y);
+            LayoutRebuilder.ForceRebuildLayoutImmediate(optionsContent);
         }
 
         public void LayoutCombatants(IReadOnlyList<CombatantCardView> cards, IReadOnlyList<CombatantState> actors, CombatantState current)
@@ -176,9 +231,11 @@ namespace DiviniumShardana.Combat
             foreach (CombatSide side in new[] { CombatSide.Party, CombatSide.Enemy })
             {
                 var sideActors = actors.Where(a => a.Side == side).ToArray();
-                var slots = side == CombatSide.Party ? partyStageSlots : enemyStageSlots;
-                for (int unused = sideActors.Length; unused < slots.Length; unused++) slots[unused].gameObject.SetActive(false);
-                for (int i = 0; i < sideActors.Length && i < slots.Length; i++)
+                var slots = UsesWorldStage
+                    ? (side == CombatSide.Party ? worldStage.PartySlots : worldStage.EnemySlots)
+                    : (side == CombatSide.Party ? partyStageSlots : enemyStageSlots);
+                for (int unused = sideActors.Length; unused < slots.Count; unused++) slots[unused].gameObject.SetActive(false);
+                for (int i = 0; i < sideActors.Length && i < slots.Count; i++)
                 {
                     var actor = sideActors[i];
                     var card = cards.First(c => c.RuntimeId == actor.RuntimeId);
@@ -186,12 +243,18 @@ namespace DiviniumShardana.Combat
                     var rect = card.RectTransform;
                     rect.anchorMin = rect.anchorMax = new Vector2(.5f, y);
                     rect.pivot = new Vector2(.5f, .5f); rect.anchoredPosition = Vector2.zero;
-                    rect.sizeDelta = new Vector2(((RectTransform)rect.parent).rect.width,
-                        Mathf.Min(132, battlefieldBounds.rect.height / Mathf.Max(2, sideActors.Length) - 2));
+                    rect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, ((RectTransform)rect.parent).rect.width);
+                    LayoutRebuilder.ForceRebuildLayoutImmediate(rect);
+                    float preferredHeight = LayoutUtility.GetPreferredHeight(rect);
+                    rect.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,
+                        Mathf.Min(preferredHeight, battlefieldBounds.rect.height / Mathf.Max(2, sideActors.Length) - 6));
+                    LayoutRebuilder.ForceRebuildLayoutImmediate(rect);
                     var profile = fighterVisuals.FirstOrDefault(v => v.characterId == actor.DefinitionId)?.sprites;
                     Sprite sprite = (profile != null ? profile.Sample(PlayerSpriteDirection.Front, false, false, 0) : null) ?? fallbackFighterSprite;
                     var stage = slots[i];
                     stage.Apply(actor, sprite, actor == current);
+                    card.AttachStage(stage);
+                    if (UsesWorldStage) continue;
                     var stageRect = (RectTransform)stage.transform;
                     float x = side == CombatSide.Party ? .34f : .66f;
                     if (sideActors.Length > 2) x += (i % 2 == 0 ? -.045f : .045f);
@@ -201,19 +264,81 @@ namespace DiviniumShardana.Combat
                         stageRect.anchorMin = stageRect.anchorMax = new Vector2(x, stageY);
                         stageRect.anchoredPosition = Vector2.zero;
                     }
-                    card.AttachStage(stage);
                 }
             }
+            selectionFeedback?.Refresh();
         }
 
         public void HighlightTarget(string id)
         {
-            foreach (var slot in partyStageSlots.Concat(enemyStageSlots))
-                slot.selectionMarker.enabled = slot.gameObject.activeSelf && slot.RuntimeId == id;
+            var slots = UsesWorldStage ? worldStage.PartySlots.Concat(worldStage.EnemySlots) : partyStageSlots.Concat(enemyStageSlots);
+            foreach (var slot in slots)
+                slot.SetSelected(slot.gameObject.activeSelf && slot.RuntimeId == id);
         }
 
         public void RefreshCommandSizing()
         {
+            helpText.transform.parent.parent.gameObject.SetActive((IsHorizontalPage || IsBagPage) && optionsScrollRect.gameObject.activeSelf &&
+                helpText.gameObject.activeSelf && !string.IsNullOrWhiteSpace(helpText.text));
+            UpdatePreferredRowHeights();
+            if (!commandPanel.gameObject.activeInHierarchy) return;
+            float maximumHeight = ((RectTransform)root.transform).rect.height * .36f;
+            commandPanel.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, maximumHeight);
+            LayoutRebuilder.ForceRebuildLayoutImmediate(commandPanel);
+            UpdatePreferredRowHeights();
+            LayoutRebuilder.ForceRebuildLayoutImmediate(commandPanel);
+            commandPanel.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,
+                Mathf.Min(maximumHeight, LayoutUtility.GetPreferredHeight(commandPanel)));
+            LayoutRebuilder.ForceRebuildLayoutImmediate(commandPanel);
+            SizeCentralPanels();
+        }
+
+        private void ConfigurePanelContents()
+        {
+            if (!IsHorizontalPage && !IsBagPage) return;
+            Transform info = panels.information;
+            var help = helpText.transform.parent.parent;
+            PlaceInLayout(actorText.transform, info, 4);
+            PlaceInLayout(instructionText.transform, info, 5);
+            PlaceInLayout(optionsScrollRect.transform, IsBagPage ? info : selectionRoot.transform, 6);
+            PlaceInLayout(help, IsBagPage ? selectionRoot.transform : info, 7);
+            var optionsLayout = optionsScrollRect.GetComponent<LayoutElement>();
+            optionsLayout.minHeight = 0; optionsLayout.preferredHeight = IsBagPage ? 280 : 96;
+            optionsLayout.flexibleHeight = IsBagPage ? 1 : 0;
+            var helpLayout = help.GetComponent<LayoutElement>(); helpLayout.flexibleHeight = 0;
+        }
+
+        private static void PlaceInLayout(Transform item, Transform parent, int index)
+        {
+            if (item.parent != parent) { item.SetParent(parent, false); ((RectTransform)item).anchoredPosition = Vector2.zero; }
+            item.SetSiblingIndex(Mathf.Min(index, parent.childCount - 1));
+            var element = item.GetComponent<LayoutElement>(); if (element != null) element.ignoreLayout = false;
+        }
+
+        private void SizeCentralPanels()
+        {
+            var bounds = ((RectTransform)root.transform).rect;
+            float low = commandPanel.rect.height / Mathf.Max(1, bounds.height) + .018f;
+            foreach (var rect in new[] { panels.information, panels.inspection })
+            {
+                rect.anchorMin = new Vector2(partyContent.anchorMax.x + .012f, low);
+                rect.anchorMax = new Vector2(enemyContent.anchorMin.x - .012f, .9f);
+                rect.pivot = new Vector2(.5f, 0);
+                rect.offsetMin = rect.offsetMax = Vector2.zero;
+            }
+            LayoutRebuilder.ForceRebuildLayoutImmediate(panels.information);
+            if (!IsBagPage)
+            {
+                float available = panels.information.rect.height;
+                float preferred = LayoutUtility.GetPreferredHeight(panels.information);
+                panels.information.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, Mathf.Min(available, preferred));
+            }
+        }
+
+        private void UpdatePreferredRowHeights()
+        {
+            actorText.gameObject.SetActive(!string.IsNullOrWhiteSpace(actorText.text));
+            instructionText.gameObject.SetActive(!string.IsNullOrWhiteSpace(instructionText.text));
             var actorLayout = actorText.GetComponent<LayoutElement>();
             var instructionLayout = instructionText.GetComponent<LayoutElement>();
             var warningLayout = warningText.GetComponent<LayoutElement>();
@@ -221,7 +346,7 @@ namespace DiviniumShardana.Combat
             if (instructionLayout != null) instructionLayout.preferredHeight = Mathf.Clamp(instructionText.preferredHeight + 4, 34, 104);
             if (warningLayout != null) warningLayout.preferredHeight = warningText.preferredHeight + 4;
             var helpLayout = helpText.transform.parent.parent.GetComponent<LayoutElement>();
-            if (helpLayout != null) helpLayout.preferredHeight = expandedTutorial ? 72 : 44;
+            if (helpLayout != null) helpLayout.preferredHeight = Mathf.Clamp(helpText.preferredHeight, 24, IsBagPage ? 120 : 260);
             LayoutRebuilder.MarkLayoutForRebuild((RectTransform)selectionRoot.transform);
         }
     }

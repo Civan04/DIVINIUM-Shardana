@@ -29,11 +29,16 @@ MonoBehaviour:
     englishFallback: Cautious and dignified, Kaelo distrusts absolute promises and
       refuses pity. He protects his autonomy without allowing an innocent to pay
       in his place.
-    italianFallback: Prudente e dignitoso, Kaelo diffida delle promesse assolute e
-      rifiuta la compassione. Difende la propria autonomia senza permettere che un
-      innocente paghi al suo posto.
+    italianFallback: Prudente e dignitoso, Kaelo diffida delle promesse assolute
+      e rifiuta la compassione. Difende la propria autonomia senza permettere che
+      un innocente paghi al suo posto.
   role: 0
-  nature: 0
+  nature: 4
+  identityConfigured: 1
+  bodyKind: 0
+  element: 6
+  basicAttackElement: 0
+  natureRevealFlag: 
   affinityType: 1
   basicAttackType: 1
   baseCriticalChance: 0.08
@@ -52,6 +57,15 @@ MonoBehaviour:
     defense: 53
     technique: 68
     speed: 75
+    accuracy: 110
+    evasion: 18
+  useCustomLevelHundredStats: 1
+  levelHundredStats:
+    maxHealth: 1060
+    attack: 248
+    defense: 74
+    technique: 184
+    speed: 198
     accuracy: 110
     evasion: 18
   techniques:

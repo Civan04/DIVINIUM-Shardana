@@ -33,7 +33,12 @@ MonoBehaviour:
       da sola. Deve imparare che proteggere gli altri non concede il diritto di decidere
       per loro.
   role: 2
-  nature: 0
+  nature: 4
+  identityConfigured: 1
+  bodyKind: 0
+  element: 3
+  basicAttackElement: 0
+  natureRevealFlag: 
   affinityType: 1
   basicAttackType: 1
   baseCriticalChance: 0.05
@@ -52,6 +57,15 @@ MonoBehaviour:
     defense: 106
     technique: 45
     speed: 32
+    accuracy: 103
+    evasion: 4
+  useCustomLevelHundredStats: 1
+  levelHundredStats:
+    maxHealth: 1394
+    attack: 200
+    defense: 148
+    technique: 122
+    speed: 85
     accuracy: 103
     evasion: 4
   techniques:

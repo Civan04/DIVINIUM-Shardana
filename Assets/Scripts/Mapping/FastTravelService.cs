@@ -1,6 +1,9 @@
 using System;
 using System.Collections.Generic;
 using DiviniumShardana.SaveSystem;
+using DiviniumShardana.Story;
+using DiviniumShardana.UI;
+using DiviniumShardana.World;
 using UnityEngine;
 
 namespace DiviniumShardana.Mapping
@@ -12,7 +15,9 @@ namespace DiviniumShardana.Mapping
         NotFastTravelPoint,
         NotVisited,
         CurrentDestination,
-        Unavailable
+        Unavailable,
+        StoryBlocked,
+        ArrivalUnavailable
     }
 
     [DefaultExecutionOrder(-40)]
@@ -23,9 +28,10 @@ namespace DiviniumShardana.Mapping
         [Serializable]
         private sealed class FastTravelPayload
         {
-            public int version = 1;
+            public int version = 2;
             public List<string> visitedDestinationIds =
                 new List<string>();
+            public List<string> visitedInnIds = new List<string>();
         }
 
         private const string SaveKey =
@@ -44,6 +50,7 @@ namespace DiviniumShardana.Mapping
 
         private readonly HashSet<string> visitedDestinationIds =
             new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        private readonly HashSet<string> visitedInnIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         private float discoveryTimer;
 
         public bool IsUnlocked =>
@@ -120,27 +127,51 @@ namespace DiviniumShardana.Mapping
         public FastTravelAvailability GetAvailability(
             MapMarkerDefinition marker)
         {
-            if (marker == null || !marker.FastTravelPoint)
-            {
-                return FastTravelAvailability.NotFastTravelPoint;
-            }
-            if (!IsUnlocked)
-            {
-                return FastTravelAvailability.Locked;
-            }
-            if (!IsDestinationVisited(marker))
-            {
-                return FastTravelAvailability.NotVisited;
-            }
-            if (mapSystem?.AreaDefinition == null || player == null)
-            {
+            // Legacy marker discovery is preserved in saves, but no longer authorizes local teleports.
+            return FastTravelAvailability.NotFastTravelPoint;
+        }
+
+        public bool IsInnVisited(string cityId) => !string.IsNullOrWhiteSpace(cityId) &&
+            visitedInnIds.Contains(cityId.Trim());
+
+        public bool IsKnown(WorldMapLocation location) => location != null &&
+            (location.Kind == WorldMapLocationKind.Inn ? IsInnVisited(location.CityId) :
+                progress != null && !string.IsNullOrWhiteSpace(location.DiscoveryFlag) && progress.HasFlag(location.DiscoveryFlag));
+
+        public FastTravelAvailability GetAvailability(WorldMapLocation location)
+        {
+            if (location == null || !location.IsTravelDestination || string.IsNullOrWhiteSpace(location.Id)) return FastTravelAvailability.NotFastTravelPoint;
+            if (!IsKnown(location)) return FastTravelAvailability.NotVisited;
+            if (!IsUnlocked) return FastTravelAvailability.Locked;
+            if (progress.HasFlag("GF05_POINT_OF_NO_RETURN") ||
+                (!string.IsNullOrWhiteSpace(location.RequiredProgressFlag) && !progress.HasFlag(location.RequiredProgressFlag)))
+                return FastTravelAvailability.StoryBlocked;
+            if (!location.HasVerifiedRoute) return FastTravelAvailability.ArrivalUnavailable;
+            if (saveSession == null || !saveSession.IsReady ||
+                saveSession.IsSavingSuspended || !StorySceneTransitionService.CanTravel(location.SceneName, location.ArrivalId))
                 return FastTravelAvailability.Unavailable;
-            }
-            if (IsPlayerAt(marker))
-            {
-                return FastTravelAvailability.CurrentDestination;
-            }
+            if (gameObject.scene.name == location.SceneName) return FastTravelAvailability.CurrentDestination;
             return FastTravelAvailability.Available;
+        }
+
+        public bool TryFastTravel(WorldMapLocation location) =>
+            GetAvailability(location) == FastTravelAvailability.Available &&
+            StorySceneTransitionService.TryTravel(location.SceneName, location.ArrivalId, saveSession);
+
+        public bool RegisterInnVisited(InnInteractable inn)
+        {
+            if (LoadingScreen.IsLoading || GameSaveSession.IsRestoring ||
+                inn == null || !inn.RegistersFastTravelVisit || !inn.isActiveAndEnabled || inn.gameObject.scene != gameObject.scene ||
+                inn.City == null || player == null || IsInnVisited(inn.City.CityId) ||
+                (player.position - inn.InteractionTransform.position).sqrMagnitude > visitRadius * visitRadius)
+                return false;
+            string id = inn.City.CityId;
+            return GameSaveCommitCoordinator.TryExecute(saveSession, "map.inn." + id,
+                new IGameSaveParticipant[] { this }, () => {
+                    visitedInnIds.Add(id);
+                    GameSaveCommitCoordinator.Publish(() => DestinationsChanged?.Invoke());
+                    return true;
+                }, out _, recordReceipt: false);
         }
 
         public bool IsDestinationVisited(MapMarkerDefinition marker)
@@ -169,64 +200,22 @@ namespace DiviniumShardana.Mapping
         public int RefreshVisitedDestinations()
         {
             ResolveReferences();
-            if (mapSystem?.AreaDefinition == null || player == null)
+            if (player == null || GameSaveSession.IsRestoring)
             {
                 return 0;
             }
 
             int registered = 0;
-            IReadOnlyList<MapMarkerDefinition> markers =
-                mapSystem.AreaDefinition.Markers;
-            for (int i = 0; i < markers.Count; i++)
+            foreach (var inn in FindObjectsByType<InnInteractable>(FindObjectsSortMode.None))
             {
-                MapMarkerDefinition marker = markers[i];
-                if (marker != null &&
-                    marker.FastTravelPoint &&
-                    IsPlayerAt(marker) &&
-                    RegisterDestinationVisited(marker))
-                {
-                    registered++;
-                }
+                if (RegisterInnVisited(inn)) registered++;
             }
             return registered;
         }
 
         public bool TryFastTravel(MapMarkerDefinition marker)
         {
-            if (GetAvailability(marker) !=
-                FastTravelAvailability.Available)
-            {
-                return false;
-            }
-
-            CharacterController characterController =
-                player.GetComponent<CharacterController>();
-            bool controllerWasEnabled =
-                characterController != null &&
-                characterController.enabled;
-            if (controllerWasEnabled)
-            {
-                characterController.enabled = false;
-            }
-
-            player.SetPositionAndRotation(
-                marker.FastTravelArrivalPosition,
-                Quaternion.Euler(
-                    0f,
-                    marker.FastTravelArrivalYaw,
-                    0f));
-
-            if (controllerWasEnabled)
-            {
-                characterController.enabled = true;
-            }
-
-            mapSystem.RevealAt(marker.FastTravelArrivalPosition);
-            mapSystem.FocusFullMapOn(marker.FastTravelArrivalPosition);
-            RegisterDestinationVisited(marker);
-            saveSession?.SaveNow();
-            DestinationsChanged?.Invoke();
-            return true;
+            return false;
         }
 
         public void CaptureSave(GameSaveData saveData)
@@ -242,8 +231,10 @@ namespace DiviniumShardana.Mapping
             var payload = new FastTravelPayload
             {
                 visitedDestinationIds =
-                    new List<string>(visitedDestinationIds)
+                    new List<string>(visitedDestinationIds),
+                visitedInnIds = new List<string>(visitedInnIds)
             };
+            payload.visitedInnIds.Sort(StringComparer.OrdinalIgnoreCase);
             payload.visitedDestinationIds.Sort(
                 StringComparer.OrdinalIgnoreCase);
             saveData.customData.Add(new SaveKeyValue
@@ -256,6 +247,7 @@ namespace DiviniumShardana.Mapping
         public void RestoreSave(GameSaveData saveData)
         {
             visitedDestinationIds.Clear();
+            visitedInnIds.Clear();
             if (saveData?.customData != null)
             {
                 SaveKeyValue entry = saveData.customData.Find(
@@ -269,8 +261,7 @@ namespace DiviniumShardana.Mapping
 
             GameSaveSession.PublishAfterRestore(() =>
             {
-                RefreshVisitedDestinations();
-                DestinationsChanged?.Invoke();
+                GameSaveCommitCoordinator.Publish(() => DestinationsChanged?.Invoke());
             });
         }
 
@@ -280,6 +271,9 @@ namespace DiviniumShardana.Mapping
             {
                 FastTravelPayload payload =
                     JsonUtility.FromJson<FastTravelPayload>(json);
+                if (payload?.version >= 2 && payload.visitedInnIds != null)
+                    foreach (string id in payload.visitedInnIds)
+                        if (!string.IsNullOrWhiteSpace(id)) visitedInnIds.Add(id.Trim().ToLowerInvariant());
                 if (payload?.visitedDestinationIds == null)
                 {
                     return;
@@ -304,22 +298,6 @@ namespace DiviniumShardana.Mapping
                     exception.Message,
                     this);
             }
-        }
-
-        private bool IsPlayerAt(MapMarkerDefinition marker)
-        {
-            if (marker == null || player == null)
-            {
-                return false;
-            }
-
-            Vector3 playerPosition = player.position;
-            Vector3 arrivalPosition =
-                marker.FastTravelArrivalPosition;
-            float deltaX = playerPosition.x - arrivalPosition.x;
-            float deltaZ = playerPosition.z - arrivalPosition.z;
-            return deltaX * deltaX + deltaZ * deltaZ <=
-                visitRadius * visitRadius;
         }
 
         private string BuildDestinationId(

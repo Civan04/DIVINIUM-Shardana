@@ -29,7 +29,12 @@ MonoBehaviour:
     englishFallback: Custode del deposito laterale.
     italianFallback: Custode del deposito laterale.
   level: 3
-  nature: 1
+  nature: 10
+  identityConfigured: 1
+  bodyKind: 1
+  element: 2
+  basicAttackElement: 2
+  natureRevealFlag: 
   affinityType: 2
   basicAttackType: 2
   baseCriticalChance: 0.03

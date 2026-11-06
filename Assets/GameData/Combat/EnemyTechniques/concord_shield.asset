@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: concord_shield
   m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Combat.TechniqueDefinition
   techniqueId: enemy.concord_shield
+  element: 0
   displayName:
     tableName: GameData
     entryKey: technique.enemy.concord_shield.name
@@ -24,11 +25,14 @@ MonoBehaviour:
     englishFallback: Protects the most vulnerable ally.
     italianFallback: Protegge l'alleato piu vulnerabile.
   unlockLevel: 1
+  requiredProgressFlag: 
   energyCost: 25
   initiativePriority: 25
   target: 1
   allowSelfTarget: 1
   oncePerBattle: 0
+  requiresPreparation: 0
+  allowCritical: 1
   hits: []
   effects:
   - effectKind: 6

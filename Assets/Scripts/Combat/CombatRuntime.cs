@@ -27,6 +27,9 @@ namespace DiviniumShardana.Combat
         public int RemainingRounds { get; private set; }
         public int AppliedRound { get; private set; }
         public string SourceRuntimeId { get; }
+        public string TargetRuntimeId { get; internal set; }
+        public int Revision { get; private set; }
+        public bool ExpiresByRound => Kind != CombatModifierKind.TechniqueCostReduction;
 
         public void Refresh(float value, int durationRounds, int appliedRound)
         {
@@ -36,11 +39,12 @@ namespace DiviniumShardana.Combat
             }
             RemainingRounds = Mathf.Max(RemainingRounds, Mathf.Max(1, durationRounds));
             AppliedRound = appliedRound;
+            Revision++;
         }
 
         public bool TickAtRoundEnd(int roundNumber)
         {
-            if (roundNumber <= AppliedRound)
+            if (!ExpiresByRound || roundNumber <= AppliedRound)
             {
                 return false;
             }
@@ -75,20 +79,26 @@ namespace DiviniumShardana.Combat
         public TalismanDefinition TalismanDefinition { get; private set; }
         public CombatSide Side { get; private set; }
         public int SlotIndex { get; private set; }
+        internal void MoveToSlot(int slot) => SlotIndex = slot;
         public int Level { get; private set; }
         public CombatantNature Nature { get; private set; }
+        public CombatBodyKind BodyKind { get; private set; }
+        public CombatElement Element { get; private set; }
+        public CombatElement BasicAttackElement { get; private set; }
+        public string NatureRevealFlag { get; private set; }
         public DamageType AffinityType { get; private set; }
         public DamageType BasicAttackType { get; private set; }
         public float BaseCriticalChance { get; private set; }
         public CombatStatBlock BaseStats { get; private set; }
         public int CurrentHealth { get; private set; }
+        public int KnockoutRevision { get; private set; }
         public int Energy { get; private set; }
         public int MaximumEnergy { get; private set; }
         public bool IsGuarding { get; private set; }
         public bool IsDodging { get; private set; }
         public bool DodgeTriggered { get; private set; }
         public bool UniversalHealUsed { get; set; }
-        public bool IntentRevealed { get; set; }
+        public bool IsAnalyzed { get; set; }
         public CharacterDefinition CharacterDefinition { get; private set; }
         public EnemyDefinition EnemyDefinition { get; private set; }
         public Sprite Portrait { get; private set; }
@@ -139,8 +149,12 @@ namespace DiviniumShardana.Combat
                 TalismanDefinition = talismanDefinition,
                 Side = CombatSide.Party,
                 SlotIndex = Mathf.Max(0, slotIndex),
-                Level = Mathf.Max(1, level),
+                Level = Mathf.Clamp(level, 1, CombatBalanceProfile.SupportedMaximumLevel),
                 Nature = definition.Nature,
+                BodyKind = definition.BodyKind,
+                Element = definition.Element,
+                BasicAttackElement = definition.BasicAttackElement,
+                NatureRevealFlag = definition.NatureRevealFlag,
                 AffinityType = definition.AffinityType,
                 BasicAttackType = definition.BasicAttackType,
                 BaseCriticalChance = definition.BaseCriticalChance,
@@ -189,8 +203,12 @@ namespace DiviniumShardana.Combat
                 TalismanId = string.Empty,
                 Side = CombatSide.Enemy,
                 SlotIndex = Mathf.Max(0, slotIndex),
-                Level = definition.Level,
+                Level = Mathf.Clamp(definition.Level, 1, CombatBalanceProfile.SupportedMaximumLevel),
                 Nature = definition.Nature,
+                BodyKind = definition.BodyKind,
+                Element = definition.Element,
+                BasicAttackElement = definition.BasicAttackElement,
+                NatureRevealFlag = definition.NatureRevealFlag,
                 AffinityType = definition.AffinityType,
                 BasicAttackType = definition.BasicAttackType,
                 BaseCriticalChance = definition.BaseCriticalChance,
@@ -208,23 +226,19 @@ namespace DiviniumShardana.Combat
         public CombatStatBlock GetEffectiveStats()
         {
             float attackPercent = Mathf.Clamp(
-                SumModifier(CombatModifierKind.AttackPercent, false) +
-                SumStatusEffect(StatusEffectKind.AttackPercent),
+                StrongestStatAdjustment(CombatModifierKind.AttackPercent, StatusEffectKind.AttackPercent),
                 -0.3f,
                 0.3f);
             float defensePercent = Mathf.Clamp(
-                SumModifier(CombatModifierKind.DefensePercent, false) +
-                SumStatusEffect(StatusEffectKind.DefensePercent),
+                StrongestStatAdjustment(CombatModifierKind.DefensePercent, StatusEffectKind.DefensePercent),
                 -0.3f,
                 0.3f);
             float techniquePercent = Mathf.Clamp(
-                SumModifier(CombatModifierKind.TechniquePercent, false) +
-                SumStatusEffect(StatusEffectKind.TechniquePercent),
+                StrongestStatAdjustment(CombatModifierKind.TechniquePercent, StatusEffectKind.TechniquePercent),
                 -0.3f,
                 0.3f);
             float speedPercent = Mathf.Clamp(
-                SumModifier(CombatModifierKind.SpeedPercent, false) +
-                SumStatusEffect(StatusEffectKind.SpeedPercent),
+                StrongestStatAdjustment(CombatModifierKind.SpeedPercent, StatusEffectKind.SpeedPercent),
                 -0.3f,
                 0.3f);
             return new CombatStatBlock
@@ -238,14 +252,13 @@ namespace DiviniumShardana.Combat
                     0,
                     BaseStats.accuracy +
                     Mathf.RoundToInt(
-                        SumModifier(CombatModifierKind.AccuracyFlat, false) +
-                        SumStatusEffect(StatusEffectKind.AccuracyFlat))),
+                        StrongestStatAdjustment(CombatModifierKind.AccuracyFlat, StatusEffectKind.AccuracyFlat))),
                 evasion = Mathf.Max(
                     0,
                     BaseStats.evasion +
                     Mathf.RoundToInt(
-                        SumModifier(CombatModifierKind.EvasionFlat, false) +
-                        SumStatusEffect(StatusEffectKind.EvasionFlat)))
+                        StrongestStatAdjustment(CombatModifierKind.EvasionFlat, StatusEffectKind.EvasionFlat,
+                            CombatModifierKind.EvasionUntilNextAction)))
             };
         }
 
@@ -260,6 +273,7 @@ namespace DiviniumShardana.Combat
             IsDodging = false;
             DodgeTriggered = false;
             RemoveModifiers(CombatModifierKind.InitiativeShift);
+            RemoveModifiers(CombatModifierKind.EvasionUntilNextAction);
             return energyGained;
         }
 
@@ -314,6 +328,7 @@ namespace DiviniumShardana.Combat
             }
             if (CurrentHealth <= 0)
             {
+                if (previous > 0) KnockoutRevision++;
                 IsGuarding = false;
                 IsDodging = false;
                 DodgeTriggered = false;
@@ -429,6 +444,15 @@ namespace DiviniumShardana.Combat
             RemoveModifiers(CombatModifierKind.TechniqueCostReduction);
         }
 
+        internal void ConsumeTechniqueDiscount(CombatModifierState committedDiscount, int revision)
+        {
+            // A refreshed discount is a new benefit, not the one committed by this action.
+            if (committedDiscount != null && committedDiscount.Revision == revision)
+            {
+                modifiers.Remove(committedDiscount);
+            }
+        }
+
         public bool HasStatus(string statusId)
         {
             return FindStatus(statusId) != null;
@@ -504,8 +528,15 @@ namespace DiviniumShardana.Combat
             return consumed != null && statuses.Remove(consumed);
         }
 
-        public bool TryNegateControlStatus()
+        public bool TryNegateControlStatus(StatusDefinition incomingStatus = null)
         {
+            bool movementControl = incomingStatus != null &&
+                (string.Equals(incomingStatus.StatusId, "slowed", StringComparison.OrdinalIgnoreCase) ||
+                 string.Equals(incomingStatus.StatusId, "immobilized", StringComparison.OrdinalIgnoreCase));
+            if (movementControl && TryConsumeMovementControlProtection())
+            {
+                return true;
+            }
             CombatStatusState clarity = FindFirstStatusWithEffect(
                 StatusEffectKind.NegateNextControl);
             if (clarity != null)
@@ -527,6 +558,10 @@ namespace DiviniumShardana.Combat
             {
                 return true;
             }
+            if (TryConsumeMovementControlProtection())
+            {
+                return true;
+            }
 
             CombatStatusState protection = FindFirstStatusWithEffect(
                 StatusEffectKind.NegateNextControl);
@@ -538,15 +573,29 @@ namespace DiviniumShardana.Combat
             return true;
         }
 
+        private bool TryConsumeMovementControlProtection()
+        {
+            for (int i = 0; i < statuses.Count; i++)
+            {
+                if (statuses[i] != null && statuses[i].TryConsumeMovementControlProtection())
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
         public int RemoveStatuses(
             StatusDispelGroup group,
-            bool removeAll)
+            bool removeAll,
+            bool negativeOnly = false)
         {
             int removed = 0;
             for (int i = statuses.Count - 1; i >= 0; i--)
             {
                 StatusDefinition definition = statuses[i].Definition;
-                if (definition == null || definition.DispelGroup != group)
+                if (definition == null || definition.DispelGroup != group ||
+                    negativeOnly && definition.Category != StatusCategory.Negative)
                 {
                     continue;
                 }
@@ -658,10 +707,16 @@ namespace DiviniumShardana.Combat
 
         public float GetDamageTypeResistanceMultiplier(DamageType damageType)
         {
+            // Kept for callers compiled against the legacy API; schools no longer resist damage.
+            return 1f;
+        }
+
+        public float GetElementResistanceMultiplier(CombatElement element)
+        {
             if (TalismanDefinition == null ||
                 TalismanDefinition.EffectKind !=
                 TalismanEffectKind.DamageResistance ||
-                TalismanDefinition.AffectedDamageType != damageType)
+                (TalismanDefinition.AffectedElements & CombatElements.Mask(element)) == 0)
             {
                 return 1f;
             }
@@ -788,12 +843,14 @@ namespace DiviniumShardana.Combat
             float value,
             int durationRounds,
             int appliedRound,
-            string sourceRuntimeId)
+            string sourceRuntimeId,
+            string targetRuntimeId = null)
         {
-            CombatModifierState existing = FindModifier(kind, sourceRuntimeId);
+            CombatModifierState existing = FindModifier(kind, sourceRuntimeId, value);
             if (existing != null)
             {
                 existing.Refresh(value, durationRounds, appliedRound);
+                existing.TargetRuntimeId = targetRuntimeId;
                 return;
             }
             modifiers.Add(new CombatModifierState(
@@ -801,7 +858,7 @@ namespace DiviniumShardana.Combat
                 value,
                 durationRounds,
                 appliedRound,
-                sourceRuntimeId));
+                sourceRuntimeId) { TargetRuntimeId = targetRuntimeId });
         }
 
         public bool HasModifier(CombatModifierKind kind)
@@ -829,15 +886,46 @@ namespace DiviniumShardana.Combat
             return false;
         }
 
-        public int RemoveCommonNegativeModifiers()
+        public bool TryConsumeInfallibleAttack(string targetRuntimeId)
         {
-            return modifiers.RemoveAll(modifier =>
-                modifier.Kind == CombatModifierKind.AttackPercent && modifier.Value < 0f ||
+            var modifier = modifiers.Find(value => value.Kind == CombatModifierKind.NextAttackInfallible &&
+                (string.IsNullOrEmpty(value.TargetRuntimeId) || value.TargetRuntimeId == targetRuntimeId));
+            return modifier != null && modifiers.Remove(modifier);
+        }
+
+        private static bool IsCommonNegativeModifier(CombatModifierState modifier)
+        {
+            return modifier.Kind == CombatModifierKind.AttackPercent && modifier.Value < 0f ||
                 modifier.Kind == CombatModifierKind.DefensePercent && modifier.Value < 0f ||
                 modifier.Kind == CombatModifierKind.TechniquePercent && modifier.Value < 0f ||
                 modifier.Kind == CombatModifierKind.SpeedPercent && modifier.Value < 0f ||
+                modifier.Kind == CombatModifierKind.AccuracyFlat && modifier.Value < 0f ||
+                modifier.Kind == CombatModifierKind.EvasionFlat && modifier.Value < 0f ||
                 modifier.Kind == CombatModifierKind.DamageTakenPercent && modifier.Value > 0f ||
-                modifier.Kind == CombatModifierKind.Provoke);
+                modifier.Kind == CombatModifierKind.Provoke;
+        }
+
+        public bool HasCommonNegativeEffect => statuses.Any(state => state.Definition != null &&
+            state.Definition.Category == StatusCategory.Negative && state.Definition.DispelGroup == StatusDispelGroup.Common) ||
+            modifiers.Any(IsCommonNegativeModifier);
+
+        public int RemoveCommonNegativeModifiers(bool removeAll = true)
+        {
+            int removed = 0;
+            for (int index = modifiers.Count - 1; index >= 0; index--)
+            {
+                if (!IsCommonNegativeModifier(modifiers[index])) continue;
+                modifiers.RemoveAt(index); removed++;
+                if (!removeAll) break;
+            }
+            return removed;
+        }
+
+        public int RemoveCommonNegativeEffects(bool removeAll)
+        {
+            int removed = RemoveStatuses(StatusDispelGroup.Common, removeAll, true);
+            if (removeAll || removed == 0) removed += RemoveCommonNegativeModifiers(removeAll);
+            return removed;
         }
 
         public void TickModifiersAtRoundEnd(int roundNumber)
@@ -910,6 +998,7 @@ namespace DiviniumShardana.Combat
 
         public void SetHealthAfterBattle(int health)
         {
+            if (CurrentHealth > 0 && health <= 0) KnockoutRevision++;
             CurrentHealth = Mathf.Clamp(health, 0, MaximumHealth);
         }
 
@@ -922,12 +1011,14 @@ namespace DiviniumShardana.Combat
 
         private CombatModifierState FindModifier(
             CombatModifierKind kind,
-            string sourceRuntimeId)
+            string sourceRuntimeId,
+            float value)
         {
             for (int i = 0; i < modifiers.Count; i++)
             {
                 CombatModifierState modifier = modifiers[i];
                 if (modifier.Kind == kind &&
+                    (!IsStatModifier(kind) || modifier.Value * value >= 0f) &&
                     (kind != CombatModifierKind.Provoke ||
                      string.Equals(
                          modifier.SourceRuntimeId,
@@ -938,6 +1029,34 @@ namespace DiviniumShardana.Combat
                 }
             }
             return null;
+        }
+
+        private static bool IsStatModifier(CombatModifierKind kind)
+        {
+            return kind == CombatModifierKind.AttackPercent || kind == CombatModifierKind.DefensePercent ||
+                kind == CombatModifierKind.TechniquePercent || kind == CombatModifierKind.SpeedPercent ||
+                kind == CombatModifierKind.AccuracyFlat || kind == CombatModifierKind.EvasionFlat ||
+                kind == CombatModifierKind.EvasionUntilNextAction;
+        }
+
+        private float StrongestStatAdjustment(CombatModifierKind kind, StatusEffectKind statusKind,
+            CombatModifierKind? alternateKind = null)
+        {
+            float positive = 0f, negative = 0f;
+            foreach (var modifier in modifiers)
+            {
+                if (modifier.Kind != kind && modifier.Kind != alternateKind) continue;
+                positive = Mathf.Max(positive, modifier.Value);
+                negative = Mathf.Min(negative, modifier.Value);
+            }
+            foreach (var status in statuses)
+            {
+                float value = status?.GetEffectValue(statusKind) ?? 0f;
+                positive = Mathf.Max(positive, value);
+                negative = Mathf.Min(negative, value);
+            }
+            // Homologous bonuses do not stack; an opposing debuff still offsets the bonus.
+            return positive + negative;
         }
 
         private float SumModifier(CombatModifierKind kind, bool clampPercentage)
@@ -991,19 +1110,12 @@ namespace DiviniumShardana.Combat
 
         private bool TryConsumeLethalProtection()
         {
-            CombatStatusState protection = FindFirstStatusWithEffect(
-                StatusEffectKind.SurviveLethalHit);
-            if (protection != null)
-            {
-                statuses.Remove(protection);
-                return true;
-            }
-            if (talismanLethalProtectionAvailable)
-            {
-                talismanLethalProtectionAvailable = false;
-                return true;
-            }
-            return false;
+            // Overlapping protections share one trigger; later applications can protect again.
+            int consumed = statuses.RemoveAll(status =>
+                status != null && status.HasEffect(StatusEffectKind.SurviveLethalHit));
+            bool prevented = consumed > 0 || talismanLethalProtectionAvailable;
+            talismanLethalProtectionAvailable = false;
+            return prevented;
         }
 
         private void RemoveStatusesOnKnockout()
@@ -1083,8 +1195,41 @@ namespace DiviniumShardana.Combat
         public TechniqueDefinition Technique { get; }
         public ConsumableItemDefinition Item { get; }
         public bool IsChargeRelease { get; }
+        internal bool IsKnockoutReplacement { get; set; }
         public int Initiative { get; internal set; }
         public int NaturalSpeed { get; internal set; }
+        private int? committedTechniqueCost;
+        private CombatModifierState committedDiscount;
+        private int committedDiscountRevision;
+        private bool techniqueCostSpent;
+        private int? committedKnockoutRevision;
+        internal bool IsResolved { get; private set; }
+        internal int ReservedCost => !IsResolved && !techniqueCostSpent ? committedTechniqueCost ?? 0 : 0;
+        internal bool WasKnockedOut(CombatantState actor) => committedKnockoutRevision.HasValue &&
+            committedKnockoutRevision.Value != actor.KnockoutRevision;
+        internal void ReleaseCommitment() => IsResolved = true;
+
+        internal void CommitTechniqueCost(CombatantState actor)
+        {
+            // Freeze both the price and the discount revision before any round action executes.
+            committedTechniqueCost = Command == CombatCommandType.Technique && !IsChargeRelease
+                ? actor.GetTechniqueCost(Technique) : 0;
+            committedDiscount = actor.Modifiers.FirstOrDefault(modifier =>
+                modifier.Kind == CombatModifierKind.TechniqueCostReduction);
+            committedDiscountRevision = committedDiscount?.Revision ?? 0;
+            techniqueCostSpent = false;
+            committedKnockoutRevision = actor.KnockoutRevision;
+            IsResolved = false;
+        }
+
+        internal bool TrySpendCommittedTechniqueCost(CombatantState actor)
+        {
+            if (!committedTechniqueCost.HasValue) CommitTechniqueCost(actor);
+            if (techniqueCostSpent || !actor.SpendEnergy(committedTechniqueCost.Value)) return false;
+            actor.ConsumeTechniqueDiscount(committedDiscount, committedDiscountRevision);
+            techniqueCostSpent = true;
+            return true;
+        }
 
         public int Priority
         {
@@ -1120,7 +1265,8 @@ namespace DiviniumShardana.Combat
             int amount,
             string detail,
             bool critical = false,
-            DamageType damageType = DamageType.Neutral)
+            DamageType damageType = DamageType.Neutral,
+            CombatElement element = CombatElement.None)
         {
             Kind = kind;
             ActorRuntimeId = actorRuntimeId ?? string.Empty;
@@ -1129,6 +1275,7 @@ namespace DiviniumShardana.Combat
             Detail = detail ?? string.Empty;
             Critical = critical;
             DamageType = damageType;
+            Element = element;
         }
 
         public CombatEventKind Kind { get; }
@@ -1138,6 +1285,7 @@ namespace DiviniumShardana.Combat
         public string Detail { get; }
         public bool Critical { get; }
         public DamageType DamageType { get; }
+        public CombatElement Element { get; }
     }
 
     public sealed class CombatActionResolution
@@ -1172,7 +1320,10 @@ namespace DiviniumShardana.Combat
         private readonly System.Random random;
         private readonly Func<TechniqueDefinition, bool>
             techniqueAvailability;
+        private readonly Func<ConsumableItemDefinition, bool> itemAvailability;
         private readonly List<CombatantState> party = new List<CombatantState>();
+        private readonly List<CombatantState> reserves = new List<CombatantState>();
+        private readonly List<CombatantState> participants = new List<CombatantState>();
         private readonly List<CombatantState> enemies = new List<CombatantState>();
         private readonly List<CombatActionSelection> playerActions =
             new List<CombatActionSelection>();
@@ -1180,6 +1331,7 @@ namespace DiviniumShardana.Combat
             new List<CombatActionSelection>();
         private int resolvingTimelineIndex = -1;
         private readonly List<PreparedCombatCharge> preparedCharges = new List<PreparedCombatCharge>();
+        private readonly CombatLeaderAi leaderAi = new CombatLeaderAi();
         public IReadOnlyList<PreparedCombatCharge> PreparedCharges => preparedCharges.AsReadOnly();
 
         public CombatSession(
@@ -1187,7 +1339,8 @@ namespace DiviniumShardana.Combat
             int deterministicSeed,
             CombatContentCatalog contentCatalog = null,
             Func<TechniqueDefinition, bool>
-                configuredTechniqueAvailability = null)
+                configuredTechniqueAvailability = null,
+            Func<ConsumableItemDefinition, bool> configuredItemAvailability = null)
         {
             balance = balanceProfile != null
                 ? balanceProfile
@@ -1195,10 +1348,13 @@ namespace DiviniumShardana.Combat
             content = contentCatalog;
             random = new System.Random(deterministicSeed);
             techniqueAvailability = configuredTechniqueAvailability;
+            itemAvailability = configuredItemAvailability;
         }
 
         public EncounterDefinition Encounter { get; private set; }
         public IReadOnlyList<CombatantState> Party => party;
+        public IReadOnlyList<CombatantState> Reserves => reserves;
+        public IReadOnlyList<CombatantState> Participants => participants;
         public IReadOnlyList<CombatantState> Enemies => enemies;
         public IReadOnlyList<CombatActionSelection> PlayerActions => playerActions;
         private readonly List<CombatActionSelection> enemyActions = new List<CombatActionSelection>();
@@ -1208,6 +1364,39 @@ namespace DiviniumShardana.Combat
         public CombatOutcome Outcome { get; private set; }
         public int RoundNumber { get; private set; }
         public bool BagCommittedThisRound { get; private set; }
+
+        public int GetReservedEnergy(CombatantState actor)
+        {
+            if (actor == null || actor.IsDefeated || Outcome != CombatOutcome.None ||
+                Phase != CombatPhase.RoundPreview && Phase != CombatPhase.Resolving) return 0;
+            var action = timeline.FirstOrDefault(value => value.ActorRuntimeId == actor.RuntimeId &&
+                !value.IsResolved && !value.WasKnockedOut(actor));
+            return action?.ReservedCost ?? 0;
+        }
+
+        public int GetFreeEnergy(CombatantState actor) => actor == null ? 0 : Mathf.Max(0, actor.Energy - GetReservedEnergy(actor));
+
+        // Direct drains protect commitments. Explicit costs/penalties still use SpendEnergy.
+        public int DrainEnergy(CombatantState target, int maximum, CombatantState recipient = null)
+        {
+            if (target == null || FindCombatant(target.RuntimeId) != target || Outcome != CombatOutcome.None ||
+                Phase != CombatPhase.Resolving || recipient != null &&
+                (recipient == target || recipient.IsDefeated || FindCombatant(recipient.RuntimeId) != recipient)) return 0;
+            int amount = Mathf.Min(Mathf.Max(0, maximum), GetFreeEnergy(target));
+            if (!target.SpendEnergy(amount)) return 0;
+            recipient?.GainEnergy(amount);
+            return amount;
+        }
+
+        public bool CancelPendingAction(string actorRuntimeId, CombatActionResolution resolution = null)
+        {
+            if (Phase != CombatPhase.RoundPreview && Phase != CombatPhase.Resolving) return false;
+            var action = timeline.FirstOrDefault(value => value.ActorRuntimeId == actorRuntimeId && !value.IsResolved);
+            if (action == null) return false;
+            action.ReleaseCommitment();
+            CancelCharge(actorRuntimeId, resolution ?? new CombatActionResolution());
+            return true;
+        }
 
         public int BronzeReward
         {
@@ -1255,7 +1444,8 @@ namespace DiviniumShardana.Combat
         public void Start(
             EncounterDefinition encounter,
             IReadOnlyList<CombatantState> partyCombatants,
-            IReadOnlyList<CombatantState> enemyCombatants)
+            IReadOnlyList<CombatantState> enemyCombatants,
+            IReadOnlyList<CombatantState> reserveCombatants = null)
         {
             if (encounter == null)
             {
@@ -1278,13 +1468,24 @@ namespace DiviniumShardana.Combat
                 throw new ArgumentException("Enemy formation is invalid.", nameof(enemyCombatants));
             }
 
+            var allMembers = partyCombatants.Concat(reserveCombatants ?? Array.Empty<CombatantState>()).ToArray();
+            if (reserveCombatants != null && (allMembers.Length > 8 || allMembers.Any(member => member == null || member.Side != CombatSide.Party) ||
+                allMembers.Select(member => member.RuntimeId).Distinct(StringComparer.OrdinalIgnoreCase).Count() != allMembers.Length ||
+                allMembers.Select(member => member.DefinitionId).Distinct(StringComparer.OrdinalIgnoreCase).Count() != allMembers.Length))
+                throw new ArgumentException("Party/reserve members must be unique and contain at most eight people.");
             Encounter = encounter;
             party.Clear();
+            reserves.Clear();
+            participants.Clear();
             enemies.Clear();
             party.AddRange(partyCombatants);
+            participants.AddRange(partyCombatants);
+            if (reserveCombatants != null) reserves.AddRange(reserveCombatants);
+            foreach (var member in reserves) member.MoveToSlot(-1);
             enemies.AddRange(enemyCombatants);
             playerActions.Clear();
             preparedCharges.Clear();
+            leaderAi.Reset();
             timeline.Clear();
             resolvingTimelineIndex = -1;
             Outcome = CombatOutcome.None;
@@ -1355,8 +1556,8 @@ namespace DiviniumShardana.Combat
             CombatantState expectedActor = GetNextUnplannedPartyCombatant();
             if (actor == null ||
                 actor.Side != CombatSide.Party ||
-                actor.IsDefeated ||
-                expectedActor != actor)
+                actor.IsDefeated && action.Command != CombatCommandType.Switch ||
+                expectedActor != actor && !(actor.IsDefeated && action.Command == CombatCommandType.Switch))
             {
                 validationError = "invalid_actor";
                 return false;
@@ -1367,6 +1568,7 @@ namespace DiviniumShardana.Combat
             }
 
             playerActions.Add(action);
+            action.IsKnockoutReplacement = action.Command == CombatCommandType.Switch && actor.IsDefeated;
             if (action.Command == CombatCommandType.Item)
             {
                 BagCommittedThisRound = true;
@@ -1549,7 +1751,36 @@ namespace DiviniumShardana.Combat
             {
                 consciousMembers += party[i].IsDefeated ? 0 : 1;
             }
-            return consciousMembers > 0 && playerActions.Count == consciousMembers;
+            return party.Where(member => !member.IsDefeated).All(member => HasPlayerAction(member.RuntimeId)) &&
+                (consciousMembers > 0 || playerActions.Any(action => action.IsKnockoutReplacement));
+        }
+
+        public bool CanSwitchTo(CombatantState outgoing, CombatantState incoming)
+        {
+            if (outgoing == null || incoming == null || !party.Contains(outgoing) || !reserves.Contains(incoming) || incoming.IsDefeated)
+                return false;
+            return Encounter == null || Encounter.AllowsParty(party.Select(member => member == outgoing ? incoming.DefinitionId : member.DefinitionId).ToArray());
+        }
+
+        public bool CanQueueSwitch(CombatantState outgoing, CombatantState incoming) =>
+            Phase == CombatPhase.PlayerSelection && CanSwitchTo(outgoing, incoming) && !HasPlayerAction(outgoing.RuntimeId) &&
+            (outgoing.IsDefeated || outgoing == GetNextUnplannedPartyCombatant()) &&
+            !playerActions.Any(action => action.Command == CombatCommandType.Switch && action.TargetRuntimeIds.Contains(incoming.RuntimeId));
+
+        private void ResolveSwitch(CombatantState outgoing, CombatActionSelection action, CombatActionResolution resolution)
+        {
+            var incoming = reserves.FirstOrDefault(member => action.TargetRuntimeIds.Contains(member.RuntimeId));
+            if (!CanSwitchTo(outgoing, incoming))
+            {
+                resolution.Events.Add(new CombatEvent(CombatEventKind.Failed, outgoing.RuntimeId, "", 0, "invalid_reserve"));
+                return;
+            }
+            CancelCharge(outgoing.RuntimeId, resolution);
+            int slot = party.IndexOf(outgoing);
+            reserves.Remove(incoming); reserves.Add(outgoing);
+            outgoing.MoveToSlot(-1); incoming.MoveToSlot(slot); party[slot] = incoming;
+            if (!participants.Contains(incoming)) participants.Add(incoming);
+            resolution.Events.Add(new CombatEvent(CombatEventKind.Switched, outgoing.RuntimeId, incoming.RuntimeId, 0, "party_switch"));
         }
 
         public bool PrepareRound()
@@ -1567,6 +1798,7 @@ namespace DiviniumShardana.Combat
             for (int i = 0; i < timeline.Count; i++)
             {
                 CombatantState actor = FindCombatant(timeline[i].ActorRuntimeId);
+                timeline[i].CommitTechniqueCost(actor);
                 CombatStatBlock stats = actor.GetEffectiveStats();
                 timeline[i].NaturalSpeed = stats.speed;
                 timeline[i].Initiative =
@@ -1595,7 +1827,7 @@ namespace DiviniumShardana.Combat
         {
             if (Phase == CombatPhase.RoundPreview)
             {
-                for (int i = 0; i < enemies.Count; i++) enemies[i].IntentRevealed = false;
+                for (int i = 0; i < enemies.Count; i++) enemies[i].IsAnalyzed = false;
                 resolvingTimelineIndex = -1;
                 Phase = CombatPhase.Resolving;
             }
@@ -1640,6 +1872,19 @@ namespace DiviniumShardana.Combat
 
         public CombatActionResolution ResolveAction(CombatActionSelection action)
         {
+            if (Phase != CombatPhase.Resolving || action == null || action.IsResolved || Outcome != CombatOutcome.None)
+                return new CombatActionResolution { Outcome = Outcome };
+            try
+            {
+                var result = ResolveActionCore(action);
+                leaderAi.Observe(this, action, result);
+                return result;
+            }
+            finally { action.ReleaseCommitment(); }
+        }
+
+        private CombatActionResolution ResolveActionCore(CombatActionSelection action)
+        {
             var resolution = new CombatActionResolution();
             if (Phase != CombatPhase.Resolving || action == null || Outcome != CombatOutcome.None)
             {
@@ -1648,7 +1893,13 @@ namespace DiviniumShardana.Combat
 
             resolvingTimelineIndex = timeline.IndexOf(action);
             CombatantState actor = FindCombatant(action.ActorRuntimeId);
-            if (actor == null || actor.IsDefeated)
+            if (actor != null && action.IsKnockoutReplacement && action.Command == CombatCommandType.Switch)
+            {
+                ResolveSwitch(actor, action, resolution);
+                EvaluateOutcome(resolution); resolution.Outcome = Outcome;
+                return resolution;
+            }
+            if (actor == null || actor.IsDefeated || action.WasKnockedOut(actor))
             {
                 CancelCharge(action.ActorRuntimeId, resolution);
                 resolution.Events.Add(new CombatEvent(
@@ -1704,6 +1955,9 @@ namespace DiviniumShardana.Combat
 
             switch (action.Command)
             {
+                case CombatCommandType.Switch:
+                    ResolveSwitch(actor, action, resolution);
+                    break;
                 case CombatCommandType.Defend:
                     ResolveDefend(actor, resolution);
                     break;
@@ -1742,12 +1996,12 @@ namespace DiviniumShardana.Combat
                 return resolution;
             }
 
-            ApplyEndRoundEffects(party, resolution);
+            ApplyEndRoundEffects(participants, resolution);
             ApplyEndRoundEffects(enemies, resolution);
             CancelDefeatedCharges(resolution);
-            for (int i = 0; i < party.Count; i++)
+            for (int i = 0; i < participants.Count; i++)
             {
-                TickCombatantRoundState(party[i], resolution);
+                TickCombatantRoundState(participants[i], resolution);
             }
             for (int i = 0; i < enemies.Count; i++)
             {
@@ -1786,6 +2040,11 @@ namespace DiviniumShardana.Combat
             validationError = string.Empty;
             switch (action.Command)
             {
+                case CombatCommandType.Switch:
+                    var incoming = reserves.FirstOrDefault(member => action.TargetRuntimeIds.Contains(member.RuntimeId));
+                    if (action.TargetRuntimeIds.Count != 1 || !CanQueueSwitch(actor, incoming))
+                    { validationError = "invalid_reserve"; return false; }
+                    return true;
                 case CombatCommandType.Attack:
                     return ValidateLivingTarget(action, CombatSide.Enemy, out validationError);
 
@@ -1816,7 +2075,7 @@ namespace DiviniumShardana.Combat
                         return false;
                     }
                     if (action.Item == null ||
-                        !action.Item.CanUseIn(ItemUsageContext.Combat))
+                        !action.Item.CanUseIn(ItemUsageContext.Combat) || itemAvailability?.Invoke(action.Item) == false)
                     {
                         validationError = "item_unavailable";
                         return false;
@@ -1914,7 +2173,9 @@ namespace DiviniumShardana.Combat
             error = string.Empty;
             if (action.Item.Target == ItemTarget.AllPartyMembers)
             {
-                return true;
+                bool any = party.Any(target => CanItemAffectTarget(action.Item, target));
+                if (!any) error = "item_no_effect";
+                return any;
             }
             if (action.TargetRuntimeIds.Count != 1)
             {
@@ -1927,14 +2188,29 @@ namespace DiviniumShardana.Combat
                 error = "invalid_target";
                 return false;
             }
-            bool valid = action.Item.EffectKind == ConsumableEffectKind.ReviveHealthPercent
-                ? target.IsDefeated
-                : !target.IsDefeated;
+            bool valid = CanItemAffectTarget(action.Item, target);
             if (!valid)
             {
                 error = "invalid_target";
             }
             return valid;
+        }
+
+        public bool CanItemAffectTarget(ConsumableItemDefinition item, CombatantState target)
+        {
+            if (item == null || target == null || target.Side != CombatSide.Party || !party.Contains(target) ||
+                item.Target == ItemTarget.None || !item.CanUseIn(ItemUsageContext.Combat)) return false;
+            if (item.EffectKind == ConsumableEffectKind.ReviveHealthPercent) return target.IsDefeated && item.EffectValue > 0;
+            if (target.IsDefeated) return false;
+            switch (item.EffectKind)
+            {
+                case ConsumableEffectKind.HealHealthPercent: return item.EffectValue > 0 && target.CurrentHealth < target.MaximumHealth;
+                case ConsumableEffectKind.RestoreEnergy: return item.EffectValue > 0 && target.Energy < target.MaximumEnergy;
+                case ConsumableEffectKind.RemoveOneCommonStatus:
+                case ConsumableEffectKind.RemoveAllCommonStatuses: return target.HasCommonNegativeEffect;
+                case ConsumableEffectKind.ApplyStatus: return content?.FindStatus(item.StatusId) != null;
+                default: return false;
+            }
         }
 
         private bool ValidateTechniqueTarget(
@@ -1943,6 +2219,16 @@ namespace DiviniumShardana.Combat
             out string error)
         {
             error = string.Empty;
+            if (!string.IsNullOrEmpty(action.Technique.SelectionRule) || action.Technique.Target == TechniqueTarget.SingleAlly &&
+                TechniqueHasEffect(action.Technique, TechniqueEffectKind.Revive))
+            {
+                bool single = action.Technique.Target == TechniqueTarget.SingleAlly || action.Technique.Target == TechniqueTarget.SingleEnemy ||
+                    action.Technique.Target == TechniqueTarget.AnyCombatant;
+                bool valid = single ? action.TargetRuntimeIds.Count == 1 &&
+                    CanTechniqueAffectTarget(actor, action.Technique, FindCombatant(action.TargetRuntimeIds[0])) : HasTechniqueTargets(actor, action.Technique);
+                if (!valid) error = "invalid_target";
+                return valid;
+            }
             switch (action.Technique.Target)
             {
                 case TechniqueTarget.Self:
@@ -1984,6 +2270,35 @@ namespace DiviniumShardana.Combat
                     return false;
             }
         }
+
+        public bool CanTechniqueAffectTarget(CombatantState actor, TechniqueDefinition technique, CombatantState target)
+        {
+            if (actor == null || technique == null || target == null || FindCombatant(target.RuntimeId) != target) return false;
+            bool ally = technique.Target == TechniqueTarget.SingleAlly || technique.Target == TechniqueTarget.AllAllies || technique.Target == TechniqueTarget.Self;
+            bool enemy = technique.Target == TechniqueTarget.SingleEnemy || technique.Target == TechniqueTarget.AllEnemies;
+            if (ally && actor.Side != target.Side || enemy && actor.Side == target.Side ||
+                technique.Target == TechniqueTarget.Self && actor != target ||
+                technique.Target == TechniqueTarget.SingleAlly && !technique.AllowSelfTarget && actor == target) return false;
+            string rule = technique.SelectionRule;
+            if (rule == "defeated_ally_only" || technique.Target == TechniqueTarget.SingleAlly && TechniqueHasEffect(technique, TechniqueEffectKind.Revive))
+                return target.IsDefeated;
+            if (target.IsDefeated) return false;
+            if (rule == "conscious_wounded_organic_ally" && target.BodyKind != CombatBodyKind.Organic) return false;
+            if (rule == "conscious_wounded_ally" || rule == "at_least_one_conscious_wounded_ally" || rule == "conscious_wounded_organic_ally")
+                return target.CurrentHealth < target.MaximumHealth;
+            if (rule == "at_least_one_conscious_ally_wounded_or_with_common_negative_effect")
+                return target.CurrentHealth < target.MaximumHealth || target.HasCommonNegativeEffect;
+            if (rule == "at_least_one_conscious_ally_with_weaker_barrier" || rule == "self_with_weaker_barrier")
+            {
+                var effect = technique.Effects.FirstOrDefault(value => value.EffectKind == TechniqueEffectKind.ApplyBarrier);
+                return effect != null && target.BarrierHealth < Mathf.RoundToInt(target.MaximumHealth * effect.PrimaryValue + actor.GetEffectiveStats().technique * effect.SecondaryValue);
+            }
+            if (rule == "conscious_enemy_not_bound_respect_provoke") return !target.HasStatus("bound");
+            return true;
+        }
+
+        public bool HasTechniqueTargets(CombatantState actor, TechniqueDefinition technique) =>
+            string.IsNullOrEmpty(technique?.SelectionRule) || party.Concat(enemies).Any(target => CanTechniqueAffectTarget(actor, technique, target));
 
         private void ResolveDefend(
             CombatantState actor,
@@ -2076,8 +2391,7 @@ namespace DiviniumShardana.Combat
                 return;
             }
 
-            bool infallible = actor.TryConsumeModifier(
-                CombatModifierKind.NextAttackInfallible);
+            bool infallible = actor.TryConsumeInfallibleAttack(target.RuntimeId);
             ResolveHit(
                 actor,
                 target,
@@ -2164,12 +2478,17 @@ namespace DiviniumShardana.Combat
                     AddFailedEvent(actor, resolution, "invalid_target");
                     return;
                 }
-                if (!actor.SpendEnergy(actor.GetTechniqueCost(technique)))
+                if (!targets.Exists(target => target != null && !target.IsDefeated) &&
+                    !technique.Effects.Any(effect => effect != null && effect.EffectKind == TechniqueEffectKind.Revive))
+                {
+                    AddFailedEvent(actor, resolution, "invalid_target");
+                    return;
+                }
+                if (!action.TrySpendCommittedTechniqueCost(actor))
                 {
                     AddFailedEvent(actor, resolution, "not_enough_energy");
                     return;
                 }
-                actor.ConsumeTechniqueDiscount();
                 actor.MarkTechniqueUsed(technique.TechniqueId);
                 if (technique.RequiresPreparation)
                 {
@@ -2184,8 +2503,6 @@ namespace DiviniumShardana.Combat
                 StringComparer.OrdinalIgnoreCase);
             var conditionalTargets = new HashSet<string>(
                 StringComparer.OrdinalIgnoreCase);
-            bool infallibleModifier = technique.HasDirectDamage &&
-                actor.TryConsumeModifier(CombatModifierKind.NextAttackInfallible);
             bool areaAction = IsAreaTarget(technique.Target);
             for (int targetIndex = 0; targetIndex < targets.Count; targetIndex++)
             {
@@ -2194,6 +2511,7 @@ namespace DiviniumShardana.Combat
                 {
                     continue;
                 }
+                bool infallibleModifier = technique.HasDirectDamage && actor.TryConsumeInfallibleAttack(target.RuntimeId);
                 for (int hitIndex = 0; hitIndex < technique.Hits.Count; hitIndex++)
                 {
                     TechniqueHitProfile hit = technique.Hits[hitIndex];
@@ -2366,7 +2684,9 @@ namespace DiviniumShardana.Combat
                                 effect.PrimaryValue,
                                 Mathf.Max(1, effect.DurationRounds),
                                 RoundNumber,
-                                actor.RuntimeId);
+                                actor.RuntimeId,
+                                effect.ModifierKind == CombatModifierKind.NextAttackInfallible && actionTargets.Count > 0
+                                    ? actionTargets[0].RuntimeId : null);
                             resolution.Events.Add(new CombatEvent(
                                 CombatEventKind.Modifier,
                                 actor.RuntimeId,
@@ -2376,21 +2696,18 @@ namespace DiviniumShardana.Combat
                         }
                         break;
 
-                    case TechniqueEffectKind.RevealIntent:
-                        target.IntentRevealed = true;
+                    case TechniqueEffectKind.AnalyzeFormation:
+                        target.IsAnalyzed = true;
                         resolution.Events.Add(new CombatEvent(
                             CombatEventKind.Modifier,
                             actor.RuntimeId,
                             target.RuntimeId,
                             0,
-                            "intent_revealed"));
+                            "formation_analyzed"));
                         break;
 
                     case TechniqueEffectKind.RemoveCommonNegativeModifier:
-                        int removed = target.RemoveCommonNegativeModifiers();
-                        removed += target.RemoveStatuses(
-                            StatusDispelGroup.Common,
-                            true);
+                        int removed = target.RemoveCommonNegativeEffects(true);
                         resolution.Events.Add(new CombatEvent(
                             CombatEventKind.StatusRemoved,
                             actor.RuntimeId,
@@ -2431,9 +2748,7 @@ namespace DiviniumShardana.Combat
                         AddRemovalEvent(
                             actor,
                             target,
-                            target.RemoveStatuses(
-                                StatusDispelGroup.Common,
-                                false),
+                            target.RemoveCommonNegativeEffects(false),
                             "common_status",
                             resolution);
                         break;
@@ -2442,9 +2757,7 @@ namespace DiviniumShardana.Combat
                         AddRemovalEvent(
                             actor,
                             target,
-                            target.RemoveStatuses(
-                                StatusDispelGroup.Common,
-                                true),
+                            target.RemoveCommonNegativeEffects(true),
                             "common_statuses",
                             resolution);
                         break;
@@ -2509,7 +2822,7 @@ namespace DiviniumShardana.Combat
                             resolution);
                         break;
 
-                    case TechniqueEffectKind.AdjustPendingTechniqueInitiative:
+                    case TechniqueEffectKind.AdjustPendingChargeInitiative:
                         AdjustPendingInitiative(
                             actor,
                             target,
@@ -2532,7 +2845,7 @@ namespace DiviniumShardana.Combat
             CombatantState actor,
             CombatantState target,
             int amount,
-            bool techniqueOnly,
+            bool chargeOnly,
             CombatActionResolution resolution)
         {
             if (target == null ||
@@ -2550,8 +2863,8 @@ namespace DiviniumShardana.Combat
             }
 
             CombatActionSelection pendingAction = timeline[targetIndex];
-            if (techniqueOnly &&
-                pendingAction.Command != CombatCommandType.Technique)
+            if (chargeOnly && (pendingAction.Command != CombatCommandType.Technique ||
+                pendingAction.Technique?.RequiresPreparation != true))
             {
                 return;
             }
@@ -2684,7 +2997,7 @@ namespace DiviniumShardana.Combat
             CombatActionResolution resolution)
         {
             ConsumableItemDefinition item = action.Item;
-            if (item == null)
+            if (item == null || itemAvailability?.Invoke(item) == false)
             {
                 AddFailedEvent(actor, resolution, "item_unavailable");
                 return;
@@ -2693,7 +3006,7 @@ namespace DiviniumShardana.Combat
             List<CombatantState> targets = new List<CombatantState>();
             if (item.Target == ItemTarget.AllPartyMembers)
             {
-                AddAllCombatants(targets, party, true);
+                targets.AddRange(party.Where(target => CanItemAffectTarget(item, target)));
             }
             else
             {
@@ -2708,6 +3021,7 @@ namespace DiviniumShardana.Combat
             for (int i = 0; i < targets.Count; i++)
             {
                 CombatantState target = targets[i];
+                if (!CanItemAffectTarget(item, target)) continue;
                 switch (item.EffectKind)
                 {
                     case ConsumableEffectKind.HealHealthPercent:
@@ -2760,15 +3074,7 @@ namespace DiviniumShardana.Combat
                         break;
 
                     case ConsumableEffectKind.RemoveOneCommonStatus:
-                        int removed = target.RemoveStatuses(
-                            StatusDispelGroup.Common,
-                            false);
-                        if (removed <= 0)
-                        {
-                            removed = Mathf.Min(
-                                1,
-                                target.RemoveCommonNegativeModifiers());
-                        }
+                        int removed = target.RemoveCommonNegativeEffects(false);
                         if (removed > 0)
                         {
                             applied = true;
@@ -2782,10 +3088,7 @@ namespace DiviniumShardana.Combat
                         break;
 
                     case ConsumableEffectKind.RemoveAllCommonStatuses:
-                        int removedAll = target.RemoveStatuses(
-                            StatusDispelGroup.Common,
-                            true);
-                        removedAll += target.RemoveCommonNegativeModifiers();
+                        int removedAll = target.RemoveCommonNegativeEffects(true);
                         if (removedAll > 0)
                         {
                             applied = true;
@@ -2958,10 +3261,9 @@ namespace DiviniumShardana.Combat
                 balance.DamageVariation.x,
                 balance.DamageVariation.y,
                 (float)random.NextDouble());
-            float typeMultiplier = CalculateTypeMultiplier(
-                damageType,
-                target.AffinityType) *
-                target.GetDamageTypeResistanceMultiplier(damageType);
+            CombatElement element = hitProfile != null ? hitProfile.Element : actor.BasicAttackElement;
+            float typeMultiplier = CalculateElementMultiplier(element, target.Element) *
+                target.GetElementResistanceMultiplier(element);
             int damage;
             if (critical && target.IsGuarding)
             {
@@ -3010,7 +3312,7 @@ namespace DiviniumShardana.Combat
                         critical,
                         damageType,
                         "damage",
-                        resolution);
+                        resolution, element);
 
                     float redirectMultiplier = Mathf.Max(
                         0f,
@@ -3024,7 +3326,7 @@ namespace DiviniumShardana.Combat
                         false,
                         damageType,
                         "redirected_damage",
-                        resolution);
+                        resolution, element);
                 }
                 else
                 {
@@ -3035,7 +3337,7 @@ namespace DiviniumShardana.Combat
                         critical,
                         damageType,
                         "damage",
-                        resolution);
+                        resolution, element);
                 }
             }
             else
@@ -3047,7 +3349,7 @@ namespace DiviniumShardana.Combat
                     critical,
                     damageType,
                     "damage",
-                    resolution);
+                    resolution, element);
             }
 
             if (conditionalStatusActive &&
@@ -3066,20 +3368,22 @@ namespace DiviniumShardana.Combat
             return true;
         }
 
-        private static void ApplyDamageEvent(
+        private void ApplyDamageEvent(
             CombatantState actor,
             CombatantState target,
             int damage,
             bool critical,
             DamageType damageType,
             string detail,
-            CombatActionResolution resolution)
+            CombatActionResolution resolution,
+            CombatElement element = CombatElement.None)
         {
             if (target == null || target.IsDefeated || damage <= 0)
             {
                 return;
             }
 
+            bool hadBurdenAnchor = target.HasStatus("burden_anchor");
             CombatDamageResult applied = target.ApplyIncomingDamage(damage);
             if (applied.BarrierDamage > 0)
             {
@@ -3099,7 +3403,8 @@ namespace DiviniumShardana.Combat
                     applied.HealthDamage,
                     detail,
                     critical,
-                    damageType));
+                    damageType,
+                    element));
             }
             if (applied.LethalHitPrevented)
             {
@@ -3109,6 +3414,8 @@ namespace DiviniumShardana.Combat
                     target.RuntimeId,
                     1,
                     "lethal_hit_prevented"));
+                if (hadBurdenAnchor && !target.HasStatus("burden_anchor"))
+                    ApplyBurdenExhaustion(target, resolution);
             }
             if (target.IsDefeated)
             {
@@ -3119,6 +3426,11 @@ namespace DiviniumShardana.Combat
                     0,
                     "knockout"));
             }
+        }
+
+        private void ApplyBurdenExhaustion(CombatantState actor, CombatActionResolution resolution)
+        {
+            TryApplyStatus(actor, actor, content?.FindStatus("exhausted"), 1f, 1, resolution);
         }
 
         private bool TryApplyStatus(
@@ -3142,7 +3454,7 @@ namespace DiviniumShardana.Combat
                 return false;
             }
 
-            if (target.Nature == CombatantNature.Construct &&
+            if (target.BodyKind == CombatBodyKind.Artificial &&
                 string.Equals(
                     status.StatusId,
                     "bleeding",
@@ -3157,7 +3469,7 @@ namespace DiviniumShardana.Combat
             }
 
             if (status.DispelGroup == StatusDispelGroup.Control &&
-                target.TryNegateControlStatus())
+                target.TryNegateControlStatus(requestedStatus))
             {
                 AddStatusResistedEvent(
                     actor,
@@ -3339,6 +3651,8 @@ namespace DiviniumShardana.Combat
                     combatant.RuntimeId,
                     0,
                     status.Definition.StatusId));
+                if (status.Definition.StatusId == "burden_anchor")
+                    ApplyBurdenExhaustion(combatant, resolution);
                 grantControlResistance |=
                     status.Definition.DispelGroup ==
                     StatusDispelGroup.Control &&
@@ -3430,6 +3744,7 @@ namespace DiviniumShardana.Combat
 
         private CombatActionSelection BuildEnemyAction(CombatantState enemy)
         {
+            if (leaderAi.TryChoose(this, enemy, out var leaderAction)) return leaderAction;
             var prepared = preparedCharges.Find(charge => charge.ActorRuntimeId == enemy.RuntimeId);
             if (prepared != null && prepared.ReleaseRound <= RoundNumber)
                 return new CombatActionSelection(enemy.RuntimeId, CombatCommandType.Technique,
@@ -3983,7 +4298,7 @@ namespace DiviniumShardana.Combat
                     0,
                     "victory"));
             }
-            else if (partyDefeated)
+            else if (partyDefeated && !party.Any(outgoing => reserves.Any(incoming => CanSwitchTo(outgoing, incoming))))
             {
                 Outcome = CombatOutcome.Defeat;
                 Phase = CombatPhase.Defeat;
@@ -4120,32 +4435,16 @@ namespace DiviniumShardana.Combat
                 : CombatSide.Party;
         }
 
-        private static float CalculateTypeMultiplier(
+        public static float CalculateTypeMultiplier(
             DamageType attackType,
             DamageType targetAffinity)
         {
-            if (attackType == DamageType.Neutral ||
-                targetAffinity == DamageType.Neutral ||
-                attackType == targetAffinity)
-            {
-                return 1f;
-            }
-            if (attackType == DamageType.Angelic)
-            {
-                return targetAffinity == DamageType.Demonic
-                    ? 1.5f
-                    : targetAffinity == DamageType.Physical ? 0.75f : 1f;
-            }
-            if (attackType == DamageType.Demonic)
-            {
-                return targetAffinity == DamageType.Physical
-                    ? 1.5f
-                    : targetAffinity == DamageType.Angelic ? 0.75f : 1f;
-            }
-            return targetAffinity == DamageType.Angelic
-                ? 1.5f
-                : targetAffinity == DamageType.Demonic ? 0.75f : 1f;
+            // Serialized IDs remain readable, but cannot activate a second damage matrix.
+            return 1f;
         }
+
+        public static float CalculateElementMultiplier(CombatElement attack, CombatElement defense) =>
+            CombatElements.Multiplier(attack, defense);
 
         private static string ResolveActionName(CombatActionSelection action)
         {

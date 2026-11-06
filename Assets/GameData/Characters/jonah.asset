@@ -31,7 +31,12 @@ MonoBehaviour:
     italianFallback: Eloquente e paziente, Jonah legge le ferite altrui con inquietante
       facilita. Caldo e persuasivo, nasconde il controllo dietro verita parziali.
   role: 1
-  nature: 0
+  nature: 6
+  identityConfigured: 1
+  bodyKind: 0
+  element: 2
+  basicAttackElement: 0
+  natureRevealFlag: knowledge.nature.jonah
   affinityType: 1
   basicAttackType: 1
   baseCriticalChance: 0.05
@@ -50,6 +55,15 @@ MonoBehaviour:
     defense: 71
     technique: 92
     speed: 68
+    accuracy: 108
+    evasion: 13
+  useCustomLevelHundredStats: 1
+  levelHundredStats:
+    maxHealth: 1062
+    attack: 210
+    defense: 99
+    technique: 249
+    speed: 184
     accuracy: 108
     evasion: 13
   techniques:

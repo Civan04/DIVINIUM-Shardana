@@ -16,18 +16,25 @@ MonoBehaviour:
   displayName:
     tableName: GameData
     entryKey: item.golden_sip.name
-    englishFallback: Golden Sip
-    italianFallback: Sorso Dorato
+    englishFallback: Strawberry Tree Sip
+    italianFallback: Sorso di corbezzolo
   description:
     tableName: GameData
     entryKey: item.golden_sip.description
-    englishFallback: Applies Focus for three rounds.
-    italianFallback: Applica Concentrazione per tre round.
+    englishFallback: 'An amber-coloured strawberry tree preparation kept in a small flask.
+
+      In battle,
+      grants Focus: Technique +20% for three rounds.'
+    italianFallback: 'Un preparato ambrato al corbezzolo custodito in un''ampolla.
+
+      In battaglia,
+      conferisce Concentrazione: Tecnica +20% per tre round.'
   category: 0
   rarity: 0
   maximumQuantity: 20
   purchasePrice: 100
-  icon: {fileID: 0}
+  salePrice: 50
+  icon: {fileID: 21300000, guid: 2aa40ea6c17e7e4d59b2698231fc02d2, type: 3}
   usageContext: 1
   target: 1
   effectKind: 5

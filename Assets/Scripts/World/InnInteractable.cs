@@ -13,20 +13,24 @@ namespace DiviniumShardana.World
         [SerializeField] private InnService service;
         [SerializeField] private CityDefinition city;
         [SerializeField] private Transform interactionPoint;
+        [SerializeField] private bool registersFastTravelVisit = true;
 
         public Transform InteractionTransform =>
             interactionPoint != null ? interactionPoint : transform;
         public InnService Service => service;
         public CityDefinition City => city;
+        public bool RegistersFastTravelVisit => registersFastTravelVisit;
 
         public void Configure(
             InnService configuredService,
             CityDefinition configuredCity,
-            Transform configuredInteractionPoint = null)
+            Transform configuredInteractionPoint = null,
+            bool registerVisit = true)
         {
             service = configuredService;
             city = configuredCity;
             interactionPoint = configuredInteractionPoint;
+            registersFastTravelVisit = registerVisit;
         }
 
         public bool CanInteract(GameObject interactor)

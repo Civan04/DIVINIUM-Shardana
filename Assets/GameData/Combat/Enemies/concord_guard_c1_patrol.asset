@@ -29,7 +29,12 @@ MonoBehaviour:
     englishFallback: Guardia della pattuglia.
     italianFallback: Guardia della pattuglia.
   level: 1
-  nature: 0
+  nature: 4
+  identityConfigured: 1
+  bodyKind: 0
+  element: 3
+  basicAttackElement: 0
+  natureRevealFlag: 
   affinityType: 1
   basicAttackType: 1
   baseCriticalChance: 0.03

@@ -1,0 +1,70 @@
+{
+  "status": "user_approved_full_common_battle_track_integrated",
+  "furnace_version": "0.6.8.3",
+  "native_format": 127,
+  "module_sha256": "80b3707b3c4acf9ae981e3ef64d9410fe79bf6b3d76d2c0bd4768d209181e1ad",
+  "sample_manifest_sha256": "03aef53e4377d3d704624156638792d7f1a90592b566318ed8d8c425df5e6ebb",
+  "audio_origin": "Original full common-battle score; recorder, strings, harp, moving pizzicato bass and frame drums from CC0 VCSL/VSCO-2-CE. Approved relative tuning, no piano, vocals or claimed authentic Sardinian recordings. Native Furnace YMZ280B.",
+  "sample_rate": 44100,
+  "channels": 2,
+  "pcm_bits": 16,
+  "time_signature": "4/4",
+  "quarter_bpm": 128.57142857142858,
+  "intro_seconds": 7.466666666666667,
+  "cycle_seconds": 59.733333333333334,
+  "runtime_opening_seconds": 67.2,
+  "runtime_opening_wrap_delta_full_scale": [
+    0.0,
+    0.0
+  ],
+  "postprocessing": "Exact cycle trimming; 4s preview-only fade, no loop fade or export normalization",
+  "checks": {
+    "preview": {
+      "duration_seconds": 74.66666666666667,
+      "peak_dbfs": -11.210647624495182,
+      "rms_dbfs": -26.887077251116448,
+      "clipped_samples": 0,
+      "stereo_difference_samples": 3115690
+    },
+    "loop": {
+      "duration_seconds": 59.733333333333334,
+      "peak_dbfs": -11.205830960678487,
+      "rms_dbfs": -26.597263024811994,
+      "clipped_samples": 0,
+      "stereo_difference_samples": 2492651,
+      "wrap_delta_full_scale": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "not_verified_by_renderer": [
+    "Artistic approval and physical speaker/headphone audition",
+    "Unity playback and integration: see operational note"
+  ],
+  "Battle_Preview.wav_sha256": "703b33215ea424e5fd17f6c9dfe806dff7215ed58759c7c58ef8a5195ac04736",
+  "Battle_Loop.wav_sha256": "9b19c36831e1f088bd7dea47568189554cc2982ec6d7923e3a4a7d39ec3487bc",
+  "Battle_Intro.wav_sha256": "6671b0eacb75727c5b0137e1b25e0e8aaa37f93f856163d72cba9ef215bb4a30",
+  "retained_reference": {
+    "file": "Battle_Reference.wav",
+    "sha256": "703b33215ea424e5fd17f6c9dfe806dff7215ed58759c7c58ef8a5195ac04736"
+  },
+  "replaced_rejected_master_sha256": "3ddac4bc24c29521593f96ca54f87a8d439fef6cb18ce5b5f8cce6afb597715f",
+  "metering": {
+    "integrated_lufs": -24.6,
+    "true_peak_dbfs": -11.2,
+    "loop_phrase_rms_dbfs": [
+      -25.80212107053052,
+      -25.35608207768369,
+      -30.659215062406542,
+      -30.35888762563033,
+      -24.920152240999606,
+      -25.008902286267535,
+      -29.922465690282422,
+      -25.53435934973408
+    ],
+    "section_rms_spread_db": 5.739062821406936
+  },
+  "export_retention": "Only the approved reference is retained. Native cycles and derived Intro/Loop WAVs were deleted with the temporary directory.",
+  "approval_date": "2026-11-06"
+}

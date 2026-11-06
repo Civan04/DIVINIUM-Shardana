@@ -64,12 +64,30 @@ def main():
     parser.add_argument("module", type=Path)
     parser.add_argument("--furnace", type=Path, required=True)
     parser.add_argument("--cache", type=Path, required=True)
-    parser.add_argument("--stem", default="Prologue", choices=("Prologue", "MainMenu", "Cells"))
-    parser.add_argument("--speed", type=int, default=SPEED)
+    parser.add_argument("--stem", default="Prologue", choices=("Prologue", "MainMenu", "Cells", "Arena", "Ordeal", "Battle",
+                                                            "Atlantis", "Human", "Demonic"))
+    parser.add_argument("--speed", type=int)
+    parser.add_argument("--spec", type=Path, help="native study timing, bank and provenance JSON")
     parser.add_argument("--export-dir", type=Path,
                         help="write derived WAVs/report outside the master folder")
     parser.add_argument("--replace-generated", action="store_true")
     args = parser.parse_args()
+    spec = json.loads(args.spec.read_text()) if args.spec else {}
+    module_hash = hashlib.sha256(args.module.read_bytes()).hexdigest()
+    if spec and (spec["module_sha256"] != module_hash or spec["stem"] != args.stem):
+        parser.error("study specification does not match this master")
+    speed = args.speed if args.speed is not None else spec.get("speed", SPEED)
+    if spec and speed != spec["speed"]:
+        parser.error("speed differs from the study specification")
+    rows = spec.get("pattern_rows", ROWS)
+    quarter_rows = spec.get("quarter_rows", 4)
+    manifest = args.spec.parent / spec["sample_manifest"] if spec else SAMPLE_DIR / "Sources.json"
+    if spec and hashlib.sha256(manifest.read_bytes()).hexdigest() != spec["sample_manifest_sha256"]:
+        parser.error("study sample provenance changed")
+    for entry in spec.get("additional_sample_manifests", []):
+        source = args.spec.parent / entry["path"]
+        if hashlib.sha256(source.read_bytes()).hexdigest() != entry["sha256"]:
+            parser.error("additional sample provenance changed")
     output = (args.export_dir or args.module.resolve().parent).resolve()
     output.mkdir(parents=True, exist_ok=True)
     preview_path, loop_path = output / f"{args.stem}_Preview.wav", output / f"{args.stem}_Loop.wav"
@@ -85,7 +103,8 @@ def main():
     text_path = args.cache / "FurnaceExport.txt"
     run([*prefix, "-txtout", text_path, args.module], args.cache / "Load.log", env)
     text = text_path.read_text()
-    if (text.count("- type: 41") != 3 or "- samples: 5" not in text
+    if (text.count("- type: 41") != spec.get("instrument_count", 3)
+            or f"- samples: {spec.get('sample_count', 5)}\n" not in text
             or "0B01" not in text or "0B00" not in text or "Yamaha YMZ280B" not in text):
         raise RuntimeError("Native read-back lost instruments or loop commands")
     native = []
@@ -95,7 +114,7 @@ def main():
              args.module], args.cache / f"Render{name}.log", env)
         native.append(read_pcm(path))
 
-    pattern_frames = ROWS * args.speed * 44100 // TICK_HZ
+    pattern_frames = rows * speed * 44100 // TICK_HZ
     loop_frames = LOOP_PATTERNS * pattern_frames
     intro_frames = INTRO_PATTERNS * pattern_frames
     for data, expected in zip(native, (intro_frames + loop_frames * 3, loop_frames * 3)):
@@ -132,12 +151,12 @@ def main():
         raise RuntimeError("Opening-to-loop splice differs from the native continuous render")
     report = {"status": "native_render_verified_see_README_for_approval_and_integration",
               "furnace_version": "0.6.8.3", "native_format": 127,
-              "module_sha256": hashlib.sha256(args.module.read_bytes()).hexdigest(),
-              "sample_manifest_sha256": hashlib.sha256((SAMPLE_DIR / "Sources.json").read_bytes()).hexdigest(),
-              "audio_origin": "Original score; piano, harp and pitched marimba from CC0 VCSL recordings, rendered by Furnace YMZ280B",
+              "module_sha256": module_hash,
+              "sample_manifest_sha256": hashlib.sha256(manifest.read_bytes()).hexdigest(),
+              "audio_origin": spec.get("audio_origin", "Original score; piano, harp and pitched marimba from CC0 VCSL recordings, rendered by Furnace YMZ280B"),
               "sample_rate": 44100, "channels": 2, "pcm_bits": 16,
-              "time_signature": "6/8", "dotted_quarter_bpm": 60 * TICK_HZ / (args.speed * 6),
-              "quarter_bpm": 60 * TICK_HZ / (args.speed * 4),
+              "time_signature": spec.get("time_signature", "6/8"),
+              "quarter_bpm": 60 * TICK_HZ / (speed * quarter_rows),
               "intro_seconds": intro_frames / 44100, "cycle_seconds": loop_frames / 44100,
               "runtime_opening_seconds": (intro_frames + loop_frames) / 44100,
               "runtime_opening_wrap_delta_full_scale": opening_seam,
@@ -145,6 +164,10 @@ def main():
               "checks": checks,
               "not_verified_by_renderer": ["Artistic approval and physical speaker/headphone audition",
                                            "Unity playback and integration: see operational note"]}
+    if report["time_signature"] == "6/8":
+        report["dotted_quarter_bpm"] = report["quarter_bpm"] * 2 / 3
+    if spec.get("additional_sample_manifests"):
+        report["additional_sample_manifests"] = spec["additional_sample_manifests"]
     for path in (preview_path, loop_path, intro_path):
         report[path.name + "_sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
     report_path.write_text(json.dumps(report, indent=2) + "\n")

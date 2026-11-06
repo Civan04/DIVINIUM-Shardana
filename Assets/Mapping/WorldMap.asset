@@ -1,0 +1,241 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4a72e6a26d7f34c5b441c045adefd13, type: 3}
+  m_Name: WorldMap
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Mapping.WorldMapDefinition
+  artwork: {fileID: 21300000, guid: 0c5f503a69d0b635ab950003433cea8a, type: 3}
+  locations:
+  - city: {fileID: 11400000, guid: 9ffd071739df9e8228c702a6d5bec3a6, type: 2}
+    kind: 0
+    destinationId: 
+    displayName:
+      tableName: GameData
+      entryKey: 
+      englishFallback: 
+      italianFallback: 
+    discoveryFlag: 
+    position: {x: 0.25527683, y: 0.64455557}
+    markerIcon: {fileID: 21300000, guid: 336f9c3a5d5ba72b3a302bcb59fdc655, type: 3}
+    markerIconSize: 40
+    requiredProgressFlag: 
+    sceneName: 
+    arrivalId: 
+    verifiedRoute: 
+  - city: {fileID: 11400000, guid: b58ee4401b0acc94c9a6e6ba0157fe0b, type: 2}
+    kind: 0
+    destinationId: 
+    displayName:
+      tableName: GameData
+      entryKey: 
+      englishFallback: 
+      italianFallback: 
+    discoveryFlag: 
+    position: {x: 0.24183854, y: 0.23734441}
+    markerIcon: {fileID: 21300000, guid: 336f9c3a5d5ba72b3a302bcb59fdc655, type: 3}
+    markerIconSize: 40
+    requiredProgressFlag: 
+    sceneName: 
+    arrivalId: 
+    verifiedRoute: 
+  - city: {fileID: 11400000, guid: 1e208a1f6ea8b5461ac69309a5942fa2, type: 2}
+    kind: 0
+    destinationId: 
+    displayName:
+      tableName: GameData
+      entryKey: 
+      englishFallback: 
+      italianFallback: 
+    discoveryFlag: 
+    position: {x: 0.51636404, y: 0.31726924}
+    markerIcon: {fileID: 21300000, guid: 336f9c3a5d5ba72b3a302bcb59fdc655, type: 3}
+    markerIconSize: 40
+    requiredProgressFlag: 
+    sceneName: 
+    arrivalId: 
+    verifiedRoute: 
+  - city: {fileID: 0}
+    kind: 1
+    destinationId: ft_sa_domu
+    displayName:
+      tableName: UI_GameMenu
+      entryKey: map.destination.ft_sa_domu
+      englishFallback: Sa domu de Mari Ermi
+      italianFallback: Sa domu de Mari Ermi
+    discoveryFlag: GF01_SA_DOMU_FOUND
+    position: {x: 0.2432904, y: 0.43630174}
+    markerIcon: {fileID: 21300000, guid: 9b4ededba65a98c5f9e923a9c9c13d17, type: 3}
+    markerIconSize: 40
+    requiredProgressFlag: GF03_FAST_TRAVEL_UNLOCKED
+    sceneName: Chapter01_SaDomu
+    arrivalId: sa_domu_entry
+    verifiedRoute: Home/ft_sa_domu/Chapter01_SaDomu/sa_domu_entry
+  - city: {fileID: 0}
+    kind: 2
+    destinationId: ft_atlantis_gate_camp
+    displayName:
+      tableName: UI_GameMenu
+      entryKey: map.destination.ft_atlantis_gate_camp
+      englishFallback: Atlantis Camp
+      italianFallback: Campo di Atlantide
+    discoveryFlag: GF05_GATE_CAMP_OPEN
+    position: {x: 0.42345887, y: 0.42083475}
+    markerIcon: {fileID: 0}
+    markerIconSize: 40
+    requiredProgressFlag: GF05_GATE_CAMP_OPEN
+    sceneName: 
+    arrivalId: 
+    verifiedRoute: 
+  - city: {fileID: 0}
+    kind: 3
+    destinationId: sarchittu
+    displayName:
+      tableName: UI_GameMenu
+      entryKey: map.destination.sarchittu
+      englishFallback: "Piscadoris de S\u2019Archittu"
+      italianFallback: "Piscadoris de S\u2019Archittu"
+    discoveryFlag: world.location.sarchittu.revealed
+    position: {x: 0.3867619, y: 0.88846976}
+    markerIcon: {fileID: 21300000, guid: 336f9c3a5d5ba72b3a302bcb59fdc655, type: 3}
+    markerIconSize: 40
+    requiredProgressFlag: 
+    sceneName: 
+    arrivalId: 
+    verifiedRoute: 
+  - city: {fileID: 0}
+    kind: 3
+    destinationId: campo_entroterra
+    displayName:
+      tableName: UI_GameMenu
+      entryKey: map.destination.campo_entroterra
+      englishFallback: Sa domu de Milis
+      italianFallback: Sa domu de Milis
+    discoveryFlag: world.location.campo_entroterra.revealed
+    position: {x: 0.5670915, y: 0.78148884}
+    markerIcon: {fileID: 21300000, guid: 9b4ededba65a98c5f9e923a9c9c13d17, type: 3}
+    markerIconSize: 40
+    requiredProgressFlag: 
+    sceneName: 
+    arrivalId: 
+    verifiedRoute: 
+  - city: {fileID: 0}
+    kind: 3
+    destinationId: agartha
+    displayName:
+      tableName: UI_GameMenu
+      entryKey: map.destination.agartha
+      englishFallback: "Sa Cit\xE0 de is Corrus"
+      italianFallback: "Sa Cit\xE0 de is Corrus"
+    discoveryFlag: world.location.agartha.revealed
+    position: {x: 0.77250767, y: 0.7854731}
+    markerIcon: {fileID: 21300000, guid: 7a2f9da3dbb385029a504566edb64584, type: 3}
+    markerIconSize: 52
+    requiredProgressFlag: 
+    sceneName: 
+    arrivalId: 
+    verifiedRoute: 
+  - city: {fileID: 0}
+    kind: 3
+    destinationId: malu_entu
+    displayName:
+      tableName: UI_GameMenu
+      entryKey: map.destination.malu_entu
+      englishFallback: "S\u2019Abissu de Malu Entu"
+      italianFallback: "S\u2019Abissu de Malu Entu"
+    discoveryFlag: world.location.malu_entu.revealed
+    position: {x: 0.09424917, y: 0.5296345}
+    markerIcon: {fileID: 21300000, guid: 7a2f9da3dbb385029a504566edb64584, type: 3}
+    markerIconSize: 52
+    requiredProgressFlag: 
+    sceneName: 
+    arrivalId: 
+    verifiedRoute: 
+  - city: {fileID: 0}
+    kind: 3
+    destinationId: atlantide
+    displayName:
+      tableName: UI_GameMenu
+      entryKey: map.destination.atlantide
+      englishFallback: Atlantide
+      italianFallback: Atlantide
+    discoveryFlag: GF01_PACT_ACTIVE
+    position: {x: 0.40095887, y: 0.43333474}
+    markerIcon: {fileID: 21300000, guid: 748acef1415f3358fa80d0e2174cd004, type: 3}
+    markerIconSize: 52
+    requiredProgressFlag: 
+    sceneName: 
+    arrivalId: 
+    verifiedRoute: 
+  areaPlacements:
+  - area: {fileID: 11400000, guid: e17cc07f69b9e5abfa144481c0862c31, type: 2}
+    revealedLocationId: 
+    mapRegion:
+      serializedVersion: 2
+      x: 0.39895886
+      y: 0.43133473
+      width: 0.004
+      height: 0.004
+    routeSegments: []
+  - area: {fileID: 11400000, guid: f23772b5c8d627007af311f1b120bc67, type: 2}
+    revealedLocationId: atlantide
+    mapRegion:
+      serializedVersion: 2
+      x: 0.39795887
+      y: 0.43033475
+      width: 0.006
+      height: 0.006
+    routeSegments: []
+  - area: {fileID: 11400000, guid: b10ef91fed7a60a1fad635a2aa362485, type: 2}
+    revealedLocationId: 
+    mapRegion:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    routeSegments:
+    - worldStart: {x: 0, y: -21}
+      worldEnd: {x: 0, y: 22}
+      mapStart: {x: 0.40095887, y: 0.43333474}
+      mapEnd: {x: 0.3115009, y: 0.42963308}
+    - worldStart: {x: 0, y: 22}
+      worldEnd: {x: 0, y: 37}
+      mapStart: {x: 0.3115009, y: 0.42963308}
+      mapEnd: {x: 0.26996735, y: 0.42593142}
+    - worldStart: {x: 0, y: 37}
+      worldEnd: {x: 0, y: 46}
+      mapStart: {x: 0.26996735, y: 0.42593142}
+      mapEnd: {x: 0.25399408, y: 0.39260232}
+    - worldStart: {x: 0, y: 46}
+      worldEnd: {x: -18, y: 46}
+      mapStart: {x: 0.25399408, y: 0.39260232}
+      mapEnd: {x: 0.2462904, y: 0.43630174}
+    - worldStart: {x: -18, y: 46}
+      worldEnd: {x: -38, y: 46}
+      mapStart: {x: 0.2462904, y: 0.43630174}
+      mapEnd: {x: 0.2432904, y: 0.43630174}
+    - worldStart: {x: -18, y: 46}
+      worldEnd: {x: -18, y: 58}
+      mapStart: {x: 0.2462904, y: 0.43630174}
+      mapEnd: {x: 0.26517615, y: 0.4740813}
+    - worldStart: {x: 0, y: 46}
+      worldEnd: {x: 10, y: 46}
+      mapStart: {x: 0.25399408, y: 0.39260232}
+      mapEnd: {x: 0.25559065, y: 0.34445244}
+  - area: {fileID: 11400000, guid: c2688ce29ed8ff1b1909d4d8e888c40f, type: 2}
+    revealedLocationId: 
+    mapRegion:
+      serializedVersion: 2
+      x: 0.2417904
+      y: 0.43480173
+      width: 0.003
+      height: 0.003
+    routeSegments: []

@@ -21,15 +21,18 @@ MonoBehaviour:
   description:
     tableName: GameData
     entryKey: item.open_knot.description
-    englishFallback: Evasion +8.
-    italianFallback: Schiva +8.
+    englishFallback: Evasion +8 points while equipped.
+    italianFallback: "Elusione +8 punti mentre \xE8 equipaggiato."
   category: 1
   rarity: 2
   maximumQuantity: 1
   purchasePrice: -1
-  icon: {fileID: 0}
+  salePrice: -1
+  icon: {fileID: 21300000, guid: c569aecaa97c1ce80857b4525f882921, type: 3}
   effectKind: 4
   primaryValue: 8
   secondaryValue: 0
   affectedDamageType: 0
+  elementalResistanceConfigured: 0
+  affectedElements: 0
   conditionId: 

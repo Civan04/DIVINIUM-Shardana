@@ -1,0 +1,34 @@
+{
+  "title": "Sotto la stessa volta",
+  "pattern_rows": 28,
+  "speed": 7,
+  "time_signature": "7/8",
+  "quarter_rows": 4,
+  "bar_rows": 14,
+  "sample_tuning_cents": {
+    "recorder_c5.wav": -5,
+    "cello_d3.wav": -16,
+    "viola_c5.wav": 2,
+    "pizz_c4.wav": -9,
+    "harp_c4.wav": 4
+  },
+  "palette": "Archi in primo piano, organo discreto, pizzicato e pelle; niente piano o voce",
+  "names": [
+    "Viole tema",
+    "Organo basso",
+    "Organo quinta",
+    "Violoncelli",
+    "Pizzicato",
+    "Pelle grave",
+    "Pelle piccola",
+    "Arpa eco"
+  ],
+  "stem": "Demonic",
+  "module_sha256": "370c5c94218c7daa1693eb92e3ae24ff4535181db607ad01bb457f7dcb1cf435",
+  "sample_manifest": "../Samples/Sources.json",
+  "instrument_count": 8,
+  "sample_count": 9,
+  "sample_manifest_sha256": "03aef53e4377d3d704624156638792d7f1a90592b566318ed8d8c425df5e6ebb",
+  "audio_origin": "Original score; CC0 VCSL and VSCO-2-CE samples, native Furnace YMZ280B; no piano, vocals or authenticated Sardinian recordings",
+  "status": "user_approved_direction_reference_not_integrated"
+}

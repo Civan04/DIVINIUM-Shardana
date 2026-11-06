@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: ordeal_ritual_slash
   m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Combat.TechniqueDefinition
   techniqueId: enemy.ordeal_ritual_slash
+  element: 0
   displayName:
     tableName: GameData
     entryKey: technique.enemy.ordeal_ritual_slash.name
@@ -21,17 +22,21 @@ MonoBehaviour:
   description:
     tableName: GameData
     entryKey: technique.enemy.ordeal_ritual_slash.description
-    englishFallback: A physical strike that causes Bleeding.
-    italianFallback: Un colpo fisico che causa Sanguinamento.
+    englishFallback: A non-elemental strike that causes Bleeding.
+    italianFallback: Un colpo non elementale che causa Sanguinamento.
   unlockLevel: 1
+  requiredProgressFlag: 
   energyCost: 25
   initiativePriority: 0
   target: 3
   allowSelfTarget: 1
   oncePerBattle: 0
+  requiresPreparation: 0
+  allowCritical: 1
   hits:
   - scalingStat: 1
     damageType: 1
+    element: 0
     coefficient: 1.15
     baseAccuracy: 100
     infallible: 0

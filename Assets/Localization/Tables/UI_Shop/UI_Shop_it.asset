@@ -130,6 +130,74 @@ MonoBehaviour:
     m_Localized: Unico
     m_Metadata:
       m_Items: []
+  - m_Id: 36468756188729344
+    m_Localized: Acquista
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36468756213895168
+    m_Localized: Vendi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36468756213895169
+    m_Localized: La tua borsa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36468756213895170
+    m_Localized: Non ci sono oggetti da mostrare.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36468756213895171
+    m_Localized: Prezzo di vendita
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36468756213895172
+    m_Localized: Vendi - {0} Bronzo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36468756213895173
+    m_Localized: Indietro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36468756213895174
+    m_Localized: Conferma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36468756213895175
+    m_Localized: Annulla
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36468756213895176
+    m_Localized: Acquistare {0} x{1} per {2} Bronzo?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36468756213895177
+    m_Localized: Vendere {0} x{1} per {2} Bronzo?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36468756213895178
+    m_Localized: Vendita completata.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36468756213895179
+    m_Localized: Questo oggetto non puo essere venduto.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36468756213895180
+    m_Localized: Rimuovi questo Talismano dall'equipaggiamento prima di venderlo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36468756213895181
+    m_Localized: Hai raggiunto il limite di Bronzo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36468756213895182
+    m_Localized: Gli oggetti o il prezzo sono cambiati. Ricontrolla la transazione.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36468756213895183
+    m_Localized: '{0} disponibili'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

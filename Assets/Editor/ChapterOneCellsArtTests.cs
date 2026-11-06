@@ -1,4 +1,5 @@
 using System.Linq;
+using DiviniumShardana.Mapping;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -73,7 +74,9 @@ namespace DiviniumShardana.Editor.Tests
                 Assert.That(bounds.size.x, Is.EqualTo(width).Within(.001f));
                 Assert.That(bounds.size.y, Is.EqualTo(height).Within(.001f));
                 Assert.That(bounds.size.z, Is.EqualTo(depth).Within(.001f));
-                Assert.That(prefab.GetComponentsInChildren<MonoBehaviour>(), Is.Empty);
+                Assert.That(prefab.GetComponentsInChildren<MonoBehaviour>().Where(value => !(value is MapSightSurface)), Is.Empty);
+                if (name == "CellsGate2")
+                    Assert.That(prefab.GetComponent<MapSightSurface>()?.BlocksSight, Is.False);
             }
             finally { Object.DestroyImmediate(instance); }
         }

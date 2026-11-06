@@ -26,6 +26,7 @@ MonoBehaviour:
       possono essere critici.
   category: 0
   defaultDurationRounds: 1
+  countApplicationRound: 1
   stackPolicy: 0
   dispelGroup: 1
   persistence: 0
@@ -37,4 +38,4 @@ MonoBehaviour:
     value: 0.2
   - effectKind: 17
     value: 0
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: c6da9d8837ec57441bafffa72d6a44f7, type: 3}

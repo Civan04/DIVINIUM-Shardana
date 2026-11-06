@@ -401,7 +401,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5646187991040
-    m_Localized: La sequenza prevista viene risolta in modo deterministico.
+    m_Localized: Le azioni si risolvono in base a Velocita e priorita.
     m_Metadata:
       m_Items: []
   - m_Id: 5646187991041
@@ -692,8 +692,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 25049197162500096
-    m_Localized: "Scegli un comando per Kaelo, poi conferma. L'ordine delle azioni
-      dipende dalla Velocit\xE0 e dal comando scelto."
+    m_Localized: Scegli un comando per Kaelo e il bersaglio, se richiesto. Il turno
+      parte dopo l'ultima scelta. Puoi tornare indietro prima di completarla.
     m_Metadata:
       m_Items: []
   - m_Id: 25049197162500097
@@ -736,20 +736,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 25049197162500105
-    m_Localized: "Occhio rivela i dettagli delle intenzioni fino alla conferma della
-      tua prossima selezione. Il Marchio sul bersaglio dura 3 round. Il prossimo
-      attacco di Kaelo contro di lui non mancher\xE0."
+    m_Localized: Occhio analizza affinita e resistenze della formazione presente,
+      non le azioni future. Il Marchio sul bersaglio dura 3 round. Il prossimo attacco
+      di Kaelo contro di lui non manchera.
     m_Metadata:
       m_Items: []
   - m_Id: 25308632380313600
-    m_Localized: "Scegli un'azione per ogni alleato in grado di agire, poi conferma
-      il gruppo. L'ordine di esecuzione dipende da Velocit\xE0 e comando, non dall'ordine
-      in cui li selezioni."
+    m_Localized: Scegli un'azione per ogni alleato in grado di agire. Dopo l'ultima
+      scelta valida il turno parte. Velocita e comando determinano chi agisce prima.
     m_Metadata:
       m_Items: []
   - m_Id: 25349281494306816
-    m_Localized: "Controlla chi ricever\xE0 l'effetto prima di confermare. Gli attacchi
-      e i comandi di supporto non hanno gli stessi bersagli."
+    m_Localized: Controlla il bersaglio prima di sceglierlo. Gli attacchi e i comandi
+      di supporto non hanno gli stessi destinatari.
     m_Metadata:
       m_Items: []
   - m_Id: 25349281532055552
@@ -764,13 +763,13 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 25349281532055554
-    m_Localized: 'Controlla la previsione delle azioni: scegliere Consiglio non garantisce
-      che Jonah agisca prima di Kaelo.'
+    m_Localized: 'Velocita e priorita determinano chi agisce prima: scegliere Consiglio
+      non garantisce che Jonah anticipi Kaelo.'
     m_Metadata:
       m_Items: []
   - m_Id: 25349281532055555
-    m_Localized: "Il Regolatore ha scelto Valvola Chiusa. La protezione entrer\xE0
-      in effetto quando eseguir\xE0 il comando."
+    m_Localized: Le protezioni hanno effetto soltanto dopo che il comando e stato
+      eseguito.
     m_Metadata:
       m_Items: []
   - m_Id: 25349281532055556
@@ -784,9 +783,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 25382450658512896
-    m_Localized: "Il bersaglio dell'Affondo pu\xF2 usare Difendi o Schiva. Puoi anche
-      mettere KO la guardia con asta prima del rilascio. Controlla l'ordine delle
-      azioni."
+    m_Localized: Difendi o Schiva possono aiutare contro un Affondo preparato. Mettere
+      KO la guardia con asta prima del rilascio lo annulla.
     m_Metadata:
       m_Items: []
   - m_Id: 25382450658512897
@@ -890,6 +888,146 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 32725731461533700
     m_Localized: '{0} | PS {1}/{2} | Energia {3}/{4}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32919440836759552
+    m_Localized: Fisico x{0} | Angelico x{1} | Demoniaco x{2}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32919440866119680
+    m_Localized: In carica
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32921052930084864
+    m_Localized: Formazione analizzata
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33243008267161600
+    m_Localized: Esperienza dello scontro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33243008296521728
+    m_Localized: Oggetti dello scontro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33243008296521729
+    m_Localized: Missioni
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33243008296521730
+    m_Localized: Bronzo dello scontro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33243008296521731
+    m_Localized: Bronzo perso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33243008296521732
+    m_Localized: Esito dell'incontro registrato.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33243008296521733
+    m_Localized: Livello {0} -> {1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33243008296521734
+    m_Localized: Livello {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33243008296521735
+    m_Localized: +{0} ESP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33243008296521736
+    m_Localized: 'Ricevuti: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33243008296521737
+    m_Localized: 'In attesa di spazio: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33243008296521738
+    m_Localized: Nessun oggetto ricevuto.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33243868195950592
+    m_Localized: Livello dopo tutte le ricompense
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33255368197378048
+    m_Localized: 'Round rimanenti: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33255368218349568
+    m_Localized: 'Valore effetto: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33269835656302592
+    m_Localized: Nessun effetto attivo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33269835677274112
+    m_Localized: Affinita non analizzate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33269835677274113
+    m_Localized: Biologico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33269835677274114
+    m_Localized: Costrutto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33269835677274115
+    m_Localized: Divino
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33269835677274116
+    m_Localized: Manifestazione
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33269835677274117
+    m_Localized: Neutro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33269835677274118
+    m_Localized: Fisico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33269835677274119
+    m_Localized: Angelico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33269835677274120
+    m_Localized: Demoniaco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33269835677274121
+    m_Localized: PS {0}/{1}  |  Energia {2}/{3}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33343264925388800
+    m_Localized: Conferma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33343264954748928
+    m_Localized: ???
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33432090070978560
+    m_Localized: Fino alla prossima azione
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33432090075172864
+    m_Localized: 'Protezione movimento: disponibile'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33432090075172865
+    m_Localized: 'Protezione movimento: consumata'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33442279532761088
+    m_Localized: Fino alla prossima tecnica eseguita
     m_Metadata:
       m_Items: []
   references:

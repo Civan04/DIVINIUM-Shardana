@@ -47,6 +47,26 @@ MonoBehaviour:
     m_Localized: Torna al menu principale
     m_Metadata:
       m_Items: []
+  - m_Id: 32988310117257216
+    m_Localized: Ultimo salvataggio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32988310142423040
+    m_Localized: Nessun salvataggio disponibile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32988310142423041
+    m_Localized: Nessun punto di ripresa disponibile.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32988310142423042
+    m_Localized: Ripresa non riuscita. I dati salvati non sono stati sovrascritti.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32988310142423043
+    m_Localized: Questa scena non e disponibile. Scegli un'altra opzione di ripresa.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -1,4 +1,5 @@
 using System;
+using DiviniumShardana.Combat;
 using DiviniumShardana.Mapping;
 using UnityEngine;
 using UnityEngine.UI;
@@ -35,13 +36,28 @@ namespace DiviniumShardana.UI
 
         public void SetExpanded(bool expanded)
         {
+            float contentHeight = 0f;
+            int count = 0;
+            var group = listContent != null ? listContent.GetComponent<VerticalLayoutGroup>() : null;
+            if (listContent != null)
+                foreach (RectTransform child in listContent)
+                    if (child.gameObject.activeSelf)
+                    {
+                        // LayoutUtility ignores disabled hierarchies while reopening a collapsed section.
+                        var row = child.GetComponent<LayoutElement>();
+                        contentHeight += row != null && row.preferredHeight >= 0
+                            ? Mathf.Max(row.minHeight, row.preferredHeight)
+                            : LayoutUtility.GetPreferredHeight(child);
+                        count++;
+                    }
+            if (count > 0 && group != null) contentHeight += group.padding.vertical + group.spacing * (count - 1);
             if (scrollRoot != null)
             {
-                scrollRoot.SetActive(expanded);
+                scrollRoot.SetActive(expanded && count > 0);
             }
             if (layoutElement != null)
             {
-                layoutElement.preferredHeight = expanded ? expandedHeight : 56f;
+                layoutElement.preferredHeight = expanded && count > 0 ? Mathf.Min(expandedHeight, 64f + contentHeight) : 56f;
             }
             if (chevronText != null)
             {
@@ -68,6 +84,31 @@ namespace DiviniumShardana.UI
         public Text missionsTabLabel;
         public Text inventoryTabLabel;
         public Text partyTabLabel;
+        public RectTransform tabUnderline;
+
+        private RectTransform selectedTab;
+        private readonly Vector3[] tabCorners = new Vector3[4];
+
+        public void SelectTabUnderline(Button button)
+        {
+            selectedTab = button != null ? (RectTransform)button.transform : null;
+            AlignTabUnderline();
+        }
+
+        private void LateUpdate() => AlignTabUnderline();
+
+        private void AlignTabUnderline()
+        {
+            if (tabUnderline == null || selectedTab == null) return;
+            var parent = (RectTransform)tabUnderline.parent;
+            selectedTab.GetWorldCorners(tabCorners);
+            float left = parent.InverseTransformPoint(tabCorners[0]).x;
+            float right = parent.InverseTransformPoint(tabCorners[3]).x;
+            var position = tabUnderline.anchoredPosition;
+            position.x = left - parent.rect.xMin;
+            tabUnderline.anchoredPosition = position;
+            tabUnderline.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, right - left);
+        }
 
         [Header("Panels")]
         public CanvasGroup mapPanel;
@@ -77,6 +118,23 @@ namespace DiviniumShardana.UI
 
         [Header("Map")]
         public MapView fullMapView;
+        public CanvasGroup localMapRoot;
+        public CanvasGroup worldMapRoot;
+        public WorldMapView worldMapView;
+        public Button localMapButton;
+        public Button worldMapButton;
+        public Text localMapLabel;
+        public Text worldMapLabel;
+        public Button mapDestinationsButton;
+        public Text mapDestinationsLabel;
+        public CanvasGroup mapDestinationsPopup;
+        public bool mapDestinationsPinned;
+        public Button mapDestinationsCloseButton;
+        public Button mapDestinationsBackdropButton;
+        public CanvasGroup mapSelectionPanel;
+        public Button mapSelectionCloseButton;
+        public Button mapZoomInButton;
+        public Button mapZoomOutButton;
         public Text mapAreaNameText;
         public Text mapExplorationText;
         public Text knownLocationsTitleText;
@@ -113,8 +171,11 @@ namespace DiviniumShardana.UI
         public GameMenuQuestObjectiveItem questObjectiveTemplate;
         public Text questRewardsTitleText;
         public Text questRewardsText;
+        public RectTransform questRewardsContent;
+        public CombatRewardRowView questRewardTemplate;
         public Button questTrackButton;
         public Text questTrackButtonLabel;
+        public Button questBackButton;
 
         [Header("Inventory")]
         public Text inventoryBronzeLabelText;
@@ -147,11 +208,25 @@ namespace DiviniumShardana.UI
         public Text inventoryTargetLabelText;
         public Dropdown inventoryTargetDropdown;
         public Text inventoryTargetHealthText;
+        public Slider inventoryTargetHealthSlider;
+        public Text inventoryTargetStatusText;
         public Button inventoryUseButton;
         public Text inventoryUseButtonLabel;
         public Text inventoryFeedbackText;
+        public Button inventoryBackButton;
 
         [Header("Party")]
+        public CanvasGroup partyOverviewPanel;
+        public CanvasGroup partyCharacterPanel;
+        public RectTransform partyReserveSlotsContent;
+        public Text partyReserveTitleText;
+        public Text partyReserveCountText;
+        public Text partyOverviewStatusText;
+        public Button partyOverviewBackButton;
+        public Button partyDetailsBackButton;
+        public Button partyMoveButton;
+        public bool HasPartyOverview => partyOverviewPanel != null && partyCharacterPanel != null &&
+            partyReserveSlotsContent != null && partyOverviewBackButton != null && partyDetailsBackButton != null && partyMoveButton != null;
         public Text partyActiveTitleText;
         public Text partyActiveCountText;
         public RectTransform partySlotsContent;
@@ -167,6 +242,7 @@ namespace DiviniumShardana.UI
         public Image partyPortraitImage;
         public Text partyNameText;
         public Text partyRoleText;
+        public CombatIdentityIconView partyIdentityIcons;
         public Text partyLevelText;
         public Text partyActiveStateText;
         public Text partyDescriptionText;
@@ -224,6 +300,10 @@ namespace DiviniumShardana.UI
                 mapPanel != null &&
                 fullMapView != null &&
                 fullMapView.HasCoreReferences &&
+                localMapRoot != null && worldMapRoot != null && worldMapView != null &&
+                worldMapView.definition != null && worldMapView.definition.Artwork != null &&
+                localMapButton != null && worldMapButton != null &&
+                mapDestinationsButton != null && mapDestinationsPopup != null && mapSelectionPanel != null &&
                 markerListContent != null &&
                 markerListItemTemplate != null &&
                 mapZoomSlider != null &&

@@ -752,11 +752,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3525605379772436
-    m_Localized: Sa domu
+    m_Localized: Sa domu de Mari Ermi
     m_Metadata:
       m_Items: []
   - m_Id: 3525605379772437
-    m_Localized: Sa domu
+    m_Localized: Sa domu de Mari Ermi
     m_Metadata:
       m_Items: []
   - m_Id: 3525605379772438
@@ -944,7 +944,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6213930293104683
-    m_Localized: Technique initiative shift
+    m_Localized: Charge initiative shift
     m_Metadata:
       m_Items: []
   - m_Id: 6213930293104684
@@ -1001,6 +1001,131 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 6213930297298949
     m_Localized: Initiative modifier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33613355923509248
+    m_Localized: Analyze formation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34126005073842176
+    m_Localized: until the next action
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34136194539819008
+    m_Localized: until the next executed technique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34845678597804032
+    m_Localized: Zone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34845678635552768
+    m_Localized: World
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34845678635552769
+    m_Localized: Inns discovered
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34845678635552770
+    m_Localized: Inn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34845678635552771
+    m_Localized: No inns discovered
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34845678635552772
+    m_Localized: The inn's destination area is not available yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34845678635552773
+    m_Localized: Fast travel leads to previously visited inns, when permitted by
+      the story.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34845678635552774
+    m_Localized: Travel is not permitted at this point in the story.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35025005067079680
+    m_Localized: Destinations
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35025005096439808
+    m_Localized: Destinations discovered
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35025005096439809
+    m_Localized: No destinations discovered
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35025005096439810
+    m_Localized: Home
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35025005096439811
+    m_Localized: Camp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35025005096439812
+    m_Localized: The destination area is not available yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35025005096439813
+    m_Localized: Sa domu de Mari Ermi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35025005096439814
+    m_Localized: Atlantis Camp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35156784818130944
+    m_Localized: "Piscadoris de S\u2019Archittu"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35156784868462592
+    m_Localized: Sa domu de Milis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35156784868462593
+    m_Localized: "Sa Cit\xE0 de is Corrus"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35156784872656896
+    m_Localized: "S\u2019Abissu de Malu Entu"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35156784872656897
+    m_Localized: Atlantide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35156787477319680
+    m_Localized: Location
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35402389339475968
+    m_Localized: Reserves
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35402389394001920
+    m_Localized: Move to reserves
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35402389394001921
+    m_Localized: Reserves full
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35402389394001922
+    m_Localized: Swap member
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35402389394001923
+    m_Localized: Choose an active slot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35402389394001924
+    m_Localized: Change position
     m_Metadata:
       m_Items: []
   references:

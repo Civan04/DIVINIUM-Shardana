@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: jonah_sunken_kingdom
   m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Combat.TechniqueDefinition
   techniqueId: jonah.sunken_kingdom
+  element: 2
   displayName:
     tableName: GameData
     entryKey: technique.jonah.sunken_kingdom.name
@@ -21,24 +22,28 @@ MonoBehaviour:
   description:
     tableName: GameData
     entryKey: technique.jonah.sunken_kingdom.description
-    englishFallback: Deals Demonic damage to all enemies, removes one buff from each,
+    englishFallback: Deals Water damage to all enemies, removes one buff from each,
       and empowers the party.
-    italianFallback: Infligge danno Demoniaco a tutti i nemici, rimuove un buff da
+    italianFallback: Infligge danno da Acqua a tutti i nemici, rimuove un buff da
       ciascuno e potenzia il party.
   unlockLevel: 13
+  requiredProgressFlag: 
   energyCost: 100
   initiativePriority: 0
-  target: 6
+  target: 4
   allowSelfTarget: 1
   oncePerBattle: 0
+  requiresPreparation: 0
+  allowCritical: 1
   hits:
   - scalingStat: 2
     damageType: 3
+    element: 2
     coefficient: 1.8
     baseAccuracy: 100
     infallible: 0
     defenseIgnorePercent: 0
-    conditionalStatusId:
+    conditionalStatusId: 
     conditionalDamagePercent: 0
     conditionalDefenseIgnorePercent: 0
     consumeConditionalStatus: 0

@@ -114,7 +114,7 @@ namespace DiviniumShardana.Editor
                         StringComparison.OrdinalIgnoreCase))
                 {
                     marker.ConfigureFastTravelArrival(
-                        true,
+                        false,
                         arrivalPosition,
                         arrivalYaw);
                     return;

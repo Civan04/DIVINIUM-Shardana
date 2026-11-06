@@ -62,6 +62,14 @@ namespace DiviniumShardana.Editor
             SessionState.EraseString(ErrorKey);
             EditorSceneManager.OpenScene(
                 CheatRoomScenePath);
+            var session = UnityEngine.Object.FindFirstObjectByType<GameSaveSession>(FindObjectsInactive.Include);
+            if (session != null)
+            {
+                var data = new SerializedObject(session);
+                foreach (string field in new[] { "loadActiveSlotOnStart", "autoSaveOnQuit", "autoSaveOnPause" })
+                    data.FindProperty(field).boolValue = false;
+                data.ApplyModifiedPropertiesWithoutUndo();
+            }
             EditorApplication.EnterPlaymode();
         }
 
@@ -188,6 +196,9 @@ namespace DiviniumShardana.Editor
                     innService.Inventory == inventory,
                     "Gameplay inn services are incomplete.");
                 ValidateCityProgression();
+                var presentation = new SerializedObject(controller);
+                presentation.FindProperty("usePanelTransitions").boolValue = false;
+                presentation.ApplyModifiedPropertiesWithoutUndo();
 
                 inventory.RestoreSave(new GameSaveData());
                 inventory.SetBronze(2000);
@@ -352,6 +363,7 @@ namespace DiviniumShardana.Editor
         private static void RunTransactionAssertions()
         {
             view.purchaseButton.onClick.Invoke();
+            view.confirmButton.onClick.Invoke();
             Require(
                 inventory.GetQuantity("linen_bandage") == 1 &&
                 inventory.Bronze == 1960 &&
@@ -364,6 +376,7 @@ namespace DiviniumShardana.Editor
                 view.quantityValueText.text == "3",
                 "Purchase quantity controls did not reach three.");
             view.purchaseButton.onClick.Invoke();
+            view.confirmButton.onClick.Invoke();
             Require(
                 inventory.GetQuantity("linen_bandage") == 4 &&
                 inventory.Bronze == 1840,
@@ -462,7 +475,7 @@ namespace DiviniumShardana.Editor
             OpenShop();
             Require(
                 view.stockTitleText.text == "Merce disponibile" &&
-                view.closeButtonLabel.text == "X" &&
+                view.closeButtonLabel.text == "Indietro" &&
                 view.shopNameText.text ==
                     "Rifornitore di Salinas",
                 "Shop did not refresh from Unity Localization in Italian.");
@@ -481,7 +494,7 @@ namespace DiviniumShardana.Editor
                 innInteractable.GetPrompt() ==
                     "Riposa alla locanda - Gratis" &&
                 innMessage.StartsWith(
-                    "Il party ha riposato gratuitamente a Salinas.",
+                    "Il party ha riposato gratuitamente a " + salinas.DisplayName.Resolve() + ".",
                     StringComparison.Ordinal) &&
                 member.currentHealth == party.GetMaximumHealth(member),
                 "Inn did not refresh from Unity Localization in Italian.");
@@ -507,7 +520,7 @@ namespace DiviniumShardana.Editor
                 donigala.InnRestPrice == 80 &&
                 maimoni.InnRestPrice == 120 &&
                 salinas.Shop.Stock.Count == 4 &&
-                donigala.Shop.Stock.Count == 8 &&
+                donigala.Shop.Stock.Count == 9 &&
                 maimoni.Shop.Stock.Count == 11,
                 "Prototype city tiers do not expose the expected cumulative stock.");
             Require(
@@ -528,10 +541,10 @@ namespace DiviniumShardana.Editor
                 for (int j = 0; j < city.Shop.Stock.Count; j++)
                 {
                     Require(
-                        string.IsNullOrWhiteSpace(
-                            city.Shop.Stock[j]
-                                .RequiredProgressFlag),
-                        "City access is incorrectly duplicated by a stock flag.");
+                        city.Shop.Stock[j].RequiredProgressFlag ==
+                            (city.CityId == "maimoni" && city.Shop.Stock[j].Item.ItemId == "three_villages_preparation"
+                                ? GameProgressFlags.MaimoniAllied.ToLowerInvariant() : string.Empty),
+                        "Stock gates differ from the approved city/Preparato rules.");
                 }
             }
         }
@@ -559,7 +572,7 @@ namespace DiviniumShardana.Editor
                 innInteractable.GetPrompt() ==
                     "Rest at the inn - 40 Bronze" &&
                 insufficientMessage.Contains(
-                    "You need 40 Bronze to rest at Salinas.",
+                    "You need 40 Bronze to rest at " + salinas.DisplayName.Resolve() + ".",
                     StringComparison.Ordinal) &&
                 !innService.IsFreeRestUnlocked(salinas) &&
                 inventory.Bronze == salinas.InnRestPrice - 1 &&

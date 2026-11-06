@@ -1,0 +1,56 @@
+{
+  "status": "native_render_verified_see_README_for_approval_and_integration",
+  "furnace_version": "0.6.8.3",
+  "native_format": 127,
+  "module_sha256": "1cef7995a85dd23e3dc143beca0dd4c923ee726938a3ff1ce7ef5247a2cb27a7",
+  "sample_manifest_sha256": "03aef53e4377d3d704624156638792d7f1a90592b566318ed8d8c425df5e6ebb",
+  "audio_origin": "Experimental common-tuning comparison; same notes, samples, levels and instruments; only PCM center rates altered; not approved or integrated",
+  "sample_rate": 44100,
+  "channels": 2,
+  "pcm_bits": 16,
+  "time_signature": "6/8",
+  "quarter_bpm": 112.5,
+  "intro_seconds": 3.2,
+  "cycle_seconds": 25.6,
+  "runtime_opening_seconds": 28.8,
+  "runtime_opening_wrap_delta_full_scale": [
+    0.0,
+    0.0
+  ],
+  "postprocessing": "Exact cycle trimming; 4s preview-only fade, no loop fade or export normalization",
+  "checks": {
+    "preview": {
+      "duration_seconds": 32.0,
+      "peak_dbfs": -16.859652437832718,
+      "rms_dbfs": -29.367572696164167,
+      "clipped_samples": 0,
+      "stereo_difference_samples": 1334137
+    },
+    "loop": {
+      "duration_seconds": 25.6,
+      "peak_dbfs": -16.87813699394288,
+      "rms_dbfs": -28.579411453105557,
+      "clipped_samples": 0,
+      "stereo_difference_samples": 1071354,
+      "wrap_delta_full_scale": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "not_verified_by_renderer": [
+    "Artistic approval and physical speaker/headphone audition",
+    "Unity playback and integration: see operational note"
+  ],
+  "dotted_quarter_bpm": 75.0,
+  "Human_Preview.wav_sha256": "cc480506d78dcb8ced98a8f57a414cc9563032924a3bd80d0be70d8da965e0ce",
+  "Human_Loop.wav_sha256": "62bbfa7bfd8cd5a9857d989564354272145e0b2f43d6f90d48e09437ea8d3238",
+  "Human_Intro.wav_sha256": "2182874ac94286b8584c9ac55eadbdc3cd5388e9c91e2321c33438312e64b136",
+  "retained_reference": {
+    "file": "Human_Reference.wav",
+    "sha256": "cc480506d78dcb8ced98a8f57a414cc9563032924a3bd80d0be70d8da965e0ce",
+    "matches_approved_or_retained_preview_byte_for_byte": true
+  },
+  "export_retention": "Only the reference WAV is retained. Preview/Intro/Loop exports and native render cache are reproducible and removed after approval.",
+  "artistic_status": "user_approved_direction_reference"
+}

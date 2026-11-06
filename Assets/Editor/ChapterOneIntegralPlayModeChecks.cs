@@ -62,15 +62,14 @@ namespace DiviniumShardana.Editor
             yield return Walk(0f, -2f);
             yield return Interact(Object.FindObjectsByType<StorySequenceInteractable>(FindObjectsSortMode.None)
                 .Single(value => value.Sequence.SequenceId == ChapterOneContentBuilder.CellsSequenceId));
-            yield return Slides("gf01_cells_departure", 2);
+            yield return Dialogue(CellsOpeningDirector.DepartureId);
             yield return Ready("Chapter01_Arena");
             Require(new[] { "gf01_cell_wall", "gf01_cell_bowl", "gf01_cell_chains", "gf01_neighboring_cell" }
                 .All(id => !World.IsPointOfInterestDiscovered(id)), "Optional Cells inspections became required.");
             Debug.Log("C1 integral: Cells -> Arena, optional inspections skipped.");
-            yield return Walk(0f, -1.2f);
-            yield return Interact(Object.FindFirstObjectByType<WorldEncounterActor>());
+            yield return Dialogue(ArenaOpeningDirector.IntroductionId);
             yield return Battle(true);
-            yield return Slides("gf01_arena_fall", 2);
+            yield return Dialogue(ArenaOpeningDirector.FallId);
             yield return Ready("Chapter01_Veins");
             Require(Party.Members.All(member => member.currentHealth == Party.GetMaximumHealth(member)), "Authored post-Ordalia recovery missing.");
             yield return Walk(0f, -18.7f);
@@ -170,16 +169,19 @@ namespace DiviniumShardana.Editor
             {
                 Require(EditorApplication.timeSinceStartup < deadline, "Natural battle timed out: " + combat.CurrentSelectionMode);
                 Require(combat.Session.Outcome != CombatOutcome.Defeat, "Natural party defeated in " + combat.Session.Encounter.EncounterId);
-                if (NarrativeSlideshowController.IsPlaying)
-                { Require(ordeal && !pact, "Unexpected battle narrative."); yield return Slides("gf01_arena_pact", 6); pact = true; continue; }
+                if (DialogueController.IsDialogueActive)
+                { Require(ordeal && !pact, "Unexpected battle narrative."); yield return Dialogue("gf01_arena_pact"); pact = true; continue; }
+                rounds = combat.Session.RoundNumber - 1;
                 eye |= combat.Session.Party.Any(value => value.HasUsedTechnique("kaelo.eye_of_the_abyss"));
                 if (combat.View.presentationPlayer.IsPresenting || combat.View.presentationPlayer.IsOpening ||
-                    combat.View.presentationPlayer.IsClosing) { yield return null; continue; }
+                    combat.View.presentationPlayer.IsClosing || combat.View.panels.IsTransitioning) { yield return null; continue; }
                 string mode = combat.CurrentSelectionMode;
                 if (mode == "Commands")
                 {
                     var actor = combat.Session.GetNextUnplannedPartyCombatant();
                     var choices = Options(combat);
+                    if (!combat.IsActionMenuOpen)
+                    { Submit(choices.Single(value => value.Title == "Azione" || value.Title == "Action").Button); yield return null; continue; }
                     var heal = choices.FirstOrDefault(value => value.Title == "Cura" || value.Title == "Heal");
                     string command = ordeal && rounds < 4 ? new[] { "Difendi", "Schiva", "Attacca", "Cura" }[rounds] : "Attacca";
                     var choice = !ordeal && actor.CurrentHealth < actor.MaximumHealth * 0.55f && heal != null ? heal :
@@ -195,11 +197,6 @@ namespace DiviniumShardana.Editor
                     Submit((choices.FirstOrDefault(value => value.Title.Contains("asta")) ??
                         choices.FirstOrDefault(value => value.Title.Contains("Pulsatore")) ?? choices.First()).Button);
                 }
-                else if (mode == "Preview")
-                {
-                    Require(combat.Session.PlayerActions.Count == combat.Session.Party.Count(value => !value.IsDefeated), "Party did not queue every living member.");
-                    Submit(combat.View.confirmButton); rounds++;
-                }
                 else if (mode == "Result")
                 {
                     Require(combat.LastOutcomeResult?.CommitSucceeded == true, "Natural outcome failed to commit.");
@@ -211,7 +208,7 @@ namespace DiviniumShardana.Editor
             Debug.Log("C1 integral battle completed with real UI choices: " + encounterId + ", rounds=" + rounds);
         }
 
-        private static CombatOptionButtonView[] Options(CombatController combat) => combat.View.optionsContent
+        private static CombatOptionButtonView[] Options(CombatController combat) => combat.View.root
             .GetComponentsInChildren<CombatOptionButtonView>().Where(value => value.isActiveAndEnabled && value.Button.interactable).ToArray();
         private static IEnumerator Action(string id) => Interact(Object.FindObjectsByType<ContextualWorldInteractable>(FindObjectsSortMode.None)
             .Single(value => value.InteractionId == id.ToLowerInvariant()));
@@ -251,7 +248,11 @@ namespace DiviniumShardana.Editor
             {
                 Require(EditorApplication.timeSinceStartup < deadline, "Conversation did not finish: " + id);
                 Require(!dialogue.IsWaitingForChoice, "Minimum route unexpectedly requires a choice: " + id);
-                if (!dialogue.IsCurrentLineComplete) Submit(dialogue.View.AdvanceButton);
+                if (!dialogue.View.IsPresentationContentVisible || dialogue.View.TransitionOpacity > 0f ||
+                    !dialogue.View.AdvanceButton.isActiveAndEnabled)
+                { yield return null; continue; }
+                if (!dialogue.IsCurrentLineComplete)
+                { Submit(dialogue.View.AdvanceButton); yield return null; continue; }
                 if (dialogue.CurrentNode != null) lines.Add(dialogue.CurrentNode.nodeId);
                 Canvas.ForceUpdateCanvases();
                 Require(dialogue.View.LineText.cachedTextGenerator.characterCountVisible >= dialogue.View.LineText.text.TrimEnd().Length,
@@ -302,6 +303,20 @@ namespace DiviniumShardana.Editor
         {
             if (after == null) return false;
             if (before.value == after.value) return true;
+            if (before.key == "map.fast_travel.visited_destinations")
+            {
+                var oldTravel = JsonUtility.FromJson<TravelDiscovery>(before.value);
+                var newTravel = JsonUtility.FromJson<TravelDiscovery>(after.value);
+                if (oldTravel == null || newTravel == null || (oldTravel.version != 1 && oldTravel.version != 2) ||
+                    newTravel.version != 2 || oldTravel.visitedDestinationIds == null || newTravel.visitedDestinationIds == null ||
+                    newTravel.visitedInnIds == null) return false;
+                // The v2 extension must retain legacy markers without inventing visited inns.
+                return new HashSet<string>(oldTravel.visitedDestinationIds, StringComparer.OrdinalIgnoreCase)
+                    .SetEquals(newTravel.visitedDestinationIds) && (oldTravel.version == 1
+                        ? newTravel.visitedInnIds.Count == 0
+                        : new HashSet<string>(oldTravel.visitedInnIds ?? new List<string>(), StringComparer.OrdinalIgnoreCase)
+                            .IsSubsetOf(newTravel.visitedInnIds));
+            }
             if (!before.key.StartsWith("map.discovery.", StringComparison.Ordinal)) return false;
             // Restore reveals the arrival neighbourhood; previously explored cells must never disappear.
             var oldMap = JsonUtility.FromJson<MapDiscovery>(before.value);
@@ -328,5 +343,7 @@ namespace DiviniumShardana.Editor
         private static void Require(bool condition, string message) { if (!condition) throw new InvalidOperationException(message); }
         [Serializable] private sealed class Inventory { public List<InventoryItemSaveData> items; }
         [Serializable] private sealed class MapDiscovery { public int version; public int resolution; public string discoveredBits; }
+        [Serializable] private sealed class TravelDiscovery
+        { public int version; public List<string> visitedDestinationIds; public List<string> visitedInnIds; }
     }
 }

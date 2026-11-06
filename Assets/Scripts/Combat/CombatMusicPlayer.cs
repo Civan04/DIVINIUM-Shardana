@@ -10,6 +10,8 @@ namespace DiviniumShardana.Combat
         [Header("Audio")]
         [SerializeField] private AudioSource audioSource;
         [SerializeField] private AudioClip genericBattleClip;
+        [SerializeField] private AudioSource introSource;
+        [SerializeField] private AudioClip genericBattleIntro;
         [SerializeField] private AudioMixerGroup musicMixerGroup;
 
         [Header("Presentation")]
@@ -19,14 +21,20 @@ namespace DiviniumShardana.Combat
 
         private Coroutine fadeRoutine;
         private bool isStopping;
+        private bool narrativeMuted;
 
         public AudioSource AudioSource => audioSource;
+        public AudioSource IntroSource => introSource;
+        public AudioClip GenericBattleIntro => genericBattleIntro;
+        public double LoopStartsAt { get; private set; }
+        public bool IsNarrativeMuted => narrativeMuted;
         public AudioClip GenericBattleClip => genericBattleClip;
         public AudioMixerGroup MusicMixerGroup => musicMixerGroup;
         public AudioClip CurrentClip => audioSource != null
             ? audioSource.clip
             : null;
-        public bool IsPlaying => audioSource != null && audioSource.isPlaying;
+        public bool IsPlaying => LoopStartsAt > 0 || (audioSource != null && audioSource.isPlaying) ||
+            (introSource != null && introSource.isPlaying);
         public bool IsStopping => isStopping;
         public float TargetVolume => volume;
         public float FadeInDuration => fadeInDuration;
@@ -49,7 +57,16 @@ namespace DiviniumShardana.Combat
             ConfigureSource();
         }
 
-        public void PlayEncounter(EncounterDefinition encounter)
+        public void ConfigureIntro(AudioSource source, AudioClip clip)
+        {
+            if (source != null && source == audioSource)
+                throw new System.ArgumentException("Battle intro and loop require distinct sources.");
+            introSource = source;
+            genericBattleIntro = clip;
+            ConfigureSource();
+        }
+
+        public void PlayEncounter(EncounterDefinition encounter, bool continueIfPlaying = false)
         {
             AudioClip clip = encounter != null
                 ? encounter.ResolveBattleMusic(genericBattleClip)
@@ -59,16 +76,31 @@ namespace DiviniumShardana.Combat
                 Stop();
                 return;
             }
+            if (continueIfPlaying && IsPlaying && !isStopping && CurrentClip == clip) return;
 
             EnsureSource();
             StopFade();
             audioSource.Stop();
+            introSource?.Stop();
+            narrativeMuted = false;
             audioSource.clip = clip;
-            audioSource.volume = Application.isPlaying &&
+            SetGain(Application.isPlaying &&
                 fadeInDuration > 0f
                     ? 0f
-                    : volume;
-            audioSource.Play();
+                    : volume);
+            AudioClip intro = encounter != null
+                ? encounter.ResolveBattleMusicIntro(genericBattleIntro) : genericBattleIntro;
+            LoopStartsAt = 0;
+            if (intro != null && introSource != null)
+            {
+                double start = AudioSettings.dspTime + .1;
+                LoopStartsAt = start + (double)intro.samples / intro.frequency;
+                introSource.clip = intro;
+                introSource.PlayScheduled(start);
+                introSource.SetScheduledEndTime(LoopStartsAt);
+                audioSource.PlayScheduled(LoopStartsAt);
+            }
+            else audioSource.Play();
             isStopping = false;
 
             if (Application.isPlaying && fadeInDuration > 0f)
@@ -90,10 +122,10 @@ namespace DiviniumShardana.Combat
             {
                 return;
             }
-            if (!audioSource.isPlaying)
+            if (!IsPlaying)
             {
                 StopFade();
-                audioSource.volume = volume;
+                SetGain(volume);
                 return;
             }
             if (immediate || !Application.isPlaying || !isActiveAndEnabled || fadeOutDuration <= 0f)
@@ -116,8 +148,23 @@ namespace DiviniumShardana.Combat
             if (audioSource != null)
             {
                 audioSource.Stop();
-                audioSource.volume = volume;
             }
+            introSource?.Stop();
+            LoopStartsAt = 0;
+            narrativeMuted = false;
+            SetGain(volume);
+        }
+
+        public void SetNarrativeMuted(bool muted)
+        {
+            if (narrativeMuted == muted) return;
+            narrativeMuted = muted;
+            if (!IsPlaying || isStopping) return;
+            StopFade();
+            float target = muted ? 0f : volume;
+            if (Application.isPlaying && isActiveAndEnabled)
+                fadeRoutine = StartCoroutine(FadeRoutine(target, .35f, false));
+            else SetGain(target);
         }
 
         private void EnsureSource()
@@ -139,9 +186,25 @@ namespace DiviniumShardana.Combat
             audioSource.playOnAwake = false;
             audioSource.loop = true;
             audioSource.spatialBlend = 0f;
-            audioSource.ignoreListenerPause = true;
+            // Intro and loop must freeze on the same DSP clock when focus is lost.
+            audioSource.ignoreListenerPause = false;
             audioSource.priority = 64;
             audioSource.outputAudioMixerGroup = musicMixerGroup;
+            if (introSource != null)
+            {
+                introSource.playOnAwake = false;
+                introSource.loop = false;
+                introSource.spatialBlend = 0f;
+                introSource.ignoreListenerPause = false;
+                introSource.priority = 64;
+                introSource.outputAudioMixerGroup = musicMixerGroup;
+            }
+        }
+
+        private void SetGain(float gain)
+        {
+            if (audioSource != null) audioSource.volume = gain;
+            if (introSource != null) introSource.volume = gain;
         }
 
         private IEnumerator FadeRoutine(
@@ -156,20 +219,23 @@ namespace DiviniumShardana.Combat
             while (audioSource != null && elapsed < duration)
             {
                 elapsed += Time.unscaledDeltaTime;
-                audioSource.volume = Mathf.Lerp(
+                SetGain(Mathf.Lerp(
                     startVolume,
                     targetVolume,
-                    Mathf.Clamp01(elapsed / duration));
+                    Mathf.Clamp01(elapsed / duration)));
                 yield return null;
             }
 
             if (audioSource != null)
             {
-                audioSource.volume = targetVolume;
+                SetGain(targetVolume);
                 if (stopWhenComplete)
                 {
                     audioSource.Stop();
-                    audioSource.volume = volume;
+                    introSource?.Stop();
+                    LoopStartsAt = 0;
+                    narrativeMuted = false;
+                    SetGain(volume);
                 }
             }
 

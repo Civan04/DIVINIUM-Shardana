@@ -23,8 +23,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 684167168
-    m_Localized: Reveals type, resistances and intent, then applies Abyssal Mark
-      for three rounds. Kaelo's next attack cannot miss.
+    m_Localized: Analyzes the current enemy formation's affinities and resistances.
+      Marks one enemy for three rounds. Kaelo's next attack against that enemy cannot
+      miss.
     m_Metadata:
       m_Items: []
   - m_Id: 684167169
@@ -32,8 +33,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 684167170
-    m_Localized: Deals 2.20 ATK Physical damage. Against a Marked target it consumes
-      the Mark, ignores 35% DEF and applies Fracture.
+    m_Localized: Deals 2.20 ATK non-elemental damage. Against a Marked target it
+      consumes the Mark, ignores 35% DEF and applies Fracture.
     m_Metadata:
       m_Items: []
   - m_Id: 688361472
@@ -41,7 +42,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 688361473
-    m_Localized: Strikes once with Physical damage and once with Demonic damage.
+    m_Localized: Strikes once with non-elemental damage and once with Neikos damage.
       Marked targets take 15% more damage and keep the Mark.
     m_Metadata:
       m_Items: []
@@ -68,7 +69,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 688361479
-    m_Localized: Deals 1.00 TEC Demonic damage to all enemies, reduces ATK and SPD,
+    m_Localized: Deals 1.00 TEC Water damage to all enemies, reduces ATK and SPD,
       and delays charged actions.
     m_Metadata:
       m_Items: []
@@ -86,8 +87,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 688361483
-    m_Localized: Deals Demonic damage to all enemies, removes one buff from each,
-      and empowers the party.
+    m_Localized: Deals Water damage to all enemies, removes one buff from each, and
+      empowers the party.
     m_Metadata:
       m_Items: []
   - m_Id: 688361484
@@ -95,8 +96,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 688361485
-    m_Localized: Deals 0.70 ATK Physical damage to all enemies, Provokes them and
-      reduces ATK for one round.
+    m_Localized: Deals 0.70 ATK Earth damage to all enemies, Provokes them and lowers
+      ATK for one round. Provoke affects subsequent compatible choices, not actions
+      already chosen.
     m_Metadata:
       m_Items: []
   - m_Id: 688361486
@@ -166,8 +168,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 688361501
-    m_Localized: Removes one control effect, advances an ally in the timeline and
-      grants Evasion.
+    m_Localized: Removes one control effect, advances an ally's pending action by
+      25 Initiative and grants 15 Evasion until their next action.
     m_Metadata:
       m_Items: []
   - m_Id: 688361502
@@ -175,7 +177,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 688361503
-    m_Localized: Deals 1.10 ATK Physical damage and applies Bound for two rounds,
+    m_Localized: Deals 1.10 ATK non-elemental damage and applies Bound for two rounds,
       reduced against bosses.
     m_Metadata:
       m_Items: []
@@ -193,8 +195,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 688361507
-    m_Localized: Removes all controls and reorders remaining allied actions without
-      granting extra turns.
+    m_Localized: Removes controls and moves allies who have yet to act immediately
+      after Tiria. Allies who already acted gain 20 Energy. No extra turns.
     m_Metadata:
       m_Items: []
   - m_Id: 688361508
@@ -269,15 +271,21 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 688361524
-    m_Localized: Restores 25% of one party member's maximum HP.
+    m_Localized: 'A strip of tightly woven linen.
+
+      Restores 25% of a conscious
+      ally''s maximum HP, in or out of battle.'
     m_Metadata:
       m_Items: []
   - m_Id: 688361525
-    m_Localized: Medicinal Poultice
+    m_Localized: Helichrysum Poultice
     m_Metadata:
       m_Items: []
   - m_Id: 688361526
-    m_Localized: Restores 50% of one party member's maximum HP.
+    m_Localized: 'A fragrant herbal poultice wrapped in linen.
+
+      Restores 50%
+      of a conscious ally''s maximum HP, in or out of battle.'
     m_Metadata:
       m_Items: []
   - m_Id: 688361527
@@ -285,23 +293,33 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 688361528
-    m_Localized: Fully restores one party member's HP.
+    m_Localized: 'A carefully sealed preparation.
+
+      Fully restores one conscious
+      ally''s HP, in or out of battle. Does not revive.'
     m_Metadata:
       m_Items: []
   - m_Id: 688361529
-    m_Localized: Clear Infusion
+    m_Localized: Myrtle Infusion
     m_Metadata:
       m_Items: []
   - m_Id: 688361530
-    m_Localized: Removes one common status.
+    m_Localized: 'A small flask of myrtle infusion.
+
+      Removes one common negative
+      modifier, in or out of battle. Does not remove control or unique effects.'
     m_Metadata:
       m_Items: []
   - m_Id: 688361531
-    m_Localized: Purified Salt
+    m_Localized: Saltpan Salt
     m_Metadata:
       m_Items: []
   - m_Id: 688361532
-    m_Localized: Removes all common statuses.
+    m_Localized: 'Pale grains gathered from the saltpans.
+
+      Removes all common
+      negative modifiers, in or out of battle. Does not remove control or unique
+      effects.'
     m_Metadata:
       m_Items: []
   - m_Id: 688361533
@@ -309,7 +327,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 688361534
-    m_Localized: Revives one KO party member at 25% HP.
+    m_Localized: 'Sharp-smelling salts sealed in a small vessel.
+
+      In battle,
+      revives one KO ally with 25% of their maximum HP.'
     m_Metadata:
       m_Items: []
   - m_Id: 688361535
@@ -317,7 +338,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 688361536
-    m_Localized: Revives one KO party member at 50% HP.
+    m_Localized: 'A breath held inside a sealed vessel.
+
+      In battle, revives
+      one KO ally with 50% of their maximum HP.'
     m_Metadata:
       m_Items: []
   - m_Id: 688361537
@@ -325,7 +349,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 688361538
-    m_Localized: Restores 30 Energy.
+    m_Localized: 'A fragment that vibrates faintly to the touch.
+
+      In battle,
+      restores 30 Energy to one conscious ally, up to their maximum.'
     m_Metadata:
       m_Items: []
   - m_Id: 688361539
@@ -333,7 +360,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 688361540
-    m_Localized: Restores 60 Energy.
+    m_Localized: 'A dense core recovered from the Veins.
+
+      In battle, restores
+      60 Energy to one conscious ally, up to their maximum.'
     m_Metadata:
       m_Items: []
   - m_Id: 688361541
@@ -341,31 +371,43 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 688361542
-    m_Localized: Applies Vigor for three rounds.
+    m_Localized: 'Fine bronze dust in a small pouch.
+
+      In battle, grants Vigor:
+      Attack +20% for three rounds.'
     m_Metadata:
       m_Items: []
   - m_Id: 688361543
-    m_Localized: Still Water
+    m_Localized: Spring Water
     m_Metadata:
       m_Items: []
   - m_Id: 688361544
-    m_Localized: Raises DEF by 20% for three rounds.
+    m_Localized: 'Clear spring water sealed in a stoppered flask.
+
+      In battle,
+      increases Defense by 20% for three rounds.'
     m_Metadata:
       m_Items: []
   - m_Id: 688361545
-    m_Localized: Golden Sip
+    m_Localized: Strawberry Tree Sip
     m_Metadata:
       m_Items: []
   - m_Id: 688361546
-    m_Localized: Applies Focus for three rounds.
+    m_Localized: 'An amber-coloured strawberry tree preparation kept in a small flask.
+
+      In
+      battle, grants Focus: Technique +20% for three rounds.'
     m_Metadata:
       m_Items: []
   - m_Id: 688361547
-    m_Localized: Taut Cord
+    m_Localized: Asphodel Cord
     m_Metadata:
       m_Items: []
   - m_Id: 688361548
-    m_Localized: Applies Haste for three rounds.
+    m_Localized: 'A cord woven from dry asphodel fibres.
+
+      In battle, grants
+      Haste: Speed +20% for three rounds.'
     m_Metadata:
       m_Items: []
   - m_Id: 688361549
@@ -373,7 +415,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 688361550
-    m_Localized: Raises one eligible party member by one level outside battle.
+    m_Localized: 'A fragment holding the echo of a memory.
+
+      Outside battle,
+      grants one level up to the current level cap, preserving remaining EXP. Cannot
+      be used on Jonah and does not heal or revive.'
     m_Metadata:
       m_Items: []
   - m_Id: 688361551
@@ -389,7 +435,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 688361554
-    m_Localized: DEF +10%.
+    m_Localized: Defense +10% while equipped.
     m_Metadata:
       m_Items: []
   - m_Id: 688361555
@@ -397,7 +443,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 688361556
-    m_Localized: ATK +10%.
+    m_Localized: Attack +10% while equipped.
     m_Metadata:
       m_Items: []
   - m_Id: 688361557
@@ -405,7 +451,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 688361558
-    m_Localized: TEC +10%.
+    m_Localized: Technique +10% while equipped.
     m_Metadata:
       m_Items: []
   - m_Id: 688361559
@@ -413,7 +459,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 688361560
-    m_Localized: Evasion +8.
+    m_Localized: Evasion +8 points while equipped.
     m_Metadata:
       m_Items: []
   - m_Id: 688361561
@@ -421,7 +467,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 688361562
-    m_Localized: Accuracy +5 and critical chance +3%.
+    m_Localized: Accuracy +5 points and critical chance +3 percentage points.
     m_Metadata:
       m_Items: []
   - m_Id: 688361563
@@ -449,7 +495,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 688361569
-    m_Localized: Coppa Comune
+    m_Localized: Cup of Rest
     m_Metadata:
       m_Items: []
   - m_Id: 688361570
@@ -473,11 +519,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 688361575
-    m_Localized: Frammento Bianco
+    m_Localized: White Shard
     m_Metadata:
       m_Items: []
   - m_Id: 688361576
-    m_Localized: Angelic damage received -15%.
+    m_Localized: Fire and Air damage received -15%.
     m_Metadata:
       m_Items: []
   - m_Id: 688361577
@@ -485,23 +531,23 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 688361578
-    m_Localized: Demonic damage received -15%.
+    m_Localized: Water and Neikos damage received -15%.
     m_Metadata:
       m_Items: []
   - m_Id: 688361579
-    m_Localized: Pietra Nuda
+    m_Localized: Basalt Stone
     m_Metadata:
       m_Items: []
   - m_Id: 688361580
-    m_Localized: Physical damage received -12%.
+    m_Localized: Non-elemental damage received -12%.
     m_Metadata:
       m_Items: []
   - m_Id: 688361581
-    m_Localized: Corda del Guidatore
+    m_Localized: Helmsman's Rope
     m_Metadata:
       m_Items: []
   - m_Id: 688361582
-    m_Localized: Negates the first control effect each battle.
+    m_Localized: Negates the first compatible control effect in each battle.
     m_Metadata:
       m_Items: []
   - m_Id: 688361583
@@ -650,7 +696,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 731527760023570
-    m_Localized: Speed +20%, Evasion +10 and cancels the next control.
+    m_Localized: Speed +20% and Evasion +10 for two rounds. Prevents the first slow,
+      immobilize or delay without removing the bonuses.
     m_Metadata:
       m_Items: []
   - m_Id: 731527760023571
@@ -794,7 +841,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 731527764217879
-    m_Localized: Attack and Speed -15%; pending Techniques lose 20 Initiative.
+    m_Localized: Attack and Speed -15%; pending charged techniques lose 20 Initiative.
     m_Metadata:
       m_Items: []
   - m_Id: 731527764217880
@@ -818,7 +865,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 731527764217885
-    m_Localized: A physical strike that causes Bleeding.
+    m_Localized: A non-elemental strike that causes Bleeding.
     m_Metadata:
       m_Items: []
   - m_Id: 731527764217886
@@ -850,7 +897,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 731527768412163
-    m_Localized: Angelic damage to the party that applies Slowed.
+    m_Localized: Air damage to the party that applies Slowed.
     m_Metadata:
       m_Items: []
   - m_Id: 731527768412164
@@ -858,7 +905,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 731527768412165
-    m_Localized: A concentrated Angelic discharge.
+    m_Localized: A concentrated Air discharge.
     m_Metadata:
       m_Items: []
   - m_Id: 731527768412166
@@ -874,7 +921,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 731527768412169
-    m_Localized: A heavy Angelic strike that causes Fracture.
+    m_Localized: A heavy Water strike that causes Fracture.
     m_Metadata:
       m_Items: []
   - m_Id: 731527768412170
@@ -990,15 +1037,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1347314329817088
-    m_Localized: Salinas
+    m_Localized: Salinas de Putzu Idu
     m_Metadata:
       m_Items: []
   - m_Id: 1347314334011392
-    m_Localized: "Donig\xE0la"
+    m_Localized: "Cisternas de Donig\xE0la"
     m_Metadata:
       m_Items: []
   - m_Id: 1347314334011393
-    m_Localized: Maimoni
+    m_Localized: "Mem\xF2ria de Maimoni"
     m_Metadata:
       m_Items: []
   - m_Id: 1347314334011394
@@ -1316,6 +1363,118 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 32955779737161731
     m_Localized: Raggiungi la grata e interagisci.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34328723835031552
+    m_Localized: Non-elemental
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34328723868585984
+    m_Localized: Fire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34328723868585985
+    m_Localized: Water
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34328723868585986
+    m_Localized: Earth
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34328723868585987
+    m_Localized: Air
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34328723868585988
+    m_Localized: Philotes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34328723868585989
+    m_Localized: Neikos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34328723868585990
+    m_Localized: Unverified element
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34328723868585991
+    m_Localized: Unverified
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34328723868585992
+    m_Localized: Human
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34328723868585993
+    m_Localized: Angelic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34328723868585994
+    m_Localized: Demonic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34328723868585995
+    m_Localized: Human / Angelic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34328723868585996
+    m_Localized: Human / Demonic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34328723868585997
+    m_Localized: Angelic / Demonic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34328723868585998
+    m_Localized: Artificial construct
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37308818216423424
+    m_Localized: Piscadoris de S'Archittu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37308818245783552
+    m_Localized: Piscadoris de S'Archittu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37308818245783553
+    m_Localized: Prototype supplies. Availability is for testing, not final campaign
+      balance.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37308818556162048
+    m_Localized: "Sa Cit\xE0 de is Corrus"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37308818556162049
+    m_Localized: "Sa Cit\xE0 de is Corrus"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37308818556162050
+    m_Localized: Prototype supplies. Availability is for testing, not final campaign
+      balance.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37308818820403200
+    m_Localized: S'Abissu de Malu Entu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37308818820403201
+    m_Localized: S'Abissu de Malu Entu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37308818820403202
+    m_Localized: Prototype supplies. Availability is for testing, not final campaign
+      balance.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37585394837458944
+    m_Localized: Small inscribed weight
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37585394862624768
+    m_Localized: A small weight recovered from the confiscated objects in the cell.
+      Its engraved surface can be felt beneath a thumb.
     m_Metadata:
       m_Items: []
   references:

@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: silar_shared_water
   m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Combat.TechniqueDefinition
   techniqueId: silar.shared_water
+  element: 5
   displayName:
     tableName: GameData
     entryKey: technique.silar.shared_water.name
@@ -24,11 +25,14 @@ MonoBehaviour:
     englishFallback: Heals the party and removes one common status from every ally.
     italianFallback: Cura il party e rimuove uno status comune da ogni alleato.
   unlockLevel: 7
+  requiredProgressFlag: 
   energyCost: 40
   initiativePriority: 0
   target: 2
   allowSelfTarget: 1
   oncePerBattle: 0
+  requiresPreparation: 0
+  allowCritical: 1
   hits: []
   effects:
   - effectKind: 0

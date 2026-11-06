@@ -1,0 +1,53 @@
+# Imagegen integrato: tavola di stile 01
+# Proposta visiva, non atlas definitivo. Nessun modello/API esterno.
+
+## Prompt iniziale
+
+Use case: ui-mockup / game icon art-direction sheet.
+Create ONE landscape art-direction board for the Italian 2.5D pixel-art RPG DIVINIUM: SHARDANA. This is a FIRST CONCEPT FOR APPROVAL, not a game screenshot and not a production spritesheet.
+Clean flat midnight background #11182B, light ivory lettering #F3E8CE, restrained antique-bronze separators #A9783C. Use simple, strongly legible pixel-art pictograms, hard pixel edges, no antialiasing inside the pictograms, flat 3-tone shading at most, consistent coarse pixel grid and outline thickness. Enlarge the pictograms for inspection. No photoreal stone texture, no glossy medals, no glow, no gradients, no bokeh, no decorative spirals. The existing game UI uses tiny simple light pixel silhouettes, so avoid intricate heraldry or tiny filigree.
+
+Title exactly: "DIVINIUM: SHARDANA"
+Subtitle exactly: "ICONE / TAVOLA 01"
+Small subtitle: "BOZZA DI STILE"
+
+MAIN LARGE SECTION on the left: a very clear regular hexagon, six pictograms at the six vertices, ONE neutral pictogram at the center. Connect the six outer vertices with very thin restrained bronze straight lines. NO arrows, NO effectiveness chart, NO fusion recipes.
+Outer pictograms and EXACT Italian labels:
+"FUOCO" = single compact orange-red flame.
+"ACQUA" = single turquoise water drop.
+"TERRA" = ochre rock with two clear flat facets.
+"ARIA" = two pale blue-grey curved gust strokes, not a cloud.
+"PHILOTES" = green sprout with two leaves, life and vitality, NOT soul magic or a holy symbol.
+"NEIKOS" = muted plum and grey small mushroom and broken leaf, natural decay, NOT an evil skull, demon or dark magic.
+CENTER: "NEUTRO" = plain light-grey round stone or compact impact glyph without elemental decoration. Tiny line beneath: "NON ELEMENTALE".
+Small footer under this section exactly: "Disposizione illustrativa, non rapporti di efficacia."
+Do NOT include electricity, metal, unlocks, upgrade trees or extra elements.
+
+RIGHT SECTION header: "NATURE"
+Three base pictograms, same pixel-art style:
+"UMANO" = simple human head silhouette, no helmet.
+"ANGELICO" = one geometric feather, no cross or halo.
+"DEMONIACO" = two simple horns, no skull or menacing face.
+Fourth generic sealed question-mark pictogram: "NON VERIFICATA".
+Keep nature visually distinct from elemental resonance.
+
+BOTTOM STRIP header: "MAPPA E OGGETTI"
+Five evenly spaced SAMPLE pictograms and labels:
+"NEGOZIO" = ancient market stall with a small cloth canopy, no currency sign.
+"LOCANDA" = small bed silhouette, not a temple or a hospital cross.
+"NPC" = simple small human bust inside a clean thin circle.
+"FASCIA DI LINO" = folded linen bandage, no modern medical cross.
+"BRONZO" = small stack of ancient bronze coins, no modern dollar sign.
+Bottom small note exactly: "Campioni visivi: da rifinire sulla griglia finale."
+
+Spacing must be generous, all labels fully readable, all pictograms consistent, no overlapping text. Keep actual icon samples relatively simple and usable at small sizes. All text in Italian as specified.
+
+## Revisione mirata
+
+Edit this icon style board, preserving its exact overall layout, all Italian labels, all other pictograms and colors. Make ONLY this correction: replace the grey stone at the center above NEUTRO with a SIMPLE FLAT IVORY NORMAL/NEUTRAL SYMBOL, a clean thick circular outline with a small solid dot at its center, a dark inner empty space and crisp pixel-art edges. It must look like a neutral abstract glyph, NOT a rock, NOT metal, NOT an orb, not a gear, not electricity, not an eye, not a target with multiple crosshairs. Its silhouette must be immediately distinguishable from the TERRA rock. No glow, no gradation. Keep the label NEUTRO and the small NON ELEMENTALE text exactly unchanged. Do not change anything else.
+
+## Provenienza
+
+Generazione ed editing: strumento image_gen integrato.
+Campioni non importati in Unity. Approvazione artistica ancora da ricevere.
+

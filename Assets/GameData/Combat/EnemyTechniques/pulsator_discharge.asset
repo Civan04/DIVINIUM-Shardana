@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: pulsator_discharge
   m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Combat.TechniqueDefinition
   techniqueId: enemy.pulsator_discharge
+  element: 4
   displayName:
     tableName: GameData
     entryKey: technique.enemy.pulsator_discharge.name
@@ -21,17 +22,21 @@ MonoBehaviour:
   description:
     tableName: GameData
     entryKey: technique.enemy.pulsator_discharge.description
-    englishFallback: A concentrated Angelic discharge.
+    englishFallback: A concentrated Air discharge.
     italianFallback: Una scarica Angelica concentrata.
   unlockLevel: 1
+  requiredProgressFlag: 
   energyCost: 40
   initiativePriority: 0
   target: 3
   allowSelfTarget: 1
   oncePerBattle: 0
+  requiresPreparation: 0
+  allowCritical: 1
   hits:
   - scalingStat: 2
     damageType: 2
+    element: 4
     coefficient: 1.55
     baseAccuracy: 100
     infallible: 0

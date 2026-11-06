@@ -1,0 +1,139 @@
+{
+  "date": "2026-11-06",
+  "status": "approved_tracks_integrated_runtime_verified",
+  "tracks": {
+    "Arena": {
+      "module_sha256": "d447da737b2b88b31669ad7c696df8d7d7b74c829d5d77e71f4272e33ead12be",
+      "reference_sha256": "901c11c9058b8ce1ac161a39d9f20b3a1dc14dcc1de712d251db146aa6c9c809",
+      "runtime_exports": [
+        {
+          "path": "Assets/Audio/Music/Arena/Arena_Intro.wav",
+          "sha256": "6a77e351452b413bfa677e90a5fcce468bf10db842dcc996313c345da64b8da6"
+        },
+        {
+          "path": "Assets/Audio/Music/Arena/Arena_Loop.wav",
+          "sha256": "6c85a9329f0a31d60eb5515b90a7995fa91183276c00f2ceda8e23b8b283a382"
+        }
+      ],
+      "checks": {
+        "preview": {
+          "duration_seconds": 106.66666666666667,
+          "peak_dbfs": -16.310510644344824,
+          "rms_dbfs": -30.30581384081278,
+          "clipped_samples": 0,
+          "stereo_difference_samples": 4560541
+        },
+        "loop": {
+          "duration_seconds": 85.33333333333333,
+          "peak_dbfs": -16.310510644344824,
+          "rms_dbfs": -30.10781996264859,
+          "clipped_samples": 0,
+          "stereo_difference_samples": 3673872,
+          "wrap_delta_full_scale": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "opening_seconds": 96.0,
+      "loop_seconds": 85.33333333333333
+    },
+    "Ordeal": {
+      "module_sha256": "20f0c70a5c003fe59d61acfa3a85cdb062dc0ef25d9a947de2a9a778547bdd0d",
+      "reference_sha256": "7577155c264e0e5efa4e2bd4361e47af23cbba95cbcf6ac9a28c77ec90a8125e",
+      "runtime_exports": [
+        {
+          "path": "Assets/Audio/Music/Ordeal/Ordeal_Intro.wav",
+          "sha256": "acfff9997ab5311e1cd131bef0e778e64db6ad5167602d43919c5fd39e725d94"
+        },
+        {
+          "path": "Assets/Audio/Music/Ordeal/Ordeal_Loop.wav",
+          "sha256": "3f64439ae49d1e68f8fcbb1da7a1ce4352d237498a5121cff36e79e3cf391d0c"
+        }
+      ],
+      "checks": {
+        "preview": {
+          "duration_seconds": 85.33333333333333,
+          "peak_dbfs": -13.156318996194196,
+          "rms_dbfs": -29.47091993203844,
+          "clipped_samples": 0,
+          "stereo_difference_samples": 3646188
+        },
+        "loop": {
+          "duration_seconds": 68.26666666666667,
+          "peak_dbfs": -13.174420891536707,
+          "rms_dbfs": -29.081254462307413,
+          "clipped_samples": 0,
+          "stereo_difference_samples": 2920402,
+          "wrap_delta_full_scale": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "opening_seconds": 76.8,
+      "loop_seconds": 68.26666666666667
+    },
+    "Battle": {
+      "module_sha256": "80b3707b3c4acf9ae981e3ef64d9410fe79bf6b3d76d2c0bd4768d209181e1ad",
+      "reference_sha256": "703b33215ea424e5fd17f6c9dfe806dff7215ed58759c7c58ef8a5195ac04736",
+      "runtime_exports": [
+        {
+          "path": "Assets/Audio/Music/Battle/Battle_Intro.wav",
+          "sha256": "6671b0eacb75727c5b0137e1b25e0e8aaa37f93f856163d72cba9ef215bb4a30"
+        },
+        {
+          "path": "Assets/Audio/Music/Battle/Battle_Loop.wav",
+          "sha256": "9b19c36831e1f088bd7dea47568189554cc2982ec6d7923e3a4a7d39ec3487bc"
+        }
+      ],
+      "checks": {
+        "preview": {
+          "duration_seconds": 74.66666666666667,
+          "peak_dbfs": -11.210647624495182,
+          "rms_dbfs": -26.887077251116448,
+          "clipped_samples": 0,
+          "stereo_difference_samples": 3115690
+        },
+        "loop": {
+          "duration_seconds": 59.733333333333334,
+          "peak_dbfs": -11.205830960678487,
+          "rms_dbfs": -26.597263024811994,
+          "clipped_samples": 0,
+          "stereo_difference_samples": 2492651,
+          "wrap_delta_full_scale": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "opening_seconds": 67.2,
+      "loop_seconds": 59.733333333333334
+    }
+  },
+  "policy": {
+    "Arena": "Scene-owned opening/loop during Cleito; fades on Warrior approach, no ceremony replay after combat. Cancelled prelude restores ambience.",
+    "Ordeal": "Encounter override, begins on approach, preserved through combat entry, ducked to silence during the Pact background, resumes without restart, stops on scripted completion.",
+    "Battle": "Generic opening/loop for common encounters; stops on results/escape/disable; no replacement of custom or Silent modes."
+  },
+  "verification": {
+    "unity_editmode": {
+      "result": "Passed",
+      "total": "1322",
+      "passed": "1322",
+      "failed": "0",
+      "skipped": "0"
+    },
+    "playmode": [
+      "Native approved common opening/loop DSP handoff and wrap; prelude cancellation; focus freeze; duck/resume; override/fallback/silent; Music/Master parameters; stop/retry/disable.",
+      "Combat smoke: selection, resolution, outcomes, escape, music start/stop.",
+      "New Game through Cells and natural Ordalia/Pact/escape into Veins, full recovery, commit retry and save/load."
+    ],
+    "listener_pcm_observable": false,
+    "physical_audition_in_unity": "not_verified; user listening to approved reference tracks is separate",
+    "new_full_chapter_playthrough": false,
+    "external_build": false,
+    "evidence_directory": "/home/ivan-pc/.cache/divinium-verification/approved-battle-integration-dwhak30r"
+  },
+  "retention": "One approved reference per master; six runtime PCM clips in Unity Assets; native/intermediate render files removed."
+}

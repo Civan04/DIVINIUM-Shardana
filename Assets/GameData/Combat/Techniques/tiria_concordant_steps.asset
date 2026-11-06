@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: tiria_concordant_steps
   m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Combat.TechniqueDefinition
   techniqueId: tiria.concordant_steps
+  element: 4
   displayName:
     tableName: GameData
     entryKey: technique.tiria.concordant_steps.name
@@ -26,11 +27,14 @@ MonoBehaviour:
     italianFallback: "Aumenta VEL e Schiva del party e annulla il primo rallentamento,
       immobilit\xE0 o ritardo su ogni alleato."
   unlockLevel: 14
+  requiredProgressFlag: 
   energyCost: 60
   initiativePriority: 0
   target: 2
   allowSelfTarget: 1
   oncePerBattle: 0
+  requiresPreparation: 0
+  allowCritical: 1
   hits: []
   effects:
   - effectKind: 6

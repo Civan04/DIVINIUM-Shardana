@@ -16,18 +16,23 @@ MonoBehaviour:
   displayName:
     tableName: GameData
     entryKey: item.taut_cord.name
-    englishFallback: Taut Cord
-    italianFallback: Corda tesa
+    englishFallback: Asphodel Cord
+    italianFallback: Corda d'asfodelo
   description:
     tableName: GameData
     entryKey: item.taut_cord.description
-    englishFallback: Applies Haste for three rounds.
-    italianFallback: Applica Celerità per tre round.
+    englishFallback: 'A cord woven from dry asphodel fibres.
+
+      In battle, grants
+      Haste: Speed +20% for three rounds.'
+    italianFallback: "Una corda intrecciata con fibre secche d'asfodelo.\nIn battaglia,
+      conferisce Rapidit\xE0: Velocit\xE0 +20% per tre round."
   category: 0
   rarity: 0
   maximumQuantity: 20
   purchasePrice: 100
-  icon: {fileID: 0}
+  salePrice: 50
+  icon: {fileID: 21300000, guid: 52017c047e0184be49714ccaab4a146d, type: 3}
   usageContext: 1
   target: 1
   effectKind: 5

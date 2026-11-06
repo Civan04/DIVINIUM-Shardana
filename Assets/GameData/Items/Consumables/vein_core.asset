@@ -21,13 +21,20 @@ MonoBehaviour:
   description:
     tableName: GameData
     entryKey: item.vein_core.description
-    englishFallback: Restores 60 Energy.
-    italianFallback: Ripristina 60 Energia.
+    englishFallback: 'A dense core recovered from the Veins.
+
+      In battle, restores
+      60 Energy to one conscious ally, up to their maximum.'
+    italianFallback: 'Un nucleo denso recuperato nelle Vene.
+
+      In battaglia,
+      ripristina 60 Energia a un alleato cosciente, entro il suo massimo.'
   category: 0
   rarity: 1
   maximumQuantity: 5
   purchasePrice: -1
-  icon: {fileID: 0}
+  salePrice: 150
+  icon: {fileID: 21300000, guid: b36061f95a15228ff92336cc0bd45a74, type: 3}
   usageContext: 1
   target: 1
   effectKind: 4

@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 1,
+  "status": "implemented_shared_combat_foundation",
+  "identityApproval": "user_2026-11-04",
+  "numericStatus": "shared_baseline_validated_with_native_matrix_and_c1",
+  "runtimeImport": true,
+  "levelUnlocks": "explicit_1_7_14_22_existing_story_gates_preserved",
+  "encounterProfiles": "respective_chapters",
+  "editorRoster": {
+    "status": "explicit_editor_build_verified_and_transferred",
+    "minimumJoinLevel": 1,
+    "unlockLevels": [1, 7, 14, 22],
+    "requiredProgressFlag": "",
+    "recruitment": "future_chapter_authored_not_granted_by_catalog_registration",
+    "legacyHundredPolicy": "explicit_balanced_endpoint_preserve_custom_anchor_unless_equal_to_previous_automatic_extrapolation",
+    "statOrder": "maxHealth_attack_defense_technique_speed_accuracy_evasion",
+    "companions": [
+      { "id": "kaelo", "existing": true, "levelHundred": { "maxHealth": 1060, "attack": 248, "defense": 74, "technique": 184, "speed": 198, "accuracy": 110, "evasion": 18 } },
+      { "id": "jonah", "existing": true, "levelHundred": { "maxHealth": 1062, "attack": 210, "defense": 99, "technique": 249, "speed": 184, "accuracy": 108, "evasion": 13 } },
+      { "id": "arua", "existing": true, "levelHundred": { "maxHealth": 1394, "attack": 200, "defense": 148, "technique": 122, "speed": 85, "accuracy": 103, "evasion": 4 } },
+      { "id": "silar", "existing": true, "levelHundred": { "maxHealth": 991, "attack": 97, "defense": 101, "technique": 271, "speed": 124, "accuracy": 106, "evasion": 9 } },
+      { "id": "tiria", "existing": true, "levelHundred": { "maxHealth": 878, "attack": 140, "defense": 71, "technique": 257, "speed": 241, "accuracy": 109, "evasion": 24 } },
+      { "id": "soria", "existing": false,
+        "levelOne": { "maxHealth": 115, "attack": 12, "defense": 16, "technique": 29, "speed": 22, "accuracy": 102, "evasion": 8 },
+        "levelThirty": { "maxHealth": 360, "attack": 37, "defense": 54, "technique": 100, "speed": 70, "accuracy": 106, "evasion": 14 },
+        "levelHundred": { "maxHealth": 951, "attack": 97, "defense": 76, "technique": 271, "speed": 186, "accuracy": 106, "evasion": 14 } },
+      { "id": "coren", "existing": false,
+        "levelOne": { "maxHealth": 150, "attack": 22, "defense": 26, "technique": 16, "speed": 11, "accuracy": 99, "evasion": 2 },
+        "levelThirty": { "maxHealth": 500, "attack": 74, "defense": 98, "technique": 55, "speed": 35, "accuracy": 103, "evasion": 4 },
+        "levelHundred": { "maxHealth": 1345, "attack": 200, "defense": 137, "technique": 149, "speed": 93, "accuracy": 103, "evasion": 4 } },
+      { "id": "meris", "existing": false,
+        "levelOne": { "maxHealth": 118, "attack": 26, "defense": 14, "technique": 15, "speed": 23, "accuracy": 105, "evasion": 10 },
+        "levelThirty": { "maxHealth": 394, "attack": 91, "defense": 50, "technique": 50, "speed": 72, "accuracy": 110, "evasion": 18 },
+        "levelHundred": { "maxHealth": 1060, "attack": 248, "defense": 70, "technique": 134, "speed": 190, "accuracy": 110, "evasion": 18 } }
+    ],
+    "leaderPreviews": [
+      { "ownerId": "marbas", "enemyId": "marbas_preview", "level": 30, "aiProfile": "Marbas", "elite": false, "statusResistance": 0, "experienceReward": 0, "bronzeReward": 0,
+        "stats": { "maxHealth": 403, "attack": 53, "defense": 71, "technique": 100, "speed": 68, "accuracy": 108, "evasion": 13 } },
+      { "ownerId": "vepar", "enemyId": "vepar_preview", "level": 30, "aiProfile": "Vepar", "elite": false, "statusResistance": 0, "experienceReward": 0, "bronzeReward": 0,
+        "stats": { "maxHealth": 394, "attack": 91, "defense": 53, "technique": 92, "speed": 68, "accuracy": 108, "evasion": 13 } }
+    ]
+  },
+  "techniqueDefaults": {
+    "initiativePriority": 0,
+    "allowSelfTarget": false,
+    "oncePerBattle": false,
+    "requiresPreparation": false,
+    "allowCritical": false
+  },
+  "hitDefaults": {
+    "damageType": "Physical",
+    "baseAccuracy": 100,
+    "infallible": false,
+    "defenseIgnorePercent": 0,
+    "conditionalStatusId": "",
+    "conditionalDamagePercent": 0,
+    "conditionalDefenseIgnorePercent": 0,
+    "consumeConditionalStatus": false,
+    "criticalWhenConditionalStatus": false
+  },
+  "effectDefaults": {
+    "recipient": "ActionTargets",
+    "primaryValue": 0,
+    "secondaryValue": 0,
+    "durationRounds": 0,
+    "requiresSuccessfulHit": false,
+    "requiresConditionalHit": false,
+    "excludeActor": false
+  },
+  "owners": [
+    { "id": "soria", "nameIt": "Sòria", "side": "Party", "role": "Healer", "nature": "Human", "bodyKind": "Organic", "element": "Air", "basicAttackElement": "None", "basicAttackCoefficient": 1.0, "baseCriticalChance": 0.05, "universalHeal": "repeatable_healer_rule" },
+    { "id": "coren", "nameIt": "Còren", "side": "Party", "role": "Tank", "nature": "HumanDemonic", "bodyKind": "Organic", "element": "Fire", "basicAttackElement": "None", "basicAttackCoefficient": 1.0, "baseCriticalChance": 0.05, "universalHeal": "once_per_battle_non_healer_rule" },
+    { "id": "meris", "nameIt": "Mèris", "side": "Party", "role": "Attacker", "nature": "HumanDemonic", "bodyKind": "Organic", "element": "Water", "basicAttackElement": "None", "basicAttackCoefficient": 1.0, "baseCriticalChance": 0.05, "universalHeal": "once_per_battle_non_healer_rule" },
+    { "id": "marbas", "nameIt": "Marbas", "side": "Enemy", "role": "Support", "nature": "Demonic", "bodyKind": "Organic", "element": "Philotes", "basicAttackElement": "None", "basicAttackCoefficient": 1.0, "baseCriticalChance": 0.03, "universalHeal": "not_in_ai_repertoire" },
+    { "id": "vepar", "nameIt": "Vepar", "side": "Enemy", "role": "Attacker", "nature": "Demonic", "bodyKind": "Organic", "element": "Neikos", "basicAttackElement": "None", "basicAttackCoefficient": 1.0, "baseCriticalChance": 0.03, "universalHeal": "not_in_ai_repertoire" }
+  ],
+  "techniques": [
+    {
+      "id": "soria.shore_aid", "ownerId": "soria", "nameIt": "Soccorso di riva", "element": "Air", "energyCost": 25,
+      "target": "SingleAlly", "allowSelfTarget": true, "selectionRule": "conscious_wounded_ally",
+      "hits": [], "effects": [ { "kind": "Heal", "primaryValue": 0.22, "secondaryValue": 0.9 } ]
+    },
+    {
+      "id": "soria.wave_of_relief", "ownerId": "soria", "nameIt": "Soffio di sollievo", "element": "Air", "energyCost": 40,
+      "target": "AllAllies", "allowSelfTarget": true, "selectionRule": "at_least_one_conscious_wounded_ally",
+      "hits": [], "effects": [ { "kind": "Heal", "primaryValue": 0.12, "secondaryValue": 0.6 } ]
+    },
+    {
+      "id": "soria.rescue_grip", "ownerId": "soria", "nameIt": "Presa di salvataggio", "element": "Air", "energyCost": 60,
+      "target": "SingleAlly", "oncePerBattle": true, "selectionRule": "defeated_ally_only",
+      "hits": [], "effects": [ { "kind": "Revive", "primaryValue": 0.5 } ]
+    },
+    {
+      "id": "soria.safe_landing", "ownerId": "soria", "nameIt": "Approdo sicuro", "element": "Air", "energyCost": 100,
+      "target": "AllAllies", "allowSelfTarget": true, "selectionRule": "at_least_one_conscious_ally_wounded_or_with_common_negative_effect",
+      "hits": [], "effects": [ { "kind": "RemoveOneCommonStatus" }, { "kind": "Heal", "primaryValue": 0.3, "secondaryValue": 0.9 } ]
+    },
+    {
+      "id": "coren.rooted_blow", "ownerId": "coren", "nameIt": "Colpo di brace", "element": "Fire", "energyCost": 25,
+      "target": "SingleEnemy", "allowCritical": true, "selectionRule": "conscious_enemy",
+      "hits": [ { "scalingStat": "Attack", "element": "Fire", "coefficient": 1.0 } ],
+      "effects": [ { "kind": "ApplyModifier", "recipient": "Actor", "modifierKind": "DefensePercent", "primaryValue": 0.25, "durationRounds": 2 } ]
+    },
+    {
+      "id": "coren.herd_shelter", "ownerId": "coren", "nameIt": "Riparo del focolare", "element": "Fire", "energyCost": 40,
+      "target": "AllAllies", "allowSelfTarget": true, "selectionRule": "at_least_one_conscious_ally_with_weaker_barrier",
+      "hits": [], "effects": [ { "kind": "ApplyBarrier", "primaryValue": 0.12, "secondaryValue": 0.3, "durationRounds": 2 } ]
+    },
+    {
+      "id": "coren.hold_the_line", "ownerId": "coren", "nameIt": "Cerchio di braci", "element": "Fire", "energyCost": 60,
+      "target": "AllAllies", "allowSelfTarget": true, "selectionRule": "conscious_allied_formation",
+      "hits": [], "effects": [ { "kind": "ApplyModifier", "modifierKind": "DamageTakenPercent", "primaryValue": -0.2, "durationRounds": 2 } ]
+    },
+    {
+      "id": "coren.last_bastion", "ownerId": "coren", "nameIt": "Ultimo bastione", "element": "Fire", "energyCost": 100,
+      "target": "AllAllies", "allowSelfTarget": true, "oncePerBattle": true, "selectionRule": "conscious_allied_formation",
+      "hits": [], "effects": [ { "kind": "ApplyBarrier", "primaryValue": 0.3, "secondaryValue": 0.6, "durationRounds": 2 }, { "kind": "ApplyStatus", "statusId": "clarity", "primaryValue": 1, "durationRounds": 2 } ]
+    },
+    {
+      "id": "meris.surf_slash", "ownerId": "meris", "nameIt": "Fendente di risacca", "element": "None", "energyCost": 25,
+      "target": "SingleEnemy", "allowCritical": true, "selectionRule": "conscious_enemy",
+      "hits": [ { "scalingStat": "Attack", "element": "None", "coefficient": 1.3 } ],
+      "effects": [ { "kind": "ApplyStatus", "statusId": "bleeding", "primaryValue": 1, "durationRounds": 2, "requiresSuccessfulHit": true } ]
+    },
+    {
+      "id": "meris.breaker_impact", "ownerId": "meris", "nameIt": "Urto dei frangenti", "element": "Water", "energyCost": 40,
+      "target": "AllEnemies", "allowCritical": true, "selectionRule": "conscious_enemy_formation",
+      "hits": [ { "scalingStat": "Attack", "element": "Water", "coefficient": 1.15 } ], "effects": []
+    },
+    {
+      "id": "meris.open_wound", "ownerId": "meris", "nameIt": "Ferita aperta", "element": "None", "energyCost": 60,
+      "target": "SingleEnemy", "allowCritical": true, "selectionRule": "conscious_enemy_bonus_not_required",
+      "hits": [ { "scalingStat": "Attack", "element": "None", "coefficient": 2.1, "conditionalStatusId": "bleeding", "conditionalDamagePercent": 0.25, "consumeConditionalStatus": true } ], "effects": []
+    },
+    {
+      "id": "meris.cutting_tide", "ownerId": "meris", "nameIt": "Marea tagliente", "element": "Water", "energyCost": 100,
+      "target": "AllEnemies", "allowCritical": true, "selectionRule": "conscious_enemy_formation",
+      "hits": [ { "scalingStat": "Attack", "element": "Water", "coefficient": 2.0 } ],
+      "effects": [ { "kind": "ApplyStatus", "statusId": "reduced_healing", "primaryValue": 1, "durationRounds": 2, "requiresSuccessfulHit": true } ]
+    },
+    {
+      "id": "marbas.modellers_incision", "ownerId": "marbas", "nameIt": "Incisione del modellatore", "element": "Philotes", "energyCost": 25,
+      "target": "SingleEnemy", "allowCritical": true, "selectionRule": "conscious_enemy",
+      "hits": [ { "scalingStat": "Technique", "element": "Philotes", "coefficient": 1.35 } ], "effects": []
+    },
+    {
+      "id": "marbas.living_binding", "ownerId": "marbas", "nameIt": "Legatura viva", "element": "Philotes", "energyCost": 35,
+      "target": "SingleEnemy", "selectionRule": "conscious_enemy_not_bound_respect_provoke",
+      "hits": [], "effects": [ { "kind": "ApplyStatus", "statusId": "bound", "primaryValue": 1, "durationRounds": 2 } ]
+    },
+    {
+      "id": "marbas.forced_mending", "ownerId": "marbas", "nameIt": "Ricucitura forzata", "element": "Philotes", "energyCost": 40,
+      "target": "SingleAlly", "allowSelfTarget": true, "oncePerBattle": true, "selectionRule": "conscious_wounded_organic_ally",
+      "hits": [], "effects": [ { "kind": "Heal", "primaryValue": 0.2 } ]
+    },
+    {
+      "id": "marbas.armoured_form", "ownerId": "marbas", "nameIt": "Forma corazzata", "element": "Philotes", "energyCost": 60,
+      "target": "Self", "allowSelfTarget": true, "selectionRule": "self_with_weaker_barrier",
+      "hits": [], "effects": [ { "kind": "ApplyBarrier", "primaryValue": 0.2, "durationRounds": 2 } ]
+    },
+    {
+      "id": "vepar.undertow_cut", "ownerId": "vepar", "nameIt": "Taglio di risacca", "element": "None", "energyCost": 25,
+      "target": "SingleEnemy", "allowCritical": true, "selectionRule": "conscious_enemy",
+      "hits": [ { "scalingStat": "Attack", "element": "None", "coefficient": 1.25 } ],
+      "effects": [ { "kind": "ApplyStatus", "statusId": "bleeding", "primaryValue": 1, "durationRounds": 2, "requiresSuccessfulHit": true } ]
+    },
+    {
+      "id": "vepar.tainted_waters", "ownerId": "vepar", "nameIt": "Acque guaste", "element": "Neikos", "energyCost": 40,
+      "target": "AllEnemies", "allowCritical": true, "selectionRule": "conscious_enemy_formation",
+      "hits": [ { "scalingStat": "Technique", "element": "Neikos", "coefficient": 1.0 } ],
+      "effects": [ { "kind": "ApplyStatus", "statusId": "reduced_healing", "primaryValue": 1, "durationRounds": 2, "requiresSuccessfulHit": true } ]
+    },
+    {
+      "id": "vepar.grasping_seabed", "ownerId": "vepar", "nameIt": "Presa del fondale", "element": "Neikos", "energyCost": 35,
+      "target": "SingleEnemy", "selectionRule": "conscious_enemy_not_bound_respect_provoke",
+      "hits": [], "effects": [ { "kind": "ApplyStatus", "statusId": "bound", "primaryValue": 1, "durationRounds": 1 } ]
+    },
+    {
+      "id": "vepar.shipwreck_surge", "ownerId": "vepar", "nameIt": "Risacca del naufragio", "element": "Water", "energyCost": 60,
+      "target": "AllEnemies", "oncePerBattle": true, "requiresPreparation": true, "selectionRule": "snapshot_conscious_enemy_formation",
+      "hits": [ { "scalingStat": "Technique", "element": "Water", "coefficient": 1.8 } ], "effects": []
+    }
+  ],
+  "aiPolicies": [
+    {
+      "ownerId": "marbas",
+      "implementationStatus": "implemented_session_local_adapter",
+      "startingEnergy": 30, "maximumEnergy": 100, "basicAttackEnergyGain": 10,
+      "cycle": [ "marbas.armoured_form", "marbas.modellers_incision", "marbas.living_binding" ],
+      "interrupt": { "techniqueId": "marbas.forced_mending", "maximumHealthRatio": 0.55, "requireAffordable": true },
+      "insufficientEnergy": "basic_attack_keep_goal",
+      "invalidGoal": "skip_up_to_one_cycle_then_basic_attack",
+      "cycleAdvance": "after_paid_attempt_or_invalid_goal_skip",
+      "singleEnemyTarget": "provoke_else_lowest_health_ratio_then_slot",
+      "healTarget": "lowest_health_ratio_eligible_organic_ally_then_slot",
+      "barrierRecast": "only_if_current_barrier_is_lower_and_three_rounds_since_previous_paid_cast",
+      "readPlayerPendingCommands": false
+    },
+    {
+      "ownerId": "vepar",
+      "implementationStatus": "implemented_session_local_adapter",
+      "startingEnergy": 30, "maximumEnergy": 100, "basicAttackEnergyGain": 10,
+      "cycle": [ "vepar.shipwreck_surge", "vepar.undertow_cut", "vepar.tainted_waters", "vepar.grasping_seabed" ],
+      "insufficientEnergy": "basic_attack_keep_goal",
+      "invalidGoal": "skip_up_to_one_cycle_then_basic_attack",
+      "cycleAdvance": "after_paid_attempt_or_invalid_goal_skip",
+      "singleEnemyTarget": "provoke_else_lowest_health_ratio_then_slot",
+      "controlRetarget": "skip_already_bound_except_provoke_forces_skip",
+      "chargeReleasePriority": "resolve_or_cancel_existing_charge_before_normal_cycle",
+      "afterChargeRelease": "one_basic_attack_before_normal_cycle",
+      "afterChargeCancellation": "one_basic_attack_before_normal_cycle",
+      "readPlayerPendingCommands": false
+    }
+  ]
+}

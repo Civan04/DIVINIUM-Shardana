@@ -90,7 +90,8 @@ namespace DiviniumShardana.Editor.Tests
             Assert.That(prefab, Is.Not.Null);
 
             InputGlyphDisplay[] displays =
-                prefab.GetComponentsInChildren<InputGlyphDisplay>(true);
+                prefab.GetComponentsInChildren<InputGlyphDisplay>(true)
+                    .Where(glyph => glyph.GetComponentInParent<UICommandGlyph>(true) == null).ToArray();
             Assert.That(displays.Length, Is.EqualTo(25));
             for (int i = 0; i < displays.Length; i++)
             {

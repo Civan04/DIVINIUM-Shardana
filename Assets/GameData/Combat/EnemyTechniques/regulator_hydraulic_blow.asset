@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: regulator_hydraulic_blow
   m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Combat.TechniqueDefinition
   techniqueId: enemy.regulator_hydraulic_blow
+  element: 2
   displayName:
     tableName: GameData
     entryKey: technique.enemy.regulator_hydraulic_blow.name
@@ -21,17 +22,21 @@ MonoBehaviour:
   description:
     tableName: GameData
     entryKey: technique.enemy.regulator_hydraulic_blow.description
-    englishFallback: A heavy Angelic strike that causes Fracture.
-    italianFallback: Un pesante colpo Angelico che causa Frattura.
+    englishFallback: A heavy Water strike that causes Fracture.
+    italianFallback: Un pesante colpo da Acqua che causa Frattura.
   unlockLevel: 1
+  requiredProgressFlag: 
   energyCost: 40
   initiativePriority: 0
   target: 3
   allowSelfTarget: 1
   oncePerBattle: 0
+  requiresPreparation: 0
+  allowCritical: 1
   hits:
   - scalingStat: 1
     damageType: 2
+    element: 2
     coefficient: 1.4
     baseAccuracy: 100
     infallible: 0

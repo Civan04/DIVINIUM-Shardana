@@ -21,13 +21,20 @@ MonoBehaviour:
   description:
     tableName: GameData
     entryKey: item.preserved_breath.description
-    englishFallback: Revives one KO party member at 50% HP.
-    italianFallback: Rianima un membro KO al 50% HP.
+    englishFallback: 'A breath held inside a sealed vessel.
+
+      In battle, revives
+      one KO ally with 50% of their maximum HP.'
+    italianFallback: 'Un respiro custodito in un recipiente sigillato.
+
+      In
+      battaglia, rianima un alleato KO con il 50% degli HP massimi.'
   category: 0
   rarity: 1
   maximumQuantity: 5
   purchasePrice: -1
-  icon: {fileID: 0}
+  salePrice: 200
+  icon: {fileID: 21300000, guid: ffd1a357b85a337328b5e132dae3026e, type: 3}
   usageContext: 1
   target: 1
   effectKind: 3

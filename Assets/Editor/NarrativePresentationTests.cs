@@ -157,6 +157,8 @@ namespace DiviniumShardana.Editor.Tests
                 view.canvas.renderMode = RenderMode.ScreenSpaceCamera; view.canvas.worldCamera = camera;
                 view.canvas.scaleFactor = Mathf.Sqrt((float)width / 1920 * height / 1080);
                 view.SetVisibleImmediate(true); view.SetWorldOverlay(false); view.SetWorldDialogue(false);
+                Assert.That(view.backgroundImage.color, Is.EqualTo(Color.white), "Slideshow illustration has a color tint.");
+                Assert.That(view.illustrationVeil.color.a, Is.Zero, "Slideshow illustration is darkened by the full-screen veil.");
                 view.skipLabel.text = "Salta"; view.continueLabel.text = ">";
                 var prologue = AssetDatabase.LoadAssetAtPath<NarrativeSlideshowDefinition>("Assets/GameData/Story/Chapter01/Slideshows/Prologue.asset");
                 foreach (var slide in prologue.Slides)

@@ -1,0 +1,52 @@
+{
+  "stem": "MainMenu",
+  "title": "La soglia del mare - Legami",
+  "speed": 10,
+  "pattern_rows": 72,
+  "quarter_rows": 4,
+  "bar_rows": 12,
+  "time_signature": "6/8",
+  "instrument_count": 8,
+  "sample_count": 12,
+  "module_sha256": "8f45b2fb3ae797bf294a2aababc00f03f544aa896360f24fe50fda3fda4eec9a",
+  "sample_manifest": "../Studies/Samples/Sources.json",
+  "sample_manifest_sha256": "03aef53e4377d3d704624156638792d7f1a90592b566318ed8d8c425df5e6ebb",
+  "additional_sample_manifests": [
+    {
+      "path": "../Prologue/Samples/Sources.json",
+      "sha256": "b8176d32c855d13fff8b6f449ecd70b8962357446ffafc2d4a4b6cee6f8e2e0d"
+    }
+  ],
+  "sample_tuning_cents": {
+    "recorder_c5.wav": -5,
+    "cello_d3.wav": -16,
+    "viola_c5.wav": 2,
+    "pizz_c4.wav": -9,
+    "harp_c4.wav": 4
+  },
+  "concept_approval_date": "2026-11-06",
+  "sections": [
+    {
+      "name": "Vicinanza",
+      "start_seconds": 12,
+      "duration_seconds": 24
+    },
+    {
+      "name": "Grandezza",
+      "start_seconds": 36,
+      "duration_seconds": 24
+    },
+    {
+      "name": "Ambiguita",
+      "start_seconds": 60,
+      "duration_seconds": 24
+    },
+    {
+      "name": "Legame",
+      "start_seconds": 84,
+      "duration_seconds": 24
+    }
+  ],
+  "audio_origin": "Original revised menu score; shared VCSL/VSCO-2-CE CC0 piano, strings, harp, recorder, quiet organ, pizzicato and sparse frame drum. No vocals or authenticated Sardinian recordings. Native Furnace YMZ280B.",
+  "status": "approved_full_track_integrated"
+}

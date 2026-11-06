@@ -17,8 +17,8 @@ MonoBehaviour:
   displayName:
     tableName: GameData
     entryKey: city.maimoni.name
-    englishFallback: Maimoni
-    italianFallback: Maimoni
+    englishFallback: "Mem\xF2ria de Maimoni"
+    italianFallback: "Mem\xF2ria de Maimoni"
   allianceProgressFlag: GF04_MAIMONI_ALLIED
   innRestPrice: 120
   shop: {fileID: 11400000, guid: d8b61cb00003fe18188520c7d46b0b2f, type: 2}

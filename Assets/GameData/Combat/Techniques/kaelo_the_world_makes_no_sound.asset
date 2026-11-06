@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: kaelo_the_world_makes_no_sound
   m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Combat.TechniqueDefinition
   techniqueId: kaelo.the_world_makes_no_sound
+  element: 6
   displayName:
     tableName: GameData
     entryKey: technique.kaelo.the_world_makes_no_sound.name
@@ -26,14 +27,18 @@ MonoBehaviour:
     italianFallback: Un colpo infallibile da 5,00 ATK che ignora il 50% DEF. Su un
       Marchiato infligge un critico e consuma il Marchio.
   unlockLevel: 22
+  requiredProgressFlag: 
   energyCost: 100
   initiativePriority: 0
   target: 3
   allowSelfTarget: 1
   oncePerBattle: 0
+  requiresPreparation: 0
+  allowCritical: 1
   hits:
   - scalingStat: 1
     damageType: 1
+    element: 6
     coefficient: 5
     baseAccuracy: 100
     infallible: 1

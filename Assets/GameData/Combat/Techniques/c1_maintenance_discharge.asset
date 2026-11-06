@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: c1_maintenance_discharge
   m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Combat.TechniqueDefinition
   techniqueId: c1.maintenance_discharge
+  element: 0
   displayName:
     tableName: GameData
     entryKey: technique.c1.maintenance_discharge.name
@@ -37,6 +38,7 @@ MonoBehaviour:
   hits:
   - scalingStat: 2
     damageType: 0
+    element: 0
     coefficient: 1.8
     baseAccuracy: 100
     infallible: 0

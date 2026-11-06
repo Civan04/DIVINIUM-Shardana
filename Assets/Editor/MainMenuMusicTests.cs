@@ -23,7 +23,7 @@ namespace DiviniumShardana.Editor.Tests
                 var serialized = new SerializedObject(controller);
                 var clip = serialized.FindProperty("menuMusicClip").objectReferenceValue as AudioClip;
                 Assert.That(AssetDatabase.GetAssetPath(clip), Is.EqualTo(MainMenuMusicBuilder.ClipPath));
-                Assert.That(clip.samples, Is.EqualTo(64 * 44100));
+                Assert.That(clip.samples, Is.EqualTo(96 * 44100));
                 Assert.That(clip.channels, Is.EqualTo(2));
                 Assert.That(serialized.FindProperty("menuMusicMixerGroup").objectReferenceValue.name, Is.EqualTo("Music"));
                 Assert.That(serialized.FindProperty("playMenuMusicOnAwake").boolValue, Is.True);

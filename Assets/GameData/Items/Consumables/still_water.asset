@@ -16,18 +16,25 @@ MonoBehaviour:
   displayName:
     tableName: GameData
     entryKey: item.still_water.name
-    englishFallback: Still Water
-    italianFallback: Acqua ferma
+    englishFallback: Spring Water
+    italianFallback: Acqua di fonte
   description:
     tableName: GameData
     entryKey: item.still_water.description
-    englishFallback: Raises DEF by 20% for three rounds.
-    italianFallback: Aumenta la DEF del 20% per tre round.
+    englishFallback: 'Clear spring water sealed in a stoppered flask.
+
+      In battle,
+      increases Defense by 20% for three rounds.'
+    italianFallback: 'Acqua limpida di fonte conservata in una fiasca chiusa.
+
+      In battaglia,
+      aumenta la Difesa del 20% per tre round.'
   category: 0
   rarity: 0
   maximumQuantity: 20
   purchasePrice: 90
-  icon: {fileID: 0}
+  salePrice: 45
+  icon: {fileID: 21300000, guid: 1cca527b0245b0cf786acbe30db0a7ab, type: 3}
   usageContext: 1
   target: 1
   effectKind: 5

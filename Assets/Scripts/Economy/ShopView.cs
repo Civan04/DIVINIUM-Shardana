@@ -45,6 +45,32 @@ namespace DiviniumShardana.Economy
         public Text feedbackText;
         public Text helpText;
 
+        [Header("Commerce Presentation")]
+        public CanvasGroup rootGroup;
+        public CanvasGroup commercePanel;
+        public Button buyModeButton;
+        public Text buyModeLabel;
+        public Button sellModeButton;
+        public Text sellModeLabel;
+        public ScrollRect detailsScrollRect;
+        public GameObject detailsContent;
+        public Text emptyText;
+        public GameObject quantityRoot;
+
+        [Header("Transaction Confirmation")]
+        public CanvasGroup confirmationPanel;
+        public Text confirmationText;
+        public Button confirmButton;
+        public Text confirmLabel;
+        public Button cancelButton;
+        public Text cancelLabel;
+
+        public bool HasCommerceReferences => rootGroup != null && commercePanel != null &&
+            buyModeButton != null && buyModeLabel != null && sellModeButton != null && sellModeLabel != null &&
+            detailsScrollRect != null && detailsContent != null && emptyText != null && quantityRoot != null &&
+            confirmationPanel != null && confirmationText != null && confirmButton != null && confirmLabel != null &&
+            cancelButton != null && cancelLabel != null;
+
         public bool HasCoreReferences =>
             root != null &&
             shopNameText != null &&

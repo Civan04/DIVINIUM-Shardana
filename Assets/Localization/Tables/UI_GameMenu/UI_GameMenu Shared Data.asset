@@ -999,6 +999,130 @@ MonoBehaviour:
     m_Key: party.technique.modifier.initiative
     m_Metadata:
       m_Items: []
+  - m_Id: 33613355923509248
+    m_Key: party.technique.effect.analyze_formation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34126005073842176
+    m_Key: party.technique.until_next_action
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34136194539819008
+    m_Key: party.technique.until_next_technique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34845678597804032
+    m_Key: map.zone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34845678635552768
+    m_Key: map.world
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34845678635552769
+    m_Key: map.inns
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34845678635552770
+    m_Key: map.inn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34845678635552771
+    m_Key: map.no_inns
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34845678635552772
+    m_Key: map.arrival_unavailable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34845678635552773
+    m_Key: map.inn_travel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34845678635552774
+    m_Key: map.story_blocked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35025005067079680
+    m_Key: map.destinations
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35025005096439808
+    m_Key: map.discovered_destinations
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35025005096439809
+    m_Key: map.no_destinations
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35025005096439810
+    m_Key: map.home
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35025005096439811
+    m_Key: map.camp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35025005096439812
+    m_Key: map.destination_unavailable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35025005096439813
+    m_Key: map.destination.ft_sa_domu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35025005096439814
+    m_Key: map.destination.ft_atlantis_gate_camp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35156784818130944
+    m_Key: map.destination.sarchittu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35156784868462592
+    m_Key: map.destination.campo_entroterra
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35156784868462593
+    m_Key: map.destination.agartha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35156784872656896
+    m_Key: map.destination.malu_entu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35156784872656897
+    m_Key: map.destination.atlantide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35156787477319680
+    m_Key: map.landmark
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35402389339475968
+    m_Key: party.reserves
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35402389394001920
+    m_Key: party.send_to_reserve
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35402389394001921
+    m_Key: party.reserves_full
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35402389394001922
+    m_Key: party.swap_member
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35402389394001923
+    m_Key: party.choose_replacement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35402389394001924
+    m_Key: party.reorder
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

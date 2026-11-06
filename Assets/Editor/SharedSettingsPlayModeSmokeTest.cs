@@ -1,4 +1,6 @@
 using System;
+using System.Linq;
+using DiviniumShardana.SaveSystem;
 using System.IO;
 using System.Reflection;
 using DiviniumShardana.Audio;
@@ -86,6 +88,14 @@ namespace DiviniumShardana.Editor
             {
                 SessionState.SetInt(StageKey, 2);
                 EditorSceneManager.OpenScene(CheatRoomScenePath);
+                var saveSession = UnityEngine.Object.FindFirstObjectByType<GameSaveSession>(FindObjectsInactive.Include);
+                if (saveSession != null)
+                {
+                    var data = new SerializedObject(saveSession);
+                    foreach (string field in new[] { "loadActiveSlotOnStart", "autoSaveOnQuit", "autoSaveOnPause" })
+                        data.FindProperty(field).boolValue = false;
+                    data.ApplyModifiedPropertiesWithoutUndo();
+                }
                 EditorApplication.delayCall += EditorApplication.EnterPlaymode;
                 return;
             }
@@ -242,22 +252,53 @@ namespace DiviniumShardana.Editor
             VerifyKeyboardScrolling(settingsView, references);
             VerifyControllerGlyphs(settingsView, references);
 
-            string originalLanguage = SessionState.GetString(LanguageKey, "en");
-            Button english = GetObject<Button>(references, "englishButton");
-            Button italian = GetObject<Button>(references, "italianButton");
-            (originalLanguage == "it" ? english : italian).onClick.Invoke();
-            (originalLanguage == "it" ? italian : english).onClick.Invoke();
+            VerifyLanguageSettings(references);
 
             GetObject<Button>(references, "hubBackButton").onClick.Invoke();
             Require(!root.gameObject.activeSelf, "Settings root did not close.");
+        }
+
+        private static void VerifyLanguageSettings(SerializedProperty references)
+        {
+            string original = PlayerPrefs.GetString("divinium.language", "en");
+            var page = references.FindPropertyRelative("languagePage");
+            var category = GetObject<Button>(references, "languageCategoryButton");
+            var next = GetObject<Button>(references, original == "it" ? "englishButton" : "italianButton");
+            var previous = GetObject<Button>(references, original == "it" ? "italianButton" : "englishButton");
+            category.onClick.Invoke(); next.onClick.Invoke();
+            Require(PlayerPrefs.GetString("divinium.language", "en") == original &&
+                !string.IsNullOrEmpty(GetObject<Text>(page, "dirtyText").text), "Language changed before Apply or did not become dirty.");
+            GetObject<Button>(page, "backButton").onClick.Invoke();
+            Require(IsVisible(GetObject<CanvasGroup>(references, "unsavedDialog")) && !GetObject<CanvasGroup>(page, "group").gameObject.activeSelf,
+                "Language Back did not replace the page with its unsaved dialog.");
+            GetObject<Button>(references, "unsavedCancelButton").onClick.Invoke();
+            Require(IsVisible(GetObject<CanvasGroup>(page, "group")) && !string.IsNullOrEmpty(GetObject<Text>(page, "dirtyText").text),
+                "Cancel lost the pending language selection.");
+            GetObject<Button>(page, "backButton").onClick.Invoke(); GetObject<Button>(references, "unsavedDiscardButton").onClick.Invoke();
+            Require(PlayerPrefs.GetString("divinium.language", "en") == original, "Discard saved the pending language.");
+            category.onClick.Invoke();
+            Require(string.IsNullOrEmpty(GetObject<Text>(page, "dirtyText").text), "Discard did not clear the language draft.");
+            next.onClick.Invoke(); GetObject<Button>(page, "applyButton").onClick.Invoke();
+            string expected = original == "it" ? "en" : "it";
+            Require(PlayerPrefs.GetString("divinium.language", "en") == expected &&
+                UnityEngine.Localization.Settings.LocalizationSettings.SelectedLocale.Identifier.Code == expected,
+                "Apply did not persist and select the Unity locale.");
+            previous.onClick.Invoke(); GetObject<Button>(page, "backButton").onClick.Invoke();
+            GetObject<Button>(references, "unsavedApplyButton").onClick.Invoke();
+            Require(PlayerPrefs.GetString("divinium.language", "en") == original && IsVisible(GetObject<CanvasGroup>(references, "hub")),
+                "Language Apply from the unsaved dialog did not return to the hub.");
         }
 
         private static void RequireInputGlyphDisplays(
             SettingsMenuView settingsView)
         {
             InputGlyphDisplay[] displays = settingsView
-                .GetComponentsInChildren<InputGlyphDisplay>(true);
-            Require(displays.Length == 19,
+                .GetComponentsInChildren<InputGlyphDisplay>(true)
+                .Where(glyph => glyph.GetComponentInParent<UICommandGlyph>(true) == null).ToArray();
+            var references = new SerializedObject(settingsView).FindProperty("references");
+            int expected = references.FindPropertyRelative("keyboardBindingRows").arraySize +
+                references.FindPropertyRelative("controllerBindingRows").arraySize + 1;
+            Require(displays.Length == expected,
                 "Shared settings must configure glyphs for every binding and controller movement row.");
             for (int i = 0; i < displays.Length; i++)
             {
@@ -278,11 +319,11 @@ namespace DiviniumShardana.Editor
                 .FindProperty("references");
             RequireBindingRowLayout(
                 references.FindPropertyRelative("keyboardBindingRows"),
-                11,
+                14,
                 4);
             RequireBindingRowLayout(
                 references.FindPropertyRelative("controllerBindingRows"),
-                7,
+                10,
                 0);
         }
 
@@ -332,7 +373,7 @@ namespace DiviniumShardana.Editor
         {
             SettingsScrollView[] scrollViews =
                 settingsView.GetComponentsInChildren<SettingsScrollView>(true);
-            Require(scrollViews.Length == 7,
+            Require(scrollViews.Length == 8,
                 "Expected one shared scroll view for every settings page.");
 
             int rowCount = 0;
@@ -383,8 +424,8 @@ namespace DiviniumShardana.Editor
                 }
             }
 
-            Require(rowCount == 67,
-                "Expected 67 normalized settings rows, found " + rowCount + ".");
+            Require(rowCount == 74,
+                "Expected 74 normalized settings rows, found " + rowCount + ".");
         }
 
         private static void VerifyAllPageRowGeometryAndMouseWheel(
@@ -398,7 +439,8 @@ namespace DiviniumShardana.Editor
                 "displayCategoryButton",
                 "keyboardCategoryButton",
                 "controllerCategoryButton",
-                "accessibilityCategoryButton"
+                "accessibilityCategoryButton",
+                "languageCategoryButton"
             };
             string[] pageFields =
             {
@@ -408,7 +450,8 @@ namespace DiviniumShardana.Editor
                 "displayPage",
                 "keyboardPage",
                 "controllerPage",
-                "accessibilityPage"
+                "accessibilityPage",
+                "languagePage"
             };
 
             int rowCount = 0;
@@ -500,8 +543,8 @@ namespace DiviniumShardana.Editor
                 GetObject<Button>(page, "backButton").onClick.Invoke();
             }
 
-            Require(rowCount == 67,
-                "Expected 67 aligned rows while opening every page, found " +
+            Require(rowCount == 74,
+                "Expected 74 aligned rows while opening every page, found " +
                 rowCount + ".");
             Require(overflowingPages >= 4,
                 "Too few settings pages expose their overflowing rows.");
@@ -592,7 +635,6 @@ namespace DiviniumShardana.Editor
                 "combatPresentationSpeedButton",
                 "rememberCombatTargetButton",
                 "combatHintsButton",
-                "autoOpenCombatLogButton",
                 "minimapOrientationButton",
                 "questIndicatorsButton",
                 "interactionPromptsButton",
@@ -610,7 +652,6 @@ namespace DiviniumShardana.Editor
                 "combatPresentationSpeedValueText",
                 "rememberCombatTargetValueText",
                 "combatHintsValueText",
-                "autoOpenCombatLogValueText",
                 "minimapOrientationValueText",
                 "questIndicatorsValueText",
                 "interactionPromptsValueText",
@@ -732,9 +773,10 @@ namespace DiviniumShardana.Editor
             CanvasGroup controllerGroup =
                 GetObject<CanvasGroup>(controllerPage, "group");
             InputGlyphDisplay[] displays = controllerGroup
-                .GetComponentsInChildren<InputGlyphDisplay>(true);
-            Require(displays.Length == 8,
-                "Controller settings must show movement and seven binding glyphs.");
+                .GetComponentsInChildren<InputGlyphDisplay>(true)
+                .Where(glyph => glyph.GetComponentInParent<UICommandGlyph>(true) == null).ToArray();
+            Require(displays.Length == references.FindPropertyRelative("controllerBindingRows").arraySize + 1,
+                "Controller settings must show movement and all binding glyphs.");
 
             string[] preferenceButtons =
             {
@@ -1030,7 +1072,7 @@ namespace DiviniumShardana.Editor
                     RequireColor(
                         context,
                         image,
-                        raisedSurface);
+                        image.GetComponentInParent<Selectable>(true) != null ? raisedSurface : theme.Abyss);
                     frameCount++;
                 }
                 else if (name.Contains("dimmer"))
@@ -1042,7 +1084,7 @@ namespace DiviniumShardana.Editor
                     image.GetComponentInParent<Slider>() == null &&
                     image.GetComponentInParent<Scrollbar>() == null)
                 {
-                    RequireColor(context, image, darkSurface);
+                    RequireColor(context, image, image.GetComponentInParent<Selectable>(true) != null ? darkSurface : theme.Abyss);
                 }
                 else if (name.Contains("gold"))
                 {
@@ -1105,19 +1147,19 @@ namespace DiviniumShardana.Editor
                 RequireSurfaceColor(
                     root,
                     frames[i],
-                    raisedSurface,
+                    theme.Abyss,
                     false);
             }
 
             RequireSurfaceColor(
                 root,
                 "Background",
-                theme.Slate,
+                theme.Slate, // Existing toggle chrome, not the enclosing panel surface.
                 false);
             RequireSurfaceColor(
                 root,
                 "Help Panel",
-                darkSurface,
+                theme.Abyss,
                 false);
             RequireSurfaceColor(
                 root,
@@ -1140,7 +1182,8 @@ namespace DiviniumShardana.Editor
                 {
                     continue;
                 }
-                RequireColor("Settings", rowSurface, raisedSurface);
+                RequireColor("Settings", rowSurface,
+                    rowSurface.GetComponentInParent<Selectable>(true) != null ? raisedSurface : theme.Abyss);
                 themedRows++;
             }
             Require(themedRows >= 30,

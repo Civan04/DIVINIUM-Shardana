@@ -1,0 +1,23 @@
+{
+  "stem": "Battle",
+  "title": "Contro la corrente - Battaglie comuni",
+  "speed": 7,
+  "pattern_rows": 64,
+  "quarter_rows": 4,
+  "time_signature": "4/4",
+  "bar_rows": 16,
+  "instrument_count": 8,
+  "sample_count": 9,
+  "module_sha256": "80b3707b3c4acf9ae981e3ef64d9410fe79bf6b3d76d2c0bd4768d209181e1ad",
+  "sample_manifest": "../Studies/Samples/Sources.json",
+  "sample_manifest_sha256": "03aef53e4377d3d704624156638792d7f1a90592b566318ed8d8c425df5e6ebb",
+  "sample_tuning_cents": {
+    "recorder_c5.wav": -5,
+    "cello_d3.wav": -16,
+    "viola_c5.wav": 2,
+    "pizz_c4.wav": -9,
+    "harp_c4.wav": 4
+  },
+  "audio_origin": "Original full common-battle score; recorder, strings, harp, moving pizzicato bass and frame drums from CC0 VCSL/VSCO-2-CE. Approved relative tuning, no piano, vocals or claimed authentic Sardinian recordings. Native Furnace YMZ280B.",
+  "status": "approved_full_track_integrated"
+}

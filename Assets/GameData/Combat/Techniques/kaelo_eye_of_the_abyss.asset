@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: kaelo_eye_of_the_abyss
   m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Combat.TechniqueDefinition
   techniqueId: kaelo.eye_of_the_abyss
+  element: 6
   displayName:
     tableName: GameData
     entryKey: technique.kaelo.eye_of_the_abyss.name
@@ -21,10 +22,12 @@ MonoBehaviour:
   description:
     tableName: GameData
     entryKey: technique.kaelo.eye_of_the_abyss.description
-    englishFallback: Reveals type, resistances and intent, then applies Abyssal Mark
-      for three rounds. Kaelo's next attack cannot miss.
-    italianFallback: Rivela tipo, resistenze e intenzione, poi applica Marchio Abissale
-      per tre round. Il prossimo attacco di Kaelo non manca.
+    englishFallback: Analyzes the current enemy formation's affinities and resistances.
+      Marks one enemy for three rounds. Kaelo's next attack against that enemy cannot
+      miss.
+    italianFallback: Analizza affinita e resistenze della formazione nemica presente.
+      Marchia un nemico per tre round. Il prossimo attacco di Kaelo contro quel nemico
+      non manca.
   unlockLevel: 1
   requiredProgressFlag: GF01_PACT_ACTIVE
   energyCost: 25
@@ -32,10 +35,12 @@ MonoBehaviour:
   target: 3
   allowSelfTarget: 1
   oncePerBattle: 0
+  requiresPreparation: 0
+  allowCritical: 1
   hits: []
   effects:
   - effectKind: 3
-    recipient: 0
+    recipient: 3
     modifierKind: 0
     status: {fileID: 0}
     primaryValue: 0

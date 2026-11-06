@@ -25,7 +25,7 @@ namespace DiviniumShardana.Party
             combatContentCatalog;
         public IReadOnlyList<PartyMemberSaveData> Members => members;
         public IReadOnlyList<string> ActiveCharacterIds => activeCharacterIds;
-        public int MaximumLevel => balanceProfile != null ? balanceProfile.MaximumLevel : 30;
+        public int MaximumLevel => balanceProfile != null ? balanceProfile.MaximumLevel : CombatBalanceProfile.SupportedMaximumLevel;
         public int MaximumActiveMembers =>
             balanceProfile != null ? balanceProfile.MaximumCombatantsPerSide : 4;
         public event Action Changed;
@@ -163,7 +163,8 @@ namespace DiviniumShardana.Party
 
         public int CountPersistentStatuses(
             string characterId,
-            StatusDispelGroup group)
+            StatusDispelGroup group,
+            bool negativeOnly = false)
         {
             PartyMemberSaveData member = FindMember(characterId);
             if (member?.statuses == null)
@@ -177,7 +178,8 @@ namespace DiviniumShardana.Party
                 StatusDefinition definition =
                     FindStatusDefinition(member.statuses[i]?.statusId);
                 if (definition != null &&
-                    definition.DispelGroup == group)
+                    definition.DispelGroup == group &&
+                    (!negativeOnly || definition.Category == StatusCategory.Negative))
                 {
                     count++;
                 }
@@ -204,7 +206,8 @@ namespace DiviniumShardana.Party
         public int RemovePersistentStatuses(
             string characterId,
             StatusDispelGroup group,
-            bool removeAll)
+            bool removeAll,
+            bool negativeOnly = false)
         {
             PartyMemberSaveData member = FindMember(characterId);
             if (member?.statuses == null)
@@ -218,7 +221,8 @@ namespace DiviniumShardana.Party
                 StatusDefinition definition =
                     FindStatusDefinition(member.statuses[i]?.statusId);
                 if (definition == null ||
-                    definition.DispelGroup != group)
+                    definition.DispelGroup != group ||
+                    negativeOnly && definition.Category != StatusCategory.Negative)
                 {
                     continue;
                 }
@@ -285,7 +289,7 @@ namespace DiviniumShardana.Party
                 int level = Mathf.Clamp(
                     Mathf.Max(requestedLevel, definition.MinimumJoinLevel),
                     1,
-                    balanceProfile != null ? balanceProfile.MaximumLevel : 30);
+                    MaximumLevel);
                 member = new PartyMemberSaveData
                 {
                     characterId = definition.CharacterId,
@@ -508,25 +512,22 @@ namespace DiviniumShardana.Party
                 return false;
             }
 
-            int maximumLevel = balanceProfile != null ? balanceProfile.MaximumLevel : 30;
-            member.experience += amount;
+            int maximumLevel = MaximumLevel;
+            long experience = Math.Max(0L, member.experience) + amount;
             while (member.level < maximumLevel)
             {
                 int required = balanceProfile != null
                     ? balanceProfile.ExperienceToNextLevel(member.level)
-                    : Mathf.RoundToInt(45f + 18f * member.level + 2.5f * member.level * member.level);
-                if (member.experience < required)
+                    : CombatBalanceProfile.DefaultExperienceToNextLevel(member.level);
+                if (experience < required)
                 {
                     break;
                 }
-                member.experience -= required;
+                experience -= required;
                 member.level++;
             }
 
-            if (member.level >= maximumLevel)
-            {
-                member.experience = 0;
-            }
+            member.experience = member.level >= maximumLevel ? 0 : (int)Math.Min(int.MaxValue, experience);
             GameSaveSession.PublishAfterRestore(() => Changed?.Invoke());
             return true;
         }
@@ -539,7 +540,7 @@ namespace DiviniumShardana.Party
                 return false;
             }
 
-            member.level = Mathf.Min(MaximumLevel, member.level + levels);
+            member.level = (int)Math.Min(MaximumLevel, (long)member.level + levels);
             if (member.level >= MaximumLevel) member.experience = 0;
             GameSaveSession.PublishAfterRestore(() => Changed?.Invoke());
             return true;
@@ -611,10 +612,7 @@ namespace DiviniumShardana.Party
             }
             return balanceProfile != null
                 ? balanceProfile.ExperienceToNextLevel(member.level)
-                : Mathf.RoundToInt(
-                    45f +
-                    18f * member.level +
-                    2.5f * member.level * member.level);
+                : CombatBalanceProfile.DefaultExperienceToNextLevel(member.level);
         }
 
         private void InitializeStartingParty()
@@ -653,9 +651,10 @@ namespace DiviniumShardana.Party
                 }
 
                 member.characterId = definition.CharacterId;
-                int maximumLevel = balanceProfile != null ? balanceProfile.MaximumLevel : 30;
+                int maximumLevel = MaximumLevel;
                 member.level = Mathf.Clamp(member.level, 1, maximumLevel);
                 member.experience = Mathf.Max(0, member.experience);
+                if (member.level >= maximumLevel) member.experience = 0;
                 member.equippedTalismanId ??= string.Empty;
                 if (!string.IsNullOrEmpty(member.equippedTalismanId) &&
                     (itemCatalog == null ||

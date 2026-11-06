@@ -25,6 +25,7 @@ MonoBehaviour:
     italianFallback: Ripristina il 4% dei PS massimi a fine round.
   category: 0
   defaultDurationRounds: 2
+  countApplicationRound: 1
   stackPolicy: 0
   dispelGroup: 1
   persistence: 0
@@ -32,4 +33,4 @@ MonoBehaviour:
   effects:
   - effectKind: 9
     value: 0.04
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 651ccaf86d2af8015a1da25ee4de50ba, type: 3}

@@ -21,13 +21,20 @@ MonoBehaviour:
   description:
     tableName: GameData
     entryKey: item.waking_salts.description
-    englishFallback: Revives one KO party member at 25% HP.
-    italianFallback: Rianima un membro KO al 25% HP.
+    englishFallback: 'Sharp-smelling salts sealed in a small vessel.
+
+      In battle,
+      revives one KO ally with 25% of their maximum HP.'
+    italianFallback: 'Sali dall''odore pungente, chiusi in un piccolo recipiente.
+
+      In
+      battaglia, rianimano un alleato KO con il 25% degli HP massimi.'
   category: 0
   rarity: 1
   maximumQuantity: 5
   purchasePrice: 220
-  icon: {fileID: 0}
+  salePrice: 110
+  icon: {fileID: 21300000, guid: 79d8dffe90806fd2c84a1a9edba5d32b, type: 3}
   usageContext: 1
   target: 1
   effectKind: 3

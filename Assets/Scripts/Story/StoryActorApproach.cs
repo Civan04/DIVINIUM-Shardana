@@ -1,6 +1,8 @@
 using System.Collections;
 using System;
 using DiviniumShardana.Gameplay;
+using DiviniumShardana.Combat;
+using DiviniumShardana.Settings;
 using DiviniumShardana.SaveSystem;
 using DiviniumShardana.UI;
 using DiviniumShardana.World;
@@ -16,6 +18,20 @@ namespace DiviniumShardana.Story
         [SerializeField, Min(.1f)] private float speed = 1.3f;
         [SerializeField] private bool faceCameraOnArrival;
         [SerializeField] private Transform[] waypoints = new Transform[0];
+        [Header("Encounter Prelude")]
+        [SerializeField] private bool presentEncounterApproach = true;
+        [SerializeField, Range(0, 8)] private float cameraPushInDegrees = 5;
+        [SerializeField, Min(.1f)] private float cameraResponse = 1.5f;
+        private CombatController combat;
+        private Camera preludeCamera;
+        private ZoneCameraController preludeFollow;
+        private Vector3 cameraPosition;
+        private Quaternion cameraRotation;
+        private float cameraFov;
+        private bool followWasEnabled;
+        private bool startedMusic;
+        private PauseMenuController preludePause;
+        public bool HasPreludeCamera => preludeCamera != null;
         private Coroutine routine;
         private GameSaveSession session;
         private Vector3 restingPosition;
@@ -45,6 +61,7 @@ namespace DiviniumShardana.Story
             session = FindFirstObjectByType<GameSaveSession>();
             session?.SuspendSaving(this); GameplayTimeCoordinator.Pause(this);
             interactor?.GetComponent<PlayerMotor>()?.StopMotion();
+            BeginEncounterPrelude(encounter);
             routine = StartCoroutine(Approach(encounter.TryBeginEncounter, interactor, true));
             return true;
         }
@@ -70,7 +87,11 @@ namespace DiviniumShardana.Story
                 if (facing.sqrMagnitude > .001f) interactor.transform.rotation = Quaternion.LookRotation(facing);
             }
             if (releaseBeforeBegin) Release();
-            if (!begin()) actor.position = restingPosition;
+            if (!begin())
+            {
+                actor.position = restingPosition;
+                EndEncounterPrelude(true);
+            }
             routine = null;
             Release();
         }
@@ -92,8 +113,57 @@ namespace DiviniumShardana.Story
             GameplayTimeCoordinator.Resume(this);
         }
 
+        private void BeginEncounterPrelude(WorldEncounterActor encounter)
+        {
+            if (!presentEncounterApproach) return;
+            combat = FindFirstObjectByType<CombatController>();
+            if (combat == null) return;
+            preludePause = FindFirstObjectByType<PauseMenuController>();
+            combat.MusicPlayer?.PlayEncounter(encounter.Encounter);
+            startedMusic = true;
+            combat.EncounterCovered += OnEncounterCovered;
+            if (GameSettingsStore.ReduceMotion) return;
+            preludeCamera = Camera.main;
+            if (preludeCamera == null) return;
+            preludeFollow = preludeCamera.GetComponent<ZoneCameraController>();
+            followWasEnabled = preludeFollow != null && preludeFollow.enabled;
+            cameraPosition = preludeCamera.transform.position;
+            cameraRotation = preludeCamera.transform.rotation;
+            cameraFov = preludeCamera.fieldOfView;
+            if (preludeFollow != null) preludeFollow.enabled = false;
+        }
+
+        private void LateUpdate()
+        {
+            if (combat != null && routine == null && !CombatController.IsCombatActive)
+                EndEncounterPrelude(true);
+            if (preludeCamera == null || GameSettingsStore.ReduceMotion || LoadingScreen.IsLoading || CheatConsole.IsOpen) return;
+            if (preludePause != null && preludePause.IsPaused) return;
+            preludeCamera.fieldOfView = Mathf.Lerp(preludeCamera.fieldOfView,
+                Mathf.Max(20, cameraFov - cameraPushInDegrees), 1 - Mathf.Exp(-cameraResponse * Time.unscaledDeltaTime));
+        }
+
+        private void OnEncounterCovered() => EndEncounterPrelude(false);
+
+        private void EndEncounterPrelude(bool cancelled)
+        {
+            if (combat != null)
+            {
+                combat.EncounterCovered -= OnEncounterCovered;
+                if (cancelled && startedMusic && !CombatController.IsCombatActive) combat.MusicPlayer?.Stop();
+            }
+            if (preludeCamera != null)
+            {
+                preludeCamera.transform.SetPositionAndRotation(cameraPosition, cameraRotation);
+                preludeCamera.fieldOfView = cameraFov;
+                if (preludeFollow != null) preludeFollow.enabled = followWasEnabled;
+            }
+            preludeCamera = null; preludeFollow = null; preludePause = null; combat = null; startedMusic = false;
+        }
+
         private void OnDisable()
         {
+            EndEncounterPrelude(true);
             if (routine != null)
             {
                 StopCoroutine(routine);

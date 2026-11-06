@@ -23,7 +23,8 @@ namespace DiviniumShardana.Editor.Tests
             {
                 var neutral = AssetDatabase.LoadAssetAtPath<PlayerSpriteAnimationProfile>(CharacterPlaceholderBuilder.MannequinProfile);
                 var nodes = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<Transform>(true)).ToArray();
-                var visuals = nodes.Select(n => n.GetComponent<PlayerSpritePresenter>()).Where(p => p != null && p.AnimationProfile == neutral).ToArray();
+                var visuals = nodes.Select(n => n.GetComponent<PlayerSpritePresenter>()).Where(p => p != null && p.AnimationProfile == neutral &&
+                    p.GetComponentInParent<CombatStageActorView>(true) == null).ToArray();
                 Assert.That(visuals.Length, Is.EqualTo(expected));
                 foreach (var visual in visuals)
                 {
@@ -71,7 +72,9 @@ namespace DiviniumShardana.Editor.Tests
             {
                 var definition = AssetDatabase.LoadAssetAtPath<CharacterDefinition>(AssetDatabase.GUIDToAssetPath(guid));
                 Assert.That(definition.Portrait, Is.Not.Null, definition.name);
-                Assert.That(AssetDatabase.GetAssetPath(definition.Portrait), Does.Contain("/" + char.ToUpperInvariant(definition.CharacterId[0]) + definition.CharacterId.Substring(1) + "/"));
+                string folder = new[] { "soria", "coren", "meris" }.Contains(definition.CharacterId) ? "Mannequin" :
+                    char.ToUpperInvariant(definition.CharacterId[0]) + definition.CharacterId.Substring(1);
+                Assert.That(AssetDatabase.GetAssetPath(definition.Portrait), Does.Contain("/" + folder + "/"));
             }
         }
     }

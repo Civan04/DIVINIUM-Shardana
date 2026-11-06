@@ -30,7 +30,12 @@ MonoBehaviour:
     italianFallback: Un costrutto controllato usato per provare il ciclo di combattimento
       canonico.
   level: 1
-  nature: 1
+  nature: 10
+  identityConfigured: 1
+  bodyKind: 1
+  element: 3
+  basicAttackElement: 0
+  natureRevealFlag: 
   affinityType: 1
   basicAttackType: 1
   baseCriticalChance: 0.03
@@ -43,6 +48,8 @@ MonoBehaviour:
     accuracy: 95
     evasion: 3
   aiProfile: 0
+  elite: 0
+  statusResistance: 0
   techniques: []
   experienceReward: 28
   bronzeReward: 8

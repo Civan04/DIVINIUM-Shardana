@@ -203,7 +203,7 @@ namespace DiviniumShardana.Editor.Tests
                 f.Regulator.BaseStats.speed, f.Regulator.BaseStats.accuracy, f.Regulator.BaseStats.evasion }, Is.EqualTo(new[] { 18, 24, 18, 12, 99, 2 }));
             Assert.That(new[] { f.Pulsator.BaseStats.attack, f.Pulsator.BaseStats.defense, f.Pulsator.BaseStats.technique,
                 f.Pulsator.BaseStats.speed, f.Pulsator.BaseStats.accuracy, f.Pulsator.BaseStats.evasion }, Is.EqualTo(new[] { 17, 14, 22, 18, 99, 6 }));
-            Assert.That(f.enemies.All(value => value.Level == 3 && value.EnemyDefinition.Nature == CombatantNature.Construct &&
+            Assert.That(f.enemies.All(value => value.Level == 3 && value.EnemyDefinition.BodyKind == CombatBodyKind.Artificial &&
                 value.EnemyDefinition.BasicAttackType == DamageType.Angelic && value.EnemyDefinition.BaseCriticalChance == 0.03f), Is.True);
             var discharge = f.Pulsator.EnemyDefinition.Techniques.Single(value => value.RequiresPreparation);
             Assert.That(discharge.EnergyCost, Is.EqualTo(25)); Assert.That(discharge.AllowCritical, Is.False);

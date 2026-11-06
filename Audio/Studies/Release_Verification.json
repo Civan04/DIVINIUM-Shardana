@@ -1,0 +1,35 @@
+{
+  "test": "one C4 organ note, key on 0s, release 0.6667s, no percussion or further notes",
+  "source_semantics": "Furnace v0.6.8.3 macroInt.cpp sequence loop>=release repeats after release; 255 disables loop",
+  "checks": {
+    "Before": {
+      "peak_after_1_second_pcm": 2640,
+      "rms_after_1_second_pcm": 668.0808990671809
+    },
+    "After": {
+      "peak_after_1_second_pcm": 0,
+      "rms_after_1_second_pcm": 0.0
+    }
+  },
+  "primary_source": "https://github.com/tildearrow/furnace/blob/v0.6.8.3/src/engine/macroInt.cpp",
+  "study_changes": {
+    "Atlantis": {
+      "changed_bytes": 8,
+      "only_volume_macro_loop_fields": true,
+      "old_master_sha256": "36bd7a96655f6003455ea1a55d620f359f7568f716d92bd280f720c02a93fbe2",
+      "new_master_sha256": "766e85bc29a88405e1f1f2f9b41c42b507b4e73186ed6f8881d13d0c83ede890"
+    },
+    "Human": {
+      "changed_bytes": 8,
+      "only_volume_macro_loop_fields": true,
+      "old_master_sha256": "45e5b8d624ad10489c223842cdaad75a34299323afcce0e22e5c6f9f0a61edae",
+      "new_master_sha256": "355a6741396419109fd788845eef5aca9bd5de7460a4f1eab47afa392a66e3bd"
+    },
+    "Demonic": {
+      "changed_bytes": 8,
+      "only_volume_macro_loop_fields": true,
+      "old_master_sha256": "78ea101827ea1a2511f6700918065e80327d5f358a3f9439b3da0928e5af4924",
+      "new_master_sha256": "5a24d61d168483b95cf3204eab39389a6013973628512414d1b0b7ff1c80265b"
+    }
+  }
+}

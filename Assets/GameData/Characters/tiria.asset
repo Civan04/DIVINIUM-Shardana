@@ -27,13 +27,18 @@ MonoBehaviour:
     tableName: GameData
     entryKey: character.tiria.description
     englishFallback: Bright, witty and sociable, Tiria reads every balance of power.
-      She uses humor against guilt and must learn that understanding people does not
-      grant the right to direct them.
+      She uses humor against guilt and must learn that understanding people does
+      not grant the right to direct them.
     italianFallback: Brillante, ironica e socievole, Tiria legge ogni rapporto di
       forza. Usa l'umorismo contro la colpa e deve imparare che comprendere gli altri
       non concede il diritto di guidarli.
   role: 1
-  nature: 0
+  nature: 4
+  identityConfigured: 1
+  bodyKind: 0
+  element: 4
+  basicAttackElement: 0
+  natureRevealFlag: 
   affinityType: 1
   basicAttackType: 1
   baseCriticalChance: 0.05
@@ -52,6 +57,15 @@ MonoBehaviour:
     defense: 51
     technique: 95
     speed: 91
+    accuracy: 109
+    evasion: 24
+  useCustomLevelHundredStats: 1
+  levelHundredStats:
+    maxHealth: 878
+    attack: 140
+    defense: 71
+    technique: 257
+    speed: 241
     accuracy: 109
     evasion: 24
   techniques:

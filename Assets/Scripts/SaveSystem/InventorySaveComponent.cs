@@ -143,6 +143,24 @@ namespace DiviniumShardana.SaveSystem
             return true;
         }
 
+        // A shop exchange is observable only after both the bag and wallet agree.
+        internal bool TryExchangeItem(string itemId, int quantityDelta, int bronzeDelta)
+        {
+            ItemDefinition definition = FindDefinition(itemId);
+            if (definition == null || quantityDelta == 0) return false;
+            InventoryItemSaveData item = FindItem(definition.ItemId);
+            long nextQuantity = (long)(item?.quantity ?? 0) + quantityDelta;
+            long nextBronze = (long)bronze + bronzeDelta;
+            if (nextQuantity < 0 || nextQuantity > definition.MaximumQuantity || nextBronze < 0 || nextBronze > int.MaxValue)
+                return false;
+            if (nextQuantity == 0) items.Remove(item);
+            else if (item != null) item.quantity = (int)nextQuantity;
+            else items.Add(new InventoryItemSaveData { itemId = definition.ItemId, quantity = (int)nextQuantity });
+            bronze = (int)nextBronze;
+            GameSaveSession.PublishAfterRestore(() => Changed?.Invoke());
+            return true;
+        }
+
         public bool HasItem(string itemId, int quantity = 1)
         {
             InventoryItemSaveData item = FindItem(itemId);

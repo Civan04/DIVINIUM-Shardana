@@ -10,6 +10,7 @@ namespace DiviniumShardana.UI
     public sealed class PartyStatRadarGraphic : MaskableGraphic
     {
         public const int AxisCount = 6;
+        private const float LevelHundredDefenseScale = 1.4f;
 
         [Serializable]
         public struct ScaleReference
@@ -55,7 +56,8 @@ namespace DiviniumShardana.UI
         [SerializeField] private Color pointColor =
             new Color(0.953f, 0.91f, 0.808f, 1f);
 
-        [Header("Level-aware scale")]
+        [Header("Level-aware scale reference")]
+        [Tooltip("Level of the existing reference values, not the game's level cap.")]
         [SerializeField, Min(1)] private int maximumLevel = 30;
         [SerializeField, Min(0)] private int accuracyBaseline = 90;
         [SerializeField] private ScaleReference levelOneReference =
@@ -77,7 +79,7 @@ namespace DiviniumShardana.UI
 
         public void SetStats(CombatStatBlock stats, int level)
         {
-            float progress = Mathf.Clamp(level - 1, 0, maximumLevel - 1) /
+            float progress = (Mathf.Clamp(level, 1, CombatBalanceProfile.SupportedMaximumLevel) - 1) /
                 (float)Mathf.Max(1, maximumLevel - 1);
             ScaleReference reference = InterpolateReference(progress);
             normalizedValues[0] = Normalize(stats.attack, reference.attack);
@@ -200,21 +202,22 @@ namespace DiviniumShardana.UI
             return new ScaleReference(
                 Interpolate(levelOneReference.attack,
                     maximumLevelReference.attack, progress),
-                Interpolate(levelOneReference.defense,
-                    maximumLevelReference.defense, progress),
+                progress <= 1 ? Interpolate(levelOneReference.defense, maximumLevelReference.defense, progress) :
+                    Interpolate(maximumLevelReference.defense, Mathf.RoundToInt(maximumLevelReference.defense * LevelHundredDefenseScale),
+                        Mathf.InverseLerp(1, (CombatBalanceProfile.SupportedMaximumLevel - 1f) / Mathf.Max(1, maximumLevel - 1), progress)),
                 Interpolate(levelOneReference.technique,
                     maximumLevelReference.technique, progress),
                 Interpolate(levelOneReference.speed,
                     maximumLevelReference.speed, progress),
                 Interpolate(levelOneReference.accuracy,
-                    maximumLevelReference.accuracy, progress),
+                    maximumLevelReference.accuracy, Mathf.Clamp01(progress)),
                 Interpolate(levelOneReference.evasion,
-                    maximumLevelReference.evasion, progress));
+                    maximumLevelReference.evasion, Mathf.Clamp01(progress)));
         }
 
         private static int Interpolate(int start, int end, float progress)
         {
-            return Mathf.Max(1, Mathf.RoundToInt(Mathf.Lerp(
+            return Mathf.Max(1, Mathf.RoundToInt(Mathf.LerpUnclamped(
                 start,
                 end,
                 progress)));

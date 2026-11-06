@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using DiviniumShardana.Combat;
 using DiviniumShardana.GameData;
 using UnityEngine;
 
@@ -170,7 +171,7 @@ namespace DiviniumShardana.Quests
             displayName.Configure("quest." + configuredId + ".name", englishName, italianName);
             description.Configure("quest." + configuredId + ".description", englishDescription, italianDescription);
             locationName.Configure("quest." + configuredId + ".location", englishLocation, italianLocation);
-            expectedLevel = Mathf.Clamp(configuredExpectedLevel, 1, 30);
+            expectedLevel = Mathf.Clamp(configuredExpectedLevel, 1, CombatBalanceProfile.SupportedMaximumLevel);
             autoCompleteWhenObjectivesComplete = configuredAutoComplete;
             objectives = configuredObjectives != null
                 ? new List<QuestObjectiveDefinition>(configuredObjectives)
@@ -181,7 +182,7 @@ namespace DiviniumShardana.Quests
         private void OnValidate()
         {
             questId = questId?.Trim();
-            expectedLevel = Mathf.Clamp(expectedLevel, 1, 30);
+            expectedLevel = Mathf.Clamp(expectedLevel, 1, CombatBalanceProfile.SupportedMaximumLevel);
             objectives ??= new List<QuestObjectiveDefinition>();
             rewards ??= new QuestRewardDefinition();
         }

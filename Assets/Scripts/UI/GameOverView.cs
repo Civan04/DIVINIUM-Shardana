@@ -16,6 +16,8 @@ namespace DiviniumShardana.UI
         public Text bodyText;
         public Text checkpointLabelText;
         public Text checkpointNameText;
+        public Text lastSaveLabelText;
+        public Text lastSaveNameText;
 
         [Header("Actions")]
         public Button retryCheckpointButton;

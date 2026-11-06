@@ -106,3 +106,9 @@ InitTestScene*.unity*
 # Auto-generated scenes by play mode tests
 /[Aa]ssets/[Ii]nit[Tt]est[Ss]cene*.unity*
 .cocreate/plans/
+
+# Generated Python caches and Unity crash-recovery scenes
+__pycache__/
+*.py[cod]
+/[Aa]ssets/_Recovery/
+/[Aa]ssets/_Recovery.meta

@@ -25,6 +25,7 @@ MonoBehaviour:
     italianFallback: Trasferisce tutti i danni diretti ad Arua.
   category: 0
   defaultDurationRounds: 1
+  countApplicationRound: 1
   stackPolicy: 0
   dispelGroup: 3
   persistence: 0
@@ -32,4 +33,4 @@ MonoBehaviour:
   effects:
   - effectKind: 18
     value: 1
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 461dab30e4e9ad17ba962edfa0e2b47e, type: 3}
