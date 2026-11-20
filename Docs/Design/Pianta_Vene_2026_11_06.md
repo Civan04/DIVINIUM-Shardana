@@ -1,5 +1,10 @@
 # Vene - Pianta funzionale completa
 
+Precisazione autoriale del 20 novembre 2026: in B il comando e una console
+autonoma al centro della stanza, non piu a parete. Questa decisione supera
+le indicazioni storiche di B sotto; JSON esecutivi e scena sono aggiornati,
+senza cambiare pianta architettonica, accesso o meccanismo del Primo Battito.
+
 ## Stato esecutivo - 19 novembre 2026
 
 La revisione 9 e ora costruita nella scena `Chapter01_Veins`, usando gli stessi

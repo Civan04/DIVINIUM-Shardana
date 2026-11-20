@@ -896,11 +896,10 @@
       {
         "id": "B",
         "at": [
-          30,
-          123
+          28.5,
+          127
         ],
-        "mount": "wall",
-        "wall": "north",
+        "mount": "console",
         "accessibleFrom": "B",
         "opens": "Primo Battito"
       },

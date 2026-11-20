@@ -50,7 +50,8 @@ namespace DiviniumShardana.Editor
                 foreach(float fraction in large?new[]{.25f,.75f}:new[]{.5f}){
                     float range=large?15:12;
                     Lamp(b[0],b[1]+b[3]*fraction,Vector3.right,range);Lamp(b[0]+b[2],b[1]+b[3]*fraction,Vector3.left,range);
-                    Lamp(b[0]+b[2]*fraction,b[1],Vector3.back,range);Lamp(b[0]+b[2]*fraction,b[1]+b[3],Vector3.forward,range);
+                    float northX=r.id=="Q"?(fraction<.5f?108:116):b[0]+b[2]*fraction;
+                    Lamp(northX,b[1],Vector3.back,range);Lamp(b[0]+b[2]*fraction,b[1]+b[3],Vector3.forward,range);
                 }
             }
             int side=0;for(float y=98;y<188;y+=9){bool west=side++%2==0;Lamp(west?10:18,y,west?Vector3.right:Vector3.left);}

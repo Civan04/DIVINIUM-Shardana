@@ -1,6 +1,13 @@
 # DIVINIUM: SHARDANA - Nota operativa
 
-Aggiornamento: 20 novembre 2026. **Checkpoint `86d6713`; nessun nuovo commit/push. Console canonica aggiornata in B/Q e tre scaffali ingranditi in Unity; chiarita la diversa ombra in A senza cambiare luci o impostazioni. Conservati nomi approvati, 39 dettagli, pianta, architettura, incontri e salvataggi.** Ruota a otto settori ed effetti delle abilita ancora da fare, dopo la revisione visiva di questo pacchetto. Bozza del 17 novembre sempre RESPINTA; approvazione artistica distinta dal collaudo.
+Aggiornamento: 20 novembre 2026. **Backup cumulativo `b829d19` pubblicato su GitHub. Console B ora al centro della stanza, due lampade della Diga spostate sui tratti piani fra le bocche; chiarore d'alba e budget delle ombre invariati. Conservati scaffali ingranditi, nomi approvati, 39 dettagli, architettura, incontri e salvataggi.** Ruota a otto settori ed effetti delle abilita ancora da fare. Bozza del 17 novembre sempre RESPINTA; approvazione artistica distinta dal collaudo.
+
+### Checkpoint e posizionamenti B/Q - 20 novembre 2026
+
+- Prima delle nuove modifiche, commit/push del lavoro accumulato: `b829d19`, 1.529 file, 116 oggetti Git LFS caricati. Autenticazione SSH dell'account Civan04, senza modificare il remote HTTPS configurato; hash di `origin/main` verificato. Cache, build, salvataggi e prove private esclusi.
+- Console B al centro esatto della stanza, insieme a collisione, trigger e punto d'interazione. Decisione autoriale successiva al comando a parete: aggiornati i due JSON esecutivi e la precisazione nella pianta Markdown, senza cambiare geometria o ID. Le due lampade settentrionali Q sono ora sui pilastri piani fra le tre aperture, con i rispettivi Point; nessuna nuova sorgente, modifica d'intensita/ombre o spostamento dei richiami d'alba. Generator/editor allineati.
+- Compilazione, **250/250 Edit Mode** e audit geometrici passati. Play Mode mirato dall'arrivo post-Ordalia: reclutamento, Vista/Sostenere, attivazione ordinaria B, apertura e save/load, ritorno libero. Diagnostica del vecchio punto centrale: recupero della sovrapposizione e passaggio laterale verificati; la prima prova tentava erroneamente di attraversare il nuovo corpo solido. Diga ispezionata piena/drenata, 11 catture a 1920x1080/640x360. Non nuovo integrale C1 o nuovo collaudo dell'intero dungeon.
+- Nella scena cambiano soltanto sette record di posizione, con 4.409 conservati letteralmente e nessun oggetto aggiunto/rimosso. Nessun modello, materiale, profilo camera, logica runtime o configurazione utente modificato; confronto dei 7.253 file iniziali. Prove e backup in `~/.cache/divinium-verification/veins-center-outlet-sconces-20261120`. La luce di A resta l'unica torcia con ombre proiettate; le altre mantengono il budget precedente e le ombre di contatto dei personaggi.
 
 ### Console, scaffali e ombra della camera asciutta - 20 novembre 2026
 

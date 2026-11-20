@@ -27,6 +27,11 @@ namespace DiviniumShardana.Editor
                 Assert.That(renderers.Min(r=>r.bounds.min.y),Is.EqualTo(room=="B"?0:-4.5f).Within(.025f));
                 Assert.That(renderers.Max(r=>r.bounds.max.y)-renderers.Min(r=>r.bounds.min.y),Is.EqualTo(1.86f).Within(.025f));
                 Physics.SyncTransforms();var layout=VeinsApprovedLayoutBuilder.ReadLayout();var bounds=body.bounds;
+                if(room=="B"){
+                    var plan=layout.plan.rooms.Single(r=>r.id=="B");var center=VeinsApprovedLayoutBuilder.At(plan.at[0],plan.at[1]);
+                    Assert.That(Vector3.Distance(terminal.position,center),Is.LessThan(.01f));Assert.That(Vector3.Distance(action.transform.position,center+Vector3.up*1.15f),Is.LessThan(.01f));
+                    Assert.That(layout.plan.commands.Single(c=>c.id=="B").mount,Is.EqualTo("console"));
+                }
                 foreach(float x in new[]{bounds.min.x+.035f,bounds.center.x,bounds.max.x-.035f})foreach(float z in new[]{bounds.min.z+.035f,bounds.center.z,bounds.max.z-.035f}){
                     float px=x+45.5f,py=133.5f-z;
                     var ground=layout.ground.FirstOrDefault(t=>px>=t.x&&px<t.x+t.width&&py>=t.y&&py<t.y+t.height);
@@ -52,6 +57,23 @@ namespace DiviniumShardana.Editor
                     Assert.That(shelf.GetComponentsInChildren<MonoBehaviour>().OfType<IInteractable>(),Is.Empty);
                 }
                 var prefab=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Environment/Chapter01/Veins/VeinsMaintenanceShelf.prefab");Assert.That(prefab.transform.localScale,Is.EqualTo(Vector3.one));
+            }finally{EditorSceneManager.ClosePreviewScene(scene);}
+        }
+
+        [Test]
+        public void NorthernDamSconcesSitBetweenTheThreeMouthsOnFlatMasonry()
+        {
+            var scene=EditorSceneManager.OpenPreviewScene(VeinsDungeonBuilder.ScenePath);
+            try{
+                var world=scene.GetRootGameObjects().SelectMany(r=>r.GetComponentsInChildren<Transform>(true)).Single(t=>t.name==VeinsApprovedLayoutBuilder.RootName);
+                var lighting=world.Find("Luci artificiali coerenti");var fixtures=lighting.Cast<Transform>().Where(t=>t.name=="VeinsLamp"&&Mathf.Abs(133.5f-t.position.z-20)<.5f&&t.position.x+45.5f>102&&t.position.x+45.5f<122).ToArray();
+                Assert.That(fixtures.Length,Is.EqualTo(2));
+                foreach(float x in new[]{108f,116}){
+                    var fixture=fixtures.Single(t=>Mathf.Abs(t.position.x+45.5f-x)<.01f);
+                    Assert.That(Vector3.Dot(fixture.forward,Vector3.back),Is.GreaterThan(.99f));
+                    Assert.That(new[]{104f,112,120}.All(exit=>Mathf.Abs(x-exit)>2.25f),Is.True);
+                    Assert.That(lighting.GetComponentsInChildren<Light>().Count(l=>l.name.StartsWith("Luce calda ")&&Vector3.Distance(l.transform.position,fixture.position+Vector3.back*.36f+Vector3.up*.85f)<.02f),Is.EqualTo(1));
+                }
             }finally{EditorSceneManager.ClosePreviewScene(scene);}
         }
 

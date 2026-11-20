@@ -61,6 +61,7 @@ namespace DiviniumShardana.Editor
         public static void CaptureDawnAndCollectors()=>RunStage(25);
         public static void CaptureAmbientDetails()=>RunStage(26);
         public static void CaptureConsoleRefinement()=>RunStage(27);
+        public static void RunOpeningConsoleCheck()=>RunStage(28);
         private static void RunStage(int stage)
         {try{StartRun(stage);}catch(Exception error){SessionState.SetBool(Key,false);Debug.LogException(error);EditorApplication.Exit(1);}}
         private static void StartRun(int stage)
@@ -71,8 +72,8 @@ namespace DiviniumShardana.Editor
             string directory=Path.Combine(Path.GetTempPath(),"divinium-approved-"+Guid.NewGuid().ToString("N"));Directory.CreateDirectory(directory);SessionState.SetString(Key+"directory",directory);
             Storage.SetValue(null,new GameSaveStorage(directory));GameSaveManager.ActiveSlotIndex=0;
             var names=new[]{"","AfterPatrol","AfterCheckpoint","AfterNode","AfterDam"};
-            var data=stage==0?GameSaveManager.CreateNewGame(0,"Chapter01_Veins","Vene di Atlantide"):JsonUtility.FromJson<GameSaveData>(File.ReadAllText("Library/ApprovedVeinsChecks/"+(stage==11?"AfterColony":stage==12?"AfterBranches":stage==21||stage==24?"AfterCheckpoint":stage==25?"AfterDam":stage==22||stage==23||stage==26||stage==27?"AfterPatrol":names[stage])+".json"));
-            if(stage==0){data.unlockedFlags.Add(GameProgressFlags.PactActive);SceneArrivalCoordinator.SetPendingArrival(data,"veins_entry");}
+            var data=stage==0||stage==28?GameSaveManager.CreateNewGame(0,"Chapter01_Veins","Vene di Atlantide"):JsonUtility.FromJson<GameSaveData>(File.ReadAllText("Library/ApprovedVeinsChecks/"+(stage==11?"AfterColony":stage==12?"AfterBranches":stage==21||stage==24?"AfterCheckpoint":stage==25?"AfterDam":stage==22||stage==23||stage==26||stage==27?"AfterPatrol":names[stage])+".json"));
+            if(stage==0||stage==28){data.unlockedFlags.Add(GameProgressFlags.PactActive);SceneArrivalCoordinator.SetPendingArrival(data,"veins_entry");}
             Require(GameSaveManager.Save(data),"Cannot create isolated post-Ordalia fixture.");
             EditorSceneManager.OpenScene(VeinsDungeonBuilder.ScenePath);AuditGeometry();
             var settings=new SerializedObject(Save);settings.FindProperty("autoSaveOnPause").boolValue=false;settings.FindProperty("autoSaveOnQuit").boolValue=false;settings.ApplyModifiedPropertiesWithoutUndo();
@@ -147,7 +148,7 @@ namespace DiviniumShardana.Editor
         {
             var runtimeSettings=GameSettingsStore.Load();runtimeSettings.muteAudioWhenUnfocused=false;runtimeSettings.masterVolume=0;GameSettingsStore.Save(runtimeSettings);
             Directory.CreateDirectory("Library/ApprovedVeinsChecks");
-            int requestedStage=SessionState.GetInt(Key+"stage",0);bool skipColony=requestedStage==11||requestedStage==12;int stage=skipColony?1:requestedStage==21?2:requestedStage;
+            int requestedStage=SessionState.GetInt(Key+"stage",0);bool skipColony=requestedStage==11||requestedStage==12;int stage=skipColony?1:requestedStage==21?2:requestedStage==28?0:requestedStage;
             if(requestedStage==23){yield return CaptureRooms();yield break;}
             if(requestedStage==24){yield return LegacyCorners();yield break;}
             if(requestedStage==25){yield return CaptureLighting();yield break;}
@@ -171,8 +172,13 @@ namespace DiviniumShardana.Editor
             yield return Walk(9,178);yield return Walk(11.2f,178);yield return Walk(11.2f,104);yield return Walk(16.5f,104);yield return Walk(16.5f,135.5f);
             yield return Walk(23,135.5f);yield return Walk(28.5f,135.5f);
             yield return Ability(0);Require(World.IsInteractionCompleted(ChapterOneVeinsContentBuilder.FirstDiscoveryId),"Vista did not reveal B.");
-            yield return Ability(1);yield return Walk(28.5f,129);yield return Walk(29.5f,124.5f);yield return Action(ChapterOneVeinsContentBuilder.FirstBattitoId);
+            yield return Ability(1);yield return Walk(28.5f,129);yield return Walk(28.5f,128.5f);yield return Action(ChapterOneVeinsContentBuilder.FirstBattitoId);
             Require(World.IsInteractionCompleted(ChapterOneVeinsContentBuilder.FirstBattitoId),"First gate did not open.");
+            if(requestedStage==28){
+                Require(Save.SaveNow(),"Cannot persist the centered B console.");var data=GameSaveManager.Load(Save.ActiveSlotIndex);yield return Input.Restore(data);yield return Input.Delay(.5f);yield return Settle();
+                Require(World.IsInteractionCompleted(ChapterOneVeinsContentBuilder.FirstBattitoId),"B console completion was lost on reload.");yield return Shot("Centered_B");
+                yield return Walk(28.5f,135.5f);Debug.Log("CENTERED B ROUTE PASS: natural recruitment, Vista/Sostenere, normal console targeting/interaction, gate and save/load, unobstructed return.");yield break;
+            }
             yield return Walk(28.5f,135.5f);yield return Walk(40,135.5f);yield return Shot("02_C");
             yield return Walk(49,135.5f);yield return Walk(49,141);yield return Walk(49,149);yield return Pickup(ChapterOneVeinsContentBuilder.BandageReserveId);
             yield return Walk(49,141);yield return Walk(55,141);yield return Walk(60,141);yield return Walk(68,141);yield return Shot("03_D");
@@ -234,12 +240,15 @@ namespace DiviniumShardana.Editor
             yield return Frame(3.5f,178);yield return Shot("Refined_A_Shadow_On");
             var light=Object.FindObjectsByType<Light>(FindObjectsSortMode.None).Single(l=>l.type==LightType.Point&&l.shadows!=LightShadows.None);
             var mode=light.shadows;light.shadows=LightShadows.None;yield return Input.Delay(.2f);yield return Shot("Refined_A_Projected_Off");light.shadows=mode;
-            foreach(var data in new[]{("B",28.5f,126f),("B1",49f,150f),("H",55f,162f),("M",112f,114.5f),("Q",112f,42.5f)}){
+            foreach(var data in new[]{("B",28.5f,129.5f),("B1",49f,150f),("H",55f,162f),("M",112f,114.5f),("Q",112f,42.5f)}){
                 yield return Frame(data.Item2,data.Item3);yield return Shot("Refined_"+data.Item1);
                 if(data.Item1=="B"||data.Item1=="Q")yield return ChapterOnePanoramaPlayModeChecks.Capture("Library/ApprovedVeinsChecks/Refined_"+data.Item1+"640.png",640,360);
+                if(data.Item1=="B"){yield return Frame(28.5f,127);yield return Walk(26,126);yield return Walk(26,129.5f);yield return Walk(28.5f,129.5f);Debug.Log("CENTERED B OVERLAP RECOVERY PASS: a legacy central position can leave the new static console normally via its free side.");}
             }
             Require(QualitySettings.GetQualityLevel()==quality&&QualitySettings.shadows==shadows,"Diagnostic views changed the quality settings.");
             var contacts=Player.GetComponentsInChildren<CharacterGroundShadow>();Require(contacts.Length>0&&contacts.All(c=>c.ShadowRenderer.enabled),"The ground contact shadow disappeared outside A.");
+            yield return Input.Restore(JsonUtility.FromJson<GameSaveData>(File.ReadAllText("Library/ApprovedVeinsChecks/AfterDam.json")));yield return Input.Delay(.5f);
+            if(DialogueController.IsDialogueActive)yield return FinishDialogue();yield return Frame(112,42.5f);yield return Shot("Piers_Q_Drained");
             Debug.Log("VEINS CONSOLE VIEWS PASS: B/Q terminals and three scaled shelves; unchanged quality="+QualitySettings.names[quality]+", shadows="+shadows+"; A alone has projected torch shadows, ground contact shadows retained. Diagnostic placement, not route proof.");
         }
         private static IEnumerator CaptureRooms()
