@@ -239,3 +239,144 @@ MonoBehaviour:
       width: 0.003
       height: 0.003
     routeSegments: []
+  - area: {fileID: 11400000, guid: d86c41ae6a9f0855d84c2c004748f5b1, type: 2}
+    revealedLocationId: 
+    mapRegion:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    routeSegments:
+    - worldStart: {x: -42, y: -44.5}
+      worldEnd: {x: -37, y: -44.5}
+      mapStart: {x: 0.40095887, y: 0.43333474}
+      mapEnd: {x: 0.39941698, y: 0.4332498}
+    - worldStart: {x: -37, y: -44.5}
+      worldEnd: {x: -34, y: -44}
+      mapStart: {x: 0.39941698, y: 0.4332498}
+      mapEnd: {x: 0.39847907, y: 0.43319815}
+    - worldStart: {x: -34, y: -44}
+      worldEnd: {x: -34, y: -35}
+      mapStart: {x: 0.39847907, y: 0.43319815}
+      mapEnd: {x: 0.39570367, y: 0.4330453}
+    - worldStart: {x: -34, y: -35}
+      worldEnd: {x: -33, y: -31}
+      mapStart: {x: 0.39570367, y: 0.4330453}
+      mapEnd: {x: 0.3944322, y: 0.43297526}
+    - worldStart: {x: -33, y: -31}
+      worldEnd: {x: -31, y: -28.5}
+      mapStart: {x: 0.3944322, y: 0.43297526}
+      mapEnd: {x: 0.3934449, y: 0.43292087}
+    - worldStart: {x: -31, y: -28.5}
+      worldEnd: {x: -22, y: -28}
+      mapStart: {x: 0.3934449, y: 0.43292087}
+      mapEnd: {x: 0.3906652, y: 0.43276778}
+    - worldStart: {x: -22, y: -28}
+      worldEnd: {x: -15, y: -28}
+      mapStart: {x: 0.3906652, y: 0.43276778}
+      mapEnd: {x: 0.38850653, y: 0.43264887}
+    - worldStart: {x: -15, y: -28}
+      worldEnd: {x: -15, y: -22}
+      mapStart: {x: 0.38850653, y: 0.43264887}
+      mapEnd: {x: 0.38665625, y: 0.43254697}
+    - worldStart: {x: -15, y: -22}
+      worldEnd: {x: -15.25, y: -11}
+      mapStart: {x: 0.38665625, y: 0.43254697}
+      mapEnd: {x: 0.38527715, y: 0.432471}
+    - worldStart: {x: -15.25, y: -11}
+      worldEnd: {x: -2, y: -18}
+      mapStart: {x: 0.38527715, y: 0.432471}
+      mapEnd: {x: 0.37743628, y: 0.43203917}
+    - worldStart: {x: -2, y: -18}
+      worldEnd: {x: -2, y: 2}
+      mapStart: {x: 0.37743628, y: 0.43203917}
+      mapEnd: {x: 0.36959544, y: 0.4316073}
+    - worldStart: {x: -2, y: 2}
+      worldEnd: {x: 40, y: 8}
+      mapStart: {x: 0.36959544, y: 0.4316073}
+      mapEnd: {x: 0.3617546, y: 0.43117544}
+    - worldStart: {x: 40, y: 8}
+      worldEnd: {x: 50, y: 24}
+      mapStart: {x: 0.3617546, y: 0.43117544}
+      mapEnd: {x: 0.35391372, y: 0.43074358}
+    - worldStart: {x: 54, y: 34}
+      worldEnd: {x: 54, y: 48}
+      mapStart: {x: 0.35391372, y: 0.43074358}
+      mapEnd: {x: 0.3477017, y: 0.4304014}
+    - worldStart: {x: 54, y: 48}
+      worldEnd: {x: 44, y: 48}
+      mapStart: {x: 0.3477017, y: 0.4304014}
+      mapEnd: {x: 0.34326452, y: 0.43015704}
+    - worldStart: {x: 44, y: 48}
+      worldEnd: {x: 44, y: 64.5}
+      mapStart: {x: 0.34326452, y: 0.43015704}
+      mapEnd: {x: 0.3359432, y: 0.42975378}
+    - worldStart: {x: 44, y: 64.5}
+      worldEnd: {x: 50.6, y: 64.5}
+      mapStart: {x: 0.3359432, y: 0.42975378}
+      mapEnd: {x: 0.33301467, y: 0.4295925}
+    - worldStart: {x: 50.6, y: 64.5}
+      worldEnd: {x: 50.6, y: 77.5}
+      mapStart: {x: 0.33301467, y: 0.4295925}
+      mapEnd: {x: 0.32724634, y: 0.4292748}
+    - worldStart: {x: 50.6, y: 77.5}
+      worldEnd: {x: 36, y: 78}
+      mapStart: {x: 0.32724634, y: 0.4292748}
+      mapEnd: {x: 0.32076427, y: 0.42891777}
+    - worldStart: {x: 36, y: 78}
+      worldEnd: {x: 14, y: 78}
+      mapStart: {x: 0.32076427, y: 0.42891777}
+      mapEnd: {x: 0.3110025, y: 0.4283801}
+    - worldStart: {x: 14, y: 78}
+      worldEnd: {x: 0, y: 78}
+      mapStart: {x: 0.3110025, y: 0.4283801}
+      mapEnd: {x: 0.30479047, y: 0.42803797}
+    - worldStart: {x: 0, y: 78}
+      worldEnd: {x: -19.5, y: 78}
+      mapStart: {x: 0.30479047, y: 0.42803797}
+      mapEnd: {x: 0.296138, y: 0.4275614}
+    - worldStart: {x: -19.5, y: 78}
+      worldEnd: {x: -19.5, y: 82.5}
+      mapStart: {x: 0.296138, y: 0.4275614}
+      mapEnd: {x: 0.29414126, y: 0.42745143}
+    - worldStart: {x: -19.5, y: 82.5}
+      worldEnd: {x: -30, y: 82.5}
+      mapStart: {x: 0.29414126, y: 0.42745143}
+      mapEnd: {x: 0.28948224, y: 0.4271948}
+    - worldStart: {x: -30, y: 82.5}
+      worldEnd: {x: -30, y: 92}
+      mapStart: {x: 0.28948224, y: 0.4271948}
+      mapEnd: {x: 0.28526694, y: 0.42696264}
+    - worldStart: {x: -30, y: 92}
+      worldEnd: {x: -38, y: 92}
+      mapStart: {x: 0.28526694, y: 0.42696264}
+      mapEnd: {x: 0.28171718, y: 0.42676714}
+    - worldStart: {x: -38, y: 92}
+      worldEnd: {x: -38, y: 106}
+      mapStart: {x: 0.28171718, y: 0.42676714}
+      mapEnd: {x: 0.27550516, y: 0.42642498}
+    - worldStart: {x: -38, y: 110.6}
+      worldEnd: {x: -38, y: 119.6}
+      mapStart: {x: 0.26996735, y: 0.42593142}
+      mapEnd: {x: 0.25399408, y: 0.39260232}
+    - worldStart: {x: -38, y: 119.6}
+      worldEnd: {x: -56, y: 119.6}
+      mapStart: {x: 0.25399408, y: 0.39260232}
+      mapEnd: {x: 0.2462904, y: 0.43630174}
+    - worldStart: {x: -56, y: 119.6}
+      worldEnd: {x: -76, y: 119.6}
+      mapStart: {x: 0.2462904, y: 0.43630174}
+      mapEnd: {x: 0.2432904, y: 0.43630174}
+    - worldStart: {x: -56, y: 119.6}
+      worldEnd: {x: -56, y: 131.6}
+      mapStart: {x: 0.2462904, y: 0.43630174}
+      mapEnd: {x: 0.26517615, y: 0.4740813}
+    - worldStart: {x: -38, y: 119.6}
+      worldEnd: {x: -28, y: 119.6}
+      mapStart: {x: 0.25399408, y: 0.39260232}
+      mapEnd: {x: 0.25559065, y: 0.34445244}
+    - worldStart: {x: -38, y: 106}
+      worldEnd: {x: -38, y: 110.6}
+      mapStart: {x: 0.27550516, y: 0.42642498}
+      mapEnd: {x: 0.26996735, y: 0.42593142}

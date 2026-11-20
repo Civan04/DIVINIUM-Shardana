@@ -9,4 +9,9 @@ namespace DiviniumShardana.Gameplay
         string GetPrompt();
         string Interact(GameObject interactor);
     }
+
+    public interface IInteractionPriority
+    {
+        int InteractionPriority { get; }
+    }
 }

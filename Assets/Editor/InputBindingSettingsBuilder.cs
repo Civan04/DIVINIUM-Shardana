@@ -35,7 +35,7 @@ namespace DiviniumShardana.Editor
             "sprint Binding Row",
             "previous Binding Row",
             "next Binding Row",
-            "dialogue_auto Binding Row", "dialogue_fast Binding Row", "dialogue_log Binding Row"
+            "dialogue_auto Binding Row", "dialogue_fast Binding Row", "dialogue_log Binding Row", "world_ability Binding Row"
         };
 
         private static readonly string[] ControllerRowNames =
@@ -47,7 +47,7 @@ namespace DiviniumShardana.Editor
             "sprint Binding Row",
             "previous Binding Row",
             "next Binding Row",
-            "dialogue_auto Binding Row", "dialogue_fast Binding Row", "dialogue_log Binding Row"
+            "dialogue_auto Binding Row", "dialogue_fast Binding Row", "dialogue_log Binding Row", "world_ability Binding Row"
         };
 
         [MenuItem("DIVINIUM/Settings/Complete Input Bindings")]
@@ -205,11 +205,11 @@ namespace DiviniumShardana.Editor
 
         public static void ConfigureDialogueRows(GameObject root)
         {
-            string[] ids = { "dialogue_auto", "dialogue_fast", "dialogue_log" };
-            string[] english = { "Dialogue: auto advance", "Dialogue: fast forward", "Dialogue: conversation log" };
-            string[] italian = { "Dialoghi: avanzamento automatico", "Dialoghi: avanti veloce", "Dialoghi: registro" };
-            string[] keyboard = { "<Keyboard>/c", "<Keyboard>/f", "<Keyboard>/l" };
-            string[] controller = { "<Gamepad>/rightShoulder", "<Gamepad>/rightTrigger", "<Gamepad>/rightStickPress" };
+            string[] ids = { "dialogue_auto", "dialogue_fast", "dialogue_log", "world_ability" };
+            string[] english = { "Dialogue: auto advance", "Dialogue: fast forward", "Dialogue: conversation log", "Exploration abilities" };
+            string[] italian = { "Dialoghi: avanzamento automatico", "Dialoghi: avanti veloce", "Dialoghi: registro", "Abilita di esplorazione" };
+            string[] keyboard = { "<Keyboard>/c", "<Keyboard>/f", "<Keyboard>/l", "<Keyboard>/q" };
+            string[] controller = { "<Gamepad>/rightShoulder", "<Gamepad>/rightTrigger", "<Gamepad>/rightStickPress", "<Gamepad>/leftShoulder" };
             var data = new SerializedObject(root.GetComponent<SettingsMenuView>());
             var references = data.FindProperty("references");
             foreach (bool gamepad in new[] { false, true })
@@ -229,8 +229,8 @@ namespace DiviniumShardana.Editor
                     var button = row.GetComponentInChildren<Button>(true); button.name = "Rebind " + ids[i];
                     button.GetComponent<InputGlyphDisplay>().SetControlPath(gamepad ? controller[i] : keyboard[i], "?");
                     foreach (var help in row.GetComponentsInChildren<MainMenuHelpTarget>(true))
-                        help.Configure("Changes this dialogue shortcut; press again to toggle it.",
-                            "Modifica questo comando dei dialoghi; premi di nuovo per attivarlo o disattivarlo.");
+                        help.Configure(i == 3 ? "Opens the exploration ability wheel." : "Changes this dialogue shortcut; press again to toggle it.",
+                            i == 3 ? "Apre la ruota delle abilita di esplorazione." : "Modifica questo comando dei dialoghi; premi di nuovo per attivarlo o disattivarlo.");
                 }
                 ConfigureBindingArray(references.FindPropertyRelative(gamepad ? "controllerBindingRows" : "keyboardBindingRows"),
                     content, gamepad ? ControllerRowNames : KeyboardRowNames);

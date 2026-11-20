@@ -1288,8 +1288,8 @@ namespace DiviniumShardana.Editor
                 Require(perception.IsCompleted && !command.IsCompleted && !actor.CanBeginEncounter, "Perception opened the door or activated patrol.");
                 Require(session.LoadActiveSlot() && perception.IsCompleted && !command.IsCompleted, "Reload lost discovery or completed rearm.");
                 yield return WaitForWorldInteraction();
-                yield return WalkTo(player, new Vector3(-1.8f, 0f, -16.2f));
-                yield return WalkTo(player, new Vector3(-5.2f, 0f, -16.2f));
+                yield return WalkTo(player, new Vector3(-1.8f, 0f, -14.8f));
+                yield return WalkTo(player, new Vector3(-5.2f, 0f, -14.8f));
                 yield return WalkTo(player, new Vector3(-5.2f, 0f, -13.5f));
                 before = File.ReadAllText(path);
                 Directory.CreateDirectory(temporary);
@@ -1311,8 +1311,8 @@ namespace DiviniumShardana.Editor
                 yield return WaitForWorldInteraction();
                 InteractWith(interaction, command);
                 Require(!DialogueController.IsDialogueActive && command.IsCompleted, "Repeat rearm replayed its first conversation.");
-                yield return WalkTo(player, new Vector3(-5.2f, 0f, -16.2f));
-                yield return WalkTo(player, new Vector3(0f, 0f, -16.2f));
+                yield return WalkTo(player, new Vector3(-5.2f, 0f, -14.8f));
+                yield return WalkTo(player, new Vector3(0f, 0f, -14.8f));
                 yield return WalkTo(player, new Vector3(0f, 0f, -9.5f));
                 Require(!CombatController.IsCombatActive && !DialogueController.IsDialogueActive, "Contact fired before the safe preparation area.");
                 yield return WalkTo(player, new Vector3(2f, 0f, -9.5f));
@@ -1558,6 +1558,11 @@ namespace DiviniumShardana.Editor
                 yield return null;
             }
             var gameOver = Object.FindFirstObjectByType<GameOverController>();
+            while (gameOver.IsTransitioning || !gameOver.View.retryCheckpointButton.IsInteractable())
+            {
+                Require(EditorApplication.timeSinceStartup < deadline, "Game Over did not finish opening its interactive panel.");
+                yield return null;
+            }
             Require(gameOver.View.retryCheckpointButton.interactable, "Retry is unavailable with a valid patrol checkpoint.");
             Submit(gameOver.View.retryCheckpointButton, false);
             yield return null;
@@ -1798,6 +1803,7 @@ namespace DiviniumShardana.Editor
                 }
                 Require(notifications == 2 && roster.Members.Count == 2 &&
                     roster.FindMember("kaelo").currentHealth == kaeloHealth, "Repeat conversation duplicated recruitment or changed HP.");
+                yield return VerifyVeinsEntrance(session, player, interaction);
                 Debug.Log("C1 Jonah passed: eleven canonical lines, physical approach, UI click/Submit, atomic End error/retry, post-commit notices, reload and repeat without duplicate recruitment or rewards.");
             }
             finally
@@ -2741,6 +2747,95 @@ namespace DiviniumShardana.Editor
             menu.CloseGameMenu();
             while (GameMenuController.IsAnyOpen || GameplayTimeCoordinator.IsPaused)
             { Require(EditorApplication.timeSinceStartup < timeout, "Mission journal did not return control."); yield return null; }
+        }
+
+        private static IEnumerator VerifyVeinsEntrance(GameSaveSession session, PlayerMotor player, PlayerInteraction interaction)
+        {
+            var follower = Object.FindFirstObjectByType<CompanionFollower>();
+            var support = Object.FindObjectsByType<CompanionSupportInteractable>(FindObjectsSortMode.None).Single(s=>s.InteractionId==FirstBattitoLayoutMigration.SupportId);
+            var state = Object.FindFirstObjectByType<ExplorationStateSaveComponent>();
+            Require(follower != null && support != null && follower.IsAvailable, "Entrance support/follower is missing.");
+            yield return WaitForWorldInteraction();
+            yield return ChapterOnePanoramaPlayModeChecks.Capture("VeinsEntrance1080.png", 1920, 1080);
+            yield return ChapterOnePanoramaPlayModeChecks.Capture("VeinsEntranceLow.png", 640, 480);
+            yield return ChapterOnePanoramaPlayModeChecks.Capture("VeinsEntranceWide.png", 2560, 1080);
+            var wall = new GameObject("Temporary follower corner fixture");
+            wall.transform.position = new Vector3(1f, .8f, -19.65f);
+            var wallCollider = wall.AddComponent<BoxCollider>(); wallCollider.size = new Vector3(1.1f, 1.6f, 1.4f);
+            Physics.SyncTransforms();
+            try
+            {
+                foreach (var point in new[] { new Vector3(2f, 0, -21f), new Vector3(2f, 0, -18.3f), new Vector3(0, 0, -18.3f) })
+                {
+                    var walk = WalkTo(player, point);
+                    while (walk.MoveNext())
+                    {
+                        Require(!wallCollider.bounds.Contains(follower.transform.position + Vector3.up * .8f), "Jonah cut through the corner wall.");
+                        yield return walk.Current;
+                    }
+                }
+            }
+            finally { Object.Destroy(wall); }
+            Require(follower.IsFollowing && follower.Presenter.Renderer.enabled &&
+                Vector3.Distance(follower.transform.position, player.transform.position) < 3f, "Jonah did not follow the walked route.");
+            Require(follower.GetComponentsInChildren<Collider>().All(c => c.isTrigger), "Follower still blocks Kaelo.");
+            Vector3 stopped = follower.transform.position;
+            var pauseOwner = new GameObject("Follower pause test");
+            GameplayTimeCoordinator.Pause(pauseOwner);
+            for (int i = 0; i < 6; i++) yield return null;
+            Require(Vector3.Distance(stopped, follower.transform.position) < .001f, "Jonah moved while gameplay was paused.");
+            GameplayTimeCoordinator.Resume(pauseOwner); Object.Destroy(pauseOwner);
+            yield return WalkTo(player, new Vector3(0, 0, -17.7f));
+            var before = session.CaptureCurrentStateSnapshot();
+            // Interruption before the lift leaves the barrier closed and releases both save/input locks.
+            InteractWith(interaction, support); yield return null;
+            Require(support.IsBusy && session.IsSavingSuspended, "Support action did not acquire its save blocker.");
+            support.enabled = false; yield return null;
+            Require(!support.IsCompleted && !session.IsSavingSuspended && Time.timeScale > 0 && !follower.IsPerformingAction,
+                "Interrupted support leaked an input/save lock or completed prematurely.");
+            support.enabled = true; yield return WaitForWorldInteraction();
+            string path = GameSaveManager.GetSaveSlotPath(session.ActiveSlotIndex);
+            string disk = File.ReadAllText(path);
+            string temporary = path + ".tmp";
+            try
+            {
+                Directory.CreateDirectory(temporary);
+                InteractWith(interaction, support);
+                double deadline = EditorApplication.timeSinceStartup + 10d;
+                while (support.IsBusy) { Require(EditorApplication.timeSinceStartup < deadline, "Support failed to finish."); yield return null; }
+                Require(support.IsCompleted && support.LastSaveError != null && File.ReadAllText(path) == disk &&
+                    !session.IsSavingSuspended && Time.timeScale > 0 && !follower.IsPerformingAction,
+                    "Failed final save lost stable support, touched disk or leaked locks.");
+            }
+            finally { if (Directory.Exists(temporary)) Directory.Delete(temporary); }
+            InteractWith(interaction, support);
+            Require(support.LastSaveError == null && !support.IsBusy, "Save retry replayed Sostenere or failed.");
+            var after = GameSaveManager.Load(session.ActiveSlotIndex);
+            Require(after.bronze == before.bronze && JsonUtility.ToJson(after.party) == JsonUtility.ToJson(before.party),
+                "Sostenere modified resources, formation, HP or experience.");
+            Require(session.LoadActiveSlot() && support.IsCompleted, "Reload lost the stable support.");
+            yield return WaitForWorldInteraction();
+            Require(!support.IsBusy && !follower.IsPerformingAction, "Reload replayed the gesture.");
+            yield return WalkTo(player, new Vector3(0, 0, -14.6f));
+            double followDeadline = EditorApplication.timeSinceStartup + 4d;
+            while (follower.transform.position.z < -16f)
+            { Require(EditorApplication.timeSinceStartup < followDeadline, "Jonah cannot cross the supported beam."); yield return null; }
+            yield return ChapterOnePanoramaPlayModeChecks.Capture("VeinsSupportOpen.png", 1920, 1080);
+            var natural = GameSaveManager.Load(session.ActiveSlotIndex);
+            var legacy = JsonUtility.FromJson<GameSaveData>(JsonUtility.ToJson(natural));
+            legacy.player.position = new SerializableVector3(new Vector3(0, 0, -14.6f));
+            legacy.customData.RemoveAll(entry => entry.key == "world.exploration.interaction." + support.InteractionId);
+            try
+            {
+                Require(GameSaveManager.Save(legacy) && session.LoadActiveSlot(), "Could not restore legacy entrance fixture.");
+                yield return null; yield return null;
+                Require(support.IsCompleted && !support.IsBusy && !session.IsSavingSuspended && Time.timeScale > 0,
+                    "Legacy save beyond the new obstacle was trapped or replayed the lift.");
+            }
+            finally { Require(GameSaveManager.Save(natural) && session.LoadActiveSlot(), "Could not restore natural route after legacy fixture."); }
+            yield return WaitForWorldInteraction();
+            yield return WalkTo(player, new Vector3(0, 0, -14.6f));
+            Debug.Log("C1 entrance passed: cardinal route following, pause, same actor, cancelled lift, failed-save retention/retry, resource invariance, reload and both actors crossing.");
         }
 
         private static IEnumerator WalkTo(PlayerMotor player, Vector3 destination)

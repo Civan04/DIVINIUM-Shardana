@@ -1,0 +1,404 @@
+{
+  "schemaVersion": 1,
+  "layoutRevision": 9,
+  "models": [
+    "VeinsMaintenanceShelf",
+    "VeinsWallTools",
+    "VeinsRopeCoil",
+    "VeinsBrokenPottery",
+    "VeinsMineralSeep",
+    "VeinsPantryRemains"
+  ],
+  "items": [
+    {
+      "id": "a_tools",
+      "room": "A",
+      "model": "VeinsWallTools",
+      "x": 5.9,
+      "y": 174,
+      "wall": "N",
+      "lift": 0.65,
+      "yaw": 0
+    },
+    {
+      "id": "a_pottery",
+      "room": "A",
+      "model": "VeinsBrokenPottery",
+      "x": 6.5,
+      "y": 180.8,
+      "wall": "",
+      "lift": 0,
+      "yaw": 0
+    },
+    {
+      "id": "b_rope",
+      "room": "B",
+      "model": "VeinsRopeCoil",
+      "x": 25.4,
+      "y": 129.8,
+      "wall": "",
+      "lift": 0,
+      "yaw": 0
+    },
+    {
+      "id": "b_tools",
+      "room": "B",
+      "model": "VeinsWallTools",
+      "x": 24.5,
+      "y": 128.5,
+      "wall": "W",
+      "lift": 0.7,
+      "yaw": 0
+    },
+    {
+      "id": "c_tools",
+      "room": "C",
+      "model": "VeinsWallTools",
+      "x": 43,
+      "y": 132,
+      "wall": "N",
+      "lift": 0.75,
+      "yaw": 0
+    },
+    {
+      "id": "c_seep",
+      "room": "C",
+      "model": "VeinsMineralSeep",
+      "x": 57.95,
+      "y": 142,
+      "wall": "E",
+      "lift": -0.35,
+      "yaw": 0
+    },
+    {
+      "id": "b1_shelf",
+      "room": "B1",
+      "model": "VeinsMaintenanceShelf",
+      "x": 51,
+      "y": 146,
+      "wall": "N",
+      "lift": 0,
+      "yaw": 0
+    },
+    {
+      "id": "b1_rope",
+      "room": "B1",
+      "model": "VeinsRopeCoil",
+      "x": 45.8,
+      "y": 152.8,
+      "wall": "",
+      "lift": 0,
+      "yaw": 0
+    },
+    {
+      "id": "d_tools",
+      "room": "D",
+      "model": "VeinsWallTools",
+      "x": 67,
+      "y": 124,
+      "wall": "N",
+      "lift": 0.7,
+      "yaw": 0
+    },
+    {
+      "id": "d_rope",
+      "room": "D",
+      "model": "VeinsRopeCoil",
+      "x": 65.1,
+      "y": 125.3,
+      "wall": "",
+      "lift": 0,
+      "yaw": 0
+    },
+    {
+      "id": "d_pottery",
+      "room": "D",
+      "model": "VeinsBrokenPottery",
+      "x": 90.6,
+      "y": 150.6,
+      "wall": "",
+      "lift": 0,
+      "yaw": 0
+    },
+    {
+      "id": "d_seep_w",
+      "room": "D",
+      "model": "VeinsMineralSeep",
+      "x": 64,
+      "y": 148,
+      "wall": "W",
+      "lift": -0.4,
+      "yaw": 0
+    },
+    {
+      "id": "d_seep_e",
+      "room": "D",
+      "model": "VeinsMineralSeep",
+      "x": 92,
+      "y": 127,
+      "wall": "E",
+      "lift": -0.4,
+      "yaw": 0
+    },
+    {
+      "id": "e_seep_w",
+      "room": "E",
+      "model": "VeinsMineralSeep",
+      "x": 51,
+      "y": 110,
+      "wall": "W",
+      "lift": -0.35,
+      "yaw": 0
+    },
+    {
+      "id": "e_seep_n",
+      "room": "E",
+      "model": "VeinsMineralSeep",
+      "x": 60,
+      "y": 107,
+      "wall": "N",
+      "lift": -0.35,
+      "yaw": 0
+    },
+    {
+      "id": "e_pottery",
+      "room": "E",
+      "model": "VeinsBrokenPottery",
+      "x": 64.25,
+      "y": 107.8,
+      "wall": "",
+      "lift": 0,
+      "yaw": 0
+    },
+    {
+      "id": "f_pantry",
+      "room": "F",
+      "model": "VeinsPantryRemains",
+      "x": 103.6,
+      "y": 108.1,
+      "wall": "",
+      "lift": 0,
+      "yaw": 0
+    },
+    {
+      "id": "f_pottery",
+      "room": "F",
+      "model": "VeinsBrokenPottery",
+      "x": 92.1,
+      "y": 119.8,
+      "wall": "",
+      "lift": 0,
+      "yaw": 0
+    },
+    {
+      "id": "f_seep",
+      "room": "F",
+      "model": "VeinsMineralSeep",
+      "x": 99.7,
+      "y": 107,
+      "wall": "N",
+      "lift": -0.35,
+      "yaw": 0
+    },
+    {
+      "id": "g_tools",
+      "room": "G",
+      "model": "VeinsWallTools",
+      "x": 103,
+      "y": 155,
+      "wall": "N",
+      "lift": 0.65,
+      "yaw": 0
+    },
+    {
+      "id": "g_seep",
+      "room": "G",
+      "model": "VeinsMineralSeep",
+      "x": 105,
+      "y": 167,
+      "wall": "E",
+      "lift": -0.4,
+      "yaw": 0
+    },
+    {
+      "id": "h_shelf",
+      "room": "H",
+      "model": "VeinsMaintenanceShelf",
+      "x": 60,
+      "y": 155,
+      "wall": "N",
+      "lift": 0,
+      "yaw": 0
+    },
+    {
+      "id": "h_tools",
+      "room": "H",
+      "model": "VeinsWallTools",
+      "x": 62.7,
+      "y": 155,
+      "wall": "N",
+      "lift": 0.7,
+      "yaw": 0
+    },
+    {
+      "id": "h_rope",
+      "room": "H",
+      "model": "VeinsRopeCoil",
+      "x": 63.9,
+      "y": 167.7,
+      "wall": "",
+      "lift": 0,
+      "yaw": 0
+    },
+    {
+      "id": "h_pottery",
+      "room": "H",
+      "model": "VeinsBrokenPottery",
+      "x": 52,
+      "y": 156,
+      "wall": "",
+      "lift": 0,
+      "yaw": 0
+    },
+    {
+      "id": "i_seep_w",
+      "room": "I",
+      "model": "VeinsMineralSeep",
+      "x": 100,
+      "y": 133,
+      "wall": "W",
+      "lift": -0.4,
+      "yaw": 0
+    },
+    {
+      "id": "i_seep_e",
+      "room": "I",
+      "model": "VeinsMineralSeep",
+      "x": 124,
+      "y": 142,
+      "wall": "E",
+      "lift": -0.4,
+      "yaw": 0
+    },
+    {
+      "id": "i_tools",
+      "room": "I",
+      "model": "VeinsWallTools",
+      "x": 121.5,
+      "y": 144,
+      "wall": "S",
+      "lift": 0.7,
+      "yaw": 0
+    },
+    {
+      "id": "l_tools",
+      "room": "L",
+      "model": "VeinsWallTools",
+      "x": 106,
+      "y": 105,
+      "wall": "S",
+      "lift": 0.7,
+      "yaw": 0
+    },
+    {
+      "id": "l_rope",
+      "room": "L",
+      "model": "VeinsRopeCoil",
+      "x": 120.7,
+      "y": 104.1,
+      "wall": "",
+      "lift": 0,
+      "yaw": 0
+    },
+    {
+      "id": "m_shelf",
+      "room": "M",
+      "model": "VeinsMaintenanceShelf",
+      "x": 108,
+      "y": 112,
+      "wall": "W",
+      "lift": 0,
+      "yaw": 0
+    },
+    {
+      "id": "m_pottery",
+      "room": "M",
+      "model": "VeinsBrokenPottery",
+      "x": 115,
+      "y": 111,
+      "wall": "",
+      "lift": 0,
+      "yaw": 0
+    },
+    {
+      "id": "n_seep_w",
+      "room": "N",
+      "model": "VeinsMineralSeep",
+      "x": 100,
+      "y": 70,
+      "wall": "W",
+      "lift": -0.4,
+      "yaw": 0
+    },
+    {
+      "id": "n_seep_e",
+      "room": "N",
+      "model": "VeinsMineralSeep",
+      "x": 124,
+      "y": 82,
+      "wall": "E",
+      "lift": -0.4,
+      "yaw": 0
+    },
+    {
+      "id": "q_seep_w",
+      "room": "Q",
+      "model": "VeinsMineralSeep",
+      "x": 98,
+      "y": 23,
+      "wall": "W",
+      "lift": -0.4,
+      "yaw": 0
+    },
+    {
+      "id": "q_seep_e",
+      "room": "Q",
+      "model": "VeinsMineralSeep",
+      "x": 126,
+      "y": 23,
+      "wall": "E",
+      "lift": -0.4,
+      "yaw": 0
+    },
+    {
+      "id": "q_rope",
+      "room": "Q",
+      "model": "VeinsRopeCoil",
+      "x": 100,
+      "y": 42.3,
+      "wall": "",
+      "lift": 0,
+      "yaw": 0
+    },
+    {
+      "id": "channel_pottery",
+      "room": "channel",
+      "model": "VeinsBrokenPottery",
+      "x": 10.8,
+      "y": 96.5,
+      "wall": "",
+      "lift": 0,
+      "yaw": 0
+    },
+    {
+      "id": "channel_tools",
+      "room": "channel",
+      "model": "VeinsWallTools",
+      "x": 18,
+      "y": 164,
+      "wall": "E",
+      "lift": 0.7,
+      "yaw": 0
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "canonical": true,
+  "units": "metres",
+  "modules": [
+    {
+      "name": "VeinsPatrolGallery",
+      "version": "5.2.2",
+      "elements": 127,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsPatrolCacheRoom",
+      "version": "5.2.2",
+      "elements": 74,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsPatrolConnector",
+      "version": "5.2.2",
+      "elements": 45,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsPatrolGrate",
+      "version": "5.2.2",
+      "elements": 14,
+      "nativeRoundtrip": true
+    }
+  ]
+}

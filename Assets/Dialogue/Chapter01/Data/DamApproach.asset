@@ -16,50 +16,203 @@ MonoBehaviour:
   presentationMode: 0
   protagonistProfile: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
   visualNovelBackground: {fileID: 0}
-  startNodeId: TXT_ND_C1_015_01
+  blackBackdrop: 0
+  blackFadeDuration: 0.8
+  blackRevealNodeId: 
+  blackOpeningHoldDuration: 0
+  startNodeId: line_0
   nodes:
-  - nodeId: TXT_ND_C1_015_01
+  - nodeId: line_0
     type: 0
     speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
     text:
       tableName: Dialogue
-      entryKey: TXT_ND_C1_015_01
+      entryKey: ven26.gf01_dam_approach.0
       englishFallback: Quanto manca?
       italianFallback: Quanto manca?
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
-    autoAdvanceDelay: 2
-    nextNodeId: TXT_ND_C1_015_02
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
+    nextNodeId: line_1
     choices: []
     events: []
-  - nodeId: TXT_ND_C1_015_02
+  - nodeId: line_1
     type: 0
     speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
     text:
       tableName: Dialogue
-      entryKey: TXT_ND_C1_015_02
-      englishFallback: "Oltre queste paratie c'\xE8 l'esterno."
-      italianFallback: "Oltre queste paratie c'\xE8 l'esterno."
+      entryKey: ven26.approved.DamApproach.line_1
+      englishFallback: Le Bocche sono oltre questa vasca. Dobbiamo abbassare l'acqua.
+      italianFallback: Le Bocche sono oltre questa vasca. Dobbiamo abbassare l'acqua.
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
-    autoAdvanceDelay: 2
-    nextNodeId: TXT_ND_C1_015_03
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
+    nextNodeId: line_2
     choices: []
     events: []
-  - nodeId: TXT_ND_C1_015_03
+  - nodeId: line_2
+    type: 1
+    speaker: {fileID: 0}
+    text:
+      tableName: Dialogue
+      entryKey: ven26.gf01_dam_approach.2
+      englishFallback: 
+      italianFallback: 
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
+    nextNodeId: 
+    choices:
+    - text:
+        tableName: Dialogue
+        entryKey: ven26.gf01_dam_approach.3
+        englishFallback: Voglio sentire di nuovo il vento.
+        italianFallback: Voglio sentire di nuovo il vento.
+      protagonistEmotion: 2
+      nextNodeId: line_3
+      events: []
+    - text:
+        tableName: Dialogue
+        entryKey: ven26.gf01_dam_approach.5
+        englishFallback: Spero sia davvero l'ultima.
+        italianFallback: Spero sia davvero l'ultima.
+      protagonistEmotion: 0
+      nextNodeId: line_5
+      events: []
+    - text:
+        tableName: Dialogue
+        entryKey: ven26.gf01_dam_approach.7
+        englishFallback: E fuori? Altre guardie?
+        italianFallback: E fuori? Altre guardie?
+      protagonistEmotion: 0
+      nextNodeId: line_7
+      events: []
+    events: []
+  - nodeId: line_3
     type: 0
     speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
     text:
       tableName: Dialogue
-      entryKey: TXT_ND_C1_015_03
-      englishFallback: Apriamole.
-      italianFallback: Apriamole.
+      entryKey: ven26.gf01_dam_approach.3
+      englishFallback: Voglio sentire di nuovo il vento.
+      italianFallback: Voglio sentire di nuovo il vento.
+    speakerEmotion: 2
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
+    nextNodeId: line_4
+    choices: []
+    events: []
+  - nodeId: line_4
+    type: 0
+    speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: ven26.gf01_dam_approach.4
+      englishFallback: Il mare non e' lontano.
+      italianFallback: Il mare non e' lontano.
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
-    autoAdvanceDelay: 2
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
+    nextNodeId: line_9
+    choices: []
+    events: []
+  - nodeId: line_5
+    type: 0
+    speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: ven26.gf01_dam_approach.5
+      englishFallback: Spero sia davvero l'ultima.
+      italianFallback: Spero sia davvero l'ultima.
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
+    nextNodeId: line_6
+    choices: []
+    events: []
+  - nodeId: line_6
+    type: 0
+    speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: ven26.gf01_dam_approach.6
+      englishFallback: L'ultima di queste Vene, si'.
+      italianFallback: L'ultima di queste Vene, si'.
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
+    nextNodeId: line_9
+    choices: []
+    events: []
+  - nodeId: line_7
+    type: 0
+    speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: ven26.gf01_dam_approach.7
+      englishFallback: E fuori? Altre guardie?
+      italianFallback: E fuori? Altre guardie?
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
+    nextNodeId: line_8
+    choices: []
+    events: []
+  - nodeId: line_8
+    type: 0
+    speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: ven26.gf01_dam_approach.8
+      englishFallback: Non posso prometterti che sara sicuro. Ma almeno saremo fuori.
+      italianFallback: Non posso prometterti che sara sicuro. Ma almeno saremo fuori.
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
+    nextNodeId: line_9
+    choices: []
+    events: []
+  - nodeId: line_9
+    type: 0
+    speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: ven26.approved.DamApproach.line_9
+      englishFallback: Proviamo il comando.
+      italianFallback: Proviamo il comando.
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
     nextNodeId: end
     choices: []
     events: []
@@ -74,7 +227,9 @@ MonoBehaviour:
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
+    innerThought: 0
     autoAdvanceDelay: 2
+    minimumAdvanceDelay: 0
     nextNodeId: 
     choices: []
     events: []

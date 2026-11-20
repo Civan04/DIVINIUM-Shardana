@@ -14,6 +14,8 @@ namespace DiviniumShardana.Audio
         [SerializeField] private AudioClip loop;
         [SerializeField] private AudioClip intro;
         [SerializeField] private bool stopForCombatMusic;
+        [SerializeField] private bool resumeAfterCombat;
+        [SerializeField] private string stopAfterFlag;
         [SerializeField] private StoryFlowStateSaveComponent storyState;
         [SerializeField] private string waitForSequenceId;
         [SerializeField, Min(0f)] private float fadeIn = 1.2f;
@@ -24,11 +26,14 @@ namespace DiviniumShardana.Audio
         private CombatMusicPlayer combatMusic;
         private bool stoppingForCombat;
         private bool combatBegan;
+        private GameProgressSaveComponent progress;
 
         public AudioClip Loop => loop;
         public NarrativeMusicPlayer Player => player;
         public AudioClip Intro => intro;
         public bool StopsForCombatMusic => stopForCombatMusic;
+        public bool ResumesAfterCombat => resumeAfterCombat;
+        public string StopAfterFlag => stopAfterFlag;
 
         public void Configure(NarrativeMusicPlayer musicPlayer, AudioClip musicLoop,
             StoryFlowStateSaveComponent prerequisiteState = null, string prerequisiteSequence = null)
@@ -42,11 +47,15 @@ namespace DiviniumShardana.Audio
         public void ConfigureIntro(AudioClip opening, bool stopOnEncounter = false)
         { intro = opening; stopForCombatMusic = stopOnEncounter; }
 
+        public void ConfigureExplorationPolicy(bool resume, string completedFlag)
+        { resumeAfterCombat = resume; stopAfterFlag = completedFlag; }
+
         private void OnEnable()
         {
             started = stopping = false;
             stoppingForCombat = combatBegan = false;
             combatMusic = null;
+            progress = null;
             begin = StartCoroutine(Begin());
         }
 
@@ -56,7 +65,7 @@ namespace DiviniumShardana.Audio
             while (!GameSaveSession.IsGameplayReady || LoadingScreen.BlocksScenePresentation || NarrativeSlideshowController.IsPlaying ||
                 (storyState != null && !string.IsNullOrEmpty(waitForSequenceId) && !storyState.IsSequenceCompleted(waitForSequenceId)))
                 yield return null;
-            if (player == null || loop == null) yield break;
+            if (player == null || loop == null || ShouldRemainSilent()) { begin = null; yield break; }
             player.Play(intro, loop, fadeIn);
             started = true;
             begin = null;
@@ -65,15 +74,22 @@ namespace DiviniumShardana.Audio
         private void Update()
         {
             if (!started) return;
+            if (ShouldRemainSilent())
+            {
+                if (!stopping) player.Stop(fadeOut);
+                stopping = true;
+                stoppingForCombat = false;
+                return;
+            }
             if (stoppingForCombat && CombatController.IsCombatActive) combatBegan = true;
             if (stopping)
             {
                 // An aborted approach returns to ambience; a completed battle does not replay the ceremony.
-                if (stoppingForCombat && !combatBegan && !LoadingScreen.BlocksScenePresentation &&
+                if (stoppingForCombat && (!combatBegan || resumeAfterCombat && !CombatController.IsCombatActive) && !LoadingScreen.BlocksScenePresentation &&
                     (combatMusic == null || !combatMusic.IsPlaying))
                 {
                     player.Play(null, loop, fadeIn);
-                    stopping = stoppingForCombat = false;
+                    stopping = stoppingForCombat = combatBegan = false;
                 }
                 return;
             }
@@ -85,6 +101,14 @@ namespace DiviniumShardana.Audio
             stoppingForCombat = encounter;
             combatBegan = CombatController.IsCombatActive;
             player.Stop(fadeOut);
+        }
+
+        private bool ShouldRemainSilent()
+        {
+            if (resumeAfterCombat && GameOverController.IsOpen) return true;
+            if (string.IsNullOrEmpty(stopAfterFlag)) return false;
+            if (progress == null) progress = FindFirstObjectByType<GameProgressSaveComponent>();
+            return progress != null && progress.HasFlag(stopAfterFlag);
         }
 
         private void OnDisable()

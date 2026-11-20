@@ -1,0 +1,24 @@
+{
+  "canonical": true,
+  "units": "metres",
+  "modules": [
+    {
+      "name": "VeinsArrivalRoom",
+      "version": "5.2.2",
+      "elements": 83,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsDryConnector",
+      "version": "5.2.2",
+      "elements": 21,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsServiceDoor",
+      "version": "5.2.2",
+      "elements": 4,
+      "nativeRoundtrip": true
+    }
+  ]
+}

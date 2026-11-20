@@ -16,37 +16,47 @@ MonoBehaviour:
   presentationMode: 0
   protagonistProfile: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
   visualNovelBackground: {fileID: 0}
-  startNodeId: TXT_ND_C1_013_EXP_01
+  blackBackdrop: 0
+  blackFadeDuration: 0.8
+  blackRevealNodeId: 
+  blackOpeningHoldDuration: 0
+  startNodeId: line_0
   nodes:
-  - nodeId: TXT_ND_C1_013_EXP_01
+  - nodeId: line_0
     type: 0
     speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
     text:
       tableName: Dialogue
-      entryKey: TXT_ND_C1_013_EXP_01
-      englishFallback: "C\u2019\xE8 un corridoio dietro la parete. Aggira il tratto
-        crollato."
-      italianFallback: "C\u2019\xE8 un corridoio dietro la parete. Aggira il tratto
-        crollato."
+      entryKey: ven26.final.discovery.0
+      englishFallback: Dietro la parete c'e' un corridoio. Gira intorno al tratto
+        crollato.
+      italianFallback: Dietro la parete c'e' un corridoio. Gira intorno al tratto
+        crollato.
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
-    autoAdvanceDelay: 2
-    nextNodeId: TXT_ND_C1_013_EXP_02
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
+    nextNodeId: line_1
     choices: []
     events: []
-  - nodeId: TXT_ND_C1_013_EXP_02
+  - nodeId: line_1
     type: 0
     speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
     text:
       tableName: Dialogue
-      entryKey: TXT_ND_C1_013_EXP_02
-      englishFallback: "L\u2019apertura \xE8 qui, sul fianco."
-      italianFallback: "L\u2019apertura \xE8 qui, sul fianco."
+      entryKey: ven26.final.discovery.1
+      englishFallback: I vecchi accessi sono ostruiti. Posso sollevare le lastre
+        e fissarle sui fermi.
+      italianFallback: I vecchi accessi sono ostruiti. Posso sollevare le lastre
+        e fissarle sui fermi.
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
-    autoAdvanceDelay: 2
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
     nextNodeId: end
     choices: []
     events: []
@@ -61,12 +71,10 @@ MonoBehaviour:
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
+    innerThought: 0
     autoAdvanceDelay: 2
+    minimumAdvanceDelay: 0
     nextNodeId: 
     choices: []
     events: []
-  completionMessages:
-  - tableName: Dialogue
-    entryKey: TXT_ND_C1_013_EXP_UI_01
-    englishFallback: Segui il corridoio di servizio fino al collettore.
-    italianFallback: Segui il corridoio di servizio fino al collettore.
+  completionMessages: []

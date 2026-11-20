@@ -1,0 +1,30 @@
+{
+  "canonical": true,
+  "units": "metres",
+  "modules": [
+    {
+      "name": "VeinsChannelStraight",
+      "version": "5.2.2",
+      "elements": 75,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsChannelInlet",
+      "version": "5.2.2",
+      "elements": 25,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsWoodCrossing",
+      "version": "5.2.2",
+      "elements": 18,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsChannelOutlet",
+      "version": "5.2.2",
+      "elements": 21,
+      "nativeRoundtrip": true
+    }
+  ]
+}

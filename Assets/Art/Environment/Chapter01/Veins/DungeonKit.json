@@ -1,0 +1,92 @@
+{
+  "canonical": true,
+  "units": "metres",
+  "texture": "Shared VeinsMossPalette; per-module overrides below",
+  "modules": [
+    {
+      "name": "VeinsWall4",
+      "version": "5.2.2",
+      "elements": 3,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsArch4",
+      "version": "5.2.2",
+      "elements": 12,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsPier",
+      "version": "5.2.2",
+      "elements": 4,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsBank4",
+      "version": "5.2.2",
+      "elements": 3,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsBridge4",
+      "version": "5.2.2",
+      "elements": 3,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsStair1_5",
+      "version": "5.2.2",
+      "elements": 12,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsCounterweight",
+      "version": "5.2.2",
+      "elements": 4,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsParatia4",
+      "version": "5.2.2",
+      "elements": 3,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsConsole",
+      "version": "5.2.2",
+      "elements": 24,
+      "texture": "VeinsArrivalPalette.png",
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsChestBase",
+      "version": "5.2.2",
+      "elements": 4,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsChestLid",
+      "version": "5.2.2",
+      "elements": 3,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsLamp",
+      "version": "5.2.2",
+      "elements": 2,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsDamCrown",
+      "version": "5.2.2",
+      "elements": 3,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsDebris",
+      "version": "5.2.2",
+      "elements": 3,
+      "nativeRoundtrip": true
+    }
+  ]
+}

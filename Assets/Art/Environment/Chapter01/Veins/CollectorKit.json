@@ -1,0 +1,24 @@
+{
+  "canonical": true,
+  "units": "metres",
+  "modules": [
+    {
+      "name": "VeinsCollectorBasin",
+      "version": "5.2.2",
+      "elements": 67,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsCollectorShell",
+      "version": "5.2.2",
+      "elements": 130,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsCollectorBridge",
+      "version": "5.2.2",
+      "elements": 12,
+      "nativeRoundtrip": true
+    }
+  ]
+}

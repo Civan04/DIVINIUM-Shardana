@@ -15,7 +15,7 @@ namespace DiviniumShardana.Editor.Tests
     public sealed class CellsRenderingOptimizationTests
     {
         [Test]
-        public void FixturesUseOneSmallShadowMapWithoutChangingColorOrIntensity()
+        public void FixturesKeepPhysicalPointEmissionAndSmallShadowFacesWithoutChangingColorOrIntensity()
         {
             var root = new GameObject("Fixture");
             try
@@ -25,13 +25,12 @@ namespace DiviniumShardana.Editor.Tests
                 var light = lamp.AddComponent<Light>(); light.type = LightType.Point;
                 light.color = Color.yellow; light.intensity = 14; light.shadows = LightShadows.Soft;
                 CellsRenderingOptimizer.ConfigureFixture(light);
-                Assert.That(light.type, Is.EqualTo(LightType.Spot));
+                Assert.That(light.type, Is.EqualTo(LightType.Point));
                 Assert.That(light.color, Is.EqualTo(Color.yellow)); Assert.That(light.intensity, Is.EqualTo(14));
                 Assert.That((int)light.shadowResolution, Is.EqualTo(128));
                 Assert.That(light.GetUniversalAdditionalLightData().additionalLightsShadowResolutionTier, Is.EqualTo(-1));
                 Assert.That(light.GetUniversalAdditionalLightData().softShadowQuality, Is.EqualTo(SoftShadowQuality.Low));
-                Assert.That(light.transform.forward.x, Is.GreaterThan(.5f));
-                Assert.That(light.transform.forward.y, Is.LessThan(-.5f));
+                Assert.That(light.transform.localRotation, Is.EqualTo(Quaternion.identity));
                 light.spotAngle = 77; light.intensity = 9;
                 string before = EditorJsonUtility.ToJson(light);
                 CellsRenderingOptimizer.ConfigureFixture(light);
@@ -41,7 +40,7 @@ namespace DiviniumShardana.Editor.Tests
         }
 
         [Test]
-        public void SceneKeepsFourShadowMapsAndCheapSpriteLightingWithoutSunCascades()
+        public void SceneKeepsOneSmallPointShadowAndCheapSpriteLightingWithoutSunCascades()
         {
             var scene = EditorSceneManager.OpenPreviewScene(ChapterOneCellsArtBuilder.ScenePath);
             try
@@ -51,10 +50,12 @@ namespace DiviniumShardana.Editor.Tests
                 Assert.That(fixtures.Length, Is.EqualTo(4));
                 foreach (var light in fixtures)
                 {
-                    Assert.That(light.type, Is.EqualTo(LightType.Spot));
+                    Assert.That(light.type, Is.EqualTo(LightType.Point));
                     Assert.That((int)light.shadowResolution, Is.EqualTo(128));
                     Assert.That(light.GetUniversalAdditionalLightData().additionalLightsShadowResolutionTier, Is.EqualTo(-1));
                 }
+                Assert.That(fixtures.Count(l => l.shadows != LightShadows.None), Is.EqualTo(1));
+                Assert.That(fixtures.All(l => l.color.r > l.color.g && l.color.g > l.color.b), Is.True);
                 Assert.That(nodes.Select(t => t.GetComponent<Light>()).Where(l => l != null && l.type == LightType.Directional)
                     .All(l => l.shadows == LightShadows.None), Is.True);
                 var fill = nodes.Single(t => t.name == "Cell Indirect Fill").GetComponent<Light>();

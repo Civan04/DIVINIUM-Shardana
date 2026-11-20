@@ -1,0 +1,36 @@
+{
+  "canonical": true,
+  "units": "metres",
+  "modules": [
+    {
+      "name": "VeinsColonyRoom",
+      "version": "5.2.2",
+      "elements": 67,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsColonyChannel",
+      "version": "5.2.2",
+      "elements": 38,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsBlobPantry",
+      "version": "5.2.2",
+      "elements": 94,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsColonyWestRamp",
+      "version": "5.2.2",
+      "elements": 17,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsColonyReturn",
+      "version": "5.2.2",
+      "elements": 51,
+      "nativeRoundtrip": true
+    }
+  ]
+}

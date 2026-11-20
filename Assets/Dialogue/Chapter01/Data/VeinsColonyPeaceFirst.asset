@@ -1,0 +1,258 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e8c89de5bc410d77b496fd039e7ff00, type: 3}
+  m_Name: VeinsColonyPeaceFirst
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Dialogue.DialogueAsset
+  conversationId: gf01_veins_peace_first
+  presentationMode: 0
+  protagonistProfile: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
+  visualNovelBackground: {fileID: 0}
+  blackBackdrop: 0
+  blackFadeDuration: 0.8
+  startNodeId: line_0
+  nodes:
+  - nodeId: line_0
+    type: 0
+    speaker: {fileID: 11400000, guid: fa8498955d65c4da9bbab924eb4c6242, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: ven26.gf01_veins_peace_first.0
+      englishFallback: Plip... prru!
+      italianFallback: Plip... prru!
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
+    nextNodeId: line_1
+    choices: []
+    events: []
+  - nodeId: line_1
+    type: 0
+    speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: ven26.gf01_veins_peace_first.1
+      englishFallback: Altri abitanti dei canali. Questi sembrano tranquilli.
+      italianFallback: Altri abitanti dei canali. Questi sembrano tranquilli.
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
+    nextNodeId: line_2
+    choices: []
+    events: []
+  - nodeId: line_2
+    type: 1
+    speaker: {fileID: 0}
+    text:
+      tableName: Dialogue
+      entryKey: ven26.gf01_veins_peace_first.2
+      englishFallback: 
+      italianFallback: 
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
+    nextNodeId: 
+    choices:
+    - text:
+        tableName: Dialogue
+        entryKey: ven26.gf01_veins_peace_first.3
+        englishFallback: Credo che vogliano aiutarci.
+        italianFallback: Credo che vogliano aiutarci.
+      protagonistEmotion: 0
+      nextNodeId: line_3
+      events: []
+    - text:
+        tableName: Dialogue
+        entryKey: ven26.gf01_veins_peace_first.5
+        englishFallback: Non capisco una parola.
+        italianFallback: Non capisco una parola.
+      protagonistEmotion: 0
+      nextNodeId: line_5
+      events: []
+    - text:
+        tableName: Dialogue
+        entryKey: ven26.gf01_veins_peace_first.7
+        englishFallback: Il problema era quel canale.
+        italianFallback: Il problema era quel canale.
+      protagonistEmotion: 0
+      nextNodeId: line_7
+      events: []
+    events: []
+  - nodeId: line_3
+    type: 0
+    speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: ven26.gf01_veins_peace_first.3
+      englishFallback: Credo che vogliano aiutarci.
+      italianFallback: Credo che vogliano aiutarci.
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
+    nextNodeId: line_4
+    choices: []
+    events: []
+  - nodeId: line_4
+    type: 0
+    speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: ven26.gf01_veins_peace_first.4
+      englishFallback: Possiamo lasciarli avvicinare.
+      italianFallback: Possiamo lasciarli avvicinare.
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
+    nextNodeId: line_9
+    choices: []
+    events: []
+  - nodeId: line_5
+    type: 0
+    speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: ven26.gf01_veins_peace_first.5
+      englishFallback: Non capisco una parola.
+      italianFallback: Non capisco una parola.
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
+    nextNodeId: line_6
+    choices: []
+    events: []
+  - nodeId: line_6
+    type: 0
+    speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: ven26.gf01_veins_peace_first.6
+      englishFallback: Non credo fossero parole.
+      italianFallback: Non credo fossero parole.
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
+    nextNodeId: line_9
+    choices: []
+    events: []
+  - nodeId: line_7
+    type: 0
+    speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: ven26.gf01_veins_peace_first.7
+      englishFallback: Il problema era quel canale.
+      italianFallback: Il problema era quel canale.
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
+    nextNodeId: line_8
+    choices: []
+    events: []
+  - nodeId: line_8
+    type: 0
+    speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: ven26.gf01_veins_peace_first.8
+      englishFallback: Adesso l'acqua arriva di nuovo alla vasca.
+      italianFallback: Adesso l'acqua arriva di nuovo alla vasca.
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
+    nextNodeId: line_9
+    choices: []
+    events: []
+  - nodeId: line_9
+    type: 0
+    speaker: {fileID: 11400000, guid: fa8498955d65c4da9bbab924eb4c6242, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: ven26.gf01_veins_peace_first.9
+      englishFallback: Plip!
+      italianFallback: Plip!
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
+    nextNodeId: line_10
+    choices: []
+    events: []
+  - nodeId: line_10
+    type: 0
+    speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: ven26.gf01_veins_peace_first.10
+      englishFallback: Restiamo un momento.
+      italianFallback: Restiamo un momento.
+    speakerEmotion: 1
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
+    nextNodeId: end
+    choices: []
+    events: []
+  - nodeId: end
+    type: 3
+    speaker: {fileID: 0}
+    text:
+      tableName: Dialogue
+      entryKey: 
+      englishFallback: 
+      italianFallback: 
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 2
+    minimumAdvanceDelay: 0
+    nextNodeId: 
+    choices: []
+    events:
+    - eventId: ven26.peace_first.complete
+      execution: 1
+      type: 4
+      key: gf01_quiet_waters
+      value: 
+      amount: 1
+      questState: 2
+  completionMessages: []

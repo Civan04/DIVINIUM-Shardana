@@ -1391,6 +1391,38 @@ MonoBehaviour:
     m_Key: item.gf01_inscribed_weight.description
     m_Metadata:
       m_Items: []
+  - m_Id: 43021391612055552
+    m_Key: enemy.water_slime_c1.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 43021391645609984
+    m_Key: enemy.cheese_blob_c1.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 43021391645609985
+    m_Key: enemy.cheese_blob_c1.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 43021391645609986
+    m_Key: enemy.infested_chest_c1.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 43021391645609987
+    m_Key: encounter.gf01_veins_infested_chest.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 43022124554096640
+    m_Key: quest.objective.gf01_colony_return.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 43022124629594112
+    m_Key: veins.room.F
+    m_Metadata:
+      m_Items: []
+  - m_Id: 43022124629594113
+    m_Key: veins.room.M
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

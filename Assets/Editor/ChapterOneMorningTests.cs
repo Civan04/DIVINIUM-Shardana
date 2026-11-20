@@ -76,7 +76,7 @@ namespace DiviniumShardana.Editor.Tests
                 if (sceneName == "Chapter01_Veins")
                 {
                     var trigger = nodes.Single(node => node.name == "Crocevia al mattino").GetComponent<WorldDialogueTrigger>();
-                    Assert.That(trigger.transform.position, Is.EqualTo(new Vector3(-18f, 0f, 50f)));
+                    Assert.That(trigger.transform.position, Is.EqualTo(new Vector3(-18f, 0f, 50f) + VeinsLayoutSaveMigration.ExteriorOffset + FinalVeinsLayoutSaveMigration.ExteriorDelta));
                     Assert.That(trigger.Conditions.Conditions.Select(value => value.Key), Is.EquivalentTo(new[] {
                         ChapterOneMorningContentBuilder.MorningId, GameProgressFlags.SalinasRouteOpen.ToLowerInvariant() }));
                     Assert.That(nodes.Single(node => node.name == "Limite tecnico prototipo C1 (non CANON)").GetComponent<BoxCollider>(), Is.Not.Null);

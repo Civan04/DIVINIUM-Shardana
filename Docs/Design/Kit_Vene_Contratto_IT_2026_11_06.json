@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "scope": "Kit tecnici del nuovo layout approvato; scena e copione integrati nel pacchetto successivo.",
+  "creatures": [
+    {
+      "id": "water_slime_c1", "nameIt": "Limarra", "roleIt": "Attaccante",
+      "descriptionIt": "Una piccola manifestazione d'Acqua che difende la propria colonia.",
+      "nature": "Unspecified", "bodyKind": "Manifested", "element": "Water", "basicAttackElement": "Water",
+      "level": 2, "criticalChance": 0.03, "aiProfile": "VeinsSlime", "techniqueId": "c1.slime_viscous_spray",
+      "experience": 15, "bronze": 0,
+      "stats": {"maxHealth": 60, "attack": 12, "defense": 10, "technique": 14, "speed": 16, "accuracy": 97, "evasion": 4}
+    },
+    {
+      "id": "cheese_blob_c1", "nameIt": "Fràzigu", "roleIt": "Tank",
+      "descriptionIt": "Materia organica animata, con crosta e larve: lenta e resistente, distinta dai Limarra di risonanza.",
+      "nature": "Unspecified", "bodyKind": "Organic", "element": "Neikos", "basicAttackElement": "None",
+      "level": 2, "criticalChance": 0.03, "aiProfile": "VeinsBlob", "techniqueId": "c1.blob_recompaction",
+      "experience": 45, "bronze": 0,
+      "stats": {"maxHealth": 122, "attack": 16, "defense": 26, "technique": 10, "speed": 8, "accuracy": 95, "evasion": 1}
+    },
+    {
+      "id": "infested_chest_c1", "nameIt": "Càscia Macèdda", "roleIt": "Attaccante",
+      "descriptionIt": "Uno sciame abita il contenitore. Il legno lo ripara, ma non è un costrutto angelico o un demone.",
+      "nature": "Unspecified", "bodyKind": "Organic", "element": "None", "basicAttackElement": "None",
+      "level": 3, "criticalChance": 0.03, "aiProfile": "VeinsInfestedChest", "techniqueId": "c1.chest_fly_swarm",
+      "experience": 90, "bronze": 36,
+      "stats": {"maxHealth": 190, "attack": 22, "defense": 24, "technique": 14, "speed": 11, "accuracy": 98, "evasion": 3}
+    }
+  ],
+  "moves": [
+    {
+      "id": "c1.slime_viscous_spray", "nameIt": "Spruzzo vischioso",
+      "descriptionIt": "Infligge danni d'Acqua a un bersaglio e applica Rallentato per 1 round solo se colpisce. Una volta per battaglia.",
+      "element": "Water", "cost": 25, "target": "SingleEnemy", "scaling": "Technique", "coefficient": 0.75,
+      "statusId": "slowed", "statusRounds": 1, "statusRequiresHit": true, "preparation": false
+    },
+    {
+      "id": "c1.blob_recompaction", "nameIt": "Ricompattamento",
+      "descriptionIt": "Applica Protetto a se stesso per 2 round. Non recupera HP. Una volta per battaglia.",
+      "element": "Neikos", "cost": 25, "target": "Self", "scaling": "None", "coefficient": 0,
+      "statusId": "protected", "statusRounds": 2, "statusRequiresHit": false, "preparation": false
+    },
+    {
+      "id": "c1.chest_fly_swarm", "nameIt": "Sciame della musca",
+      "descriptionIt": "Prepara un attacco fisico sull'intero gruppo e lo rilascia nel round successivo. Non applica stati. Una volta per battaglia.",
+      "element": "None", "cost": 40, "target": "AllEnemies", "scaling": "Attack", "coefficient": 0.75,
+      "statusId": "", "statusRounds": 0, "statusRequiresHit": false, "preparation": true
+    }
+  ],
+  "encounters": [
+    {"id":"gf01_veins_colony", "assetName":"gf01_veins_colony", "nameIt":"Difesa della colonia", "enemyId":"water_slime_c1", "count":2, "escapeAllowed":true, "escapeChance":0.75, "rewardItemId":"", "rewardQuantity":0, "seed":5501},
+    {"id":"gf01_veins_blob", "assetName":"gf01_veins_blob", "nameIt":"Canale occupato", "enemyId":"cheese_blob_c1", "count":1, "escapeAllowed":true, "escapeChance":0.75, "rewardItemId":"", "rewardQuantity":0, "seed":5502},
+    {"id":"gf01_veins_maintenance_elite", "assetName":"gf01_veins_infested_chest", "nameIt":"Càscia Macèdda", "enemyId":"infested_chest_c1", "count":1, "escapeAllowed":true, "escapeChance":0.75, "rewardItemId":"white_fragment", "rewardQuantity":1, "seed":5503}
+  ],
+  "dryChest": {"pickupId":"gf01_veins_dry_chest", "itemId":"linen_bandage", "quantity":1, "bronze":0, "criticalPickup":true},
+  "legacySlot": {"encounterId":"gf01_veins_maintenance_elite", "worldEncounterId":"gf01_veins_maintenance_elite", "policy":"Identita del medesimo slot persistente, non una seconda ricompensa. Catalogo e scena precedenti conservati."},
+  "rewardPolicy": "Nessun Bronzo o bottino dagli slime/blob, nessuna EXP extra per la miniquest, nessun drop casuale. Il servizio di cura e il premio della colonia."
+}

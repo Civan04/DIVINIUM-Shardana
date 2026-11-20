@@ -240,17 +240,16 @@ namespace DiviniumShardana.Combat
             PartyRosterComponent party,
             CombatOutcomeCommitResult result)
         {
-            for (int memberIndex = 0;
-                 memberIndex < session.Participants.Count;
-                 memberIndex++)
+            // Participation still owns battle HP/status; experience belongs to every available companion.
+            foreach (PartyMemberSaveData member in party.Members)
             {
-                CombatantState combatant = session.Participants[memberIndex];
-                PartyMemberSaveData member =
-                    party.FindMember(combatant.DefinitionId);
-                if (member == null)
+                if (member == null || !member.isAvailable)
                 {
                     continue;
                 }
+                CharacterDefinition definition = party.FindDefinition(member.characterId);
+                if (definition == null)
+                    throw new InvalidOperationException("Missing party reward definition: " + member.characterId);
 
                 int previousLevel = member.level;
                 int experience = member.level < party.MaximumLevel
@@ -263,7 +262,7 @@ namespace DiviniumShardana.Combat
                 result.Members.Add(new CombatMemberRewardResult
                 {
                     CharacterId = member.characterId,
-                    DisplayName = combatant.DisplayName,
+                    DisplayName = definition.DisplayName.Resolve(),
                     Experience = experience,
                     PreviousLevel = previousLevel,
                     CurrentLevel = member.level

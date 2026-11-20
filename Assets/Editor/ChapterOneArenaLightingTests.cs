@@ -33,7 +33,8 @@ namespace DiviniumShardana.Editor.Tests
                 Assert.That(night.Length, Is.EqualTo(1));
                 Assert.That(AssetDatabase.GetAssetPath(night[0]), Is.EqualTo(ChapterOneArenaLightingBuilder.ProfilePath));
                 Assert.That(night[0].SunColor.b, Is.GreaterThan(night[0].SunColor.r));
-                Assert.That(night[0].SunIntensity, Is.LessThan(1));
+                Assert.That(night[0].SunIntensity, Is.InRange(.3f, .5f));
+                Assert.That(night[0].AmbientSkyColor.b / night[0].AmbientSkyColor.r, Is.LessThan(1.5f), "Night ambient must not turn every surface blue.");
                 Assert.That(Vector3.Dot(-active[0].transform.forward, Vector3.up), Is.GreaterThan(.8f));
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
@@ -49,14 +50,21 @@ namespace DiviniumShardana.Editor.Tests
                     .Find(ChapterOneArenaLightingBuilder.GroupName);
                 Assert.That(group.childCount, Is.EqualTo(9));
                 var lights = group.GetComponentsInChildren<Light>();
-                Assert.That(lights.Count(l => l.type == LightType.Spot && l.shadows == LightShadows.None), Is.EqualTo(7));
-                Assert.That(lights.Count(l => l.type == LightType.Spot && l.shadows == LightShadows.Soft), Is.EqualTo(2));
+                Assert.That(lights.Count(l => l.type == LightType.Point && l.shadows == LightShadows.None), Is.EqualTo(7));
+                Assert.That(lights.Count(l => l.type == LightType.Point && l.shadows == LightShadows.Soft), Is.EqualTo(2));
+                Assert.That(lights.Sum(l => l.shadows == LightShadows.None ? 0 : 6), Is.EqualTo(12));
                 foreach (Transform fixture in group)
                 {
                     Assert.That(AssetDatabase.GetAssetPath(PrefabUtility.GetCorrespondingObjectFromSource(fixture.gameObject)),
                         Is.EqualTo(ChapterOneArenaLightingBuilder.LampPrefab));
                     foreach (var renderer in fixture.GetComponentsInChildren<MeshRenderer>())
                     {
+                        if (renderer.GetComponent<WorldFlamePresentation>() != null)
+                        {
+                            Assert.That(renderer.sharedMaterial.shader.name, Is.EqualTo("DIVINIUM/Low Poly Flame"));
+                            Assert.That(renderer.shadowCastingMode, Is.EqualTo(ShadowCastingMode.Off));
+                            continue;
+                        }
                         Assert.That(AssetDatabase.GetAssetPath(renderer.sharedMaterial), Is.EqualTo(ChapterOneArenaLightingBuilder.InsetMaterialPath));
                         Assert.That(renderer.sharedMaterial.IsKeywordEnabled("_EMISSION"), Is.True);
                         Assert.That(renderer.sharedMaterial.GetTexture("_BaseMap"), Is.Not.Null);
@@ -66,11 +74,33 @@ namespace DiviniumShardana.Editor.Tests
                     }
                     Assert.That(fixture.GetComponentsInChildren<Collider>().Length, Is.Zero, "Wall fixtures must not add route blockers.");
                     var light = fixture.GetComponentInChildren<Light>();
+                    Assert.That(light.transform.localPosition, Is.EqualTo(new Vector3(0, .49f, -.25f)), "Light must originate above the oil cup, beside the visible flame.");
+                    Assert.That(Quaternion.Angle(light.transform.localRotation, Quaternion.identity), Is.LessThan(.01f));
                     Assert.That(light.range, Is.LessThanOrEqualTo(11));
                     Assert.That(light.color.r, Is.GreaterThan(light.color.b));
+                    Assert.That(light.color.g, Is.LessThan(.75f));
                     if (light.shadows != LightShadows.None)
-                        Assert.That(new SerializedObject(light).FindProperty("m_Shadows.m_Resolution").intValue, Is.EqualTo(256));
+                        Assert.That(new SerializedObject(light).FindProperty("m_Shadows.m_Resolution").intValue, Is.EqualTo(128));
                 }
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
+
+        [Test]
+        public void CourtBounceIsLocalWarmAndDoesNotAddShadowMaps()
+        {
+            var scene = EditorSceneManager.OpenPreviewScene(ChapterOneArenaArtBuilder.ScenePath);
+            try
+            {
+                var lights = scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<Light>()).Where(l => l.isActiveAndEnabled).ToArray();
+                var bounce = lights.Single(l => l.name == ChapterOneArenaLightingBuilder.BounceName);
+                Assert.That(bounce.type, Is.EqualTo(LightType.Point));
+                Assert.That(bounce.shadows, Is.EqualTo(LightShadows.None));
+                Assert.That(bounce.range, Is.LessThanOrEqualTo(5));
+                Assert.That(bounce.intensity, Is.LessThanOrEqualTo(1.5f));
+                Assert.That(bounce.color.r, Is.GreaterThan(bounce.color.b));
+                Assert.That(lights.Count(l => l.type == LightType.Point), Is.EqualTo(10));
+                Assert.That(lights.Any(l => l.type == LightType.Spot), Is.False);
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }

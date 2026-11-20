@@ -86,11 +86,13 @@ namespace DiviniumShardana.Editor
             Segment(-18, 46, -38, 46, fork, house);
             Segment(-18, 46, -18, 58, fork, Geo(8.416f, 39.978f));
             Segment(0, 46, 10, 46, crossroads, Geo(8.410f, 39.943f));
+            var ownedAreas = new[] { Area("Cells"), Area("Arena"), Area("Veins"), Area("SaDomu") };
+            var additionalPlacements = definition.AreaPlacements.Where(value => !ownedAreas.Contains(value.Area)).ToArray();
             definition.ConfigureAreaPlacements(new[] {
                 new WorldMapAreaPlacement(Area("Cells"), Region(atlantis, .004f, .004f)),
                 new WorldMapAreaPlacement(Area("Arena"), Region(atlantis, .006f, .006f), "atlantide"),
                 new WorldMapAreaPlacement(Area("Veins"), segments),
-                new WorldMapAreaPlacement(Area("SaDomu"), Region(house, .003f, .003f)) });
+                new WorldMapAreaPlacement(Area("SaDomu"), Region(house, .003f, .003f)) }.Concat(additionalPlacements));
             EditorUtility.SetDirty(definition);
             AddTranslation("map.landmark", "Location", "Localit\u00e0");
             AddPlayerMarker();

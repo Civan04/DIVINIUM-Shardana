@@ -16,35 +16,77 @@ MonoBehaviour:
   presentationMode: 0
   protagonistProfile: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
   visualNovelBackground: {fileID: 0}
-  startNodeId: TXT_ND_C1_007_EXP_01
+  blackBackdrop: 0
+  blackFadeDuration: 0.8
+  blackRevealNodeId: 
+  blackOpeningHoldDuration: 0
+  startNodeId: line_0
   nodes:
-  - nodeId: TXT_ND_C1_007_EXP_01
+  - nodeId: line_0
     type: 0
     speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
     text:
       tableName: Dialogue
-      entryKey: TXT_ND_C1_007_EXP_01
-      englishFallback: "Dietro c\u2019\xE8 un vano. Il passaggio comincia di lato."
-      italianFallback: "Dietro c\u2019\xE8 un vano. Il passaggio comincia di lato."
-    speakerEmotion: 0
+      entryKey: ven26.gf01_first_battito_discovery.0
+      englishFallback: La parete continua... ma dietro c'e' uno spazio vuoto.
+      italianFallback: La parete continua... ma dietro c'e' uno spazio vuoto.
+    speakerEmotion: 4
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
-    autoAdvanceDelay: 2
-    nextNodeId: TXT_ND_C1_007_EXP_02
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
+    nextNodeId: line_1
     choices: []
     events: []
-  - nodeId: TXT_ND_C1_007_EXP_02
+  - nodeId: line_1
     type: 0
     speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
     text:
       tableName: Dialogue
-      entryKey: TXT_ND_C1_007_EXP_02
-      englishFallback: Ci passiamo.
-      italianFallback: Ci passiamo.
+      entryKey: ven26.gf01_first_battito_discovery.1
+      englishFallback: Un vano di servizio?
+      italianFallback: Un vano di servizio?
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
-    autoAdvanceDelay: 2
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
+    nextNodeId: line_2
+    choices: []
+    events: []
+  - nodeId: line_2
+    type: 0
+    speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: ven26.approved.FirstBattitoDiscovery.line_2
+      englishFallback: Credo di si'. La lastra ne chiude l'accesso.
+      italianFallback: Credo di si'. La lastra ne chiude l'accesso.
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
+    nextNodeId: line_3
+    choices: []
+    events: []
+  - nodeId: line_3
+    type: 0
+    speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: ven26.gf01_first_battito_discovery.3
+      englishFallback: Vediamo dove porta.
+      italianFallback: Vediamo dove porta.
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
     nextNodeId: end
     choices: []
     events: []
@@ -59,12 +101,14 @@ MonoBehaviour:
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
+    innerThought: 0
     autoAdvanceDelay: 2
+    minimumAdvanceDelay: 0
     nextNodeId: 
     choices: []
     events: []
   completionMessages:
   - tableName: Dialogue
-    entryKey: TXT_ND_C1_007_EXP_UI_02
+    entryKey: ven26.first.objective
     englishFallback: Raggiungi il comando nel vano di servizio.
     italianFallback: Raggiungi il comando nel vano di servizio.

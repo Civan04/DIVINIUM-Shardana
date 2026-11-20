@@ -82,10 +82,10 @@ namespace DiviniumShardana.Editor
             battle.resultContinueLabel.text = "Continua";
             view.Clear();
             view.experienceTitle.text = "Esperienza dello scontro"; view.itemsTitle.text = "Oggetti dello scontro"; view.questsTitle.text = "Missioni";
-            foreach (string id in new[] { "kaelo", "jonah", "arua", "silar" })
+            foreach (string id in new[] { "kaelo", "jonah", "arua", "silar", "tiria", "soria", "coren", "meris" })
             {
                 var profile = battle.fighterVisuals.FirstOrDefault(entry => entry.characterId == id)?.sprites;
-                view.AddExperience(id, id == "jonah" ? "Livello 30 (MAX)" : "Livello 3 -> 5\nLivello dopo tutte le ricompense",
+                view.AddExperience(id, id == "jonah" ? "Livello " + party.MaximumLevel + " (MAX)" : "Livello 3 -> 5\nLivello dopo tutte le ricompense",
                     id == "jonah" ? "+0 ESP" : "+500 ESP", profile?.Sample(PlayerSpriteDirection.Front, false, false, 0));
             }
             view.SetBronze("Bronzo dello scontro", "+120");
@@ -128,7 +128,7 @@ namespace DiviniumShardana.Editor
             Require(view.Rows.Count == 0 && view.continueButton.navigation.selectOnUp == null, "Penalty fabricated rewards or retained an invisible navigation target.");
             var after = new GameSaveData(); party.CaptureSave(after); inventory.CaptureSave(after);
             Require(JsonUtility.ToJson(after) == before, "Reward UI changed Party/Inventory state.");
-            Debug.Log("Rewards verified: four members/multiple levels/cap, eight pending item rows, long quest details, native layouts at three viewports, mouse wheel and directional scrollbar, fixed Continue, clear/retry/penalty, no data mutation.");
+            Debug.Log("Rewards verified: eight members/multiple levels/cap, eight pending item rows, long quest details, native layouts at three viewports, mouse wheel and directional scrollbar, fixed Continue, clear/retry/penalty, no data mutation.");
         }
 
         private static void Validate(CombatRewardsView view, CombatView battle)

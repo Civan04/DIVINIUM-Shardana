@@ -1,0 +1,122 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b31aa69d4e571759b3c16d36b4f0a07, type: 3}
+  m_Name: gf01_veins_infested_chest
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Combat.EncounterDefinition
+  encounterId: gf01_veins_maintenance_elite
+  displayName:
+    tableName: GameData
+    entryKey: encounter.gf01_veins_infested_chest.name
+    englishFallback: "C\xE0scia Mac\xE8dda"
+    italianFallback: "C\xE0scia Mac\xE8dda"
+  description:
+    tableName: GameData
+    entryKey: encounter.gf01_veins_infested_chest.description
+    englishFallback: 
+    italianFallback: 
+  fieldConditionName:
+    tableName: GameData
+    entryKey: encounter.gf01_veins_maintenance_elite.field
+    englishFallback: 
+    italianFallback: 
+  enemies:
+  - enemy: {fileID: 11400000, guid: e08b292096d0154348f590c33bcccc15, type: 2}
+    count: 1
+  escapeAllowed: 1
+  escapeChance: 0.75
+  itemRewards:
+  - itemId: white_fragment
+    quantity: 1
+  deterministicSeed: 5503
+  musicMode: 0
+  battleMusicOverride: {fileID: 0}
+  battleMusicIntroOverride: {fileID: 0}
+  openingInstruction:
+    tableName: GameData
+    entryKey: 
+    englishFallback: 
+    italianFallback: 
+  requiredPartyIds:
+  - kaelo
+  - jonah
+  requiredPartyWarning:
+    tableName: GameData
+    entryKey: encounter.gf01_veins_maintenance_elite.veins_party
+    englishFallback: Questo incontro richiede Kaelo e Jonah nel gruppo attivo.
+    italianFallback: Questo incontro richiede Kaelo e Jonah nel gruppo attivo.
+  tutorialHints:
+    supportTechniqueId: 
+    defendingEnemyId: 
+    targetSelection:
+      tableName: GameData
+      entryKey: 
+      englishFallback: 
+      italianFallback: 
+    supportSuggestion:
+      tableName: GameData
+      entryKey: 
+      englishFallback: 
+      italianFallback: 
+    supportDescription:
+      tableName: GameData
+      entryKey: 
+      englishFallback: 
+      italianFallback: 
+    timelinePreview:
+      tableName: GameData
+      entryKey: 
+      englishFallback: 
+      italianFallback: 
+    defensePlanned:
+      tableName: GameData
+      entryKey: 
+      englishFallback: 
+      italianFallback: 
+    defenseActive:
+      tableName: GameData
+      entryKey: 
+      englishFallback: 
+      italianFallback: 
+    chargePrepared:
+      tableName: GameData
+      entryKey: c1.chest.swarm_prepared
+      englishFallback: "Lo sciame si prepara. Attaccher\xE0 l'intero gruppo nel prossimo
+        round."
+      italianFallback: "Lo sciame si prepara. Attaccher\xE0 l'intero gruppo nel prossimo
+        round."
+    chargeAdvice:
+      tableName: GameData
+      entryKey: c1.chest.swarm_advice
+      englishFallback: Puoi usare Difendi o Schiva, oppure fermare il baule prima
+        del rilascio.
+      italianFallback: Puoi usare Difendi o Schiva, oppure fermare il baule prima
+        del rilascio.
+    chargeCancelled:
+      tableName: GameData
+      entryKey: c1.chest.swarm_cancelled
+      englishFallback: Sciame annullato.
+      italianFallback: Sciame annullato.
+    protectedApplied:
+      tableName: GameData
+      entryKey: 
+      englishFallback: 
+      italianFallback: 
+    slowedApplied:
+      tableName: GameData
+      entryKey: 
+      englishFallback: 
+      italianFallback: 
+    eyeAdvice:
+      tableName: GameData
+      entryKey: 
+      englishFallback: 
+      italianFallback: 

@@ -43,6 +43,7 @@ namespace DiviniumShardana.World
         [SerializeField, Min(0f)] private float idleTurnDegrees = 8f;
         [SerializeField, Min(0f)] private float idleTurnSpeed = 1.4f;
         [SerializeField] private StoryConditionSet activationConditions = new StoryConditionSet();
+        [SerializeField] private bool hideWhenActivationConditionsFail;
         [SerializeField] private DialogueAsset approachDialogue;
         [SerializeField] private DialogueAsset victoryDialogue;
         [SerializeField] private DialogueAsset confirmationDialogue;
@@ -68,6 +69,12 @@ namespace DiviniumShardana.World
         {
             confirmationDialogue = presentation;
             acceptedEndNodeId = acceptedNode;
+        }
+
+        public void ConfigureActivationVisibility(bool hideWhenUnavailable)
+        {
+            hideWhenActivationConditionsFail = hideWhenUnavailable;
+            RefreshAvailability();
         }
 
         private Collider[] interactionColliders = Array.Empty<Collider>();
@@ -412,7 +419,8 @@ namespace DiviniumShardana.World
 
         private void RefreshAvailability()
         {
-            bool available = !IsDefeated;
+            bool available = !IsDefeated && (!hideWhenActivationConditionsFail ||
+                StoryConditionEvaluator.Evaluate(activationConditions, StoryConditionContext.ResolveScene()));
             if (visualRoot != null && visualRoot != transform)
             {
                 visualRoot.gameObject.SetActive(available);

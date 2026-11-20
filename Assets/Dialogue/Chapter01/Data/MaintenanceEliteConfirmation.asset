@@ -16,87 +16,93 @@ MonoBehaviour:
   presentationMode: 0
   protagonistProfile: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
   visualNovelBackground: {fileID: 0}
-  startNodeId: warning
+  blackBackdrop: 0
+  blackFadeDuration: 0.8
+  startNodeId: line_0
   nodes:
-  - nodeId: warning
+  - nodeId: line_0
+    type: 0
+    speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: ven26.gf01_maintenance_elite_confirmation.0
+      englishFallback: C'e' qualcosa che si muove li' dentro.
+      italianFallback: C'e' qualcosa che si muove li' dentro.
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
+    nextNodeId: line_1
+    choices: []
+    events: []
+  - nodeId: line_1
+    type: 0
+    speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: ven26.gf01_maintenance_elite_confirmation.1
+      englishFallback: E non sembra contento di sentirci.
+      italianFallback: E non sembra contento di sentirci.
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
+    nextNodeId: line_2
+    choices: []
+    events: []
+  - nodeId: line_2
     type: 0
     speaker: {fileID: 0}
     text:
       tableName: Dialogue
-      entryKey: TXT_ND_C1_012_UI_04
-      englishFallback: "Regolatore di Pressione d'\xE9lite. Scontro facoltativo:
-        dopo l'ingaggio non potrai usare Fuga. Puoi rinunciare adesso e continuare
-        sulla via principale."
-      italianFallback: "Regolatore di Pressione d'\xE9lite. Scontro facoltativo:
-        dopo l'ingaggio non potrai usare Fuga. Puoi rinunciare adesso e continuare
-        sulla via principale."
+      entryKey: ven26.gf01_maintenance_elite_confirmation.2
+      englishFallback: Il baule si muove. Aprirlo puo provocare uno scontro facoltativo.
+      italianFallback: Il baule si muove. Aprirlo puo provocare uno scontro facoltativo.
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
-    autoAdvanceDelay: 2
-    nextNodeId: choice
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
+    nextNodeId: line_3
     choices: []
     events: []
-  - nodeId: choice
+  - nodeId: line_3
     type: 1
     speaker: {fileID: 0}
     text:
       tableName: Dialogue
-      entryKey: 
+      entryKey: ven26.gf01_maintenance_elite_confirmation.3
       englishFallback: 
       italianFallback: 
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
-    autoAdvanceDelay: 2
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
     nextNodeId: 
     choices:
     - text:
         tableName: Dialogue
-        entryKey: TXT_ND_C1_012_UI_05_ACCEPT
-        englishFallback: Affronta il custode
-        italianFallback: Affronta il custode
+        entryKey: ven26.gf01_maintenance_elite_confirmation.accept
+        englishFallback: Apri
+        italianFallback: Apri
       protagonistEmotion: 0
-      nextNodeId: accept_line
+      nextNodeId: accepted
       events: []
     - text:
         tableName: Dialogue
-        entryKey: TXT_ND_C1_012_UI_05_DECLINE
+        entryKey: ven26.gf01_maintenance_elite_confirmation.decline
         englishFallback: Non ora
         italianFallback: Non ora
       protagonistEmotion: 0
-      nextNodeId: decline_line
+      nextNodeId: declined
       events: []
-    events: []
-  - nodeId: accept_line
-    type: 0
-    speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
-    text:
-      tableName: Dialogue
-      entryKey: TXT_ND_C1_012_07
-      englishFallback: Proviamo.
-      italianFallback: Proviamo.
-    speakerEmotion: 0
-    protagonistEmotion: 0
-    backgroundOverride: {fileID: 0}
-    autoAdvanceDelay: 2
-    nextNodeId: accepted
-    choices: []
-    events: []
-  - nodeId: decline_line
-    type: 0
-    speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
-    text:
-      tableName: Dialogue
-      entryKey: TXT_ND_C1_012_06
-      englishFallback: Non adesso.
-      italianFallback: Non adesso.
-    speakerEmotion: 0
-    protagonistEmotion: 0
-    backgroundOverride: {fileID: 0}
-    autoAdvanceDelay: 2
-    nextNodeId: declined
-    choices: []
     events: []
   - nodeId: accepted
     type: 3
@@ -109,7 +115,9 @@ MonoBehaviour:
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
+    innerThought: 0
     autoAdvanceDelay: 2
+    minimumAdvanceDelay: 0
     nextNodeId: 
     choices: []
     events: []
@@ -124,7 +132,9 @@ MonoBehaviour:
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
+    innerThought: 0
     autoAdvanceDelay: 2
+    minimumAdvanceDelay: 0
     nextNodeId: 
     choices: []
     events: []

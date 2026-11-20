@@ -567,7 +567,7 @@ namespace DiviniumShardana.Editor
                         }
                         else if (SessionState.GetBool(Prefix + "checkIntegral", false))
                         {
-                            narrativeChecks = ChapterOneIntegralPlayModeChecks.Verify();
+                            narrativeChecks = ChapterOneIntegralPlayModeChecks.Verify(CellsNpcCameraPlayModeChecks.FocusedRequested);
                             stage = 34;
                         }
                         else if (SessionState.GetBool(Prefix + "checkCellsOpening", false))
@@ -1120,6 +1120,8 @@ namespace DiviniumShardana.Editor
             string directory = SessionState.GetString(Prefix + "directory", "");
             if (!string.IsNullOrEmpty(directory) && Directory.Exists(directory)) Directory.Delete(directory, true);
             string error = SessionState.GetString(Prefix + "error", "");
+            error = ChapterOneWorldAudioPlayModeChecks.Complete(error);
+            error = CellsNpcCameraPlayModeChecks.Complete(error);
             if (string.IsNullOrEmpty(error)) Debug.Log("New-game/save Play Mode smoke test passed.");
             else Debug.LogError("New-game/save Play Mode smoke test failed: " + error);
             EditorApplication.Exit(string.IsNullOrEmpty(error) ? 0 : 1);

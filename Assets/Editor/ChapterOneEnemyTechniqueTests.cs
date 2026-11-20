@@ -387,15 +387,18 @@ namespace DiviniumShardana.Editor.Tests
         }
 
         [Test]
-        public void VeinsSceneReferencesOnlyItsFourCanonicalEncountersWithoutRespawn()
+        public void VeinsSceneReferencesItsSixApprovedEncountersWithoutRespawn()
         {
             var scene = EditorSceneManager.OpenPreviewScene("Assets/Scenes/Story/Chapter01/Chapter01_Veins.unity");
             try
             {
                 var actors = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<WorldEncounterActor>(true)).ToArray();
-                Assert.That(actors.Select(actor => actor.Encounter.EncounterId), Is.EquivalentTo(StoryIds.Skip(1)));
+                Assert.That(actors.Select(actor => actor.Encounter.EncounterId), Is.EquivalentTo(new[] {
+                    "gf01_veins_patrol", ChapterOneVeinsContentBuilder.CheckpointId,
+                    ChapterOneVeinsContentBuilder.OutletGuardId, VeinsBestiaryContentBuilder.LegacySlotId,
+                    "gf01_veins_colony", "gf01_veins_blob" }));
                 Assert.That(actors.All(actor => actor.RespawnMode == WorldEncounterRespawnMode.None), Is.True);
-                Assert.That(actors.Select(actor => actor.WorldEncounterId).Distinct().Count(), Is.EqualTo(4));
+                Assert.That(actors.Select(actor => actor.WorldEncounterId).Distinct().Count(), Is.EqualTo(6));
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }

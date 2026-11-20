@@ -47,10 +47,10 @@ namespace DiviniumShardana.Editor.Tests
             finally { Object.DestroyImmediate(root); GameSettingsStore.Save(previous); }
         }
 
-        [TestCase("BuriedReserveDiscovery", 4)]
+        [TestCase("BuriedReserveDiscovery", 2)]
         [TestCase("BuriedReservePanel", 1)]
         [TestCase("BuriedReserveContents", 0)]
-        [TestCase("PressureGalleryApproach", 2)]
+        [TestCase("PressureGalleryApproach", 4)]
         [TestCase("PressureGalleryRestored", 2)]
         public void OutletAndGalleryPresentationsContainNoRewardsOrHiddenAbilityEvents(string name, int lines)
         {
@@ -86,16 +86,16 @@ namespace DiviniumShardana.Editor.Tests
                 var pickup = roots.SelectMany(root => root.GetComponentsInChildren<WorldPickupInteractable>(true))
                     .Single(value => value.PickupId == ChapterOneVeinsContentBuilder.CorePickupId);
                 Assert.That(pickup.ItemQuantity, Is.EqualTo(1)); Assert.That(pickup.Bronze, Is.Zero);
-                Assert.That(pickup.ItemId, Is.EqualTo("vein_core")); Assert.That(pickup.IsCritical, Is.False);
+                Assert.That(pickup.ItemId, Is.EqualTo("vein_core")); Assert.That(pickup.IsCritical, Is.True);
                 var access = new SerializedObject(pickup).FindProperty("accessConditions.conditions");
                 Assert.That(access.arraySize, Is.EqualTo(1));
                 Assert.That(access.GetArrayElementAtIndex(0).FindPropertyRelative("key").stringValue,
-                    Is.EqualTo(ChapterOneVeinsContentBuilder.ReservePanelId));
+                    Is.EqualTo(ChapterOneVeinsContentBuilder.DrainId.ToLowerInvariant()));
                 var presentation = roots.SelectMany(root => root.GetComponentsInChildren<WorldMechanismPresentation>(true))
                     .Single(value => value.name == "Galleria delle Pressioni");
                 var parts = new SerializedObject(presentation).FindProperty("parts");
-                Assert.That(parts.arraySize, Is.EqualTo(2));
-                Assert.That(parts.GetArrayElementAtIndex(1).FindPropertyRelative("delay").floatValue, Is.GreaterThan(0f));
+                Assert.That(parts.arraySize, Is.EqualTo(4));
+                Assert.That(parts.GetArrayElementAtIndex(2).FindPropertyRelative("delay").floatValue, Is.GreaterThan(0f));
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }
@@ -399,7 +399,8 @@ namespace DiviniumShardana.Editor.Tests
                 var dialogue = AssetDatabase.LoadAssetAtPath<DialogueAsset>("Assets/Dialogue/Chapter01/Data/" + name + ".asset");
                 Assert.That(dialogue.IsValid(out string error), Is.True, error);
                 Assert.That(dialogue.Nodes.SelectMany(node => node.events), Is.Empty);
-                Assert.That(dialogue.Nodes.SelectMany(node => node.choices), Is.Empty);
+                Assert.That(dialogue.Nodes.SelectMany(node => node.choices).Count(), Is.EqualTo(name == "FirstBattitoRearm" ? 3 : 0));
+                Assert.That(dialogue.Nodes.SelectMany(node => node.choices).SelectMany(choice => choice.events), Is.Empty);
             }
         }
 
@@ -436,24 +437,25 @@ namespace DiviniumShardana.Editor.Tests
         }
 
         [Test]
-        public void JonahIntroductionUsesTheElevenApprovedLinesAndCorrectSpeakers()
+        public void JonahIntroductionUsesApprovedChoiceGraphAndCorrectSpeakers()
         {
             var dialogue = AssetDatabase.LoadAssetAtPath<DialogueAsset>(ChapterOneVeinsContentBuilder.IntroductionPath);
             Assert.That(dialogue.IsValid(out string error), Is.True, error);
             Assert.That(dialogue.ConversationId, Is.EqualTo(ChapterOneContentBuilder.JonahIntroductionDialogueId));
-            Assert.That(dialogue.Nodes.Count, Is.EqualTo(12));
-            for (int i = 0; i < 11; i++)
+            Assert.That(dialogue.Nodes.Count, Is.EqualTo(18));
+            var choice = dialogue.Nodes.Single(node => node.type == DialogueNodeType.Choice);
+            Assert.That(choice.choices.Select(value => value.text.ItalianFallback), Is.EqualTo(new[] {
+                "Voglio uscire da qui.", "Come sei arrivato quaggiu?", "Perche dovrei fidarmi di te?" }));
+            foreach (var option in choice.choices)
             {
-                var node = dialogue.Nodes[i];
-                Assert.That(node.text.EntryKey, Is.EqualTo("TXT_ND_C1_006_" + (i + 1).ToString("00")));
-                Assert.That(node.text.ItalianFallback, Is.EqualTo(ChapterOneVeinsContentBuilder.IntroductionLines[i]));
-                string speakerId = i == 0 ? "jonah_unintroduced" :
-                    i == 1 || i == 3 || i == 5 || i == 8 || i == 10 ? "kaelo" : "jonah";
-                Assert.That(node.speaker.SpeakerId, Is.EqualTo(speakerId));
-                Assert.That(node.events, Is.Empty, "No recruitment during a spoken line.");
-                Assert.That(node.choices, Is.Empty);
-                Assert.That(dialogue.FindNode(node.nextNodeId), Is.SameAs(dialogue.Nodes[i + 1]));
+                var line = dialogue.FindNode(option.nextNodeId);
+                Assert.That(line.speaker.SpeakerId, Is.EqualTo("kaelo"));
+                Assert.That(line.text.ItalianFallback, Is.EqualTo(option.text.ItalianFallback));
+                Assert.That(dialogue.FindNode(line.nextNodeId).speaker.SpeakerId, Is.EqualTo("jonah"));
             }
+            Assert.That(dialogue.Nodes.Where(node => node.type != DialogueNodeType.End).SelectMany(node => node.events), Is.Empty);
+            Assert.That(dialogue.Nodes.SelectMany(node => node.choices).SelectMany(value => value.events), Is.Empty);
+            Assert.That(dialogue.Nodes[0].text.ItalianFallback, Is.EqualTo("Riesci ad alzarti?"));
             Assert.That(dialogue.StartNodeId, Is.EqualTo(dialogue.Nodes[0].nodeId));
             Assert.That(dialogue.Nodes[0].speaker.DisplayName.ItalianFallback, Is.EqualTo("Sconosciuto"));
         }
@@ -469,7 +471,7 @@ namespace DiviniumShardana.Editor.Tests
             Assert.That(end.events.All(effect => effect.execution == DialogueEventExecution.OncePerSave), Is.True);
             Assert.That(end.events[1].amount, Is.EqualTo(1));
             Assert.That(dialogue.CompletionMessages.Select(text => text.ItalianFallback),
-                Is.EqualTo(ChapterOneVeinsContentBuilder.IntroductionMessages));
+                Is.EqualTo(new[] { "Jonah si unisce al gruppo." }));
             var repeat = AssetDatabase.LoadAssetAtPath<DialogueAsset>("Assets/Dialogue/Chapter01/Data/JonahVeinsRepeat.asset");
             Assert.That(repeat.Nodes.SelectMany(node => node.events), Is.Empty);
             Assert.That(repeat.CompletionMessages, Is.Empty);

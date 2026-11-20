@@ -53,6 +53,8 @@ namespace DiviniumShardana.Mapping
             }
             if (button != null)
             {
+                button.interactable = marker != null;
+                button.enabled = marker != null && marker.Category != MapMarkerCategory.Npc;
                 button.onClick.RemoveListener(HandleSelected);
                 button.onClick.AddListener(HandleSelected);
             }
@@ -96,7 +98,7 @@ namespace DiviniumShardana.Mapping
 
         private void HandleSelected()
         {
-            if (definition != null)
+            if (definition != null && definition.Category != MapMarkerCategory.Npc)
             {
                 selected?.Invoke(definition);
             }

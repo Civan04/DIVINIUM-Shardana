@@ -201,10 +201,12 @@ namespace DiviniumShardana.Editor.Tests
         {
             var asset = AssetDatabase.LoadAssetAtPath<DialogueAsset>("Assets/Dialogue/Chapter01/Data/MaintenanceEliteConfirmation.asset");
             Assert.That(asset.IsValid(out var error), Is.True, error);
-            Assert.That(asset.Nodes.Single(value => value.nodeId == "warning").text.ItalianFallback.Contains("non potrai usare Fuga"), Is.True);
-            Assert.That(asset.Nodes.Single(value => value.type == DialogueNodeType.Choice).choices.Count, Is.EqualTo(2));
-            Assert.That(asset.FindNode("accept_line").nextNodeId, Is.EqualTo("accepted"));
-            Assert.That(asset.FindNode("decline_line").nextNodeId, Is.EqualTo("declined"));
+            Assert.That(asset.Nodes.Any(value => value.text.ItalianFallback.Contains("scontro facoltativo")), Is.True);
+            var choice = asset.Nodes.Single(value => value.type == DialogueNodeType.Choice);
+            Assert.That(choice.choices.Count, Is.EqualTo(2));
+            Assert.That(choice.choices.Select(value => value.nextNodeId), Is.EqualTo(new[] { "accepted", "declined" }));
+            Assert.That(asset.FindNode("accepted").type, Is.EqualTo(DialogueNodeType.End));
+            Assert.That(asset.FindNode("declined").type, Is.EqualTo(DialogueNodeType.End));
             Assert.That(asset.Nodes.All(value => value.events.Count == 0 && value.choices.All(choice => choice.events.Count == 0)), Is.True);
         }
 
@@ -226,10 +228,11 @@ namespace DiviniumShardana.Editor.Tests
                 var conditions = data.FindProperty("activationConditions").FindPropertyRelative("conditions");
                 Assert.That(conditions.arraySize, Is.EqualTo(1));
                 Assert.That(conditions.GetArrayElementAtIndex(0).FindPropertyRelative("key").stringValue, Is.EqualTo(ChapterOneVeinsContentBuilder.CheckpointId));
-                Assert.That(actor.transform.position.x, Is.InRange(3.5f, 6.5f)); Assert.That(actor.transform.position.z, Is.InRange(12.5f, 15f));
-                var threshold = nodes.Single(value => value.name == "Soglia della nicchia").GetComponent<UnityEngine.BoxCollider>();
-                Assert.That(threshold.transform.position.x - threshold.size.x / 2f, Is.GreaterThan(3f));
-                Assert.That(nodes.Any(value => value.name == "Fondo cieco del deposito"), Is.True);
+                Assert.That(actor.transform.position, Is.EqualTo(new UnityEngine.Vector3(75, .025f, 48)));
+                Assert.That(FinalVeinsLayoutSaveMigration.GroundAt(75, 48, out float floor), Is.True);
+                Assert.That(floor, Is.EqualTo(.025f));
+                Assert.That(actor.GetComponent<WorldChestPresentation>(), Is.Not.Null);
+                Assert.That(actor.Encounter.Enemies.Single().Enemy.EnemyId, Is.EqualTo("infested_chest_c1"));
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }

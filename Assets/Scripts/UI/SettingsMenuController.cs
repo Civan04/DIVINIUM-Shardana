@@ -528,7 +528,8 @@ namespace DiviniumShardana.UI
             new BindingDefinition("next", "Next", null, "<Keyboard>/2"),
             new BindingDefinition("dialogue_auto", "DialogueAuto", null, "<Keyboard>/c"),
             new BindingDefinition("dialogue_fast", "DialogueFastForward", null, "<Keyboard>/f"),
-            new BindingDefinition("dialogue_log", "DialogueLog", null, "<Keyboard>/l")
+            new BindingDefinition("dialogue_log", "DialogueLog", null, "<Keyboard>/l"),
+            new BindingDefinition("world_ability", "WorldAbilityWheel", null, "<Keyboard>/q")
         };
 
         private static readonly BindingDefinition[] ControllerBindings =
@@ -542,7 +543,8 @@ namespace DiviniumShardana.UI
             new BindingDefinition("next", "Next", null, "<Gamepad>/dpad/right"),
             new BindingDefinition("dialogue_auto", "DialogueAuto", null, "<Gamepad>/rightShoulder"),
             new BindingDefinition("dialogue_fast", "DialogueFastForward", null, "<Gamepad>/rightTrigger"),
-            new BindingDefinition("dialogue_log", "DialogueLog", null, "<Gamepad>/rightStickPress")
+            new BindingDefinition("dialogue_log", "DialogueLog", null, "<Gamepad>/rightStickPress"),
+            new BindingDefinition("world_ability", "WorldAbilityWheel", null, "<Gamepad>/leftShoulder")
         };
 
         private readonly SettingsMenuReferences view;

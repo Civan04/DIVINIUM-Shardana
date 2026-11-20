@@ -147,6 +147,274 @@ MonoBehaviour:
     m_Key: world.location.unknown
     m_Metadata:
       m_Items: []
+  - m_Id: 35568650031697920
+    m_Key: veins.support.prompt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35568650073640960
+    m_Key: veins.support.done
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35568650073640961
+    m_Key: veins.support.unavailable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35568650073640962
+    m_Key: veins.support.save_failed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35869965572083712
+    m_Key: ven26.gf01_veins_service_door_inspection.prompt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35869965572083713
+    m_Key: ven26.gf01_veins_service_door_inspection.repeat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35869965634998272
+    m_Key: ven26.gf01_first_battito_niche.prompt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35869965634998273
+    m_Key: ven26.gf01_first_battito_niche.repeat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35869965634998274
+    m_Key: ven26.PZ_C1_VEN_01.prompt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35869965634998275
+    m_Key: ven26.PZ_C1_VEN_01.repeat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35869965685329920
+    m_Key: ven26.chest.capacity
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35869965706301440
+    m_Key: ven26.gf01_intro_bandages_pickup.collected
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35869965706301441
+    m_Key: ven26.chest.empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35870633548550144
+    m_Key: ven26.colony.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35870633846345728
+    m_Key: ven26.gf01_buried_reserve_discovery.prompt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35870633846345729
+    m_Key: ven26.gf01_buried_reserve_discovery.repeat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35870633850540032
+    m_Key: ven26.INV_C1_VEN_OPT_01.prompt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35870633850540033
+    m_Key: ven26.INV_C1_VEN_OPT_01.repeat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35870633896677376
+    m_Key: ven26.gf01_vein_core_pickup.collected
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35870633921843200
+    m_Key: ven26.gf01_veins_dry_chest.collected
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35870633951203328
+    m_Key: ven26.support.prompt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35870633951203329
+    m_Key: ven26.support.complete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35870633951203330
+    m_Key: ven26.support.unavailable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35870633951203331
+    m_Key: ven26.support.failed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35870633951203332
+    m_Key: ven26.PZ_C1_VEN_02.prompt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35870633951203333
+    m_Key: ven26.PZ_C1_VEN_02.repeat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35870634001534976
+    m_Key: ven26.shortcut.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35870634001534977
+    m_Key: ven26.shortcut.open
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35870634001534978
+    m_Key: ven26.shortcut.done
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35870634001534979
+    m_Key: ven26.shortcut.repeat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35870634056060928
+    m_Key: ven26.gf01_three_currents_discovery.prompt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35870634056060929
+    m_Key: ven26.gf01_three_currents_discovery.repeat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35870634056060930
+    m_Key: ven26.gf01_veins_flow.prompt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35870634056060931
+    m_Key: ven26.gf01_veins_flow.repeat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35870634215444480
+    m_Key: ven26.PZ_C1_VEN_04.prompt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35870634215444481
+    m_Key: ven26.PZ_C1_VEN_04.repeat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35870634215444482
+    m_Key: ven26.dam.failed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35870634215444483
+    m_Key: ven26.dam.missing.gf01_jonah_joined
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35870634215444484
+    m_Key: ven26.dam.missing.pz_c1_ven_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35870634215444485
+    m_Key: ven26.dam.missing.gf01_veins_patrol
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35870634215444486
+    m_Key: ven26.dam.missing.pz_c1_ven_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35870634215444487
+    m_Key: ven26.dam.missing.gf01_veins_checkpoint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35870634215444488
+    m_Key: ven26.dam.missing.gf01_veins_flow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35870634219638784
+    m_Key: ven26.dam.missing.gf01_veins_outlet_guard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35870635469541376
+    m_Key: ven26.night
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36334627669381120
+    m_Key: ven26.first_gallery.perception
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36334627723907072
+    m_Key: ven26.first_gallery.perceived
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36334627744878592
+    m_Key: ven26.first_gallery.rearm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36334627744878593
+    m_Key: ven26.first_gallery.rearmed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36334627933622272
+    m_Key: ven26.first_gallery.support
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36334627933622273
+    m_Key: ven26.first_gallery.supported
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36334627933622274
+    m_Key: ven26.first_gallery.unavailable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36334627933622275
+    m_Key: ven26.first_gallery.failure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39106132622938112
+    m_Key: ven26.final.node.see
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39106132622938113
+    m_Key: ven26.final.node.known
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39106132669075456
+    m_Key: ven26.final.support.ingresso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39106132669075457
+    m_Key: ven26.final.support.done
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39106132669075458
+    m_Key: ven26.final.support.missing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39106132669075459
+    m_Key: ven26.final.support.retry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39106132694241280
+    m_Key: ven26.final.support.uscita
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39106132698435584
+    m_Key: ven26.final.node.rearm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39106132698435585
+    m_Key: ven26.final.node.ready
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40018025298497536
+    m_Key: ability.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40018025298497537
+    m_Key: ability.confirm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40018025298497538
+    m_Key: ability.back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40018025298497539
+    m_Key: ability.support.missing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40572782291423232
+    m_Key: ven26.colony.approach
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

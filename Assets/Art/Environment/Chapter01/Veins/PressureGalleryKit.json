@@ -1,0 +1,72 @@
+{
+  "canonical": true,
+  "units": "metres",
+  "modules": [
+    {
+      "name": "VeinsPressureEntry",
+      "version": "5.2.2",
+      "elements": 26,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsPressureGallery",
+      "version": "5.2.2",
+      "elements": 75,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsGalleryRise",
+      "version": "5.2.2",
+      "elements": 64,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsReturnRooms",
+      "version": "5.2.2",
+      "elements": 149,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsReturnRamp",
+      "version": "5.2.2",
+      "elements": 90,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsCheckpointApproach",
+      "version": "5.2.2",
+      "elements": 31,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsCheckpointRoom",
+      "version": "5.2.2",
+      "elements": 42,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsGalleryLegacyLink",
+      "version": "5.2.2",
+      "elements": 115,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsPressurePedestrianLeaf",
+      "version": "5.2.2",
+      "elements": 3,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsPressureWaterLeaf",
+      "version": "5.2.2",
+      "elements": 3,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsPressureBeam",
+      "version": "5.2.2",
+      "elements": 2,
+      "nativeRoundtrip": true
+    }
+  ]
+}

@@ -12,7 +12,7 @@ namespace DiviniumShardana.Gameplay
         [SerializeField, Min(0.1f)] private float interactionRadius = 2.2f;
         [SerializeField] private LayerMask interactionLayers = ~0;
 
-        private readonly Collider[] overlapResults = new Collider[24];
+        private Collider[] overlapResults = new Collider[24];
         private IInteractable currentTarget;
 
         public IInteractable CurrentTarget => currentTarget;
@@ -90,8 +90,15 @@ namespace DiviniumShardana.Gameplay
         {
             Vector3 origin = interactionOrigin != null ? interactionOrigin.position : transform.position + Vector3.up;
             int count = Physics.OverlapSphereNonAlloc(origin, interactionRadius, overlapResults, interactionLayers, QueryTriggerInteraction.Collide);
+            // A full buffer may have omitted the nearest interactable behind dense modular scenery.
+            while (count == overlapResults.Length)
+            {
+                overlapResults = new Collider[overlapResults.Length * 2];
+                count = Physics.OverlapSphereNonAlloc(origin, interactionRadius, overlapResults, interactionLayers, QueryTriggerInteraction.Collide);
+            }
             IInteractable best = null;
             float bestScore = float.PositiveInfinity;
+            int bestPriority = int.MinValue;
 
             for (int i = 0; i < count; i++)
             {
@@ -104,16 +111,18 @@ namespace DiviniumShardana.Gameplay
                 Vector3 targetPosition = candidate.InteractionTransform != null ? candidate.InteractionTransform.position : overlapResults[i].bounds.center;
                 Vector3 offset = Vector3.ProjectOnPlane(targetPosition - origin, Vector3.up);
                 float distance = offset.magnitude;
-                float facing = distance > 0.001f ? Vector3.Dot(transform.forward, offset / distance) : 1f;
+                float facing = distance > 0.2f ? Vector3.Dot(transform.forward, offset / distance) : 1f;
                 if (facing < -0.2f)
                 {
                     continue;
                 }
 
                 float score = distance - facing * 0.65f;
-                if (score < bestScore)
+                int priority = candidate is IInteractionPriority ranked ? ranked.InteractionPriority : 0;
+                if (priority > bestPriority || priority == bestPriority && score < bestScore)
                 {
                     bestScore = score;
+                    bestPriority = priority;
                     best = candidate;
                 }
             }

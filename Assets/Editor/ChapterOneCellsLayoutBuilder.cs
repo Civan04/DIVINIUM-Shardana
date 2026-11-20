@@ -90,13 +90,13 @@ namespace DiviniumShardana.Editor
                     Place("CellsFloor4", corridor, new Vector3(x, 0, 1));
                     Place("CellsWall4", corridor, new Vector3(x, 0, 3));
                     Guard(corridor, (int)(x / 4) + 1, new Vector3(x, 0, .5f));
-                    Lamp(corridor, new Vector3(x, 2.05f, 2.76f), 0, 18, new Color(1, .86f, .65f));
+                    Lamp(corridor, new Vector3(x, 2.05f, 2.76f), 0, 1.5f, new Color(1, .70f, .40f), false);
                 }
                 Place("CellsWall4", corridor, new Vector3(-2, 0, 1), 90);
                 Place("CellsPortal4", corridor, new Vector3(10, 0, 1), 90);
                 Place("CellsCorridorDoor", corridor, new Vector3(10, 0, 1), 90);
                 Place("CellsBed", layout, new Vector3(-1.15f, 0, -5.5f));
-                Lamp(layout, new Vector3(-1.76f, 2.05f, -3), -90, 14, new Color(.79f, .87f, .79f));
+                Lamp(layout, new Vector3(-1.76f, 2.05f, -3), -90, 3, new Color(1, .70f, .40f));
 
                 Point(world, "Interrupted Names", "CellsInscriptions", new Vector3(-1.79f, 0, -1.9f), new Vector3(0, 1.05f, 0), -90);
                 Point(world, "Worn Bowl", "CellsBowl", new Vector3(-.7f, 0, -4.1f), Vector3.zero);
@@ -121,10 +121,10 @@ namespace DiviniumShardana.Editor
                 FrameCamera(scene, layout);
                 UpdateMap();
                 RenderSettings.ambientMode = AmbientMode.Flat;
-                RenderSettings.ambientLight = new Color(.31f, .36f, .34f);
+                RenderSettings.ambientLight = new Color(.14f, .10f, .07f);
                 RenderSettings.fog = false;
                 foreach (var light in Nodes(scene).Select(t => t.GetComponent<Light>()).Where(l => l != null && l.type == LightType.Directional))
-                { light.intensity = .45f; light.color = new Color(.73f, .81f, .83f); light.shadows = LightShadows.None; }
+                { light.intensity = 0; light.shadows = LightShadows.None; }
                 foreach (var renderer in Nodes(scene).Select(t => t.GetComponent<SpriteRenderer>()).Where(r => r != null))
                     CellsRenderingOptimizer.ConfigureUnlitSprite(renderer);
                 CellsRenderingOptimizer.EnsureIndirectFill(layout);
@@ -190,12 +190,12 @@ namespace DiviniumShardana.Editor
             visual.name = CharacterPlaceholderBuilder.VisualPrefix + "Guardia " + index; visual.transform.SetParent(actor, false);
             var body = actor.gameObject.AddComponent<CapsuleCollider>(); body.center = Vector3.up * .75f; body.height = 1.5f; body.radius = .3f;
         }
-        private static void Lamp(Transform parent, Vector3 position, float yaw, float intensity, Color color)
+        private static void Lamp(Transform parent, Vector3 position, float yaw, float intensity, Color color, bool castShadows = true)
         {
             var fixture = Place("CellsWallLamp", parent, position, yaw, false);
-            var node = Child(fixture, "Fixture Light"); node.localPosition = new Vector3(0, .3f, -.25f);
+            var node = Child(fixture, "Fixture Light"); node.localPosition = new Vector3(0, .49f, -.17f);
             var light = node.gameObject.AddComponent<Light>(); light.type = LightType.Point;
-            light.color = color; light.intensity = intensity; light.range = 6; light.shadows = LightShadows.Soft;
+            light.color = color; light.intensity = intensity; light.range = 5; light.shadows = castShadows ? LightShadows.Soft : LightShadows.None;
             CellsRenderingOptimizer.ConfigureFixture(light);
         }
         private static void FrameCamera(Scene scene, Transform layout)

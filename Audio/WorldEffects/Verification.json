@@ -1,0 +1,45 @@
+{
+  "scope": "Source hashes and PCM file measurements, not listening or a hardware test.",
+  "files": {
+    "CellsDeparture.wav": {
+      "duration_seconds": 1.8,
+      "peak_dbfs": -3.097887731140924,
+      "rms_dbfs": -23.70717196335307,
+      "clipped_samples": 0,
+      "wrap_delta_full_scale": [
+        0.000274658203125,
+        0.0010986328125
+      ]
+    },
+    "Crowd_Loop.wav": {
+      "duration_seconds": 15.458140589569162,
+      "peak_dbfs": -23.500116402391992,
+      "rms_dbfs": -41.5906451541925,
+      "clipped_samples": 0,
+      "wrap_delta_full_scale": [
+        0.002197265625,
+        0.003082275390625
+      ]
+    },
+    "Recovery.wav": {
+      "duration_seconds": 1.25,
+      "peak_dbfs": -8.580378286066985,
+      "rms_dbfs": -24.194517379388714,
+      "clipped_samples": 0,
+      "wrap_delta_full_scale": [
+        0.000335693359375,
+        0.000335693359375
+      ]
+    },
+    "Water_Loop.wav": {
+      "duration_seconds": 27.746507936507935,
+      "peak_dbfs": -13.36124767864645,
+      "rms_dbfs": -43.71502847070245,
+      "clipped_samples": 0,
+      "wrap_delta_full_scale": [
+        0.00494384765625,
+        0.001953125
+      ]
+    }
+  }
+}

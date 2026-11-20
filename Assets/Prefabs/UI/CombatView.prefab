@@ -9954,14 +9954,14 @@ MonoBehaviour:
   guardColor: {r: 0.6627451, g: 0.47058824, b: 0.23529412, a: 1}
   neutralColor: {r: 0.72156864, g: 0.6666667, b: 0.54901963, a: 1}
   audioSource: {fileID: 1168226356121756976}
-  actionClip: {fileID: 0}
-  damageClip: {fileID: 0}
-  criticalClip: {fileID: 0}
-  recoveryClip: {fileID: 0}
-  guardClip: {fileID: 0}
-  dodgeClip: {fileID: 0}
-  knockoutClip: {fileID: 0}
-  failedClip: {fileID: 0}
+  actionClip: {fileID: 8300000, guid: 0b1a79717da5231cd857491b222eb0bb, type: 3}
+  damageClip: {fileID: 8300000, guid: 58e5a6358be26724ea5053c2515cdbd6, type: 3}
+  criticalClip: {fileID: 8300000, guid: 38c7c83c6ceba28b790f92f41950d8ef, type: 3}
+  recoveryClip: {fileID: 8300000, guid: c3363fbe48d23c071be4129baa4676f7, type: 3}
+  guardClip: {fileID: 8300000, guid: 4b51d8fd2dec8c919b4f60e92c8d66f3, type: 3}
+  dodgeClip: {fileID: 8300000, guid: 0b1a79717da5231cd857491b222eb0bb, type: 3}
+  knockoutClip: {fileID: 8300000, guid: eeddc9e8e380aebcbae1cd9220da8e38, type: 3}
+  failedClip: {fileID: 8300000, guid: 28b479b9b85e59e0cc0ee47a4d7a0e1a, type: 3}
 --- !u!82 &1168226356121756976
 AudioSource:
   m_ObjectHideFlags: 0
@@ -9975,14 +9975,14 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 1
+  m_Volume: 0.22
   m_Pitch: 1
   Loop: 0
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
   Priority: 128
-  DopplerLevel: 1
+  DopplerLevel: 0
   MinDistance: 1
   MaxDistance: 500
   Pan2D: 0

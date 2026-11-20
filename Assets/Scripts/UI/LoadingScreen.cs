@@ -197,6 +197,7 @@ namespace DiviniumShardana.UI
             LoadingTransitionStyle transitionStyle)
         {
             departingSession = FindFirstObjectByType<GameSaveSession>();
+            string departingSceneName = SceneManager.GetActiveScene().name;
             departingSession?.SuspendSaving(this);
             GameplayTimeCoordinator.Pause(this);
             Show(transitionStyle);
@@ -228,6 +229,8 @@ namespace DiviniumShardana.UI
                 yield break;
             }
 
+            float audioHold = transitionStyle == LoadingTransitionStyle.Cinematic
+                ? GetComponent<DiviniumShardana.Audio.CinematicTransitionAudio>()?.PlayCoveredTransition(departingSceneName, sceneName) ?? 0 : 0;
             operation.allowSceneActivation = false;
             float startedAt = Time.unscaledTime;
 
@@ -246,7 +249,7 @@ namespace DiviniumShardana.UI
                 bool canActivate = operation.progress >= 0.9f
                     && displayedProgress >= 0.99f
                     && Time.unscaledTime - startedAt >= (transitionStyle == LoadingTransitionStyle.Cinematic
-                        ? cinematicBlackHoldDuration : minimumDisplayTime);
+                        ? Mathf.Max(cinematicBlackHoldDuration, audioHold) : minimumDisplayTime);
 
                 if (canActivate)
                 {
@@ -284,6 +287,9 @@ namespace DiviniumShardana.UI
             // Let arrival/camera LateUpdate and authored startup presentations settle under black.
             float presentationStartedAt = Time.unscaledTime;
             foreach (var starter in FindObjectsByType<DiviniumShardana.Story.StorySequenceAutoStarter>(FindObjectsSortMode.None))
+                while (starter != null && starter.IsStartupPending && Time.unscaledTime - presentationStartedAt < worldReadyTimeout)
+                    yield return null;
+            foreach (var starter in FindObjectsByType<DiviniumShardana.World.WorldDialogueTrigger>(FindObjectsSortMode.None))
                 while (starter != null && starter.IsStartupPending && Time.unscaledTime - presentationStartedAt < worldReadyTimeout)
                     yield return null;
             yield return null;

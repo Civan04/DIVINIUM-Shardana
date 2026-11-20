@@ -15,6 +15,9 @@ namespace DiviniumShardana.World
         private const string Prefix = "world.exploration.";
         private const string PickupPrefix = Prefix + "pickup.";
         private const string EncounterPrefix = Prefix + "encounter.";
+        private const string LegacyOptionalEncounterId = "gf01_veins_maintenance_elite";
+        private const string LegacyOptionalEncounterReceipt =
+            GameSaveCommitCoordinator.CommitPrefix + "world_encounter." + LegacyOptionalEncounterId;
         private const string PointOfInterestPrefix = Prefix + "poi.";
         private const string ShortcutPrefix = Prefix + "shortcut.";
         private const string InteractionPrefix = Prefix + "interaction.";
@@ -47,6 +50,7 @@ namespace DiviniumShardana.World
         public IReadOnlyList<string> HeardPartyCommentIds =>
             heardPartyCommentIds;
         public event Action Changed;
+        public event Action Restored;
 
         private void Awake()
         {
@@ -201,6 +205,11 @@ namespace DiviniumShardana.World
                             entry.key.Substring(
                                 EncounterPrefix.Length));
                     }
+                    else if (entry.key == LegacyOptionalEncounterReceipt)
+                    {
+                        // Reconcile only the replaced reward slot, not unrelated progression gates.
+                        defeatedEncounterIds.Add(LegacyOptionalEncounterId);
+                    }
                     else if (entry.key.StartsWith(
                                  PointOfInterestPrefix,
                                  StringComparison.Ordinal))
@@ -229,7 +238,11 @@ namespace DiviniumShardana.World
             }
 
             NormalizeState();
-            GameSaveSession.PublishAfterRestore(() => Changed?.Invoke());
+            GameSaveSession.PublishAfterRestore(() =>
+            {
+                Restored?.Invoke();
+                Changed?.Invoke();
+            });
         }
 
         private bool AddUnique(List<string> target, string id)

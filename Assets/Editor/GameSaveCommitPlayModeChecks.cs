@@ -53,6 +53,12 @@ namespace DiviniumShardana.Editor
             questRewards.RewardsGranted += onGrant;
             try
             {
+                Require(party.Recruit("silar", 2, false) && party.Recruit("jonah", 4, false) &&
+                    party.SetMemberAvailability("jonah", false), "Could not prepare shared EXP recipients.");
+                party.SetCurrentHealth("silar", 0);
+                Require(!party.ActiveCharacterIds.Contains("silar"), "Shared EXP fixture reserve became active.");
+                int reserveLevel = party.FindMember("silar").level;
+                int absentExperience = party.FindMember("jonah").experience;
                 quests.Configure(catalog);
                 quests.SetQuestState(quest.QuestId, QuestSaveState.Active);
                 inventory.SetBronze(1000);
@@ -60,6 +66,7 @@ namespace DiviniumShardana.Editor
                 inventory.AddItem("linen_bandage", cap);
                 Require(saveSession.SaveNow(), "Could not save the pre-combat fixture.");
                 string before = File.ReadAllText(path);
+                string partyBefore = PartyJson(party);
                 int experienceBefore = party.FindMember("kaelo").experience;
                 Require(actor.TryBeginEncounter(), "Could not start the real world encounter.");
                 Require(saveSession.IsSavingSuspended && !saveSession.SaveNow() && saveSession.CaptureCurrentStateSnapshot() == null,
@@ -74,6 +81,7 @@ namespace DiviniumShardana.Editor
                     !combat.View.rewardsView.scroll.gameObject.activeSelf, "Failed save displayed phantom reward rows.");
                 Require(inventory.Bronze == 1000 && inventory.PendingRewards.Count == 0 &&
                     party.FindMember("kaelo").experience == experienceBefore &&
+                    PartyJson(party) == partyBefore &&
                     !world.IsEncounterDefeated(actor.WorldEncounterId) && !quests.FindQuest(quest.QuestId).rewardsClaimed,
                     "Failed victory left partial rewards, EXP, quest or world state.");
                 Require(File.ReadAllText(path) == before && grantNotifications == 0 && actor.IsEngaged,
@@ -87,6 +95,11 @@ namespace DiviniumShardana.Editor
                 CombatOutcomeCommitResult result = combat.LastOutcomeResult;
                 Require(result.CommitSucceeded && result.SaveSucceeded && !CombatController.IsCombatActive && !actor.IsEngaged,
                     "Victory retry did not persist and release combat.");
+                Require(result.Members.Any(member => member.CharacterId == "silar" &&
+                        member.Experience == battle.CalculateExperienceReward(reserveLevel)) &&
+                    result.Members.All(member => member.CharacterId != "jonah") &&
+                    party.FindMember("jonah").experience == absentExperience && party.FindMember("silar").currentHealth == 0,
+                    "Shared EXP omitted a KO reserve, rewarded an absent member or revived the reserve.");
                 Require(grantNotifications == 1 && inventory.Bronze == 1000 + battle.BronzeReward + 40 &&
                     inventory.PendingRewards.Sum(item => item.quantity) == 5 && world.IsEncounterDefeated(actor.WorldEncounterId),
                     "Victory did not grant once with overflow retained.");
@@ -95,9 +108,11 @@ namespace DiviniumShardana.Editor
                     "Retried result did not show committed members/items or pending inventory quantities.");
                 int bronzeAfter = inventory.Bronze;
                 int experienceAfter = party.FindMember("kaelo").experience;
+                string awardedParty = PartyJson(party);
                 Require(ReferenceEquals(result, CombatOutcomeCommitter.Commit(battle, encounter, party, inventory, quests, questRewards, saveSession, actor)),
                     "Repeated commit did not return its successful result.");
-                Require(inventory.Bronze == bronzeAfter && party.FindMember("kaelo").experience == experienceAfter && grantNotifications == 1,
+                Require(inventory.Bronze == bronzeAfter && party.FindMember("kaelo").experience == experienceAfter &&
+                    PartyJson(party) == awardedParty && grantNotifications == 1,
                     "Repeated commit duplicated a reward.");
                 GameSaveData saved = GameSaveManager.Load(saveSession.ActiveSlotIndex);
                 Require(saved.customData.Any(entry => entry.key == "world.exploration.encounter.durable_test_guard" && entry.value == "1") &&
@@ -105,6 +120,7 @@ namespace DiviniumShardana.Editor
                     "Victory snapshot omitted defeated source or quest reward guard.");
                 Require(saveSession.LoadActiveSlot() && !actor.CanBeginEncounter && inventory.PendingRewards.Sum(item => item.quantity) == 5,
                     "Load reactivated the defeated source or lost pending items.");
+                Require(PartyJson(party) == awardedParty, "Reload changed shared experience or reserve health.");
 
                 inventory.RemoveItem("linen_bandage", 1);
                 Require(saveSession.SaveNow(), "Could not save the consumed-item fixture.");
@@ -139,7 +155,7 @@ namespace DiviniumShardana.Editor
                     questRewards.ClaimPendingRewards().Count == 0 && inventory.Bronze == bronzeAfter + 40,
                     "Standalone quest reward was lost or duplicated on load.");
                 VerifyEscapeAndScriptedRecovery(combat, actor, saveSession, inventory, party, world);
-                Debug.Log("Durable commits Play Mode passed: failed victory/retry, world defeat, mission rewards, pending delivery/load, escape and scripted recovery.");
+                Debug.Log("Durable commits Play Mode passed: shared EXP to unused KO reserve, absent exclusion, full-party failed-write rollback/retry/load/idempotence, world defeat, mission rewards, pending delivery, escape and scripted recovery.");
             }
             finally
             {
@@ -167,11 +183,13 @@ namespace DiviniumShardana.Editor
                 actor.Configure("durable_escape_guard", encounter, WorldEncounterTriggerMode.Interaction, true, world, combat);
                 Require(actor.TryBeginEncounter(), "Could not start escape fixture.");
                 int bronzeBefore = inventory.Bronze;
+                string beforeExperience = ExperienceJson(party);
                 CombatSession escaped = combat.Session;
                 SetOutcome(escaped, CombatOutcome.Escaped);
                 ShowResult(combat);
                 Require(combat.LastOutcomeResult.CommitSucceeded && inventory.Bronze == bronzeBefore - Mathf.CeilToInt(bronzeBefore * 0.1f) &&
-                    !world.IsEncounterDefeated(actor.WorldEncounterId), "Escape incorrectly marked victory or lost its penalty.");
+                    !world.IsEncounterDefeated(actor.WorldEncounterId) && ExperienceJson(party) == beforeExperience,
+                    "Escape incorrectly marked victory, granted shared EXP or lost its penalty.");
                 int afterEscape = inventory.Bronze;
                 combat.ContinueAfterResultImmediate();
                 Require(session.LoadActiveSlot() && inventory.Bronze == afterEscape && actor.CanBeginEncounter,
@@ -182,7 +200,8 @@ namespace DiviniumShardana.Editor
                 combat.Session.FullyRecoverParty();
                 ShowResult(combat);
                 Require(combat.LastOutcomeResult.CommitSucceeded && world.IsEncounterDefeated(actor.WorldEncounterId) &&
-                    party.FindMember("kaelo").currentHealth > 1 && inventory.Bronze == afterEscape,
+                    party.FindMember("kaelo").currentHealth > 1 && inventory.Bronze == afterEscape &&
+                    ExperienceJson(party) == beforeExperience,
                     "Scripted full recovery was lost, granted ordinary rewards or reused the escape guard.");
                 int healedHealth = party.FindMember("kaelo").currentHealth;
                 combat.ContinueAfterResultImmediate();
@@ -191,6 +210,12 @@ namespace DiviniumShardana.Editor
             }
             finally { Object.DestroyImmediate(encounter); }
         }
+
+        private static string PartyJson(PartyRosterComponent party)
+        { var save = new GameSaveData(); party.CaptureSave(save); return JsonUtility.ToJson(save.party); }
+
+        private static string ExperienceJson(PartyRosterComponent party) => string.Join("|",
+            party.Members.Select(member => member.characterId + ":" + member.level + ":" + member.experience));
 
         private static QuestDefinition BuildQuest(string id, string encounterId, string itemId)
         {

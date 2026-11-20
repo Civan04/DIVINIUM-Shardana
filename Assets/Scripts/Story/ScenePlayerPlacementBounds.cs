@@ -11,15 +11,17 @@ namespace DiviniumShardana.Story
         [SerializeField] private PlayerMotor player;
         [SerializeField] private Transform fallback;
         [SerializeField] private Bounds playableBounds;
+        [SerializeField] private bool requireSupportedGround;
         private readonly Collider[] overlaps = new Collider[24];
 
         public Bounds PlayableBounds => playableBounds;
 
-        public void Configure(PlayerMotor actor, Transform safeArrival, Bounds bounds)
+        public void Configure(PlayerMotor actor, Transform safeArrival, Bounds bounds, bool requireGround = false)
         {
             player = actor;
             fallback = safeArrival;
             playableBounds = bounds;
+            requireSupportedGround = requireGround;
         }
 
         public void CaptureSave(GameSaveData data) { }
@@ -49,11 +51,20 @@ namespace DiviniumShardana.Story
             float radius = Mathf.Max(.01f, controller.radius - controller.skinWidth - .01f);
             Physics.SyncTransforms();
             int count = Physics.OverlapCapsuleNonAlloc(center + Vector3.up * halfSegment,
-                center - Vector3.up * halfSegment, radius, overlaps, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+                center - Vector3.up * halfSegment, radius, overlaps,
+                requireSupportedGround ? ~0 : Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
             // A saturated query is ambiguous; use the known safe arrival instead.
             if (count == overlaps.Length) return false;
             for (int i = 0; i < count; i++)
                 if (overlaps[i] != controller && !overlaps[i].transform.IsChildOf(player.transform)) return false;
+            if (requireSupportedGround)
+            {
+                foreach (var hit in Physics.RaycastAll(position + Vector3.up * .4f, Vector3.down, .9f,
+                    Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+                    if (hit.normal.y > .65f && !hit.collider.transform.IsChildOf(player.transform) &&
+                        !(hit.collider is CharacterController)) return true;
+                return false;
+            }
             return true;
         }
     }

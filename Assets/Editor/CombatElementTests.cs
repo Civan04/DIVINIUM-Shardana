@@ -124,12 +124,17 @@ namespace DiviniumShardana.Editor.Tests
         {
             var paths = AssetDatabase.FindAssets("t:TechniqueDefinition", new[] { "Assets/GameData/Combat" }).Select(AssetDatabase.GUIDToAssetPath).ToArray();
             var imported = ExpandedCombatRosterBuilder.ReadContract().techniques;
-            Assert.That(paths.Length, Is.EqualTo(34 + imported.Length));
+            var veins = VeinsBestiaryContentBuilder.ReadContract().moves;
+            Assert.That(paths.Length, Is.EqualTo(34 + imported.Length + veins.Length));
+            Assert.That(paths.Select(path => Load<TechniqueDefinition>(path).TechniqueId),
+                Is.SupersetOf(veins.Select(move => move.id)));
             foreach (string path in paths)
             {
                 var skill = Load<TechniqueDefinition>(path);
                 var newMove = imported.FirstOrDefault(move => move.id == skill.TechniqueId);
+                var veinsMove = veins.FirstOrDefault(move => move.id == skill.TechniqueId);
                 CombatElement expected = newMove != null ? (CombatElement)System.Enum.Parse(typeof(CombatElement), newMove.element) :
+                    veinsMove != null ? (CombatElement)System.Enum.Parse(typeof(CombatElement), veinsMove.element) :
                     CombatElementMigration.TechniqueElement(System.IO.Path.GetFileNameWithoutExtension(path));
                 Assert.That(skill.Element, Is.EqualTo(expected), path);
                 for (int index = 0; index < skill.Hits.Count; index++)

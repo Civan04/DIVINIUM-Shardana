@@ -1,0 +1,78 @@
+{
+  "canonical": true,
+  "units": "metres",
+  "modules": [
+    {
+      "name": "VeinsFinalFork",
+      "version": "5.2.2",
+      "elements": 91,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsInfestedStore",
+      "version": "5.2.2",
+      "elements": 65,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsNodeDescent",
+      "version": "5.2.2",
+      "elements": 44,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsThreeCurrents",
+      "version": "5.2.2",
+      "elements": 86,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsHiddenService",
+      "version": "5.2.2",
+      "elements": 31,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsSealGallery",
+      "version": "5.2.2",
+      "elements": 56,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsOutletPresidio",
+      "version": "5.2.2",
+      "elements": 67,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsDamDescent",
+      "version": "5.2.2",
+      "elements": 58,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsBoccheHall",
+      "version": "5.2.2",
+      "elements": 88,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsBoccheVestibule",
+      "version": "5.2.2",
+      "elements": 156,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsNodeSupportLeaf",
+      "version": "5.2.2",
+      "elements": 2,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsFinalGateLeaf",
+      "version": "5.2.2",
+      "elements": 2,
+      "nativeRoundtrip": true
+    }
+  ]
+}

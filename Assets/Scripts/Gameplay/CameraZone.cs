@@ -9,6 +9,7 @@ namespace DiviniumShardana.Gameplay
         [SerializeField] private CameraProfile profile;
         [SerializeField] private ZoneCameraController cameraController;
         [SerializeField] private int priority;
+        [SerializeField, Min(0f)] private float boundaryHysteresis;
 
         private BoxCollider zoneCollider;
         private PlayerMotor trackedPlayer;
@@ -55,7 +56,7 @@ namespace DiviniumShardana.Gameplay
             if (other.GetComponentInParent<PlayerMotor>() != null)
             {
                 trackedPlayer = other.GetComponentInParent<PlayerMotor>();
-                SetPlayerInside(true);
+                SetPlayerInside(boundaryHysteresis > 0f ? ContainsPlayer(trackedPlayer) : true);
             }
         }
 
@@ -63,7 +64,7 @@ namespace DiviniumShardana.Gameplay
         {
             if (other.GetComponentInParent<PlayerMotor>() != null)
             {
-                SetPlayerInside(false);
+                SetPlayerInside(boundaryHysteresis > 0f ? ContainsPlayer(trackedPlayer) : false);
             }
         }
 
@@ -75,6 +76,8 @@ namespace DiviniumShardana.Gameplay
             zoneCollider = GetComponent<BoxCollider>();
             zoneCollider.isTrigger = true;
         }
+
+        public void ConfigureBoundaryStability(float margin) => boundaryHysteresis = Mathf.Max(0f, margin);
 
         public void SynchronizePlayerState(PlayerMotor player)
         {
@@ -99,6 +102,9 @@ namespace DiviniumShardana.Gameplay
                 : player.transform.position + Vector3.up;
             Vector3 localPoint = transform.InverseTransformPoint(samplePoint) - zoneCollider.center;
             Vector3 halfSize = zoneCollider.size * 0.5f;
+            float margin = playerInside ? boundaryHysteresis : 0f;
+            halfSize.x += margin;
+            halfSize.z += margin;
             return Mathf.Abs(localPoint.x) <= halfSize.x &&
                 Mathf.Abs(localPoint.y) <= halfSize.y &&
                 Mathf.Abs(localPoint.z) <= halfSize.z;

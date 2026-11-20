@@ -1,0 +1,344 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd78503b41f4859689b7518b6545aa54, type: 3}
+  m_Name: VeinsMap
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Mapping.MapAreaDefinition
+  areaId: gf01_veins_approved_20261118
+  displayName:
+    tableName: UI_GameMenu
+    entryKey: map.veins.name
+    englishFallback: Vene di Atlantide
+    italianFallback: Vene di Atlantide
+  description:
+    tableName: UI_GameMenu
+    entryKey: map.veins.description
+    englishFallback: Canali sotto Atlantide.
+    italianFallback: Canali sotto Atlantide.
+  worldBounds:
+    m_Center: {x: 18, y: -4, z: 33}
+    m_Extent: {x: 73, y: 20, z: 93}
+  minimapOrthographicSize: 22
+  mapCameraHeight: 45
+  indoorCutaway: 1
+  cutawayHeightAbovePlayer: 2.5
+  revealRadius: 12
+  fogResolution: 256
+  cameraBackground: {r: 0.08, g: 0.11, b: 0.1, a: 1}
+  markers:
+  - markerId: veins.room.A
+    displayName:
+      tableName: UI_GameMenu
+      entryKey: veins.room.A
+      englishFallback: Camera asciutta
+      italianFallback: Camera asciutta
+    description:
+      tableName: UI_GameMenu
+      entryKey: veins.room.description
+      englishFallback: 
+      italianFallback: 
+    worldPosition: {x: -42, y: 0, z: -44.5}
+    category: 0
+    icon: {fileID: 0}
+    color: {r: 0.7, g: 0.55, b: 0.32, a: 1}
+    visibleBeforeDiscovered: 0
+    showOnMinimap: 0
+    showOnFullMap: 1
+    fastTravelPoint: 0
+    useCustomFastTravelArrival: 0
+    fastTravelArrivalPosition: {x: 0, y: 0, z: 0}
+    fastTravelArrivalYaw: 0
+  - markerId: veins.room.B
+    displayName:
+      tableName: UI_GameMenu
+      entryKey: veins.room.B
+      englishFallback: Primo Battito
+      italianFallback: Primo Battito
+    description:
+      tableName: UI_GameMenu
+      entryKey: veins.room.description
+      englishFallback: 
+      italianFallback: 
+    worldPosition: {x: -17, y: 0, z: 6.5}
+    category: 0
+    icon: {fileID: 0}
+    color: {r: 0.7, g: 0.55, b: 0.32, a: 1}
+    visibleBeforeDiscovered: 0
+    showOnMinimap: 0
+    showOnFullMap: 1
+    fastTravelPoint: 0
+    useCustomFastTravelArrival: 0
+    fastTravelArrivalPosition: {x: 0, y: 0, z: 0}
+    fastTravelArrivalYaw: 0
+  - markerId: veins.room.C
+    displayName:
+      tableName: UI_GameMenu
+      entryKey: veins.room.C
+      englishFallback: Pattuglia
+      italianFallback: Pattuglia
+    description:
+      tableName: UI_GameMenu
+      entryKey: veins.room.description
+      englishFallback: 
+      italianFallback: 
+    worldPosition: {x: -0.5, y: -1.5, z: -0.5}
+    category: 0
+    icon: {fileID: 0}
+    color: {r: 0.7, g: 0.55, b: 0.32, a: 1}
+    visibleBeforeDiscovered: 0
+    showOnMinimap: 0
+    showOnFullMap: 1
+    fastTravelPoint: 0
+    useCustomFastTravelArrival: 0
+    fastTravelArrivalPosition: {x: 0, y: 0, z: 0}
+    fastTravelArrivalYaw: 0
+  - markerId: veins.room.B1
+    displayName:
+      tableName: UI_GameMenu
+      entryKey: veins.room.B1
+      englishFallback: Baule sicuro
+      italianFallback: Baule sicuro
+    description:
+      tableName: UI_GameMenu
+      entryKey: veins.room.description
+      englishFallback: 
+      italianFallback: 
+    worldPosition: {x: 3.5, y: -1.5, z: -16.5}
+    category: 0
+    icon: {fileID: 0}
+    color: {r: 0.7, g: 0.55, b: 0.32, a: 1}
+    visibleBeforeDiscovered: 0
+    showOnMinimap: 0
+    showOnFullMap: 1
+    fastTravelPoint: 0
+    useCustomFastTravelArrival: 0
+    fastTravelArrivalPosition: {x: 0, y: 0, z: 0}
+    fastTravelArrivalYaw: 0
+  - markerId: veins.room.D
+    displayName:
+      tableName: UI_GameMenu
+      entryKey: veins.room.D
+      englishFallback: Grande Collettore
+      italianFallback: Grande Collettore
+    description:
+      tableName: UI_GameMenu
+      entryKey: veins.room.description
+      englishFallback: 
+      italianFallback: 
+    worldPosition: {x: 32.5, y: -1.5, z: -4.5}
+    category: 0
+    icon: {fileID: 0}
+    color: {r: 0.7, g: 0.55, b: 0.32, a: 1}
+    visibleBeforeDiscovered: 0
+    showOnMinimap: 0
+    showOnFullMap: 1
+    fastTravelPoint: 0
+    useCustomFastTravelArrival: 0
+    fastTravelArrivalPosition: {x: 0, y: 0, z: 0}
+    fastTravelArrivalYaw: 0
+  - markerId: veins.room.E
+    displayName:
+      tableName: UI_GameMenu
+      entryKey: veins.room.E
+      englishFallback: Colonia
+      italianFallback: Colonia
+    description:
+      tableName: UI_GameMenu
+      entryKey: veins.room.description
+      englishFallback: 
+      italianFallback: 
+    worldPosition: {x: 12.5, y: -1.5, z: 19.5}
+    category: 0
+    icon: {fileID: 0}
+    color: {r: 0.7, g: 0.55, b: 0.32, a: 1}
+    visibleBeforeDiscovered: 0
+    showOnMinimap: 0
+    showOnFullMap: 1
+    fastTravelPoint: 0
+    useCustomFastTravelArrival: 0
+    fastTravelArrivalPosition: {x: 0, y: 0, z: 0}
+    fastTravelArrivalYaw: 0
+  - markerId: veins.room.F
+    displayName:
+      tableName: GameData
+      entryKey: veins.room.F
+      englishFallback: "Fr\xE0zigu"
+      italianFallback: "Fr\xE0zigu"
+    description:
+      tableName: UI_GameMenu
+      entryKey: veins.room.description
+      englishFallback: 
+      italianFallback: 
+    worldPosition: {x: 52.5, y: -1.5, z: 24.800003}
+    category: 0
+    icon: {fileID: 0}
+    color: {r: 0.7, g: 0.55, b: 0.32, a: 1}
+    visibleBeforeDiscovered: 0
+    showOnMinimap: 0
+    showOnFullMap: 1
+    fastTravelPoint: 0
+    useCustomFastTravelArrival: 0
+    fastTravelArrivalPosition: {x: 0, y: 0, z: 0}
+    fastTravelArrivalYaw: 0
+  - markerId: veins.room.G
+    displayName:
+      tableName: UI_GameMenu
+      entryKey: veins.room.G
+      englishFallback: Sfogo Sepolto
+      italianFallback: Sfogo Sepolto
+    description:
+      tableName: UI_GameMenu
+      entryKey: veins.room.description
+      englishFallback: 
+      italianFallback: 
+    worldPosition: {x: 52.5, y: -1.5, z: -28.5}
+    category: 0
+    icon: {fileID: 0}
+    color: {r: 0.7, g: 0.55, b: 0.32, a: 1}
+    visibleBeforeDiscovered: 0
+    showOnMinimap: 0
+    showOnFullMap: 1
+    fastTravelPoint: 0
+    useCustomFastTravelArrival: 0
+    fastTravelArrivalPosition: {x: 0, y: 0, z: 0}
+    fastTravelArrivalYaw: 0
+  - markerId: veins.room.H
+    displayName:
+      tableName: UI_GameMenu
+      entryKey: veins.room.H
+      englishFallback: Deposito asciutto
+      italianFallback: Deposito asciutto
+    description:
+      tableName: UI_GameMenu
+      entryKey: veins.room.description
+      englishFallback: 
+      italianFallback: 
+    worldPosition: {x: 12.5, y: -1.5, z: -28.5}
+    category: 0
+    icon: {fileID: 0}
+    color: {r: 0.7, g: 0.55, b: 0.32, a: 1}
+    visibleBeforeDiscovered: 0
+    showOnMinimap: 0
+    showOnFullMap: 1
+    fastTravelPoint: 0
+    useCustomFastTravelArrival: 0
+    fastTravelArrivalPosition: {x: 0, y: 0, z: 0}
+    fastTravelArrivalYaw: 0
+  - markerId: veins.room.I
+    displayName:
+      tableName: UI_GameMenu
+      entryKey: veins.room.I
+      englishFallback: Galleria
+      italianFallback: Galleria
+    description:
+      tableName: UI_GameMenu
+      entryKey: veins.room.description
+      englishFallback: 
+      italianFallback: 
+    worldPosition: {x: 66.5, y: -3, z: 0.30000305}
+    category: 0
+    icon: {fileID: 0}
+    color: {r: 0.7, g: 0.55, b: 0.32, a: 1}
+    visibleBeforeDiscovered: 0
+    showOnMinimap: 0
+    showOnFullMap: 1
+    fastTravelPoint: 0
+    useCustomFastTravelArrival: 0
+    fastTravelArrivalPosition: {x: 0, y: 0, z: 0}
+    fastTravelArrivalYaw: 0
+  - markerId: veins.room.L
+    displayName:
+      tableName: UI_GameMenu
+      entryKey: veins.room.L
+      englishFallback: Posto di blocco
+      italianFallback: Posto di blocco
+    description:
+      tableName: UI_GameMenu
+      entryKey: veins.room.description
+      englishFallback: 
+      italianFallback: 
+    worldPosition: {x: 66.5, y: -4.5, z: 33.5}
+    category: 0
+    icon: {fileID: 0}
+    color: {r: 0.7, g: 0.55, b: 0.32, a: 1}
+    visibleBeforeDiscovered: 0
+    showOnMinimap: 0
+    showOnFullMap: 1
+    fastTravelPoint: 0
+    useCustomFastTravelArrival: 0
+    fastTravelArrivalPosition: {x: 0, y: 0, z: 0}
+    fastTravelArrivalYaw: 0
+  - markerId: veins.room.M
+    displayName:
+      tableName: GameData
+      entryKey: veins.room.M
+      englishFallback: "C\xE0scia Mac\xE8dda"
+      italianFallback: "C\xE0scia Mac\xE8dda"
+    description:
+      tableName: UI_GameMenu
+      entryKey: veins.room.description
+      englishFallback: 
+      italianFallback: 
+    worldPosition: {x: 66.5, y: -4.5, z: 19.5}
+    category: 0
+    icon: {fileID: 0}
+    color: {r: 0.7, g: 0.55, b: 0.32, a: 1}
+    visibleBeforeDiscovered: 0
+    showOnMinimap: 0
+    showOnFullMap: 1
+    fastTravelPoint: 0
+    useCustomFastTravelArrival: 0
+    fastTravelArrivalPosition: {x: 0, y: 0, z: 0}
+    fastTravelArrivalYaw: 0
+  - markerId: veins.room.N
+    displayName:
+      tableName: UI_GameMenu
+      entryKey: veins.room.N
+      englishFallback: Nodo
+      italianFallback: Nodo
+    description:
+      tableName: UI_GameMenu
+      entryKey: veins.room.description
+      englishFallback: 
+      italianFallback: 
+    worldPosition: {x: 66.5, y: -4.5, z: 61.5}
+    category: 0
+    icon: {fileID: 0}
+    color: {r: 0.7, g: 0.55, b: 0.32, a: 1}
+    visibleBeforeDiscovered: 0
+    showOnMinimap: 0
+    showOnFullMap: 1
+    fastTravelPoint: 0
+    useCustomFastTravelArrival: 0
+    fastTravelArrivalPosition: {x: 0, y: 0, z: 0}
+    fastTravelArrivalYaw: 0
+  - markerId: veins.room.Q
+    displayName:
+      tableName: UI_GameMenu
+      entryKey: veins.room.Q
+      englishFallback: Diga
+      italianFallback: Diga
+    description:
+      tableName: UI_GameMenu
+      entryKey: veins.room.description
+      englishFallback: 
+      italianFallback: 
+    worldPosition: {x: 55.5, y: -4.5, z: 92.5}
+    category: 0
+    icon: {fileID: 0}
+    color: {r: 0.7, g: 0.55, b: 0.32, a: 1}
+    visibleBeforeDiscovered: 0
+    showOnMinimap: 0
+    showOnFullMap: 1
+    fastTravelPoint: 0
+    useCustomFastTravelArrival: 0
+    fastTravelArrivalPosition: {x: 0, y: 0, z: 0}
+    fastTravelArrivalYaw: 0

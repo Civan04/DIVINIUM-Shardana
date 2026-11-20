@@ -1,0 +1,24 @@
+{
+  "stem": "Veins",
+  "title": "Correnti sotto Atlantide - Vene",
+  "speed": 12,
+  "pattern_rows": 48,
+  "quarter_rows": 4,
+  "bar_rows": 12,
+  "time_signature": "6/8",
+  "instrument_count": 8,
+  "sample_count": 9,
+  "sample_tuning_cents": {
+    "recorder_c5.wav": -5,
+    "cello_d3.wav": -16,
+    "viola_c5.wav": 2,
+    "pizz_c4.wav": -9,
+    "harp_c4.wav": 4
+  },
+  "module_sha256": "ef4a38bdbfd3e0799631f760c5122e00edeee0e358da99c3681197743556dcce",
+  "sample_manifest": "../Studies/Samples/Sources.json",
+  "sample_manifest_sha256": "03aef53e4377d3d704624156638792d7f1a90592b566318ed8d8c425df5e6ebb",
+  "presentation_policy": "Local exploration loop; fade for combat, resume loop after battle/escape, remain under ordinary dialogue/pause, stop at the committed Veins exit and Game Over.",
+  "audio_origin": "Original Veins score, generic acoustic CC0 VCSL/VSCO samples rendered by native Furnace YMZ280B, approved relative tuning and single envelope releases; no copied melodies, piano, percussion, vocals or authenticated traditional Sardinian recordings.",
+  "status": "author_approved_integrated"
+}

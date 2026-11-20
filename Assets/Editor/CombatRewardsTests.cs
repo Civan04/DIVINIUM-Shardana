@@ -82,6 +82,7 @@ namespace DiviniumShardana.Editor.Tests
         [TestCase(0)]
         [TestCase(1)]
         [TestCase(4)]
+        [TestCase(8)]
         public void ExperienceRowsRenderExactlyTheProvidedMembers(int count)
         {
             for (int i = 0; i < count; i++) view.AddExperience("Member " + i, "Livello 3 -> 5", "+500 ESP", null);

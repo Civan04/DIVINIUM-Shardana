@@ -91,6 +91,8 @@ namespace DiviniumShardana.Dialogue
         [SerializeField] private Sprite visualNovelBackground;
         [SerializeField] private bool blackBackdrop;
         [SerializeField, Min(0f)] private float blackFadeDuration = .8f;
+        [SerializeField] private string blackRevealNodeId;
+        [SerializeField, Min(0f)] private float blackOpeningHoldDuration;
         [SerializeField] private string startNodeId = "start";
         [SerializeField] private List<DialogueNodeData> nodes = new List<DialogueNodeData>();
         [SerializeField] private List<LocalizedDialogueText> completionMessages = new List<LocalizedDialogueText>();
@@ -101,8 +103,19 @@ namespace DiviniumShardana.Dialogue
         public Sprite VisualNovelBackground => visualNovelBackground;
         public bool BlackBackdrop => blackBackdrop;
         public float BlackFadeDuration => blackFadeDuration;
+        public string BlackRevealNodeId => blackRevealNodeId;
+        public float BlackOpeningHoldDuration => blackOpeningHoldDuration;
         public void ConfigureBlackBackdrop(bool enabled, float duration = .8f)
-        { blackBackdrop = enabled; blackFadeDuration = Mathf.Max(0f, duration); }
+        {
+            blackBackdrop = enabled; blackFadeDuration = Mathf.Max(0f, duration);
+            blackRevealNodeId = null; blackOpeningHoldDuration = 0f;
+        }
+        public void ConfigureBlackOpening(string revealNodeId, float holdDuration = 2f, float fadeDuration = 1.2f)
+        {
+            ConfigureBlackBackdrop(true, fadeDuration);
+            blackRevealNodeId = revealNodeId;
+            blackOpeningHoldDuration = Mathf.Max(0f, holdDuration);
+        }
         public string StartNodeId => startNodeId;
         public IReadOnlyList<DialogueNodeData> Nodes => nodes;
         public IReadOnlyList<LocalizedDialogueText> CompletionMessages => completionMessages;
@@ -140,6 +153,12 @@ namespace DiviniumShardana.Dialogue
             if (FindNode(startNodeId) == null)
             {
                 error = "Start node '" + startNodeId + "' does not exist.";
+                return false;
+            }
+            if (!string.IsNullOrEmpty(blackRevealNodeId) && (!blackBackdrop ||
+                FindNode(blackRevealNodeId)?.type != DialogueNodeType.Line || blackRevealNodeId == startNodeId))
+            {
+                error = "A black opening must reveal at a line after the start node.";
                 return false;
             }
 

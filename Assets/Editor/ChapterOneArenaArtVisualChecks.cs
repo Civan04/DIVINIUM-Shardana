@@ -71,9 +71,34 @@ namespace DiviniumShardana.Editor
             var lights = UnityEngine.SceneManagement.SceneManager.GetActiveScene().GetRootGameObjects()
                 .SelectMany(g => g.GetComponentsInChildren<Light>()).Where(l => l.isActiveAndEnabled).ToArray();
             if (lights.Count(l => l.type == LightType.Directional) != 1 ||
-                lights.Count(l => l.type == LightType.Spot && l.shadows == LightShadows.None && l.name == "Entrance light") != 7)
+                lights.Any(l => l.type == LightType.Spot) ||
+                lights.Count(l => l.type == LightType.Point && l.shadows == LightShadows.None && l.name == "Entrance light") != 7 ||
+                lights.Count(l => l.type == LightType.Point && l.shadows == LightShadows.Soft && l.name == "Court flame light") != 2 ||
+                lights.Count(l => l.type == LightType.Point && l.shadows == LightShadows.None && l.name == ChapterOneArenaLightingBuilder.BounceName) != 1 ||
+                !Mathf.Approximately(moon.intensity, environment.CurrentTimeProfile.SunIntensity) ||
+                RenderSettings.ambientSkyColor != environment.CurrentTimeProfile.AmbientSkyColor)
                 throw new InvalidOperationException("Arena has uncontrolled daylight or missing entrance lamps at runtime.");
             Debug.Log("ARENA NIGHT RUNTIME PASS: narrative night, explicit moon and nine local fixtures retained after New Game/scene transition.");
+        }
+
+        public static IEnumerator VerifyIntroductionLighting()
+        {
+            // Let the authored camera settle; do not reposition it or advance the conversation.
+            yield return new WaitForSecondsRealtime(4);
+            VerifyRuntimeNight();
+            foreach (var size in new[] { new Vector2Int(1920,1080), new Vector2Int(640,480), new Vector2Int(2560,1080) })
+                yield return ChapterOnePanoramaPlayModeChecks.Capture("ArenaWarmCourt" + size.x + ".png", size.x, size.y);
+            yield return VerifyRuntimeGraphics();
+        }
+
+        public static IEnumerator VerifyCombatLighting()
+        {
+            VerifyRuntimeNight();
+            if (!Object.FindFirstObjectByType<DiviniumShardana.Combat.CombatWorldStage>().IsActive)
+                throw new InvalidOperationException("Arena lighting check requires the real combat stage.");
+            foreach (var size in new[] { new Vector2Int(1920,1080), new Vector2Int(640,480), new Vector2Int(2560,1080) })
+                yield return ChapterOnePanoramaPlayModeChecks.Capture("ArenaWarmCombat" + size.x + ".png", size.x, size.y);
+            Debug.Log("ARENA WARM LIGHT PLAY MODE PASS: native Ordalia stage, nine point flames and retained scene-only moon/ambient at three viewport sizes.");
         }
 
         public static IEnumerator VerifyRuntimeGraphics()

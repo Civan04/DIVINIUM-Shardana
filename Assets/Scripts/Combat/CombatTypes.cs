@@ -82,7 +82,10 @@ namespace DiviniumShardana.Combat
         OutletPulsator,
         MaintenanceElite,
         Marbas,
-        Vepar
+        Vepar,
+        VeinsSlime,
+        VeinsBlob,
+        VeinsInfestedChest
     }
 
     public enum CombatSide

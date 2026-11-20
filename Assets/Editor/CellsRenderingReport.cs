@@ -64,7 +64,7 @@ namespace DiviniumShardana.Editor
         {
             var sceneLights = SceneManager.GetActiveScene().GetRootGameObjects()
                 .SelectMany(r => r.GetComponentsInChildren<Light>()).Where(l => l.name == "Fixture Light").ToArray();
-            if (sceneLights.Length != 4 || sceneLights.Any(l => l.type != LightType.Spot)) return;
+            if (sceneLights.Length != 4) return;
             var settings = GameSettingsStore.Load();
             var test = settings.Clone();
             var apply = typeof(MainMenuController).Assembly.GetType("DiviniumShardana.UI.SettingsMenuController")

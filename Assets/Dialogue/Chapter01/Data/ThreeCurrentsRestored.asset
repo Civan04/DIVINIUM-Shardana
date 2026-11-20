@@ -16,67 +16,41 @@ MonoBehaviour:
   presentationMode: 0
   protagonistProfile: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
   visualNovelBackground: {fileID: 0}
-  startNodeId: TXT_ND_C1_013_FB_01
+  blackBackdrop: 0
+  blackFadeDuration: 0.8
+  startNodeId: line_0
   nodes:
-  - nodeId: TXT_ND_C1_013_FB_01
-    type: 0
-    speaker: {fileID: 0}
-    text:
-      tableName: Dialogue
-      entryKey: TXT_ND_C1_013_FB_01
-      englishFallback: I sigilli si accendono lungo la galleria. Alcune paratie laterali
-        si chiudono; il passaggio verso la Diga resta aperto.
-      italianFallback: I sigilli si accendono lungo la galleria. Alcune paratie laterali
-        si chiudono; il passaggio verso la Diga resta aperto.
-    speakerEmotion: 0
-    protagonistEmotion: 0
-    backgroundOverride: {fileID: 0}
-    autoAdvanceDelay: 2
-    nextNodeId: TXT_ND_C1_013_04
-    choices: []
-    events: []
-  - nodeId: TXT_ND_C1_013_04
+  - nodeId: line_0
     type: 0
     speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
     text:
       tableName: Dialogue
-      entryKey: TXT_ND_C1_013_04
-      englishFallback: Stanno chiudendo.
-      italianFallback: Stanno chiudendo.
+      entryKey: ven26.gf01_three_currents_restored.0
+      englishFallback: Il flusso prosegue dall'altra parte.
+      italianFallback: Il flusso prosegue dall'altra parte.
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
-    autoAdvanceDelay: 2
-    nextNodeId: TXT_ND_C1_013_05
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
+    nextNodeId: line_1
     choices: []
     events: []
-  - nodeId: TXT_ND_C1_013_05
+  - nodeId: line_1
     type: 0
     speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
     text:
       tableName: Dialogue
-      entryKey: TXT_ND_C1_013_05
-      englishFallback: "I passaggi laterali. Quello davanti \xE8 ancora aperto."
-      italianFallback: "I passaggi laterali. Quello davanti \xE8 ancora aperto."
+      entryKey: ven26.gf01_three_currents_restored.1
+      englishFallback: Verso le Bocche. Andiamo.
+      italianFallback: Verso le Bocche. Andiamo.
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
-    autoAdvanceDelay: 2
-    nextNodeId: TXT_ND_C1_013_06
-    choices: []
-    events: []
-  - nodeId: TXT_ND_C1_013_06
-    type: 0
-    speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
-    text:
-      tableName: Dialogue
-      entryKey: TXT_ND_C1_013_06
-      englishFallback: Andiamo.
-      italianFallback: Andiamo.
-    speakerEmotion: 0
-    protagonistEmotion: 0
-    backgroundOverride: {fileID: 0}
-    autoAdvanceDelay: 2
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
     nextNodeId: end
     choices: []
     events: []
@@ -91,7 +65,9 @@ MonoBehaviour:
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
+    innerThought: 0
     autoAdvanceDelay: 2
+    minimumAdvanceDelay: 0
     nextNodeId: 
     choices: []
     events: []

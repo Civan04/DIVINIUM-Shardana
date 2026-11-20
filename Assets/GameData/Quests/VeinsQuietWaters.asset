@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5268d6f1ebba1b5a8834c671cde735e, type: 3}
+  m_Name: VeinsQuietWaters
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Quests.QuestDefinition
+  questId: gf01_quiet_waters
+  category: 1
+  displayName:
+    tableName: GameData
+    entryKey: quest.gf01_quiet_waters.name
+    englishFallback: Acque tranquille
+    italianFallback: Acque tranquille
+  description:
+    tableName: GameData
+    entryKey: quest.gf01_quiet_waters.description
+    englishFallback: Gli abitanti della vasca continuano a guardare il canale. Osserva
+      cosa impedisce all'acqua di arrivare.
+    italianFallback: Gli abitanti della vasca continuano a guardare il canale. Osserva
+      cosa impedisce all'acqua di arrivare.
+  locationName:
+    tableName: GameData
+    entryKey: quest.gf01_quiet_waters.location
+    englishFallback: Vene di Atlantide
+    italianFallback: Vene di Atlantide
+  expectedLevel: 2
+  autoCompleteWhenObjectivesComplete: 0
+  sequentialObjectives: 0
+  objectives:
+  - objectiveId: gf01_colony_channel
+    description:
+      tableName: GameData
+      entryKey: quest.objective.gf01_colony_channel.description
+      englishFallback: Controlla e libera il canale che alimenta la vasca.
+      italianFallback: Controlla e libera il canale che alimenta la vasca.
+    requiredAmount: 1
+    mapMarkerId: 
+    objectiveKind: 3
+    targetId: gf01_veins_blob
+  - objectiveId: gf01_colony_return
+    description:
+      tableName: GameData
+      entryKey: quest.objective.gf01_colony_return.description
+      englishFallback: Torna alla vasca e avvicinati ai Limarra.
+      italianFallback: Torna alla vasca e avvicinati ai Limarra.
+    requiredAmount: 1
+    mapMarkerId: 
+    objectiveKind: 4
+    targetId: gf01_veins_peace_defended
+  rewards:
+    fixedExperience: 0
+    expectedLevelExperienceFraction: 0
+    bronze: 0
+    items: []

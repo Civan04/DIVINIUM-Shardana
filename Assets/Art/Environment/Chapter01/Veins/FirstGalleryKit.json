@@ -1,0 +1,36 @@
+{
+  "canonical": true,
+  "units": "metres",
+  "modules": [
+    {
+      "name": "VeinsFirstGallery",
+      "version": "5.2.2",
+      "elements": 108,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsFirstServiceRoom",
+      "version": "5.2.2",
+      "elements": 83,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsSluiceLeaf",
+      "version": "5.2.2",
+      "elements": 4,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsWallCommand",
+      "version": "5.2.2",
+      "elements": 3,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsFirstDescent",
+      "version": "5.2.2",
+      "elements": 4,
+      "nativeRoundtrip": true
+    }
+  ]
+}

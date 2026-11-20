@@ -30,7 +30,7 @@ namespace DiviniumShardana.Story
         [SerializeField] private PlayerMotor player;
         [SerializeField] private PlayerSpritePresenter sprite;
         [SerializeField] private Transform seatedPosition;
-        [SerializeField] private Vector3 seatedVisualOffset = new Vector3(-.34f, 0f, 0f);
+        [SerializeField] private Vector3 seatedVisualOffset = new Vector3(-.34f, .1875f, 0f);
         [SerializeField] private StoryActorApproach guardApproach;
         [SerializeField] private CellsOpeningView view;
         [SerializeField] private QuestLogSaveComponent quests;

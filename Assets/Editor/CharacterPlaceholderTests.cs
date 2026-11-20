@@ -13,7 +13,7 @@ namespace DiviniumShardana.Editor.Tests
     {
         [TestCase("Assets/Scenes/CheatRoom.unity", 3)]
         [TestCase("Assets/Scenes/Story/Chapter01/Chapter01_Arena.unity", 131)]
-        [TestCase("Assets/Scenes/Story/Chapter01/Chapter01_Veins.unity", 7)]
+        [TestCase("Assets/Scenes/Story/Chapter01/Chapter01_Veins.unity", 11)]
         [TestCase("Assets/Scenes/Story/Chapter01/Chapter01_Cells.unity", 3)]
         [TestCase("Assets/Scenes/Story/Chapter01/Chapter01_SaDomu.unity", 0)]
         public void NeutralVisualsAreFootAlignedAndOwnedByExistingActors(string path, int expected)
@@ -39,10 +39,17 @@ namespace DiviniumShardana.Editor.Tests
                     var environment = nodes.SingleOrDefault(n => n.name == ChapterOneArenaArtBuilder.RootName);
                     float supportHeight = environment != null && visual.transform.IsChildOf(environment)
                         ? visual.transform.parent.position.y : 0;
+                    if(path.EndsWith("Chapter01_Veins.unity"))
+                        Assert.That(VeinsChannelBuilder.GroundAt(visual.transform.position.x+.01f,visual.transform.position.z+.01f,out supportHeight),Is.True,visual.name);
                     Assert.That(visual.transform.position.y, Is.EqualTo(supportHeight).Within(.05), visual.name);
                 }
                 foreach (var actor in nodes.Select(n => n.GetComponent<WorldEncounterActor>()).Where(a => a != null))
                 {
+                    if(actor.GetComponent<WorldChestPresentation>() != null)
+                    {
+                        Assert.That(actor.GetComponentsInChildren<MeshRenderer>(true).Any(r=>r.enabled),Is.True,"The mimic is an actual chest, not a humanoid mannequin.");
+                        continue;
+                    }
                     var visualRoot = (Transform)new SerializedObject(actor).FindProperty("visualRoot").objectReferenceValue;
                     Assert.That(visualRoot.GetComponentsInChildren<PlayerSpritePresenter>(true).Any(p => p.AnimationProfile == neutral), Is.True, actor.name);
                     Assert.That(visualRoot.GetComponentsInChildren<MeshRenderer>(true)

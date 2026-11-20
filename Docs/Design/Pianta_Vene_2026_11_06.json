@@ -1,0 +1,1783 @@
+{
+  "status": "struttura_approvata_non_runtime",
+  "current_layout": "author_clarifications_2026_11_18",
+  "graph_status": "nodes_connections_actions_originari_storici_vedere_current_layout",
+  "date": "2026-11-06",
+  "description": "current_layout contiene i chiarimenti progressivi sulla nuova foto unica, non una geometria esecutiva. La trascrizione del 17 novembre resta respinta. Fanno fede il disegno dell'autore e i chiarimenti espliciti; le altre sezioni e il grafo radice restano storici.",
+  "latest_drawing_proposal": "drawing_proposal_2026_11_18",
+  "implementation_geometry": {
+    "rooms": [
+      {
+        "id": "A",
+        "box": [
+          -0.5,
+          174,
+          8,
+          8
+        ],
+        "at": [
+          3.5,
+          178
+        ],
+        "level": "arrivo",
+        "axis": "horizontal",
+        "name": "Camera asciutta",
+        "resizeApproved": true
+      },
+      {
+        "id": "B",
+        "box": [
+          24.5,
+          123,
+          8,
+          8
+        ],
+        "at": [
+          28.5,
+          127
+        ],
+        "level": "arrivo",
+        "name": "Primo Battito"
+      },
+      {
+        "id": "C",
+        "box": [
+          40,
+          132,
+          18,
+          12
+        ],
+        "at": [
+          45,
+          134
+        ],
+        "level": "D",
+        "name": "Pattuglia"
+      },
+      {
+        "id": "B1",
+        "box": [
+          45,
+          146,
+          8,
+          8
+        ],
+        "at": [
+          49,
+          150
+        ],
+        "level": "D",
+        "name": "Baule sicuro"
+      },
+      {
+        "id": "D",
+        "box": [
+          64,
+          124,
+          28,
+          28
+        ],
+        "at": [
+          78,
+          138
+        ],
+        "level": "D",
+        "name": "Grande Collettore"
+      },
+      {
+        "id": "E",
+        "box": [
+          51,
+          107,
+          14,
+          14
+        ],
+        "at": [
+          58,
+          114
+        ],
+        "level": "D",
+        "axis": "horizontal",
+        "name": "Colonia"
+      },
+      {
+        "id": "F",
+        "box": [
+          91,
+          107,
+          14,
+          14
+        ],
+        "at": [
+          98,
+          108.7
+        ],
+        "level": "D",
+        "axis": "horizontal",
+        "name": "Blob"
+      },
+      {
+        "id": "G",
+        "box": [
+          91,
+          155,
+          14,
+          14
+        ],
+        "at": [
+          98,
+          162
+        ],
+        "level": "D",
+        "axis": "horizontal",
+        "name": "Sfogo Sepolto"
+      },
+      {
+        "id": "H",
+        "box": [
+          51,
+          155,
+          14,
+          14
+        ],
+        "at": [
+          58,
+          162
+        ],
+        "level": "D",
+        "axis": "horizontal",
+        "name": "Deposito asciutto"
+      },
+      {
+        "id": "I",
+        "box": [
+          100,
+          132,
+          24,
+          12
+        ],
+        "at": [
+          112,
+          133.2
+        ],
+        "level": "I",
+        "axis": "horizontal",
+        "name": "Galleria"
+      },
+      {
+        "id": "L",
+        "box": [
+          102,
+          95,
+          20,
+          10
+        ],
+        "at": [
+          112,
+          100
+        ],
+        "level": "L",
+        "name": "Posto di blocco"
+      },
+      {
+        "id": "M",
+        "box": [
+          108,
+          110,
+          8,
+          8
+        ],
+        "at": [
+          112,
+          114
+        ],
+        "level": "L",
+        "name": "Baule infestato"
+      },
+      {
+        "id": "N",
+        "box": [
+          100,
+          64,
+          24,
+          24
+        ],
+        "at": [
+          112,
+          72
+        ],
+        "level": "L",
+        "name": "Nodo"
+      },
+      {
+        "id": "Q",
+        "box": [
+          98,
+          20,
+          28,
+          24
+        ],
+        "at": [
+          101,
+          41
+        ],
+        "level": "L",
+        "name": "Diga"
+      }
+    ],
+    "passages": [
+      [
+        7.5,
+        176.75,
+        2.5,
+        2.5
+      ],
+      [
+        7.5,
+        102.75,
+        2.5,
+        2.5
+      ],
+      [
+        27,
+        131,
+        3,
+        3
+      ],
+      [
+        10,
+        94,
+        8,
+        94
+      ],
+      [
+        14,
+        134,
+        50,
+        8
+      ],
+      [
+        47.5,
+        144,
+        3,
+        2
+      ],
+      [
+        65,
+        110,
+        26,
+        8
+      ],
+      [
+        74,
+        118,
+        8,
+        6
+      ],
+      [
+        74,
+        152,
+        8,
+        14
+      ],
+      [
+        65,
+        158,
+        26,
+        8
+      ],
+      [
+        76,
+        166,
+        4,
+        2
+      ],
+      [
+        92,
+        134,
+        8,
+        8
+      ],
+      [
+        124,
+        134,
+        8,
+        8
+      ],
+      [
+        128,
+        100,
+        8,
+        46
+      ],
+      [
+        122,
+        96,
+        14,
+        8
+      ],
+      [
+        110.5,
+        105,
+        3,
+        5
+      ],
+      [
+        108,
+        88,
+        8,
+        7
+      ],
+      [
+        108,
+        44,
+        8,
+        20
+      ],
+      [
+        76,
+        98,
+        26,
+        4
+      ],
+      [
+        76,
+        100,
+        4,
+        10
+      ],
+      [
+        92,
+        60,
+        4,
+        32
+      ],
+      [
+        96,
+        60,
+        32,
+        4
+      ],
+      [
+        96,
+        88,
+        32,
+        4
+      ],
+      [
+        128,
+        60,
+        4,
+        32
+      ],
+      [
+        102.5,
+        14,
+        3,
+        6
+      ],
+      [
+        110.5,
+        14,
+        3,
+        6
+      ],
+      [
+        118.5,
+        14,
+        3,
+        6
+      ]
+    ],
+    "pools": [
+      {
+        "id": "D",
+        "box": [
+          69,
+          129,
+          18,
+          18
+        ]
+      },
+      {
+        "id": "E",
+        "box": [
+          54,
+          110,
+          8,
+          8
+        ],
+        "residual": true
+      },
+      {
+        "id": "G",
+        "box": [
+          94,
+          158,
+          8,
+          8
+        ]
+      },
+      {
+        "id": "I",
+        "box": [
+          104,
+          135,
+          16,
+          6
+        ]
+      }
+    ],
+    "channels": [
+      {
+        "id": "F",
+        "box": [
+          91,
+          113,
+          14,
+          2
+        ],
+        "axis": "horizontal",
+        "through": true
+      }
+    ],
+    "standardChannelWidth": 2,
+    "waterRuns": [
+      [
+        [
+          14,
+          94
+        ],
+        [
+          14,
+          188
+        ]
+      ],
+      [
+        [
+          14,
+          138
+        ],
+        [
+          64,
+          138
+        ]
+      ],
+      [
+        [
+          62,
+          114
+        ],
+        [
+          91,
+          114
+        ]
+      ],
+      [
+        [
+          78,
+          114
+        ],
+        [
+          78,
+          124
+        ]
+      ],
+      [
+        [
+          78,
+          152
+        ],
+        [
+          78,
+          162
+        ],
+        [
+          94,
+          162
+        ]
+      ],
+      [
+        [
+          92,
+          138
+        ],
+        [
+          100,
+          138
+        ]
+      ],
+      [
+        [
+          124,
+          138
+        ],
+        [
+          132,
+          138
+        ],
+        [
+          132,
+          100
+        ],
+        [
+          122,
+          100
+        ]
+      ],
+      [
+        [
+          132,
+          138
+        ],
+        [
+          132,
+          146
+        ]
+      ],
+      [
+        [
+          112,
+          92
+        ],
+        [
+          112,
+          95
+        ]
+      ],
+      [
+        [
+          112,
+          44
+        ],
+        [
+          112,
+          60
+        ]
+      ]
+    ],
+    "underWater": [
+      [
+        [
+          64,
+          138
+        ],
+        [
+          69,
+          138
+        ]
+      ],
+      [
+        [
+          87,
+          138
+        ],
+        [
+          92,
+          138
+        ]
+      ],
+      [
+        [
+          78,
+          124
+        ],
+        [
+          78,
+          129
+        ]
+      ],
+      [
+        [
+          78,
+          147
+        ],
+        [
+          78,
+          152
+        ]
+      ],
+      [
+        [
+          62,
+          114
+        ],
+        [
+          65,
+          114
+        ]
+      ],
+      [
+        [
+          91,
+          162
+        ],
+        [
+          94,
+          162
+        ]
+      ],
+      [
+        [
+          122,
+          99
+        ],
+        [
+          111,
+          99
+        ],
+        [
+          111,
+          95
+        ]
+      ],
+      [
+        [
+          122,
+          101
+        ],
+        [
+          113,
+          101
+        ],
+        [
+          113,
+          95
+        ]
+      ]
+    ],
+    "iCoveredChannels": [
+      [
+        [
+          100,
+          138
+        ],
+        [
+          104,
+          138
+        ]
+      ],
+      [
+        [
+          120,
+          138
+        ],
+        [
+          124,
+          138
+        ]
+      ]
+    ],
+    "nodeCoveredChannels": [
+      [
+        [
+          112,
+          60
+        ],
+        [
+          112,
+          68
+        ]
+      ],
+      [
+        [
+          112,
+          84
+        ],
+        [
+          112,
+          92
+        ]
+      ]
+    ],
+    "bridges": [
+      {
+        "id": "lungo_A",
+        "box": [
+          13,
+          103,
+          2,
+          2
+        ]
+      },
+      {
+        "id": "davanti_A",
+        "box": [
+          13,
+          177,
+          2,
+          2
+        ]
+      },
+      {
+        "id": "davanti_B",
+        "box": [
+          27.5,
+          137,
+          2,
+          2
+        ]
+      },
+      {
+        "id": "C",
+        "box": [
+          48,
+          137,
+          2,
+          2
+        ]
+      },
+      {
+        "id": "F",
+        "box": [
+          97,
+          113,
+          2,
+          2
+        ]
+      },
+      {
+        "id": "I_L",
+        "box": [
+          131,
+          117,
+          2,
+          2
+        ]
+      }
+    ],
+    "gates": [
+      {
+        "id": "Porta alta A",
+        "a": [
+          7.5,
+          102.75
+        ],
+        "b": [
+          7.5,
+          105.25
+        ],
+        "kind": "blocked"
+      },
+      {
+        "id": "Primo Battito",
+        "a": [
+          33,
+          134
+        ],
+        "b": [
+          33,
+          142
+        ],
+        "kind": "gate"
+      },
+      {
+        "id": "Sostenere B",
+        "a": [
+          27,
+          133
+        ],
+        "b": [
+          30,
+          133
+        ],
+        "kind": "slab"
+      },
+      {
+        "id": "K",
+        "a": [
+          76,
+          109
+        ],
+        "b": [
+          80,
+          109
+        ],
+        "kind": "gate"
+      },
+      {
+        "id": "Porta scenografica",
+        "a": [
+          76,
+          167
+        ],
+        "b": [
+          80,
+          167
+        ],
+        "kind": "blocked"
+      },
+      {
+        "id": "Verso L",
+        "a": [
+          128,
+          130
+        ],
+        "b": [
+          136,
+          130
+        ],
+        "kind": "gate"
+      },
+      {
+        "id": "Inferiore bloccata",
+        "a": [
+          128,
+          146
+        ],
+        "b": [
+          136,
+          146
+        ],
+        "kind": "blocked"
+      },
+      {
+        "id": "O sinistro ingresso",
+        "a": [
+          98,
+          88
+        ],
+        "b": [
+          98,
+          92
+        ],
+        "kind": "slab"
+      },
+      {
+        "id": "O sinistro uscita",
+        "a": [
+          98,
+          60
+        ],
+        "b": [
+          98,
+          64
+        ],
+        "kind": "slab"
+      },
+      {
+        "id": "O destro ingresso",
+        "a": [
+          126,
+          88
+        ],
+        "b": [
+          126,
+          92
+        ],
+        "kind": "slab"
+      },
+      {
+        "id": "O destro uscita",
+        "a": [
+          126,
+          60
+        ],
+        "b": [
+          126,
+          64
+        ],
+        "kind": "slab"
+      },
+      {
+        "id": "Uscita Nodo",
+        "a": [
+          108,
+          59
+        ],
+        "b": [
+          116,
+          59
+        ],
+        "kind": "gate"
+      }
+    ],
+    "commands": [
+      {
+        "id": "B",
+        "at": [
+          30,
+          123
+        ],
+        "mount": "wall",
+        "wall": "north",
+        "accessibleFrom": "B",
+        "opens": "Primo Battito"
+      },
+      {
+        "id": "K",
+        "at": [
+          80,
+          106
+        ],
+        "mount": "wall",
+        "wall": "east",
+        "accessibleFrom": "K_from_L",
+        "opens": "K"
+      },
+      {
+        "id": "Scarico G",
+        "at": [
+          91,
+          157
+        ],
+        "mount": "wall",
+        "wall": "west",
+        "accessibleFrom": "G_dry_bank",
+        "controlledArea": "G"
+      },
+      {
+        "id": "Paratia L",
+        "at": [
+          128,
+          132
+        ],
+        "mount": "wall",
+        "wall": "west",
+        "accessibleFrom": "I_upper_branch",
+        "opens": "Verso L"
+      },
+      {
+        "id": "Paratia bloccata",
+        "at": [
+          128,
+          144
+        ],
+        "mount": "wall",
+        "wall": "west",
+        "accessibleFrom": "I_lower_branch",
+        "attempts": "Inferiore bloccata",
+        "remainsBlocked": true
+      },
+      {
+        "id": "Nodo",
+        "at": [
+          118,
+          60
+        ],
+        "mount": "wall",
+        "wall": "north",
+        "accessibleFrom": "Nnorth",
+        "opens": "Uscita Nodo"
+      },
+      {
+        "id": "Q",
+        "at": [
+          112,
+          40
+        ],
+        "mount": "console",
+        "accessibleFrom": "Q_lower_bank",
+        "controlledArea": "main_network_drain"
+      }
+    ],
+    "enemies": [
+      {
+        "at": [
+          54,
+          135.2
+        ],
+        "fight": "C"
+      },
+      {
+        "at": [
+          54,
+          140.8
+        ],
+        "fight": "C"
+      },
+      {
+        "at": [
+          109,
+          97
+        ],
+        "fight": "L"
+      },
+      {
+        "at": [
+          115,
+          97
+        ],
+        "fight": "L"
+      },
+      {
+        "at": [
+          109.4,
+          55
+        ],
+        "fight": "P"
+      },
+      {
+        "at": [
+          114.6,
+          55
+        ],
+        "fight": "P"
+      }
+    ],
+    "chests": [
+      {
+        "id": "B1",
+        "at": [
+          49,
+          152
+        ]
+      },
+      {
+        "id": "B2",
+        "at": [
+          98,
+          164.2
+        ],
+        "submerged": true
+      },
+      {
+        "id": "B3",
+        "at": [
+          53,
+          162
+        ],
+        "facing": "east",
+        "frontToward": "G"
+      },
+      {
+        "id": "B4",
+        "at": [
+          112,
+          116
+        ]
+      }
+    ],
+    "stairs": [
+      {
+        "kind": "BC",
+        "box": [
+          34,
+          134,
+          5,
+          8
+        ]
+      },
+      {
+        "kind": "DI",
+        "box": [
+          94,
+          134,
+          6,
+          8
+        ]
+      },
+      {
+        "kind": "IL",
+        "box": [
+          128,
+          106,
+          8,
+          5
+        ]
+      }
+    ],
+    "nodeWater": {
+      "box": [
+        100,
+        64,
+        24,
+        24
+      ],
+      "perimeterBanks": false,
+      "bridgeStubs": [
+        [
+          110,
+          64,
+          4,
+          4
+        ],
+        [
+          110,
+          84,
+          4,
+          4
+        ]
+      ],
+      "brokenBridgeCount": 1
+    },
+    "damWater": {
+      "outline": "M98 20H126V24A14 14 0 0 1 98 24Z",
+      "sideBanks": false,
+      "upperBank": false,
+      "lowerBank": true,
+      "commandSide": "P"
+    },
+    "ascents": [
+      {
+        "id": "K",
+        "fromLevel": "L",
+        "toLevel": "D",
+        "destination": "E_F",
+        "route": [
+          [
+            100,
+            100
+          ],
+          [
+            78,
+            100
+          ],
+          [
+            78,
+            108
+          ]
+        ],
+        "riseMetres": null
+      }
+    ],
+    "hydraulicCollectors": [
+      {
+        "room": "I",
+        "centres": [
+          [
+            106,
+            138
+          ],
+          [
+            112,
+            138
+          ],
+          [
+            118,
+            138
+          ]
+        ],
+        "radius": 0.9,
+        "fixed": true,
+        "interactive": false,
+        "walkable": false
+      },
+      {
+        "room": "N",
+        "centres": [
+          [
+            106,
+            70
+          ],
+          [
+            106,
+            76
+          ],
+          [
+            106,
+            82
+          ],
+          [
+            118,
+            70
+          ],
+          [
+            118,
+            76
+          ],
+          [
+            118,
+            82
+          ]
+        ],
+        "radius": 0.9,
+        "fixed": true,
+        "interactive": false,
+        "walkable": false
+      }
+    ],
+    "approvedRevision": 9,
+    "unityTransform": {
+      "xOffset": -45.5,
+      "zOffset": 133.5,
+      "planYToUnityZ": -1
+    },
+    "floorLevels": {
+      "arrival": 0,
+      "collector": -1.5,
+      "gallery": -3,
+      "lower": -4.5,
+      "damBed": -9.3
+    }
+  },
+  "drawing_proposal_2026_11_18": {
+    "status": "pianta_approvata_comandi_a_parete_console_Q_non_runtime",
+    "revision": 9,
+    "author_corrections": "correzioni_R2_R3_R4_R5_R6_R7_R8_conservate; in_N_sei_collettori_in_due_file_verticali_da_tre_ai_lati_del_ponte; superata_la_fila_orizzontale_da_tre; I_e_R_invariate",
+    "approved": true,
+    "approval_scope": "disposizione_e_funzioni_confermate_dall_autore; comandi_B_G_I_K_N_a_parete_e_console_Q; dimensionamento_esecutivo_da_verificare_non_collaudo_Unity",
+    "basis": "author_clarifications_2026_11_18_e_foglio_unico_originale; non_i_box_respinti_del_17_novembre",
+    "vector_document": "Pianta_Vene_2026_11_18.svg",
+    "interactive_document": "~/.codex/visualizations/2026/06/30/019f1958-2888-74c2-b482-a2a9c86ad346/vene-foglio-unico.html",
+    "units": "metri_di_proposta_con_origine_del_disegno_non_coordinate_Unity; foglio_autoriale_non_in_scala",
+    "existing_A": {
+      "source": "Assets/Art/Environment/Chapter01/Veins/Sources/VeinsArrivalRoom.bbmodel",
+      "source_sha256": "081e74ec68202b232be1674ede41eaa5e21263dbfc6a65fe841a0e65ccdf7020",
+      "body_footprint_m": [7,8],
+      "interior_m": [6,7],
+      "policy": "misura_del_modello_attuale_non_target; autore_autorizza_ora_a_rendere_quadrato_il_corpo_A; nessuna_modifica_al_modello_in_questa_revisione"
+    },
+    "small_room_target": {"areas":["A","B","B1","M"],"footprint_m":[8,8],"square_approved":true,"side_length_approved":false,"resize_A_approved":true,"runtime_resized":false},
+    "arrival_door_pair": {
+      "corridor_box":[10,94,8,94],"same_side":"west","upper_door_at":[7.5,104],"arrival_at":[7.5,178],"end_distance_m":10,
+      "upper_connector":[7.5,102.75,2.5,2.5],"lower_connector":[7.5,176.75,2.5,2.5],
+      "existing_upper_bridge":[13,103,2,2],"new_bridge_in_front_of_A":[13,177,2,2],"upper_room_built":false,
+      "status":"disposizione_confermata_dall_autore; distanze_metriche_proposte"
+    },
+    "existing_I_reference": "ingombro_24x12_del_settore_corrente_da_PressureGalleryLayoutSaveMigration; interni_e_raccordi_da_adattare_alla_nuova_pianta",
+    "room_boxes_proposed": {
+      "A": [-0.5,174,8,8], "B": [24.5,123,8,8], "C": [40,132,18,12], "B1": [45,146,8,8],
+      "D": [64,124,28,28], "E": [51,107,14,14], "F": [91,107,14,14],
+      "G": [91,155,14,14], "H": [51,155,14,14], "I": [100,132,24,12],
+      "L": [102,95,20,10], "M": [108,110,8,8], "N": [100,64,24,24], "Q": [98,20,28,24]
+    },
+    "local_horizontal_axes": ["A","E","F","G","H","I"],
+    "local_vertical_axes": ["B","C","B1","D","L","M","N","Q"],
+    "widths_proposed_m": {"standard_channel":2,"standard_bank":3,"O":4,"K":4,"Q_stair":2},
+    "branch_spacing_proposed": {"T_axis_x":78,"left_room_right_x":65,"right_room_left_x":91,"free_arm_length_m":9,"applies_to":[["E","F"],["H","G"]]},
+    "F_channel": {"box":[91,113,14,2],"through":true,"isolated_pool":false,"same_width_as":"C_e_canali_standard","crossing":"passerella_di_legno","external_extension":false,"grille_at":[105,114],"grille_mount":"flush_east_wall"},
+    "H_chest": {"id":"B3","at":[53,162],"front_toward":"G","diagram_facing":"east","runtime_orientation_changed":false},
+    "I_covered_channels": [[[100,138],[104,138]],[[120,138],[124,138]]],
+    "N_covered_channels": [[[112,60],[112,68]],[[112,84],[112,92]]],
+    "N_masonry_crossings": [[96,60,32,4],[96,88,32,4]],
+    "K_ascent": {"from_level":"L","to_level":"D","destination":"ramo_E_F","route":[[100,100],[78,100],[78,108]],"rise_metres":null,"diagram":"freccia_di_risalita_e_dicitura_K_salita; non_acqua_ne_nuovi_gradini_o_quote_metriche"},
+    "hydraulic_collectors": [
+      {"room":"I","centres":[[106,138],[112,138],[118,138]],"radius_m":0.9,"fixed":true,"interactive":false,"walkable":false},
+      {"room":"N","centres":[[106,70],[106,76],[106,82],[118,70],[118,76],[118,82]],"radius_m":0.9,"fixed":true,"interactive":false,"walkable":false}
+    ],
+    "collector_reference": "accumulatori_cilindrici_idraulici_gia_presenti_in_I; in_N_ancorati_al_fondo_non_piattaforme_pulsanti_o_nemici; riferimento_corretto_dall_autore_N_non_R",
+    "N_command": {"at":[118,60],"mount":"wall","wall":"north","accessible_from":"Nnorth","opens":"Uscita Nodo","on_broken_bridge":false,"location":"parete_del_vestibolo_comune_a_destra_dell_accesso_a_P; raggiungibile_da_uno_qualsiasi_dei_due_O_prima_della_porta"},
+    "command_mounting": {
+      "wall_commands": [
+        {"id":"B","at":[30,123],"wall":"north"},
+        {"id":"K","at":[80,106],"wall":"east"},
+        {"id":"Scarico G","at":[91,157],"wall":"west"},
+        {"id":"Paratia L","at":[128,132],"wall":"west"},
+        {"id":"Paratia bloccata","at":[128,144],"wall":"west"},
+        {"id":"Nodo","at":[118,60],"wall":"north"}
+      ],
+      "Q_console": {"at":[112,40],"mount":"console","footprint_m":[2,1.1],"location":"postazione_centrale_gia_prevista_sulla_banchina_inferiore; non_a_parete"},
+      "policy":"interazione_da_pavimento_asciutto_prima_della_chiusura_controllata; K_solo_dal_lato_L; paratia_inferiore_I_rimane_bloccata; nessun_cambiamento_di_stati_o_sequenze",
+      "coordinates_status":"collocazioni_tecniche_della_tavola_non_coordinate_Unity; realizzazione_non_avviata"
+    },
+    "P_closure": {"remaining":"Uscita Nodo","owner":"N","after_enemies":false,"combat_mandatory":true,"no_replacement_invisible_wall":true},
+    "N_water_body": {"box":[100,64,24,24],"perimeter_banks":false,"central_bridge_stubs":[[110,64,4,4],[110,84,4,4]],"broken_bridge_count":1,"O_access":"corridoi_esterni_collegati_ai_vestiboli_prima_e_dopo_la_vasca"},
+    "Q_water_body": {"outline":"M98 20H126V24A14 14 0 0 1 98 24Z","side_banks":false,"upper_bank":false,"lower_bank":true,"command_side":"P","command_y":40},
+    "dam_stair_proposal": {
+      "command_x":112,
+      "command_y":40,
+      "envelope": [108.5,26,7,12],
+      "direction":"dalla_banchina_inferiore_lato_P_verso_l_acqua_e_le_R; corretta_la_precedente_inversione",
+      "flights":3,
+      "risers_per_flight":10,
+      "riser_m":0.16,
+      "tread_m":0.30,
+      "total_drop_m":4.8,
+      "status":"dimensioni_tecniche_proposte_non_approvate; singola_scala_con_ingombro_centrato_e_rampe_alternate"
+    },
+    "technical_choices_to_review": [
+      "due_O_esterni_accessibili_dai_vestiboli; nessuna_banchina_interna_o_crollo_laterale_in_N",
+      "L_rettangolare_con_raccordi_semplici; rimossi_gli_allargamenti_arbitrari",
+      "scala_Q_centrata_con_pianerottoli; dettagli_delle_rampe_non_presenti_nel_foglio",
+      "lunghezze_corridoi_e_profondita_proposte_da_verificare_in_Blockbench_Unity_dopo_approvazione"
+    ],
+    "verification_scope": "controlli_geometrici_diagramma_grafo_simbolico_e_browser; non_fisica_Unity_non_collaudo_C1_non_approvazione_autoriale",
+    "runtime_implemented": true,
+    "runtime_surface_revision": 1,
+    "runtime_status": "integrato_R9_superfici1_2026_11_19_collaudo_post_Ordalia_riva_vie_O_tre_R_due_save_legacy_e_211_regressioni_passati_vedi_Nota_Operativa"
+  },
+  "author_clarifications_2026_11_18": {
+    "date": "2026-11-18",
+    "status": "pianta_confermata_comandi_a_parete_console_Q_non_runtime",
+    "command_mounting_policy": "B_K_G_due_comandi_I_e_N_fissati_alla_parete; Q_su_console_autonoma_nella_postazione_centrale; nessun_altro_comando_su_piedistallo_o_moncone_di_ponte",
+    "source_attachment": "codex-clipboard-e7be69e1-953a-4a5f-8fe9-dc91a39c19dd.png",
+    "source_backup": "~/.cache/divinium-verification/veins-author-sheet-20261118/Originale.png",
+    "source_sha256": "ae9b41db52c16c1f18b9e47d9de7340367c277edf1873fe321c3c6fc4bbd5056",
+    "reference": "Pianta_Vene_2026_11_06.md#chiarimenti-sul-foglio-unico-del-18-novembre-2026",
+    "area_A": "corpo_quadrato_come_B_B1_M; autore_autorizza_ridimensionamento_della_camera_esistente_superando_il_precedente_vincolo_di_forma_invariata; non_autorizza_a_rifare_allestimento_o_regia_senza_necessita",
+    "canal_A_B": "canale_fognario_allungato_con_prosecuzione_cieca_in_alto_nel_foglio",
+    "arrival_door_pair": "A_in_basso_e_porta_chiusa_in_alto_sulla_stessa_parete_del_canale_non_su_pareti_opposte; medesima_distanza_dai_rispettivi_estremi; porta_con_breve_corridoio_scenografico_senza_seconda_stanza_costruita",
+    "arrival_bridges": "una_nuova_passerella_davanti_al_corridoio_di_A; quella_alta_gia_esistente_davanti_al_corridoio_della_porta_chiusa; superata_la_precedente_richiesta_ambigua_di_non_aumentare_il_numero",
+    "banks": "entrambe_le_banchine_A_B_e_tutte_le_banchine_delle_Vene_sono_percorribili; larghezze_relative_non_ancora_definite",
+    "dead_end": "grata_che_blocca_il_personaggio_ma_lascia_vedere_il_condotto_dell_acqua_che_continua_oltre",
+    "area_B": {
+      "role": "vano_del_Primo_Battito",
+      "entrance": "esattamente_nella_connessione_disegnata_dall_autore",
+      "dry_connector": "breve_collo_sporgente_fra_stanza_e_canale_non_stanza_attaccata_direttamente_alla_banchina",
+      "initial_closure": "parete_o_porta_chiusa_che_non_lascia_vedere_la_stanza",
+      "kaelo": "Vista_abissale_riconosce_la_stanza_oltre_la_chiusura_non_la_apre_fisicamente",
+      "jonah": "Sostenere_permette_l_accesso_fisico",
+      "existing_mechanism": "conservare_Primo_Battito_e_riadattare_l_uso_delle_abilita_alla_ruota",
+      "main_gate": "chiusura_verso_C_prima_della_discesa_aperta_dal_comando_del_Primo_Battito",
+      "command_mount": "fissato_alla_parete_della_stanza_non_su_piedistallo",
+      "water_flow": "fermo_finche_la_chiusura_blocca_l_acqua; corrente_e_cascata_si_avviano_visibilmente_dopo_l_apertura"
+    },
+    "B_C_transition": "scale_su_entrambe_le_banchine_e_cascata_nel_canale_centrale_dopo_la_chiusura",
+    "downstream_initial_water": "acqua_gia_presente_ma_ferma_prima_di_aprire_B_non_un_letto_asciutto_da_riempire",
+    "area_C": {
+      "shape": "allargamento_simmetrico_delle_banchine_attorno_al_canale",
+      "bridge": "passerella_di_legno_al_centro",
+      "B1": "stanzetta_asciutta_separata_sotto_C_nel_foglio_unico_accesso_da_C_con_la_cassa_corrente",
+      "world_patrols": "due_nemici_totali_uno_su_ciascuna_banchina_non_due_gruppi",
+      "world_enemy_count": 2,
+      "battle_enemy_count": 2,
+      "encounter_count": 1,
+      "shared_battle": "ingaggio_da_uno_dei_due_nemici_avvia_la_stessa_battaglia_con_entrambi",
+      "persistence": "un_solo_stato_di_vittoria_per_entrambi_un_solo_grant; prevedere_blocco_del_doppio_avvio_e_coerenza_dopo_fuga_KO_o_reload"
+    },
+    "area_D": {
+      "shape": "vasca_quadrata",
+      "banks": "banchina_perimetrale_della_stessa_larghezza_sui_quattro_lati",
+      "old_diagonal_bridge": "da_eliminare_nella_futura_ricostruzione_non_rimosso_ora_dalla_scena",
+      "entries": "centrati_sui_rispettivi_lati_come_nel_foglio",
+      "left": "C",
+      "right": "I",
+      "top": "raccordo_E_F",
+      "bottom": "raccordo_G_H"
+    },
+    "EF_branch": "raccordo_a_T_con_E_a_sinistra_e_F_a_destra_unico_collegamento_del_ramo_con_D",
+    "branch_room_spacing": "E_e_F_equidistanti_dalla_rispettiva_T; H_e_G_equidistanti_dalla_rispettiva_T",
+    "area_E": {
+      "role": "colonia_degli_slime_come_gia_deciso_nessuna_modifica_alla_funzione",
+      "shape": "stanza_quadrata_con_vasca_quadrata_centrale_e_banchina_uniforme_tutto_intorno_come_D"
+    },
+    "area_F": {
+      "role": "stanza_del_blob_come_gia_deciso_nessuna_modifica_alla_funzione",
+      "shape": "stanza_quadrata_delle_stesse_dimensioni_di_E",
+      "channel": "stessa_larghezza_di_C_e_degli_altri_canali; attraversa_la_sala_quadrata_e_prosegue_oltre_la_grata; si_allarga_solo_la_sala_non_il_canale",
+      "water_shape": "canale_passante_da_un_lato_all_altro_non_vasca_centrale_separata_da_bordi_asciutti_alle_estremita",
+      "bridge": "passerella_di_legno_nella_posizione_del_foglio"
+    },
+    "GH_branch": "unico_collegamento_con_il_resto_del_dungeon_esattamente_come_nel_foglio",
+    "area_G": {
+      "command_mount": "comando_dello_scarico_locale_fissato_alla_parete_raggiungibile_dalla_banchina_asciutta_prima_del_drenaggio",
+      "shape": "vasca_quadrata_centrale_come_E",
+      "previous_characteristics": "conservare_Sfogo_Sepolto_baule_sommerso_scarico_locale_e_accesso_al_baule_dopo_il_calo_dell_acqua"
+    },
+    "area_H": {
+      "water": "stanza_completamente_asciutta",
+      "chest_orientation": "fronte_della_cassa_B3_rivolto_verso_G_retro_verso_la_parete_opposta",
+      "previous_characteristics": "conservare_deposito_B3_e_unico_accesso_come_nel_foglio"
+    },
+    "area_I": {
+      "floor_level": "inferiore_a_D_senza_dislivello_metrico_ancora_definito",
+      "shape_and_dimensions": "proprie_non_appartiene_ai_gruppi_dimensionali_standard; dettagli_da_chiarire",
+      "appearance": "mantenere_aspetto_dell_ambiente_corrente_con_le_colonne_gia_realizzate",
+      "basin_frame": "cornice_in_muratura_continua_e_asciutta; canali_di_ingresso_e_uscita_passano_sotto_la_cornice_non_sopra_le_banchine",
+      "mechanism": "due_paratie_sui_due_rami_del_raccordo_a_T_all_uscita_di_I; solo_quella_verso_L_apribile",
+      "current_mechanism_static_reference": "un_comando_ordinario_prima_di_entrambe_le_paratie_le_ritrae_verso_il_basso_liberando_percorso_e_canale; corrente_locale_dopo_l_animazione; stato_persistente",
+      "current_mechanism_reference_status": "descrive_la_scena_precedente_non_la_nuova_regola; apertura_congiunta_superata_dal_chiarimento_autoriale",
+      "T_junction_gates": {
+        "orientation": "superiore_e_inferiore_nel_foglio_non_nuove_quote_altimetriche",
+        "command_count": 2,
+        "commands": "entrambi_fissati_alla_parete_distinti_ciascuno_vicino_alla_propria_paratia_e_raggiungibile_dal_lato_d_arrivo; nessun_comando_comune_in_I",
+        "upper": {
+          "destination": "L",
+          "opening": "apre_passaggio_pedonale_e_flusso_dell_acqua_verso_L",
+          "activation": "interazione_ordinaria_sul_comando_dedicato_vicino_alla_paratia_superiore; apre_solo_questa_paratia"
+        },
+        "lower": {
+          "interactable": true,
+          "opens": false,
+          "visibility_beyond": "nessuna; chiusura_opaca_non_grata_trasparente",
+          "activation": "interazione_sul_comando_dedicato_vicino_alla_paratia_inferiore; riscontro_di_blocco_senza_aprire_nessuna_paratia",
+          "feedback": "segnala_che_e_bloccata; testo_da_definire",
+          "new_playable_area_approved": false
+        }
+      },
+      "no_extra_mechanism": "nessuna_seconda_trave_da_sostenere_minigioco_o_drenaggio_globale",
+      "positions": "paratie_sui_due_rami_della_T_come_nel_foglio_con_un_comando_vicino_a_ciascuna; dettagli_dei_raccordi_da_chiarire_senza_coordinate_inventate"
+    },
+    "area_K": {
+      "role": "scorciatoia_verso_il_ramo_E_F_sopra_D",
+      "winch_position": "fissato_alla_parete_vicino_alla_porta_della_scorciatoia_sul_lato_raggiungibile_da_L",
+      "elevation": "corridoio_in_salita_da_L_fino_al_ramo_E_F_alla_quota_di_D; recupera_il_dislivello_complessivo_senza_pendenza_o_metri_ancora_fissati",
+      "drawing": "indicare_esplicitamente_salita_e_suo_verso_da_L_a_E_F; non_usare_un_tratteggio_azzurro_confondibile_con_la_corrente; nessuna_nuova_scala_o_quota_metrica_dedotta",
+      "opening": "solo_dal_lato_interno_raggiunto_da_L_non_azionabile_dal_lato_E_F_chiuso",
+      "coordinates": "nessuna_nuova_coordinata_dedotta"
+    },
+    "area_L": {
+      "floor_level": "un_livello_piu_in_basso_di_I_non_di_D; correzione_esplicita_dell_autore_senza_quota_metrica_fissata",
+      "shape_and_dimensions": "rettangolare_come_nel_foglio_dimensioni_proprie_non_uniformate_alle_altre_stanze; non_sala_quadrata_o_a_croce",
+      "role": "conservare_Posto_di_blocco_e_incontro_obbligatorio_gia_previsto",
+      "channel": "ad_angolo_con_tratti_che_passano_sotto_la_muratura_come_gia_chiarito"
+    },
+    "I_L_relative_level": "L_un_livello_sotto_I; da_I_a_L_si_scende; forma_e_misure_della_discesa_da_dettagliare; ordine_relativo_D_E_F_poi_I_poi_L",
+    "area_M": {
+      "floor_level": "stessa_quota_di_L",
+      "role": "deposito_asciutto_facoltativo_con_B4_gia_previsto",
+      "dimensions": "quadrata_uguale_ad_A_B_B1; ridimensionamento_corpo_A_ora_autorizzato"
+    },
+    "area_N": {
+      "hydraulic_collectors": "sei_collettori_accumulatori_cilindrici_fissi_dello_stesso_tipo_di_I_ancorati_al_fondo; due_file_verticali_da_tre_una_per_lato_accanto_al_ponte; simmetrici; superata_la_fila_orizzontale_da_tre; non_nemici_nuovi_comandi_o_piattaforme_pedonali; I_conserva_i_suoi_tre",
+      "floor_level": "stessa_quota_di_L",
+      "symmetry": "rispetto_al_proprio_asse_centrale",
+      "water": "riempie_tutta_la_sala; nessuna_banchina_perimetrale_interna",
+      "broken_bridge": "unico_ponte_centrale_interrotto_formato_dalle_due_sporgenze_disegnate; nessun_crollo_sui_bordi",
+      "command_mount": "bottone_fissato_alla_parete_vicino_alla_porta_N_P_non_sul_ponte_rotto; raggiungibile_dal_vestibolo_comune_dei_due_O_prima_della_porta_che_apre",
+      "O_cross_connections": "cornice_in_muratura_continua_fra_i_due_corridoi_O_alle_due_estremita; canale_sotto_la_muratura_non_aperto_sugli_attraversamenti; nessuna_nuova_banchina_laterale_interna",
+      "layout_reference": "foglio_unico_dell_autore_senza_nuove_coordinate_o_misure_dedotte"
+    },
+    "area_O": {
+      "corridor_count": 2,
+      "placement": "uno_per_lato_di_N_nel_foglio_in_coerenza_con_la_simmetria_richiesta",
+      "both_traversable": true,
+      "same_destination": true,
+      "route_relation": "alternativi",
+      "both_required": false,
+      "access_mechanism": "approvate_due_lastre_per_corridoio_una_all_ingresso_e_una_all_uscita_da_sollevare_e_fissare_con_Jonah; aperture_persistenti_e_Vista_di_Kaelo_conservata",
+      "slabs_per_corridor": 2,
+      "slabs_total": 4,
+      "slabs_needed_on_chosen_route": 2,
+      "shared_command_count": 1,
+      "shared_command_location": "a_parete_nel_vestibolo_comune_dei_due_corridoi_vicino_alla_porta_N_P; non_sul_ponte_rotto_ne_oltre_la_porta_chiusa",
+      "completion_rule": "raggiungere_fisicamente_il_comando_tramite_una_delle_due_vie_conservando_la_scoperta_prevista; non_richiedere_l_apertura_di_tutte_e_quattro_le_lastre"
+    },
+    "area_P": {
+      "floor_level": "stessa_quota_di_N",
+      "world_enemies": "Regolatore_e_Pulsatore_uno_per_banchina",
+      "world_enemy_count": 2,
+      "encounter_count": 1,
+      "encounter_rule": "unico_scontro_obbligatorio_con_entrambi; vittoria_e_premio_unici; nessun_bypass_sull_altra_banchina; conservare_stato_persistente_corrente",
+      "only_closure": "prima_chiusura_comandata_da_N",
+      "post_enemy_gate": false,
+      "mandatory_encounter": "ingaggio_sulle_due_banchine_non_nuova_porta_o_parete_invisibile_oltre_i_nemici"
+    },
+    "area_Q": {
+      "command_mount": "console_autonoma_non_fissata_alla_parete_nella_postazione_centrale_gia_prevista",
+      "floor_level": "stessa_quota_pedonale_di_P_quindi_di_L_M_N; fondo_vasca_distinto",
+      "command_position": "centrale_sulla_banchina_inferiore_lato_arrivo_da_P_davanti_al_fronte_curvo_dell_acqua; non_sul_lato_R",
+      "space_partition": "parte_superiore_con_acqua_e_fronte_a_semicerchio; parte_inferiore_banchina_asciutta; nessuna_banchina_sui_fianchi_o_in_alto",
+      "command_scope": "aggiornamento_della_collocazione_non_nuovi_comandi_obbligatori_o_nuovo_meccanismo",
+      "stairs": {
+        "entrance": "perfettamente_davanti_alla_postazione_di_comando",
+        "shape": "zig_zag_non_rettilinea",
+        "visibility": "scoperte_dal_calo_dell_acqua_gia_concordato",
+        "destination": "livello_inferiore_con_accesso_alle_tre_bocche_R",
+        "dimensioning": "numero_rampe_pianerottoli_profondita_e_misure_da_definire_senza_coordinate_inventate"
+      },
+      "drainage": "conservare_calo_della_rete_principale_e_pozze_isolate_della_colonia_come_gia_concordato"
+    },
+    "same_lower_walking_level": ["L","M","N","P","Q"],
+    "room_symmetry": {
+      "scope": "tutte_le_stanze_non_solo_N",
+      "rule": "ogni_stanza_simmetrica_rispetto_al_proprio_asse_centrale",
+      "not_implied": "stanze_tutte_uguali_o_intera_rete_del_dungeon_specchiata",
+      "dimensioning_check": "assi_da_verificare_rispetto_agli_accessi_del_foglio; A_B_B1_M_quadrate_uguali_con_ridimensionamento_A_autorizzato; altre_misure_e_raccordi_non_dedotti_automaticamente"
+    },
+    "blocked_continuation_doors": {
+      "branches": ["E_F","G_H"],
+      "author_intent": "superiore_chiusura_della_scorciatoia_K_inferiore_porta_scenografica_che_suggerisce_continuita_delle_Vene",
+      "exact_positions": "porta_inferiore_G_H_precisamente_opposta_a_quella_superiore_K_come_richiesto; nessun_offset_XYZ_dedotto",
+      "opening_behavior": "K_apribile_dall_altro_lato; porta_G_H_solo_scenografica_non_percorribile",
+      "relation_to_K": "la_porta_superiore_coincide_con_K_non_aggiungere_una_seconda_porta_superiore",
+      "new_playable_connections_approved": false
+    },
+    "equal_room_footprint_groups": [
+      {"areas":["E","F","H","G"],"reference":"medesime_dimensioni_in_pianta_del_gruppo_con_E_e_F_quadrate_non_ancora_quotate"},
+      {"areas":["A","B","B1","M"],"reference":"tutte_quadrate_uguali; autorizzato_ridimensionamento_corpo_A_esistente; lato_non_fissato_dall_autore"}
+    ],
+    "footprint_policy": "uguale_ingombro_in_pianta_non_implica_stessi_interni_profondita_vasche_o_nuove_misure_assolute",
+    "same_floor_level": ["C","D","H","G","E","F"],
+    "level_policy": "nessuna_quota_metrica_fissata; la_nuova_quota_comune_supera_le_precedenti_rampe_distinte_di_E_F_G; profondita_acqua_e_vasche_da_definire_separatamente",
+    "wooden_crossing_locations": ["lungo_il_canale_connesso_ad_A","davanti_a_B","dentro_C","in_F","nel_canale_che_collega_L_a_I"],
+    "white_areas": "interpretare_in_base_al_contesto_non_tutte_le_zone_bianche_sono_passerelle",
+    "masonry": "banchine_e_perimetri_nelle_sale_grandi; attraversamenti_coperti_come_L_con_canale_che_prosegue_sotto_la_muratura",
+    "geometry_transcribed": false,
+    "previous_confirmed_decisions": "conservare_dam_ed_exterior_di_author_revision_2026_11_17_senza_riutilizzarne_box_o_raccordi_respinti",
+    "next_clarifications": ["dettaglio_scala_zig_zag_fondo_Q_e_raccordo_alle_tre_R","dimensionamento_raccordi_I_L_K_accessi_O_e_assi_di_simmetria"],
+    "runtime_implemented_by_this_revision": false
+  },
+  "author_revision_2026_11_17": {
+    "schema": "vene-pianta-consolidata-20261117",
+    "date": "2026-11-17",
+    "status": "decisioni_autoriali_confermate_trascrizione_grafica_respinta_non_runtime",
+    "transcription_rejected": true,
+    "rejection_reason": "L'autore segnala numerosi errori, asimmetrie e mancata fedelta ai fogli. Il diagramma ha ricostruito arbitrariamente proporzioni, distanze e posizioni, compreso G/H.",
+    "authority": "Solo i due fogli e le decisioni esplicite dell'autore sono riferimento; box, label e grafo trascritti restano una bozza respinta, non approvazione dei dettagli geometrici o dei raccordi interpretati.",
+    "source": "Due fogli fotografati allegati in chat; chiarimenti successivi dell'autore. Foto non presenti nei percorsi temporanei al momento della trascrizione; nessuna copia originale su disco dichiarata.",
+    "source_attachments": ["codex-clipboard-f6ed7b22-92f9-4ed1-a90a-b40d6e6db00a.png", "codex-clipboard-2ead30da-e8f3-48d6-a599-5c99fd7473a3.png"],
+    "reference": "Pianta_Vene_2026_11_06.md#revisione-autoriale-del-17-novembre-2026",
+    "drawing_units": "coordinate_schematiche_senza_scala_non_metri_non_XYZ_Unity",
+    "rooms": [
+      {"id":"A","name":"Camera d'arrivo","box":[2,80,14,12],"label":[9,86],"detail":"Camera asciutta laterale; arrivo, Jonah e porta di provenienza conservati."},
+      {"id":"B","name":"Gomito e Primo Battito","box":[23,58,44,14],"label":[37,70],"detail":"Canale a gomito, ramo cieco e passerelle. Vista e Sostenere dalla nuova ruota; riarmo distinto."},
+      {"id":"C","name":"Zona della pattuglia","box":[63,53,22,26],"label":[74,67],"detail":"Discesa con scale e cascata; baule sicuro B1 prima della pattuglia obbligatoria."},
+      {"id":"D","name":"Grande Collettore","box":[90,50,38,38],"label":[109,69],"detail":"Riferimento centrale; banchine continue, anello E/F, ramo G/H, prosecuzione I e ritorno K."},
+      {"id":"E","name":"Colonia degli slime","box":[79,24,16,14],"label":[87,31],"detail":"Colonia e cure facoltative conservate. Dopo Q rimangono pozze nelle conche isolate."},
+      {"id":"F","name":"Dispensa del blob","box":[112,22,16,16],"label":[121,29],"detail":"Anello con E e D; vittoria sul blob e pacificazione restano risultati distinti dal drenaggio."},
+      {"id":"G","name":"Sfogo Sepolto","box":[78,107,20,16],"label":[87,115],"detail":"Baule sommerso B2; scarico locale conservato prima di Q. Raccordo fra drenaggio locale e globale da verificare."},
+      {"id":"H","name":"Deposito asciutto","box":[112,107,17,16],"label":[121,115],"detail":"Diramazione asciutta con B3, raggiunta dal raccordo G/H; nessun bypass della Galleria."},
+      {"id":"I","name":"Galleria delle paratie","box":[133,57,26,22],"label":[147,70],"detail":"Collega i due fogli. Bacino allungato, banchina e riarmo delle paratie esistenti."},
+      {"id":"K","name":"Ingranaggio e scorciatoia","box":[132,29,10,12],"label":[137,35],"detail":"Ritorno a D dal lato interno, con salita e porta inizialmente chiusa. Nessuna nuova chiave."},
+      {"id":"L","name":"Posto di blocco","box":[146,18,36,27],"label":[163,33],"detail":"Confermato fra K e M; attraversato dal canale ad angolo. Incontro obbligatorio conservato."},
+      {"id":"M","name":"Deposito infestato","box":[183,26,14,12],"label":[190,32],"detail":"Ramo cieco facoltativo con B4; indizi, conferma, Fuga e premio unico conservati."},
+      {"id":"N","name":"Nodo delle correnti","box":[161,51,29,29],"label":[175,66],"detail":"Tre canali e collaborazione fra Vista e Sostenere, poi comando fisicamente raggiungibile."},
+      {"id":"O","name":"Servizio del Nodo","box":[162,56,4,20],"label":[164,66],"detail":"Passaggi laterali schermati; due accessi fisici da aprire con Jonah, senza pressione continua."},
+      {"id":"P","name":"Sigilli e Presidio delle Bocche","box":[169,80,13,17],"label":[180,88],"detail":"Ultimo presidio obbligatorio prima della Diga; vittoria e passaggio persistenti."},
+      {"id":"Q","name":"Diga delle Bocche","box":[158,97,35,20],"label":[188,107],"detail":"Comando sulla sporgenza; abbassamento progressivo della rete e scala scoperta sotto il comando."},
+      {"id":"R","name":"Tre bocche di uscita","box":[161,117,29,9],"label":[175,129],"detail":"R1, R2 e R3 tutte percorribili dopo il drenaggio; medesima riva, unico esito persistente."}
+    ],
+    "connections": [
+      {"from":"A","to":"B","requires":["jonah_joined"]},
+      {"from":"B","to":"C","requires":["first_ready"]},
+      {"from":"C","to":"D","requires":["patrol_won"]},
+      {"from":"D","to":"E","requires":[]},
+      {"from":"E","to":"F","requires":[]},
+      {"from":"F","to":"D","requires":[]},
+      {"from":"D","to":"G","requires":[],"shared_corridor":"G/H"},
+      {"from":"D","to":"H","requires":[],"shared_corridor":"G/H"},
+      {"from":"D","to":"I","requires":[]},
+      {"from":"I","to":"L","requires":["gallery_ready"]},
+      {"from":"L","to":"K","requires":["gallery_ready"],"entry":"prima_della_zona_di_ingaggio"},
+      {"from":"K","to":"D","requires":["shortcut_open"],"unlock_side":"K"},
+      {"from":"L","to":"M","requires":["checkpoint_won"]},
+      {"from":"L","to":"N","requires":["checkpoint_won"]},
+      {"from":"N","to":"O","requires":["node_seen","accessi_fisici_sostenuti"]},
+      {"from":"O","to":"P","requires":["node_ready"]},
+      {"from":"P","to":"Q","requires":["outlet_won"]},
+      {"from":"Q","to":"R","requires":["dam_open","drain_complete"]}
+    ],
+    "condition_names": "alias_di_progetto_non_nuovi_ID_runtime; riusare_chiavi_e_transazioni_esistenti",
+    "removed_autonomous_spaces": ["J","S"],
+    "retirement_policy": "Nessuna cancellazione automatica di dialoghi, progressi o incontri; J viene assorbito nei raccordi, S non compare nella nuova pianta.",
+    "crossings": "Tutti i rettangoli tratteggiati sopra l'acqua sono passerelle di legno, non grate o paratie.",
+    "elevation": "Scale e cascata verso C; discesa verso I e salita verso K come nei fogli. Quote assolute e misure da verificare prima dei modelli.",
+    "abilities": {
+      "entry": "ruota_con_comando_rimappabile_non_attivazione_automatica_per_vicinanza",
+      "kaelo": "mondo_visibile_desaturato_elementi_predisposti_blu_HUD_leggibile; durata_e_transizione_da_definire_nel_pacchetto_ruota",
+      "jonah": "selezione_di_Sostenere_e_applicazione_a_un_ostacolo_valido_vicino; conservare_accessi_fisici_e_aperture_persistenti",
+      "ordinary_interactions": "bauli_comandi_porte_dialoghi_restano_interazioni_ordinarie; selezionare_un_abilita_non_risolve_da_solo_tutti_i_meccanismi",
+      "no_new_gameplay_rules_in_this_package": true
+    },
+    "dam": {
+      "control": "interazione_deliberata_sulla_piattaforma_sporgente_dopo_i_requisiti_esistenti",
+      "sequence": ["comando","drenaggio_progressivo_della_rete","scala_scoperta_sotto_il_comando","discesa_controllata","scelta_di_una_delle_tre_bocche"],
+      "connected_water": "la_rete_principale_delle_Vene_si_abbassa_non_soltanto_Q",
+      "colony_residual_pools": true,
+      "outlets": ["R1","R2","R3"],
+      "walkable_outlets": ["R1","R2","R3"],
+      "arrival": "stessa_riva_nel_ramo_panoramico",
+      "single_completion": true,
+      "return_before_exit": "conservare_i_ritorni_consentiti_e_la_raccolta_unica_dei_facoltativi",
+      "local_outlet_G": "proposta_tecnica_Q_puo_abbassare_G_senza_completare_il_comando_locale_o_concedere_B2_automaticamente",
+      "safety": "fondali_reali_e_bordi_continui; la_nuova_discesa_percorribile_e_in_Q_non_un_accesso_libero_a_ogni_canale",
+      "save_contract": "acqua_scala_tre_uscite_stesso_esito_e_premi_unici_coerenti_anche_con_reload_errore_e_riprova"
+    },
+    "exterior": {
+      "cutscene": "scena_dedicata_dell_alba_con_Kaelo_e_Jonah_in_acqua_logo_dietro_lo_skyline_di_Atlantide",
+      "staging_proposal": "acqua_bassa_presso_la_riva_nessuna_nuova_meccanica_di_nuoto",
+      "playable_arrival": "riva_gia_inclusa_nel_ramo_panoramico_del_crocevia",
+      "crossroads_arms": ["Maimoni","Putzu Idu","Sa domu","Riva e belvedere"],
+      "extra_shore_branch": false,
+      "atlantis": "medesimo_modello_3D_riutilizzabile_in_cinematica_e_belvedere",
+      "later_route_access": "da_raccordare_alla_progressione_esistente_non_sbloccato_da_questo_schema"
+    },
+    "preserve": ["sei_incontri_e_kit_correnti","quattro_bauli_e_premi_unici","miniquest_colonia_in_entrambi_gli_ordini","copione_corrente_salvo_futuri_raccordi_espliciti","GUID_e_file_canonici_Blockbench","salvataggi_locali_e_modifiche_precedenti"],
+    "open_for_next_package": ["approvazione_della_trascrizione_grafica","binding_e_comportamento_finale_della_ruota","dimensioni_quote_e_camere_della_costruzione","mapping_legacy_posizioni_e_nebbia","integrazione_G_con_drenaggio_globale"],
+    "runtime_implemented_by_this_revision": false
+  },
+  "entrance_layout_proposal": {
+    "date": "2026-11-08",
+    "status": "piantina_revisionata_approvata_non_runtime",
+    "author_approval": {
+      "date": "2026-11-08",
+      "quote": "Si questa nuova piantina mi piace",
+      "scope": "disposizione_illustrata_non_scene_materiali_luci_o_collaudo",
+      "dimensions": "riferimenti_da_verificare_nel_blockout"
+    },
+    "reference": "Pianta_Vene_2026_11_06.md#schema-del-primo-tratto---proposta-del-7-novembre-2026",
+    "route": ["camera_asciutta", "canale_di_collegamento", "gomito", "primo_battito"],
+    "first_support_use": "B",
+    "arrival_chamber": "laterale_a_ovest_del_canale_dimensione_proposta_6x7",
+    "upstream_water": "grata_fissa_all_imbocco_nessuna_diramazione_laterale",
+    "wooden_crossings": "uno_prima_del_gomito_uno_prima_del_sigillo",
+    "water_edge_safety": "barriere_invisibili_al_movimento_con_accessi_liberi_sulle_passerelle",
+    "main_seal": "first_ready_apre_due_passaggi_pedonali_e_flusso_idrico_senza_nuovi_premi",
+    "note": "Disposizione approvata; misure da verificare e regia ancora da calibrare. Non scena approvata o implementata. Le azioni del grafo non sono ID runtime."
+  },
+  "mn_layout_proposal": {
+    "date": "2026-11-15",
+    "status": "preliminare_superata_dalla_proposta_unitaria",
+    "superseded_by": "final_layout_proposal",
+    "scope": "M_deposito_N_nodo_O_servizio_e_raccordi",
+    "units": "metri_X_Z_quote_effettive_Y",
+    "footprints": [
+      {"id":"L_exit","bounds":[48,36,60,46],"height":[0.025,0.025],"existing":true},
+      {"id":"bivio","bounds":[52,46,64,50],"height":[0.025,0.025],"existing_handoff":true},
+      {"id":"M_hall","bounds":[64,46,68,50],"height":[0.025,0.025]},
+      {"id":"M","bounds":[68,44,78,52],"height":[0.025,0.025]},
+      {"id":"N_west_hall","bounds":[42,46,52,50],"height":[0.025,0.025]},
+      {"id":"N_ramp","bounds":[42,50,46,58],"height":[0.025,-1.475]},
+      {"id":"N_landing","bounds":[42,58,46,62],"height":[-1.475,-1.475]},
+      {"id":"N","bounds":[24,62,48,80],"height":[-1.475,-1.475]},
+      {"id":"O_entry","bounds":[48,63,48.6,66],"height":[-1.475,-1.475]},
+      {"id":"O","bounds":[48.6,63,52.6,80],"height":[-1.475,-1.475]},
+      {"id":"O_return","bounds":[48,76,48.6,79],"height":[-1.475,-1.475]},
+      {"id":"handoff_P","bounds":[20,76,24,80],"height":[-1.475,-1.475]}
+    ],
+    "points":{"chest":[75,48],"safe_return":[65.5,48],"perception":[46.6,65.2],"command":[36,78]},
+    "walkable":{"south_bank":[24,62,48,66],"north_bank":[24,76,48,80]},
+    "bridge":{"south":[42,66,46,68],"north":[42,73,46,76],"gap":[42,68,46,73],"never_repaired":true},
+    "water":{"pool":[24,66,48,76],"surface_y":-2.2,"bed_y":-3,"inlets":[[24,71],[36,76],[48,72]],"outlet":[24,74],"pedestrian":false},
+    "progression":{
+      "physical_service_access":"gia_aperto_anche_prima_della_scoperta",
+      "perception_opens_passage":false,
+      "command_requires":"node_seen_o_completamento_valido_precedente",
+      "exit_requires":"node_ready",
+      "rearm_repairs_bridge":false,
+      "new_encounters":0,
+      "M_required_for_N":false,
+      "note":"Chiarimento proposto del grafo: N-O indica orientamento/scoperta, non una barriera fisica invisibile. Il riarmo resta subordinato alla Percezione."
+    },
+    "retire":"vecchi_M_N_O_e_raccordi_provvisori_sostituiti_non_nascosti_sotto_la_nuova_geometria",
+    "handoff":"riservare_uscita_verso_P_senza_superare_il_presidio_e_mantenere_un_raccordo_provvisorio_percorribile_fino_al_settore_attuale"
+  },
+  "final_layout_proposal": {
+    "date": "2026-11-15",
+    "revision": 3,
+    "status": "costruita_verificata_integrata_approvazione_artistica_pendente",
+    "implementation_report": "Docs/Production/Nota_Operativa.md",
+    "author_approval": {"date":"2026-11-16","statement":"procediamo alla creazione","addition":"luce_di_tonalita_alba_alla_soglia"},
+    "scope": "M_N_O_P_Q_R_pacchetto_unitario",
+    "inherits_geometry": "mn_layout_proposal.footprints",
+    "overrides": "La variante approvata del servizio sostituisce l'accesso gia aperto della proposta preliminare; il grafo storico resta separato come riferimento del percorso originario.",
+    "footprints": [
+      {"id":"P_hall","bounds":[8,76,20,80],"height":[-1.475,-1.475]},
+      {"id":"P","bounds":[-6,72,8,84],"height":[-1.475,-1.475]},
+      {"id":"PQ_ramp","bounds":[-14,76,-6,80],"height":[-2.975,-1.475],"axis":"X"},
+      {"id":"Q_entry","bounds":[-18,76,-14,80],"height":[-2.975,-2.975]},
+      {"id":"Q","bounds":[-40,72,-18,86],"height":[-2.975,-2.975]},
+      {"id":"R_neck","bounds":[-32,86,-28,94],"height":[-2.975,-2.975]},
+      {"id":"R_elbow","bounds":[-40,90,-32,94],"height":[-2.975,-2.975]},
+      {"id":"R_hall","bounds":[-40,94,-36,102],"height":[-2.975,-2.975]},
+      {"id":"R","bounds":[-42,102,-34,108],"height":[-2.975,-2.975]}
+    ],
+    "node_variant": {
+      "perception_opens_passage": false,
+      "perception_reveal_seconds": 4,
+      "physical_access": "due_vecchi_accessi_ostruiti_da_lastre_pesanti_non_pareti_da_demolire",
+      "supports": [
+        {"name":"support_entry","position":[48.3,64.5],"requires":["node_seen","jonah_joined"],"reachable_from":"banchina_sud_N"},
+        {"name":"support_exit","position":[48.3,77.5],"requires":["support_entry","jonah_joined"],"reachable_from":"interno_O"}
+      ],
+      "support_policy": "interazione_deliberata_senza_costi_timer_o_pressione_continua_lastra_sollevata_e_bloccata_sui_fermi_ritorno_aperto",
+      "command_requires": ["node_seen","support_entry","support_exit"],
+      "bridge_repaired": false,
+      "runtime_support_ids": ["gf01_veins_node_entry_support","gf01_veins_node_exit_support"],
+      "dialogue": "D15_seconda_battuta_aggiornata_alla_variante_approvata"
+    },
+    "presidio": {
+      "encounter":"gf01_veins_outlet_guard",
+      "enemies":["Regolatore","Pulsatore"],
+      "positions":[[0,76.7],[0,79.3]],
+      "safe_return":[14,78],
+      "west_gate":[-6,76,-6,80],
+      "requires":"outlet_won",
+      "new_encounter":false
+    },
+    "dam": {
+      "pool":[-37,74,-21,80],
+      "water_y":-3.7,
+      "bed_y":-4.6,
+      "east_bank":[-21,74,-18,80],
+      "north_bank":[-40,80,-18,86],
+      "command":[-24,84.5],
+      "north_gate":[-32,86,-28,86],
+      "requirements":["first_ready","patrol_won","gallery_ready","checkpoint_won","node_ready","outlet_won"],
+      "one_deliberate_command":"Apri le Bocche",
+      "opening":"regia_breve_su_impianti_gia_ripristinati_apre_paratie_e_percorso_senza_fifth_puzzle",
+      "retained_water":"nessun_prosciugamento_della_colonia_o_del_Collettore_nessun_accesso_pedonale_al_bacino",
+      "no_reward_or_auto_exit":true
+    },
+    "threshold": {
+      "position":[-38,106],
+      "warning_position":[-38,102.5],
+      "warning":"Proseguendo lascerai definitivamente le Vene",
+      "lighting":"alba_calda_pesca_oro_tenue_panorama_solo_all_esterno",
+      "requires":"percorso_obbligatorio_e_Diga_aperta",
+      "commits_on_dam_open":false,
+      "grant_each":122,
+      "grant_members":["Kaelo","Jonah"],
+      "once_only":true,
+      "logo":"solo_nel_raccordo_esterno_esistente_non_nella_Diga",
+      "no_heal":true
+    },
+    "construction": "un_solo_pacchetto_di_consegna_M_R_con_controlli_intermedi_per_settore_sorgenti_canoniche_Blockbench_aggiornate_senza_varianti_ritiro_geometrie_sostituite",
+    "out_of_scope":["ricostruzione_esterno_crocevia_Sa_domu","nuova_musica_o_SFX","nuovi_sprite_o_busti","fondale_3D_di_battaglia_delle_Vene"]
+  },
+  "start": "A",
+  "exit": "R",
+  "nodes": [
+    {"id":"A", "name":"Sotto l'Arena", "sector":1, "level":0},
+    {"id":"B", "name":"Primo Battito", "sector":2, "level":0},
+    {"id":"C", "name":"Baule sicuro e Pattuglia", "sector":2, "level":-1.5},
+    {"id":"D", "name":"Grande Collettore", "sector":3, "level":-1.5},
+    {"id":"E", "name":"Colonia", "sector":3, "level":-3, "optional":true},
+    {"id":"F", "name":"Canale del blob", "sector":3, "level":-3, "optional":true},
+    {"id":"G", "name":"Sfogo Sepolto", "sector":3, "level":-3, "optional":true},
+    {"id":"H", "name":"Deposito asciutto", "sector":3, "level":-1.5, "optional":true},
+    {"id":"I", "name":"Galleria", "sector":4, "level":-1.5},
+    {"id":"J", "name":"Ricongiungimento", "sector":4, "level":0},
+    {"id":"K", "name":"Ingranaggio", "sector":4, "level":0, "optional":true},
+    {"id":"L", "name":"Posto di blocco", "sector":4, "level":0},
+    {"id":"M", "name":"Baule infestato", "sector":5, "level":0, "optional":true},
+    {"id":"N", "name":"Nodo", "sector":5, "level":-1.5},
+    {"id":"O", "name":"Corridoio e comando del Nodo", "sector":5, "level":-1.5},
+    {"id":"P", "name":"Galleria dei Sigilli e Presidio", "sector":6, "level":-1.5},
+    {"id":"Q", "name":"Diga", "sector":6, "level":-3},
+    {"id":"R", "name":"Soglia esterna", "sector":6, "level":-3},
+    {"id":"S", "name":"Affaccio sul Collettore", "sector":3, "level":0, "optional":true}
+  ],
+  "connections": [
+    {"from":"A", "to":"B", "requires":["jonah_joined"], "bidirectional":true},
+    {"from":"B", "to":"C", "requires":["first_ready"], "bidirectional":true},
+    {"from":"C", "to":"D", "requires":["patrol_won"], "bidirectional":true},
+    {"from":"D", "to":"E", "requires":[], "bidirectional":true},
+    {"from":"E", "to":"F", "requires":[], "bidirectional":true},
+    {"from":"F", "to":"D", "requires":[], "bidirectional":true},
+    {"from":"D", "to":"G", "requires":[], "bidirectional":true},
+    {"from":"D", "to":"H", "requires":[], "bidirectional":true},
+    {"from":"D", "to":"S", "requires":[], "bidirectional":true},
+    {"from":"D", "to":"I", "requires":[], "bidirectional":true},
+    {"from":"I", "to":"J", "requires":["gallery_ready"], "bidirectional":true},
+    {"from":"J", "to":"K", "requires":["gallery_ready"], "bidirectional":true},
+    {"from":"K", "to":"D", "requires":["shortcut_open"], "bidirectional":true},
+    {"from":"J", "to":"L", "requires":[], "bidirectional":true},
+    {"from":"L", "to":"M", "requires":["checkpoint_won"], "bidirectional":true},
+    {"from":"L", "to":"N", "requires":["checkpoint_won"], "bidirectional":true},
+    {"from":"N", "to":"O", "requires":["node_seen"], "bidirectional":true},
+    {"from":"O", "to":"P", "requires":["node_ready"], "bidirectional":true},
+    {"from":"P", "to":"Q", "requires":["outlet_won"], "bidirectional":true},
+    {"from":"Q", "to":"R", "requires":["first_ready","patrol_won","gallery_ready","checkpoint_won","node_ready","outlet_won","dam_open"], "bidirectional":false}
+  ],
+  "actions": [
+    {"at":"A", "sets":"jonah_joined", "requires":[]},
+    {"at":"B", "sets":"first_seen", "requires":["jonah_joined"]},
+    {"at":"B", "sets":"first_braced", "requires":["first_seen","jonah_joined"]},
+    {"at":"B", "sets":"first_ready", "requires":["first_seen","first_braced"]},
+    {"at":"C", "sets":"patrol_won", "requires":["first_ready"]},
+    {"at":"I", "sets":"gallery_ready", "requires":["patrol_won"]},
+    {"at":"K", "sets":"shortcut_open", "requires":["gallery_ready"]},
+    {"at":"L", "sets":"checkpoint_won", "requires":["gallery_ready"]},
+    {"at":"N", "sets":"node_seen", "requires":["checkpoint_won"]},
+    {"at":"O", "sets":"node_ready", "requires":["node_seen"]},
+    {"at":"P", "sets":"outlet_won", "requires":["node_ready"]},
+    {"at":"Q", "sets":"dam_open", "requires":["first_ready","gallery_ready","node_ready","outlet_won"]}
+  ],
+  "encounters": [
+    {"at":"C", "name":"Pattuglia", "enemy_count":2, "mandatory":true},
+    {"at":"E", "name":"Slime d'Acqua", "enemy_count":2, "mandatory":false, "skip_if_blob_resolved":true},
+    {"at":"F", "name":"Blob del formaggio", "enemy_count":1, "mandatory":false},
+    {"at":"L", "name":"Posto di blocco", "enemy_count":2, "mandatory":true},
+    {"at":"M", "name":"Baule infestato", "enemy_count":1, "mandatory":false},
+    {"at":"P", "name":"Presidio delle Bocche", "enemy_count":2, "mandatory":true}
+  ],
+  "chests": [
+    {"id":"B1", "at":"C", "kind":"safe", "content":"Due Fasce di lino esistenti, prima dell'ingaggio"},
+    {"id":"B2", "at":"G", "kind":"safe", "content":"Unico vein_core esistente, dopo scarico e raccolta separata"},
+    {"id":"B3", "at":"H", "kind":"safe", "content":"Contenuto modesto da proporre nel budget"},
+    {"id":"B4", "at":"M", "kind":"infested", "content":"Premio dopo vittoria; raccordo white_fragment e save da definire"}
+  ]
+}

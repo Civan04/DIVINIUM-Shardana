@@ -1,0 +1,180 @@
+{
+  "canonical": true,
+  "units": "metres",
+  "modules": [
+    {
+      "name": "VeinsWallWinch",
+      "version": "5.2.2",
+      "elements": 11,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsColonyRoom",
+      "version": "5.2.2",
+      "elements": 67,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsFirstServiceRoom",
+      "version": "5.2.2",
+      "elements": 83,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsPatrolGallery",
+      "version": "5.2.2",
+      "elements": 127,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsCollectorBridge",
+      "version": "5.2.2",
+      "elements": 12,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsReturnRooms",
+      "version": "5.2.2",
+      "elements": 149,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsCheckpointApproach",
+      "version": "5.2.2",
+      "elements": 31,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsCheckpointRoom",
+      "version": "5.2.2",
+      "elements": 42,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsReserveRoom",
+      "version": "5.2.2",
+      "elements": 51,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsReturnRamp",
+      "version": "5.2.2",
+      "elements": 90,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsGalleryLegacyLink",
+      "version": "5.2.2",
+      "elements": 115,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsPressureGallery",
+      "version": "5.2.2",
+      "elements": 75,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsGalleryRise",
+      "version": "5.2.2",
+      "elements": 64,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsChannelStraight",
+      "version": "5.2.2",
+      "elements": 75,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsFirstGallery",
+      "version": "5.2.2",
+      "elements": 108,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsArrivalRoom",
+      "version": "5.2.2",
+      "elements": 83,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsChannelInlet",
+      "version": "5.2.2",
+      "elements": 25,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsDryConnector",
+      "version": "5.2.2",
+      "elements": 21,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsBlobPantry",
+      "version": "5.2.2",
+      "elements": 94,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsPatrolCacheRoom",
+      "version": "5.2.2",
+      "elements": 74,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsCollectorBasin",
+      "version": "5.2.2",
+      "elements": 67,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsCollectorShell",
+      "version": "5.2.2",
+      "elements": 130,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsPatrolConnector",
+      "version": "5.2.2",
+      "elements": 45,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsColonyWestRamp",
+      "version": "5.2.2",
+      "elements": 17,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsColonyReturn",
+      "version": "5.2.2",
+      "elements": 51,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsReserveRamp",
+      "version": "5.2.2",
+      "elements": 17,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsDryStoreHall",
+      "version": "5.2.2",
+      "elements": 17,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsPressureEntry",
+      "version": "5.2.2",
+      "elements": 26,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsObservation",
+      "version": "5.2.2",
+      "elements": 43,
+      "nativeRoundtrip": true
+    }
+  ]
+}

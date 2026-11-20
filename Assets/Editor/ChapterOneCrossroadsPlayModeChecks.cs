@@ -256,7 +256,7 @@ namespace DiviniumShardana.Editor
                     Require(expectedDialogue != null, "Unexpected dialogue on route.");
                     yield return FinishDialogue(expectedDialogue); expectedDialogue = null; continue;
                 }
-                MoveTowards(player, destination); Require(player.transform.position.y > -0.4f, "Player fell from crossroads/house ground."); yield return null;
+                MoveTowards(player, destination); Require(player.transform.position.y > destination.y - 0.4f, "Player fell from crossroads/house ground."); yield return null;
             }
             InputSystem.QueueStateEvent(keyboard, new KeyboardState()); yield return null;
             if (expectedDialogue != null) yield return FinishDialogue(expectedDialogue);
@@ -267,7 +267,7 @@ namespace DiviniumShardana.Editor
             while (EditorApplication.timeSinceStartup < deadline) { MoveTowards(player, destination); yield return null; }
             InputSystem.QueueStateEvent(keyboard, new KeyboardState()); yield return null;
         }
-        private static void MoveTowards(PlayerMotor player, Vector3 destination)
+        internal static void MoveTowards(PlayerMotor player, Vector3 destination, bool running = false)
         {
             var direction = Vector3.ProjectOnPlane(destination - player.transform.position, Vector3.up).normalized;
             var camera = Camera.main.transform; var keys = new List<Key>();
@@ -275,8 +275,10 @@ namespace DiviniumShardana.Editor
             float vertical = Vector3.Dot(direction, Vector3.ProjectOnPlane(camera.forward, Vector3.up).normalized);
             if (horizontal > 0.35f) keys.Add(Key.D); if (horizontal < -0.35f) keys.Add(Key.A);
             if (vertical > 0.35f) keys.Add(Key.W); if (vertical < -0.35f) keys.Add(Key.S);
+            if (running) keys.Add(Key.LeftShift);
             InputSystem.QueueStateEvent(keyboard, new KeyboardState(keys.ToArray()));
         }
+        internal static void StopMovement() => InputSystem.QueueStateEvent(keyboard, new KeyboardState());
         internal static IEnumerator Restore(GameSaveData snapshot)
         {
             var previous = Object.FindFirstObjectByType<GameSaveSession>();

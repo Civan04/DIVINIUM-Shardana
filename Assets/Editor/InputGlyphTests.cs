@@ -92,7 +92,12 @@ namespace DiviniumShardana.Editor.Tests
             InputGlyphDisplay[] displays =
                 prefab.GetComponentsInChildren<InputGlyphDisplay>(true)
                     .Where(glyph => glyph.GetComponentInParent<UICommandGlyph>(true) == null).ToArray();
-            Assert.That(displays.Length, Is.EqualTo(25));
+            var view = new SerializedObject(prefab.GetComponent<SettingsMenuView>());
+            int keyboardRows = view.FindProperty("references.keyboardBindingRows").arraySize;
+            int controllerRows = view.FindProperty("references.controllerBindingRows").arraySize;
+            Assert.That(keyboardRows, Is.EqualTo(15));
+            Assert.That(controllerRows, Is.EqualTo(11));
+            Assert.That(displays.Length, Is.EqualTo(keyboardRows + controllerRows + 1));
             for (int i = 0; i < displays.Length; i++)
             {
                 Assert.That(displays[i].Catalog, Is.Not.Null);

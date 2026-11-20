@@ -3410,6 +3410,7 @@ GameObject:
   - component: {fileID: 551183384}
   - component: {fileID: 551183386}
   - component: {fileID: 551183385}
+  - component: {fileID: 551183387}
   m_Layer: 0
   m_Name: Jonah at Sa Domu
   m_TagString: Untagged
@@ -3487,6 +3488,22 @@ CapsuleCollider:
   m_Height: 1.9
   m_Direction: 1
   m_Center: {x: 0, y: 0.9, z: 0}
+--- !u!114 &551183387
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 551183383}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c3a5bfceb6a4109fa9885606073bff6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Mapping.NpcMapMarker
+  icons: {fileID: 11400000, guid: ddf1d4edae8ce279bb9507367a0bdd12, type: 2}
+  presentation: {fileID: 308172220}
+  showOnMinimap: 1
+  showOnZoneMap: 1
 --- !u!1 &572177663
 GameObject:
   m_ObjectHideFlags: 0
@@ -4564,6 +4581,7 @@ GameObject:
   - component: {fileID: 771105728}
   - component: {fileID: 771105730}
   - component: {fileID: 771105729}
+  - component: {fileID: 771105731}
   m_Layer: 0
   m_Name: Jonah - presenza di scena provvisoria
   m_TagString: Untagged
@@ -4669,6 +4687,22 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &771105731
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 771105727}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c3a5bfceb6a4109fa9885606073bff6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Mapping.NpcMapMarker
+  icons: {fileID: 11400000, guid: ddf1d4edae8ce279bb9507367a0bdd12, type: 2}
+  presentation: {fileID: 1376872385}
+  showOnMinimap: 1
+  showOnZoneMap: 1
 --- !u!1 &778940868
 GameObject:
   m_ObjectHideFlags: 0

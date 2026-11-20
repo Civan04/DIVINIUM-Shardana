@@ -79,7 +79,7 @@ namespace DiviniumShardana.Editor.Tests
         }
 
         [TestCase("ThreeCurrentsDiscovery", 2)]
-        [TestCase("ThreeCurrentsRestored", 4)]
+        [TestCase("ThreeCurrentsRestored", 2)]
         public void PresentationsHaveApprovedTextAndNoGameplayEffects(string name, int lines)
         {
             var dialogue = AssetDatabase.LoadAssetAtPath<DialogueAsset>("Assets/Dialogue/Chapter01/Data/" + name + ".asset");
@@ -88,7 +88,7 @@ namespace DiviniumShardana.Editor.Tests
             Assert.That(dialogue.Nodes.Count(value => value.type == DialogueNodeType.Line), Is.EqualTo(lines));
             Assert.That(dialogue.Nodes.SelectMany(value => value.events), Is.Empty);
             Assert.That(dialogue.Nodes.SelectMany(value => value.choices), Is.Empty);
-            if (name == "ThreeCurrentsRestored") Assert.That(dialogue.Nodes[0].speaker, Is.Null);
+            if (name == "ThreeCurrentsRestored") Assert.That(dialogue.Nodes[0].speaker.SpeakerId, Is.EqualTo("kaelo"));
         }
 
         [Test]
@@ -98,7 +98,7 @@ namespace DiviniumShardana.Editor.Tests
             try
             {
                 var nodes = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<Transform>(true)).ToArray();
-                var root = nodes.Single(value => value.name == "Nodo delle Tre Correnti");
+                var root = nodes.Single(value => value.name == "5 - Nodo delle Tre Correnti");
                 Assert.That(root.GetComponent<WorldPuzzleController>(), Is.Null);
                 Assert.That(root.GetComponentsInChildren<PuzzleMechanismInteractable>(true), Is.Empty);
                 var actions = root.GetComponentsInChildren<ContextualWorldInteractable>(true);
@@ -108,9 +108,11 @@ namespace DiviniumShardana.Editor.Tests
                 var data = new SerializedObject(command);
                 Assert.That(data.FindProperty("legacyPuzzleCompletionId").stringValue, Is.EqualTo(ChapterOneVeinsContentBuilder.NodeId));
                 Assert.That(data.FindProperty("completionFlag").stringValue, Is.Empty);
-                Assert.That(root.Find("Rivestimento del corridoio").position.x, Is.GreaterThan(command.transform.position.x));
-                Assert.That(command.transform.position.z, Is.LessThan(nodes.Single(value => value.name == "Accesso al Presidio delle Bocche").position.z));
-                Assert.That(nodes.Single(value => value.name == "Final Dam Controls").GetComponent<StorySequenceInteractable>().enabled, Is.False);
+                Assert.That(FinalVeinsLayoutSaveMigration.GroundAt(50.6f,70,out float floor), Is.True, "The perceived side corridor must be physically walkable.");
+                Assert.That(floor, Is.EqualTo(-1.475f));
+                Assert.That(Vector3.Distance(command.transform.position,new Vector3(36,-.275f,79.88f)),Is.LessThan(.001f));
+                Assert.That(data.FindProperty("prerequisites.conditions").arraySize,Is.EqualTo(3));
+                Assert.That(nodes.Single(value => value.name == "Final Dam Controls").GetComponent<StorySequenceInteractable>(), Is.Null);
                 var perception = actions.Single(value => value.IsPerception);
                 var conditions = new SerializedObject(perception).FindProperty("prerequisites.conditions");
                 Assert.That(conditions.GetArrayElementAtIndex(0).FindPropertyRelative("key").stringValue, Is.EqualTo(ChapterOneVeinsContentBuilder.CheckpointId));

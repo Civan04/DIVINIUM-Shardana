@@ -16,50 +16,58 @@ MonoBehaviour:
   presentationMode: 0
   protagonistProfile: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
   visualNovelBackground: {fileID: 0}
-  startNodeId: TXT_ND_C1_008_03
+  blackBackdrop: 0
+  blackFadeDuration: 0.8
+  startNodeId: line_0
   nodes:
-  - nodeId: TXT_ND_C1_008_03
+  - nodeId: line_0
     type: 0
     speaker: {fileID: 11400000, guid: c9c08b5326087dc28b50407afd5bb612, type: 2}
     text:
       tableName: Dialogue
-      entryKey: TXT_ND_C1_008_03
-      englishFallback: Ordine di rientro. Per entrambi.
-      italianFallback: Ordine di rientro. Per entrambi.
+      entryKey: ven26.gf01_veins_patrol_approach.0
+      englishFallback: Fermi. Ordine di rientro, per entrambi.
+      italianFallback: Fermi. Ordine di rientro, per entrambi.
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
-    autoAdvanceDelay: 2
-    nextNodeId: TXT_ND_C1_008_04
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
+    nextNodeId: line_1
     choices: []
     events: []
-  - nodeId: TXT_ND_C1_008_04
-    type: 0
-    speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
-    text:
-      tableName: Dialogue
-      entryKey: TXT_ND_C1_008_04
-      englishFallback: "Sono riusciti a contarci. Speravo ci volesse di pi\xF9."
-      italianFallback: "Sono riusciti a contarci. Speravo ci volesse di pi\xF9."
-    speakerEmotion: 0
-    protagonistEmotion: 0
-    backgroundOverride: {fileID: 0}
-    autoAdvanceDelay: 2
-    nextNodeId: TXT_ND_C1_008_05
-    choices: []
-    events: []
-  - nodeId: TXT_ND_C1_008_05
+  - nodeId: line_1
     type: 0
     speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
     text:
       tableName: Dialogue
-      entryKey: TXT_ND_C1_008_05
-      englishFallback: Non torniamo indietro.
-      italianFallback: Non torniamo indietro.
+      entryKey: ven26.gf01_veins_patrol_approach.1
+      englishFallback: Non torniamo nelle celle.
+      italianFallback: Non torniamo nelle celle.
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
-    autoAdvanceDelay: 2
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
+    nextNodeId: line_2
+    choices: []
+    events: []
+  - nodeId: line_2
+    type: 0
+    speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: ven26.gf01_veins_patrol_approach.2
+      englishFallback: Temo che non siamo d'accordo con l'ordine.
+      italianFallback: Temo che non siamo d'accordo con l'ordine.
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
     nextNodeId: end
     choices: []
     events: []
@@ -74,7 +82,9 @@ MonoBehaviour:
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
+    innerThought: 0
     autoAdvanceDelay: 2
+    minimumAdvanceDelay: 0
     nextNodeId: 
     choices: []
     events: []

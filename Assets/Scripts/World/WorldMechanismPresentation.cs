@@ -29,26 +29,31 @@ namespace DiviniumShardana.World
         [SerializeField] private PuzzleStateSaveComponent puzzleState;
         [SerializeField, Min(0.05f)] private float duration = 0.65f;
         [SerializeField] private bool blockGameplayDuringAnimation;
+        [SerializeField] private bool hideOpenVisualsWhenIdle;
         private GameSaveSession blockedSession;
         private bool ownsPause;
         private bool initialized;
         private bool open;
         private float elapsed;
+        private bool notifyOpening;
         public bool IsAnimating { get; private set; }
+        public event Action OpeningCompleted;
 
         public void Configure(StoryConditionSet conditions, ExplorationStateSaveComponent owner,
             MovingMechanismPart[] movingParts, float seconds = 0.65f, GameObject[] visibleWhenClosed = null,
             GameObject[] visibleWhenOpen = null, PuzzleStateSaveComponent legacyOwner = null,
-            bool blockDuringAnimation = false)
+            bool blockDuringAnimation = false, bool transientOpenVisuals = false)
         {
             if (state != null) state.Changed -= Refresh;
             if (puzzleState != null) puzzleState.Changed -= Refresh;
             openConditions = conditions; state = owner; parts = movingParts; duration = Mathf.Max(0.05f, seconds);
             ReleaseAnimationBlock();
             blockGameplayDuringAnimation = blockDuringAnimation;
+            hideOpenVisualsWhenIdle = transientOpenVisuals;
             closedVisuals = visibleWhenClosed ?? Array.Empty<GameObject>();
             openVisuals = visibleWhenOpen ?? Array.Empty<GameObject>(); puzzleState = legacyOwner;
             initialized = false;
+            notifyOpening = false;
             if (isActiveAndEnabled && state != null) state.Changed += Refresh;
             if (isActiveAndEnabled && puzzleState != null) puzzleState.Changed += Refresh;
             Refresh();
@@ -59,20 +64,25 @@ namespace DiviniumShardana.World
             if (state != null) state.Changed += Refresh;
             if (puzzleState != null) puzzleState.Changed += Refresh;
             initialized = false;
+            notifyOpening = false;
             Refresh();
         }
         private void OnDisable()
         {
             if (state != null) state.Changed -= Refresh;
             if (puzzleState != null) puzzleState.Changed -= Refresh;
+            notifyOpening = false;
             if (initialized) Apply(true);
             IsAnimating = false;
+            notifyOpening = false;
             ReleaseAnimationBlock();
         }
 
         private void Refresh()
         {
             bool desired = StoryConditionEvaluator.Evaluate(openConditions, StoryConditionContext.ResolveScene());
+            if (!GameSaveSession.IsGameplayReady || GameSaveSession.IsRestoring) notifyOpening = false;
+            else notifyOpening |= initialized && desired && !open;
             if (!initialized || GameSaveSession.IsRestoring || !desired || GameSettingsStore.ReduceMotion)
             {
                 open = desired; initialized = true; IsAnimating = false;
@@ -102,7 +112,6 @@ namespace DiviniumShardana.World
         private void Apply(bool snap)
         {
             foreach (var visual in closedVisuals) if (visual != null) visual.SetActive(!open);
-            foreach (var visual in openVisuals) if (visual != null) visual.SetActive(open);
             bool moving = false;
             foreach (var part in parts)
             {
@@ -113,7 +122,14 @@ namespace DiviniumShardana.World
                 moving |= open && t < 1f;
             }
             IsAnimating = moving;
-            if (!moving) ReleaseAnimationBlock();
+            foreach (var visual in openVisuals) if (visual != null) visual.SetActive(open && (!hideOpenVisualsWhenIdle || moving));
+            if (!moving)
+            {
+                ReleaseAnimationBlock();
+                bool completed = notifyOpening && open;
+                notifyOpening = false;
+                if (completed) OpeningCompleted?.Invoke();
+            }
         }
 
         private void ReleaseAnimationBlock()

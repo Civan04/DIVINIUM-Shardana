@@ -65,7 +65,7 @@ def main():
     parser.add_argument("--furnace", type=Path, required=True)
     parser.add_argument("--cache", type=Path, required=True)
     parser.add_argument("--stem", default="Prologue", choices=("Prologue", "MainMenu", "Cells", "Arena", "Ordeal", "Battle",
-                                                            "Atlantis", "Human", "Demonic"))
+                                                            "Atlantis", "Human", "Demonic", "Veins"))
     parser.add_argument("--speed", type=int)
     parser.add_argument("--spec", type=Path, help="native study timing, bank and provenance JSON")
     parser.add_argument("--export-dir", type=Path,

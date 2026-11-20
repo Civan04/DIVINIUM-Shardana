@@ -20,10 +20,7 @@ namespace DiviniumShardana.Editor
         public static void ConfigureFixture(Light light)
         {
             if (light.type != LightType.Point) return;
-            light.type = LightType.Spot;
-            light.spotAngle = 110;
-            light.innerSpotAngle = 70;
-            light.transform.localRotation = Quaternion.Euler(50, 180, 0);
+            // A flame radiates around its position; do not turn it into a downward spotlight.
             // URP's Custom inspector stores a pixel count in this native field, not the built-in enum tier.
             var lightSettings = new SerializedObject(light);
             lightSettings.FindProperty("m_Shadows.m_Resolution").intValue = FixtureShadowResolution;
@@ -53,7 +50,7 @@ namespace DiviniumShardana.Editor
             var node = new GameObject("Cell Indirect Fill"); node.transform.SetParent(layout, false);
             node.transform.localPosition = new Vector3(0, 1.9f, -4.35f);
             var light = node.AddComponent<Light>(); light.type = LightType.Point;
-            light.color = new Color(.79f, .87f, .79f); light.intensity = 4; light.range = 4.5f;
+            light.color = new Color(1f, .73f, .47f); light.intensity = 1.8f; light.range = 4.5f;
             light.shadows = LightShadows.None;
         }
 
@@ -73,9 +70,8 @@ namespace DiviniumShardana.Editor
                 string snapshot = Snapshot(nodes);
                 var fixtures = layout.GetComponentsInChildren<Light>(true).Where(l => l.name == "Fixture Light").ToArray();
                 if (fixtures.Length != 4) throw new InvalidOperationException("Expected the four known Cells fixtures; refusing to replace custom lighting.");
-                bool converting = fixtures.Any(l => l.type == LightType.Point);
                 foreach (var light in fixtures) ConfigureFixture(light);
-                if (converting) EnsureIndirectFill(layout);
+                EnsureIndirectFill(layout);
                 var fill = nodes.Select(t => t.GetComponent<Light>()).Where(l => l != null && l.type == LightType.Directional && l.transform.parent == null).ToArray();
                 if (fill.Length == 1) fill[0].shadows = LightShadows.None;
                 foreach (var renderer in nodes.Select(t => t.GetComponent<SpriteRenderer>()).Where(r => r != null))
@@ -87,7 +83,7 @@ namespace DiviniumShardana.Editor
                 if (!EditorSceneManager.SaveScene(scene)) throw new IOException("Could not save optimized Cells.");
                 PreserveLogic(path, before, new HashSet<string>(fixtures.Select(l =>
                     GlobalObjectId.GetGlobalObjectIdSlow(l.GetComponent<UniversalAdditionalLightData>()).targetObjectId.ToString())));
-                Debug.Log("CELLS RENDERING OPTIMIZED: four spotlight shadow faces, no indoor sun cascades, unlit actor probes disabled.");
+                Debug.Log("CELLS RENDERING OPTIMIZED: fixture types preserved, local shadow resolution bounded, no indoor sun cascades.");
             }
             finally
             {

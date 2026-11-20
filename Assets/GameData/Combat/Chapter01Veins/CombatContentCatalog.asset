@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 428a52f52b684a7487f1b9b34be903a1, type: 3}
+  m_Name: CombatContentCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Combat.CombatContentCatalog
+  statuses:
+  - {fileID: 11400000, guid: ad8efb87dcaa7fabdb17d62e5f08ec0b, type: 2}
+  - {fileID: 11400000, guid: c6e2d4de77c3fcea3b9650dd99db7e56, type: 2}
+  - {fileID: 11400000, guid: e995fc8b18bd79aeaad3cdf1e013782a, type: 2}
+  - {fileID: 11400000, guid: aa6c238ec4107c77daa1481f78c1ca09, type: 2}
+  - {fileID: 11400000, guid: f07c14071637fd0af8a7541103c1e1e3, type: 2}
+  - {fileID: 11400000, guid: cea5153226c0f6bd4b39a018f446ddf2, type: 2}
+  - {fileID: 11400000, guid: a2f55e0c87529834482d3b4b75e589fe, type: 2}
+  - {fileID: 11400000, guid: 355d4443cde4fb12c87f8881df7dc92a, type: 2}
+  - {fileID: 11400000, guid: 0ac42ee44e07a491f885ff3aed131c36, type: 2}
+  - {fileID: 11400000, guid: 0ab6ba3b16177c3a7bfc23ac1a35af86, type: 2}
+  - {fileID: 11400000, guid: f926ef94b0f28410b8769dd31d1beb3f, type: 2}
+  - {fileID: 11400000, guid: 36c1eac2f179cd6a0abd5cc758e1cca5, type: 2}
+  - {fileID: 11400000, guid: 15c20bbdb5f27a3acae58564b54cf934, type: 2}
+  - {fileID: 11400000, guid: 7a9d1ee9e8adc8c41a2c944b12b0a05f, type: 2}
+  - {fileID: 11400000, guid: 2d1eeb8d0e878b9ccba94bd4877d20f0, type: 2}
+  - {fileID: 11400000, guid: 2992abbea7687c9ec9461e69b3f9696b, type: 2}
+  - {fileID: 11400000, guid: c1b6962d1f31df2458ec91cdd376c202, type: 2}
+  - {fileID: 11400000, guid: 625e90e8fc9faafd3bba2ac2a92e6263, type: 2}
+  - {fileID: 11400000, guid: cd61bfb4d4020e1d89ff70db38c781d0, type: 2}
+  - {fileID: 11400000, guid: 7a85732897b6de95a86a0b95ebd6dbd2, type: 2}
+  - {fileID: 11400000, guid: cddf18d0de1fc03159319823dafd0957, type: 2}
+  - {fileID: 11400000, guid: 6582676455f22d980917b7da2790e8f3, type: 2}
+  - {fileID: 11400000, guid: 0ad010927a4d7af79b15ef86f92422e4, type: 2}
+  - {fileID: 11400000, guid: 8be1d75238dda05de8cc0a93fc5fe1af, type: 2}
+  - {fileID: 11400000, guid: 1c1f87f29f5228e078d5aea2627815b1, type: 2}
+  - {fileID: 11400000, guid: 9ef549a7041fa9f8b882fd2de9620de9, type: 2}
+  - {fileID: 11400000, guid: 3afd9fbd0591d8f3498817a08196fb76, type: 2}
+  - {fileID: 11400000, guid: 51c37205769916b49bc295ce6279468a, type: 2}
+  - {fileID: 11400000, guid: fd9d379bdf83fcf0f9f6f9a43a2318b9, type: 2}
+  - {fileID: 11400000, guid: 99b9395cb4c687cb393a7dc838fd129c, type: 2}
+  enemies:
+  - {fileID: 11400000, guid: 2ce3f5f7ad43533dba27861e1e207c65, type: 2}
+  - {fileID: 11400000, guid: 05a7b5a462dc7b918b45cf350ad1be66, type: 2}
+  - {fileID: 11400000, guid: 2a5f3a90129097ff495639a7ee8877a0, type: 2}
+  - {fileID: 11400000, guid: 04c3ce1f6a0f8e893a327a0d6744bccf, type: 2}
+  - {fileID: 11400000, guid: 051bf0b2905ffc1d9913d9493218db11, type: 2}
+  - {fileID: 11400000, guid: 6fb2d30fced657bd9b8ae5eba5ac8f62, type: 2}
+  - {fileID: 11400000, guid: 4acee994cc9426d40a66635e8eb38db9, type: 2}
+  - {fileID: 11400000, guid: a8a1eb50f5a4135749188d3f52de89ee, type: 2}
+  - {fileID: 11400000, guid: e08b292096d0154348f590c33bcccc15, type: 2}
+  encounters:
+  - {fileID: 11400000, guid: ee5665b8084a8b967bf280fd10e942f1, type: 2}
+  - {fileID: 11400000, guid: 6777c45364a674bdabe93b185ecf495a, type: 2}
+  - {fileID: 11400000, guid: 5eddb5906c28c04d999c4f808c372ea8, type: 2}
+  - {fileID: 11400000, guid: 4cf85d580175358d2b084fd58374c31c, type: 2}
+  - {fileID: 11400000, guid: 7af34486b7e70313db63fbaa254a78b4, type: 2}
+  - {fileID: 11400000, guid: 6d27a8b267804e1c2a7eea11a3a26e70, type: 2}

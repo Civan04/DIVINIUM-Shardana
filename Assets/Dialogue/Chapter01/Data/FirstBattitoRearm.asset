@@ -16,67 +16,218 @@ MonoBehaviour:
   presentationMode: 0
   protagonistProfile: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
   visualNovelBackground: {fileID: 0}
-  startNodeId: TXT_ND_C1_007_04
+  blackBackdrop: 0
+  blackFadeDuration: 0.8
+  startNodeId: line_0
   nodes:
-  - nodeId: TXT_ND_C1_007_04
+  - nodeId: line_0
     type: 0
     speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
     text:
       tableName: Dialogue
-      entryKey: TXT_ND_C1_007_04
-      englishFallback: Una parte dell'impulso prosegue oltre la porta.
-      italianFallback: Una parte dell'impulso prosegue oltre la porta.
+      entryKey: ven26.gf01_first_battito_rearm.0
+      englishFallback: Una parte dell'impulso va oltre la porta.
+      italianFallback: Una parte dell'impulso va oltre la porta.
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
-    autoAdvanceDelay: 2
-    nextNodeId: TXT_ND_C1_007_05
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
+    nextNodeId: line_1
     choices: []
     events: []
-  - nodeId: TXT_ND_C1_007_05
+  - nodeId: line_1
     type: 0
     speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
     text:
       tableName: Dialogue
-      entryKey: TXT_ND_C1_007_05
-      englishFallback: Torna alla rete principale. Segnala che abbiamo aperto la
-        porta.
-      italianFallback: Torna alla rete principale. Segnala che abbiamo aperto la
-        porta.
+      entryKey: ven26.gf01_first_battito_rearm.1
+      englishFallback: Torna alla rete. Segnala che qualcuno ha riattivato il passaggio.
+      italianFallback: Torna alla rete. Segnala che qualcuno ha riattivato il passaggio.
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
-    autoAdvanceDelay: 2
-    nextNodeId: TXT_ND_C1_007_06
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
+    nextNodeId: line_2
     choices: []
     events: []
-  - nodeId: TXT_ND_C1_007_06
+  - nodeId: line_2
+    type: 1
+    speaker: {fileID: 0}
+    text:
+      tableName: Dialogue
+      entryKey: ven26.gf01_first_battito_rearm.2
+      englishFallback: 
+      italianFallback: 
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
+    nextNodeId: 
+    choices:
+    - text:
+        tableName: Dialogue
+        entryKey: ven26.gf01_first_battito_rearm.3
+        englishFallback: Potevi avvertirmi.
+        italianFallback: Potevi avvertirmi.
+      protagonistEmotion: 3
+      nextNodeId: line_3
+      events: []
+    - text:
+        tableName: Dialogue
+        entryKey: ven26.gf01_first_battito_rearm.5
+        englishFallback: Non avevamo un'altra via.
+        italianFallback: Non avevamo un'altra via.
+      protagonistEmotion: 0
+      nextNodeId: line_5
+      events: []
+    - text:
+        tableName: Dialogue
+        entryKey: ven26.gf01_first_battito_rearm.7
+        englishFallback: Qualcuno verra a cercarci?
+        italianFallback: Qualcuno verra a cercarci?
+      protagonistEmotion: 0
+      nextNodeId: line_7
+      events: []
+    events: []
+  - nodeId: line_3
     type: 0
     speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
     text:
       tableName: Dialogue
-      entryKey: TXT_ND_C1_007_06
-      englishFallback: Potevi dirlo prima.
-      italianFallback: Potevi dirlo prima.
-    speakerEmotion: 0
+      entryKey: ven26.gf01_first_battito_rearm.3
+      englishFallback: Potevi avvertirmi.
+      italianFallback: Potevi avvertirmi.
+    speakerEmotion: 3
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
-    autoAdvanceDelay: 2
-    nextNodeId: TXT_ND_C1_007_07
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
+    nextNodeId: line_4
     choices: []
     events: []
-  - nodeId: TXT_ND_C1_007_07
+  - nodeId: line_4
     type: 0
     speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
     text:
       tableName: Dialogue
-      entryKey: TXT_ND_C1_007_07
-      englishFallback: Avremmo comunque dovuto aprirla.
-      italianFallback: Avremmo comunque dovuto aprirla.
+      entryKey: ven26.gf01_first_battito_rearm.4
+      englishFallback: Hai ragione. Ma lasciare la porta chiusa non ci avrebbe aiutati.
+      italianFallback: Hai ragione. Ma lasciare la porta chiusa non ci avrebbe aiutati.
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
-    autoAdvanceDelay: 2
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
+    nextNodeId: line_9
+    choices: []
+    events: []
+  - nodeId: line_5
+    type: 0
+    speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: ven26.gf01_first_battito_rearm.5
+      englishFallback: Non avevamo un'altra via.
+      italianFallback: Non avevamo un'altra via.
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
+    nextNodeId: line_6
+    choices: []
+    events: []
+  - nodeId: line_6
+    type: 0
+    speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: ven26.gf01_first_battito_rearm.6
+      englishFallback: No. Almeno adesso possiamo muoverci.
+      italianFallback: No. Almeno adesso possiamo muoverci.
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
+    nextNodeId: line_9
+    choices: []
+    events: []
+  - nodeId: line_7
+    type: 0
+    speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: ven26.gf01_first_battito_rearm.7
+      englishFallback: Qualcuno verra a cercarci?
+      italianFallback: Qualcuno verra a cercarci?
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
+    nextNodeId: line_8
+    choices: []
+    events: []
+  - nodeId: line_8
+    type: 0
+    speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: ven26.gf01_first_battito_rearm.8
+      englishFallback: Potrebbero controllare il passaggio.
+      italianFallback: Potrebbero controllare il passaggio.
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
+    nextNodeId: line_9
+    choices: []
+    events: []
+  - nodeId: line_9
+    type: 0
+    speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: ven26.gf01_first_battito_rearm.9
+      englishFallback: Prima di avanzare, controlliamo cosa ci aspetta.
+      italianFallback: Prima di avanzare, controlliamo cosa ci aspetta.
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
+    nextNodeId: line_10
+    choices: []
+    events: []
+  - nodeId: line_10
+    type: 0
+    speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: ven26.gf01_first_battito_rearm.10
+      englishFallback: D'accordo.
+      italianFallback: D'accordo.
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
     nextNodeId: end
     choices: []
     events: []
@@ -91,14 +242,10 @@ MonoBehaviour:
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
+    innerThought: 0
     autoAdvanceDelay: 2
+    minimumAdvanceDelay: 0
     nextNodeId: 
     choices: []
     events: []
-  completionMessages:
-  - tableName: Dialogue
-    entryKey: TXT_ND_C1_007_UI_09
-    englishFallback: "Il sigillo \xE8 alimentato e la porta si apre. Un ramo dell'impulso
-      torna verso la rete principale."
-    italianFallback: "Il sigillo \xE8 alimentato e la porta si apre. Un ramo dell'impulso
-      torna verso la rete principale."
+  completionMessages: []

@@ -16,35 +16,41 @@ MonoBehaviour:
   presentationMode: 0
   protagonistProfile: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
   visualNovelBackground: {fileID: 0}
-  startNodeId: TXT_ND_C1_015_04
+  blackBackdrop: 0
+  blackFadeDuration: 0.8
+  startNodeId: line_0
   nodes:
-  - nodeId: TXT_ND_C1_015_04
+  - nodeId: line_0
     type: 0
     speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
     text:
       tableName: Dialogue
-      entryKey: TXT_ND_C1_015_04
-      englishFallback: Ecco. Niente salti, questa volta.
-      italianFallback: Ecco. Niente salti, questa volta.
+      entryKey: ven26.gf01_dam_opened.0
+      englishFallback: Niente salti, questa volta.
+      italianFallback: Niente salti, questa volta.
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
-    autoAdvanceDelay: 2
-    nextNodeId: TXT_ND_C1_015_05
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
+    nextNodeId: line_1
     choices: []
     events: []
-  - nodeId: TXT_ND_C1_015_05
+  - nodeId: line_1
     type: 0
     speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
     text:
       tableName: Dialogue
-      entryKey: TXT_ND_C1_015_05
-      englishFallback: "Meglio cos\xEC."
-      italianFallback: "Meglio cos\xEC."
+      entryKey: ven26.gf01_dam_opened.1
+      englishFallback: Meglio cosi'.
+      italianFallback: Meglio cosi'.
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
-    autoAdvanceDelay: 2
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
     nextNodeId: end
     choices: []
     events: []
@@ -59,7 +65,9 @@ MonoBehaviour:
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
+    innerThought: 0
     autoAdvanceDelay: 2
+    minimumAdvanceDelay: 0
     nextNodeId: 
     choices: []
     events: []

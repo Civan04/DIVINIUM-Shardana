@@ -1,0 +1,62 @@
+{
+  "approved_on": "2026-11-16",
+  "scope": "Veins footsteps and mechanism contacts only. No water sound approved.",
+  "sources": [
+    {
+      "file": "Kenney-RPG-Audio-1.0-LICENSE.txt",
+      "source_url": "https://raw.githubusercontent.com/euuuuuuan/moonshard-warden-public/897d26af64aab4003b057b3910a7118279b927d8/LICENSES/Kenney-RPG-Audio-1.0-LICENSE.txt",
+      "official": "https://kenney.nl/assets/rpg-audio",
+      "sha256": "316d77df09cf5f3db68aa0cc74cb6a3db97c33b6ee854084b764fa5fa2beba5a",
+      "license": "CC0-1.0",
+      "status": "author_approved_runtime"
+    },
+    {
+      "file": "footstep00.ogg",
+      "source_url": "https://raw.githubusercontent.com/euuuuuuan/moonshard-warden-public/897d26af64aab4003b057b3910a7118279b927d8/src/assets/kenney-rpg-audio/footstep00.ogg",
+      "official": "https://kenney.nl/assets/rpg-audio",
+      "sha256": "6fe61ef1fc3bcf0e253bf2eb64759db6cb69e2fe452f4d88cc597ecf78a3d601",
+      "license": "CC0-1.0",
+      "status": "author_approved_runtime"
+    },
+    {
+      "file": "footstep02.ogg",
+      "source_url": "https://raw.githubusercontent.com/euuuuuuan/moonshard-warden-public/897d26af64aab4003b057b3910a7118279b927d8/src/assets/kenney-rpg-audio/footstep02.ogg",
+      "official": "https://kenney.nl/assets/rpg-audio",
+      "sha256": "2d9575b7dead6e1217ca113991fc5229e9b6d998ea0726ebbb277e7398ab888f",
+      "license": "CC0-1.0",
+      "status": "author_approved_runtime"
+    },
+    {
+      "file": "footstep06.ogg",
+      "source_url": "https://raw.githubusercontent.com/euuuuuuan/moonshard-warden-public/897d26af64aab4003b057b3910a7118279b927d8/src/assets/kenney-rpg-audio/footstep06.ogg",
+      "official": "https://kenney.nl/assets/rpg-audio",
+      "sha256": "6cabfe7ae95d227a84066c6e17014ac31cc7c89b14ef51d7877e98352d4a64fb",
+      "license": "CC0-1.0",
+      "status": "author_approved_runtime"
+    },
+    {
+      "file": "footstep09.ogg",
+      "source_url": "https://raw.githubusercontent.com/euuuuuuan/moonshard-warden-public/897d26af64aab4003b057b3910a7118279b927d8/src/assets/kenney-rpg-audio/footstep09.ogg",
+      "official": "https://kenney.nl/assets/rpg-audio",
+      "sha256": "9324ebb9b2c5bcd078dcb523c6518d38a9f34081069d511602c2efb14ce06ce2",
+      "license": "CC0-1.0",
+      "status": "author_approved_runtime"
+    },
+    {
+      "file": "Kenney_Impact_Sounds_License.txt",
+      "source_url": "https://raw.githubusercontent.com/DECO2300-course/XR-activities-2026/2dd39e1bfe7832c772fab7a2156f9aa5a3eab8f5/Week%2008/Audio/Kenney_Impact_Sounds_License.txt",
+      "official": "https://kenney.nl/assets/impact-sounds",
+      "sha256": "b49aa9c56b04528b95913de13e506a0f7c5e807b9925db9bfef86af1f91120db",
+      "license": "CC0-1.0",
+      "status": "author_approved_runtime"
+    },
+    {
+      "file": "impactMetal_light_000.ogg",
+      "source_url": "https://raw.githubusercontent.com/DECO2300-course/XR-activities-2026/2dd39e1bfe7832c772fab7a2156f9aa5a3eab8f5/Week%2008/Audio/impactMetal_light_000.ogg",
+      "official": "https://kenney.nl/assets/impact-sounds",
+      "sha256": "33b5e6e37c6e9d54e07bf5a89b12c76e879f40c1ea83cdd82714df1d6f9fec6d",
+      "license": "CC0-1.0",
+      "status": "author_approved_runtime"
+    }
+  ]
+}

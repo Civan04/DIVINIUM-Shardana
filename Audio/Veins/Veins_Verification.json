@@ -1,0 +1,49 @@
+{
+  "status": "native_render_verified_see_README_for_approval_and_integration",
+  "furnace_version": "0.6.8.3",
+  "native_format": 127,
+  "module_sha256": "ef4a38bdbfd3e0799631f760c5122e00edeee0e358da99c3681197743556dcce",
+  "sample_manifest_sha256": "03aef53e4377d3d704624156638792d7f1a90592b566318ed8d8c425df5e6ebb",
+  "audio_origin": "Original Veins score, generic acoustic CC0 VCSL/VSCO samples rendered by native Furnace YMZ280B, approved relative tuning and single envelope releases; no copied melodies, piano, percussion, vocals or authenticated traditional Sardinian recordings.",
+  "sample_rate": 44100,
+  "channels": 2,
+  "pcm_bits": 16,
+  "time_signature": "6/8",
+  "quarter_bpm": 75.0,
+  "intro_seconds": 9.6,
+  "cycle_seconds": 76.8,
+  "runtime_opening_seconds": 86.4,
+  "runtime_opening_wrap_delta_full_scale": [
+    0.0,
+    0.0
+  ],
+  "postprocessing": "Exact cycle trimming; 4s preview-only fade, no loop fade or export normalization",
+  "checks": {
+    "preview": {
+      "duration_seconds": 96.0,
+      "peak_dbfs": -16.967414589910025,
+      "rms_dbfs": -32.34162900758335,
+      "clipped_samples": 0,
+      "stereo_difference_samples": 3850746
+    },
+    "loop": {
+      "duration_seconds": 76.8,
+      "peak_dbfs": -16.967414589910025,
+      "rms_dbfs": -32.09244756151929,
+      "clipped_samples": 0,
+      "stereo_difference_samples": 3096838,
+      "wrap_delta_full_scale": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "not_verified_by_renderer": [
+    "Artistic approval and physical speaker/headphone audition",
+    "Unity playback and integration: see operational note"
+  ],
+  "dotted_quarter_bpm": 50.0,
+  "Veins_Preview.wav_sha256": "0d8bc5a31978315653a5de4073efb809505c17f53f190484add6cf6dd253b75f",
+  "Veins_Loop.wav_sha256": "b05075bf9b4685195c63973b4f665efb332d381acf676d5c2b5dcf37b31ff70b",
+  "Veins_Intro.wav_sha256": "838c4f5dd51ae621e4d721502d3482d94947d34e64adebfc69510de03125d8f5"
+}

@@ -307,6 +307,174 @@ MonoBehaviour:
     m_Key: day.gf01.morning
     m_Metadata:
       m_Items: []
+  - m_Id: 46403131508494336
+    m_Key: veins.approved.gf01_first_battito_niche
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46403131542048768
+    m_Key: veins.approved.gf01_first_battito_niche.known
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46403131588186112
+    m_Key: veins.approved.gf01_first_battito_support
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46403131588186113
+    m_Key: veins.approved.gf01_first_battito_support.done
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46403131588186114
+    m_Key: veins.approved.gf01_first_battito_support.missing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46403131588186115
+    m_Key: veins.approved.gf01_first_battito_support.retry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46403131592380416
+    m_Key: veins.approved.PZ_C1_VEN_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46403131592380417
+    m_Key: veins.approved.PZ_C1_VEN_01.ready
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46403131625934848
+    m_Key: veins.approved.PZ_C1_VEN_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46403131625934849
+    m_Key: veins.approved.PZ_C1_VEN_02.ready
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46403131651100672
+    m_Key: veins.approved.gf01_veins_lower_gate_inspection
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46403131651100673
+    m_Key: veins.approved.gf01_veins_lower_gate_inspection.ready
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46403131651100674
+    m_Key: veins.approved.lower.try
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46403131651100675
+    m_Key: veins.approved.lower.blocked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46403131680460800
+    m_Key: veins.approved.gf01_veins_shortcut
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46403131680460801
+    m_Key: veins.approved.gf01_veins_shortcut.ready
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46403131705626624
+    m_Key: veins.approved.gf01_buried_reserve_discovery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46403131705626625
+    m_Key: veins.approved.gf01_buried_reserve_discovery.known
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46403131705626626
+    m_Key: veins.approved.INV_C1_VEN_OPT_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46403131705626627
+    m_Key: veins.approved.INV_C1_VEN_OPT_01.ready
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46403131709820928
+    m_Key: veins.approved.gf01_three_currents_discovery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46403131709820929
+    m_Key: veins.approved.gf01_three_currents_discovery.known
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46403131734986752
+    m_Key: veins.approved.gf01_veins_node_entry_support
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46403131734986753
+    m_Key: veins.approved.gf01_veins_node_entry_support.done
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46403131734986754
+    m_Key: veins.approved.gf01_veins_node_entry_support.missing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46403131734986755
+    m_Key: veins.approved.gf01_veins_node_entry_support.retry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46403131760152576
+    m_Key: veins.approved.gf01_veins_node_exit_support
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46403131760152577
+    m_Key: veins.approved.gf01_veins_node_exit_support.done
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46403131760152578
+    m_Key: veins.approved.gf01_veins_node_exit_support.missing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46403131760152579
+    m_Key: veins.approved.gf01_veins_node_exit_support.retry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46403131785318400
+    m_Key: veins.approved.gf01_veins_node_right_entry_support
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46403131785318401
+    m_Key: veins.approved.gf01_veins_node_right_entry_support.done
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46403131785318402
+    m_Key: veins.approved.gf01_veins_node_right_entry_support.missing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46403131785318403
+    m_Key: veins.approved.gf01_veins_node_right_entry_support.retry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46403131810484224
+    m_Key: veins.approved.gf01_veins_node_right_exit_support
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46403131810484225
+    m_Key: veins.approved.gf01_veins_node_right_exit_support.done
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46403131810484226
+    m_Key: veins.approved.gf01_veins_node_right_exit_support.missing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46403131810484227
+    m_Key: veins.approved.gf01_veins_node_right_exit_support.retry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46403131810484228
+    m_Key: veins.approved.gf01_veins_flow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46403131810484229
+    m_Key: veins.approved.gf01_veins_flow.ready
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46403131844038656
+    m_Key: veins.approved.PZ_C1_VEN_04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46403131844038657
+    m_Key: veins.approved.PZ_C1_VEN_04.ready
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

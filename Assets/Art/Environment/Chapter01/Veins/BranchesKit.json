@@ -1,0 +1,36 @@
+{
+  "canonical": true,
+  "units": "metres",
+  "modules": [
+    {
+      "name": "VeinsReserveRoom",
+      "version": "5.2.2",
+      "elements": 51,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsReserveRamp",
+      "version": "5.2.2",
+      "elements": 17,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsDryStore",
+      "version": "5.2.2",
+      "elements": 30,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsDryStoreHall",
+      "version": "5.2.2",
+      "elements": 17,
+      "nativeRoundtrip": true
+    },
+    {
+      "name": "VeinsObservation",
+      "version": "5.2.2",
+      "elements": 43,
+      "nativeRoundtrip": true
+    }
+  ]
+}

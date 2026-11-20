@@ -30,6 +30,7 @@ namespace DiviniumShardana.Story
         private GameSaveSession saveSession;
         public bool IsApproaching => approach != null && approach.IsApproaching;
         public bool IsJumping => jump != null;
+        public event System.Action BreachOpened;
 
         public void Configure(StoryFlowController flow, PlayerMotor motor, WorldEncounterActor actor,
             StoryActorApproach movement, Transform edge, GameObject stone, GameObject opening)
@@ -86,6 +87,7 @@ namespace DiviniumShardana.Story
             // The committed warrior blow opens the passage; Kaelo chooses the jump.
             if (ritualStone != null) ritualStone.SetActive(false);
             if (breach != null) breach.SetActive(true);
+            BreachOpened?.Invoke();
             player.StopMotion();
             var body = player.GetComponent<CharacterController>();
             bool bodyEnabled = body.enabled;

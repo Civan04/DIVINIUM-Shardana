@@ -42,9 +42,12 @@ namespace DiviniumShardana.Combat
                 case CombatantNature.HumanAngelic: return Text("nature.human_angelic", "Human / Angelic", "Umano / Angelico");
                 case CombatantNature.HumanDemonic: return Text("nature.human_demonic", "Human / Demonic", "Umano / Demoniaco");
                 case CombatantNature.AngelicDemonic: return Text("nature.angelic_demonic", "Angelic / Demonic", "Angelico / Demoniaco");
-                default: return body == CombatBodyKind.Artificial
-                    ? Text("nature.artificial", "Artificial construct", "Costrutto artificiale")
-                    : Text("nature.unverified", "Unverified", "Non verificata");
+                default:
+                    if (body == CombatBodyKind.Artificial)
+                        return Text("nature.artificial", "Artificial construct", "Costrutto artificiale");
+                    if (body == CombatBodyKind.Manifested)
+                        return Text("nature.manifested", "Manifestation", "Manifestazione");
+                    return Text("nature.organic", "Organic creature", "Creatura organica");
             }
         }
 

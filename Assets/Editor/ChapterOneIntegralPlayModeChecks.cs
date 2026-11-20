@@ -29,7 +29,7 @@ namespace DiviniumShardana.Editor
         private static GameSaveSession Session => Object.FindFirstObjectByType<GameSaveSession>();
         private static ExplorationStateSaveComponent World => Object.FindFirstObjectByType<ExplorationStateSaveComponent>();
         private static PartyRosterComponent Party => Object.FindFirstObjectByType<PartyRosterComponent>();
-        public static IEnumerator Verify() => PathChecks.WithInput(Flow());
+        public static IEnumerator Verify(bool throughRecruitmentOnly = false) => PathChecks.WithInput(Flow(throughRecruitmentOnly));
         public static string CompletedSavePath => Path.GetFullPath(Path.Combine(Application.dataPath, "..", "ChapterOneMinimumCompleted.save.json"));
         public static IEnumerator VerifyResumedCompletion() => PathChecks.WithInput(ResumedCompletion());
 
@@ -46,12 +46,12 @@ namespace DiviniumShardana.Editor
                 Object.FindFirstObjectByType<GameProgressSaveComponent>().HasFlag(GameProgressFlags.SalinasRouteOpen), "Restart lost the morning/route.");
             var gate = Object.FindObjectsByType<StoryRouteGateInteractable>(FindObjectsSortMode.None).Single(value => value.GateId == "gf01_salinas_flock");
             gate.RefreshState(true); Require(gate.IsOpen, "Restart restored the flock barrier.");
-            yield return PathChecks.Push(Player, new Vector3(-18f, 0f, 60f), 1f);
-            Require(Player.transform.position.z < 57.9f && Player.transform.position.y > -0.4f, "Restart lost the production endpoint floor/barrier.");
+            yield return PathChecks.Push(Player, WorldPoint(-18f, 60f), 1f);
+            Require(Player.transform.position.z < 57.9f + VeinsLayoutSaveMigration.ExteriorOffset.z && Player.transform.position.y > -3.4f, "Restart lost the production endpoint floor/barrier.");
             Debug.Log("C1 COMPLETED RESTART PASSED: fresh Unity process, actual Main Menu Load/slot selection, unchanged save identity/party/quests/currency/inventory/progression/playtime, persistent morning/open route, no replay/rewards and safe endpoint.");
         }
 
-        private static IEnumerator Flow()
+        private static IEnumerator Flow(bool throughRecruitmentOnly)
         {
             pointer = false;
             string saveId = GameSaveManager.Load(Session.ActiveSlotIndex).saveId;
@@ -72,58 +72,19 @@ namespace DiviniumShardana.Editor
             yield return Dialogue(ArenaOpeningDirector.FallId);
             yield return Ready("Chapter01_Veins");
             Require(Party.Members.All(member => member.currentHealth == Party.GetMaximumHealth(member)), "Authored post-Ordalia recovery missing.");
-            yield return Walk(0f, -18.7f);
-            var jonahActor = Object.FindObjectsByType<NpcDialogueInteractable>(FindObjectsSortMode.None)
-                .Single(value => value.DefaultDialogue.ConversationId == ChapterOneContentBuilder.JonahIntroductionDialogueId);
-            var jonahVisual = jonahActor.transform.Find(JonahSpriteBuilder.VisualName);
-            Require(jonahVisual != null && jonahVisual.GetComponent<PlayerSpritePresenter>().AnimationProfile != null &&
-                jonahVisual.GetComponentInChildren<SpriteRenderer>().sprite.name.StartsWith("jonah_"),
-                "Jonah's real overworld sprite is missing at the natural introduction.");
-            yield return Interact(Object.FindObjectsByType<NpcDialogueInteractable>(FindObjectsSortMode.None)
-                .Single(value => value.DefaultDialogue.ConversationId == ChapterOneContentBuilder.JonahIntroductionDialogueId));
-            yield return Dialogue(ChapterOneContentBuilder.JonahIntroductionDialogueId);
-            Require(Party.ActiveCharacterIds.SequenceEqual(new[] { "kaelo", "jonah" }), "Jonah did not join normally.");
-            yield return Walk(-1.8f, -14.2f); yield return Action(ChapterOneVeinsContentBuilder.FirstDiscoveryId);
-            yield return Dialogue("gf01_first_battito_discovery");
-            yield return Walk(-1.8f, -16.2f); yield return Walk(-5.2f, -16.2f); yield return Walk(-5.2f, -13.5f);
-            yield return Action(ChapterOneVeinsContentBuilder.FirstBattitoId); yield return Dialogue("gf01_first_battito_rearm");
-            yield return Walk(-5.2f, -16.2f); yield return Walk(0f, -16.2f); yield return Walk(0f, -9.5f); yield return Walk(2f, -9.5f);
-            var reserve = Object.FindObjectsByType<WorldPickupInteractable>(FindObjectsSortMode.None)
-                .Single(value => value.PickupId == ChapterOneVeinsContentBuilder.BandageReserveId);
-            yield return Interact(reserve); yield return Dialogue("gf01_intro_bandages_inspection");
-            yield return Interact(reserve);
-            if (DialogueController.IsDialogueActive) yield return Dialogue("gf01_intro_bandages_inspection");
-            Require(World.IsPickupCollected(reserve.PickupId), "Two introductory bandages could not be collected.");
-            yield return Walk(0f, -9.5f);
-            yield return Contact(0f, -7f, "gf01_veins_patrol_approach"); yield return Battle(false);
-            yield return Dialogue("gf01_veins_patrol_victory");
-            yield return SaveReload("after_patrol", saveId);
-            yield return Walk(0f, -4.6f); yield return Walk(3f, -4.2f);
-            yield return Contact(3f, 0.8f, "gf01_pressure_gallery_approach");
-            yield return Walk(3f, 2.3f); yield return Action(ChapterOneVeinsContentBuilder.GalleryId);
-            yield return Dialogue("gf01_pressure_gallery_restored");
-            yield return Walk(3f, 7.3f); yield return Walk(3f, 8.9f); yield return Walk(0f, 8.9f);
-            yield return Contact(0f, 11f, "gf01_veins_checkpoint_approach"); yield return Battle(false);
-            yield return Gameplay();
-            yield return Walk(0f, 13.6f); yield return Walk(-2.7f, 12.9f);
-            yield return Action(ChapterOneVeinsContentBuilder.NodeDiscoveryId); yield return Dialogue("gf01_three_currents_discovery");
-            yield return Walk(-5.4f, 13.4f); yield return Walk(-5.4f, 17.8f);
-            yield return Action(ChapterOneVeinsContentBuilder.NodeId); yield return Dialogue("gf01_three_currents_restored");
-            yield return SaveReload("after_node", saveId);
-            yield return Walk(-5.4f, 19.4f); yield return Walk(0f, 19.4f); yield return Walk(0f, 23.5f);
-            yield return Contact(0f, 26f, "gf01_outlet_guard_approach"); yield return Battle(false);
-            yield return Gameplay();
-            yield return Contact(0f, 29.2f, "gf01_dam_approach");
-            yield return Walk(0f, 28.6f); yield return Action(ChapterOneVeinsContentBuilder.DamId);
-            yield return Dialogue("gf01_dam_opened");
-            Require(!World.IsShortcutUnlocked(ChapterOneVeinsContentBuilder.ReturnShortcutId) &&
-                !World.IsEncounterDefeated(ChapterOneVeinsContentBuilder.MaintenanceEliteId) &&
-                !World.IsInteractionCompleted(ChapterOneVeinsContentBuilder.DrainId), "Minimum route performed an optional branch.");
-            yield return Walk(0f, 32f);
-            yield return PathChecks.Push(Player, new Vector3(0f, 0f, 36f), 1.5f);
-            yield return PathChecks.Wait(() => DialogueController.IsDialogueActive, "Exit did not stage the panorama.", 30d);
-            yield return Dialogue(ChapterOnePanoramaContentBuilder.DialogueId);
-            yield return Slides("gf01_bocche_logo", 1); yield return Gameplay();
+            if (throughRecruitmentOnly)
+            {
+                yield return PathChecks.Delay(.5f); yield return VeinsDungeonPlayModeChecks.FinishActivity();
+                Require(Party.ActiveCharacterIds.SequenceEqual(new[] { "kaelo", "jonah" }), "Focused route did not recruit Jonah through his actual dialogue.");
+                yield return PathChecks.Delay(.5f);
+                Debug.Log("C1 FOCUSED OPENING PASSED: current Cells/Arena/Veins arrival, real UI battle and authored dialogue recruitment; no legacy waypoints.");
+                yield break;
+            }
+            yield return VeinsDungeonPlayModeChecks.Flow(false);
+            Require(!World.IsShortcutUnlocked(ChapterOneVeinsContentBuilder.ReturnShortcutId)&&
+                !World.IsEncounterDefeated(VeinsBestiaryContentBuilder.LegacySlotId)&&
+                !World.IsEncounterDefeated("gf01_veins_colony")&&!World.IsEncounterDefeated("gf01_veins_blob")&&
+                !World.IsInteractionCompleted(ChapterOneVeinsContentBuilder.DrainId),"Minimum route performed an optional branch.");
             Debug.Log("C1 integral: all three mandatory Veins battles won; Dam, exit and logo completed without optional branches.");
             yield return Contact(0f, 41.7f, ChapterOneCrossroadsContentBuilder.ObjectiveId);
             yield return Walk(0f, 46f); yield return Walk(-27f, 46f);
@@ -155,16 +116,16 @@ namespace DiviniumShardana.Editor
             File.Copy(GameSaveManager.GetSaveSlotPath(Session.ActiveSlotIndex), CompletedSavePath, true);
             RequireNoStaleExitNotice();
             yield return ChapterOnePanoramaPlayModeChecks.Capture("ChapterOneIntegralMorning.png");
-            Debug.Log("C1 INTEGRAL MINIMUM PASSED: fresh New Game, all 12 prologue slides, Weight, real Ordalia/Pact/Eye/full recovery, Jonah, First Battito/reserve, Patrol, Gallery, Checkpoint, Node, Outlet Guard, Dam, threshold/grant/panorama/logo, direct house/work/free rest/evening/closing cut, morning/crossroads/open route. Real save/scene reloads; no cheats, teleports, forced HP/outcomes, elite, Sfogo or Ingranaggio.");
+            Debug.Log("C1 INTEGRAL MINIMUM PASSED: fresh New Game, all 12 prologue slides, Weight, real Ordalia/Pact/Eye/full recovery, Jonah, First Battito, Patrol, Gallery, Checkpoint, Node, Outlet Guard, Dam, threshold/grant/panorama/logo, direct house/work/free rest/evening/closing cut, morning/crossroads/open route. Real save/scene reloads; no cheats, teleports, forced HP/outcomes, elite, Sfogo or Ingranaggio.");
         }
 
-        private static IEnumerator Battle(bool ordeal)
+        internal static IEnumerator Battle(bool ordeal)
         {
             yield return PathChecks.Wait(() => CombatController.IsCombatActive, "Natural encounter did not start.");
             var combat = Object.FindFirstObjectByType<CombatController>();
             string encounterId = combat.Session.Encounter.EncounterId;
             double deadline = EditorApplication.timeSinceStartup + 240d;
-            int rounds = 0; bool pact = false, eye = false;
+            int rounds = 0; bool pact = false, eye = false, lightingChecked = false;
             while (CombatController.IsCombatActive)
             {
                 Require(EditorApplication.timeSinceStartup < deadline, "Natural battle timed out: " + combat.CurrentSelectionMode);
@@ -176,6 +137,11 @@ namespace DiviniumShardana.Editor
                 if (combat.View.presentationPlayer.IsPresenting || combat.View.presentationPlayer.IsOpening ||
                     combat.View.presentationPlayer.IsClosing || combat.View.panels.IsTransitioning) { yield return null; continue; }
                 string mode = combat.CurrentSelectionMode;
+                if (ordeal && !lightingChecked && mode == "Commands")
+                {
+                    yield return ChapterOneArenaArtVisualChecks.VerifyCombatLighting();
+                    lightingChecked = true;
+                }
                 if (mode == "Commands")
                 {
                     var actor = combat.Session.GetNextUnplannedPartyCombatant();
@@ -229,9 +195,11 @@ namespace DiviniumShardana.Editor
                 "; selected=" + (interaction.RefreshTarget() as Component)?.name);
             yield return PathChecks.Interact(((Component)actor).name);
         }
-        private static IEnumerator Walk(float x, float z) => PathChecks.Walk(Player, new Vector3(x, 0f, z));
+        private static Vector3 WorldPoint(float x, float z) => new Vector3(x, 0, z) +
+            (SceneManager.GetActiveScene().name == "Chapter01_Veins" ? VeinsLayoutSaveMigration.ExteriorOffset + FinalVeinsLayoutSaveMigration.ExteriorDelta : Vector3.zero);
+        private static IEnumerator Walk(float x, float z) => PathChecks.Walk(Player, WorldPoint(x, z));
         private static IEnumerator Contact(float x, float z, string id)
-        { yield return PathChecks.Walk(Player, new Vector3(x, 0f, z), stopAtDialogue: true); yield return Dialogue(id); }
+        { yield return PathChecks.Walk(Player, WorldPoint(x, z), stopAtDialogue: true); yield return Dialogue(id); }
         private static IEnumerator Ready(string scene) => PathChecks.Wait(() => SceneManager.GetActiveScene().name == scene &&
             !LoadingScreen.IsLoading && GameSaveSession.IsGameplayReady, "Failed travel to " + scene, 30d);
         private static IEnumerator Gameplay() => PathChecks.Wait(() => PlayerInputReader.CanReadGameplayInput &&
@@ -244,6 +212,7 @@ namespace DiviniumShardana.Editor
             Require(dialogue.ActiveDialogue.ConversationId == id, "Unexpected conversation: " + dialogue.ActiveDialogue.ConversationId + " instead of " + id);
             double deadline = EditorApplication.timeSinceStartup + 60d;
             var lines = new HashSet<string>();
+            bool lightingChecked = false;
             while (dialogue.ActiveDialogue?.ConversationId == id)
             {
                 Require(EditorApplication.timeSinceStartup < deadline, "Conversation did not finish: " + id);
@@ -253,6 +222,11 @@ namespace DiviniumShardana.Editor
                 { yield return null; continue; }
                 if (!dialogue.IsCurrentLineComplete)
                 { Submit(dialogue.View.AdvanceButton); yield return null; continue; }
+                if (id == ArenaOpeningDirector.IntroductionId && dialogue.CurrentNode?.nodeId == "line_2" && !lightingChecked)
+                {
+                    yield return ChapterOneArenaArtVisualChecks.VerifyIntroductionLighting();
+                    lightingChecked = true;
+                }
                 if (dialogue.CurrentNode != null) lines.Add(dialogue.CurrentNode.nodeId);
                 Canvas.ForceUpdateCanvases();
                 Require(dialogue.View.LineText.cachedTextGenerator.characterCountVisible >= dialogue.View.LineText.text.TrimEnd().Length,

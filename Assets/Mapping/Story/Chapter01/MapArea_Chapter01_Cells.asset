@@ -28,6 +28,8 @@ MonoBehaviour:
     m_Extent: {x: 7, y: 4, z: 6}
   minimapOrthographicSize: 7
   mapCameraHeight: 32
+  indoorCutaway: 1
+  cutawayHeightAbovePlayer: 2.5
   revealRadius: 5.5
   fogResolution: 128
   cameraBackground: {r: 0.015, g: 0.02, b: 0.028, a: 1}

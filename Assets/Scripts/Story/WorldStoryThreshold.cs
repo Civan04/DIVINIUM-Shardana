@@ -59,6 +59,11 @@ namespace DiviniumShardana.Story
                 return;
             }
             float side = Vector3.Dot(transform.position - player.transform.position, transform.forward);
+            // Controller contact callbacks can exit briefly while the body still overlaps the trigger.
+            // After a failed write, rearm only once the player has fully retreated to the approach side.
+            if (attempted && LastError != null && side > 0f &&
+                !GetComponent<BoxCollider>().bounds.Intersects(player.GetComponent<CharacterController>().bounds))
+                attempted = false;
             if (!warned && side > 0f && side <= warningDistance && storyFlow.CanBeginSequence(sequence.SequenceId))
             {
                 warned = true;
@@ -85,7 +90,7 @@ namespace DiviniumShardana.Story
 
         private void OnTriggerExit(Collider other)
         {
-            if (other.GetComponentInParent<PlayerMotor>() != null) attempted = false;
+            if (LastError == null && other.GetComponentInParent<PlayerMotor>() != null) attempted = false;
         }
     }
 }

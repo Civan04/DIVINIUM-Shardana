@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using DiviniumShardana.Settings;
+using DiviniumShardana.Party;
+using DiviniumShardana.Mapping;
 using UnityEngine;
 
 namespace DiviniumShardana.Gameplay
@@ -11,6 +13,15 @@ namespace DiviniumShardana.Gameplay
         [SerializeField] private Transform target;
         [SerializeField] private CameraProfile defaultProfile;
         [SerializeField] private bool snapOnStart = true;
+
+        [Header("Stable Zone Framing")]
+        [SerializeField, Min(0f)] private float zoneSwitchDelay;
+        [SerializeField, Min(0f)] private float maximumAngularSpeed;
+        [SerializeField, Min(0f)] private float obstructionReleaseDelay;
+        private CameraProfile settledProfile, pendingProfile;
+        private float pendingSince;
+        private float lastObstructionTime = float.NegativeInfinity;
+        private float lastObstructionDistance;
 
         [Header("Occlusion Avoidance")]
         [SerializeField] private bool avoidObstructions = true;
@@ -96,6 +107,15 @@ namespace DiviniumShardana.Gameplay
             target = followTarget;
             defaultProfile = fallbackProfile;
             snapOnStart = snapImmediately;
+            settledProfile = pendingProfile = null;
+        }
+
+        public void ConfigureStability(float switchDelay, float angularSpeed, float releaseDelay)
+        {
+            zoneSwitchDelay = Mathf.Max(0f, switchDelay);
+            maximumAngularSpeed = Mathf.Max(0f, angularSpeed);
+            obstructionReleaseDelay = Mathf.Max(0f, releaseDelay);
+            settledProfile = pendingProfile = null;
         }
 
         public void ConfigureOcclusionAvoidance(
@@ -137,6 +157,8 @@ namespace DiviniumShardana.Gameplay
 
         public void SnapToActiveProfile()
         {
+            settledProfile = pendingProfile = null;
+            lastObstructionTime = float.NegativeInfinity;
             ApplyCamera(1f, true);
         }
 
@@ -229,7 +251,17 @@ namespace DiviniumShardana.Gameplay
                     selected = zone;
                 }
             }
-            return selected != null ? selected.Profile : defaultProfile;
+            CameraProfile candidate = selected != null ? selected.Profile : defaultProfile;
+            if (zoneSwitchDelay <= 0f || settledProfile == null)
+            {
+                settledProfile = candidate;
+                pendingProfile = null;
+                return candidate;
+            }
+            if (candidate == settledProfile) pendingProfile = null;
+            else if (candidate != pendingProfile) { pendingProfile = candidate; pendingSince = Time.unscaledTime; }
+            else if (Time.unscaledTime - pendingSince >= zoneSwitchDelay) { settledProfile = candidate; pendingProfile = null; }
+            return settledProfile;
         }
 
         private void ApplyCamera(float deltaTime, bool immediate)
@@ -243,6 +275,15 @@ namespace DiviniumShardana.Gameplay
 
             Vector3 desiredPosition = target.position + profile.WorldOffset;
             Vector3 lookPosition = target.position + profile.LookOffset;
+            Quaternion stableRotation = transform.rotation;
+            if (maximumAngularSpeed > 0f)
+            {
+                Quaternion bearing = Quaternion.LookRotation(profile.LookOffset - profile.WorldOffset, Vector3.up);
+                stableRotation = immediate ? bearing : Quaternion.RotateTowards(transform.rotation, bearing,
+                    maximumAngularSpeed * Mathf.Min(deltaTime, .05f));
+                // Follow position, not the character's facing; blend the rig and its bearing together.
+                desiredPosition = lookPosition - stableRotation * Vector3.forward * Vector3.Distance(desiredPosition, lookPosition);
+            }
             Vector3 resolvedPosition = ResolveCameraPosition(
                 lookPosition,
                 desiredPosition);
@@ -259,7 +300,7 @@ namespace DiviniumShardana.Gameplay
                 transform.position,
                 resolvedPosition,
                 positionT);
-            transform.rotation = Quaternion.Slerp(transform.rotation, desiredRotation, rotationT);
+            transform.rotation = maximumAngularSpeed > 0f ? stableRotation : Quaternion.Slerp(transform.rotation, desiredRotation, rotationT);
             if (controlledCamera != null)
             {
                 controlledCamera.fieldOfView = Mathf.Lerp(controlledCamera.fieldOfView, profile.FieldOfView, positionT);
@@ -305,6 +346,13 @@ namespace DiviniumShardana.Gameplay
                     desiredDistance,
                     out RaycastHit closestHit))
             {
+                if (obstructionReleaseDelay > 0f && Time.unscaledTime - lastObstructionTime < obstructionReleaseDelay)
+                {
+                    SetObstructionState(true);
+                    currentCameraDistance = Mathf.Min(lastObstructionDistance, desiredDistance);
+                    lastResolvedPosition = lookPosition + direction * currentCameraDistance;
+                    return lastResolvedPosition;
+                }
                 SetObstructionState(false);
                 currentCameraDistance = desiredDistance;
                 lastResolvedPosition = desiredPosition;
@@ -317,6 +365,8 @@ namespace DiviniumShardana.Gameplay
                 minimumCameraDistance,
                 desiredDistance);
             currentCameraDistance = safeDistance;
+            lastObstructionTime = Time.unscaledTime;
+            lastObstructionDistance = safeDistance;
             lastResolvedPosition = lookPosition + direction * safeDistance;
             return lastResolvedPosition;
         }
@@ -387,6 +437,15 @@ namespace DiviniumShardana.Gameplay
             }
             if (target != null &&
                 (candidate == target || candidate.IsChildOf(target)))
+            {
+                return true;
+            }
+            if (candidate.GetComponentInParent<CompanionFollower>() != null)
+            {
+                return true;
+            }
+            // Sprite NPCs remain solid for movement, but are not architectural occluders.
+            if (candidate.GetComponentInParent<NpcMapMarker>() != null)
             {
                 return true;
             }

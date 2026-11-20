@@ -16,35 +16,75 @@ MonoBehaviour:
   presentationMode: 0
   protagonistProfile: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
   visualNovelBackground: {fileID: 0}
-  startNodeId: TXT_ND_C1_010_EXP_01
+  blackBackdrop: 0
+  blackFadeDuration: 0.8
+  startNodeId: line_0
   nodes:
-  - nodeId: TXT_ND_C1_010_EXP_01
+  - nodeId: line_0
     type: 0
     speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
     text:
       tableName: Dialogue
-      entryKey: TXT_ND_C1_010_EXP_01
-      englishFallback: Da questa parte si passa.
-      italianFallback: Da questa parte si passa.
+      entryKey: ven26.gf01_pressure_gallery_approach.0
+      englishFallback: La trave occupa tutto il passaggio.
+      italianFallback: La trave occupa tutto il passaggio.
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
-    autoAdvanceDelay: 2
-    nextNodeId: TXT_ND_C1_010_EXP_02
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
+    nextNodeId: line_1
     choices: []
     events: []
-  - nodeId: TXT_ND_C1_010_EXP_02
+  - nodeId: line_1
     type: 0
     speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
     text:
       tableName: Dialogue
-      entryKey: TXT_ND_C1_010_EXP_02
-      englishFallback: "Il comando \xE8 in fondo alla passerella."
-      italianFallback: "Il comando \xE8 in fondo alla passerella."
+      entryKey: ven26.gf01_pressure_gallery_approach.1
+      englishFallback: Posso sollevarla. Ci sono due appoggi liberi, qui ai lati.
+      italianFallback: Posso sollevarla. Ci sono due appoggi liberi, qui ai lati.
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
-    autoAdvanceDelay: 2
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
+    nextNodeId: line_2
+    choices: []
+    events: []
+  - nodeId: line_2
+    type: 0
+    speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: ven26.gf01_pressure_gallery_approach.2
+      englishFallback: E tu come passi?
+      italianFallback: E tu come passi?
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
+    nextNodeId: line_3
+    choices: []
+    events: []
+  - nodeId: line_3
+    type: 0
+    speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: ven26.gf01_pressure_gallery_approach.3
+      englishFallback: La poso sugli appoggi. Poi non avra piu bisogno di me.
+      italianFallback: La poso sugli appoggi. Poi non avra piu bisogno di me.
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
     nextNodeId: end
     choices: []
     events: []
@@ -59,12 +99,16 @@ MonoBehaviour:
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
+    innerThought: 0
     autoAdvanceDelay: 2
+    minimumAdvanceDelay: 0
     nextNodeId: 
     choices: []
     events: []
   completionMessages:
   - tableName: Dialogue
-    entryKey: TXT_ND_C1_010_EXP_UI_01
-    englishFallback: Raggiungi il comando di servizio.
-    italianFallback: Raggiungi il comando di servizio.
+    entryKey: ven26.support.help
+    englishFallback: 'Jonah puo usare Sostenere sugli ostacoli adatti. Usa il comando
+      Interagisci per avviare l''azione: non serve tenere premuto.'
+    italianFallback: 'Jonah puo usare Sostenere sugli ostacoli adatti. Usa il comando
+      Interagisci per avviare l''azione: non serve tenere premuto.'

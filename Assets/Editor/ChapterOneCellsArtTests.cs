@@ -24,6 +24,8 @@ namespace DiviniumShardana.Editor.Tests
             Assert.That(prefab, Is.Not.Null);
             foreach (var renderer in prefab.GetComponentsInChildren<MeshRenderer>())
             {
+                // The unlit animated flame uses a color lookup, not a surface-density texture.
+                if (renderer.GetComponent<DiviniumShardana.World.WorldFlamePresentation>() != null) continue;
                 var texture = renderer.sharedMaterial.GetTexture("_BaseMap");
                 Assert.That(texture.filterMode, Is.EqualTo(FilterMode.Point));
                 Assert.That(texture.width, Is.EqualTo(256));
@@ -107,9 +109,17 @@ namespace DiviniumShardana.Editor.Tests
                 }
                 Assert.That(nodes.Single(node=>node.name == "Neighboring Cell").position.x, Is.EqualTo(1.78f));
                 var camera = nodes.Select(node=>node.GetComponent<DiviniumShardana.Gameplay.ZoneCameraController>()).Single(c=>c!=null);
-                Assert.That(camera.Target.position, Is.EqualTo(new Vector3(0, 0, -4)));
+                var framing = camera.Target.GetComponent<DiviniumShardana.Gameplay.CellsCameraFraming>();
+                Assert.That(framing, Is.Not.Null);
+                Assert.That(framing.Player, Is.Not.Null);
+                Assert.That(camera.Target.position, Is.EqualTo(framing.Resolve(framing.Player.position)));
                 Assert.That(camera.ActiveProfile.WorldOffset.y, Is.LessThan(3.25f), "The Cells camera must be wall-mounted, not overhead.");
-                Assert.That(camera.transform.position, Is.EqualTo(new Vector3(0, 2.4f, -7)));
+                Assert.That(camera.transform.position, Is.EqualTo(camera.Target.position + camera.ActiveProfile.WorldOffset));
+                Assert.That(camera.transform.position.z, Is.InRange(-8.21f, -7.39f));
+                Assert.That(camera.GetComponent<Camera>().nearClipPlane, Is.EqualTo(.05f));
+                var framingData = new SerializedObject(framing);
+                Assert.That(framingData.FindProperty("viewCamera").objectReferenceValue, Is.EqualTo(camera.GetComponent<Camera>()));
+                Assert.That(framingData.FindProperty("rearWall").arraySize, Is.GreaterThan(0));
                 var corridorDoor = nodes.Single(node=>node.name == "CellsCorridorDoor" && node.GetComponent<BoxCollider>() != null);
                 Assert.That(corridorDoor.position, Is.EqualTo(new Vector3(10, 0, 1)));
                 Assert.That(corridorDoor.GetComponent<BoxCollider>().isTrigger, Is.False);

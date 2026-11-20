@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7be6156b60ba95b5f95d4186f69966f1, type: 3}
+  m_Name: cheese_blob_c1
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Combat.EnemyDefinition
+  enemyId: cheese_blob_c1
+  displayName:
+    tableName: GameData
+    entryKey: enemy.cheese_blob_c1.name
+    englishFallback: "Fr\xE0zigu"
+    italianFallback: "Fr\xE0zigu"
+  archetypeName:
+    tableName: GameData
+    entryKey: enemy.cheese_blob_c1.archetype
+    englishFallback: Tank
+    italianFallback: Tank
+  description:
+    tableName: GameData
+    entryKey: enemy.cheese_blob_c1.description
+    englishFallback: 'Materia organica animata, con crosta e larve: lenta e resistente,
+      distinta dai Limarra di risonanza.'
+    italianFallback: 'Materia organica animata, con crosta e larve: lenta e resistente,
+      distinta dai Limarra di risonanza.'
+  level: 2
+  nature: 10
+  identityConfigured: 1
+  bodyKind: 0
+  element: 6
+  basicAttackElement: 0
+  natureRevealFlag: 
+  affinityType: 1
+  basicAttackType: 1
+  baseCriticalChance: 0.03
+  stats:
+    maxHealth: 122
+    attack: 16
+    defense: 26
+    technique: 10
+    speed: 8
+    accuracy: 95
+    evasion: 1
+  aiProfile: 16
+  elite: 0
+  statusResistance: 0
+  techniques:
+  - {fileID: 11400000, guid: bf7f04d611d65ac0dae86429c5eab5b5, type: 2}
+  experienceReward: 45
+  bronzeReward: 0
+  portrait: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}

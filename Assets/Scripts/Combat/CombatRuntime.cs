@@ -3750,6 +3750,21 @@ namespace DiviniumShardana.Combat
                 return new CombatActionSelection(enemy.RuntimeId, CombatCommandType.Technique,
                     prepared.TargetRuntimeIds.ToArray(), prepared.Technique, isChargeRelease: true);
             var profile = enemy.EnemyDefinition?.AiProfile;
+            if (IsVeinsCreature(profile))
+            {
+                int firstCastRound = profile == EnemyAiProfile.VeinsBlob ? 1 : 2;
+                var move = enemy.EnemyDefinition.Techniques.FirstOrDefault(value => value != null &&
+                    IsTechniqueAvailable(enemy, value) && enemy.CanSelectTechnique(value) &&
+                    (!value.OncePerBattle || !enemy.HasUsedTechnique(value.TechniqueId)) &&
+                    enemy.Energy >= enemy.GetTechniqueCost(value));
+                var creatureTarget = SelectEnemyTarget(enemy);
+                if (RoundNumber >= firstCastRound && move != null && !enemy.IsTechniqueBlocked)
+                    return new CombatActionSelection(enemy.RuntimeId, CombatCommandType.Technique,
+                        BuildAutomaticTargetIds(enemy, move.Target, creatureTarget), move);
+                enemy.RecordBasicAttackSelection();
+                return new CombatActionSelection(enemy.RuntimeId, CombatCommandType.Attack,
+                    creatureTarget != null ? new[] { creatureTarget.RuntimeId } : null);
+            }
             if (profile == EnemyAiProfile.MaintenanceElite)
             {
                 if (RoundNumber == 1)
@@ -3874,6 +3889,10 @@ namespace DiviniumShardana.Combat
                 targetIds,
                 selectedTechnique);
         }
+
+        private static bool IsVeinsCreature(EnemyAiProfile? profile) =>
+            profile == EnemyAiProfile.VeinsSlime || profile == EnemyAiProfile.VeinsBlob ||
+            profile == EnemyAiProfile.VeinsInfestedChest;
 
         private int ScoreEnemyTechnique(
             CombatantState enemy,
@@ -4115,6 +4134,11 @@ namespace DiviniumShardana.Combat
 
             switch (enemy.EnemyDefinition?.AiProfile ?? EnemyAiProfile.Aggressive)
             {
+                case EnemyAiProfile.VeinsSlime:
+                case EnemyAiProfile.VeinsBlob:
+                case EnemyAiProfile.VeinsInfestedChest:
+                    candidates.Sort((left, right) => left.SlotIndex.CompareTo(right.SlotIndex));
+                    return candidates[(RoundNumber - 1 + enemy.SlotIndex) % candidates.Count];
                 case EnemyAiProfile.LowestHealth:
                     candidates.Sort((left, right) =>
                         (left.CurrentHealth / (float)left.MaximumHealth).CompareTo(

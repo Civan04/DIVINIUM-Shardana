@@ -23,6 +23,8 @@ namespace DiviniumShardana.Gameplay
         private InputAction interactAction;
         private InputAction openGameMenuAction;
         private InputAction pauseAction;
+        private InputAction worldAbilityAction;
+        public InputAction WorldAbilityAction => worldAbilityAction;
         private bool lastInputWasGamepad;
         private bool sprintActive;
         private bool previousSprintModeWasToggle;
@@ -32,6 +34,7 @@ namespace DiviniumShardana.Gameplay
         public bool InteractPressedThisFrame => CanReadGameplayInput && interactAction != null && interactAction.WasPressedThisFrame();
         public bool OpenGameMenuPressedThisFrame => CanReadGameplayInput && OpenGameMenuTogglePressedThisFrame;
         public bool OpenGameMenuTogglePressedThisFrame =>
+            !DiviniumShardana.World.WorldAbilityWheel.IsOpen &&
             GameSaveSession.IsGameplayReady &&
             !CheatConsole.IsOpen &&
             !InvestigationController.IsOpen &&
@@ -209,6 +212,7 @@ namespace DiviniumShardana.Gameplay
             interactAction = playerMap.FindAction("Interact", false);
             openGameMenuAction = playerMap.FindAction("OpenGameMenu", false);
             pauseAction = playerMap.FindAction("Pause", false);
+            worldAbilityAction = playerMap.FindAction("WorldAbilityWheel", false);
         }
 
         private Vector2 ReadMove()

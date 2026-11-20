@@ -2,7 +2,6 @@
 // instance listening on localhost:9333; never attaches to the user's normal profile.
 const fs = require('node:fs');
 const path = require('node:path');
-const { PNG } = require('pngjs');
 
 const root = path.resolve(__dirname, '../..');
 const cellsKit = process.argv.includes('--cells-kit');
@@ -16,6 +15,7 @@ if (require.main === module) for (const name of names) {
 }
 
 function paletteTexture(moss = false) {
+  const { PNG } = require('pngjs');
   const png = new PNG({ width: 256, height: 256 });
   const stone = cellsKit ? [[59, 67, 66], [64, 73, 71], [48, 56, 55], [76, 85, 81]]
     : [[139, 157, 153], [147, 165, 161], [126, 145, 141], [159, 175, 169]];

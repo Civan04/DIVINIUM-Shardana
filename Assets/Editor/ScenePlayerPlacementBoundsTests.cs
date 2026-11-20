@@ -72,5 +72,22 @@ namespace DiviniumShardana.Editor.Tests
             Assert.That(placement.IsSafe(new Vector3(float.NaN, 0, -4)), Is.False);
             Assert.That(placement.IsSafe(new Vector3(0, float.PositiveInfinity, -4)), Is.False);
         }
+        [Test]
+        public void OptInGroundCheckRejectsRetiredFloorAndWaterBeds()
+        {
+            placement.Configure(actor.GetComponent<PlayerMotor>(),arrival.transform,placement.PlayableBounds,true);
+            var p=new Vector3(0,0,-4);
+            Assert.That(placement.IsSafe(p),Is.False);
+            var ground=new GameObject("Ground");ground.transform.SetParent(root.transform);
+            ground.transform.position=p+Vector3.down*.15f;
+            ground.AddComponent<BoxCollider>().size=new Vector3(2,.3f,2);
+            Assert.That(placement.IsSafe(p),Is.True);
+            var barrier=new GameObject("Movement-only barrier");barrier.transform.SetParent(root.transform);barrier.layer=2;
+            barrier.transform.position=p+Vector3.up;barrier.AddComponent<BoxCollider>().size=new Vector3(.2f,3,2);
+            Assert.That(placement.IsSafe(p),Is.False,"Placement must respect movement barriers even though sight ignores them.");
+            Object.DestroyImmediate(barrier);
+            ground.transform.position=p+Vector3.down*1.7f;
+            Assert.That(placement.IsSafe(p),Is.False,"A submerged channel bed is not a safe standing position.");
+        }
     }
 }

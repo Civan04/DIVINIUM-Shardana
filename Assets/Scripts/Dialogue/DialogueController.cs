@@ -138,6 +138,14 @@ namespace DiviniumShardana.Dialogue
             return true;
         }
 
+        // Authored scene openings may prepare under the loader's final black frame.
+        public static bool TryStartSceneDialogue(DialogueAsset dialogue, GameObject owner)
+        {
+            if (instance == null) instance = FindFirstObjectByType<DialogueController>(FindObjectsInactive.Include);
+            return instance != null && instance.StartDialogueInternal(dialogue, owner, null, null,
+                restoreOnBlack: LoadingScreen.IsLoading, sceneStartup: true);
+        }
+
         public static bool PlayStoryDialogue(DialogueAsset dialogue, Func<Func<bool>, bool> completion, Func<string> error,
             bool restoreOnBlack = false)
         {
@@ -301,7 +309,8 @@ namespace DiviniumShardana.Dialogue
         }
 
         private bool StartDialogueInternal(DialogueAsset dialogue, GameObject owner,
-            Func<Func<bool>, bool> completion, Func<string> completionError, bool restoreOnBlack = false)
+            Func<Func<bool>, bool> completion, Func<string> completionError, bool restoreOnBlack = false,
+            bool sceneStartup = false)
         {
             if (!enabled ||
                 dialogue == null ||
@@ -309,7 +318,7 @@ namespace DiviniumShardana.Dialogue
                 (CombatController.IsCombatActive && (completion == null || !CombatController.IsNarrativePresentationActive)) ||
                 InvestigationController.IsOpen ||
                 NarrativeSlideshowController.IsPlaying ||
-                (completion == null ? LoadingScreen.IsLoading : LoadingScreen.BlocksScenePresentation))
+                (completion == null && !sceneStartup ? LoadingScreen.IsLoading : LoadingScreen.BlocksScenePresentation))
             {
                 return false;
             }
@@ -337,6 +346,7 @@ namespace DiviniumShardana.Dialogue
             LastCommitError = null;
             dialogueOwner = owner;
             currentNode = null;
+            openingWorldRevealed = false;
             currentLeftSpeaker = null;
             lastDisplayedSpeaker = null;
             lastDisplayedText = null;
@@ -370,12 +380,13 @@ namespace DiviniumShardana.Dialogue
             sceneView.HideChoices();
             sceneView.SetLogVisible(false, string.Empty, string.Empty, string.Empty);
             RefreshToolLabels();
-            if (dialogue.BlackBackdrop) StartCoroutine(PresentOnBlack(dialogue, restoreOnBlack));
+            if (dialogue.BlackBackdrop) backgroundTransition = StartCoroutine(PresentOnBlack(dialogue, restoreOnBlack));
             else EnterNode(dialogue.StartNodeId);
             return activeDialogue != null;
         }
 
         private bool presentingBackdrop;
+        private bool openingWorldRevealed;
 
         private bool NeedsBackgroundTransition(DialogueNodeData node)
         {
@@ -454,11 +465,42 @@ namespace DiviniumShardana.Dialogue
             }
             if (activeDialogue != dialogue) yield break;
             sceneView.SetBlackBackdrop(1f);
+            // Scene loading already supplied the black hold. Never advance an unseen first line.
+            while (activeDialogue == dialogue && LoadingScreen.IsLoading) yield return null;
+            float hold = restoreOnBlack ? 0f : dialogue.BlackOpeningHoldDuration;
+            for (float held = 0f; activeDialogue == dialogue && held < hold;)
+            {
+                if (!IsPresentationPaused()) held += Time.unscaledDeltaTime;
+                yield return null;
+            }
+            if (activeDialogue != dialogue) yield break;
             yield return null;
+            if (activeDialogue != dialogue) yield break;
             sceneView.SetPresentationContentVisible(true);
             presentingBackdrop = false;
+            backgroundTransition = null;
             inputArmed = false; inputAllowedAt = Time.unscaledTime + initialInputDelay;
             EnterNode(dialogue.StartNodeId);
+        }
+
+        private IEnumerator RevealOpeningWorld(string nodeId)
+        {
+            // Also yield with reduced motion, so the coroutine handle can be cleared reliably.
+            yield return null;
+            float duration = GameSettingsStore.ReduceMotion ? 0f : activeDialogue.BlackFadeDuration;
+            for (float elapsed = 0f; elapsed < duration;)
+            {
+                if (!IsPresentationPaused()) elapsed += Time.unscaledDeltaTime;
+                sceneView.SetBlackBackdrop(1f - Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / duration)));
+                yield return null;
+            }
+            openingWorldRevealed = true;
+            sceneView.SetPresentation(activeDialogue.PresentationMode, activeDialogue.VisualNovelBackground);
+            backgroundTransition = null;
+            presentingBackdrop = false;
+            inputArmed = false;
+            inputAllowedAt = Time.unscaledTime + initialInputDelay;
+            EnterNode(nodeId);
         }
 
         public void AdvanceDialogue()
@@ -626,6 +668,14 @@ namespace DiviniumShardana.Dialogue
                     return;
                 }
 
+                if (!openingWorldRevealed && activeDialogue.BlackBackdrop &&
+                    activeDialogue.BlackRevealNodeId == nodeId)
+                {
+                    presentingBackdrop = true;
+                    backgroundTransition = StartCoroutine(RevealOpeningWorld(nodeId));
+                    return;
+                }
+
                 if ((node.type == DialogueNodeType.Line || node.type == DialogueNodeType.Choice) && NeedsBackgroundTransition(node))
                 {
                     string pendingNode = node.nodeId;
@@ -763,6 +813,11 @@ namespace DiviniumShardana.Dialogue
 
         private void ApplyVisualNovelLineState(DialogueNodeData node)
         {
+            if (activeDialogue.BlackBackdrop && !string.IsNullOrEmpty(activeDialogue.BlackRevealNodeId) && !openingWorldRevealed)
+            {
+                sceneView.SetPortraits(null, null, false, false);
+                return;
+            }
             if (activeDialogue.PresentationMode != DialoguePresentationMode.VisualNovel)
             {
                 return;

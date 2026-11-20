@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using DiviniumShardana.World;
 using UnityEditor;
@@ -15,6 +17,7 @@ namespace DiviniumShardana.Editor
     {
         public const string GroupName = "Night Lighting - editable";
         public const string MoonName = "Concordia moon through oculus";
+        public const string BounceName = "Court reflected warmth";
         public const string ProfilePath = "Assets/World/Story/Chapter01/TimeOfDay_ArenaNight.asset";
         public const string LampPrefab = "Assets/Prefabs/Environment/Chapter01/Cells/CellsWallLamp.prefab";
         public const string InsetMaterialPath = ChapterOneArenaArtBuilder.ArtFolder + "/ArenaLampInset.mat";
@@ -34,6 +37,54 @@ namespace DiviniumShardana.Editor
         public static void ApplyFromCommandLine()
         {
             try { Build(); EditorApplication.Exit(0); }
+            catch (Exception error) { Debug.LogException(error); EditorApplication.Exit(1); }
+        }
+
+        [Serializable] private sealed class Patch { public string path; public List<string> allowedOriginalIds = new List<string>(); }
+        [Serializable] private sealed class Report { public List<Patch> files = new List<Patch>(); }
+
+        // Explicit revision only: ordinary reimports must still preserve Inspector edits.
+        public static void RefineFromCommandLine()
+        {
+            try
+            {
+                VeinsRefinementBuilder.Guard();
+                var scene = EditorSceneManager.OpenScene(ChapterOneArenaArtBuilder.ScenePath);
+                var root = scene.GetRootGameObjects().Single(g => g.name == ChapterOneArenaArtBuilder.RootName).transform;
+                var group = root.Find(GroupName);
+                if (group == null || group.childCount != 9) throw new InvalidOperationException("Expected the existing nine Arena fixtures.");
+                var patch = new Patch { path = scene.path };
+                void Touch(Object obj)
+                {
+                    string id = GlobalObjectId.GetGlobalObjectIdSlow(obj).targetObjectId.ToString();
+                    if (id != "0" && !patch.allowedOriginalIds.Contains(id)) patch.allowedOriginalIds.Add(id);
+                    if (!PrefabUtility.IsPartOfPrefabInstance(obj)) return;
+                    PrefabUtility.RecordPrefabInstancePropertyModifications(obj);
+                    id = GlobalObjectId.GetGlobalObjectIdSlow(PrefabUtility.GetPrefabInstanceHandle(obj)).targetObjectId.ToString();
+                    if (id != "0" && !patch.allowedOriginalIds.Contains(id)) patch.allowedOriginalIds.Add(id);
+                }
+                foreach (Transform fixture in group)
+                {
+                    var light = fixture.GetComponentInChildren<Light>();
+                    ConfigureLamp(light, fixture.name.StartsWith("Court lamp", StringComparison.Ordinal));
+                    Touch(light); Touch(light.transform); Touch(light.gameObject);
+                    var additional = light.GetComponent<UniversalAdditionalLightData>();
+                    if (additional != null) Touch(additional);
+                }
+                var bounce = CourtBounce(root);
+                Touch(root); Touch(bounce); Touch(bounce.transform);
+                var profile = AssetDatabase.LoadAssetAtPath<TimeOfDayProfile>(ProfilePath);
+                ConfigureNightProfile(profile); EditorUtility.SetDirty(profile);
+                ApplyPreview(scene);
+                Touch(scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<Light>(true)).Single(l => l.name == MoonName));
+                patch.allowedOriginalIds.Add("2");
+                AssetDatabase.SaveAssets(); EditorSceneManager.MarkSceneDirty(scene);
+                if (!EditorSceneManager.SaveScene(scene)) throw new IOException("Arena lighting save failed.");
+                var report = new Report(); report.files.Add(patch);
+                File.WriteAllText("ArenaLightPatch.json", JsonUtility.ToJson(report, true));
+                Debug.Log("ARENA LIGHT REFINED: nine warm point flames, local Court bounce, two 128px shadow cubemaps, softer neutral moon; architecture, cast and cameras retained.");
+                EditorApplication.Exit(0);
+            }
             catch (Exception error) { Debug.LogException(error); EditorApplication.Exit(1); }
         }
 
@@ -80,10 +131,10 @@ namespace DiviniumShardana.Editor
             }
             foreach (int side in new[] { -1, 1 })
             {
-                var lamp = Lamp(group, prefab, inset, side < 0 ? "Court lamp left" : "Court lamp right",
+                Lamp(group, prefab, inset, side < 0 ? "Court lamp left" : "Court lamp right",
                     new Vector3(side * 3.05f, 5.6f, 25.25f), Quaternion.Euler(0, side * 90, 0), true);
-                lamp.transform.LookAt(new Vector3(0, 4.7f, 28.35f));
             }
+            CourtBounce(root);
             ApplyPreview(scene);
             EditorSceneManager.MarkSceneDirty(scene);
             Debug.Log("ARENA NIGHT INSTALLED: one explicit moon, local Court/entrance lamps, scene-only night profile; existing geometry, cast and cameras retained.");
@@ -96,21 +147,26 @@ namespace DiviniumShardana.Editor
             if (existing != null) return existing;
             var profile = Object.Instantiate(AssetDatabase.LoadAssetAtPath<TimeOfDayProfile>("Assets/World/Prototype/TimeOfDay/TimeOfDay_Night.asset"));
             profile.name = "TimeOfDay_ArenaNight";
+            ConfigureNightProfile(profile);
+            AssetDatabase.CreateAsset(profile, ProfilePath);
+            return profile;
+        }
+
+        private static void ConfigureNightProfile(TimeOfDayProfile profile)
+        {
             var data = new SerializedObject(profile);
             data.FindProperty("profileId").stringValue = "concordia_night";
             data.FindProperty("sunEulerAngles").vector3Value = new Vector3(72, -25, 0);
-            data.FindProperty("sunColor").colorValue = new Color(.66f, .77f, 1);
-            data.FindProperty("sunIntensity").floatValue = .72f;
-            data.FindProperty("shadowStrength").floatValue = .78f;
-            data.FindProperty("ambientSkyColor").colorValue = new Color(.10f, .14f, .23f);
-            data.FindProperty("ambientEquatorColor").colorValue = new Color(.055f, .075f, .12f);
-            data.FindProperty("ambientGroundColor").colorValue = new Color(.025f, .035f, .055f);
+            data.FindProperty("sunColor").colorValue = new Color(.80f, .85f, 1);
+            data.FindProperty("sunIntensity").floatValue = .42f;
+            data.FindProperty("shadowStrength").floatValue = .65f;
+            data.FindProperty("ambientSkyColor").colorValue = new Color(.11f, .12f, .15f);
+            data.FindProperty("ambientEquatorColor").colorValue = new Color(.07f, .075f, .085f);
+            data.FindProperty("ambientGroundColor").colorValue = new Color(.04f, .04f, .045f);
             data.FindProperty("ambientIntensity").floatValue = 1;
             data.FindProperty("fogDensity").floatValue = .0025f;
             data.FindProperty("fogColor").colorValue = new Color(.028f, .04f, .075f);
             data.ApplyModifiedPropertiesWithoutUndo();
-            AssetDatabase.CreateAsset(profile, ProfilePath);
-            return profile;
         }
 
         private static Material CreateInsetMaterial()
@@ -145,19 +201,24 @@ namespace DiviniumShardana.Editor
                 renderer.sharedMaterial = inset;
                 PrefabUtility.RecordPrefabInstancePropertyModifications(renderer);
             }
-            var node = new GameObject(court ? "Court spotlight" : "Entrance light"); node.transform.SetParent(fixture.transform, false);
-            node.transform.localPosition = new Vector3(0, .31f, -.28f);
-            var light = node.AddComponent<Light>(); light.color = new Color(1, .76f, .46f);
-            light.type = LightType.Spot;
-            light.intensity = court ? 12 : 9; light.range = court ? 11 : 9;
-            light.spotAngle = 115; light.innerSpotAngle = 75;
-            if (!court) light.transform.localRotation = Quaternion.Euler(35, 180, 0);
+            var node = new GameObject(); node.transform.SetParent(fixture.transform, false);
+            var light = node.AddComponent<Light>(); ConfigureLamp(light, court);
+            return light;
+        }
+
+        private static void ConfigureLamp(Light light, bool court)
+        {
+            light.name = court ? "Court flame light" : "Entrance light";
+            light.transform.localPosition = new Vector3(0, .49f, -.25f);
+            light.transform.localRotation = Quaternion.identity;
+            light.color = new Color(1, .70f, .40f); light.type = LightType.Point;
+            light.intensity = court ? 1.2f : .8f; light.range = court ? 8.5f : 7.5f;
             light.shadows = court ? LightShadows.Soft : LightShadows.None;
             if (court)
             {
-                light.shadowBias = .04f; light.shadowNormalBias = .2f;
+                light.shadowBias = .06f; light.shadowNormalBias = .12f;
                 var settings = new SerializedObject(light);
-                settings.FindProperty("m_Shadows.m_Resolution").intValue = 256;
+                settings.FindProperty("m_Shadows.m_Resolution").intValue = 128;
                 settings.ApplyModifiedPropertiesWithoutUndo();
                 var additional = light.GetUniversalAdditionalLightData();
                 var data = new SerializedObject(additional);
@@ -165,6 +226,18 @@ namespace DiviniumShardana.Editor
                 data.ApplyModifiedPropertiesWithoutUndo();
                 additional.softShadowQuality = SoftShadowQuality.Low;
             }
+        }
+
+        private static Light CourtBounce(Transform root)
+        {
+            var node = root.Find(BounceName);
+            if (node == null) { node = new GameObject(BounceName).transform; node.SetParent(root, false); }
+            var light = node.GetComponent<Light>();
+            if (light == null) light = node.gameObject.AddComponent<Light>();
+            // Local reflected warmth keeps faces readable without overdriving near-wall flames.
+            node.position = new Vector3(0, 5.3f, 26.7f);
+            light.type = LightType.Point; light.color = new Color(1, .78f, .54f);
+            light.intensity = 1.25f; light.range = 4.5f; light.shadows = LightShadows.None;
             return light;
         }
 

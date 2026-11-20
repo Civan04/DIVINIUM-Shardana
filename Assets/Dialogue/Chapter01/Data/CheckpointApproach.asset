@@ -16,50 +16,75 @@ MonoBehaviour:
   presentationMode: 0
   protagonistProfile: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
   visualNovelBackground: {fileID: 0}
-  startNodeId: TXT_ND_C1_012_01
+  blackBackdrop: 0
+  blackFadeDuration: 0.8
+  startNodeId: line_0
   nodes:
-  - nodeId: TXT_ND_C1_012_01
+  - nodeId: line_0
     type: 0
     speaker: {fileID: 11400000, guid: c9c08b5326087dc28b50407afd5bb612, type: 2}
     text:
       tableName: Dialogue
-      entryKey: TXT_ND_C1_012_01
+      entryKey: ven26.gf01_veins_checkpoint_approach.0
       englishFallback: Abbiamo ordine di riportarvi vivi.
       italianFallback: Abbiamo ordine di riportarvi vivi.
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
-    autoAdvanceDelay: 2
-    nextNodeId: TXT_ND_C1_012_02
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
+    nextNodeId: line_1
     choices: []
     events: []
-  - nodeId: TXT_ND_C1_012_02
+  - nodeId: line_1
     type: 0
     speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
     text:
       tableName: Dialogue
-      entryKey: TXT_ND_C1_012_02
+      entryKey: ven26.gf01_veins_checkpoint_approach.1
       englishFallback: Dillo anche al tuo compagno.
       italianFallback: Dillo anche al tuo compagno.
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
-    autoAdvanceDelay: 2
-    nextNodeId: TXT_ND_C1_012_03
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
+    nextNodeId: line_2
     choices: []
     events: []
-  - nodeId: TXT_ND_C1_012_03
+  - nodeId: line_2
     type: 0
     speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
     text:
       tableName: Dialogue
-      entryKey: TXT_ND_C1_012_03
+      entryKey: ven26.gf01_veins_checkpoint_approach.2
       englishFallback: Lasciateci passare.
       italianFallback: Lasciateci passare.
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
-    autoAdvanceDelay: 2
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
+    nextNodeId: line_3
+    choices: []
+    events: []
+  - nodeId: line_3
+    type: 0
+    speaker: {fileID: 11400000, guid: c9c08b5326087dc28b50407afd5bb612, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: ven26.gf01_veins_checkpoint_approach.3
+      englishFallback: Il passaggio e' chiuso. Tornate indietro.
+      italianFallback: Il passaggio e' chiuso. Tornate indietro.
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
     nextNodeId: end
     choices: []
     events: []
@@ -74,7 +99,9 @@ MonoBehaviour:
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
+    innerThought: 0
     autoAdvanceDelay: 2
+    minimumAdvanceDelay: 0
     nextNodeId: 
     choices: []
     events: []

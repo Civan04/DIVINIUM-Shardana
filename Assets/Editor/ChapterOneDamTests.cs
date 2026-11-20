@@ -19,7 +19,7 @@ namespace DiviniumShardana.Editor.Tests
 {
     public sealed class ChapterOneDamTests
     {
-        [TestCase("DamApproach", 3)]
+        [TestCase("DamApproach", 9)]
         [TestCase("DamOpened", 2)]
         public void DialogueIsPresentationOnly(string name, int lines)
         {
@@ -28,9 +28,18 @@ namespace DiviniumShardana.Editor.Tests
             Assert.That(dialogue.IsValid(out string error), Is.True, error);
             Assert.That(dialogue.Nodes.Count(value => value.type == DialogueNodeType.Line), Is.EqualTo(lines));
             Assert.That(dialogue.Nodes.SelectMany(value => value.events), Is.Empty);
-            Assert.That(dialogue.Nodes.SelectMany(value => value.choices), Is.Empty);
+            Assert.That(dialogue.Nodes.SelectMany(value => value.choices).Count(), Is.EqualTo(name == "DamApproach" ? 3 : 0));
+            Assert.That(dialogue.Nodes.SelectMany(value => value.choices).SelectMany(value => value.events), Is.Empty);
             Assert.That(dialogue.Nodes.Where(value => value.type == DialogueNodeType.Line)
-                .All(value => value.text.EntryKey.StartsWith("TXT_ND_C1_015_")), Is.True);
+                .All(value => value.text.EntryKey.StartsWith("ven26.")), Is.True);
+        }
+
+        [TestCase(0)] [TestCase(1)] [TestCase(2)]
+        public void EveryDamAnswerReachesTheSameEndWithoutGameplayEffects(int answer)
+        {
+            var dialogue=AssetDatabase.LoadAssetAtPath<DialogueAsset>("Assets/Dialogue/Chapter01/Data/DamApproach.asset");var choice=dialogue.Nodes.Single(n=>n.type==DialogueNodeType.Choice).choices[answer];var node=dialogue.FindNode(choice.nextNodeId);int steps=0;
+            while(node!=null&&node.type!=DialogueNodeType.End){Assert.That(++steps,Is.LessThanOrEqualTo(dialogue.Nodes.Count),"Dialogue branch loops.");Assert.That(node.events,Is.Empty);Assert.That(node.type,Is.Not.EqualTo(DialogueNodeType.Choice));node=dialogue.FindNode(node.nextNodeId);}
+            Assert.That(node,Is.Not.Null);Assert.That(node.nodeId,Is.EqualTo(dialogue.Nodes.Single(n=>n.type==DialogueNodeType.End).nodeId));
         }
 
         [Test]
@@ -50,21 +59,22 @@ namespace DiviniumShardana.Editor.Tests
                 Assert.That(data.FindProperty("legacyPuzzleCompletionId").stringValue, Is.Empty);
                 Assert.That(data.FindProperty("retainCompletionOnSaveFailure").boolValue, Is.True);
                 var requirements = data.FindProperty("prerequisites.conditions");
-                Assert.That(requirements.arraySize, Is.EqualTo(4));
-                var expected = new[] { ChapterOneVeinsContentBuilder.FirstBattitoId.ToLowerInvariant(),
-                    ChapterOneVeinsContentBuilder.GalleryId.ToLowerInvariant(), ChapterOneVeinsContentBuilder.NodeId,
+                Assert.That(requirements.arraySize, Is.EqualTo(7));
+                var expected = new[] { GameProgressFlags.JonahJoined.ToLowerInvariant(), ChapterOneVeinsContentBuilder.FirstBattitoId.ToLowerInvariant(),
+                    "gf01_veins_patrol", ChapterOneVeinsContentBuilder.GalleryId.ToLowerInvariant(), ChapterOneVeinsContentBuilder.CheckpointId, ChapterOneVeinsContentBuilder.NodeId,
                     ChapterOneVeinsContentBuilder.OutletGuardId };
                 for (int i = 0; i < expected.Length; i++)
                     Assert.That(requirements.GetArrayElementAtIndex(i).FindPropertyRelative("key").stringValue, Is.EqualTo(expected[i]));
-                Assert.That(data.FindProperty("missingRequirementTexts").arraySize, Is.EqualTo(4));
-                Assert.That(command.GetComponent<StorySequenceInteractable>().enabled, Is.False);
+                Assert.That(data.FindProperty("missingRequirementTexts").arraySize, Is.EqualTo(7));
+                Assert.That(command.GetComponent<StorySequenceInteractable>(), Is.Null);
                 var gate = nodes.Single(value => value.name == "Accesso al Presidio delle Bocche").GetComponent<StoryRouteGateInteractable>();
-                Assert.That(new SerializedObject(gate).FindProperty("allowReturnFromBlockedSide").boolValue, Is.True);
+                Assert.That(new SerializedObject(gate).FindProperty("allowReturnFromBlockedSide").boolValue, Is.False);
                 var view = nodes.Single(value => value.name == "Diga delle Bocche").GetComponent<WorldMechanismPresentation>();
                 Assert.That(new SerializedObject(view).FindProperty("blockGameplayDuringAnimation").boolValue, Is.True);
-                Assert.That(new SerializedObject(view).FindProperty("parts").arraySize, Is.EqualTo(4));
+                Assert.That(new SerializedObject(view).FindProperty("parts").arraySize, Is.EqualTo(2), "One command opens the pedestrian leaf and hydraulic outlet together.");
                 Assert.That(nodes.Any(value => value.name == "Limite temporaneo della soglia esterna"), Is.False);
                 Assert.That(nodes.Single(value => value.name == "Confine definitivo delle Vene").GetComponent<Collider>(), Is.Not.Null);
+                foreach(var boundary in nodes.Where(value=>value.name=="Confine definitivo delle Vene"||value.name=="Limite del primo spazio esterno")){Assert.That(boundary.GetComponent<Collider>().enabled,Is.True);Assert.That(boundary.GetComponent<Renderer>().enabled,Is.False);Assert.That(boundary.gameObject.layer,Is.EqualTo(2),"Invisible limits must not push the panorama camera forward.");}
                 var ordinaryNode = nodes.Select(value => value.GetComponent<ContextualWorldInteractable>())
                     .Single(value => value != null && value.InteractionId == ChapterOneVeinsContentBuilder.NodeId);
                 Assert.That(new SerializedObject(ordinaryNode).FindProperty("retainCompletionOnSaveFailure").boolValue, Is.False);

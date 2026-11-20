@@ -13,175 +13,327 @@ MonoBehaviour:
   m_Name: JonahIntroduction
   m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Dialogue.DialogueAsset
   conversationId: gf01_jonah_introduction
-  presentationMode: 0
+  presentationMode: 1
   protagonistProfile: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
   visualNovelBackground: {fileID: 0}
-  startNodeId: TXT_ND_C1_006_01
+  blackBackdrop: 1
+  blackFadeDuration: 1.2
+  blackRevealNodeId: line_1
+  blackOpeningHoldDuration: 2
+  startNodeId: line_0
   nodes:
-  - nodeId: TXT_ND_C1_006_01
+  - nodeId: line_0
     type: 0
     speaker: {fileID: 11400000, guid: a74414c0d4d531ba6bf5901f2146c7be, type: 2}
     text:
       tableName: Dialogue
-      entryKey: TXT_ND_C1_006_01
+      entryKey: ven26.gf01_jonah_introduction.0
+      englishFallback: Riesci ad alzarti?
+      italianFallback: Riesci ad alzarti?
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
+    nextNodeId: line_1
+    choices: []
+    events: []
+  - nodeId: line_1
+    type: 0
+    speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: ven26.gf01_jonah_introduction.1
+      englishFallback: Chi sei?
+      italianFallback: Chi sei?
+    speakerEmotion: 4
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
+    nextNodeId: line_2
+    choices: []
+    events: []
+  - nodeId: line_2
+    type: 0
+    speaker: {fileID: 11400000, guid: a74414c0d4d531ba6bf5901f2146c7be, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: ven26.gf01_jonah_introduction.2
       englishFallback: Mi chiamo Jonah.
       italianFallback: Mi chiamo Jonah.
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
+    innerThought: 0
     autoAdvanceDelay: 2.2
-    nextNodeId: TXT_ND_C1_006_02
+    minimumAdvanceDelay: 0
+    nextNodeId: line_3
     choices: []
     events: []
-  - nodeId: TXT_ND_C1_006_02
+  - nodeId: line_3
     type: 0
     speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
     text:
       tableName: Dialogue
-      entryKey: TXT_ND_C1_006_02
+      entryKey: ven26.gf01_jonah_introduction.3
       englishFallback: Kaelo.
       italianFallback: Kaelo.
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
+    innerThought: 0
     autoAdvanceDelay: 2.2
-    nextNodeId: TXT_ND_C1_006_03
+    minimumAdvanceDelay: 0
+    nextNodeId: line_4
     choices: []
     events: []
-  - nodeId: TXT_ND_C1_006_03
-    type: 0
-    speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
+  - nodeId: line_4
+    type: 1
+    speaker: {fileID: 0}
     text:
       tableName: Dialogue
-      entryKey: TXT_ND_C1_006_03
-      englishFallback: "C'\xE8 un passaggio pi\xF9 avanti."
-      italianFallback: "C'\xE8 un passaggio pi\xF9 avanti."
+      entryKey: ven26.gf01_jonah_introduction.4
+      englishFallback: 
+      italianFallback: 
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
+    innerThought: 0
     autoAdvanceDelay: 2.2
-    nextNodeId: TXT_ND_C1_006_04
-    choices: []
+    minimumAdvanceDelay: 0
+    nextNodeId: 
+    choices:
+    - text:
+        tableName: Dialogue
+        entryKey: ven26.gf01_jonah_introduction.5
+        englishFallback: Voglio uscire da qui.
+        italianFallback: Voglio uscire da qui.
+      protagonistEmotion: 0
+      nextNodeId: line_5
+      events: []
+    - text:
+        tableName: Dialogue
+        entryKey: ven26.gf01_jonah_introduction.7
+        englishFallback: Come sei arrivato quaggiu?
+        italianFallback: Come sei arrivato quaggiu?
+      protagonistEmotion: 0
+      nextNodeId: line_7
+      events: []
+    - text:
+        tableName: Dialogue
+        entryKey: ven26.gf01_jonah_introduction.9
+        englishFallback: Perche dovrei fidarmi di te?
+        italianFallback: Perche dovrei fidarmi di te?
+      protagonistEmotion: 0
+      nextNodeId: line_9
+      events: []
     events: []
-  - nodeId: TXT_ND_C1_006_04
-    type: 0
-    speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
-    text:
-      tableName: Dialogue
-      entryKey: TXT_ND_C1_006_04
-      englishFallback: Porta fuori?
-      italianFallback: Porta fuori?
-    speakerEmotion: 0
-    protagonistEmotion: 0
-    backgroundOverride: {fileID: 0}
-    autoAdvanceDelay: 2.2
-    nextNodeId: TXT_ND_C1_006_05
-    choices: []
-    events: []
-  - nodeId: TXT_ND_C1_006_05
-    type: 0
-    speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
-    text:
-      tableName: Dialogue
-      entryKey: TXT_ND_C1_006_05
-      englishFallback: Non subito. Prima dobbiamo attraversare le Vene.
-      italianFallback: Non subito. Prima dobbiamo attraversare le Vene.
-    speakerEmotion: 0
-    protagonistEmotion: 0
-    backgroundOverride: {fileID: 0}
-    autoAdvanceDelay: 2.2
-    nextNodeId: TXT_ND_C1_006_06
-    choices: []
-    events: []
-  - nodeId: TXT_ND_C1_006_06
+  - nodeId: line_5
     type: 0
     speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
     text:
       tableName: Dialogue
-      entryKey: TXT_ND_C1_006_06
-      englishFallback: Le conosci?
-      italianFallback: Le conosci?
+      entryKey: ven26.gf01_jonah_introduction.5
+      englishFallback: Voglio uscire da qui.
+      italianFallback: Voglio uscire da qui.
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
+    innerThought: 0
     autoAdvanceDelay: 2.2
-    nextNodeId: TXT_ND_C1_006_07
+    minimumAdvanceDelay: 0
+    nextNodeId: line_6
     choices: []
     events: []
-  - nodeId: TXT_ND_C1_006_07
+  - nodeId: line_6
     type: 0
     speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
     text:
       tableName: Dialogue
-      entryKey: TXT_ND_C1_006_07
-      englishFallback: Abbastanza da trovare l'uscita. Se i passaggi sono ancora
-        aperti.
-      italianFallback: Abbastanza da trovare l'uscita. Se i passaggi sono ancora
-        aperti.
+      entryKey: ven26.gf01_jonah_introduction.6
+      englishFallback: Allora vogliamo la stessa cosa.
+      italianFallback: Allora vogliamo la stessa cosa.
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
+    innerThought: 0
     autoAdvanceDelay: 2.2
-    nextNodeId: TXT_ND_C1_006_08
+    minimumAdvanceDelay: 0
+    nextNodeId: line_11
     choices: []
     events: []
-  - nodeId: TXT_ND_C1_006_08
-    type: 0
-    speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
-    text:
-      tableName: Dialogue
-      entryKey: TXT_ND_C1_006_08
-      englishFallback: Se incontriamo altre guardie, non sarai solo.
-      italianFallback: Se incontriamo altre guardie, non sarai solo.
-    speakerEmotion: 0
-    protagonistEmotion: 0
-    backgroundOverride: {fileID: 0}
-    autoAdvanceDelay: 2.2
-    nextNodeId: TXT_ND_C1_006_09
-    choices: []
-    events: []
-  - nodeId: TXT_ND_C1_006_09
+  - nodeId: line_7
     type: 0
     speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
     text:
       tableName: Dialogue
-      entryKey: TXT_ND_C1_006_09
-      englishFallback: Sai combattere?
-      italianFallback: Sai combattere?
+      entryKey: ven26.gf01_jonah_introduction.7
+      englishFallback: Come sei arrivato quaggiu?
+      italianFallback: Come sei arrivato quaggiu?
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
+    innerThought: 0
     autoAdvanceDelay: 2.2
-    nextNodeId: TXT_ND_C1_006_10
+    minimumAdvanceDelay: 0
+    nextNodeId: line_8
     choices: []
     events: []
-  - nodeId: TXT_ND_C1_006_10
+  - nodeId: line_8
     type: 0
     speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
     text:
       tableName: Dialogue
-      entryKey: TXT_ND_C1_006_10
-      englishFallback: "S\xEC. E preferirei farlo in due."
-      italianFallback: "S\xEC. E preferirei farlo in due."
+      entryKey: ven26.gf01_jonah_introduction.8
+      englishFallback: Da una porta di servizio. Adesso e' chiusa.
+      italianFallback: Da una porta di servizio. Adesso e' chiusa.
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
+    innerThought: 0
     autoAdvanceDelay: 2.2
-    nextNodeId: TXT_ND_C1_006_11
+    minimumAdvanceDelay: 0
+    nextNodeId: line_11
     choices: []
     events: []
-  - nodeId: TXT_ND_C1_006_11
+  - nodeId: line_9
     type: 0
     speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
     text:
       tableName: Dialogue
-      entryKey: TXT_ND_C1_006_11
-      englishFallback: Indicami la strada.
-      italianFallback: Indicami la strada.
+      entryKey: ven26.gf01_jonah_introduction.9
+      englishFallback: Perche dovrei fidarmi di te?
+      italianFallback: Perche dovrei fidarmi di te?
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
+    innerThought: 0
     autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
+    nextNodeId: line_10
+    choices: []
+    events: []
+  - nodeId: line_10
+    type: 0
+    speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: ven26.gf01_jonah_introduction.10
+      englishFallback: Non ti chiedo questo. Ti propongo di uscire insieme.
+      italianFallback: Non ti chiedo questo. Ti propongo di uscire insieme.
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
+    nextNodeId: line_11
+    choices: []
+    events: []
+  - nodeId: line_11
+    type: 0
+    speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: ven26.gf01_jonah_introduction.11
+      englishFallback: Siamo nelle Vene. I canali sotto Atlantide. C'e' una via verso
+        l'esterno.
+      italianFallback: Siamo nelle Vene. I canali sotto Atlantide. C'e' una via verso
+        l'esterno.
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
+    nextNodeId: line_12
+    choices: []
+    events: []
+  - nodeId: line_12
+    type: 0
+    speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: ven26.gf01_jonah_introduction.12
+      englishFallback: La conosci?
+      italianFallback: La conosci?
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
+    nextNodeId: line_13
+    choices: []
+    events: []
+  - nodeId: line_13
+    type: 0
+    speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: ven26.gf01_jonah_introduction.13
+      englishFallback: Abbastanza da provarci. Se il crollo non ha chiuso tutto.
+      italianFallback: Abbastanza da provarci. Se il crollo non ha chiuso tutto.
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
+    nextNodeId: line_14
+    choices: []
+    events: []
+  - nodeId: line_14
+    type: 0
+    speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: ven26.gf01_jonah_introduction.14
+      englishFallback: E se troviamo altre guardie?
+      italianFallback: E se troviamo altre guardie?
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
+    nextNodeId: line_15
+    choices: []
+    events: []
+  - nodeId: line_15
+    type: 0
+    speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: ven26.gf01_jonah_introduction.15
+      englishFallback: Le affrontiamo in due.
+      italianFallback: Le affrontiamo in due.
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
+    nextNodeId: line_16
+    choices: []
+    events: []
+  - nodeId: line_16
+    type: 0
+    speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: ven26.gf01_jonah_introduction.16
+      englishFallback: Allora andiamo.
+      italianFallback: Allora andiamo.
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
     nextNodeId: end
     choices: []
     events: []
@@ -196,7 +348,9 @@ MonoBehaviour:
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
+    innerThought: 0
     autoAdvanceDelay: 2
+    minimumAdvanceDelay: 0
     nextNodeId: 
     choices: []
     events:
@@ -216,14 +370,6 @@ MonoBehaviour:
       questState: 1
   completionMessages:
   - tableName: Dialogue
-    entryKey: TXT_ND_C1_006_UI_01
-    englishFallback: Jonah si unisce al gruppo. In combattimento sceglierai anche
-      le sue azioni.
-    italianFallback: Jonah si unisce al gruppo. In combattimento sceglierai anche
-      le sue azioni.
-  - tableName: Dialogue
-    entryKey: TXT_ND_C1_006_UI_02
-    englishFallback: 'Consiglio del Re Caduto sostiene un alleato diverso da Jonah.
-      Costo: 25 Energia.'
-    italianFallback: 'Consiglio del Re Caduto sostiene un alleato diverso da Jonah.
-      Costo: 25 Energia.'
+    entryKey: ven26.joined
+    englishFallback: Jonah si unisce al gruppo.
+    italianFallback: Jonah si unisce al gruppo.

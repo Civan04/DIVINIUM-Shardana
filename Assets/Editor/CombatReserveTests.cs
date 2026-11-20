@@ -140,7 +140,7 @@ namespace DiviniumShardana.Editor.Tests
         }
 
         [Test]
-        public void VictoryPersistsFormationAndRewardsEnteredMembersOnlyOnce()
+        public void VictoryPersistsFormationAndRewardsAllAvailableMembersOnlyOnce()
         {
             var go = Track(new GameObject("reserve save fixture")); var roster = go.AddComponent<PartyRosterComponent>();
             var items = Load<ItemCatalog>("Assets/GameData/Items/ItemCatalog.asset");
@@ -153,8 +153,10 @@ namespace DiviniumShardana.Editor.Tests
             var result = CombatOutcomeCommitter.Commit(session, encounter, roster, inventory);
             Assert.That(result.CommitSucceeded, Is.True, result.CommitError);
             Assert.That(roster.ActiveCharacterIds, Is.EqualTo(new[] { "arua", "jonah" }));
-            Assert.That(result.Members.Select(value => value.CharacterId), Is.EquivalentTo(new[] { "kaelo", "jonah", "arua" }));
-            Assert.That(roster.FindMember("silar").experience, Is.Zero);
+            Assert.That(result.Members.Select(value => value.CharacterId), Is.EquivalentTo(new[] { "kaelo", "jonah", "arua", "silar" }));
+            Assert.That(result.Members.Single(member => member.CharacterId == "silar").Experience,
+                Is.EqualTo(session.CalculateExperienceReward(30)));
+            Assert.That(roster.FindMember("silar").experience, Is.GreaterThan(0));
             Assert.That(CombatOutcomeCommitter.Commit(session, encounter, roster, inventory), Is.SameAs(result));
             string directory = Path.Combine(Path.GetTempPath(), "divinium-reserve-" + System.Guid.NewGuid().ToString("N"));
             try

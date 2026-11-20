@@ -10,7 +10,8 @@ namespace DiviniumShardana.Mapping
         Landmark,
         Service,
         Quest,
-        FastTravel
+        FastTravel,
+        Npc
     }
 
     [Serializable]
@@ -30,11 +31,13 @@ namespace DiviniumShardana.Mapping
         [SerializeField] private bool useCustomFastTravelArrival;
         [SerializeField] private Vector3 fastTravelArrivalPosition;
         [SerializeField] private float fastTravelArrivalYaw;
+        [NonSerialized] private Transform trackedTarget;
 
         public string MarkerId => markerId;
         public LocalizedGameText DisplayName => displayName;
         public LocalizedGameText Description => description;
-        public Vector3 WorldPosition => worldPosition;
+        public Vector3 WorldPosition => trackedTarget != null ? trackedTarget.position : worldPosition;
+        public void Track(Transform target) => trackedTarget = target;
         public MapMarkerCategory Category => category;
         public Sprite Icon => icon;
         public Color Color => color;
@@ -107,6 +110,9 @@ namespace DiviniumShardana.Mapping
         [SerializeField] private Bounds worldBounds = new Bounds(Vector3.zero, new Vector3(28f, 8f, 24f));
         [SerializeField, Min(1f)] private float minimapOrthographicSize = 7f;
         [SerializeField, Min(1f)] private float mapCameraHeight = 32f;
+        [SerializeField, Tooltip("Cut roofs away in the zone map only. Both map views show the player's current floor.")]
+        private bool indoorCutaway;
+        [SerializeField, Min(0.1f)] private float cutawayHeightAbovePlayer = 2.5f;
         [SerializeField, Min(0.1f)] private float revealRadius = 5.5f;
         [SerializeField, Range(32, 256)] private int fogResolution = 128;
         [SerializeField] private Color cameraBackground = new Color(0.025f, 0.032f, 0.043f, 1f);
@@ -122,6 +128,19 @@ namespace DiviniumShardana.Mapping
         public int FogResolution => fogResolution;
         public Color CameraBackground => cameraBackground;
         public IReadOnlyList<MapMarkerDefinition> Markers => markers;
+
+        public float MapNearClipPlane(float cameraWorldY, float playerWorldY)
+        {
+            return indoorCutaway
+                ? Mathf.Max(0.1f, cameraWorldY - playerWorldY - cutawayHeightAbovePlayer)
+                : 0.1f;
+        }
+
+        public void ConfigureIndoorCutaway(bool enabled, float heightAbovePlayer = 2.5f)
+        {
+            indoorCutaway = enabled;
+            cutawayHeightAbovePlayer = Mathf.Max(0.1f, heightAbovePlayer);
+        }
 
         public Vector2 WorldToNormalized(Vector3 worldPosition)
         {
@@ -190,6 +209,7 @@ namespace DiviniumShardana.Mapping
             worldBounds.size = size;
             minimapOrthographicSize = Mathf.Max(1f, minimapOrthographicSize);
             mapCameraHeight = Mathf.Max(1f, mapCameraHeight);
+            cutawayHeightAbovePlayer = Mathf.Max(0.1f, cutawayHeightAbovePlayer);
             revealRadius = Mathf.Max(0.1f, revealRadius);
             fogResolution = Mathf.Clamp(fogResolution, 32, 256);
             markers ??= new List<MapMarkerDefinition>();

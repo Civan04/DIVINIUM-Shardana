@@ -25,7 +25,6 @@ namespace DiviniumShardana.Mapping
         [Header("Discovery Fog")]
         [SerializeField, Min(0.02f)] private float discoveryUpdateInterval = 0.12f;
         [SerializeField, Range(0f, 1f)] private float exploredFogAlpha = 0.48f;
-        [SerializeField, Range(0f, 1f)] private float unexploredFogAlpha = 0.94f;
         [SerializeField, Min(0f)] private float currentAreaFeather = 1.25f;
         [SerializeField] private bool respectSightObstacles = true;
         [SerializeField, Min(.1f)] private float sightHeight = 1.1f;
@@ -37,6 +36,7 @@ namespace DiviniumShardana.Mapping
         private bool hasVisibility;
 
         private readonly HashSet<MapView> views = new HashSet<MapView>();
+        private readonly List<MapMarkerDefinition> presentedMarkers = new List<MapMarkerDefinition>();
         private RenderTexture mapTexture;
         private Texture2D fogTexture;
         private Color32[] fogPixels;
@@ -223,6 +223,17 @@ namespace DiviniumShardana.Mapping
             if (marker == null)
             {
                 return false;
+            }
+            if (marker.Category == MapMarkerCategory.Npc)
+            {
+                if (player == null || areaDefinition == null) return false;
+                float radius = areaDefinition.RevealRadius;
+                Vector3 position = marker.WorldPosition;
+                if (Vector2.Distance(new Vector2(position.x, position.z), new Vector2(player.position.x, player.position.z)) > radius) return false;
+                // Share the fog's bounded discovery cadence instead of raycasting per NPC view/frame.
+                if (!hasVisibility)
+                    UpdateVisibility(player.position, radius + currentAreaFeather);
+                if (!IsInSight(position)) return false;
             }
             if (marker.Category == MapMarkerCategory.Quest &&
                 !GameSettingsStore.ShowQuestIndicators)
@@ -487,7 +498,6 @@ namespace DiviniumShardana.Mapping
             if (!hasVisibility || visibilityPosition != playerPosition || !Mathf.Approximately(visibilityRadius, featherEnd))
                 UpdateVisibility(playerPosition, featherEnd);
             byte exploredAlpha = (byte)Mathf.RoundToInt(exploredFogAlpha * 255f);
-            byte unexploredAlpha = (byte)Mathf.RoundToInt(unexploredFogAlpha * 255f);
             var fogColor = new Color32(4, 8, 12, 255);
 
             for (int y = 0; y < fogResolution; y++)
@@ -495,7 +505,8 @@ namespace DiviniumShardana.Mapping
                 for (int x = 0; x < fogResolution; x++)
                 {
                     int index = y * fogResolution + x;
-                    byte baseAlpha = GetDiscovered(index) ? exploredAlpha : unexploredAlpha;
+                    // Unvisited rooms must not show through the fog, even faintly.
+                    byte baseAlpha = GetDiscovered(index) ? exploredAlpha : (byte)255;
                     Vector2 normalized = new Vector2((x + 0.5f) / fogResolution, (y + 0.5f) / fogResolution);
                     Vector3 world = areaDefinition.NormalizedToWorld(normalized, playerPosition.y);
                     float distance = Vector2.Distance(
@@ -579,6 +590,11 @@ namespace DiviniumShardana.Mapping
             mapCamera.transform.SetPositionAndRotation(
                 new Vector3(center.x, bounds.max.y + areaDefinition.MapCameraHeight, center.z),
                 Quaternion.Euler(90f, 0f, 0f));
+            mapCamera.nearClipPlane = Mathf.Min(
+                mapCamera.farClipPlane - 0.1f,
+                areaDefinition.MapNearClipPlane(
+                    mapCamera.transform.position.y,
+                    player != null ? player.position.y : bounds.center.y));
 
             float worldHeight = orthographicSize * 2f;
             float worldWidth = worldHeight * aspect;
@@ -628,8 +644,13 @@ namespace DiviniumShardana.Mapping
                 return;
             }
 
+            presentedMarkers.Clear();
+            presentedMarkers.AddRange(areaDefinition.Markers);
+            foreach (var npc in NpcMapMarker.Active)
+                if (npc != null && npc.gameObject.scene == gameObject.scene && npc.IsAvailable && npc.Definition != null)
+                    presentedMarkers.Add(npc.Definition);
             view.SyncMarkers(
-                areaDefinition.Markers,
+                presentedMarkers,
                 mapCamera,
                 marker => IsMarkerVisible(marker, view.PresentationMode));
         }

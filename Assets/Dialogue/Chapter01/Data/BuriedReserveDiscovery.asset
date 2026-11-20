@@ -16,65 +16,41 @@ MonoBehaviour:
   presentationMode: 0
   protagonistProfile: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
   visualNovelBackground: {fileID: 0}
-  startNodeId: TXT_ND_C1_009_01
+  blackBackdrop: 0
+  blackFadeDuration: 0.8
+  startNodeId: line_0
   nodes:
-  - nodeId: TXT_ND_C1_009_01
+  - nodeId: line_0
     type: 0
     speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
     text:
       tableName: Dialogue
-      entryKey: TXT_ND_C1_009_01
-      englishFallback: "C'\xE8 qualcosa sotto l'acqua."
-      italianFallback: "C'\xE8 qualcosa sotto l'acqua."
+      entryKey: ven26.gf01_buried_reserve_discovery.0
+      englishFallback: C'e' un contenitore sotto l'acqua. Ha un coperchio.
+      italianFallback: C'e' un contenitore sotto l'acqua. Ha un coperchio.
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
-    autoAdvanceDelay: 2
-    nextNodeId: TXT_ND_C1_009_02
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
+    nextNodeId: line_1
     choices: []
     events: []
-  - nodeId: TXT_ND_C1_009_02
+  - nodeId: line_1
     type: 0
     speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
     text:
       tableName: Dialogue
-      entryKey: TXT_ND_C1_009_02
-      englishFallback: Riesci a capire cosa?
-      italianFallback: Riesci a capire cosa?
+      entryKey: ven26.gf01_buried_reserve_discovery.1
+      englishFallback: Lo scarico e' sul bordo. Possiamo abbassare il livello.
+      italianFallback: Lo scarico e' sul bordo. Possiamo abbassare il livello.
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
-    autoAdvanceDelay: 2
-    nextNodeId: TXT_ND_C1_009_03
-    choices: []
-    events: []
-  - nodeId: TXT_ND_C1_009_03
-    type: 0
-    speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
-    text:
-      tableName: Dialogue
-      entryKey: TXT_ND_C1_009_03
-      englishFallback: Un vano, chiuso da un pannello.
-      italianFallback: Un vano, chiuso da un pannello.
-    speakerEmotion: 0
-    protagonistEmotion: 0
-    backgroundOverride: {fileID: 0}
-    autoAdvanceDelay: 2
-    nextNodeId: TXT_ND_C1_009_04
-    choices: []
-    events: []
-  - nodeId: TXT_ND_C1_009_04
-    type: 0
-    speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
-    text:
-      tableName: Dialogue
-      entryKey: TXT_ND_C1_009_04
-      englishFallback: Allora vale la pena dare un'occhiata.
-      italianFallback: Allora vale la pena dare un'occhiata.
-    speakerEmotion: 0
-    protagonistEmotion: 0
-    backgroundOverride: {fileID: 0}
-    autoAdvanceDelay: 2
+    innerThought: 0
+    autoAdvanceDelay: 2.2
+    minimumAdvanceDelay: 0
     nextNodeId: end
     choices: []
     events: []
@@ -89,7 +65,9 @@ MonoBehaviour:
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
+    innerThought: 0
     autoAdvanceDelay: 2
+    minimumAdvanceDelay: 0
     nextNodeId: 
     choices: []
     events: []
