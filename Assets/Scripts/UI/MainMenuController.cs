@@ -884,7 +884,7 @@ namespace DiviniumShardana.UI
                     "Overwrite Save Slot",
                     "Sovrascrivi slot salvataggio",
                     "This save slot already contains progress. Starting a new game will overwrite it.",
-                    "Questo slot contiene gia progressi. Avviare una nuova partita lo sovrascrivera.",
+                    "Questo slot contiene gi\u00e0 progressi. Avviare una nuova partita lo sovrascriver\u00e0.",
                     "Overwrite",
                     "Sovrascrivi",
                     () => StartNewGameInSlot(pendingNewGameSlotIndex),
@@ -896,7 +896,7 @@ namespace DiviniumShardana.UI
                 "Start New Game",
                 "Nuova partita",
                 "A save slot will be used for this new game. Continue?",
-                "Uno slot salvataggio verra usato per questa nuova partita. Continuare?",
+                "Uno slot salvataggio verr\u00e0 usato per questa nuova partita. Continuare?",
                 "Start",
                 "Avvia",
                 () => StartNewGameInSlot(pendingNewGameSlotIndex),
@@ -967,7 +967,7 @@ namespace DiviniumShardana.UI
             LaunchGameScene(
                 sceneName,
                 slotIndex,
-                LoadingTransitionStyle.Standard);
+                LoadingTransitionStyle.SavedGame);
         }
 
         private void RequestExitGame()
@@ -1439,7 +1439,7 @@ namespace DiviniumShardana.UI
                 case TextToken.SaveUnavailable:
                     return Localize(CommonLocalizationTable, "common.status.save_load_failed", "The save could not be loaded.", "Impossibile caricare il salvataggio.");
                 case TextToken.SaveWriteFailed:
-                    return Localize(CommonLocalizationTable, "common.status.save_write_failed", "The game could not be saved. The previous save has been preserved.", "Impossibile salvare la partita. Il salvataggio precedente e stato conservato.");
+                    return Localize(CommonLocalizationTable, "common.status.save_write_failed", "The game could not be saved. The previous save has been preserved.", "Impossibile salvare la partita. Il salvataggio precedente \u00e8 stato conservato.");
                 case TextToken.NewGameCreated:
                     return Localize(CommonLocalizationTable, "common.status.new_game_prepared", "New game prepared.", "Nuova partita preparata.");
                 case TextToken.QuittingGame:
@@ -1451,7 +1451,7 @@ namespace DiviniumShardana.UI
                 case TextToken.ListeningForBinding:
                     return Localize(CommonLocalizationTable, "common.status.listening_for_binding", "Listening for a new input...", "In ascolto del nuovo input...");
                 case TextToken.BindingConflict:
-                    return Localize(CommonLocalizationTable, "common.status.binding_conflict", "Input is already assigned.", "Input gia assegnato.");
+                    return Localize(CommonLocalizationTable, "common.status.binding_conflict", "Input is already assigned.", "Input gi\u00e0 assegnato.");
                 case TextToken.BindingCanceled:
                     return Localize(CommonLocalizationTable, "common.status.binding_canceled", "Rebind canceled.", "Riassegnazione annullata.");
                 case TextToken.BindingReset:
@@ -1491,7 +1491,7 @@ namespace DiviniumShardana.UI
                     case TextToken.ListeningForBinding:
                         return "In ascolto del nuovo input...";
                     case TextToken.BindingConflict:
-                        return "Input gia assegnato.";
+                        return "Input gi\u00e0 assegnato.";
                     case TextToken.BindingCanceled:
                         return "Riassegnazione annullata.";
                     case TextToken.BindingReset:

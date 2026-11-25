@@ -26,7 +26,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_intro_bandages_inspection.0
-      englishFallback: Lino. Sono fasce?
+      englishFallback: "Linen. Are these bandages?"
       italianFallback: Lino. Sono fasce?
     speakerEmotion: 0
     protagonistEmotion: 0
@@ -43,7 +43,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_intro_bandages_inspection.1
-      englishFallback: Due, ancora pulite. Potrebbero servirci.
+      englishFallback: "Two of them. Still clean. They could come in handy."
       italianFallback: Due, ancora pulite. Potrebbero servirci.
     speakerEmotion: 0
     protagonistEmotion: 0

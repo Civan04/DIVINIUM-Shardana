@@ -77,8 +77,8 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_veins_checkpoint_approach.3
-      englishFallback: Il passaggio e' chiuso. Tornate indietro.
-      italianFallback: Il passaggio e' chiuso. Tornate indietro.
+      englishFallback: "Il passaggio \u00e8 chiuso. Tornate indietro."
+      italianFallback: "Il passaggio \u00e8 chiuso. Tornate indietro."
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}

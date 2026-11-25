@@ -18,11 +18,11 @@ namespace DiviniumShardana.Audio
         private float distance;
         private float lastStep;
         private int nextClip;
-        private CompanionFollower follower;
         private bool initialized;
         public AudioSource Source => source;
         public StoryActorApproach ScriptedApproach => scriptedApproach;
         public int StepsPlayed { get; private set; }
+        public bool EmitsFootsteps => GetComponentInParent<CompanionFollower>() == null;
 
         public void Configure(AudioSource output, AudioClip[] variants)
         { source = output; clips = variants ?? System.Array.Empty<AudioClip>(); }
@@ -33,7 +33,6 @@ namespace DiviniumShardana.Audio
             previous = transform.position;
             distance = 0;
             lastStep = float.NegativeInfinity;
-            follower = GetComponent<CompanionFollower>();
             initialized = false;
         }
 
@@ -42,11 +41,11 @@ namespace DiviniumShardana.Audio
             var position = transform.position;
             float travel = Vector2.Distance(new Vector2(previous.x, previous.z), new Vector2(position.x, position.z));
             previous = position;
-            if (!GameSaveSession.IsGameplayReady || GameSaveSession.IsRestoring)
+            if (!EmitsFootsteps || !GameSaveSession.IsGameplayReady || GameSaveSession.IsRestoring)
             { initialized = false; distance = 0; return; }
             if (!initialized)
             { initialized = true; distance = 0; return; }
-            bool walking = PlayerInputReader.CanReadGameplayInput || follower != null && follower.IsPerformingAction ||
+            bool walking = PlayerInputReader.CanReadGameplayInput ||
                 scriptedApproach != null && scriptedApproach.IsApproaching && scriptedApproach.Actor == transform;
             // Placement, recovery and restoration are not footsteps, even when they move the actor.
             if (!walking || CombatController.IsCombatActive || travel < .0001f ||

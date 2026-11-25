@@ -205,8 +205,8 @@ namespace DiviniumShardana.Editor
             "Controlla il bersaglio prima di sceglierlo. Gli attacchi e i comandi di supporto non hanno gli stessi destinatari.",
             "Con Consiglio del Re Caduto, Jonah può sostenere Kaelo invece di attaccare. Costa 25 Energia e non è una cura. Puoi anche scegliere un'altra azione.",
             "ATK e VEL dell'alleato +20% per 2 round; prossima tecnica -10 Energia. Non puoi scegliere Jonah come bersaglio.",
-            "Velocita e priorita determinano chi agisce prima: scegliere Consiglio non garantisce che Jonah anticipi Kaelo.",
-            "Le protezioni hanno effetto soltanto dopo che il comando e stato eseguito.",
+            "Velocità e priorità determinano chi agisce prima: scegliere Consiglio non garantisce che Jonah anticipi Kaelo.",
+            "Le protezioni hanno effetto soltanto dopo che il comando è stato eseguito.",
             "Il Regolatore è in difesa: i danni che riceve sono ridotti fino alla sua prossima azione."
         };
         public static readonly string[] IntroductionLines = {
@@ -991,7 +991,7 @@ namespace DiviniumShardana.Editor
             serialized.FindProperty("escapeChance").floatValue = 0.75f;
             serialized.ApplyModifiedPropertiesWithoutUndo();
             encounter.FieldConditionName.Configure("", "", "");
-            var advice = new LocalizedGameText(); string line = "Scegli un'azione per ogni alleato in grado di agire. Dopo l'ultima scelta valida il turno parte. Velocita e comando determinano chi agisce prima.";
+            var advice = new LocalizedGameText(); string line = "Scegli un'azione per ogni alleato in grado di agire. Dopo l'ultima scelta valida il turno parte. Velocità e comando determinano chi agisce prima.";
             advice.Configure("TXT_ND_C1_008_UI_05", line, line, "UI_Combat"); encounter.ConfigureOpeningInstruction(advice);
             ChapterOneOpeningContentBuilder.AddText("UI_Combat", "TXT_ND_C1_008_UI_05", line, line);
             ConfigurePatrolTutorial(encounter);

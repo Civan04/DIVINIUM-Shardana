@@ -703,10 +703,10 @@ namespace DiviniumShardana.UI
                 "Modifica le preferenze di gioco visibili al giocatore.");
             RegisterPage(SharedSettingsPage.Graphics, view.graphicsPage,
                 "Tune visual quality, render scale, shadows, anisotropic filtering, and anti-aliasing.",
-                "Regola qualita visiva, scala di rendering, ombre, filtro anisotropico e antialiasing.");
+                "Regola qualit\u00e0 visiva, scala di rendering, ombre, filtro anisotropico e antialiasing.");
             RegisterPage(SharedSettingsPage.Display, view.displayPage,
                 "Adjust resolution, monitor, screen mode, VSync, and maximum frame rate.",
-                "Regola risoluzione, monitor, modalita schermo, VSync e FPS massimi.");
+                "Regola risoluzione, monitor, modalit\u00e0 schermo, VSync e FPS massimi.");
             RegisterPage(SharedSettingsPage.Keyboard, view.keyboardPage,
                 "Select a command and press a new keyboard or mouse input.",
                 "Seleziona un comando e premi un nuovo input da tastiera o mouse.");
@@ -715,7 +715,7 @@ namespace DiviniumShardana.UI
                 "Seleziona un comando e premi un nuovo input del controller.");
             RegisterPage(SharedSettingsPage.Accessibility, view.accessibilityPage,
                 "Adjust readability, motion, contrast, and subtitle preferences.",
-                "Regola leggibilita, movimento, contrasto e preferenze sottotitoli.");
+                "Regola leggibilit\u00e0, movimento, contrasto e preferenze sottotitoli.");
             RegisterPage(SharedSettingsPage.Language, view.languagePage,
                 "Choose the interface and text language, then confirm to apply it.",
                 "Scegli la lingua dell'interfaccia e dei testi, poi conferma per applicarla.");

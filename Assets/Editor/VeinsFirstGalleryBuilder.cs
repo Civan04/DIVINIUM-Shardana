@@ -96,7 +96,7 @@ namespace DiviniumShardana.Editor
                 foreach(Transform child in command.transform.Cast<Transform>().ToArray())Remove(child);
                 Place(command.transform,"VeinsWallCommand",new Vector3(0,0,.13f));
                 var sight=Group(command.transform,"Punto visibile del comando",new Vector3(0,0,-.08f));
-                command.Configure(ChapterOneVeinsContentBuilder.FirstBattitoId,false,Text("rearm","Riarma il collegamento"),Text("rearmed","Il collegamento e' riarmato."),
+                command.Configure(ChapterOneVeinsContentBuilder.FirstBattitoId,false,Text("rearm","Riarma il collegamento"),Text("rearmed","Il collegamento \u00e8 riarmato."),
                     Conditions(ChapterOneVeinsContentBuilder.FirstDiscoveryId,FirstBattitoLayoutMigration.SupportId),state,GameProgressFlags.VeinsPatrolActive);
                 command.ConfigureLineOfSight(sight);
                 var seal=old.Find("Sigillo del Primo Battito");Move(seal,root,new Vector3(11,0,4));seal.localRotation=Quaternion.identity;
@@ -110,7 +110,7 @@ namespace DiviniumShardana.Editor
                         delay=lane.z<0?.15f:0,blocker=leaf.GetComponent<BoxCollider>()});
                 }
                 var motion=seal.GetComponent<WorldMechanismPresentation>();motion.Configure(Conditions(ChapterOneVeinsContentBuilder.FirstBattitoId),state,parts.ToArray(),1.05f,blockDuringAnimation:true);
-                seal.GetComponent<StoryRouteGateInteractable>().Configure("Sigillo del Primo Battito",GameText("Sigillo del Primo Battito"),GameText("Il sigillo e' chiuso."),
+                seal.GetComponent<StoryRouteGateInteractable>().Configure("Sigillo del Primo Battito",GameText("Sigillo del Primo Battito"),GameText("Il sigillo \u00e8 chiuso."),
                     Conditions(ChapterOneVeinsContentBuilder.FirstBattitoId),seal,null,null,Array.Empty<Collider>(),Array.Empty<Collider>());
                 var supportRoot=Group(root,"Paratia da sostenere",new Vector3(1.25f,0,9.25f));
                 var supportLeaf=Place(supportRoot,"VeinsSluiceLeaf",Vector3.zero);supportLeaf.localScale=new Vector3(2.5f/3,1,1);
@@ -119,7 +119,7 @@ namespace DiviniumShardana.Editor
                 var actor=Group(root,"Punto per Sostenere la paratia",new Vector3(1.9f,.025f,8.6f));
                 var supportAction=Group(root,"Sostenere la paratia",new Vector3(1.25f,.2f,8.1f));var sphere=supportAction.gameObject.AddComponent<SphereCollider>();sphere.isTrigger=true;sphere.radius=.45f;
                 var support=supportAction.gameObject.AddComponent<CompanionSupportInteractable>();
-                support.Configure(follower,state,supportMotion,actor,Text("support","Sostenere la paratia"),Text("supported","La paratia e' fissata sui fermi. Il passaggio resta aperto."),
+                support.Configure(follower,state,supportMotion,actor,Text("support","Sostenere la paratia"),Text("supported","La paratia \u00e8 fissata sui fermi. Il passaggio resta aperto."),
                     Text("unavailable","Serve Jonah vicino alla paratia."),Text("failure","Impossibile salvare. La paratia resta sui fermi: interagisci per riprovare."));
                 support.ConfigureRequirements(FirstBattitoLayoutMigration.SupportId,Conditions(ChapterOneVeinsContentBuilder.FirstDiscoveryId));support.ConfigureLayoutMigration(false);
                 var reaction=Group(root,"Reazione dopo il riarmo",new Vector3(7,1.5f,6));var reactionBox=reaction.gameObject.AddComponent<BoxCollider>();reactionBox.isTrigger=true;reactionBox.size=new Vector3(15,5,14);

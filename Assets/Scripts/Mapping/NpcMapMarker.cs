@@ -38,7 +38,7 @@ namespace DiviniumShardana.Mapping
         {
             definition = new MapMarkerDefinition();
             definition.Configure("npc." + GetInstanceID(), "", "NPC", "Personaggio", "", "", "", transform.position,
-                MapMarkerCategory.Npc, Color.white, false, showOnMinimap, showOnZoneMap, false, icons != null ? icons.Find("map_npc") : null);
+                MapMarkerCategory.Npc, DiviniumUiPalette.MutedGold(this), false, showOnMinimap, showOnZoneMap, false, icons != null ? icons.Find("map_npc") : null);
             definition.Track(transform);
         }
     }

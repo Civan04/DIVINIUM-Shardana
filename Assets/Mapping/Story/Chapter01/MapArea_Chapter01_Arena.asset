@@ -24,11 +24,14 @@ MonoBehaviour:
     englishFallback: The ritual ground where a human life becomes public order.
     italianFallback: Il luogo rituale in cui una vita umana diventa ordine pubblico.
   worldBounds:
-    m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 12, y: 4, z: 12}
+    m_Center: {x: 0, y: 0, z: 5.2}
+    m_Extent: {x: 34, y: 4, z: 34}
   minimapOrthographicSize: 8
   mapCameraHeight: 32
+  indoorCutaway: 1
+  cutawayHeightAbovePlayer: 5.5
   revealRadius: 5.5
   fogResolution: 128
   cameraBackground: {r: 0.035, g: 0.025, b: 0.02, a: 1}
   markers: []
+  cutawayFollowsPlayer: 0

@@ -22,7 +22,7 @@ MonoBehaviour:
     tableName: GameData
     entryKey: status.haste.description
     englishFallback: Speed +20%.
-    italianFallback: Velocita +20%.
+    italianFallback: "Velocit\u00e0 +20%."
   category: 0
   defaultDurationRounds: 3
   stackPolicy: 0

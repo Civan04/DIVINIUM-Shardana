@@ -78,7 +78,7 @@ namespace DiviniumShardana.Editor
             foreach (var canvas in Object.FindObjectsByType<Canvas>(FindObjectsSortMode.None))
                 if (canvas != battle.GetComponent<Canvas>()) canvas.enabled = false;
             battle.resultRoot.SetActive(true); battle.selectionRoot.SetActive(false);
-            battle.resultTitleText.text = "Vittoria"; battle.resultBodyText.text = "La formazione nemica e stata sconfitta.";
+            battle.resultTitleText.text = "Vittoria"; battle.resultBodyText.text = "La formazione nemica \u00e8 stata sconfitta.";
             battle.resultContinueLabel.text = "Continua";
             view.Clear();
             view.experienceTitle.text = "Esperienza dello scontro"; view.itemsTitle.text = "Oggetti dello scontro"; view.questsTitle.text = "Missioni";
@@ -120,7 +120,7 @@ namespace DiviniumShardana.Editor
             }
             view.Clear();
             battle.resultTitleText.text = "Esito non salvato";
-            battle.resultBodyText.text = "Non e stato possibile applicare o salvare l'esito. Le ricompense non sono state applicate. Riprova prima di continuare.";
+            battle.resultBodyText.text = "Non \u00e8 stato possibile applicare o salvare l'esito. Le ricompense non sono state applicate. Riprova prima di continuare.";
             battle.resultContinueLabel.text = "Riprova"; view.RefreshLayout(true);
             yield return ChapterOnePanoramaPlayModeChecks.Capture("CombatRewards_Retry_640.png", 640, 480);
             Require(view.Rows.Count == 0 && !view.bronzeSection.activeSelf && !view.scroll.gameObject.activeSelf, "Retry displayed stale rewards.");

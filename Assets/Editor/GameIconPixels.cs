@@ -17,7 +17,8 @@ namespace DiviniumShardana.Editor
         public static Texture2D Draw(string id, int size)
         {
             var p = new Canvas(size);
-            if (id.StartsWith("element_", StringComparison.Ordinal)) Element(p, id);
+            if (id.StartsWith("ability_", StringComparison.Ordinal)) Ability(p, id);
+            else if (id.StartsWith("element_", StringComparison.Ordinal)) Element(p, id);
             else if (id.StartsWith("nature_", StringComparison.Ordinal)) Nature(p, id);
             else if (id.StartsWith("map_", StringComparison.Ordinal)) Map(p, id);
             else if (id == "experience")
@@ -41,6 +42,29 @@ namespace DiviniumShardana.Editor
             }
             else Item(p, id);
             return p.Texture();
+        }
+
+        private static void Ability(Canvas p, string id)
+        {
+            if (id == "ability_vision")
+            {
+                p.Poly(PaleBlue, 2,16, 8,23, 15,26, 23,23, 30,16, 24,9, 16,6, 8,9);
+                p.Poly(Stone, 5,16, 10,21, 16,23, 23,20, 27,16, 22,11, 16,9, 10,11);
+                p.Ellipse(16,16,5,6,Blue); p.Rect(15,12,2,8,Ink); p.Rect(7,26,2,3,Blue); p.Rect(23,26,2,3,Blue);
+            }
+            else if (id == "ability_support")
+            {
+                p.Rect(4,24,24,5,Gold); p.Rect(5,22,22,2,Bronze);
+                p.Poly(Ink, 8,3, 8,13, 5,18, 5,21, 8,21, 12,16, 14,13, 14,3);
+                p.Poly(Ink, 18,3, 18,13, 21,16, 24,21, 27,21, 27,18, 24,13, 24,3);
+                p.Line(15,17,15,21,Gold,2); p.Line(15,21,12,18,Gold); p.Line(16,21,19,18,Gold);
+            }
+            else if (id == "ability_locked")
+            {
+                p.Ring(16,22,7,8,3,Sand); p.Rect(6,4,20,17,Bronze); p.Rect(8,6,16,13,Stone);
+                p.Ellipse(16,14,2,2,Ink); p.Rect(15,9,2,5,Ink);
+            }
+            else throw new ArgumentException(id);
         }
 
         private static void Element(Canvas p, string id)
@@ -144,8 +168,7 @@ namespace DiviniumShardana.Editor
                     p.Rect(1, 1, 30, 2, Gold); p.Rect(1, 29, 30, 2, Gold);
                     p.Rect(1, 3, 2, 26, Gold); p.Rect(29, 3, 2, 26, Gold); break;
                 case "map_npc":
-                    p.Ring(16, 16, 13, 13, 1, Gold); p.Ellipse(16, 20, 4, 4, Ink);
-                    p.Poly(Ink, 8, 8, 10, 14, 22, 14, 24, 8); break;
+                    p.Ellipse(16, 16, 10, 10, C(255, 255, 255)); break;
                 case "map_quest":
                     p.Poly(Gold, 16, 29, 28, 16, 16, 3, 4, 16);
                     p.Rect(15, 14, 3, 10, Ink); p.Rect(15, 8, 3, 3, Ink); break;

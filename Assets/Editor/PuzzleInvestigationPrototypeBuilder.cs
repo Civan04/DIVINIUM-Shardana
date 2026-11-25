@@ -184,7 +184,7 @@ namespace DiviniumShardana.Editor
                 "The Balanced Channels",
                 "I canali in equilibrio",
                 "Align the three sluice valves until the carved channels carry an even flow.",
-                "Allinea le tre valvole finche i canali incisi trasportano un flusso equilibrato.",
+                "Allinea le tre valvole finch\u00e9 i canali incisi trasportano un flusso equilibrato.",
                 PuzzleSolutionMode.StateConfiguration,
                 new[]
                 {
@@ -301,7 +301,7 @@ namespace DiviniumShardana.Editor
                 "Worn seal sequence",
                 "Sequenza dei sigilli usurati",
                 "The second seal is deeply worn, followed by the first and then the third.",
-                "Il secondo sigillo e molto usurato, seguito dal primo e poi dal terzo.",
+                "Il secondo sigillo \u00e8 molto usurato, seguito dal primo e poi dal terzo.",
                 "Keeper's plinth",
                 "Basamento del custode");
             var record = new InvestigationClueDefinition();
@@ -322,7 +322,7 @@ namespace DiviniumShardana.Editor
                 "The marks establish a sacred hierarchy among the keepers.",
                 "I segni stabiliscono una gerarchia sacra tra i custodi.",
                 "The wear and channel depth contradict a purely ceremonial use.",
-                "L'usura e la profondita dei canali contraddicono un uso soltanto cerimoniale.",
+                "L'usura e la profondit\u00e0 dei canali contraddicono un uso soltanto cerimoniale.",
                 new[] { "channel_geometry", "worn_sequence" },
                 false);
             var correct = new InvestigationHypothesisDefinition();
@@ -331,7 +331,7 @@ namespace DiviniumShardana.Editor
                 "Geometry, not command",
                 "Geometria, non comando",
                 "The sequence is a maintenance procedure: geometry controls the flow and the seals preserve its operating order.",
-                "La sequenza e una procedura di manutenzione: la geometria controlla il flusso e i sigilli ne conservano l'ordine operativo.",
+                "La sequenza \u00e8 una procedura di manutenzione: la geometria controlla il flusso e i sigilli ne conservano l'ordine operativo.",
                 "The evidence agrees. The keepers recorded a hydraulic procedure, not a ritual command.",
                 "Gli indizi concordano. I custodi registrarono una procedura idraulica, non un comando rituale.",
                 new[]
@@ -347,7 +347,7 @@ namespace DiviniumShardana.Editor
                 "The Keepers' Pattern",
                 "Il disegno dei custodi",
                 "Reconstruct why the keepers carved channels and seals into the old hydraulic chamber.",
-                "Ricostruisci perche i custodi incisero canali e sigilli nella vecchia camera idraulica.",
+                "Ricostruisci perch\u00e9 i custodi incisero canali e sigilli nella vecchia camera idraulica.",
                 new[] { geometry, wear, record },
                 new[] { wrong, correct },
                 new[] { InvestigationSolvedFlag },
@@ -372,7 +372,7 @@ namespace DiviniumShardana.Editor
                 InvestigationQuestId,
                 QuestCategory.Secondary,
                 "What the Water Remembers",
-                "Cio che l'acqua ricorda",
+                "Ci\u00f2 che l'acqua ricorda",
                 "Restore the hydraulic chamber, gather its traces and determine what the keepers were preserving.",
                 "Ripristina la camera idraulica, raccogli le sue tracce e scopri cosa preservavano i custodi.",
                 "Prototype hydraulic chamber",
@@ -1612,10 +1612,10 @@ namespace DiviniumShardana.Editor
                 {
                     ["puzzle.unavailable"] = Pair(
                         "This mechanism is unavailable.",
-                        "Questo meccanismo non e disponibile."),
+                        "Questo meccanismo non \u00e8 disponibile."),
                     ["puzzle.already_solved"] = Pair(
                         "The mechanism has already settled.",
-                        "Il meccanismo si e gia stabilizzato."),
+                        "Il meccanismo si \u00e8 gi\u00e0 stabilizzato."),
                     ["puzzle.adjusted"] = Pair(
                         "{0}: position {1}.",
                         "{0}: posizione {1}."),
@@ -1658,7 +1658,7 @@ namespace DiviniumShardana.Editor
                     ["puzzle." + HydraulicPuzzleId +
                         ".description"] = Pair(
                         "Align the three sluice valves until the carved channels carry an even flow.",
-                        "Allinea le tre valvole finche i canali incisi trasportano un flusso equilibrato."),
+                        "Allinea le tre valvole finch\u00e9 i canali incisi trasportano un flusso equilibrato."),
                     ["puzzle." + HydraulicPuzzleId + ".success"] = Pair(
                         "The channels answer in unison. The sluice opens.",
                         "I canali rispondono all'unisono. La chiusa si apre."),
@@ -1726,13 +1726,13 @@ namespace DiviniumShardana.Editor
                         "Fonte non disponibile"),
                     ["clue.detail_unknown"] = Pair(
                         "Explore the area and interact with anything that may preserve a trace.",
-                        "Esplora l'area e interagisci con cio che potrebbe conservare una traccia."),
+                        "Esplora l'area e interagisci con ci\u00f2 che potrebbe conservare una traccia."),
                     ["clue.inspect"] = Pair(
                         "Examine {0}",
                         "Esamina {0}"),
                     ["clue.unavailable"] = Pair(
                         "There is nothing more to learn here.",
-                        "Qui non c'e altro da scoprire."),
+                        "Qui non c'\u00e8 altro da scoprire."),
                     ["clue.discovered"] = Pair(
                         "Evidence added: {0}",
                         "Indizio aggiunto: {0}"),
@@ -1755,7 +1755,7 @@ namespace DiviniumShardana.Editor
                     ["case." + InvestigationCaseId +
                         ".description"] = Pair(
                         "Reconstruct why the keepers carved channels and seals into the old hydraulic chamber.",
-                        "Ricostruisci perche i custodi incisero canali e sigilli nella vecchia camera idraulica."),
+                        "Ricostruisci perch\u00e9 i custodi incisero canali e sigilli nella vecchia camera idraulica."),
                     ["clue.channel_geometry.name"] = Pair(
                         "Channel geometry",
                         "Geometria dei canali"),
@@ -1770,7 +1770,7 @@ namespace DiviniumShardana.Editor
                         "Sequenza dei sigilli usurati"),
                     ["clue.worn_sequence.description"] = Pair(
                         "The second seal is deeply worn, followed by the first and then the third.",
-                        "Il secondo sigillo e molto usurato, seguito dal primo e poi dal terzo."),
+                        "Il secondo sigillo \u00e8 molto usurato, seguito dal primo e poi dal terzo."),
                     ["clue.worn_sequence.source"] = Pair(
                         "Keeper's plinth",
                         "Basamento del custode"),
@@ -1793,14 +1793,14 @@ namespace DiviniumShardana.Editor
                     ["hypothesis." + WrongHypothesisId +
                         ".feedback"] = Pair(
                         "The wear and channel depth contradict a purely ceremonial use.",
-                        "L'usura e la profondita dei canali contraddicono un uso soltanto cerimoniale."),
+                        "L'usura e la profondit\u00e0 dei canali contraddicono un uso soltanto cerimoniale."),
                     ["hypothesis." + CorrectHypothesisId + ".name"] = Pair(
                         "Geometry, not command",
                         "Geometria, non comando"),
                     ["hypothesis." + CorrectHypothesisId +
                         ".statement"] = Pair(
                         "The sequence is a maintenance procedure: geometry controls the flow and the seals preserve its operating order.",
-                        "La sequenza e una procedura di manutenzione: la geometria controlla il flusso e i sigilli ne conservano l'ordine operativo."),
+                        "La sequenza \u00e8 una procedura di manutenzione: la geometria controlla il flusso e i sigilli ne conservano l'ordine operativo."),
                     ["hypothesis." + CorrectHypothesisId +
                         ".feedback"] = Pair(
                         "The evidence agrees. The keepers recorded a hydraulic procedure, not a ritual command.",

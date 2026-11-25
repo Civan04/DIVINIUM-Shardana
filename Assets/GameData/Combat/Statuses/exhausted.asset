@@ -22,7 +22,7 @@ MonoBehaviour:
     tableName: GameData
     entryKey: status.exhausted.description
     englishFallback: Defense -25% and Speed -20%. Cannot be dispelled.
-    italianFallback: Difesa -25% e Velocita -20%. Non puo essere rimosso.
+    italianFallback: "Difesa -25% e Velocit\u00e0 -20%. Non pu\u00f2 essere rimosso."
   category: 2
   defaultDurationRounds: 1
   stackPolicy: 0

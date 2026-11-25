@@ -81,6 +81,8 @@ namespace DiviniumShardana.SaveSystem
             return pendingSceneRestore != null;
         }
 
+        public static GameSaveData PeekPendingSceneRestore() => GameSaveManager.Clone(pendingSceneRestore);
+
         private void Start()
         {
             if (loadActiveSlotOnStart)

@@ -28,7 +28,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_jonah_introduction.0
-      englishFallback: Riesci ad alzarti?
+      englishFallback: "Can you stand?"
       italianFallback: Riesci ad alzarti?
     speakerEmotion: 0
     protagonistEmotion: 0
@@ -45,7 +45,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_jonah_introduction.1
-      englishFallback: Chi sei?
+      englishFallback: "Who are you?"
       italianFallback: Chi sei?
     speakerEmotion: 4
     protagonistEmotion: 0
@@ -62,7 +62,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_jonah_introduction.2
-      englishFallback: Mi chiamo Jonah.
+      englishFallback: "My name is Jonah."
       italianFallback: Mi chiamo Jonah.
     speakerEmotion: 0
     protagonistEmotion: 0
@@ -109,7 +109,7 @@ MonoBehaviour:
     - text:
         tableName: Dialogue
         entryKey: ven26.gf01_jonah_introduction.5
-        englishFallback: Voglio uscire da qui.
+        englishFallback: "I want to get out of here."
         italianFallback: Voglio uscire da qui.
       protagonistEmotion: 0
       nextNodeId: line_5
@@ -117,16 +117,16 @@ MonoBehaviour:
     - text:
         tableName: Dialogue
         entryKey: ven26.gf01_jonah_introduction.7
-        englishFallback: Come sei arrivato quaggiu?
-        italianFallback: Come sei arrivato quaggiu?
+        englishFallback: "How did you get down here?"
+        italianFallback: "Come sei arrivato quaggi\u00f9?"
       protagonistEmotion: 0
       nextNodeId: line_7
       events: []
     - text:
         tableName: Dialogue
         entryKey: ven26.gf01_jonah_introduction.9
-        englishFallback: Perche dovrei fidarmi di te?
-        italianFallback: Perche dovrei fidarmi di te?
+        englishFallback: "Why should I trust you?"
+        italianFallback: "Perch\u00e9 dovrei fidarmi di te?"
       protagonistEmotion: 0
       nextNodeId: line_9
       events: []
@@ -137,7 +137,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_jonah_introduction.5
-      englishFallback: Voglio uscire da qui.
+      englishFallback: "I want to get out of here."
       italianFallback: Voglio uscire da qui.
     speakerEmotion: 0
     protagonistEmotion: 0
@@ -154,7 +154,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_jonah_introduction.6
-      englishFallback: Allora vogliamo la stessa cosa.
+      englishFallback: "Then we want the same thing."
       italianFallback: Allora vogliamo la stessa cosa.
     speakerEmotion: 0
     protagonistEmotion: 0
@@ -171,8 +171,8 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_jonah_introduction.7
-      englishFallback: Come sei arrivato quaggiu?
-      italianFallback: Come sei arrivato quaggiu?
+      englishFallback: "How did you get down here?"
+      italianFallback: "Come sei arrivato quaggi\u00f9?"
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
@@ -188,8 +188,8 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_jonah_introduction.8
-      englishFallback: Da una porta di servizio. Adesso e' chiusa.
-      italianFallback: Da una porta di servizio. Adesso e' chiusa.
+      englishFallback: "Through a service door. It's closed now."
+      italianFallback: "Da una porta di servizio. Adesso \u00e8 chiusa."
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
@@ -205,8 +205,8 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_jonah_introduction.9
-      englishFallback: Perche dovrei fidarmi di te?
-      italianFallback: Perche dovrei fidarmi di te?
+      englishFallback: "Why should I trust you?"
+      italianFallback: "Perch\u00e9 dovrei fidarmi di te?"
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
@@ -222,7 +222,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_jonah_introduction.10
-      englishFallback: Non ti chiedo questo. Ti propongo di uscire insieme.
+      englishFallback: "I'm not asking you to. I'm offering to find a way out together."
       italianFallback: Non ti chiedo questo. Ti propongo di uscire insieme.
     speakerEmotion: 0
     protagonistEmotion: 0
@@ -239,10 +239,8 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_jonah_introduction.11
-      englishFallback: Siamo nelle Vene. I canali sotto Atlantide. C'e' una via verso
-        l'esterno.
-      italianFallback: Siamo nelle Vene. I canali sotto Atlantide. C'e' una via verso
-        l'esterno.
+      englishFallback: "We're in the Veins. The channels beneath Atlantis. There's a way out."
+      italianFallback: "Siamo nelle Vene. I canali sotto Atlantide. C'\u00e8 una via verso l'esterno."
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
@@ -258,7 +256,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_jonah_introduction.12
-      englishFallback: La conosci?
+      englishFallback: "Do you know the way?"
       italianFallback: La conosci?
     speakerEmotion: 0
     protagonistEmotion: 0
@@ -275,7 +273,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_jonah_introduction.13
-      englishFallback: Abbastanza da provarci. Se il crollo non ha chiuso tutto.
+      englishFallback: "Enough to try. Unless the collapse blocked everything."
       italianFallback: Abbastanza da provarci. Se il crollo non ha chiuso tutto.
     speakerEmotion: 0
     protagonistEmotion: 0
@@ -292,7 +290,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_jonah_introduction.14
-      englishFallback: E se troviamo altre guardie?
+      englishFallback: "What if we run into more guards?"
       italianFallback: E se troviamo altre guardie?
     speakerEmotion: 0
     protagonistEmotion: 0
@@ -309,7 +307,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_jonah_introduction.15
-      englishFallback: Le affrontiamo in due.
+      englishFallback: "We face them together."
       italianFallback: Le affrontiamo in due.
     speakerEmotion: 0
     protagonistEmotion: 0
@@ -326,7 +324,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_jonah_introduction.16
-      englishFallback: Allora andiamo.
+      englishFallback: "Then let's go."
       italianFallback: Allora andiamo.
     speakerEmotion: 0
     protagonistEmotion: 0
@@ -371,5 +369,5 @@ MonoBehaviour:
   completionMessages:
   - tableName: Dialogue
     entryKey: ven26.joined
-    englishFallback: Jonah si unisce al gruppo.
+    englishFallback: "Jonah joins the party."
     italianFallback: Jonah si unisce al gruppo.

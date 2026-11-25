@@ -1314,9 +1314,6 @@ MonoBehaviour:
   - {fileID: 1133783580}
   - {fileID: 1516419127}
   - {fileID: 510657104}
-  - {fileID: 1790883601}
-  - {fileID: 1134255767}
-  - {fileID: 94908364}
   - {fileID: 696784122}
   - {fileID: 2064517345}
   - {fileID: 146462231}
@@ -3334,7 +3331,7 @@ Transform:
   m_GameObject: {fileID: 236111088}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 7.5, y: -1.475, z: -28.5}
+  m_LocalPosition: {x: 6.0999985, y: -1.475, z: -28.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -3398,8 +3395,8 @@ MonoBehaviour:
   depletedMessage:
     tableName: UI_Exploration
     entryKey: ven26.chest.empty
-    englishFallback: Il baule e' vuoto.
-    italianFallback: Il baule e' vuoto.
+    englishFallback: "Il baule \u00e8 vuoto."
+    italianFallback: "Il baule \u00e8 vuoto."
   accessConditions:
     matchMode: 0
     conditions:
@@ -7717,8 +7714,8 @@ MonoBehaviour:
   repeatText:
     tableName: UI_Exploration
     entryKey: ven26.gf01_veins_service_door_inspection.repeat
-    englishFallback: Il comando e' gia stato azionato.
-    italianFallback: Il comando e' gia stato azionato.
+    englishFallback: "Il comando \u00e8 gi\u00e0 stato azionato."
+    italianFallback: "Il comando \u00e8 gi\u00e0 stato azionato."
   prerequisites:
     matchMode: 0
     conditions:
@@ -14977,8 +14974,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1049038760}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 66.5, y: -4.475, z: 17.5}
+  m_LocalRotation: {x: -0, y: 1, z: -0, w: -0.00000004371139}
+  m_LocalPosition: {x: 66.5, y: -4.475, z: 16.099998}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -21526,8 +21523,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1396335315}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 52.5, y: -2.975, z: -30.699997}
+  m_LocalRotation: {x: -0, y: 1, z: -0, w: -0.00000004371139}
+  m_LocalPosition: {x: 52.5, y: -2.975, z: -31.899994}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -21591,8 +21588,8 @@ MonoBehaviour:
   depletedMessage:
     tableName: UI_Exploration
     entryKey: ven26.chest.empty
-    englishFallback: Il baule e' vuoto.
-    italianFallback: Il baule e' vuoto.
+    englishFallback: "Il baule \u00e8 vuoto."
+    italianFallback: "Il baule \u00e8 vuoto."
   accessConditions:
     matchMode: 1
     conditions:
@@ -26215,8 +26212,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1729648152}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 3.5, y: -1.475, z: -18.5}
+  m_LocalRotation: {x: -0, y: 1, z: -0, w: -0.00000004371139}
+  m_LocalPosition: {x: 3.5, y: -1.475, z: -19.899994}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -26280,8 +26277,8 @@ MonoBehaviour:
   depletedMessage:
     tableName: UI_Exploration
     entryKey: ven26.chest.empty
-    englishFallback: Il baule e' vuoto.
-    italianFallback: Il baule e' vuoto.
+    englishFallback: "Il baule \u00e8 vuoto."
+    italianFallback: "Il baule \u00e8 vuoto."
   accessConditions:
     matchMode: 0
     conditions:
@@ -34321,81 +34318,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 8, y: 16, z: 8}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!1001 &94908362
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 1642737925}
-    m_Modifications:
-    - target: {fileID: 4709631869880070457, guid: 005798682238b937abaec0e68101735e, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 0.5714286
-      objectReference: {fileID: 0}
-    - target: {fileID: 4709631869880070457, guid: 005798682238b937abaec0e68101735e, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 1.6
-      objectReference: {fileID: 0}
-    - target: {fileID: 4709631869880070457, guid: 005798682238b937abaec0e68101735e, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 59.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 4709631869880070457, guid: 005798682238b937abaec0e68101735e, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -3
-      objectReference: {fileID: 0}
-    - target: {fileID: 4709631869880070457, guid: 005798682238b937abaec0e68101735e, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 19.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 4709631869880070457, guid: 005798682238b937abaec0e68101735e, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.7071068
-      objectReference: {fileID: 0}
-    - target: {fileID: 4709631869880070457, guid: 005798682238b937abaec0e68101735e, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4709631869880070457, guid: 005798682238b937abaec0e68101735e, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0.7071068
-      objectReference: {fileID: 0}
-    - target: {fileID: 4709631869880070457, guid: 005798682238b937abaec0e68101735e, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4709631869880070457, guid: 005798682238b937abaec0e68101735e, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4709631869880070457, guid: 005798682238b937abaec0e68101735e, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4709631869880070457, guid: 005798682238b937abaec0e68101735e, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6366465059283779143, guid: 005798682238b937abaec0e68101735e, type: 3}
-      propertyPath: m_Name
-      value: Grata - condotto idraulico non percorribile
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 005798682238b937abaec0e68101735e, type: 3}
---- !u!4 &94908363 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 4709631869880070457, guid: 005798682238b937abaec0e68101735e, type: 3}
-  m_PrefabInstance: {fileID: 94908362}
-  m_PrefabAsset: {fileID: 0}
---- !u!23 &94908364 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 7217730833845947637, guid: 005798682238b937abaec0e68101735e, type: 3}
-  m_PrefabInstance: {fileID: 94908362}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &96459384
 GameObject:
   m_ObjectHideFlags: 0
@@ -34555,11 +34477,15 @@ MonoBehaviour:
     m_Extent: {x: 1.5, y: 0, z: 0.5}
   - m_Center: {x: 15.5, y: -2.15, z: 23}
     m_Extent: {x: 1, y: 0, z: 0.5}
-  - m_Center: {x: 15.5, y: -2.15, z: 21}
-    m_Extent: {x: 1, y: 0, z: 1.5}
-  - m_Center: {x: 15.5, y: -2.15, z: 18}
-    m_Extent: {x: 1, y: 0, z: 1.5}
+  - m_Center: {x: 16, y: -2.15, z: 21}
+    m_Extent: {x: 1.5, y: 0, z: 1.5}
+  - m_Center: {x: 16, y: -2.15, z: 18}
+    m_Extent: {x: 1.5, y: 0, z: 1.5}
   - m_Center: {x: 15.5, y: -2.15, z: 16}
+    m_Extent: {x: 1, y: 0, z: 0.5}
+  - m_Center: {x: 18.5, y: -2.15, z: 20}
+    m_Extent: {x: 1, y: 0, z: 0.5}
+  - m_Center: {x: 18.5, y: -2.15, z: 19}
     m_Extent: {x: 1, y: 0, z: 0.5}
   flow: {fileID: 767680804}
   progress: {fileID: 2000000103}
@@ -36834,6 +36760,18 @@ MonoBehaviour:
   waterSurfaces:
   - {fileID: 1784714201}
   waterRegions:
+  - m_Center: {x: 66.5, y: -5.15, z: 39}
+    m_Extent: {x: 1, y: 0, z: 1.5}
+  - m_Center: {x: 66.5, y: -5.15, z: 36}
+    m_Extent: {x: 1, y: 0, z: 1.5}
+  - m_Center: {x: 67, y: -5.15, z: 33.5}
+    m_Extent: {x: 1.5, y: 0, z: 1}
+  - m_Center: {x: 70, y: -5.15, z: 33.5}
+    m_Extent: {x: 1.5, y: 0, z: 1}
+  - m_Center: {x: 73, y: -5.15, z: 33.5}
+    m_Extent: {x: 1.5, y: 0, z: 1}
+  - m_Center: {x: 76, y: -5.15, z: 33.5}
+    m_Extent: {x: 1.5, y: 0, z: 1}
   - m_Center: {x: 55.5, y: -5.15, z: 68.5}
     m_Extent: {x: 1, y: 0, z: 1}
   - m_Center: {x: 55.5, y: -5.15, z: 66}
@@ -36906,8 +36844,10 @@ MonoBehaviour:
     m_Extent: {x: 1, y: 0, z: 1.5}
   - m_Center: {x: 63.5, y: -5.15, z: 46}
     m_Extent: {x: 1, y: 0, z: 0.5}
-  - m_Center: {x: 67, y: -5.15, z: 65}
-    m_Extent: {x: 1.5, y: 0, z: 0.5}
+  - m_Center: {x: 66.5, y: -5.15, z: 68.5}
+    m_Extent: {x: 1, y: 0, z: 1}
+  - m_Center: {x: 67, y: -5.15, z: 66}
+    m_Extent: {x: 1.5, y: 0, z: 1.5}
   - m_Center: {x: 67, y: -5.15, z: 63}
     m_Extent: {x: 1.5, y: 0, z: 1.5}
   - m_Center: {x: 67, y: -5.15, z: 60}
@@ -36918,6 +36858,10 @@ MonoBehaviour:
     m_Extent: {x: 1.5, y: 0, z: 1.5}
   - m_Center: {x: 67, y: -5.15, z: 51}
     m_Extent: {x: 1.5, y: 0, z: 1.5}
+  - m_Center: {x: 66.5, y: -5.15, z: 48}
+    m_Extent: {x: 1, y: 0, z: 1.5}
+  - m_Center: {x: 66.5, y: -5.15, z: 45}
+    m_Extent: {x: 1, y: 0, z: 1.5}
   - m_Center: {x: 70, y: -5.15, z: 68.5}
     m_Extent: {x: 1.5, y: 0, z: 1}
   - m_Center: {x: 70, y: -5.15, z: 66}
@@ -37008,14 +36952,10 @@ MonoBehaviour:
     m_Extent: {x: 0.5, y: 0.28125024, z: 1.5}
   - m_Center: {x: 87, y: -4.1, z: 24}
     m_Extent: {x: 0.5, y: 0.4124999, z: 1.5}
-  - m_Center: {x: 77, y: -5.15, z: 33.5}
-    m_Extent: {x: 0.5, y: 0, z: 1}
   - m_Center: {x: 79, y: -5.15, z: 33.5}
     m_Extent: {x: 1.5, y: 0, z: 1}
-  - m_Center: {x: 66.5, y: -5.15, z: 41}
-    m_Extent: {x: 1, y: 0, z: 0.5}
-  - m_Center: {x: 66.5, y: -5.15, z: 39.5}
-    m_Extent: {x: 1, y: 0, z: 1}
+  - m_Center: {x: 66.5, y: -5.15, z: 42}
+    m_Extent: {x: 1, y: 0, z: 1.5}
   flow: {fileID: 767680805}
   progress: {fileID: 2000000103}
   stopAfterFlag: GF01_VEINS_CLEARED
@@ -37289,7 +37229,7 @@ Transform:
   m_GameObject: {fileID: 346644248}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.049999952, z: -0.5999999}
+  m_LocalPosition: {x: 0, y: -0.049999952, z: -0.6000004}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -38358,8 +38298,8 @@ MonoBehaviour:
   repeatText:
     tableName: UI_World
     entryKey: veins.approved.PZ_C1_VEN_04.ready
-    englishFallback: Il meccanismo e gia in posizione.
-    italianFallback: Il meccanismo e gia in posizione.
+    englishFallback: "Il meccanismo \u00e8 gi\u00e0 in posizione."
+    italianFallback: "Il meccanismo \u00e8 gi\u00e0 in posizione."
   prerequisites:
     matchMode: 0
     conditions:
@@ -41110,8 +41050,8 @@ MonoBehaviour:
   repeatText:
     tableName: UI_World
     entryKey: veins.approved.PZ_C1_VEN_02.ready
-    englishFallback: Il meccanismo e gia in posizione.
-    italianFallback: Il meccanismo e gia in posizione.
+    englishFallback: "Il meccanismo \u00e8 gi\u00e0 in posizione."
+    italianFallback: "Il meccanismo \u00e8 gi\u00e0 in posizione."
   prerequisites:
     matchMode: 0
     conditions:
@@ -41187,7 +41127,7 @@ Transform:
   m_GameObject: {fileID: 822596527}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -17, y: 1.15, z: 6.5}
+  m_LocalPosition: {x: -17, y: 1.15, z: 10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -41217,8 +41157,8 @@ MonoBehaviour:
   repeatText:
     tableName: UI_World
     entryKey: veins.approved.PZ_C1_VEN_01.ready
-    englishFallback: Il meccanismo e gia in posizione.
-    italianFallback: Il meccanismo e gia in posizione.
+    englishFallback: "Il meccanismo \u00e8 gi\u00e0 in posizione."
+    italianFallback: "Il meccanismo \u00e8 gi\u00e0 in posizione."
   prerequisites:
     matchMode: 0
     conditions:
@@ -42344,7 +42284,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1959286745}
   m_Father: {fileID: 767680809}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1035441910
@@ -42491,7 +42432,7 @@ MonoBehaviour:
     openPosition: {x: 0, y: -6, z: 0}
     delay: 0
     blocker: {fileID: 0}
-  - transform: {fileID: 872162454}
+  - transform: {fileID: 1959286745}
     closedPosition: {x: 49.5, y: -0.5, z: -24.5}
     openPosition: {x: 49.5, y: -0.5, z: -24.5}
     delay: 0
@@ -43107,81 +43048,6 @@ Transform:
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 697332248661982722, guid: 2573c4fc33dd2c44785a28745f1c9ac2, type: 3}
   m_PrefabInstance: {fileID: 1133783578}
-  m_PrefabAsset: {fileID: 0}
---- !u!1001 &1134255765
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 1642737925}
-    m_Modifications:
-    - target: {fileID: 4709631869880070457, guid: 005798682238b937abaec0e68101735e, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 0.5714286
-      objectReference: {fileID: 0}
-    - target: {fileID: 4709631869880070457, guid: 005798682238b937abaec0e68101735e, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 1.6
-      objectReference: {fileID: 0}
-    - target: {fileID: 4709631869880070457, guid: 005798682238b937abaec0e68101735e, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -31.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 4709631869880070457, guid: 005798682238b937abaec0e68101735e, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -1.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 4709631869880070457, guid: 005798682238b937abaec0e68101735e, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -54.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 4709631869880070457, guid: 005798682238b937abaec0e68101735e, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4709631869880070457, guid: 005798682238b937abaec0e68101735e, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4709631869880070457, guid: 005798682238b937abaec0e68101735e, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4709631869880070457, guid: 005798682238b937abaec0e68101735e, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4709631869880070457, guid: 005798682238b937abaec0e68101735e, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4709631869880070457, guid: 005798682238b937abaec0e68101735e, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4709631869880070457, guid: 005798682238b937abaec0e68101735e, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6366465059283779143, guid: 005798682238b937abaec0e68101735e, type: 3}
-      propertyPath: m_Name
-      value: Grata - condotto idraulico non percorribile
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 005798682238b937abaec0e68101735e, type: 3}
---- !u!4 &1134255766 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 4709631869880070457, guid: 005798682238b937abaec0e68101735e, type: 3}
-  m_PrefabInstance: {fileID: 1134255765}
-  m_PrefabAsset: {fileID: 0}
---- !u!23 &1134255767 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 7217730833845947637, guid: 005798682238b937abaec0e68101735e, type: 3}
-  m_PrefabInstance: {fileID: 1134255765}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1137753809
 GameObject:
@@ -43879,6 +43745,14 @@ MonoBehaviour:
     m_Extent: {x: 1.5, y: 0, z: 0.5}
   - m_Center: {x: 13, y: -2.15, z: -5}
     m_Extent: {x: 1.5, y: 0, z: 0.5}
+  - m_Center: {x: 19, y: -2.15, z: -4}
+    m_Extent: {x: 1.5, y: 0, z: 0.5}
+  - m_Center: {x: 19, y: -2.15, z: -5}
+    m_Extent: {x: 1.5, y: 0, z: 0.5}
+  - m_Center: {x: 22, y: -2.15, z: -4}
+    m_Extent: {x: 1.5, y: 0, z: 0.5}
+  - m_Center: {x: 22, y: -2.15, z: -5}
+    m_Extent: {x: 1.5, y: 0, z: 0.5}
   - m_Center: {x: 25, y: -2.15, z: 3}
     m_Extent: {x: 1.5, y: 0, z: 1.5}
   - m_Center: {x: 25, y: -2.15, z: 0}
@@ -43915,6 +43789,18 @@ MonoBehaviour:
     m_Extent: {x: 1.5, y: 0, z: 1.5}
   - m_Center: {x: 31, y: -2.15, z: -12}
     m_Extent: {x: 1.5, y: 0, z: 1.5}
+  - m_Center: {x: 32, y: -2.15, z: 9}
+    m_Extent: {x: 0.5, y: 0, z: 1.5}
+  - m_Center: {x: 32, y: -2.15, z: 6}
+    m_Extent: {x: 0.5, y: 0, z: 1.5}
+  - m_Center: {x: 32, y: -2.15, z: -15}
+    m_Extent: {x: 0.5, y: 0, z: 1.5}
+  - m_Center: {x: 32, y: -2.15, z: -18}
+    m_Extent: {x: 0.5, y: 0, z: 1.5}
+  - m_Center: {x: 33, y: -2.15, z: 9}
+    m_Extent: {x: 0.5, y: 0, z: 1.5}
+  - m_Center: {x: 33, y: -2.15, z: 6}
+    m_Extent: {x: 0.5, y: 0, z: 1.5}
   - m_Center: {x: 34, y: -2.15, z: 3}
     m_Extent: {x: 1.5, y: 0, z: 1.5}
   - m_Center: {x: 34, y: -2.15, z: 0}
@@ -43927,6 +43813,10 @@ MonoBehaviour:
     m_Extent: {x: 1.5, y: 0, z: 1.5}
   - m_Center: {x: 34, y: -2.15, z: -12}
     m_Extent: {x: 1.5, y: 0, z: 1.5}
+  - m_Center: {x: 33, y: -2.15, z: -15}
+    m_Extent: {x: 0.5, y: 0, z: 1.5}
+  - m_Center: {x: 33, y: -2.15, z: -18}
+    m_Extent: {x: 0.5, y: 0, z: 1.5}
   - m_Center: {x: 37, y: -2.15, z: 3}
     m_Extent: {x: 1.5, y: 0, z: 1.5}
   - m_Center: {x: 37, y: -2.15, z: 0}
@@ -43951,13 +43841,13 @@ MonoBehaviour:
     m_Extent: {x: 1.5, y: 0, z: 1.5}
   - m_Center: {x: 40, y: -2.15, z: -12}
     m_Extent: {x: 1.5, y: 0, z: 1.5}
-  - m_Center: {x: 17, y: -2.15, z: 20}
-    m_Extent: {x: 0.5, y: 0, z: 0.5}
-  - m_Center: {x: 17, y: -2.15, z: 19}
-    m_Extent: {x: 0.5, y: 0, z: 0.5}
-  - m_Center: {x: 19, y: -2.15, z: 20}
+  - m_Center: {x: 43, y: -2.15, z: -4}
     m_Extent: {x: 1.5, y: 0, z: 0.5}
-  - m_Center: {x: 19, y: -2.15, z: 19}
+  - m_Center: {x: 43, y: -2.15, z: -5}
+    m_Extent: {x: 1.5, y: 0, z: 0.5}
+  - m_Center: {x: 46, y: -2.15, z: -4}
+    m_Extent: {x: 1.5, y: 0, z: 0.5}
+  - m_Center: {x: 46, y: -2.15, z: -5}
     m_Extent: {x: 1.5, y: 0, z: 0.5}
   - m_Center: {x: 46, y: -2.15, z: 20}
     m_Extent: {x: 1.5, y: 0, z: 0.5}
@@ -43979,14 +43869,6 @@ MonoBehaviour:
     m_Extent: {x: 1.5, y: 0, z: 0.5}
   - m_Center: {x: 58, y: -2.15, z: 19}
     m_Extent: {x: 1.5, y: 0, z: 0.5}
-  - m_Center: {x: 46, y: -2.15, z: -28}
-    m_Extent: {x: 1.5, y: 0, z: 0.5}
-  - m_Center: {x: 46, y: -2.15, z: -29}
-    m_Extent: {x: 1.5, y: 0, z: 0.5}
-  - m_Center: {x: 48, y: -2.15, z: -28}
-    m_Extent: {x: 0.5, y: 0, z: 0.5}
-  - m_Center: {x: 48, y: -2.15, z: -29}
-    m_Extent: {x: 0.5, y: 0, z: 0.5}
   - m_Center: {x: -10.5, y: -0.95, z: -4}
     m_Extent: {x: 1, y: 0.2625, z: 0.5}
   - m_Center: {x: -10.5, y: -0.95, z: -5}
@@ -43999,9 +43881,9 @@ MonoBehaviour:
     m_Extent: {x: 1.5, y: 0, z: 0.5}
   - m_Center: {x: 16, y: -2.15, z: -5}
     m_Extent: {x: 1.5, y: 0, z: 0.5}
-  - m_Center: {x: 18, y: -2.15, z: -4}
+  - m_Center: {x: 20, y: -2.15, z: 20}
     m_Extent: {x: 0.5, y: 0, z: 0.5}
-  - m_Center: {x: 18, y: -2.15, z: -5}
+  - m_Center: {x: 20, y: -2.15, z: 19}
     m_Extent: {x: 0.5, y: 0, z: 0.5}
   - m_Center: {x: 22, y: -2.15, z: 20}
     m_Extent: {x: 1.5, y: 0, z: 0.5}
@@ -44041,14 +43923,8 @@ MonoBehaviour:
     m_Extent: {x: 1.5, y: 0, z: 0.5}
   - m_Center: {x: 32, y: -2.15, z: 12}
     m_Extent: {x: 0.5, y: 0, z: 1.5}
-  - m_Center: {x: 32, y: -2.15, z: 10}
-    m_Extent: {x: 0.5, y: 0, z: 0.5}
   - m_Center: {x: 33, y: -2.15, z: 12}
     m_Extent: {x: 0.5, y: 0, z: 1.5}
-  - m_Center: {x: 33, y: -2.15, z: 10}
-    m_Extent: {x: 0.5, y: 0, z: 0.5}
-  - m_Center: {x: 32, y: -2.15, z: -19}
-    m_Extent: {x: 0.5, y: 0, z: 0.5}
   - m_Center: {x: 32, y: -2.15, z: -21}
     m_Extent: {x: 0.5, y: 0, z: 1.5}
   - m_Center: {x: 32, y: -2.15, z: -24}
@@ -44056,8 +43932,6 @@ MonoBehaviour:
   - m_Center: {x: 32, y: -2.15, z: -27}
     m_Extent: {x: 0.5, y: 0, z: 1.5}
   - m_Center: {x: 32, y: -2.15, z: -29}
-    m_Extent: {x: 0.5, y: 0, z: 0.5}
-  - m_Center: {x: 33, y: -2.15, z: -19}
     m_Extent: {x: 0.5, y: 0, z: 0.5}
   - m_Center: {x: 33, y: -2.15, z: -21}
     m_Extent: {x: 0.5, y: 0, z: 1.5}
@@ -44079,14 +43953,16 @@ MonoBehaviour:
     m_Extent: {x: 1.5, y: 0, z: 0.5}
   - m_Center: {x: 43, y: -2.15, z: -29}
     m_Extent: {x: 1.5, y: 0, z: 0.5}
-  - m_Center: {x: 47, y: -2.15, z: -4}
+  - m_Center: {x: 45, y: -2.15, z: -28}
     m_Extent: {x: 0.5, y: 0, z: 0.5}
-  - m_Center: {x: 47, y: -2.15, z: -5}
+  - m_Center: {x: 45, y: -2.15, z: -29}
     m_Extent: {x: 0.5, y: 0, z: 0.5}
   - m_Center: {x: 48, y: -2.15, z: -4}
     m_Extent: {x: 0.5, y: 0, z: 0.5}
   - m_Center: {x: 48, y: -2.15, z: -5}
     m_Extent: {x: 0.5, y: 0, z: 0.5}
+  - m_Center: {x: 59.85, y: -2.15, z: 19.5}
+    m_Extent: {x: 0.34999847, y: 0, z: 1}
   flow: {fileID: 767680808}
   progress: {fileID: 2000000103}
   stopAfterFlag: GF01_VEINS_CLEARED
@@ -45561,8 +45437,8 @@ MonoBehaviour:
   repeatText:
     tableName: UI_World
     entryKey: veins.approved.gf01_veins_shortcut.ready
-    englishFallback: Il meccanismo e gia in posizione.
-    italianFallback: Il meccanismo e gia in posizione.
+    englishFallback: "Il meccanismo \u00e8 gi\u00e0 in posizione."
+    italianFallback: "Il meccanismo \u00e8 gi\u00e0 in posizione."
   prerequisites:
     matchMode: 0
     conditions:
@@ -46626,8 +46502,8 @@ MonoBehaviour:
   complete:
     tableName: UI_World
     entryKey: veins.approved.gf01_veins_node_entry_support.done
-    englishFallback: La lastra e sui fermi. Il passaggio resta aperto.
-    italianFallback: La lastra e sui fermi. Il passaggio resta aperto.
+    englishFallback: "La lastra \u00e8 sui fermi. Il passaggio resta aperto."
+    italianFallback: "La lastra \u00e8 sui fermi. Il passaggio resta aperto."
   unavailable:
     tableName: UI_World
     entryKey: veins.approved.gf01_veins_node_entry_support.missing
@@ -47246,6 +47122,10 @@ MonoBehaviour:
     m_Extent: {x: 1, y: 0, z: 1.5}
   - m_Center: {x: 66.5, y: -5.15, z: 75}
     m_Extent: {x: 1, y: 0, z: 1.5}
+  - m_Center: {x: 66.5, y: -5.15, z: 72}
+    m_Extent: {x: 1, y: 0, z: 1.5}
+  - m_Center: {x: 66.5, y: -5.15, z: 70}
+    m_Extent: {x: 1, y: 0, z: 0.5}
   flow: {fileID: 767680803}
   progress: {fileID: 2000000103}
   stopAfterFlag: GF01_VEINS_CLEARED
@@ -47726,7 +47606,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8583607079918140853, guid: 9e4d429e64d662a21b50926f73704d2c, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -47736,11 +47616,6 @@ PrefabInstance:
 --- !u!4 &1552808873 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3613561572832378436, guid: 9e4d429e64d662a21b50926f73704d2c, type: 3}
-  m_PrefabInstance: {fileID: 1552808872}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &1552808874 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8583607079918140853, guid: 9e4d429e64d662a21b50926f73704d2c, type: 3}
   m_PrefabInstance: {fileID: 1552808872}
   m_PrefabAsset: {fileID: 0}
 --- !u!23 &1552808875 stripped
@@ -48272,8 +48147,8 @@ MonoBehaviour:
   repeatText:
     tableName: UI_World
     entryKey: veins.approved.INV_C1_VEN_OPT_01.ready
-    englishFallback: Il meccanismo e gia in posizione.
-    italianFallback: Il meccanismo e gia in posizione.
+    englishFallback: "Il meccanismo \u00e8 gi\u00e0 in posizione."
+    italianFallback: "Il meccanismo \u00e8 gi\u00e0 in posizione."
   prerequisites:
     matchMode: 0
     conditions:
@@ -48585,9 +48460,6 @@ Transform:
   - {fileID: 1133783579}
   - {fileID: 1516419126}
   - {fileID: 510657103}
-  - {fileID: 1790883600}
-  - {fileID: 1134255766}
-  - {fileID: 94908363}
   - {fileID: 734486474}
   m_Father: {fileID: 609072864}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -48995,8 +48867,8 @@ MonoBehaviour:
   complete:
     tableName: UI_World
     entryKey: veins.approved.gf01_veins_node_right_entry_support.done
-    englishFallback: La lastra e sui fermi. Il passaggio resta aperto.
-    italianFallback: La lastra e sui fermi. Il passaggio resta aperto.
+    englishFallback: "La lastra \u00e8 sui fermi. Il passaggio resta aperto."
+    italianFallback: "La lastra \u00e8 sui fermi. Il passaggio resta aperto."
   unavailable:
     tableName: UI_World
     entryKey: veins.approved.gf01_veins_node_right_entry_support.missing
@@ -49336,81 +49208,6 @@ Transform:
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 1355631246594000095, guid: 021403f13192c1098991f3bb9dd8be78, type: 3}
   m_PrefabInstance: {fileID: 1785587793}
-  m_PrefabAsset: {fileID: 0}
---- !u!1001 &1790883599
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 1642737925}
-    m_Modifications:
-    - target: {fileID: 4709631869880070457, guid: 005798682238b937abaec0e68101735e, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 0.5714286
-      objectReference: {fileID: 0}
-    - target: {fileID: 4709631869880070457, guid: 005798682238b937abaec0e68101735e, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 1.6
-      objectReference: {fileID: 0}
-    - target: {fileID: 4709631869880070457, guid: 005798682238b937abaec0e68101735e, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -31.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 4709631869880070457, guid: 005798682238b937abaec0e68101735e, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -1.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 4709631869880070457, guid: 005798682238b937abaec0e68101735e, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 39.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 4709631869880070457, guid: 005798682238b937abaec0e68101735e, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4709631869880070457, guid: 005798682238b937abaec0e68101735e, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4709631869880070457, guid: 005798682238b937abaec0e68101735e, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4709631869880070457, guid: 005798682238b937abaec0e68101735e, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4709631869880070457, guid: 005798682238b937abaec0e68101735e, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4709631869880070457, guid: 005798682238b937abaec0e68101735e, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4709631869880070457, guid: 005798682238b937abaec0e68101735e, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6366465059283779143, guid: 005798682238b937abaec0e68101735e, type: 3}
-      propertyPath: m_Name
-      value: Grata - condotto idraulico non percorribile
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 005798682238b937abaec0e68101735e, type: 3}
---- !u!4 &1790883600 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 4709631869880070457, guid: 005798682238b937abaec0e68101735e, type: 3}
-  m_PrefabInstance: {fileID: 1790883599}
-  m_PrefabAsset: {fileID: 0}
---- !u!23 &1790883601 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 7217730833845947637, guid: 005798682238b937abaec0e68101735e, type: 3}
-  m_PrefabInstance: {fileID: 1790883599}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1806637816
 GameObject:
@@ -50004,8 +49801,8 @@ MonoBehaviour:
   complete:
     tableName: UI_World
     entryKey: veins.approved.gf01_veins_node_exit_support.done
-    englishFallback: La lastra e sui fermi. Il passaggio resta aperto.
-    italianFallback: La lastra e sui fermi. Il passaggio resta aperto.
+    englishFallback: "La lastra \u00e8 sui fermi. Il passaggio resta aperto."
+    italianFallback: "La lastra \u00e8 sui fermi. Il passaggio resta aperto."
   unavailable:
     tableName: UI_World
     entryKey: veins.approved.gf01_veins_node_exit_support.missing
@@ -50583,8 +50380,8 @@ MonoBehaviour:
   complete:
     tableName: UI_World
     entryKey: veins.approved.gf01_first_battito_support.done
-    englishFallback: La lastra e sui fermi. Il passaggio resta aperto.
-    italianFallback: La lastra e sui fermi. Il passaggio resta aperto.
+    englishFallback: "La lastra \u00e8 sui fermi. Il passaggio resta aperto."
+    italianFallback: "La lastra \u00e8 sui fermi. Il passaggio resta aperto."
   unavailable:
     tableName: UI_World
     entryKey: veins.approved.gf01_first_battito_support.missing
@@ -51240,10 +51037,14 @@ MonoBehaviour:
   waterSurfaces:
   - {fileID: 1207628353}
   waterRegions:
-  - m_Center: {x: 59, y: -3.65, z: -3}
-    m_Extent: {x: 0.5, y: 0, z: 1.5}
-  - m_Center: {x: 59, y: -3.65, z: -6}
-    m_Extent: {x: 0.5, y: 0, z: 1.5}
+  - m_Center: {x: 55, y: -3.540625, z: -4}
+    m_Extent: {x: 1.5, y: 0.109375, z: 0.5}
+  - m_Center: {x: 55, y: -3.540625, z: -5}
+    m_Extent: {x: 1.5, y: 0.109375, z: 0.5}
+  - m_Center: {x: 58, y: -3.65, z: -3}
+    m_Extent: {x: 1.5, y: 0, z: 1.5}
+  - m_Center: {x: 58, y: -3.65, z: -6}
+    m_Extent: {x: 1.5, y: 0, z: 1.5}
   - m_Center: {x: 61, y: -3.65, z: -3}
     m_Extent: {x: 1.5, y: 0, z: 1.5}
   - m_Center: {x: 61, y: -3.65, z: -6}
@@ -51264,6 +51065,14 @@ MonoBehaviour:
     m_Extent: {x: 1.5, y: 0, z: 1.5}
   - m_Center: {x: 73, y: -3.65, z: -6}
     m_Extent: {x: 1.5, y: 0, z: 1.5}
+  - m_Center: {x: 76, y: -3.65, z: -4}
+    m_Extent: {x: 1.5, y: 0, z: 0.5}
+  - m_Center: {x: 76, y: -3.65, z: -5}
+    m_Extent: {x: 1.5, y: 0, z: 0.5}
+  - m_Center: {x: 79, y: -3.65, z: -4}
+    m_Extent: {x: 1.5, y: 0, z: 0.5}
+  - m_Center: {x: 79, y: -3.65, z: -5}
+    m_Extent: {x: 1.5, y: 0, z: 0.5}
   - m_Center: {x: 49.5, y: -2.4, z: -4}
     m_Extent: {x: 1, y: 0.21875, z: 0.5}
   - m_Center: {x: 49.5, y: -2.4, z: -5}
@@ -51272,14 +51081,6 @@ MonoBehaviour:
     m_Extent: {x: 1.5, y: 0.34375, z: 0.5}
   - m_Center: {x: 52, y: -3.025, z: -5}
     m_Extent: {x: 1.5, y: 0.34375, z: 0.5}
-  - m_Center: {x: 54, y: -3.525, z: -4}
-    m_Extent: {x: 0.5, y: 0.09375, z: 0.5}
-  - m_Center: {x: 54, y: -3.525, z: -5}
-    m_Extent: {x: 0.5, y: 0.09375, z: 0.5}
-  - m_Center: {x: 79.5, y: -3.65, z: -4}
-    m_Extent: {x: 1, y: 0, z: 0.5}
-  - m_Center: {x: 79.5, y: -3.65, z: -5}
-    m_Extent: {x: 1, y: 0, z: 0.5}
   - m_Center: {x: 82, y: -3.65, z: -4}
     m_Extent: {x: 1.5, y: 0, z: 0.5}
   - m_Center: {x: 82, y: -3.65, z: -5}
@@ -51799,8 +51600,8 @@ MonoBehaviour:
   complete:
     tableName: UI_World
     entryKey: veins.approved.gf01_veins_node_right_exit_support.done
-    englishFallback: La lastra e sui fermi. Il passaggio resta aperto.
-    italianFallback: La lastra e sui fermi. Il passaggio resta aperto.
+    englishFallback: "La lastra \u00e8 sui fermi. Il passaggio resta aperto."
+    italianFallback: "La lastra \u00e8 sui fermi. Il passaggio resta aperto."
   unavailable:
     tableName: UI_World
     entryKey: veins.approved.gf01_veins_node_right_exit_support.missing
@@ -51895,12 +51696,16 @@ MonoBehaviour:
   waterSurfaces:
   - {fileID: 122577560}
   waterRegions:
+  - m_Center: {x: 46.5, y: -1.55, z: -28}
+    m_Extent: {x: 1, y: 0, z: 0.5}
+  - m_Center: {x: 46.5, y: -1.55, z: -29}
+    m_Extent: {x: 1, y: 0, z: 0.5}
+  - m_Center: {x: 49, y: -1.55, z: -27}
+    m_Extent: {x: 1.5, y: 0, z: 1.5}
+  - m_Center: {x: 49, y: -1.55, z: -30}
+    m_Extent: {x: 1.5, y: 0, z: 1.5}
   - m_Center: {x: 49.5, y: -1.55, z: -25}
     m_Extent: {x: 1, y: 0, z: 0.5}
-  - m_Center: {x: 49.5, y: -1.55, z: -27}
-    m_Extent: {x: 1, y: 0, z: 1.5}
-  - m_Center: {x: 49.5, y: -1.55, z: -30}
-    m_Extent: {x: 1, y: 0, z: 1.5}
   - m_Center: {x: 49.5, y: -1.55, z: -32}
     m_Extent: {x: 1, y: 0, z: 0.5}
   - m_Center: {x: 52, y: -1.55, z: -25}
@@ -52739,8 +52544,8 @@ MonoBehaviour:
   repeatText:
     tableName: UI_World
     entryKey: veins.approved.gf01_veins_flow.ready
-    englishFallback: Il meccanismo e gia in posizione.
-    italianFallback: Il meccanismo e gia in posizione.
+    englishFallback: "Il meccanismo \u00e8 gi\u00e0 in posizione."
+    italianFallback: "Il meccanismo \u00e8 gi\u00e0 in posizione."
   prerequisites:
     matchMode: 0
     conditions:
@@ -52989,7 +52794,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.World.WorldMechanismPresentation
   openConditions:
-    matchMode: 0
+    matchMode: 1
     conditions:
     - kind: 14
       key: pz_c1_ven_04
@@ -53033,34 +52838,33 @@ MonoBehaviour:
     openPosition: {x: 0, y: -6, z: 0}
     delay: 0
     blocker: {fileID: 0}
-  - transform: {fileID: 1199369292}
+  - transform: {fileID: 681923815}
     closedPosition: {x: 63.125, y: -3.5, z: 96}
     openPosition: {x: 63.125, y: -3.5, z: 96}
     delay: 0
     blocker: {fileID: 1199369294}
-  - transform: {fileID: 1474901203}
+  - transform: {fileID: 664279442}
     closedPosition: {x: 63.25, y: -3.5, z: 95.875}
     openPosition: {x: 63.25, y: -3.5, z: 95.875}
     delay: 0
     blocker: {fileID: 1474901205}
-  - transform: {fileID: 79923999}
+  - transform: {fileID: 1837445988}
     closedPosition: {x: 64, y: -3.5, z: 95.75}
     openPosition: {x: 64, y: -3.5, z: 95.75}
     delay: 0
     blocker: {fileID: 79924001}
-  - transform: {fileID: 2101243049}
+  - transform: {fileID: 911040414}
     closedPosition: {x: 64.75, y: -3.5, z: 95.625}
     openPosition: {x: 64.75, y: -3.5, z: 95.625}
     delay: 0
     blocker: {fileID: 2101243051}
-  - transform: {fileID: 1459150756}
+  - transform: {fileID: 1126798192}
     closedPosition: {x: 66.375, y: -3.5, z: 95.5}
     openPosition: {x: 66.375, y: -3.5, z: 95.5}
     delay: 0
     blocker: {fileID: 1459150758}
   closedVisuals: []
-  openVisuals:
-  - {fileID: 1552808874}
+  openVisuals: []
   puzzleState: {fileID: 2000000110}
   duration: 3
   blockGameplayDuringAnimation: 1
@@ -53189,7 +52993,12 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 681923815}
+  - {fileID: 664279442}
+  - {fileID: 1837445988}
+  - {fileID: 911040414}
+  - {fileID: 1126798192}
   m_Father: {fileID: 767680809}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2127676552
@@ -55557,73 +55366,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.32999998, y: 2.4, z: 0.08}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!1 &121216291
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 121216292}
-  - component: {fileID: 121216294}
-  - component: {fileID: 121216293}
-  m_Layer: 2
-  m_Name: Bordo sicuro channel
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &121216292
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 121216291}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 24, y: -0.5, z: 18.5}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 734486474}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &121216293
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 121216291}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 90471d6e63fc2c85ebe32b84e5f6db4f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Mapping.MapSightSurface
-  blocksSight: 0
---- !u!65 &121216294
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 121216291}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 15.08, y: 2.4, z: 0.08}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &140837053
 GameObject:
   m_ObjectHideFlags: 0
@@ -57968,73 +57710,6 @@ BoxCollider:
   m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 0.08, y: 2.4, z: 0.32999998}
-  m_Center: {x: 0, y: 0, z: 0}
---- !u!1 &312331480
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 312331481}
-  - component: {fileID: 312331483}
-  - component: {fileID: 312331482}
-  m_Layer: 2
-  m_Name: Bordo sicuro G
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &312331481
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 312331480}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 48.5, y: -0.5, z: -26}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 734486474}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &312331482
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 312331480}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 90471d6e63fc2c85ebe32b84e5f6db4f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Mapping.MapSightSurface
-  blocksSight: 0
---- !u!65 &312331483
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 312331480}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.08, y: 2.4, z: 3.08}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &335566174
 GameObject:
@@ -62035,19 +61710,14 @@ Transform:
   - {fileID: 335566175}
   - {fileID: 1880867813}
   - {fileID: 2129053790}
-  - {fileID: 905808709}
-  - {fileID: 1749129183}
-  - {fileID: 1976526739}
-  - {fileID: 121216292}
-  - {fileID: 1315074163}
+  - {fileID: 737278328}
+  - {fileID: 339114969}
   - {fileID: 1148923161}
   - {fileID: 1534410281}
   - {fileID: 1147252332}
   - {fileID: 954621604}
-  - {fileID: 1654628808}
-  - {fileID: 806745053}
-  - {fileID: 312331481}
-  - {fileID: 2103765224}
+  - {fileID: 1674932475}
+  - {fileID: 304447191}
   - {fileID: 872162454}
   - {fileID: 638617425}
   - {fileID: 897273263}
@@ -62249,10 +61919,15 @@ Transform:
   - {fileID: 847001708}
   - {fileID: 220626686}
   - {fileID: 1017006094}
+  - {fileID: 530205296}
+  - {fileID: 1145409257}
+  - {fileID: 1315074163}
   - {fileID: 476567740}
   - {fileID: 846312065}
   - {fileID: 1309667532}
   - {fileID: 1913281121}
+  - {fileID: 226255978}
+  - {fileID: 2130643682}
   - {fileID: 1079893154}
   - {fileID: 512512452}
   - {fileID: 756163960}
@@ -62899,73 +62574,6 @@ BoxCollider:
   m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 0.08, y: 2.4, z: 0.58}
-  m_Center: {x: 0, y: 0, z: 0}
---- !u!1 &806745052
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 806745053}
-  - component: {fileID: 806745055}
-  - component: {fileID: 806745054}
-  m_Layer: 2
-  m_Name: Bordo sicuro channel
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &806745053
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 806745052}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 40, y: -0.5, z: -29.5}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 734486474}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &806745054
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 806745052}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 90471d6e63fc2c85ebe32b84e5f6db4f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Mapping.MapSightSurface
-  blocksSight: 0
---- !u!65 &806745055
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 806745052}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 17.08, y: 2.4, z: 0.08}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &811705967
 GameObject:
@@ -63770,73 +63378,6 @@ BoxCollider:
   m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 4.08, y: 2.4, z: 0.08}
-  m_Center: {x: 0, y: 0, z: 0}
---- !u!1 &905808708
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 905808709}
-  - component: {fileID: 905808711}
-  - component: {fileID: 905808710}
-  m_Layer: 2
-  m_Name: Bordo sicuro E
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &905808709
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 905808708}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 16.5, y: -0.5, z: 22}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 734486474}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &905808710
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 905808708}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 90471d6e63fc2c85ebe32b84e5f6db4f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Mapping.MapSightSurface
-  blocksSight: 0
---- !u!65 &905808711
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 905808708}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.08, y: 2.4, z: 3.08}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &909929773
 GameObject:
@@ -72615,73 +72156,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.08, y: 2.4, z: 0.83}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!1 &1654628807
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1654628808}
-  - component: {fileID: 1654628810}
-  - component: {fileID: 1654628809}
-  m_Layer: 2
-  m_Name: Bordo sicuro channel
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1654628808
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1654628807}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 41, y: -0.5, z: -27.5}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 734486474}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1654628809
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1654628807}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 90471d6e63fc2c85ebe32b84e5f6db4f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Mapping.MapSightSurface
-  blocksSight: 0
---- !u!65 &1654628810
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1654628807}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 15.08, y: 2.4, z: 0.08}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1654724273
 GameObject:
   m_ObjectHideFlags: 0
@@ -73619,73 +73093,6 @@ BoxCollider:
   m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 0.08, y: 2.4, z: 0.58}
-  m_Center: {x: 0, y: 0, z: 0}
---- !u!1 &1749129182
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1749129183}
-  - component: {fileID: 1749129185}
-  - component: {fileID: 1749129184}
-  m_Layer: 2
-  m_Name: Bordo sicuro E
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1749129183
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1749129182}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 16.5, y: -0.5, z: 17}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 734486474}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1749129184
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1749129182}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 90471d6e63fc2c85ebe32b84e5f6db4f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Mapping.MapSightSurface
-  blocksSight: 0
---- !u!65 &1749129185
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1749129182}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.08, y: 2.4, z: 3.08}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1751677501
 GameObject:
@@ -75630,73 +75037,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 12.58, y: 2.4, z: 0.08}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!1 &1976526738
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1976526739}
-  - component: {fileID: 1976526741}
-  - component: {fileID: 1976526740}
-  m_Layer: 2
-  m_Name: Bordo sicuro channel
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1976526739
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1976526738}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 31, y: -0.5, z: 20.5}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 734486474}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1976526740
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1976526738}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 90471d6e63fc2c85ebe32b84e5f6db4f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Mapping.MapSightSurface
-  blocksSight: 0
---- !u!65 &1976526741
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1976526738}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 29.08, y: 2.4, z: 0.08}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1976675606
 GameObject:
   m_ObjectHideFlags: 0
@@ -76902,73 +76242,6 @@ BoxCollider:
   m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 0.08, y: 2.4, z: 0.32999998}
-  m_Center: {x: 0, y: 0, z: 0}
---- !u!1 &2103765223
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2103765224}
-  - component: {fileID: 2103765226}
-  - component: {fileID: 2103765225}
-  m_Layer: 2
-  m_Name: Bordo sicuro G
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2103765224
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2103765223}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 48.5, y: -0.5, z: -31}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 734486474}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2103765225
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2103765223}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 90471d6e63fc2c85ebe32b84e5f6db4f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Mapping.MapSightSurface
-  blocksSight: 0
---- !u!65 &2103765226
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2103765223}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.08, y: 2.4, z: 3.08}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &2106227915
 GameObject:
@@ -99911,7 +99184,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1297788942235344128, guid: e3619b49c2483941ab945d35d23b606e, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -34.7
+      value: "-35"
       objectReference: {fileID: 0}
     - target: {fileID: 1297788942235344128, guid: e3619b49c2483941ab945d35d23b606e, type: 3}
       propertyPath: m_LocalPosition.y
@@ -100616,7 +99889,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8257113958845199393, guid: f5b52c7550d001f24a3f9803c1195f3e, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 5.5
+      value: 7.492
       objectReference: {fileID: 0}
     - target: {fileID: 8257113958845199393, guid: f5b52c7550d001f24a3f9803c1195f3e, type: 3}
       propertyPath: m_LocalPosition.y
@@ -100624,11 +99897,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8257113958845199393, guid: f5b52c7550d001f24a3f9803c1195f3e, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -12.508
+      value: -14.699997
       objectReference: {fileID: 0}
     - target: {fileID: 8257113958845199393, guid: f5b52c7550d001f24a3f9803c1195f3e, type: 3}
       propertyPath: m_LocalRotation.w
-      value: -0.00000004371139
+      value: 0.7071068
       objectReference: {fileID: 0}
     - target: {fileID: 8257113958845199393, guid: f5b52c7550d001f24a3f9803c1195f3e, type: 3}
       propertyPath: m_LocalRotation.x
@@ -100636,7 +99909,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8257113958845199393, guid: f5b52c7550d001f24a3f9803c1195f3e, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 1
+      value: -0.7071068
       objectReference: {fileID: 0}
     - target: {fileID: 8257113958845199393, guid: f5b52c7550d001f24a3f9803c1195f3e, type: 3}
       propertyPath: m_LocalRotation.z
@@ -101031,7 +100304,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8257113958845199393, guid: f5b52c7550d001f24a3f9803c1195f3e, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 21.5
+      value: 17.800003
       objectReference: {fileID: 0}
     - target: {fileID: 8257113958845199393, guid: f5b52c7550d001f24a3f9803c1195f3e, type: 3}
       propertyPath: m_LocalRotation.w
@@ -102363,7 +101636,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8257113958845199393, guid: f5b52c7550d001f24a3f9803c1195f3e, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 14.5
+      value: 8.5
       objectReference: {fileID: 0}
     - target: {fileID: 8257113958845199393, guid: f5b52c7550d001f24a3f9803c1195f3e, type: 3}
       propertyPath: m_LocalPosition.y
@@ -102375,7 +101648,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8257113958845199393, guid: f5b52c7550d001f24a3f9803c1195f3e, type: 3}
       propertyPath: m_LocalRotation.w
-      value: -0.00000004371139
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8257113958845199393, guid: f5b52c7550d001f24a3f9803c1195f3e, type: 3}
       propertyPath: m_LocalRotation.x
@@ -103107,7 +102380,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1297788942235344128, guid: e3619b49c2483941ab945d35d23b606e, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 46.6
+      value: "46.050003"
       objectReference: {fileID: 0}
     - target: {fileID: 1297788942235344128, guid: e3619b49c2483941ab945d35d23b606e, type: 3}
       propertyPath: m_LocalPosition.y
@@ -103115,7 +102388,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1297788942235344128, guid: e3619b49c2483941ab945d35d23b606e, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 13.699997
+      value: "13.150002"
       objectReference: {fileID: 0}
     - target: {fileID: 1297788942235344128, guid: e3619b49c2483941ab945d35d23b606e, type: 3}
       propertyPath: m_LocalRotation.w
@@ -103916,3 +103189,725 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 2.2, y: 1.86, z: 1.04}
   m_Center: {x: 0, y: 0.93, z: -0.05}
+--- !u!1 &226255977
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 226255978}
+  - component: {fileID: 226255980}
+  - component: {fileID: 226255979}
+  m_Layer: 2
+  m_Name: Bordo sicuro channel
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &226255978
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 226255977}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 38.5, y: -0.5, z: -29.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 734486474}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &226255979
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 226255977}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90471d6e63fc2c85ebe32b84e5f6db4f, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Mapping.MapSightSurface
+  blocksSight: 0
+--- !u!65 &226255980
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 226255977}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 14.08, y: 2.4, z: 0.08}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &304447190
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 304447191}
+  - component: {fileID: 304447193}
+  - component: {fileID: 304447192}
+  m_Layer: 2
+  m_Name: Bordo sicuro G
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &304447191
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 304447190}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 48.5, y: -0.5, z: -28.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 734486474}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &304447192
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 304447190}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90471d6e63fc2c85ebe32b84e5f6db4f, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Mapping.MapSightSurface
+  blocksSight: 0
+--- !u!65 &304447193
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 304447190}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.08, y: 2.4, z: 8.08}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &339114968
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 339114969}
+  - component: {fileID: 339114971}
+  - component: {fileID: 339114970}
+  m_Layer: 2
+  m_Name: Bordo sicuro channel
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &339114969
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 339114968}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 19.5, y: -0.5, z: 19.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 734486474}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &339114970
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 339114968}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90471d6e63fc2c85ebe32b84e5f6db4f, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Mapping.MapSightSurface
+  blocksSight: 0
+--- !u!65 &339114971
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 339114968}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.08, y: 2.4, z: 2.08}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &530205295
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 530205296}
+  - component: {fileID: 530205298}
+  - component: {fileID: 530205297}
+  m_Layer: 2
+  m_Name: Bordo sicuro channel
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &530205296
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 530205295}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 32.5, y: -0.5, z: 20.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 734486474}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &530205297
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 530205295}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90471d6e63fc2c85ebe32b84e5f6db4f, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Mapping.MapSightSurface
+  blocksSight: 0
+--- !u!65 &530205298
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 530205295}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 26.08, y: 2.4, z: 0.08}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &664279441
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 664279442}
+  m_Layer: 0
+  m_Name: Fermo invisibile del bordo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &664279442
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 664279441}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 63.25, y: -3.5, z: 95.875}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2119897572}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &681923814
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 681923815}
+  m_Layer: 0
+  m_Name: Fermo invisibile del bordo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &681923815
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 681923814}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 63.125, y: -3.5, z: 96}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2119897572}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &737278327
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 737278328}
+  - component: {fileID: 737278330}
+  - component: {fileID: 737278329}
+  m_Layer: 2
+  m_Name: Bordo sicuro E
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &737278328
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 737278327}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 16.5, y: -0.5, z: 19.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 734486474}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &737278329
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 737278327}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90471d6e63fc2c85ebe32b84e5f6db4f, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Mapping.MapSightSurface
+  blocksSight: 0
+--- !u!65 &737278330
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 737278327}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.08, y: 2.4, z: 8.08}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &911040413
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 911040414}
+  m_Layer: 0
+  m_Name: Fermo invisibile del bordo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &911040414
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 911040413}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 64.75, y: -3.5, z: 95.625}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2119897572}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1126798191
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1126798192}
+  m_Layer: 0
+  m_Name: Fermo invisibile del bordo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1126798192
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1126798191}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 66.375, y: -3.5, z: 95.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2119897572}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1145409256
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1145409257}
+  - component: {fileID: 1145409259}
+  - component: {fileID: 1145409258}
+  m_Layer: 2
+  m_Name: Bordo sicuro channel
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1145409257
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1145409256}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 25.5, y: -0.5, z: 18.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 734486474}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1145409258
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1145409256}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90471d6e63fc2c85ebe32b84e5f6db4f, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Mapping.MapSightSurface
+  blocksSight: 0
+--- !u!65 &1145409259
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1145409256}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 12.08, y: 2.4, z: 0.08}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &1674932474
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1674932475}
+  - component: {fileID: 1674932477}
+  - component: {fileID: 1674932476}
+  m_Layer: 2
+  m_Name: Bordo sicuro channel
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1674932475
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1674932474}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 45.5, y: -0.5, z: -28.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 734486474}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1674932476
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1674932474}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90471d6e63fc2c85ebe32b84e5f6db4f, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Mapping.MapSightSurface
+  blocksSight: 0
+--- !u!65 &1674932477
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1674932474}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.08, y: 2.4, z: 2.08}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &1837445987
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1837445988}
+  m_Layer: 0
+  m_Name: Fermo invisibile del bordo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1837445988
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1837445987}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 64, y: -3.5, z: 95.75}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2119897572}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1959286744
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1959286745}
+  m_Layer: 0
+  m_Name: Fermo invisibile del bordo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1959286745
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1959286744}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 49.5, y: -0.5, z: -24.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1035441909}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2130643681
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2130643682}
+  - component: {fileID: 2130643684}
+  - component: {fileID: 2130643683}
+  m_Layer: 2
+  m_Name: Bordo sicuro channel
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2130643682
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2130643681}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 39.5, y: -0.5, z: -27.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 734486474}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2130643683
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2130643681}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90471d6e63fc2c85ebe32b84e5f6db4f, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Mapping.MapSightSurface
+  blocksSight: 0
+--- !u!65 &2130643684
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2130643681}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 12.08, y: 2.4, z: 0.08}
+  m_Center: {x: 0, y: 0, z: 0}

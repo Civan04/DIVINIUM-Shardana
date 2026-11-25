@@ -13,6 +13,12 @@ MonoBehaviour:
   m_Name: GameIconCatalog
   m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.UI.GameIconCatalog
   icons:
+  - id: ability_locked
+    sprite: {fileID: 21300000, guid: fd7f64f3647be1516834f353ecf86054, type: 3}
+  - id: ability_support
+    sprite: {fileID: 21300000, guid: d15f22f4dd9b1b8afbf1bb7a8dfee211, type: 3}
+  - id: ability_vision
+    sprite: {fileID: 21300000, guid: af3ba089ac71ebcde962b83c0d75f619, type: 3}
   - id: abyss_scale
     sprite: {fileID: 21300000, guid: 06efb9e0bf91295c6ae67fc72f2c25e7, type: 3}
   - id: amber_thread

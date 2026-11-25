@@ -1123,7 +1123,7 @@ namespace DiviniumShardana.Combat
                 string detail = Localize(
                     "item.quantity",
                     "Quantity: {0}",
-                    "Quantita: {0}",
+                    "Quantit\u00e0: {0}",
                     savedItem.quantity);
                 string description = item.Description?.Resolve();
                 if (!string.IsNullOrWhiteSpace(description))
@@ -1337,7 +1337,7 @@ namespace DiviniumShardana.Combat
                     SetWarning(Localize(
                         "warning.round_incomplete",
                         "The round plan is incomplete.",
-                        "Il piano del round non e completo."));
+                        "Il piano del round non \u00e8 completo."));
                     UIAudioService.Play(UISound.Error);
                     return true;
                 }
@@ -1430,7 +1430,7 @@ namespace DiviniumShardana.Combat
                 Localize(
                     "resolution.help",
                     "Actions resolve according to Speed and priority.",
-                    "Le azioni si risolvono in base a Velocita e priorita."));
+                    "Le azioni si risolvono in base a Velocit\u00e0 e priorit\u00e0."));
             CaptureRememberedPlayerActions();
             session.BeginResolution();
             RefreshButtons();
@@ -1464,7 +1464,7 @@ namespace DiviniumShardana.Combat
                 if (!string.IsNullOrWhiteSpace(activeEncounter?.TutorialHints?.defendingEnemyId))
                     SetCombatHelp(defenseHint ?? Localize("resolution.help",
                         "Actions resolve according to Speed and priority.",
-                        "Le azioni si risolvono in base a Velocita e priorita."));
+                        "Le azioni si risolvono in base a Velocit\u00e0 e priorit\u00e0."));
                 sceneView.selectionFeedback.Executing(action, resolution.Events);
                 yield return sceneView.presentationPlayer.PlayAction(
                     action,
@@ -1547,7 +1547,7 @@ namespace DiviniumShardana.Combat
                 sceneView.resultTitleText.text = Localize("result.save_failed", "Result not saved", "Esito non salvato");
                 sceneView.resultBodyText.text = Localize("result.save_failed_body",
                     "The result could not be applied or saved. Rewards have not been applied. Retry before continuing.",
-                    "Non e stato possibile applicare o salvare l'esito. Le ricompense non sono state applicate. Riprova prima di continuare.");
+                    "Non \u00e8 stato possibile applicare o salvare l'esito. Le ricompense non sono state applicate. Riprova prima di continuare.");
                 sceneView.resultContinueLabel.text = Localize("result.retry_save", "Retry", "Riprova");
                 sceneView.rewardsView.RefreshLayout(true);
                 SelectSelectable(sceneView.resultContinueButton);
@@ -1562,7 +1562,7 @@ namespace DiviniumShardana.Combat
                         "result.victory",
                         "Victory",
                         "Vittoria");
-                    sceneView.resultBodyText.text = Localize("result.victory_body", "The enemy formation has been defeated.", "La formazione nemica e stata sconfitta.");
+                    sceneView.resultBodyText.text = Localize("result.victory_body", "The enemy formation has been defeated.", "La formazione nemica \u00e8 stata sconfitta.");
                     PopulateRewardDetails();
                     break;
                 case CombatOutcome.Escaped:
@@ -1571,7 +1571,7 @@ namespace DiviniumShardana.Combat
                         "Escaped",
                         "Fuga riuscita");
                     sceneView.resultBodyText.text = Localize("result.escaped_body", "The party left the encounter. Current Health was preserved.",
-                        "Il party ha lasciato lo scontro. La Salute attuale e stata conservata.");
+                        "Il party ha lasciato lo scontro. La Salute attuale \u00e8 stata conservata.");
                     if (committedResult.BronzeLost > 0)
                         sceneView.rewardsView.SetBronze(RewardText("bronze_lost", "Bronzo perso"), "-" + committedResult.BronzeLost);
                     break;
@@ -1588,7 +1588,7 @@ namespace DiviniumShardana.Combat
                     sceneView.resultBodyText.text = Localize(
                         "result.defeat_body",
                         "The party has fallen. Continue to choose where the journey will resume.",
-                        "Il party e caduto. Continua per scegliere da dove riprendere il viaggio.");
+                        "Il party \u00e8 caduto. Continua per scegliere da dove riprendere il viaggio.");
                     break;
             }
 
@@ -3023,12 +3023,12 @@ namespace DiviniumShardana.Combat
                     return Localize(
                         "log.victory",
                         "The enemy formation is defeated.",
-                        "La formazione nemica e sconfitta.");
+                        "La formazione nemica \u00e8 sconfitta.");
                 case CombatEventKind.Defeat:
                     return Localize(
                         "log.defeat",
                         "The party is defeated.",
-                        "Il party e sconfitto.");
+                        "Il party \u00e8 sconfitto.");
                 case CombatEventKind.Escaped:
                     return Localize(
                         "log.escaped",
@@ -3174,7 +3174,7 @@ namespace DiviniumShardana.Combat
                 return Localize(
                     "log.action_blocked",
                     "{0} cannot act.",
-                    "{0} non puo agire.",
+                    "{0} non pu\u00f2 agire.",
                     actorName);
             }
             return Localize(
@@ -3214,12 +3214,12 @@ namespace DiviniumShardana.Combat
                     return Localize(
                         "warning.bag_committed",
                         "The Bag is already committed this round.",
-                        "La Borsa e gia stata pianificata in questo round.");
+                        "La Borsa \u00e8 gi\u00e0 stata pianificata in questo round.");
                 case "heal_spent":
                     return Localize(
                         "warning.heal_spent",
                         "This character has already used the universal Heal.",
-                        "Questo personaggio ha gia usato la Cura universale.");
+                        "Questo personaggio ha gi\u00e0 usato la Cura universale.");
                 case "technique_blocked":
                     return Localize(
                         "warning.technique_blocked",
@@ -3229,7 +3229,7 @@ namespace DiviniumShardana.Combat
                     return Localize(
                         "warning.technique_spent",
                         "This Technique can be used only once per battle.",
-                        "Questa Tecnica puo essere usata una sola volta per battaglia.");
+                        "Questa Tecnica pu\u00f2 essere usata una sola volta per battaglia.");
                 case "dodge_blocked":
                     return Localize(
                         "warning.dodge_blocked",
@@ -3251,12 +3251,12 @@ namespace DiviniumShardana.Combat
                     return Localize(
                         "warning.target",
                         "That target is not compatible.",
-                        "Quel bersaglio non e compatibile.");
+                        "Quel bersaglio non \u00e8 compatibile.");
                 default:
                     return Localize(
                         "warning.action",
                         "That action cannot be planned.",
-                        "Quell'azione non puo essere pianificata.");
+                        "Quell'azione non pu\u00f2 essere pianificata.");
             }
         }
 
@@ -3475,7 +3475,7 @@ namespace DiviniumShardana.Combat
                         "Technique",
                         "Tecnica");
                 case "SpeedPercent":
-                    return Localize("modifier.speed", "Speed", "Velocita");
+                    return Localize("modifier.speed", "Speed", "Velocit\u00e0");
                 case "EvasionFlat":
                 case "EvasionUntilNextAction":
                     return Localize(

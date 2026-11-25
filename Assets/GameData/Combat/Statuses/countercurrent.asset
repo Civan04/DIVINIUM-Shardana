@@ -22,8 +22,7 @@ MonoBehaviour:
     tableName: GameData
     entryKey: status.countercurrent.description
     englishFallback: Attack and Speed -15%; pending charged techniques lose 20 Initiative.
-    italianFallback: Attacco e Velocita -15%; le tecniche caricate ancora in attesa
-      perdono 20 Iniziativa.
+    italianFallback: "Attacco e Velocit\u00e0 -15%; le tecniche caricate ancora in attesa perdono 20 Iniziativa."
   category: 1
   defaultDurationRounds: 2
   stackPolicy: 0

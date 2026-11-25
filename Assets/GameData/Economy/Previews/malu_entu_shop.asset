@@ -23,8 +23,7 @@ MonoBehaviour:
     entryKey: shop.cheatroom_malu_entu_shop.description
     englishFallback: Prototype supplies. Availability is for testing, not final campaign
       balance.
-    italianFallback: Scorte di prova. Disponibilita provvisoria, non bilanciamento
-      definitivo della campagna.
+    italianFallback: "Scorte di prova. Disponibilit\u00e0 provvisoria, non bilanciamento definitivo della campagna."
   stock:
   - item: {fileID: 11400000, guid: 65422d330df61ad0db8d19fbc512d319, type: 2}
     purchaseLimit: 0

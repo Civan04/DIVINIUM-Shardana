@@ -98,7 +98,7 @@ namespace DiviniumShardana.Puzzles
                 : PuzzleLocalization.Get(
                     "puzzle.unavailable",
                     "This mechanism is unavailable.",
-                    "Questo meccanismo non e disponibile.");
+                    "Questo meccanismo non \u00e8 disponibile.");
         }
 
         public void ApplyState(int value)

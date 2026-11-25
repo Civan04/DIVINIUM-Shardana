@@ -2787,6 +2787,9 @@ MonoBehaviour:
   - target: {fileID: 6695303808667287606}
     minimum: {x: 0.9, y: 0.04}
     maximum: {x: 0.97, y: 0.23}
+  - target: {fileID: 1760216017618767259}
+    minimum: {x: 0.15, y: 0.39}
+    maximum: {x: 0.85, y: 0.68}
   compactLayout:
   - target: {fileID: 2848848614188151563}
     minimum: {x: 0.04, y: 0.04}
@@ -2803,6 +2806,9 @@ MonoBehaviour:
   - target: {fileID: 6695303808667287606}
     minimum: {x: 0.9, y: 0.035}
     maximum: {x: 0.97, y: 0.18}
+  - target: {fileID: 1760216017618767259}
+    minimum: {x: 0.08, y: 0.67}
+    maximum: {x: 0.92, y: 0.97}
   toolsLayout: {fileID: 821909534760733857}
   logRoot: {fileID: 181954109407126889}
   logTitleText: {fileID: 1177061823496650245}

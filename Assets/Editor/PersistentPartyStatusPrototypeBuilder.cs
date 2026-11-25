@@ -126,7 +126,7 @@ namespace DiviniumShardana.Editor
                         "Il membro selezionato non ha status comuni rimovibili."),
                     ["inventory.effect_not_available"] = Pair(
                         "This effect cannot be used while exploring.",
-                        "Questo effetto non puo essere usato durante l'esplorazione."),
+                        "Questo effetto non pu\u00f2 essere usato durante l'esplorazione."),
                     ["party.status.ko"] = Pair("KO", "KO"),
                     ["party.conditions"] = Pair(
                         "Conditions",

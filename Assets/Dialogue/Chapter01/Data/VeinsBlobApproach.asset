@@ -26,8 +26,8 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_veins_blob_approach.0
-      englishFallback: Che odore e'?
-      italianFallback: Che odore e'?
+      englishFallback: "Che odore \u00e8?"
+      italianFallback: "Che odore \u00e8?"
     speakerEmotion: 5
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
@@ -43,8 +43,8 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_veins_blob_approach.1
-      englishFallback: C'e' una crosta piena di larve sulla canaletta. E si muove.
-      italianFallback: C'e' una crosta piena di larve sulla canaletta. E si muove.
+      englishFallback: "C'\u00e8 una crosta piena di larve sulla canaletta. E si muove."
+      italianFallback: "C'\u00e8 una crosta piena di larve sulla canaletta. E si muove."
     speakerEmotion: 5
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
@@ -60,8 +60,8 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_veins_blob_approach.2
-      englishFallback: Anche l'acqua si ferma li'.
-      italianFallback: Anche l'acqua si ferma li'.
+      englishFallback: "Anche l'acqua si ferma l\u00ec."
+      italianFallback: "Anche l'acqua si ferma l\u00ec."
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}

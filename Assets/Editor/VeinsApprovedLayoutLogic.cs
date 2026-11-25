@@ -70,16 +70,15 @@ namespace DiviniumShardana.Editor
                 Mechanisms();RelocateActors(actors,pickups,colony);ScenicClosures();Exits(threshold);Cameras(world,player);Lighting(world);AmbientDetails(world);Map(world,player);Audio(world,player);
                 var theme=player.GetComponent<DiviniumUiThemeContext>()??player.gameObject.AddComponent<DiviniumUiThemeContext>();theme.Configure(AssetDatabase.LoadAssetAtPath<DiviniumUiTheme>("Assets/Art/UI/DiviniumUiTheme.asset"));
                 player.gameObject.AddComponent<WorldAbilityWheel>().ConfigureTutorial(ChapterOneVeinsContentBuilder.FirstDiscoveryId);InputBindingSettingsBuilder.Build();
-                ChapterOneOpeningContentBuilder.AddText("UI_Exploration","ability.title","Abilities","Abilita");
+                ChapterOneOpeningContentBuilder.AddText("UI_Exploration","ability.title","Abilities","Abilit\u00e0");
                 ChapterOneOpeningContentBuilder.AddText("UI_Exploration","ability.confirm","Confirm","Conferma");
                 ChapterOneOpeningContentBuilder.AddText("UI_Exploration","ability.back","Back","Indietro");
                 ChapterOneOpeningContentBuilder.AddText("UI_Exploration","ability.support.missing","No nearby obstacle needs support.","Nessun ostacolo vicino richiede Sostenere.");
-                var supportHelp="Apri la ruota delle abilita e scegli Sostenere vicino alla lastra. Non serve tenere premuto.";
-                ChapterOneOpeningContentBuilder.AddText("Dialogue","ven26.first_support.wheel_help",supportHelp,supportHelp);
-                var message=new LocalizedDialogueText();message.Configure("ven26.first_support.wheel_help",supportHelp,supportHelp,"Dialogue");Dialogue("FirstSupportApproach").ConfigureCompletionMessages(new[]{message});EditorUtility.SetDirty(Dialogue("FirstSupportApproach"));
-                AdjustLine("FirstBattitoDiscovery","Credo di si'. L'accesso comincia sul fianco.","Credo di si'. La lastra ne chiude l'accesso.");
-                AdjustLine("VeinsCollectorView","Qui confluiscono piu canali. La passerella a destra continua.","Qui confluiscono piu canali. La banchina continua tutt'intorno.");
-                AdjustLine("DamApproach","Oltre queste paratie c'e' l'esterno.","Le Bocche sono oltre questa vasca. Dobbiamo abbassare l'acqua.");
+                var supportHelp="Apri la ruota delle abilit\u00e0 e scegli Sostenere vicino alla lastra. Non serve tenere premuto.";
+                var message=VeinsDungeonDialogueBuilder.Text("ven26.first_support.wheel_help",supportHelp);Dialogue("FirstSupportApproach").ConfigureCompletionMessages(new[]{message});EditorUtility.SetDirty(Dialogue("FirstSupportApproach"));
+                AdjustLine("FirstBattitoDiscovery","Credo di s\u00ec. L'accesso comincia sul fianco.","Credo di s\u00ec. La lastra ne chiude l'accesso.");
+                AdjustLine("VeinsCollectorView","Qui confluiscono pi\u00f9 canali. La passerella a destra continua.","Qui confluiscono pi\u00f9 canali. La banchina continua tutt'intorno.");
+                AdjustLine("DamApproach","Oltre queste paratie c'\u00e8 l'esterno.","Le Bocche sono oltre questa vasca. Dobbiamo abbassare l'acqua.");
                 AdjustLine("DamApproach","Apriamole.","Proviamo il comando.");
                 var stage=Object.FindFirstObjectByType<CombatWorldStage>();var sd=new SerializedObject(stage);var renderers=sd.FindProperty("explorationVisuals");
                 var all=world.GetComponentsInChildren<Renderer>(true).Concat(scene.GetRootGameObjects().Where(v=>v.name=="Chapter 01 - Generated Content").SelectMany(v=>v.GetComponentsInChildren<Renderer>(true))).Distinct().ToArray();
@@ -92,7 +91,7 @@ namespace DiviniumShardana.Editor
         private static void AdjustLine(string name,string oldText,string value)
         {
             var dialogue=Dialogue(name);var node=dialogue.Nodes.Single(n=>n.text!=null&&(n.text.ItalianFallback==oldText||n.text.ItalianFallback==value));
-            string key="ven26.approved."+name+"."+node.nodeId;ChapterOneOpeningContentBuilder.AddText("Dialogue",key,value,value);node.text.Configure(key,value,value);EditorUtility.SetDirty(dialogue);
+            string key="ven26.approved."+name+"."+node.nodeId;node.text=VeinsDungeonDialogueBuilder.Text(key,value);EditorUtility.SetDirty(dialogue);
         }
         private static WorldMechanismPresentation Gate(string name,StoryConditionSet condition,bool support=false)
         {
@@ -109,7 +108,7 @@ namespace DiviniumShardana.Editor
             var c=layout.plan.commands.Single(v=>v.id==planId);Vector3 inward=c.wall=="east"?Vector3.left:c.wall=="west"?Vector3.right:Vector3.back;
             float floor=Height(c.at[0]+inward.x*.03f,c.at[1]-inward.z*.03f);var t=Group(logicRoot,caption,At(c.at[0],c.at[1],floor)+Vector3.up*1.15f);
             var trigger=t.gameObject.AddComponent<SphereCollider>();trigger.isTrigger=true;trigger.radius=.5f;
-            var action=t.gameObject.AddComponent<ContextualWorldInteractable>();action.Configure(id,perception,Text(id,caption),Text(id+".ready","Il meccanismo e gia in posizione."),conditions,exploration,flag,visual:preview,presentation:dialogue);
+            var action=t.gameObject.AddComponent<ContextualWorldInteractable>();action.Configure(id,perception,Text(id,caption),Text(id+".ready","Il meccanismo \u00e8 gi\u00e0 in posizione."),conditions,exploration,flag,visual:preview,presentation:dialogue);
             float yaw=c.wall=="east"?90:c.wall=="west"?-90:0;if(planId=="K")yaw+=180;
             if(UsesConsole(c))MountConsole(c,t,action);
             else{
@@ -130,7 +129,7 @@ namespace DiviniumShardana.Editor
         private static void Support(string gate,string id,float x,float y,float actorX,float actorY,StoryConditionSet requires)
         {
             var motion=Gate(gate,All(Done(id)),true);var t=Group(logicRoot,"Sostenere - "+gate,At(x,y)+Vector3.up*.2f);var col=t.gameObject.AddComponent<SphereCollider>();col.isTrigger=true;col.radius=.5f;
-            var support=t.gameObject.AddComponent<CompanionSupportInteractable>();support.Configure(follower,exploration,motion,Group(logicRoot,"Jonah - "+gate,At(actorX,actorY)),Text(id,"Sostenere"),Text(id+".done","La lastra e sui fermi. Il passaggio resta aperto."),Text(id+".missing","Serve Jonah e spazio per raggiungere la lastra."),Text(id+".retry","Impossibile salvare. Interagisci di nuovo per riprovare."));support.ConfigureRequirements(id,requires);support.ConfigureLayoutMigration(false);support.ConfigureAbilitySelection(true);support.ConfigureLineOfSight(Group(t,"Lato raggiungibile",t.position+Vector3.up*.8f));
+            var support=t.gameObject.AddComponent<CompanionSupportInteractable>();support.Configure(follower,exploration,motion,Group(logicRoot,"Jonah - "+gate,At(actorX,actorY)),Text(id,"Sostenere"),Text(id+".done","La lastra \u00e8 sui fermi. Il passaggio resta aperto."),Text(id+".missing","Serve Jonah e spazio per raggiungere la lastra."),Text(id+".retry","Impossibile salvare. Interagisci di nuovo per riprovare."));support.ConfigureRequirements(id,requires);support.ConfigureLayoutMigration(false);support.ConfigureAbilitySelection(true);support.ConfigureLineOfSight(Group(t,"Lato raggiungibile",t.position+Vector3.up*.8f));
         }
         private static void Mechanisms()
         {
@@ -176,21 +175,21 @@ namespace DiviniumShardana.Editor
         {
             var t=Group(logicRoot,name,Vector3.zero);var motion=t.gameObject.AddComponent<WorldMechanismPresentation>();var parts=renderers.Select(r=>new MovingMechanismPart{transform=r.transform,closedPosition=r.transform.localPosition,openPosition=r.transform.localPosition+Vector3.down*6}).ToList();
             if(entryBarriers.TryGetValue(zone,out var blockers))foreach(var b in blockers){var target=Group(t,"Fermo invisibile del bordo",b.transform.position);parts.Add(new MovingMechanismPart{transform=target,closedPosition=target.localPosition,openPosition=target.localPosition,blocker=b});}
-            var stairs=zone=="Q"?new[]{artRoot.Find("VeinsDamDescent").gameObject}:Array.Empty<GameObject>();
-            motion.Configure(condition,exploration,parts.ToArray(),3,visibleWhenOpen:stairs,legacyOwner:puzzleState,blockDuringAnimation:true);motions[name]=motion;
+            motion.Configure(condition,exploration,parts.ToArray(),3,legacyOwner:puzzleState,blockDuringAnimation:true);motions[name]=motion;
         }
         private static void RelocateActors(WorldEncounterActor[] actors,WorldPickupInteractable[] pickups,VeinsColonyService colony)
         {
             foreach(var actor in actors){Vector2 p;Vector2 safe;
-                switch(actor.WorldEncounterId){case "gf01_veins_patrol":p=new Vector2(54,138);safe=new Vector2(43,135);break;case "gf01_veins_checkpoint":p=new Vector2(112,97);safe=new Vector2(112,103);break;case "gf01_veins_outlet_guard":p=new Vector2(112,55);safe=new Vector2(109.5f,62);break;case "gf01_veins_maintenance_elite":p=new Vector2(112,116);safe=new Vector2(112,108);break;default:p=actor.name.Contains("Blob")?new Vector2(98,117):new Vector2(58,119);safe=p+Vector2.down*2;break;}
+                switch(actor.WorldEncounterId){case "gf01_veins_patrol":p=new Vector2(54,138);safe=new Vector2(43,135);break;case "gf01_veins_checkpoint":p=new Vector2(112,97);safe=new Vector2(112,103);break;case "gf01_veins_outlet_guard":p=new Vector2(112,55);safe=new Vector2(109.5f,62);break;case "gf01_veins_maintenance_elite":p=new Vector2(112,117.4f);safe=new Vector2(112,108);break;default:p=actor.name.Contains("Blob")?new Vector2(98,117):new Vector2(58,119);safe=p+Vector2.down*2;break;}
                 actor.transform.SetPositionAndRotation(At(p.x,p.y)+Vector3.up*.025f,Quaternion.identity);var s=new SerializedObject(actor);var point=s.FindProperty("safeReturnPoint").objectReferenceValue as Transform;if(point!=null)point.position=At(safe.x,safe.y)+Vector3.up*.03f;
+                if(actor.WorldEncounterId=="gf01_veins_maintenance_elite")actor.transform.rotation=Quaternion.Euler(0,180,0);
                 var sprites=actor.GetComponentsInChildren<PlayerSpritePresenter>(true).Select(v=>v.transform.parent).Distinct().ToArray();
                 if(actor.WorldEncounterId=="gf01_veins_patrol")for(int i=0;i<sprites.Length;i++)sprites[i].position=At(54,i==0?135.2f:140.8f);
                 if(actor.WorldEncounterId=="gf01_veins_checkpoint"||actor.WorldEncounterId=="gf01_veins_outlet_guard")for(int i=0;i<sprites.Length;i++)sprites[i].position=At(i==0?109.4f:114.6f,p.y);
                 var b=actor.GetComponent<BoxCollider>();if(b!=null&&actor.WorldEncounterId!="gf01_veins_maintenance_elite"){b.center=Vector3.up;b.isTrigger=true;b.size=actor.WorldEncounterId=="gf01_veins_patrol"?new Vector3(2,3,12):actor.WorldEncounterId=="gf01_veins_checkpoint"?new Vector3(20,3,2):new Vector3(8,3,2);}
             }
-            var pos=new[]{At(49,152),At(98,164.2f,-3),At(53,162)};
-            foreach(var pickup in pickups){int i=pickup.PickupId==ChapterOneVeinsContentBuilder.BandageReserveId?0:pickup.PickupId==ChapterOneVeinsContentBuilder.CorePickupId?1:2;pickup.transform.position=pos[i]+Vector3.up*.025f;if(i==2)pickup.transform.rotation=Quaternion.Euler(0,-90,0);if(i==1){var drained=new StoryConditionSet();drained.Configure(StoryConditionMatchMode.Any,new[]{Done(ChapterOneVeinsContentBuilder.DrainId),Done(ChapterOneVeinsContentBuilder.DamId)});pickup.ConfigureAccess(drained);}}
+            var pos=new[]{At(49,153.4f),At(98,165.4f,-3),At(51.6f,162)};
+            foreach(var pickup in pickups){int i=pickup.PickupId==ChapterOneVeinsContentBuilder.BandageReserveId?0:pickup.PickupId==ChapterOneVeinsContentBuilder.CorePickupId?1:2;pickup.transform.position=pos[i]+Vector3.up*.025f;pickup.transform.rotation=Quaternion.Euler(0,i==2?-90:180,0);if(i==1){var drained=new StoryConditionSet();drained.Configure(StoryConditionMatchMode.Any,new[]{Done(ChapterOneVeinsContentBuilder.DrainId),Done(ChapterOneVeinsContentBuilder.DamId)});pickup.ConfigureAccess(drained);}}
             colony.transform.position=At(53,116);peacefulColony.position=colony.transform.position;
             // The retained colony service owns healing and its quest state; no shop or extra reward is introduced.
             foreach(var c in colony.GetComponentsInChildren<Collider>())if(c is SphereCollider sphere)sphere.radius=1;
@@ -199,9 +198,6 @@ namespace DiviniumShardana.Editor
         {
             var upper=Native(artRoot,"VeinsServiceDoor",At(7.5f,104),180);upper.name="Porta chiusa - stanza di servizio settentrionale";
             var south=Native(artRoot,"VeinsServiceDoor",At(78,169),90);south.name="Porta scenografica opposta alla scorciatoia K";
-            foreach(var point in new[]{new Vector3(14,94,0),new Vector3(14,188,0),new Vector3(105,114,90)}){
-                var grate=Native(artRoot,"VeinsPatrolGrate",At(point.x,point.y)-Vector3.up*1.5f,point.z);grate.name="Grata - condotto idraulico non percorribile";grate.localScale=new Vector3(2f/3.5f,1.6f,1);
-            }
         }
         private static void Exits(WorldStoryThreshold original)
         {

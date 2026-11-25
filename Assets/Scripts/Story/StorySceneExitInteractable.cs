@@ -114,7 +114,7 @@ namespace DiviniumShardana.Story
                 return StoryLocalization.Get(
                     "exit.unavailable",
                     "The destination is currently unavailable.",
-                    "La destinazione non e disponibile al momento.");
+                    "La destinazione non \u00e8 disponibile al momento.");
             }
 
             UIAudioService.Play(UISound.Submit);

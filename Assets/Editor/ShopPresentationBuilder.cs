@@ -302,7 +302,7 @@ namespace DiviniumShardana.Editor
                 new[]{"confirm.buy", "Buy {0} x{1} for {2} Bronze?", "Acquistare {0} x{1} per {2} Bronzo?"},
                 new[]{"confirm.sell", "Sell {0} x{1} for {2} Bronze?", "Vendere {0} x{1} per {2} Bronzo?"},
                 new[]{"feedback.sold", "Sale completed.", "Vendita completata."},
-                new[]{"not_sellable", "This good cannot be sold.", "Questo oggetto non puo essere venduto."},
+                new[]{"not_sellable", "This good cannot be sold.", "Questo oggetto non pu\u00f2 essere venduto."},
                 new[]{"bronze_full", "You cannot carry any more Bronze.", "Hai raggiunto il limite di Bronzo."},
                 new[]{"changed", "The goods or price have changed. Check the transaction again.", "Gli oggetti o il prezzo sono cambiati. Ricontrolla la transazione."},
                 new[]{"sellable_quantity", "{0} available", "{0} disponibili"}};

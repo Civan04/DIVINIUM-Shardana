@@ -28,8 +28,8 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_first_battito_discovery.0
-      englishFallback: La parete continua... ma dietro c'e' uno spazio vuoto.
-      italianFallback: La parete continua... ma dietro c'e' uno spazio vuoto.
+      englishFallback: "The wall looks solid... but there's a hollow space behind it."
+      italianFallback: "La parete continua... ma dietro c'\u00e8 uno spazio vuoto."
     speakerEmotion: 4
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
@@ -45,7 +45,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_first_battito_discovery.1
-      englishFallback: Un vano di servizio?
+      englishFallback: "A service room?"
       italianFallback: Un vano di servizio?
     speakerEmotion: 0
     protagonistEmotion: 0
@@ -62,8 +62,8 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.approved.FirstBattitoDiscovery.line_2
-      englishFallback: Credo di si'. La lastra ne chiude l'accesso.
-      italianFallback: Credo di si'. La lastra ne chiude l'accesso.
+      englishFallback: "I think so. The slab is blocking the entrance."
+      italianFallback: "Credo di s\u00ec. La lastra ne chiude l'accesso."
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
@@ -79,7 +79,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_first_battito_discovery.3
-      englishFallback: Vediamo dove porta.
+      englishFallback: "Let's see where it leads."
       italianFallback: Vediamo dove porta.
     speakerEmotion: 0
     protagonistEmotion: 0
@@ -110,5 +110,5 @@ MonoBehaviour:
   completionMessages:
   - tableName: Dialogue
     entryKey: ven26.first.objective
-    englishFallback: Raggiungi il comando nel vano di servizio.
+    englishFallback: "Reach the control in the service room."
     italianFallback: Raggiungi il comando nel vano di servizio.

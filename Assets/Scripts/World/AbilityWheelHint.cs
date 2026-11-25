@@ -1,5 +1,6 @@
 using DiviniumShardana.UI;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace DiviniumShardana.World
 {
@@ -7,10 +8,11 @@ namespace DiviniumShardana.World
     {
         private InputGlyphDisplay glyph;
         private string action;
-        public void Configure(InputGlyphDisplay display, string path) { glyph = display; action = path; }
+        private InputAction configuredAction;
+        public void Configure(InputGlyphDisplay display, string path, InputAction source = null) { glyph = display; action = path; configuredAction = source; }
         private void Update()
         {
-            var path = UIInputHints.ResolvePath(UIInputHints.FindAction(action), UIInputHints.UsesGamepad);
+            var path = UIInputHints.ResolvePath(configuredAction ?? UIInputHints.FindAction(action), UIInputHints.UsesGamepad);
             glyph?.SetControlPath(path, UIInputHints.Label(path));
         }
     }

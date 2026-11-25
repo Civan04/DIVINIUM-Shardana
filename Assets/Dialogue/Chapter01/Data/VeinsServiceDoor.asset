@@ -26,7 +26,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_veins_service_door.0
-      englishFallback: Sei passato da questa porta?
+      englishFallback: "Did you come through this door?"
       italianFallback: Sei passato da questa porta?
     speakerEmotion: 0
     protagonistEmotion: 0
@@ -43,8 +43,8 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_veins_service_door.1
-      englishFallback: Si'. Si e' richiusa dietro di me. Da questo lato non si apre.
-      italianFallback: Si'. Si e' richiusa dietro di me. Da questo lato non si apre.
+      englishFallback: "Yes. It shut behind me. It won't open from this side."
+      italianFallback: "S\u00ec. Si \u00e8 richiusa dietro di me. Da questo lato non si apre."
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
@@ -60,7 +60,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_veins_service_door.2
-      englishFallback: Quindi dobbiamo trovare un'altra strada.
+      englishFallback: "Then we need another way out."
       italianFallback: Quindi dobbiamo trovare un'altra strada.
     speakerEmotion: 0
     protagonistEmotion: 0
@@ -77,7 +77,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_veins_service_door.3
-      englishFallback: Il canale prosegue. Seguiamolo.
+      englishFallback: "The channel keeps going. Let's follow it."
       italianFallback: Il canale prosegue. Seguiamolo.
     speakerEmotion: 0
     protagonistEmotion: 0

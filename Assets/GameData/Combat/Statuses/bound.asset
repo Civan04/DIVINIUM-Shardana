@@ -22,7 +22,7 @@ MonoBehaviour:
     tableName: GameData
     entryKey: status.bound.description
     englishFallback: Speed -25%; cannot Dodge or Escape.
-    italianFallback: Velocita -25%; non puo Schivare o Fuggire.
+    italianFallback: "Velocit\u00e0 -25%; non pu\u00f2 Schivare o Fuggire."
   category: 1
   defaultDurationRounds: 2
   stackPolicy: 0

@@ -482,7 +482,7 @@ namespace DiviniumShardana.Economy
             sceneView.quantityLabelText.text = Localize(
                 "quantity",
                 "Quantity",
-                "Quantita");
+                "Quantit\u00e0");
             sceneView.decreaseQuantityLabel.text = "-";
             sceneView.increaseQuantityLabel.text = "+";
             sceneView.helpText.text = Localize(
@@ -552,7 +552,7 @@ namespace DiviniumShardana.Economy
                 ItemDefinition item = listedItems[i];
                 ShopStockEntry entry = activeShop.FindEntry(item.ItemId);
                 string availability = selling ? (item.IsSellable ? Localize("sellable_quantity", "{0} available", "{0} disponibili",
-                    shopService.Inventory.GetQuantity(item.ItemId)) : Localize("not_sellable", "This good cannot be sold.", "Questo oggetto non puo essere venduto.")) :
+                    shopService.Inventory.GetQuantity(item.ItemId)) : Localize("not_sellable", "This good cannot be sold.", "Questo oggetto non pu\u00f2 essere venduto.")) :
                     ResolveAvailability(entry, shopService.IsUnlocked(entry));
                 int price = selling ? item.SalePrice : item.PurchasePrice;
                 stockItems[i].Bind(item.DisplayName.Resolve(), availability,
@@ -676,17 +676,17 @@ namespace DiviniumShardana.Economy
                 DiviniumUiPalette.InactiveText(sceneView);
             if (!unlocked)
             {
-                sceneView.feedbackText.text = selling ? Localize("not_sellable", "This good cannot be sold.", "Questo oggetto non puo essere venduto.") : Localize(
+                sceneView.feedbackText.text = selling ? Localize("not_sellable", "This good cannot be sold.", "Questo oggetto non pu\u00f2 essere venduto.") : Localize(
                     "locked",
                     "This good is not available yet.",
-                    "Questa merce non e ancora disponibile.");
+                    "Questa merce non \u00e8 ancora disponibile.");
             }
             else if (remaining <= 0)
             {
                 sceneView.feedbackText.text = Localize(
                     "out_of_stock",
                     "This good is sold out.",
-                    "Questa merce e esaurita.");
+                    "Questa merce \u00e8 esaurita.");
             }
             else if (GetMaximumQuantity() <= 0)
             {
@@ -813,17 +813,17 @@ namespace DiviniumShardana.Economy
                     return Localize(
                         key,
                         "This good is not available yet.",
-                        "Questa merce non e ancora disponibile.");
+                        "Questa merce non \u00e8 ancora disponibile.");
                 case "not_purchasable":
                     return Localize(
                         key,
                         "This good cannot be purchased.",
-                        "Questa merce non puo essere acquistata.");
+                        "Questa merce non pu\u00f2 essere acquistata.");
                 case "out_of_stock":
                     return Localize(
                         key,
                         "This good is sold out.",
-                        "Questa merce e esaurita.");
+                        "Questa merce \u00e8 esaurita.");
                 case "inventory_full":
                     return Localize(
                         key,
@@ -835,7 +835,7 @@ namespace DiviniumShardana.Economy
                         "Not enough Bronze.",
                         "Bronzo insufficiente.");
                 case "not_sellable":
-                    return Localize(key, "This good cannot be sold.", "Questo oggetto non puo essere venduto.");
+                    return Localize(key, "This good cannot be sold.", "Questo oggetto non pu\u00f2 essere venduto.");
                 case "bronze_full":
                     return Localize(key, "You cannot carry any more Bronze.", "Hai raggiunto il limite di Bronzo.");
                 case "changed":

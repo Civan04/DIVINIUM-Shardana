@@ -22,7 +22,8 @@ namespace DiviniumShardana.Editor
             "element_neutral", "element_fire", "element_water", "element_earth", "element_air", "element_philotes", "element_neikos",
             "nature_human", "nature_angelic", "nature_demonic", "nature_human_angelic", "nature_human_demonic", "nature_angelic_demonic",
             "identity_unknown", "structure_artificial",
-            "map_shop", "map_inn", "map_npc", "map_quest", "map_exit", "map_landmark", "map_city", "map_home", "map_camp", "map_selection", "experience"
+            "map_shop", "map_inn", "map_npc", "map_quest", "map_exit", "map_landmark", "map_city", "map_home", "map_camp", "map_selection", "experience",
+            "ability_vision", "ability_support", "ability_locked"
         };
         public static readonly string[] Objects = {
             "bronze_powder", "clear_infusion", "golden_sip", "linen_bandage", "medicinal_poultice", "memory_fragment", "preserved_breath",

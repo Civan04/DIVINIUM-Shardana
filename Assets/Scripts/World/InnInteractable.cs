@@ -110,12 +110,12 @@ namespace DiviniumShardana.World
                     return Localize(
                         "feedback.no_party",
                         "There is no active party to heal.",
-                        "Non c'e un party attivo da curare.");
+                        "Non c'\u00e8 un party attivo da curare.");
                 default:
                     return Localize(
                         "feedback.unavailable",
                         "The inn is unavailable.",
-                        "La locanda non e disponibile.");
+                        "La locanda non \u00e8 disponibile.");
             }
         }
 

@@ -222,7 +222,7 @@ namespace DiviniumShardana.Editor
             LocalizedWorldText description = WorldText(
                 "poi.prototype_memory_stone.description",
                 "Most of the inscription was removed, but one name resisted the chisel.",
-                "Quasi tutta l'iscrizione e stata rimossa, ma un nome ha resistito allo scalpello.");
+                "Quasi tutta l'iscrizione \u00e8 stata rimossa, ma un nome ha resistito allo scalpello.");
             WorldPointOfInterestInteractable pointOfInterest =
                 root.GetComponent<
                     WorldPointOfInterestInteractable>();
@@ -486,7 +486,7 @@ namespace DiviniumShardana.Editor
                 "Luogo di sosta",
                 "marker.route_rest_site.description",
                 "A safe place where the active Party can recover.",
-                "Un luogo sicuro dove il Party attivo puo recuperare.",
+                "Un luogo sicuro dove il Party attivo pu\u00f2 recuperare.",
                 new Vector3(-9f, 0.4f, 2f),
                 MapMarkerCategory.Service,
                 new Color(0.82f, 0.5f, 0.12f, 1f));
@@ -498,7 +498,7 @@ namespace DiviniumShardana.Editor
                 "Scorciatoia di manutenzione",
                 "marker.route_shortcut.description",
                 "A gate that permanently opens a shorter passage.",
-                "Un cancello che apre permanentemente un passaggio piu breve.",
+                "Un cancello che apre permanentemente un passaggio pi\u00f9 breve.",
                 new Vector3(9f, 1f, -1f),
                 MapMarkerCategory.Landmark,
                 new Color(0.78f, 0.63f, 0.36f, 1f));
@@ -663,7 +663,7 @@ namespace DiviniumShardana.Editor
                         "Esamina {0}"),
                     ["poi.unavailable"] = Pair(
                         "This point of interest cannot be examined.",
-                        "Questo punto di interesse non puo essere esaminato."),
+                        "Questo punto di interesse non pu\u00f2 essere esaminato."),
                     ["poi.discovered"] = Pair(
                         "Point of interest discovered: {0}. {1}",
                         "Punto di interesse scoperto: {0}. {1}"),
@@ -675,10 +675,10 @@ namespace DiviniumShardana.Editor
                         "Apri {0}"),
                     ["shortcut.unavailable"] = Pair(
                         "This shortcut cannot be opened.",
-                        "Questa scorciatoia non puo essere aperta."),
+                        "Questa scorciatoia non pu\u00f2 essere aperta."),
                     ["shortcut.already_open"] = Pair(
                         "The shortcut is already open.",
-                        "La scorciatoia e gia aperta."),
+                        "La scorciatoia \u00e8 gi\u00e0 aperta."),
                     ["shortcut.opened"] = Pair(
                         "Shortcut opened: {0}.",
                         "Scorciatoia aperta: {0}."),
@@ -693,10 +693,10 @@ namespace DiviniumShardana.Editor
                         "Il party non ha bisogno di cure."),
                     ["rest_site.no_party"] = Pair(
                         "There is no active party to recover.",
-                        "Non c'e un party attivo da curare."),
+                        "Non c'\u00e8 un party attivo da curare."),
                     ["rest_site.unavailable"] = Pair(
                         "This rest site is unavailable.",
-                        "Questo luogo di sosta non e disponibile."),
+                        "Questo luogo di sosta non \u00e8 disponibile."),
                     ["party_comment.format"] = Pair(
                         "{0}: {1}",
                         "{0}: {1}"),
@@ -705,7 +705,7 @@ namespace DiviniumShardana.Editor
                         "Pietra della memoria consunta"),
                     ["poi.prototype_memory_stone.description"] = Pair(
                         "Most of the inscription was removed, but one name resisted the chisel.",
-                        "Quasi tutta l'iscrizione e stata rimossa, ma un nome ha resistito allo scalpello."),
+                        "Quasi tutta l'iscrizione \u00e8 stata rimossa, ma un nome ha resistito allo scalpello."),
                     ["shortcut.prototype_route_gate.name"] = Pair(
                         "Maintenance Gate",
                         "Cancello di manutenzione"),
@@ -734,13 +734,13 @@ namespace DiviniumShardana.Editor
                         "Luogo di sosta"),
                     ["marker.route_rest_site.description"] = Pair(
                         "A safe place where the active Party can recover.",
-                        "Un luogo sicuro dove il Party attivo puo recuperare."),
+                        "Un luogo sicuro dove il Party attivo pu\u00f2 recuperare."),
                     ["marker.route_shortcut.name"] = Pair(
                         "Maintenance Shortcut",
                         "Scorciatoia di manutenzione"),
                     ["marker.route_shortcut.description"] = Pair(
                         "A gate that permanently opens a shorter passage.",
-                        "Un cancello che apre permanentemente un passaggio piu breve.")
+                        "Un cancello che apre permanentemente un passaggio pi\u00f9 breve.")
                 });
         }
 

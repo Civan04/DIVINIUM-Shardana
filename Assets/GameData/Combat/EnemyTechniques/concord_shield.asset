@@ -23,7 +23,7 @@ MonoBehaviour:
     tableName: GameData
     entryKey: technique.enemy.concord_shield.description
     englishFallback: Protects the most vulnerable ally.
-    italianFallback: Protegge l'alleato piu vulnerabile.
+    italianFallback: "Protegge l'alleato pi\u00f9 vulnerabile."
   unlockLevel: 1
   requiredProgressFlag: 
   energyCost: 25

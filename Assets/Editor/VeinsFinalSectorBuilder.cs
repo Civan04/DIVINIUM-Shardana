@@ -116,7 +116,7 @@ namespace DiviniumShardana.Editor
             block.gameObject.layer=0;
             var motion=t.gameObject.AddComponent<WorldMechanismPresentation>();motion.Configure(Conditions(C(StoryConditionKind.EnvironmentalInteractionCompleted,id)),state,new[]{new MovingMechanismPart{transform=leaf,closedPosition=Vector3.zero,openPosition=Vector3.up*3.2f,blocker=block}},1.2f,blockDuringAnimation:true);
             var handle=Group(root,"Sostenere lastra "+label,prompt);var trigger=handle.gameObject.AddComponent<SphereCollider>();trigger.isTrigger=true;trigger.radius=.45f;var action=handle.gameObject.AddComponent<CompanionSupportInteractable>();
-            action.Configure(follower,state,motion,Group(root,"Posizione Jonah "+label,actor),Text("support."+label,"Sostenere la lastra"),Text("support.done","La lastra e' sui fermi. Il passaggio resta aperto."),Text("support.missing","Serve Jonah vicino alla lastra."),Text("support.retry","Impossibile salvare. La lastra resta sui fermi: interagisci per riprovare."));
+            action.Configure(follower,state,motion,Group(root,"Posizione Jonah "+label,actor),Text("support."+label,"Sostenere la lastra"),Text("support.done","La lastra \u00e8 sui fermi. Il passaggio resta aperto."),Text("support.missing","Serve Jonah vicino alla lastra."),Text("support.retry","Impossibile salvare. La lastra resta sui fermi: interagisci per riprovare."));
             action.ConfigureRequirements(id,requires);action.ConfigureLayoutMigration(false);action.ConfigureLineOfSight(Group(handle,"Punto visibile della lastra",sight));
         }
         private static void Reaction(Transform root,string n,Vector3 p,Vector3 size,DialogueAsset dialogue,WorldMechanismPresentation wait,StoryConditionSet requires)
@@ -141,7 +141,7 @@ namespace DiviniumShardana.Editor
         }
         private static void UpdateNodeDialogue(DialogueAsset dialogue)
         {
-            var nodes=dialogue.Nodes.ToList();string[] lines={"Dietro la parete c'e' un corridoio. Gira intorno al tratto crollato.","I vecchi accessi sono ostruiti. Posso sollevare le lastre e fissarle sui fermi."};int i=0;
+            var nodes=dialogue.Nodes.ToList();string[] lines={"Dietro la parete c'\u00e8 un corridoio. Gira intorno al tratto crollato.","I vecchi accessi sono ostruiti. Posso sollevare le lastre e fissarle sui fermi."};int i=0;
             foreach(var n in nodes.Where(n=>n.type==DialogueNodeType.Line)){string key="ven26.final.discovery."+i;ChapterOneOpeningContentBuilder.AddText("Dialogue",key,lines[i],lines[i]);n.text=new LocalizedDialogueText();n.text.Configure(key,lines[i],lines[i]);i++;}
             dialogue.Configure(dialogue.ConversationId,dialogue.PresentationMode,dialogue.ProtagonistProfile,dialogue.VisualNovelBackground,dialogue.StartNodeId,nodes);EditorUtility.SetDirty(dialogue);
         }

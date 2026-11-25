@@ -30,6 +30,7 @@ namespace DiviniumShardana.World
         [SerializeField] private bool requiresAbilitySelection;
         public void ConfigureAbilitySelection(bool required) => requiresAbilitySelection = required;
         public string InteractionId => interactionId;
+        public WorldMechanismPresentation AbilityPresentation => presentation;
         public Transform InteractionTransform => transform;
         public bool IsCompleted => state != null && state.IsInteractionCompleted(interactionId);
         public bool IsBusy => routine != null;

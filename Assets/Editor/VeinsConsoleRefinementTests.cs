@@ -28,7 +28,7 @@ namespace DiviniumShardana.Editor
                 Assert.That(renderers.Max(r=>r.bounds.max.y)-renderers.Min(r=>r.bounds.min.y),Is.EqualTo(1.86f).Within(.025f));
                 Physics.SyncTransforms();var layout=VeinsApprovedLayoutBuilder.ReadLayout();var bounds=body.bounds;
                 if(room=="B"){
-                    var plan=layout.plan.rooms.Single(r=>r.id=="B");var center=VeinsApprovedLayoutBuilder.At(plan.at[0],plan.at[1]);
+                    var plan=layout.plan.rooms.Single(r=>r.id=="B");var center=VeinsApprovedLayoutBuilder.At(plan.box[0]+plan.box[2]/2,plan.box[1]+.5f);
                     Assert.That(Vector3.Distance(terminal.position,center),Is.LessThan(.01f));Assert.That(Vector3.Distance(action.transform.position,center+Vector3.up*1.15f),Is.LessThan(.01f));
                     Assert.That(layout.plan.commands.Single(c=>c.id=="B").mount,Is.EqualTo("console"));
                 }

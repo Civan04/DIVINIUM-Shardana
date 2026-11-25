@@ -113,6 +113,7 @@ namespace DiviniumShardana.Mapping
         [SerializeField, Tooltip("Cut roofs away in the zone map only. Both map views show the player's current floor.")]
         private bool indoorCutaway;
         [SerializeField, Min(0.1f)] private float cutawayHeightAbovePlayer = 2.5f;
+        [SerializeField] private bool cutawayFollowsPlayer = true;
         [SerializeField, Min(0.1f)] private float revealRadius = 5.5f;
         [SerializeField, Range(32, 256)] private int fogResolution = 128;
         [SerializeField] private Color cameraBackground = new Color(0.025f, 0.032f, 0.043f, 1f);
@@ -132,14 +133,15 @@ namespace DiviniumShardana.Mapping
         public float MapNearClipPlane(float cameraWorldY, float playerWorldY)
         {
             return indoorCutaway
-                ? Mathf.Max(0.1f, cameraWorldY - playerWorldY - cutawayHeightAbovePlayer)
+                ? Mathf.Max(0.1f, cameraWorldY - (cutawayFollowsPlayer ? playerWorldY : worldBounds.center.y) - cutawayHeightAbovePlayer)
                 : 0.1f;
         }
 
-        public void ConfigureIndoorCutaway(bool enabled, float heightAbovePlayer = 2.5f)
+        public void ConfigureIndoorCutaway(bool enabled, float heightAbovePlayer = 2.5f, bool followPlayer = true)
         {
             indoorCutaway = enabled;
             cutawayHeightAbovePlayer = Mathf.Max(0.1f, heightAbovePlayer);
+            cutawayFollowsPlayer = followPlayer;
         }
 
         public Vector2 WorldToNormalized(Vector3 worldPosition)

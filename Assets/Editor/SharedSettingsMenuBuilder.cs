@@ -115,7 +115,7 @@ namespace DiviniumShardana.Editor
                 "Remember Last Valid Target",
                 "Ricorda ultimo bersaglio valido",
                 "Preselects each party member's most recent compatible target while it remains available.",
-                "Preseleziona l'ultimo bersaglio compatibile di ogni membro del party finche rimane disponibile."),
+                "Preseleziona l'ultimo bersaglio compatibile di ogni membro del party finch\u00e9 rimane disponibile."),
             new GameplaySettingRow(
                 "Combat Hints Row",
                 "Combat Hints Value Button",
@@ -307,7 +307,7 @@ namespace DiviniumShardana.Editor
                 "Subtitle Background",
                 "Sfondo sottotitoli",
                 "Chooses the opacity of the background behind dialogue and narrative text.",
-                "Sceglie l'opacita dello sfondo dietro ai testi di dialogo e narrativi."),
+                "Sceglie l'opacit\u00e0 dello sfondo dietro ai testi di dialogo e narrativi."),
         };
 
         [MenuItem("DIVINIUM/Settings/Rebuild Shared Settings Menu")]

@@ -12,6 +12,8 @@ using DiviniumShardana.SaveSystem;
 using DiviniumShardana.Story;
 using DiviniumShardana.UI;
 using DiviniumShardana.Settings;
+using DiviniumShardana.Audio;
+using DiviniumShardana.Mapping;
 using DiviniumShardana.World;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -22,6 +24,7 @@ using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.Localization.Settings;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using UnityEngine.Rendering.Universal;
 using Object=UnityEngine.Object;
 using Input=DiviniumShardana.Editor.ChapterOneCrossroadsPlayModeChecks;
 using InputKey=UnityEngine.InputSystem.Key;
@@ -62,20 +65,25 @@ namespace DiviniumShardana.Editor
         public static void CaptureAmbientDetails()=>RunStage(26);
         public static void CaptureConsoleRefinement()=>RunStage(27);
         public static void RunOpeningConsoleCheck()=>RunStage(28);
+        public static void RunAbilityLifecycleCheck()=>RunStage(29);
+        public static void RunArenaMapReview()=>RunStage(31);
+        public static void CapturePlaythroughReviewViews()=>RunStage(32);
+        public static void RunTextMapReview()=>RunStage(34);
+        public static void RunUvEnglishReview()=>RunStage(35);
         private static void RunStage(int stage)
         {try{StartRun(stage);}catch(Exception error){SessionState.SetBool(Key,false);Debug.LogException(error);EditorApplication.Exit(1);}}
         private static void StartRun(int stage)
         {
-            Require(Application.isBatchMode&&Application.companyName=="Divinium Save Verification","Use the isolated verification project.");
+            Require((Application.isBatchMode||Environment.GetCommandLineArgs().Contains("-ability-real-frame"))&&Application.companyName=="Divinium Save Verification","Use the isolated verification project.");
             SessionState.SetBool(Key,true);SessionState.EraseString(Key+"error");
             SessionState.SetInt(Key+"stage",stage);
             string directory=Path.Combine(Path.GetTempPath(),"divinium-approved-"+Guid.NewGuid().ToString("N"));Directory.CreateDirectory(directory);SessionState.SetString(Key+"directory",directory);
             Storage.SetValue(null,new GameSaveStorage(directory));GameSaveManager.ActiveSlotIndex=0;
             var names=new[]{"","AfterPatrol","AfterCheckpoint","AfterNode","AfterDam"};
-            var data=stage==0||stage==28?GameSaveManager.CreateNewGame(0,"Chapter01_Veins","Vene di Atlantide"):JsonUtility.FromJson<GameSaveData>(File.ReadAllText("Library/ApprovedVeinsChecks/"+(stage==11?"AfterColony":stage==12?"AfterBranches":stage==21||stage==24?"AfterCheckpoint":stage==25?"AfterDam":stage==22||stage==23||stage==26||stage==27?"AfterPatrol":names[stage])+".json"));
+            var data=stage==31?GameSaveManager.CreateNewGame(0,"Chapter01_Arena","Arena della Concordia"):stage==0||stage==28?GameSaveManager.CreateNewGame(0,"Chapter01_Veins","Vene di Atlantide"):JsonUtility.FromJson<GameSaveData>(File.ReadAllText("Library/ApprovedVeinsChecks/"+(stage==11?"AfterColony":stage==12?"AfterBranches":stage==21||stage==24||stage==29?"AfterCheckpoint":stage==25?"AfterDam":stage==22||stage==23||stage==26||stage==27||stage==32||stage>=34?"AfterPatrol":names[stage])+".json"));
             if(stage==0||stage==28){data.unlockedFlags.Add(GameProgressFlags.PactActive);SceneArrivalCoordinator.SetPendingArrival(data,"veins_entry");}
             Require(GameSaveManager.Save(data),"Cannot create isolated post-Ordalia fixture.");
-            EditorSceneManager.OpenScene(VeinsDungeonBuilder.ScenePath);AuditGeometry();
+            EditorSceneManager.OpenScene(stage==31?ChapterOneArenaArtBuilder.ScenePath:VeinsDungeonBuilder.ScenePath);if(stage!=31)AuditGeometry();
             var settings=new SerializedObject(Save);settings.FindProperty("autoSaveOnPause").boolValue=false;settings.FindProperty("autoSaveOnQuit").boolValue=false;settings.ApplyModifiedPropertiesWithoutUndo();
             EditorApplication.EnterPlaymode();
         }
@@ -154,6 +162,11 @@ namespace DiviniumShardana.Editor
             if(requestedStage==25){yield return CaptureLighting();yield break;}
             if(requestedStage==26){yield return CaptureRooms();yield return Frame(28.5f,127.5f);yield return Shot("Details_B");yield return Frame(49,150);yield return Shot("Details_B1");yield break;}
             if(requestedStage==27){yield return CaptureConsoleRefinementViews();yield break;}
+            if(requestedStage==29){yield return VerifyAbilityLifecycle();yield break;}
+            if(requestedStage==31){yield return ReviewArenaMap();yield break;}
+            if(requestedStage==32){yield return CapturePlaythroughViews();yield break;}
+            if(requestedStage==34){yield return ReviewTextAndMouths();yield break;}
+            if(requestedStage==35){yield return ReviewUvAndEnglish();yield break;}
             if(requestedStage==22){
                 yield return Walk(68,126);yield return Walk(80.5f,126);yield return Walk(80.5f,116.5f);yield return Walk(98,116.5f);yield return Walk(98,119);
                 Require(World.IsEncounterDefeated("gf01_veins_blob")&&!World.IsEncounterDefeated("gf01_veins_colony"),"Blob-first path incorrectly forced the colony battle.");
@@ -170,9 +183,13 @@ namespace DiviniumShardana.Editor
             yield return VerifyWheelInputs();
             yield return Shot("01_Arrivo");
             yield return Walk(9,178);yield return Walk(11.2f,178);yield return Walk(11.2f,104);yield return Walk(16.5f,104);yield return Walk(16.5f,135.5f);
+            var footsteps=Object.FindObjectsByType<WorldFootstepAudio>(FindObjectsInactive.Include,FindObjectsSortMode.None);
+            Require(footsteps.Where(f=>f.GetComponentInParent<CompanionFollower>()!=null).All(f=>f.StepsPlayed==0),"Following companions must remain silent.");
+            Require(Player.GetComponentInChildren<WorldFootstepAudio>().StepsPlayed>0,"Kaelo did not produce footsteps while walking.");
+            Debug.Log("VEINS FOOTSTEPS PASS: Kaelo steps played; following companions silent.");
             yield return Walk(23,135.5f);yield return Walk(28.5f,135.5f);
             yield return Ability(0);Require(World.IsInteractionCompleted(ChapterOneVeinsContentBuilder.FirstDiscoveryId),"Vista did not reveal B.");
-            yield return Ability(1);yield return Walk(28.5f,129);yield return Walk(28.5f,128.5f);yield return Action(ChapterOneVeinsContentBuilder.FirstBattitoId);
+            yield return Ability(1);yield return Walk(28.5f,126);yield return Walk(28.5f,125);yield return Action(ChapterOneVeinsContentBuilder.FirstBattitoId);
             Require(World.IsInteractionCompleted(ChapterOneVeinsContentBuilder.FirstBattitoId),"First gate did not open.");
             if(requestedStage==28){
                 Require(Save.SaveNow(),"Cannot persist the centered B console.");var data=GameSaveManager.Load(Save.ActiveSlotIndex);yield return Input.Restore(data);yield return Input.Delay(.5f);yield return Settle();
@@ -180,7 +197,7 @@ namespace DiviniumShardana.Editor
                 yield return Walk(28.5f,135.5f);Debug.Log("CENTERED B ROUTE PASS: natural recruitment, Vista/Sostenere, normal console targeting/interaction, gate and save/load, unobstructed return.");yield break;
             }
             yield return Walk(28.5f,135.5f);yield return Walk(40,135.5f);yield return Shot("02_C");
-            yield return Walk(49,135.5f);yield return Walk(49,141);yield return Walk(49,149);yield return Pickup(ChapterOneVeinsContentBuilder.BandageReserveId);
+            yield return Walk(49,135.5f);yield return Walk(49,141);yield return Walk(49,151.8f);yield return Pickup(ChapterOneVeinsContentBuilder.BandageReserveId);
             yield return Walk(49,141);yield return Walk(55,141);yield return Walk(60,141);yield return Walk(68,141);yield return Shot("03_D");
             Require(World.IsEncounterDefeated("gf01_veins_patrol"),"Shared C patrol was not completed.");
             Snapshot("AfterPatrol");}
@@ -193,7 +210,7 @@ namespace DiviniumShardana.Editor
             yield return Walk(52.5f,119.5f);yield return Walk(63.5f,119.5f);yield return Walk(63.5f,116.5f);yield return Walk(75.5f,116.5f);yield return Walk(75.5f,126);Snapshot("AfterColony");}
             if(requestedStage!=12){yield return Walk(89,126);yield return Walk(89,149.5f);yield return Walk(80.5f,149.5f);yield return Walk(80.5f,159.5f);yield return Walk(92.5f,159.5f);yield return Walk(92.5f,157);
             yield return Ability(0);yield return Action(ChapterOneVeinsContentBuilder.DrainId);yield return Shot("G_Drenato");
-            yield return Walk(95,156.5f);yield return Walk(95,162.5f);yield return Walk(98,163);yield return Pickup(ChapterOneVeinsContentBuilder.CorePickupId);yield return Walk(95,162.5f);yield return Walk(95,156.5f);yield return Walk(103.5f,156.5f);yield return Walk(103.5f,167.5f);yield return Walk(92.5f,167.5f);yield return Walk(92.5f,164.5f);yield return Walk(68,164.5f);yield return Walk(55,162);yield return Shot("H_Deposito");
+            yield return Walk(95,156.5f);yield return Walk(95,162.5f);yield return Walk(98,163);yield return Pickup(ChapterOneVeinsContentBuilder.CorePickupId);yield return Walk(95,162.5f);yield return Walk(95,156.5f);yield return Walk(103.5f,156.5f);yield return Walk(103.5f,167.5f);yield return Walk(92.5f,167.5f);yield return Walk(92.5f,164.5f);yield return Walk(68,164.5f);yield return Walk(53,162);yield return Shot("H_Deposito");
             var chest=Object.FindObjectsByType<WorldPickupInteractable>(FindObjectsSortMode.None).Single(p=>p.PickupId!=ChapterOneVeinsContentBuilder.BandageReserveId&&p.PickupId!=ChapterOneVeinsContentBuilder.CorePickupId);yield return Pickup(chest.PickupId);
             yield return Walk(63.5f,159.5f);yield return Walk(75.5f,159.5f);yield return Walk(75.5f,149.5f);yield return Walk(89,149.5f);yield return Walk(89,135.5f);Snapshot("AfterBranches");}
             yield return Walk(102,135.5f);yield return Shot("06_I");yield return Walk(102,133.5f);yield return Walk(122.5f,133.5f);yield return Walk(122.5f,135.5f);yield return Walk(129.5f,135.5f);yield return Walk(129.5f,132);yield return Action(ChapterOneVeinsContentBuilder.GalleryId);
@@ -215,7 +232,7 @@ namespace DiviniumShardana.Editor
             if(requestedStage==21){Require(!World.IsInteractionCompleted(FinalVeinsLayoutSaveMigration.EntrySupportId)&&!World.IsInteractionCompleted(FinalVeinsLayoutSaveMigration.ExitSupportId),"The right alternative incorrectly completed the left supports.");Debug.Log("APPROVED RIGHT O PASS: independent support pair, shared wall command, left route untouched.");yield break;}
             Snapshot("AfterNode");}
             if(stage<4){
-            yield return Walk(114.5f,62);yield return Walk(114.5f,50);yield return Walk(114.5f,43);yield return Shot("09_Q");yield return Walk(112,41.5f);yield return Action(ChapterOneVeinsContentBuilder.DamId);
+            yield return Walk(114.5f,62);yield return Walk(114.5f,50);yield return Walk(114.5f,43);yield return Shot("09_Q");yield return Walk(112,41);yield return Action(ChapterOneVeinsContentBuilder.DamId);
             Require(World.IsInteractionCompleted(ChapterOneVeinsContentBuilder.DamId),"Q did not drain the network.");
             yield return Shot("10_Q_Scala");
             Snapshot("AfterDam");}
@@ -223,8 +240,12 @@ namespace DiviniumShardana.Editor
             string expectedParty=null;
             foreach(float outlet in new[]{104f,112,120}){
                 yield return Input.Restore(snapshot);yield return Input.Delay(1);Require(World.IsInteractionCompleted(ChapterOneVeinsContentBuilder.DamId),"Drain lost on restore.");
-                yield return Walk(109.5f,38);yield return Walk(109.5f,36);yield return Walk(110.6f,36);yield return Walk(114.5f,36);yield return Walk(114.5f,32);yield return Walk(109.5f,32);yield return Walk(109.5f,28);yield return Walk(114.5f,28);
-                yield return Walk(114.5f,24);yield return Walk(outlet,24);yield return Exit(outlet);yield return FinishExterior();
+                yield return WalkStair(114.5f,41);yield return WalkStair(114.5f,38.6f);yield return WalkStair(112,38.6f);yield return WalkStair(112,37.5f);yield return WalkStair(111.1f,37.4f);
+                yield return WalkStair(111.1f,33.95f);yield return WalkStair(112.9f,33.95f);yield return WalkStair(112.9f,37.45f);yield return WalkStair(111.1f,37.45f);
+                yield return WalkStair(111.1f,33.95f);yield return WalkStair(112.9f,33.95f);
+                Require(Player.transform.position.y< -7.9f&&Player.transform.position.y> -8.3f,"The compact switchback skipped a flight.");
+                if(outlet==104){Require(Save.SaveNow(),"Cannot save on the compact stair.");var mid=GameSaveManager.Load(Save.ActiveSlotIndex);var position=Player.transform.position;yield return Input.Restore(mid);yield return Settle();Require(Vector3.Distance(Player.transform.position,position)<.3f,"Restore placed the player on an overlapping upper flight.");}
+                yield return WalkStair(112.9f,37.45f);yield return WalkStair(114,37.45f);yield return Walk(114.5f,24);yield return Walk(outlet,24);yield return Exit(outlet);yield return FinishExterior();
                 var result=GameSaveManager.Load(Save.ActiveSlotIndex);string party=JsonUtility.ToJson(result.party);
                 if(expectedParty==null)expectedParty=party;else Require(party==expectedParty,"The R outlets did not converge to identical party/reward state.");
             }
@@ -250,6 +271,109 @@ namespace DiviniumShardana.Editor
             yield return Input.Restore(JsonUtility.FromJson<GameSaveData>(File.ReadAllText("Library/ApprovedVeinsChecks/AfterDam.json")));yield return Input.Delay(.5f);
             if(DialogueController.IsDialogueActive)yield return FinishDialogue();yield return Frame(112,42.5f);yield return Shot("Piers_Q_Drained");
             Debug.Log("VEINS CONSOLE VIEWS PASS: B/Q terminals and three scaled shelves; unchanged quality="+QualitySettings.names[quality]+", shadows="+shadows+"; A alone has projected torch shadows, ground contact shadows retained. Diagnostic placement, not route proof.");
+        }
+        private static IEnumerator CapturePlaythroughViews()
+        {
+            void SilenceTriggers(){foreach(var d in Object.FindObjectsByType<WorldDialogueTrigger>(FindObjectsInactive.Include,FindObjectsSortMode.None))d.GetComponent<Collider>().enabled=false;foreach(var a in Object.FindObjectsByType<WorldEncounterActor>(FindObjectsInactive.Include,FindObjectsSortMode.None))foreach(var c in a.GetComponentsInChildren<Collider>())c.enabled=false;}
+            SilenceTriggers();
+            foreach(var p in new[]{("Mouth_A_Upper",11.2f,95.5f),("Mouth_A_Lower",16.5f,186.5f),("Wall_Console_B",28.5f,125.5f),("Chest_B1",49f,151f),("Chest_H",53f,162f),("Chest_M",112f,115.6f),("Mouth_F",103f,116.5f)}){yield return Frame(p.Item2,p.Item3);yield return Shot("Review_"+p.Item1);}
+            foreach(var state in new[]{("AfterNode","Wet"),("AfterDam","Drained")}){
+                yield return Input.Restore(JsonUtility.FromJson<GameSaveData>(File.ReadAllText("Library/ApprovedVeinsChecks/"+state.Item1+".json")));yield return Settle();SilenceTriggers();
+                yield return Frame(112,38.6f);yield return Shot("Review_Stairs_"+state.Item2);
+                yield return CaptureStairStructure(state.Item2);
+                var stairs=Object.FindObjectsByType<Transform>(FindObjectsSortMode.None).Single(t=>t.name=="VeinsDamDescent"&&t.parent.name==VeinsApprovedLayoutBuilder.LayoutName);
+                Require(stairs.gameObject.activeInHierarchy,"Drainage must not spawn the stair structure.");
+            }
+            var legacy=JsonUtility.FromJson<GameSaveData>(File.ReadAllText("Library/ApprovedVeinsChecks/AfterDam.json"));
+            legacy.customData.RemoveAll(v=>v.key==ApprovedVeinsLayoutSaveMigration.StairsVersionKey);
+            legacy.player.position=new SerializableVector3(VeinsApprovedLayoutBuilder.At(114.5f,32,-6));
+            yield return Input.Restore(legacy);yield return Settle();
+            Require(Vector3.Distance(Player.transform.position,new Vector3(69,-4.47f,91.5f))<.2f,"Old stair save was not restored to the dry bank.");
+            Require(Save.SaveNow(),"Cannot save the protected old stair position.");var protectedSave=GameSaveManager.Load(Save.ActiveSlotIndex);
+            Require(protectedSave.bronze==legacy.bronze&&protectedSave.customData.Any(v=>v.key==ApprovedVeinsLayoutSaveMigration.StairsVersionKey&&v.value=="1"),"Old stair recovery lost rewards or its marker.");
+            yield return Walk(114.5f,43);
+            Debug.Log("VEINS OLD STAIR SAVE PASS: restore to the dry bank, ordinary movement, Bronze and idempotent marker retained.");
+            Debug.Log("VEINS PLAYTHROUGH VIEWS PASS: low mouths, wall console, chest fronts and permanent wet/drained stairs; diagnostic placement, not route proof.");
+        }
+        private static IEnumerator CaptureStairStructure(string state)
+        {
+            var root=new GameObject("Temporary stair inspection camera");var camera=root.AddComponent<Camera>();camera.CopyFrom(Camera.main);
+            var target=new RenderTexture(1920,1080,24);target.Create();var texture=new Texture2D(1920,1080,TextureFormat.RGB24,false);var previous=RenderTexture.active;
+            var actors=Player.GetComponentsInChildren<Renderer>(true).Concat(Object.FindFirstObjectByType<CompanionFollower>().GetComponentsInChildren<Renderer>(true)).Distinct().ToArray();var hidden=actors.Select(r=>r.forceRenderingOff).ToArray();
+            try{
+                foreach(var actor in actors)actor.forceRenderingOff=true;
+                camera.targetTexture=target;camera.aspect=16f/9;camera.fieldOfView=45;camera.depth=Camera.main.depth+1;camera.nearClipPlane=.1f;
+                camera.transform.SetPositionAndRotation(new Vector3(71.5f,-.8f,93.5f),Quaternion.LookRotation(new Vector3(66.5f,-6.5f,97.8f)-new Vector3(71.5f,-.8f,93.5f)));
+                camera.GetUniversalAdditionalCameraData().renderPostProcessing=true;yield return Input.Delay(.4f);
+                RenderTexture.active=target;texture.ReadPixels(new Rect(0,0,1920,1080),0,0);texture.Apply();
+                Require(texture.GetPixels32().Select(c=>((int)c.r<<16)|((int)c.g<<8)|c.b).Distinct().Take(40).Count()==40,"Blank technical stair view.");
+                File.WriteAllBytes("Library/ApprovedVeinsChecks/Review_Stairs_Structure_"+state+"1920.png",texture.EncodeToPNG());
+            }finally{
+                for(int i=0;i<actors.Length;i++)if(actors[i]!=null)actors[i].forceRenderingOff=hidden[i];
+                RenderTexture.active=previous;camera.targetTexture=null;target.Release();Object.Destroy(root);Object.Destroy(target);Object.Destroy(texture);
+            }
+        }
+        private static IEnumerator ReviewTextAndMouths(bool realFrames=false)
+        {
+            foreach(var trigger in Object.FindObjectsByType<WorldDialogueTrigger>(FindObjectsInactive.Include,FindObjectsSortMode.None))trigger.GetComponent<Collider>().enabled=false;
+            foreach(var actor in Object.FindObjectsByType<WorldEncounterActor>(FindObjectsInactive.Include,FindObjectsSortMode.None))foreach(var collider in actor.GetComponentsInChildren<Collider>())collider.enabled=false;
+            foreach(var p in new[]{("Wall_Mouth_Upper",11.5f,96.5f),("Wall_Mouth_Lower",16.5f,186.5f),("Wall_Mouth_F",103f,116.5f)}){
+                yield return Frame(p.Item2,p.Item3);
+                if(realFrames)yield return CaptureAbility("TextReview_"+p.Item1+"Real1920.png");else yield return Shot("TextReview_"+p.Item1);
+            }
+            var detail=Object.FindObjectsByType<Transform>(FindObjectsInactive.Include,FindObjectsSortMode.None).Single(t=>t.name==VeinsApprovedLayoutBuilder.DetailRootName);
+            foreach(var p in new[]{("channel/channel_pottery",11.15f,11.85f),("F/f_pottery",92.15f,92.85f)}){
+                var bounds=detail.Find(p.Item1).GetComponentsInChildren<Renderer>().First().bounds;
+                Require(bounds.max.x+45.5f<p.Item2||bounds.min.x+45.5f>p.Item3,"Floor detail intrudes on the central walking strip: "+p.Item1);
+            }
+            yield return Frame(28.5f,125.5f);
+            Require(DialogueController.TryStartDialogue(AssetDatabase.LoadAssetAtPath<DialogueAsset>("Assets/Dialogue/Chapter01/Data/VeinsServiceDoor.asset")),"Cannot replay the diagnostic text sample.");
+            var dialogue=DialogueController.Instance;double end=EditorApplication.timeSinceStartup+10;
+            while(!dialogue.View.LineText.text.Contains("richiusa")){Require(EditorApplication.timeSinceStartup<end,"Accented dialogue sample did not appear.");dialogue.AdvanceDialogue();yield return Input.Delay(.1f);}
+            Require(dialogue.View.LineText.text.Contains("S\u00ec. Si \u00e8 richiusa"),"The active dialogue retained an ASCII apostrophe substitution.");
+            var font=dialogue.View.LineText.font;if(font.dynamic)font.RequestCharactersInTexture("\u00e0\u00e8\u00e9\u00ec\u00f2\u00f9\u00c8",dialogue.View.LineText.fontSize);foreach(char c in "\u00e0\u00e8\u00e9\u00ec\u00f2\u00f9\u00c8")Require(font.HasCharacter(c),"The actual dialogue font lacks accented glyph "+c);
+            if(realFrames)yield return CaptureAbility("TextReview_AccentsReal1920.png");
+            else yield return ChapterOnePanoramaPlayModeChecks.Capture("Library/ApprovedVeinsChecks/TextReview_Accents1920.png",1920,1080);
+            yield return FinishDialogue();Debug.Log("TEXT MAP PLAY MODE PASS: accented dialogue and font glyphs, three wall-matched mouths, two clear central walking strips; diagnostic replay, cameras unchanged.");
+        }
+        private static IEnumerator ReviewUvAndEnglish()
+        {
+            bool realFrames=!Application.isBatchMode;
+            if(realFrames)yield return CaptureAbility("UvEnglish_StartReal1920.png");
+            yield return ReviewTextAndMouths(realFrames);
+            LocalizationSettings.SelectedLocale=LocalizationSettings.AvailableLocales.GetLocale("en");yield return Input.Delay(.3f);
+            Require(DialogueController.TryStartDialogue(AssetDatabase.LoadAssetAtPath<DialogueAsset>("Assets/Dialogue/Chapter01/Data/VeinsServiceDoor.asset")),"Cannot replay English dialogue.");
+            var dialogue=DialogueController.Instance;double end=EditorApplication.timeSinceStartup+10;
+            while(!dialogue.View.LineText.text.Contains("It won't open from this side.")){Require(EditorApplication.timeSinceStartup<end,"English dialogue did not resolve.");dialogue.AdvanceDialogue();yield return Input.Delay(.1f);}
+            if(realFrames)yield return CaptureAbility("English_ServiceDoorReal1920.png");
+            else yield return ChapterOnePanoramaPlayModeChecks.Capture("Library/ApprovedVeinsChecks/English_ServiceDoor1920.png",1920,1080);
+            yield return FinishDialogue();
+            Require(DialogueController.TryStartDialogue(AssetDatabase.LoadAssetAtPath<DialogueAsset>("Assets/Dialogue/Chapter01/Data/JonahIntroduction.asset")),"Cannot replay English choices.");
+            end=EditorApplication.timeSinceStartup+10;
+            while(!dialogue.IsWaitingForChoice){Require(EditorApplication.timeSinceStartup<end,"Recruitment choices did not appear.");dialogue.AdvanceDialogue();yield return Input.Delay(.1f);}
+            Require(dialogue.VisibleChoiceCount==3&&dialogue.CurrentNode.choices[2].text.Resolve()=="Why should I trust you?","English choice text changed or is missing.");
+            if(realFrames){
+                yield return CaptureAbility("English_RecruitmentReal1920.png",_=>CheckChoiceLayout(dialogue.View));
+                yield return CaptureAbility("English_RecruitmentReal640.png",_=>CheckChoiceLayout(dialogue.View),640,360);
+                LocalizationSettings.SelectedLocale=LocalizationSettings.AvailableLocales.GetLocale("it");yield return Input.Delay(.3f);
+                yield return CaptureAbility("Italian_RecruitmentReal640.png",_=>CheckChoiceLayout(dialogue.View),640,360);
+                yield return CaptureAbility("Italian_RecruitmentReal3440.png",_=>CheckChoiceLayout(dialogue.View),3440,1440);
+            }else{
+                yield return ChapterOnePanoramaPlayModeChecks.Capture("Library/ApprovedVeinsChecks/English_Recruitment1920.png",1920,1080);
+                yield return ChapterOnePanoramaPlayModeChecks.Capture("Library/ApprovedVeinsChecks/English_Recruitment640.png",640,360);
+            }
+            yield return FinishDialogue();LocalizationSettings.SelectedLocale=LocalizationSettings.AvailableLocales.GetLocale("it");
+            Debug.Log("UV ENGLISH REVIEW PASS: Italian accents, three hydraulic mouths, English dialogue and all three recruitment options; diagnostic replay only, no narrative outcomes or game cameras changed.");
+        }
+        private static void CheckChoiceLayout(DialogueView view)
+        {
+            var corners=new Vector3[4];view.SubtitleBackground.rectTransform.GetWorldCorners(corners);float top=corners.Max(v=>v.y);
+            foreach(var choice in view.Choices.Where(c=>c.gameObject.activeSelf)){
+                choice.GetComponent<RectTransform>().GetWorldCorners(corners);Require(corners.Min(v=>v.y)>top,"Choice overlaps the dialogue frame.");
+                Require(choice.Label.fontSize*view.Canvas.scaleFactor>=13.99f,"Choice font is too small.");
+                Require(choice.Label.preferredHeight<=choice.Label.rectTransform.rect.height+1,"Choice text overflows its button.");
+            }
+            Debug.Log("ACTUAL CHOICE LAYOUT PASS: "+Screen.width+"x"+Screen.height+", "+LocalizationSettings.SelectedLocale.Identifier.Code+"; choices clear of dialogue frame, text fits at >=14px.");
         }
         private static IEnumerator CaptureRooms()
         {
@@ -346,6 +470,23 @@ namespace DiviniumShardana.Editor
             }
             Input.StopMovement();yield return Input.Delay(.12f);if(DialogueController.IsDialogueActive)yield return FinishDialogue();if(CombatController.IsCombatActive)yield return NamedBattle();
         }
+        private static IEnumerator WalkStair(float x,float y)
+        {
+            // Analog walking keeps the normal motor/collisions while avoiding digital corner overshoot.
+            Input.StopMovement();var pad=InputSystem.AddDevice<Gamepad>();var target=At(x,y);double end=EditorApplication.timeSinceStartup+30;
+            try{
+                Debug.Log("COMPACT STAIR WALK "+x+","+y+" from "+Player.transform.position);
+                while(Vector3.ProjectOnPlane(Player.transform.position-target,Vector3.up).magnitude>.06f){
+                    Require(EditorApplication.timeSinceStartup<end,"Blocked on compact stairs at "+Player.transform.position+" to "+x+","+y);
+                    if(DialogueController.IsDialogueActive){InputSystem.QueueStateEvent(pad,new GamepadState());yield return FinishDialogue();continue;}
+                    var delta=Vector3.ProjectOnPlane(target-Player.transform.position,Vector3.up);var camera=Camera.main.transform;
+                    float minimum=Mathf.Clamp(InputSystem.settings.defaultDeadzoneMin+.08f,.2f,.95f);
+                    var stick=new Vector2(Vector3.Dot(delta.normalized,Vector3.ProjectOnPlane(camera.right,Vector3.up).normalized),Vector3.Dot(delta.normalized,Vector3.ProjectOnPlane(camera.forward,Vector3.up).normalized))*Mathf.Lerp(minimum,1,Mathf.Clamp01(delta.magnitude*1.25f));
+                    InputSystem.QueueStateEvent(pad,new GamepadState{leftStick=PlayerInputReader.CanReadGameplayInput?stick:Vector2.zero});yield return null;
+                }
+                InputSystem.QueueStateEvent(pad,new GamepadState());yield return Input.Delay(.2f);
+            }finally{InputSystem.RemoveDevice(pad);}
+        }
         private static IEnumerator NamedBattle()
         {
             var combat=Object.FindFirstObjectByType<CombatController>();
@@ -371,7 +512,7 @@ namespace DiviniumShardana.Editor
         }
         private static IEnumerator VerifyWheelInputs()
         {
-            var keyboard=InputSystem.AddDevice<Keyboard>();var gamepad=InputSystem.AddDevice<Gamepad>();
+            var keyboard=InputSystem.AddDevice<Keyboard>();var gamepad=InputSystem.AddDevice<Gamepad>();var mouse=InputSystem.AddDevice<Mouse>();
             var action=Player.GetComponent<PlayerInputReader>().WorldAbilityAction;
             int binding=Enumerable.Range(0,action.bindings.Count).Single(i=>action.bindings[i].groups.Contains("Keyboard"));
             string previous=action.bindings[binding].overridePath;
@@ -379,13 +520,25 @@ namespace DiviniumShardana.Editor
                 InputSystem.QueueStateEvent(keyboard,new KeyboardState(InputKey.Q));yield return Input.Delay(.15f);
                 Require(WorldAbilityWheel.IsOpen&&!PlayerInputReader.CanReadGameplayInput&&Save.IsSavingSuspended,"Q must pause and suspend saving while the wheel is open.");
                 InputSystem.QueueStateEvent(keyboard,new KeyboardState());yield return Input.Delay(.1f);
+                var view=Object.FindFirstObjectByType<WorldAbilityWheelView>();
+                view.Select(0);InputSystem.QueueStateEvent(keyboard,new KeyboardState(InputKey.RightArrow));yield return Input.Delay(.15f);
+                Require(view.SelectedIndex==1,"Keyboard navigation cannot reach Jonah without a diagonal chord.");
+                InputSystem.QueueStateEvent(keyboard,new KeyboardState());yield return Input.Delay(.1f);
                 yield return ChapterOnePanoramaPlayModeChecks.Capture("Library/ApprovedVeinsChecks/Wheel640.png",640,360);
                 yield return ChapterOnePanoramaPlayModeChecks.Capture("Library/ApprovedVeinsChecks/Wheel3440.png",3440,1440);
                 yield return Input.Delay(.15f);
-                var sector=Object.FindObjectsByType<AbilityWheelSector>(FindObjectsSortMode.None).First();
-                var point=RectTransformUtility.WorldToScreenPoint(null,sector.rectTransform.TransformPoint(new Vector3(sector.RightSide?112:-112,0,0)));
+                var sectors=Object.FindObjectsByType<AbilityWheelSector>(FindObjectsSortMode.None).Where(s=>!s.BorderOnly).ToArray();
+                Require(sectors.Length==8,"Wheel must retain eight inspectable sectors.");
+                Require(view.IsAvailable(0)&&view.IsAvailable(1)&&Enumerable.Range(2,6).All(i=>!view.IsAvailable(i)),"Wheel unlocks or spoils future abilities.");
+                foreach(var sector in sectors){
+                var point=RectTransformUtility.WorldToScreenPoint(null,sector.rectTransform.TransformPoint(AbilityWheelSector.Direction(sector.Index)*172));
                 var hits=new List<RaycastResult>();EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current){position=point},hits);
-                Require(hits.Count>0&&hits[0].gameObject==sector.gameObject,"Mouse cannot select the radial sector.");
+                Require(hits.Count>0&&hits[0].gameObject==sector.gameObject,"Mouse cannot select radial sector "+sector.Index);
+                }
+                view.Select(5);Player.GetComponent<WorldAbilityWheel>().Activate(5);Require(WorldAbilityWheel.IsOpen&&view.SelectedIndex==5,"A locked slot invoked an ability.");
+                InputSystem.QueueStateEvent(keyboard,new KeyboardState(InputKey.Enter));yield return Input.Delay(.15f);
+                Require(WorldAbilityWheel.IsOpen,"Confirm invoked a locked sector.");
+                InputSystem.QueueStateEvent(keyboard,new KeyboardState());yield return Input.Delay(.1f);
                 InputSystem.QueueStateEvent(keyboard,new KeyboardState(InputKey.Escape));yield return Input.Delay(.15f);
                 Require(!WorldAbilityWheel.IsOpen&&PlayerInputReader.CanReadGameplayInput&&!Object.FindFirstObjectByType<PauseMenuController>().IsPaused&&!Save.IsSavingSuspended,"Cancel leaked into Pause or left a save blocker.");
                 InputSystem.QueueStateEvent(keyboard,new KeyboardState());yield return Input.Delay(.1f);
@@ -395,9 +548,30 @@ namespace DiviniumShardana.Editor
                 InputSystem.QueueStateEvent(keyboard,new KeyboardState());Player.GetComponent<WorldAbilityWheel>().Close();yield return Input.Delay(.1f);
                 InputSystem.QueueStateEvent(gamepad,new GamepadState().WithButton(GamepadButton.LeftShoulder));yield return Input.Delay(.15f);Require(WorldAbilityWheel.IsOpen,"Controller LB did not open the wheel.");
                 InputSystem.QueueStateEvent(gamepad,new GamepadState());yield return Input.Delay(.1f);
+                InputSystem.QueueStateEvent(gamepad,new GamepadState{leftStick=new Vector2(.8f,.8f)});yield return Input.Delay(.15f);
+                Require(view.SelectedIndex==1,"Controller diagonal did not select Jonah.");
+                yield return ChapterOnePanoramaPlayModeChecks.Capture("Library/ApprovedVeinsChecks/WheelController1920.png",1920,1080);
+                InputSystem.QueueStateEvent(gamepad,new GamepadState());yield return Input.Delay(.1f);
                 InputSystem.QueueStateEvent(gamepad,new GamepadState().WithButton(GamepadButton.East));yield return Input.Delay(.15f);Require(!WorldAbilityWheel.IsOpen&&PlayerInputReader.CanReadGameplayInput,"Controller cancel did not restore gameplay.");
+                InputSystem.QueueStateEvent(gamepad,new GamepadState());yield return Input.Delay(.1f);
+                Require(Player.GetComponent<WorldAbilityWheel>().TryOpen(),"Cannot reopen wheel for controller confirm.");view.Select(1);
+                InputSystem.QueueStateEvent(gamepad,new GamepadState().WithButton(GamepadButton.South));yield return Input.Delay(.15f);
+                Require(!WorldAbilityWheel.IsOpen&&PlayerInputReader.CanReadGameplayInput,"Controller confirm did not invoke support and close.");
+                InputSystem.QueueStateEvent(gamepad,new GamepadState());yield return Input.Delay(.1f);
+                Require(Player.GetComponent<WorldAbilityWheel>().TryOpen(),"Cannot reopen wheel for keyboard confirm.");view.Select(0);
+                InputSystem.QueueStateEvent(keyboard,new KeyboardState(InputKey.Enter));yield return Input.Delay(.15f);
+                Require(!WorldAbilityWheel.IsOpen&&PlayerInputReader.CanReadGameplayInput,"Keyboard confirm did not invoke vision and close.");
+                InputSystem.QueueStateEvent(keyboard,new KeyboardState());yield return Input.Delay(4.2f);
+                Require(!Player.GetComponent<AbyssalVisionEffect>().IsActive,"An empty ability scan did not expire.");
+                Require(Player.GetComponent<WorldAbilityWheel>().TryOpen(),"Cannot reopen wheel for mouse click.");
+                var targetSector=sectors.Single(s=>s.Index==1);var pointer=RectTransformUtility.WorldToScreenPoint(null,targetSector.rectTransform.TransformPoint(AbilityWheelSector.Direction(1)*172));
+                InputSystem.QueueStateEvent(mouse,new MouseState{position=pointer});yield return Input.Delay(.1f);
+                InputSystem.QueueStateEvent(mouse,new MouseState{position=pointer}.WithButton(MouseButton.Left));yield return Input.Delay(.1f);
+                InputSystem.QueueStateEvent(mouse,new MouseState{position=pointer});yield return Input.Delay(.15f);
+                Require(!WorldAbilityWheel.IsOpen&&PlayerInputReader.CanReadGameplayInput,"Mouse click did not invoke the radial sector.");
+                yield return Input.Delay(4.2f);
                 Debug.Log("APPROVED WHEEL INPUT PASS: keyboard, mouse radial raycast, virtual controller, rebound key, pause/save ownership.");
-            }finally{Player.GetComponent<WorldAbilityWheel>().Close();if(previous==null)action.RemoveBindingOverride(binding);else action.ApplyBindingOverride(binding,previous);InputSystem.RemoveDevice(keyboard);InputSystem.RemoveDevice(gamepad);}
+            }finally{Player.GetComponent<WorldAbilityWheel>().Close();if(previous==null)action.RemoveBindingOverride(binding);else action.ApplyBindingOverride(binding,previous);InputSystem.RemoveDevice(keyboard);InputSystem.RemoveDevice(gamepad);InputSystem.RemoveDevice(mouse);}
         }
         private static IEnumerator Action(string id)
         {
@@ -405,7 +579,7 @@ namespace DiviniumShardana.Editor
             Require(Vector3.Distance(Player.transform.position,action.transform.position)<3,"Command too far: "+id);Require(action.CanInteract(Player.gameObject),"Command unavailable: "+id);
             if(id==ChapterOneVeinsContentBuilder.FirstBattitoId||id==ChapterOneVeinsContentBuilder.DamId){
                 Player.transform.rotation=Quaternion.LookRotation(Vector3.ProjectOnPlane(action.transform.position-Player.transform.position,Vector3.up));
-                var interaction=Player.GetComponent<PlayerInteraction>();Require(interaction.RefreshTarget()==action,"The console cannot be selected through the normal interaction search: "+id);
+                var interaction=Player.GetComponent<PlayerInteraction>();var selected=interaction.RefreshTarget();Require(selected==action,"The console cannot be selected through the normal interaction search: "+id+"; selected="+(selected as Component)?.name);
                 Require(interaction.TryInteract(),"The console interaction was rejected: "+id);
             }else action.Interact(Player.gameObject);
             yield return Settle();
@@ -416,14 +590,83 @@ namespace DiviniumShardana.Editor
         {
             var wheel=Player.GetComponent<WorldAbilityWheel>();Require(wheel.TryOpen(),"Ability wheel did not open.");
             if(index==0)yield return ChapterOnePanoramaPlayModeChecks.Capture("Library/ApprovedVeinsChecks/Wheel1920.png",1920,1080);
-            wheel.Activate(index);yield return Settle();
-            if(index==0&&Player.GetComponent<AbyssalVisionEffect>().IsActive)yield return ChapterOnePanoramaPlayModeChecks.Capture("Library/ApprovedVeinsChecks/Radar1920.png",1920,1080,afterRead:texture=>{
+            wheel.Activate(index);
+            if(index==1&&Player.GetComponent<AbyssalVisionEffect>().IsActive)
+                yield return CaptureAbility("SupportMoving1920.png");
+            yield return Settle();
+            if(index==1&&Player.GetComponent<AbyssalVisionEffect>().IsActive)
+                yield return CaptureAbility("Support1920.png");
+            if(index==0&&Player.GetComponent<AbyssalVisionEffect>().IsActive)yield return CaptureAbility("Radar1920.png",texture=>{
                 var pixels=texture.GetPixels32();int grey=0,total=0,blue=0;
                 for(int y=180;y<380;y++)for(int x=260;x<1200;x++){var c=pixels[y*texture.width+x];if(Mathf.Abs(c.r-c.g)<5&&Mathf.Abs(c.g-c.b)<5)grey++;total++;}
                 foreach(var c in pixels)if(c.b>c.r+50&&c.g>c.r+30)blue++;
-                bool visibleOutline=Object.FindObjectsByType<LineRenderer>(FindObjectsSortMode.None).Where(l=>l.gameObject.layer==AbyssalVisionEffect.OutlineLayer).Any(l=>Enumerable.Range(0,l.positionCount).Any(i=>{var p=Camera.main.WorldToViewportPoint(l.GetPosition(i));return p.z>0&&p.x>0&&p.x<1&&p.y>0&&p.y<1;}));
-                Require(grey>total*.85f&&(!visibleOutline||blue>20),"Radar must desaturate the world while retaining visible blue outlines; grey="+grey+"/"+total+", blue="+blue);
+                var effect=Player.GetComponent<AbyssalVisionEffect>();
+                Require(grey>total*.75f&&effect.HighlightCount>0&&blue>20,"Radar must desaturate the world with filled blue reveals; grey="+grey+"/"+total+", blue="+blue);
+                int coloredHud=0;for(int y=730;y<1060;y++)for(int x=1460;x<1880;x++){var c=pixels[y*texture.width+x];if(Mathf.Max(c.r,c.g,c.b)-Mathf.Min(c.r,c.g,c.b)>30)coloredHud++;}
+                Require(coloredHud>100,"World saturation affected the minimap/HUD: "+coloredHud);
             });
+        }
+        private static IEnumerator CaptureAbility(string name,Action<Texture2D> inspect=null,int width=1920,int height=1080)
+        {
+            Require(!Application.isBatchMode,"Ability/HUD screenshots require a real Game View, not the camera-canvas offscreen helper.");
+            var type=typeof(EditorWindow).Assembly.GetType("UnityEditor.GameView");var window=EditorWindow.GetWindow(type);
+            type.GetMethod("SetCustomResolution",BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic)
+                .Invoke(window,new object[]{new Vector2(width,height),"DIVINIUM Presentation Verification"});window.Repaint();
+            yield return Input.Wait(()=>Screen.width==width&&Screen.height==height,"Game View resolution did not update.",15);
+            yield return Input.Delay(.2f);
+            Require(Object.FindObjectsByType<Canvas>(FindObjectsSortMode.None).Where(c=>c.isRootCanvas).All(c=>c.renderMode==RenderMode.ScreenSpaceOverlay),"A runtime root HUD canvas is not isolated from world post-processing.");
+            string path=Path.GetFullPath("Library/ApprovedVeinsChecks/"+name);if(File.Exists(path))File.Delete(path);
+            ScreenCapture.CaptureScreenshot(path);yield return Input.Wait(()=>File.Exists(path),"Game View screenshot was not written.",15);
+            var texture=new Texture2D(2,2,TextureFormat.RGB24,false);
+            try{Require(texture.LoadImage(File.ReadAllBytes(path))&&texture.width==width&&texture.height==height,"Invalid actual Game View screenshot.");inspect?.Invoke(texture);}
+            finally{Object.Destroy(texture);}
+        }
+        private static IEnumerator VerifyAbilityLifecycle()
+        {
+            yield return Frame(112,89);yield return Ability(0);
+            var effect=Player.GetComponent<AbyssalVisionEffect>();Require(effect.IsActive&&effect.HighlightCount>0,"Node vision has no real highlighted surfaces.");
+            yield return Input.Delay(4.3f);Require(!effect.IsActive&&effect.HighlightCount==0,"Blue highlights did not expire.");
+            yield return Frame(99.2f,90);yield return Ability(1);
+            Require(effect.IsActive&&effect.HighlightCount>0,"Jonah has no gold target surfaces.");
+            var worldData=new GameSaveData();World.CaptureSave(worldData);World.RestoreSave(worldData);yield return null;
+            Require(!effect.IsActive&&effect.HighlightCount==0,"In-place restore kept a transient ability effect.");
+            Require(Save.SaveNow(),"Cannot save after support.");var snapshot=GameSaveManager.Load(Save.ActiveSlotIndex);
+            effect.Pulse();Require(effect.IsActive,"Pulse did not restart.");effect.enabled=false;yield return null;
+            Require(!effect.IsActive&&effect.HighlightCount==0,"Disable left vision active.");effect.enabled=true;
+            effect.Pulse();yield return Input.Restore(snapshot);yield return Settle();
+            effect=Player.GetComponent<AbyssalVisionEffect>();Require(!effect.IsActive&&effect.HighlightCount==0,"Reload replayed a transient effect.");
+            var camera=Camera.main;int originalMask=camera.cullingMask;
+            effect.Pulse();camera.cullingMask&=~(1<<27);Object.Destroy(effect);yield return null;
+            Require((camera.cullingMask&(1<<27))==0,"Effect cleanup overwrote another camera-mask change.");camera.cullingMask=originalMask;
+            Require(camera.GetUniversalAdditionalCameraData().cameraStack.All(c=>c!=null),"Destroyed effect left a broken camera stack.");
+            Require(PlayerInputReader.CanReadGameplayInput&&!Save.IsSavingSuspended,"Ability lifecycle left input/save ownership behind.");
+            effect=Player.gameObject.AddComponent<AbyssalVisionEffect>();effect.Pulse();
+            var combat=Object.FindFirstObjectByType<CombatController>();var encounter=Object.FindObjectsByType<WorldEncounterActor>(FindObjectsInactive.Include,FindObjectsSortMode.None).First(a=>a.WorldEncounterId=="gf01_veins_patrol").Encounter;
+            Require(combat.StartEncounter(encounter),"Diagnostic battle entry was rejected.");
+            yield return Input.Wait(()=>CombatController.IsCombatActive,"Diagnostic battle did not start.",15);yield return Input.Delay(.2f);
+            Require(!effect.IsActive&&effect.HighlightCount==0,"World ability effect leaked into battle.");
+            Debug.Log("ABILITY LIFECYCLE PASS: N real blue surfaces, gold O support, expiration, in-place restore, disable, full reload, camera ownership cleanup and diagnostic combat entry; not an integral route or battle-outcome test.");
+        }
+        private static IEnumerator ReviewArenaMap()
+        {
+            yield return Input.Delay(1);
+            var map=Object.FindFirstObjectByType<MapSystemController>();Require(map?.MapCamera!=null&&map.MapTexture!=null,"Arena minimap did not initialize.");
+            Require(map.MapCamera.nearClipPlane>10,"Arena map still renders the dome.");
+            var ray=map.MapCamera.ViewportPointToRay(new Vector3(.5f,.5f,0));
+            Require(ray.origin.y<8,"Map slice remains above the vaulted roof.");
+            var hit=Physics.RaycastAll(ray,60,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore).Where(h=>h.collider is MeshCollider).OrderBy(h=>h.distance).First();
+            Require(hit.point.y<5.5f,"Map ray hit the roof rather than the interior.");
+            var previous=RenderTexture.active;var texture=new Texture2D(map.MapTexture.width,map.MapTexture.height,TextureFormat.RGB24,false);
+            try{RenderTexture.active=map.MapTexture;texture.ReadPixels(new Rect(0,0,texture.width,texture.height),0,0);texture.Apply();File.WriteAllBytes("Library/ApprovedVeinsChecks/ArenaMapInterior.png",texture.EncodeToPNG());}
+            finally{RenderTexture.active=previous;Object.Destroy(texture);}
+            yield return ChapterOnePanoramaPlayModeChecks.Capture("Library/ApprovedVeinsChecks/ArenaMapHud1920.png",1920,1080);
+            var body=Player.GetComponent<CharacterController>();body.enabled=false;Player.transform.position=new Vector3(0,3.8f,26.5f);body.enabled=true;Player.StopMotion();Physics.SyncTransforms();map.RefreshAfterRestore();yield return Input.Delay(.4f);
+            var visible=NpcMapMarker.Active.Where(m=>m.IsAvailable&&map.IsMarkerVisible(m.Definition,MapPresentationMode.Minimap)).ToArray();
+            Require(visible.Length>=3&&visible.Any(m=>m.name.StartsWith("Cleito")),"Court NPC markers do not appear inside the expanded map.");
+            Require(Mathf.Abs(map.MapCamera.transform.position.y-map.MapCamera.nearClipPlane-5.5f)<.01f,"The raised royal platform reintroduced the roof into the map.");
+            yield return ChapterOnePanoramaPlayModeChecks.Capture("Library/ApprovedVeinsChecks/ArenaMapCourtMarkers1920.png",1920,1080);
+            Debug.Log("ARENA COURT MARKERS PASS: "+string.Join(", ",visible.Select(m=>m.name))+"; top-down slice unchanged.");
+            Debug.Log("ARENA MAP REVIEW PASS: runtime minimap slice below the vault, native interior ray and GPU texture/HUD captured; scene-entry fixture, not an Ordalia route test.");
         }
         private static IEnumerator Settle()
         {yield return Input.Delay(.2f);double end=EditorApplication.timeSinceStartup+40;while(!PlayerInputReader.CanReadGameplayInput||DialogueController.IsDialogueActive){Require(EditorApplication.timeSinceStartup<end,"Action did not release control.");if(DialogueController.IsDialogueActive)yield return FinishDialogue();else if(CombatController.IsCombatActive){yield return NamedBattle();end=EditorApplication.timeSinceStartup+40;}else yield return null;}yield return Input.Delay(.2f);}

@@ -80,7 +80,7 @@ namespace DiviniumShardana.Editor
                 var won = new StoryCondition(); won.Configure(StoryConditionKind.EncounterDefeated, "gf01_veins_patrol");
                 var conditions = new StoryConditionSet(); conditions.Configure(StoryConditionMatchMode.All, new[] {won});
                 Touch(gateRoot.GetComponent<StoryRouteGateInteractable>()); Touch(gateRoot.GetComponent<WorldMechanismPresentation>());
-                gateRoot.GetComponent<StoryRouteGateInteractable>().Configure("Passaggio della Pattuglia", Text("Passaggio della Pattuglia"), Text("Il passaggio e' chiuso."),
+                gateRoot.GetComponent<StoryRouteGateInteractable>().Configure("Passaggio della Pattuglia", Text("Passaggio della Pattuglia"), Text("Il passaggio \u00e8 chiuso."),
                     conditions, gateRoot, null, null, Array.Empty<Collider>(), Array.Empty<Collider>());
                 gateRoot.GetComponent<WorldMechanismPresentation>().Configure(conditions, Object.FindFirstObjectByType<ExplorationStateSaveComponent>(),
                     new[] {new MovingMechanismPart {transform=grate, closedPosition=Vector3.zero, openPosition=Vector3.up*3.3f, blocker=grate.GetComponent<BoxCollider>()}},

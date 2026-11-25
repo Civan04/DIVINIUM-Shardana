@@ -28,7 +28,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_veins_collector_view.0
-      englishFallback: L'acqua risuona da ogni parte.
+      englishFallback: "The water echoes from every direction."
       italianFallback: L'acqua risuona da ogni parte.
     speakerEmotion: 0
     protagonistEmotion: 0
@@ -45,8 +45,8 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.approved.VeinsCollectorView.line_1
-      englishFallback: Qui confluiscono piu canali. La banchina continua tutt'intorno.
-      italianFallback: Qui confluiscono piu canali. La banchina continua tutt'intorno.
+      englishFallback: "Several channels meet here. The walkway runs all the way around."
+      italianFallback: "Qui confluiscono pi\u00f9 canali. La banchina continua tutt'intorno."
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
@@ -62,7 +62,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_veins_collector_view.2
-      englishFallback: Teniamo a mente questo posto.
+      englishFallback: "Let's remember this place."
       italianFallback: Teniamo a mente questo posto.
     speakerEmotion: 0
     protagonistEmotion: 0

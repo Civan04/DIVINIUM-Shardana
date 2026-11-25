@@ -661,15 +661,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 42279676953464832
-    m_Localized: Come sei arrivato quaggiu?
+    m_Localized: "Come sei arrivato quaggi\u00f9?"
     m_Metadata:
       m_Items: []
   - m_Id: 42279676953464833
-    m_Localized: Da una porta di servizio. Adesso e' chiusa.
+    m_Localized: "Da una porta di servizio. Adesso \u00e8 chiusa."
     m_Metadata:
       m_Items: []
   - m_Id: 42279676953464834
-    m_Localized: Perche dovrei fidarmi di te?
+    m_Localized: "Perch\u00e9 dovrei fidarmi di te?"
     m_Metadata:
       m_Items: []
   - m_Id: 42279676953464835
@@ -677,7 +677,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 42279676953464836
-    m_Localized: Siamo nelle Vene. I canali sotto Atlantide. C'e' una via verso l'esterno.
+    m_Localized: "Siamo nelle Vene. I canali sotto Atlantide. C'\u00e8 una via verso l'esterno."
     m_Metadata:
       m_Items: []
   - m_Id: 42279676953464837
@@ -709,7 +709,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 42279677108654081
-    m_Localized: Si'. Si e' richiusa dietro di me. Da questo lato non si apre.
+    m_Localized: "S\u00ec. Si \u00e8 richiusa dietro di me. Da questo lato non si apre."
     m_Metadata:
       m_Items: []
   - m_Id: 42279677108654082
@@ -725,7 +725,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 42279677268037632
-    m_Localized: La parete continua... ma dietro c'e' uno spazio vuoto.
+    m_Localized: "La parete continua... ma dietro c'\u00e8 uno spazio vuoto."
     m_Metadata:
       m_Items: []
   - m_Id: 42279677272231936
@@ -733,7 +733,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 42279677272231937
-    m_Localized: Credo di si'. L'accesso comincia sul fianco.
+    m_Localized: "Credo di s\u00ec. L'accesso comincia sul fianco."
     m_Metadata:
       m_Items: []
   - m_Id: 42279677272231938
@@ -773,7 +773,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 42279677272231947
-    m_Localized: Qualcuno verra a cercarci?
+    m_Localized: "Qualcuno verr\u00e0 a cercarci?"
     m_Metadata:
       m_Items: []
   - m_Id: 42279677272231948
@@ -813,7 +813,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 42279677427421185
-    m_Localized: Qui confluiscono piu canali. La passerella a destra continua.
+    m_Localized: "Qui confluiscono pi\u00f9 canali. La passerella a destra continua."
     m_Metadata:
       m_Items: []
   - m_Id: 42279677427421186
@@ -845,15 +845,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 42279677867823104
-    m_Localized: Che odore e'?
+    m_Localized: "Che odore \u00e8?"
     m_Metadata:
       m_Items: []
   - m_Id: 42279677867823105
-    m_Localized: C'e' una crosta piena di larve sulla canaletta. E si muove.
+    m_Localized: "C'\u00e8 una crosta piena di larve sulla canaletta. E si muove."
     m_Metadata:
       m_Items: []
   - m_Id: 42279677867823106
-    m_Localized: Anche l'acqua si ferma li'.
+    m_Localized: "Anche l'acqua si ferma l\u00ec."
     m_Metadata:
       m_Items: []
   - m_Id: 42279677867823107
@@ -865,7 +865,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 42279678018818049
-    m_Localized: Anche il rumore e' cambiato.
+    m_Localized: "Anche il rumore \u00e8 cambiato."
     m_Metadata:
       m_Items: []
   - m_Id: 42279678165618688
@@ -981,15 +981,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 42279678635380736
-    m_Localized: C'e' un contenitore sotto l'acqua. Ha un coperchio.
+    m_Localized: "C'\u00e8 un contenitore sotto l'acqua. Ha un coperchio."
     m_Metadata:
       m_Items: []
   - m_Id: 42279678635380737
-    m_Localized: Lo scarico e' sul bordo. Possiamo abbassare il livello.
+    m_Localized: "Lo scarico \u00e8 sul bordo. Possiamo abbassare il livello."
     m_Metadata:
       m_Items: []
   - m_Id: 42279678639575040
-    m_Localized: Ora il baule e' raggiungibile.
+    m_Localized: "Ora il baule \u00e8 raggiungibile."
     m_Metadata:
       m_Items: []
   - m_Id: 42279678643769344
@@ -1005,12 +1005,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 42279678643769347
-    m_Localized: La poso sugli appoggi. Poi non avra piu bisogno di me.
+    m_Localized: "La poso sugli appoggi. Poi non avr\u00e0 pi\u00f9 bisogno di me."
     m_Metadata:
       m_Items: []
   - m_Id: 42279678643769348
-    m_Localized: 'Jonah puo usare Sostenere sugli ostacoli adatti. Usa il comando
-      Interagisci per avviare l''azione: non serve tenere premuto.'
+    m_Localized: "Jonah pu\u00f2 usare Sostenere sugli ostacoli adatti. Usa il comando Interagisci per avviare l'azione: non serve tenere premuto."
     m_Metadata:
       m_Items: []
   - m_Id: 42279678798958592
@@ -1018,7 +1017,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 42279678798958593
-    m_Localized: Sei piu forte di quanto pensassi.
+    m_Localized: "Sei pi\u00f9 forte di quanto pensassi."
     m_Metadata:
       m_Items: []
   - m_Id: 42279678798958594
@@ -1026,7 +1025,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 42279678798958595
-    m_Localized: Meglio non toccarla piu.
+    m_Localized: "Meglio non toccarla pi\u00f9."
     m_Metadata:
       m_Items: []
   - m_Id: 42279678798958596
@@ -1034,11 +1033,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 42279678798958597
-    m_Localized: Reggera anche al ritorno?
+    m_Localized: "Regger\u00e0 anche al ritorno?"
     m_Metadata:
       m_Items: []
   - m_Id: 42279678798958598
-    m_Localized: Si'. Adesso la tiene il sostegno, non io.
+    m_Localized: "S\u00ec. Adesso la tiene il sostegno, non io."
     m_Metadata:
       m_Items: []
   - m_Id: 42279678807347200
@@ -1054,7 +1053,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 42279678811541505
-    m_Localized: E il verricello e' finalmente dalla nostra parte.
+    m_Localized: "E il verricello \u00e8 finalmente dalla nostra parte."
     m_Metadata:
       m_Items: []
   - m_Id: 42279678815735808
@@ -1074,11 +1073,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 42279678819930115
-    m_Localized: Il passaggio e' chiuso. Tornate indietro.
+    m_Localized: "Il passaggio \u00e8 chiuso. Tornate indietro."
     m_Metadata:
       m_Items: []
   - m_Id: 42279678824124416
-    m_Localized: C'e' qualcosa che si muove li' dentro.
+    m_Localized: "C'\u00e8 qualcosa che si muove l\u00ec dentro."
     m_Metadata:
       m_Items: []
   - m_Id: 42279678824124417
@@ -1086,7 +1085,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 42279678824124418
-    m_Localized: Il baule si muove. Aprirlo puo provocare uno scontro facoltativo.
+    m_Localized: "Il baule si muove. Aprirlo pu\u00f2 provocare uno scontro facoltativo."
     m_Metadata:
       m_Items: []
   - m_Id: 42279678824124419
@@ -1102,11 +1101,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 42279678828318720
-    m_Localized: Dietro la parete c'e' un corridoio. Gira intorno al tratto crollato.
+    m_Localized: "Dietro la parete c'\u00e8 un corridoio. Gira intorno al tratto crollato."
     m_Metadata:
       m_Items: []
   - m_Id: 42279678828318721
-    m_Localized: C'e' un'apertura sul fianco. Ci passiamo entrambi.
+    m_Localized: "C'\u00e8 un'apertura sul fianco. Ci passiamo entrambi."
     m_Metadata:
       m_Items: []
   - m_Id: 42279678832513024
@@ -1118,7 +1117,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 42279678836707328
-    m_Localized: Il passaggio e' occupato.
+    m_Localized: "Il passaggio \u00e8 occupato."
     m_Metadata:
       m_Items: []
   - m_Id: 42279678836707329
@@ -1134,7 +1133,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 42279678983507969
-    m_Localized: Oltre queste paratie c'e' l'esterno.
+    m_Localized: "Oltre queste paratie c'\u00e8 l'esterno."
     m_Metadata:
       m_Items: []
   - m_Id: 42279678983507970
@@ -1146,7 +1145,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 42279678983507972
-    m_Localized: Il mare non e' lontano.
+    m_Localized: "Il mare non \u00e8 lontano."
     m_Metadata:
       m_Items: []
   - m_Id: 42279678983507973
@@ -1154,7 +1153,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 42279678983507974
-    m_Localized: L'ultima di queste Vene, si'.
+    m_Localized: "L'ultima di queste Vene, s\u00ec."
     m_Metadata:
       m_Items: []
   - m_Id: 42279678983507975
@@ -1162,7 +1161,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 42279678983507976
-    m_Localized: Non posso prometterti che sara sicuro. Ma almeno saremo fuori.
+    m_Localized: "Non posso prometterti che sar\u00e0 sicuro. Ma almeno saremo fuori."
     m_Metadata:
       m_Items: []
   - m_Id: 42279678983507977
@@ -1174,11 +1173,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 42279679134502913
-    m_Localized: Meglio cosi'.
+    m_Localized: "Meglio cos\u00ec."
     m_Metadata:
       m_Items: []
   - m_Id: 42281586376806400
-    m_Localized: Il passaggio e' occupato.
+    m_Localized: "Il passaggio \u00e8 occupato."
     m_Metadata:
       m_Items: []
   - m_Id: 42281586401972224
@@ -1194,7 +1193,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 42281586410360833
-    m_Localized: Oltre queste paratie c'e' l'esterno.
+    m_Localized: "Oltre queste paratie c'\u00e8 l'esterno."
     m_Metadata:
       m_Items: []
   - m_Id: 42281586410360834
@@ -1206,7 +1205,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 42281586410360836
-    m_Localized: Il mare non e' lontano.
+    m_Localized: "Il mare non \u00e8 lontano."
     m_Metadata:
       m_Items: []
   - m_Id: 42281586410360837
@@ -1214,7 +1213,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 42281586410360838
-    m_Localized: L'ultima di queste Vene, si'.
+    m_Localized: "L'ultima di queste Vene, s\u00ec."
     m_Metadata:
       m_Items: []
   - m_Id: 42281586410360839
@@ -1222,7 +1221,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 42281586410360840
-    m_Localized: Non posso prometterti che sara sicuro. Ma almeno saremo fuori.
+    m_Localized: "Non posso prometterti che sar\u00e0 sicuro. Ma almeno saremo fuori."
     m_Metadata:
       m_Items: []
   - m_Id: 42281586414555136
@@ -1234,7 +1233,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 42281586418749441
-    m_Localized: Meglio cosi'.
+    m_Localized: "Meglio cos\u00ec."
     m_Metadata:
       m_Items: []
   - m_Id: 43532588304273408
@@ -1250,20 +1249,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 43532588342022144
-    m_Localized: Quando e' sui fermi resta aperta. Possiamo passare entrambi.
+    m_Localized: "Quando \u00e8 sui fermi resta aperta. Possiamo passare entrambi."
     m_Metadata:
       m_Items: []
   - m_Id: 43532588342022145
-    m_Localized: 'Jonah puo usare Sostenere sugli ostacoli adatti. Usa il comando
-      Interagisci: non serve tenere premuto.'
+    m_Localized: "Jonah pu\u00f2 usare Sostenere sugli ostacoli adatti. Usa il comando Interagisci: non serve tenere premuto."
     m_Metadata:
       m_Items: []
   - m_Id: 43532588807589888
-    m_Localized: Si'. Adesso la tengono i fermi, non io.
+    m_Localized: "S\u00ec. Adesso la tengono i fermi, non io."
     m_Metadata:
       m_Items: []
   - m_Id: 45515848488030208
-    m_Localized: Dietro la parete c'e' un corridoio. Gira intorno al tratto crollato.
+    m_Localized: "Dietro la parete c'\u00e8 un corridoio. Gira intorno al tratto crollato."
     m_Metadata:
       m_Items: []
   - m_Id: 45515848521584640
@@ -1272,16 +1270,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 46356829332541440
-    m_Localized: Apri la ruota delle abilita e scegli Sostenere vicino alla lastra.
-      Non serve tenere premuto.
+    m_Localized: "Apri la ruota delle abilit\u00e0 e scegli Sostenere vicino alla lastra. Non serve tenere premuto."
     m_Metadata:
       m_Items: []
   - m_Id: 46427741205532672
-    m_Localized: Credo di si'. La lastra ne chiude l'accesso.
+    m_Localized: "Credo di s\u00ec. La lastra ne chiude l'accesso."
     m_Metadata:
       m_Items: []
   - m_Id: 46427741205532673
-    m_Localized: Qui confluiscono piu canali. La banchina continua tutt'intorno.
+    m_Localized: "Qui confluiscono pi\u00f9 canali. La banchina continua tutt'intorno."
     m_Metadata:
       m_Items: []
   - m_Id: 46427741205532674

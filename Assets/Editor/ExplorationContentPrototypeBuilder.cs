@@ -572,10 +572,10 @@ namespace DiviniumShardana.Editor
                         "Raccogli {0}"),
                     ["pickup.unavailable"] = Pair(
                         "This pickup is no longer available.",
-                        "Questo oggetto non e piu disponibile."),
+                        "Questo oggetto non \u00e8 pi\u00f9 disponibile."),
                     ["pickup.inventory_full"] = Pair(
                         "There is not enough inventory space.",
-                        "Non c'e abbastanza spazio nell'inventario."),
+                        "Non c'\u00e8 abbastanza spazio nell'inventario."),
                     ["pickup.failed"] = Pair(
                         "The pickup could not be collected.",
                         "Impossibile raccogliere l'oggetto."),

@@ -57,6 +57,8 @@ namespace DiviniumShardana.Editor
             else sceneChanged = UpgradeShell(scene);
             sceneChanged |= AlignCleitoWithThrone(scene);
             sceneChanged |= ChapterOneArenaLightingBuilder.Install(scene);
+            var map = AssetDatabase.LoadAssetAtPath<DiviniumShardana.Mapping.MapAreaDefinition>("Assets/Mapping/Story/Chapter01/MapArea_Chapter01_Arena.asset");
+            if (map != null) { ConfigureMap(map); EditorUtility.SetDirty(map); }
             if (sceneChanged && !EditorSceneManager.SaveScene(scene)) throw new IOException("Arena scene could not be saved.");
             AssetDatabase.SaveAssets();
             Debug.Log("ARENA ART READY: " + Modules.Length + " canonical Blockbench modules; closed vault and upper-ring entrances. Existing Court, shots and scene systems retained.");
@@ -76,6 +78,11 @@ namespace DiviniumShardana.Editor
             material.SetTexture("_BaseMap", AssetDatabase.LoadAssetAtPath<Texture2D>(ArtFolder + "/Textures/ArenaPalette.png"));
             material.SetColor("_BaseColor", Color.white); material.SetFloat("_Smoothness", .12f);
             AssetDatabase.CreateAsset(material, path); return material;
+        }
+        internal static void ConfigureMap(DiviniumShardana.Mapping.MapAreaDefinition map)
+        {
+            map.Configure(map.AreaId,DiviniumShardana.Mapping.ArenaMapDiscoveryMigration.CurrentBounds,map.MinimapOrthographicSize,map.MapCameraHeight,map.RevealRadius,map.FogResolution,map.CameraBackground);
+            map.ConfigureIndoorCutaway(true,5.5f,false);
         }
 
         private static void CreatePrefab(string name, Material material)

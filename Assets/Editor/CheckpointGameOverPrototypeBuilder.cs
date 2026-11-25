@@ -532,7 +532,7 @@ namespace DiviniumShardana.Editor
                         "Il viaggio termina qui"),
                     ["body"] = Pair(
                         "The party can return to the last checkpoint or reload the most recent save.",
-                        "Il party puo tornare all'ultimo checkpoint o ricaricare il salvataggio piu recente."),
+                        "Il party pu\u00f2 tornare all'ultimo checkpoint o ricaricare il salvataggio pi\u00f9 recente."),
                     ["checkpoint_label"] = Pair(
                         "Last checkpoint",
                         "Ultimo checkpoint"),
@@ -580,7 +580,7 @@ namespace DiviniumShardana.Editor
                 {
                     ["result.defeat_body"] = Pair(
                         "The party has fallen. Continue to choose where the journey will resume.",
-                        "Il party e caduto. Continua per scegliere da dove riprendere il viaggio.")
+                        "Il party \u00e8 caduto. Continua per scegliere da dove riprendere il viaggio.")
                 });
         }
 

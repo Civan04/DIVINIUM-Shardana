@@ -5,15 +5,18 @@ using DiviniumShardana.Settings;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
+using UnityEngine.Localization.Settings;
 using UnityEngine.SceneManagement;
 
 namespace DiviniumShardana.UI
 {
     public enum LoadingTransitionStyle
     {
-        Standard,
-        NewGame,
-        Cinematic
+        Standard = 0, // Ordinary scene boundary: black fade only.
+        NewGame = 1,
+        Cinematic = 2,
+        SavedGame = 3,
+        FastTravel = 4
     }
 
     public enum LoadingScreenPhase { Hidden, FadingOut, Loading, WaitingForWorld, FadingIn }
@@ -24,27 +27,8 @@ namespace DiviniumShardana.UI
         private const string LanguagePreferenceKey = "divinium.language";
         private const string ItalianCode = "it";
 
-        private static readonly string[] TipsEnglish =
-        {
-            "Explore carefully: useful resources can hide away from the main path.",
-            "Save before important choices so you can safely test different routes.",
-            "Some settings are applied per page: confirm them before going back.",
-            "Keep an eye on quest progress to understand what changed in the world.",
-            "Controller and keyboard bindings can be adjusted from the settings menu."
-        };
-
-        private static readonly string[] TipsItalian =
-        {
-            "Esplora con attenzione: risorse utili possono nascondersi fuori dal percorso principale.",
-            "Salva prima delle scelte importanti per provare percorsi diversi in sicurezza.",
-            "Alcune impostazioni vengono applicate per pagina: confermale prima di tornare indietro.",
-            "Tieni d'occhio il progresso delle quest per capire cosa cambia nel mondo.",
-            "I binding di controller e tastiera possono essere regolati dal menu impostazioni."
-        };
-
         private static LoadingScreen instance;
 
-        [SerializeField] private float minimumDisplayTime = 1.2f;
         [SerializeField] private float progressFillSpeed = 0.75f;
         [SerializeField] private float tipInterval = 5f;
         [SerializeField, Min(0f)] private float sceneFadeDuration = 0.3f;
@@ -58,7 +42,8 @@ namespace DiviniumShardana.UI
         [SerializeField] private LoadingScreenView sceneView;
 
         private Coroutine loadingRoutine;
-        private int tipIndex;
+        private int tipIndex = -1;
+        private GameSaveData tipContext;
         private float displayedProgress;
         private float nextTipTime;
         private float lastInputTipTime;
@@ -72,7 +57,13 @@ namespace DiviniumShardana.UI
         public LoadingScreenPhase Phase { get; private set; }
         public static LoadingScreen Instance => instance;
         public static string LastLoadError { get; private set; }
-        private bool IsItalian => PlayerPrefs.GetString(LanguagePreferenceKey, string.Empty) == ItalianCode;
+        private bool IsItalian => (LocalizationSettings.SelectedLocale?.Identifier.Code ??
+            PlayerPrefs.GetString(LanguagePreferenceKey, string.Empty)).StartsWith(ItalianCode, System.StringComparison.OrdinalIgnoreCase);
+
+        public static bool ShowsLoadingContent(LoadingTransitionStyle style) => style == LoadingTransitionStyle.NewGame ||
+            style == LoadingTransitionStyle.SavedGame || style == LoadingTransitionStyle.FastTravel;
+        public string ActiveTipId => ShowsLoadingContent(activeTransitionStyle) && tipIndex >= 0
+            ? LoadingTipCatalog.All[tipIndex].Id : string.Empty;
 
         public static bool IsLoading => instance != null && instance.Phase != LoadingScreenPhase.Hidden;
         // Startup presentations may prepare behind the final black frame, but cannot accept input yet.
@@ -211,7 +202,8 @@ namespace DiviniumShardana.UI
             GameplayTimeCoordinator.Pause(this);
             Phase = LoadingScreenPhase.Loading;
             PrepareSpiralPresentation(transitionStyle);
-            if (transitionStyle == LoadingTransitionStyle.Cinematic) SetLoadingContentVisible(false);
+            bool showContent = ShowsLoadingContent(transitionStyle);
+            if (!showContent) SetLoadingContentVisible(false);
 
             if (transitionStyle == LoadingTransitionStyle.NewGame)
             {
@@ -236,23 +228,23 @@ namespace DiviniumShardana.UI
 
             while (!operation.isDone)
             {
-                if (transitionStyle != LoadingTransitionStyle.Cinematic) UpdateSpiralMotion();
+                if (showContent) UpdateSpiralMotion();
                 float targetProgress = Mathf.Clamp01(operation.progress / 0.9f);
                 displayedProgress = Mathf.MoveTowards(displayedProgress, targetProgress, progressFillSpeed * Time.unscaledDeltaTime);
                 UpdateProgress(displayedProgress);
 
-                if (transitionStyle != LoadingTransitionStyle.Cinematic && ShouldAdvanceTip())
+                if (showContent && ShouldAdvanceTip())
                 {
                     ShowNextTip();
                 }
 
                 bool canActivate = operation.progress >= 0.9f
-                    && displayedProgress >= 0.99f
                     && Time.unscaledTime - startedAt >= (transitionStyle == LoadingTransitionStyle.Cinematic
-                        ? Mathf.Max(cinematicBlackHoldDuration, audioHold) : minimumDisplayTime);
+                        ? Mathf.Max(cinematicBlackHoldDuration, audioHold) : 0f);
 
                 if (canActivate)
                 {
+                    displayedProgress = 1f;
                     UpdateProgress(1f);
                     operation.allowSceneActivation = true;
                 }
@@ -352,13 +344,16 @@ namespace DiviniumShardana.UI
             activeTransitionStyle = transitionStyle;
             reduceMotion = GameSettingsStore.ReduceMotion;
             displayedProgress = 0f;
-            tipIndex = Random.Range(0, TipsEnglish.Length);
+            tipContext = !ShowsLoadingContent(transitionStyle) || transitionStyle == LoadingTransitionStyle.NewGame ? null :
+                GameSaveSession.PeekPendingSceneRestore() ?? (GameSaveManager.IsValidSlot(GameSaveManager.ActiveSlotIndex)
+                    ? GameSaveManager.Load(GameSaveManager.ActiveSlotIndex) : null);
             nextTipTime = Time.unscaledTime + tipInterval;
             lastInputTipTime = -1f;
             sceneView.SetVisibleImmediate(true);
             sceneView.TitleText.text = IsItalian ? "Caricamento" : "Loading";
             PrepareSpiralPresentation(transitionStyle);
-            ShowCurrentTip();
+            if (ShowsLoadingContent(transitionStyle)) ShowNextTip();
+            else SetLoadingContentVisible(false);
             UpdateProgress(0f);
         }
 
@@ -421,7 +416,7 @@ namespace DiviniumShardana.UI
 
         private void ShowNextTip()
         {
-            tipIndex = (tipIndex + 1) % TipsEnglish.Length;
+            tipIndex = LoadingTipCatalog.NextIndex(tipContext, tipIndex);
             nextTipTime = Time.unscaledTime + tipInterval;
             ShowCurrentTip();
         }
@@ -429,8 +424,8 @@ namespace DiviniumShardana.UI
         private void ShowCurrentTip()
         {
             string prefix = IsItalian ? "Suggerimento: " : "Tip: ";
-            string[] tips = IsItalian ? TipsItalian : TipsEnglish;
-            sceneView.TipText.text = prefix + tips[Mathf.Clamp(tipIndex, 0, tips.Length - 1)];
+            var tip = LoadingTipCatalog.All[tipIndex];
+            sceneView.TipText.text = prefix + (IsItalian ? tip.Italian : tip.English);
         }
 
         private void CaptureSpiralDefaults()

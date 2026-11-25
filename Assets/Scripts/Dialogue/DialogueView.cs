@@ -50,6 +50,8 @@ namespace DiviniumShardana.Dialogue
         private FontStyle normalLineStyle;
         private bool capturedLineStyle;
         private float subtitleScale = 1f;
+        private int[] baseChoiceFontSizes;
+        private float[] baseChoiceHeights;
         [Serializable]
         public sealed class LayoutElement
         {
@@ -362,6 +364,35 @@ namespace DiviniumShardana.Dialogue
             int minimum = Mathf.CeilToInt(14f / Mathf.Max(.01f, canvas.scaleFactor));
             if (baseLineFontSize > 0) lineText.fontSize = Mathf.Max(Mathf.RoundToInt(baseLineFontSize * subtitleScale), minimum);
             speakerNameText.fontSize = Mathf.Max(40, minimum);
+            if (choices != null)
+            {
+                if (baseChoiceFontSizes == null || baseChoiceFontSizes.Length != choices.Length)
+                {
+                    baseChoiceFontSizes = new int[choices.Length];
+                    baseChoiceHeights = new float[choices.Length];
+                    for (int i = 0; i < choices.Length; i++)
+                    {
+                        baseChoiceFontSizes[i] = choices[i]?.Label != null ? choices[i].Label.fontSize : 27;
+                        baseChoiceHeights[i] = choices[i] != null ? choices[i].GetComponent<RectTransform>().rect.height : 100;
+                    }
+                }
+                int visibleChoices = 0;
+                foreach (var choice in choices)
+                    if (choice != null && choice.gameObject.activeSelf) visibleChoices++;
+                float choiceHeight = float.PositiveInfinity;
+                var choiceLayout = choicesRoot != null ? choicesRoot.GetComponent<VerticalLayoutGroup>() : null;
+                if (visibleChoices > 0 && choiceLayout != null)
+                    choiceHeight = Mathf.Max(1, (choicesRoot.GetComponent<RectTransform>().rect.height - choiceLayout.padding.vertical -
+                        choiceLayout.spacing * (visibleChoices - 1)) / visibleChoices);
+                for (int i = 0; i < choices.Length; i++)
+                {
+                    if (choices[i]?.Label != null)
+                        choices[i].Label.fontSize = Mathf.Max(baseChoiceFontSizes[i], minimum);
+                    if (choices[i] != null)
+                        choices[i].GetComponent<RectTransform>().SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,
+                            Mathf.Min(baseChoiceHeights[i], choiceHeight));
+                }
+            }
             foreach (var label in new[] { autoPlayLabel, fastForwardLabel, logButtonLabel })
                 if (label != null) label.fontSize = Mathf.Max(26, minimum);
         }

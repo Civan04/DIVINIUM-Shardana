@@ -155,7 +155,7 @@ namespace DiviniumShardana.Editor
                 if (index == 2) stock.Add(Entry(catalog, "three_villages_preparation", 2, AllianceFlag(id)));
                 shop.Configure("cheatroom_" + id + "_shop", CityNames[index], CityNames[index],
                     "Prototype supplies. Availability is for testing, not final campaign balance.",
-                    "Scorte di prova. Disponibilita provvisoria, non bilanciamento definitivo della campagna.", stock);
+                    "Scorte di prova. Disponibilit\u00e0 provvisoria, non bilanciamento definitivo della campagna.", stock);
                 AssetDatabase.CreateAsset(shop, shopPath);
             }
             var city = AssetDatabase.LoadAssetAtPath<CityDefinition>(CityPath(id));

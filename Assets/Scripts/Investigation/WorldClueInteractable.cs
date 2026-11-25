@@ -129,7 +129,7 @@ namespace DiviniumShardana.Investigation
                 return InvestigationLocalization.Get(
                     "clue.unavailable",
                     "There is nothing more to learn here.",
-                    "Qui non c'e altro da scoprire.");
+                    "Qui non c'\u00e8 altro da scoprire.");
             }
 
             bool discovered = state.DiscoverClue(

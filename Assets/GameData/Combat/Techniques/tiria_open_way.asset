@@ -24,8 +24,7 @@ MonoBehaviour:
     entryKey: technique.tiria.open_way.description
     englishFallback: Removes controls and moves allies who have yet to act immediately
       after Tiria. Allies who already acted gain 20 Energy. No extra turns.
-    italianFallback: Rimuove i controlli e fa agire subito dopo Tiria gli alleati
-      ancora in attesa. Chi ha gia agito riceve 20 Energia. Non concede turni extra.
+    italianFallback: "Rimuove i controlli e fa agire subito dopo Tiria gli alleati ancora in attesa. Chi ha gi\u00e0 agito riceve 20 Energia. Non concede turni extra."
   unlockLevel: 22
   requiredProgressFlag: 
   energyCost: 100

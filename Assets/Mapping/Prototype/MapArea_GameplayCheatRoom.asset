@@ -133,7 +133,7 @@ MonoBehaviour:
       tableName: UI_GameMenu
       entryKey: marker.route_rest_site.description
       englishFallback: A safe place where the active Party can recover.
-      italianFallback: Un luogo sicuro dove il Party attivo puo recuperare.
+      italianFallback: "Un luogo sicuro dove il Party attivo pu\u00f2 recuperare."
     worldPosition: {x: 19.5, y: 0.4, z: -26}
     category: 1
     icon: {fileID: 0}
@@ -155,7 +155,7 @@ MonoBehaviour:
       tableName: UI_GameMenu
       entryKey: marker.route_shortcut.description
       englishFallback: A gate that permanently opens a shorter passage.
-      italianFallback: Un cancello che apre permanentemente un passaggio piu breve.
+      italianFallback: "Un cancello che apre permanentemente un passaggio pi\u00f9 breve."
     worldPosition: {x: 30, y: 1, z: 29}
     category: 0
     icon: {fileID: 0}

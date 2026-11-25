@@ -47,7 +47,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88687fb8cd5d4ad4ab8d988ecb587b49, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.UI.LoadingScreen
-  minimumDisplayTime: 1.2
   progressFillSpeed: 0.75
   tipInterval: 5
   spiralDegreesPerSecond: 52
@@ -132,7 +131,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: 'Tip: Explore carefully: useful resources can hide away from the main path.'
+  m_Text: 'Tip: Keyboard and controller bindings can be changed in Settings.'
 --- !u!1 &2831880596315980950
 GameObject:
   m_ObjectHideFlags: 0

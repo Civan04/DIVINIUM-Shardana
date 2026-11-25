@@ -43,8 +43,8 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_return_gear_approach.1
-      englishFallback: E il verricello e' finalmente dalla nostra parte.
-      italianFallback: E il verricello e' finalmente dalla nostra parte.
+      englishFallback: "E il verricello \u00e8 finalmente dalla nostra parte."
+      italianFallback: "E il verricello \u00e8 finalmente dalla nostra parte."
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}

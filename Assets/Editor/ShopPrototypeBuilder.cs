@@ -134,7 +134,7 @@ namespace DiviniumShardana.Editor
                 "Donig\u00e0la Cistern Market",
                 "Mercato delle Cisterne di Donig\u00e0la",
                 "Salinas stock plus stronger medicines and field supplies.",
-                "Le scorte di Salinas con medicine e rifornimenti piu efficaci.",
+                "Le scorte di Salinas con medicine e rifornimenti pi\u00f9 efficaci.",
                 new List<ShopStockEntry>
                 {
                     Stock(catalog, "linen_bandage"),
@@ -1259,7 +1259,7 @@ namespace DiviniumShardana.Editor
                 ["owned"] = Pair("Owned", "Posseduti"),
                 ["remaining"] = Pair("Shop stock", "Scorte negozio"),
                 ["unit_price"] = Pair("Unit price", "Prezzo unitario"),
-                ["quantity"] = Pair("Quantity", "Quantita"),
+                ["quantity"] = Pair("Quantity", "Quantit\u00e0"),
                 ["help"] = Pair(
                     "Bronze represents weighed fragments and tradable materials.",
                     "Il Bronzo rappresenta frammenti pesati e materiali di scambio."),
@@ -1272,10 +1272,10 @@ namespace DiviniumShardana.Editor
                     "Acquisto completato."),
                 ["locked"] = Pair(
                     "This good is not available yet.",
-                    "Questa merce non e ancora disponibile."),
+                    "Questa merce non \u00e8 ancora disponibile."),
                 ["out_of_stock"] = Pair(
                     "This good is sold out.",
-                    "Questa merce e esaurita."),
+                    "Questa merce \u00e8 esaurita."),
                 ["inventory_full"] = Pair(
                     "You cannot carry any more of this good.",
                     "Non puoi trasportare altre unita di questa merce."),
@@ -1284,7 +1284,7 @@ namespace DiviniumShardana.Editor
                     "Bronzo insufficiente."),
                 ["not_purchasable"] = Pair(
                     "This good cannot be purchased.",
-                    "Questa merce non puo essere acquistata."),
+                    "Questa merce non pu\u00f2 essere acquistata."),
                 ["invalid_request"] = Pair(
                     "The purchase could not be completed.",
                     "Impossibile completare l'acquisto."),
@@ -1337,10 +1337,10 @@ namespace DiviniumShardana.Editor
                         "Servono {0} Bronzo per riposare a {1}."),
                     ["feedback.no_party"] = Pair(
                         "There is no active party to heal.",
-                        "Non c'e un party attivo da curare."),
+                        "Non c'\u00e8 un party attivo da curare."),
                     ["feedback.unavailable"] = Pair(
                         "The inn is unavailable.",
-                        "La locanda non e disponibile.")
+                        "La locanda non \u00e8 disponibile.")
                 });
             RemoveStringTableEntries(
                 "UI_Inn",
@@ -1370,7 +1370,7 @@ namespace DiviniumShardana.Editor
                         "Mercato delle Cisterne di Donig\u00e0la"),
                     ["shop.donigala_shop.description"] = Pair(
                         "Salinas stock plus stronger medicines and field supplies.",
-                        "Le scorte di Salinas con medicine e rifornimenti piu efficaci."),
+                        "Le scorte di Salinas con medicine e rifornimenti pi\u00f9 efficaci."),
                     ["shop.maimoni_shop.name"] = Pair(
                         "Maimoni Concord Exchange",
                         "Scambio della Concordia di Maimoni"),

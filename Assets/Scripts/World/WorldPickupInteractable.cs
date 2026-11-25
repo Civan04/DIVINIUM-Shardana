@@ -183,7 +183,7 @@ namespace DiviniumShardana.World
                 return ExplorationLocalization.Get(
                     "pickup.unavailable",
                     "This pickup is no longer available.",
-                    "Questo oggetto non e piu disponibile.");
+                    "Questo oggetto non \u00e8 pi\u00f9 disponibile.");
             }
 
             if (!GameSaveSession.IsGameplayReady || !HasReward || string.IsNullOrWhiteSpace(pickupId))
@@ -205,7 +205,7 @@ namespace DiviniumShardana.World
                     return ExplorationLocalization.Get(
                         "pickup.inventory_full",
                         "There is not enough inventory space.",
-                        "Non c'e abbastanza spazio nell'inventario.");
+                        "Non c'\u00e8 abbastanza spazio nell'inventario.");
                 }
             }
             questLog ??= FindFirstObjectByType<QuestLogSaveComponent>();

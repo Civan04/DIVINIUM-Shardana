@@ -156,7 +156,8 @@ namespace DiviniumShardana.Mapping
 
         public bool TryFastTravel(WorldMapLocation location) =>
             GetAvailability(location) == FastTravelAvailability.Available &&
-            StorySceneTransitionService.TryTravel(location.SceneName, location.ArrivalId, saveSession);
+            StorySceneTransitionService.TryTravel(location.SceneName, location.ArrivalId, saveSession,
+                transitionStyle: DiviniumShardana.UI.LoadingTransitionStyle.FastTravel);
 
         public bool RegisterInnVisited(InnInteractable inn)
         {

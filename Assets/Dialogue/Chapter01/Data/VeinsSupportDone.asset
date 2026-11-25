@@ -41,24 +41,24 @@ MonoBehaviour:
     - text:
         tableName: Dialogue
         entryKey: ven26.gf01_veins_support_done.1
-        englishFallback: Sei piu forte di quanto pensassi.
-        italianFallback: Sei piu forte di quanto pensassi.
+        englishFallback: "You're stronger than I thought."
+        italianFallback: "Sei pi\u00f9 forte di quanto pensassi."
       protagonistEmotion: 4
       nextNodeId: line_1
       events: []
     - text:
         tableName: Dialogue
         entryKey: ven26.gf01_veins_support_done.3
-        englishFallback: Meglio non toccarla piu.
-        italianFallback: Meglio non toccarla piu.
+        englishFallback: "We'd better leave it alone now."
+        italianFallback: "Meglio non toccarla pi\u00f9."
       protagonistEmotion: 0
       nextNodeId: line_3
       events: []
     - text:
         tableName: Dialogue
         entryKey: ven26.gf01_veins_support_done.5
-        englishFallback: Reggera anche al ritorno?
-        italianFallback: Reggera anche al ritorno?
+        englishFallback: "Will it hold if we come back?"
+        italianFallback: "Regger\u00e0 anche al ritorno?"
       protagonistEmotion: 0
       nextNodeId: line_5
       events: []
@@ -69,8 +69,8 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_veins_support_done.1
-      englishFallback: Sei piu forte di quanto pensassi.
-      italianFallback: Sei piu forte di quanto pensassi.
+      englishFallback: "You're stronger than I thought."
+      italianFallback: "Sei pi\u00f9 forte di quanto pensassi."
     speakerEmotion: 4
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
@@ -86,7 +86,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_veins_support_done.2
-      englishFallback: Era incastrata male. Gli appoggi hanno fatto il resto.
+      englishFallback: "It was badly wedged. The supports did the rest."
       italianFallback: Era incastrata male. Gli appoggi hanno fatto il resto.
     speakerEmotion: 0
     protagonistEmotion: 0
@@ -103,8 +103,8 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_veins_support_done.3
-      englishFallback: Meglio non toccarla piu.
-      italianFallback: Meglio non toccarla piu.
+      englishFallback: "We'd better leave it alone now."
+      italianFallback: "Meglio non toccarla pi\u00f9."
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
@@ -120,7 +120,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_veins_support_done.4
-      englishFallback: Su questo siamo d'accordo.
+      englishFallback: "We agree on that."
       italianFallback: Su questo siamo d'accordo.
     speakerEmotion: 0
     protagonistEmotion: 0
@@ -137,8 +137,8 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_veins_support_done.5
-      englishFallback: Reggera anche al ritorno?
-      italianFallback: Reggera anche al ritorno?
+      englishFallback: "Will it hold if we come back?"
+      italianFallback: "Regger\u00e0 anche al ritorno?"
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
@@ -154,8 +154,8 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.first_support.stable
-      englishFallback: Si'. Adesso la tengono i fermi, non io.
-      italianFallback: Si'. Adesso la tengono i fermi, non io.
+      englishFallback: "Yes. The supports are holding it now, not me."
+      italianFallback: "S\u00ec. Adesso la tengono i fermi, non io."
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}

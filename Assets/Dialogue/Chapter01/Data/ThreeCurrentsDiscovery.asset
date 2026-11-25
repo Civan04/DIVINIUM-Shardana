@@ -28,10 +28,8 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.final.discovery.0
-      englishFallback: Dietro la parete c'e' un corridoio. Gira intorno al tratto
-        crollato.
-      italianFallback: Dietro la parete c'e' un corridoio. Gira intorno al tratto
-        crollato.
+      englishFallback: "Dietro la parete c'\u00e8 un corridoio. Gira intorno al tratto crollato."
+      italianFallback: "Dietro la parete c'\u00e8 un corridoio. Gira intorno al tratto crollato."
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}

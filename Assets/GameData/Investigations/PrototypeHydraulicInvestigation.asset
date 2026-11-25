@@ -23,8 +23,7 @@ MonoBehaviour:
     entryKey: case.prototype_hydraulic_investigation.description
     englishFallback: Reconstruct why the keepers carved channels and seals into the
       old hydraulic chamber.
-    italianFallback: Ricostruisci perche i custodi incisero canali e sigilli nella
-      vecchia camera idraulica.
+    italianFallback: "Ricostruisci perch\u00e9 i custodi incisero canali e sigilli nella vecchia camera idraulica."
   clues:
   - clueId: channel_geometry
     displayName:
@@ -55,8 +54,7 @@ MonoBehaviour:
       entryKey: clue.worn_sequence.description
       englishFallback: The second seal is deeply worn, followed by the first and
         then the third.
-      italianFallback: Il secondo sigillo e molto usurato, seguito dal primo e poi
-        dal terzo.
+      italianFallback: "Il secondo sigillo \u00e8 molto usurato, seguito dal primo e poi dal terzo."
     source:
       tableName: UI_Investigation
       entryKey: clue.worn_sequence.source
@@ -96,8 +94,7 @@ MonoBehaviour:
       entryKey: hypothesis.ceremonial_command.feedback
       englishFallback: The wear and channel depth contradict a purely ceremonial
         use.
-      italianFallback: L'usura e la profondita dei canali contraddicono un uso soltanto
-        cerimoniale.
+      italianFallback: "L'usura e la profondit\u00e0 dei canali contraddicono un uso soltanto cerimoniale."
     requiredClueIds:
     - channel_geometry
     - worn_sequence
@@ -113,8 +110,7 @@ MonoBehaviour:
       entryKey: hypothesis.geometry_not_command.statement
       englishFallback: 'The sequence is a maintenance procedure: geometry controls
         the flow and the seals preserve its operating order.'
-      italianFallback: 'La sequenza e una procedura di manutenzione: la geometria
-        controlla il flusso e i sigilli ne conservano l''ordine operativo.'
+      italianFallback: "La sequenza \u00e8 una procedura di manutenzione: la geometria controlla il flusso e i sigilli ne conservano l'ordine operativo."
     resultFeedback:
       tableName: UI_Investigation
       entryKey: hypothesis.geometry_not_command.feedback

@@ -407,13 +407,13 @@ namespace DiviniumShardana.UI
             string sceneName = string.IsNullOrEmpty(data.sceneName) ? SceneManager.GetActiveScene().name : data.sceneName;
             if (Application.CanStreamedLevelBeLoaded(sceneName))
             {
-                LoadingScreen.LoadScene(sceneName);
+                LoadingScreen.LoadScene(sceneName, LoadingTransitionStyle.SavedGame);
                 return;
             }
 
             PlayUiError();
             OpenPauseMenu();
-            SetStatus("Saved scene is not in Build Settings.", "La scena salvata non e nei Build Settings.");
+            SetStatus("Saved scene is not in Build Settings.", "La scena salvata non \u00e8 nei Build Settings.");
         }
 
         private void ReturnToMainMenu()
@@ -432,7 +432,7 @@ namespace DiviniumShardana.UI
 
             PlayUiError();
             OpenPauseMenu();
-            SetStatus("Main menu scene is not in Build Settings.", "La scena del menu principale non e nei Build Settings.");
+            SetStatus("Main menu scene is not in Build Settings.", "La scena del menu principale non \u00e8 nei Build Settings.");
         }
 
         private void ExitGame()

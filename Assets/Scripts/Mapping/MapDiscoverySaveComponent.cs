@@ -43,6 +43,7 @@ namespace DiviniumShardana.Mapping
             }
 
             saveData.customData ??= new List<SaveKeyValue>();
+            if(ArenaMapDiscoveryMigration.Applies(controller.AreaDefinition))ArenaMapDiscoveryMigration.Mark(saveData);
             string key = BuildKey(controller.AreaDefinition.AreaId);
             saveData.customData.RemoveAll(entry => entry != null && entry.key == key);
             var payload = new DiscoveryPayload
@@ -76,7 +77,10 @@ namespace DiviniumShardana.Mapping
                 DiscoveryPayload payload = JsonUtility.FromJson<DiscoveryPayload>(entry.value);
                 if (payload != null)
                 {
-                    controller.ImportDiscovery(payload.discoveredBits, payload.resolution);
+                    bool migrate=ArenaMapDiscoveryMigration.Applies(controller.AreaDefinition)&&!ArenaMapDiscoveryMigration.IsMarked(saveData);
+                    string bits=migrate?ArenaMapDiscoveryMigration.Remap(payload.discoveredBits,payload.resolution,controller.AreaDefinition.FogResolution):payload.discoveredBits;
+                    int resolution=migrate?controller.AreaDefinition.FogResolution:payload.resolution;
+                    if(bits!=null&&controller.ImportDiscovery(bits,resolution)&&migrate){payload.discoveredBits=bits;payload.resolution=resolution;entry.value=JsonUtility.ToJson(payload);ArenaMapDiscoveryMigration.Mark(saveData);}
                 }
             }
             catch (ArgumentException exception)

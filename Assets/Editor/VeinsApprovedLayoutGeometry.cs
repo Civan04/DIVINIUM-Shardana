@@ -19,7 +19,7 @@ namespace DiviniumShardana.Editor
         private const string Prefabs="Assets/Prefabs/Environment/Chapter01/Veins";
         private const string Data="Assets/GameData/Story/Chapter01/VeinsDungeon";
         [Serializable] public sealed class Model {public string name;public float[] origin;}
-        [Serializable] public sealed class Tile {public float x,y,width,height,floor,bed,yLevel;public float[] heights;public string water;}
+        [Serializable] public sealed class Tile {public float x,y,width,height,floor,bed,yLevel;public float[] heights;public string water,covered;}
         [Serializable] public sealed class WaterZone {public string id;public Tile[] tiles;}
         [Serializable] public sealed class Barrier {public float[] a,b;public float floor;public string zone;public bool stairEntry;}
         [Serializable] public sealed class Room {public string id,level,name;public float[] box,at;}

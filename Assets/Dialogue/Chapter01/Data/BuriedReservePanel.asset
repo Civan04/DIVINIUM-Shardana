@@ -26,8 +26,8 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_buried_reserve_panel.0
-      englishFallback: Ora il baule e' raggiungibile.
-      italianFallback: Ora il baule e' raggiungibile.
+      englishFallback: "Ora il baule \u00e8 raggiungibile."
+      italianFallback: "Ora il baule \u00e8 raggiungibile."
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}

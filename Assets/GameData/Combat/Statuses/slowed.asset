@@ -22,7 +22,7 @@ MonoBehaviour:
     tableName: GameData
     entryKey: status.slowed.description
     englishFallback: Speed -20%.
-    italianFallback: Velocita -20%.
+    italianFallback: "Velocit\u00e0 -20%."
   category: 1
   defaultDurationRounds: 2
   stackPolicy: 0

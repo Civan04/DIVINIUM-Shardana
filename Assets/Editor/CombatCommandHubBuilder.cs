@@ -237,7 +237,7 @@ namespace DiviniumShardana.Editor
                 ChapterOneOpeningContentBuilder.TutorialLines[9]);
             Text("UI_Combat", "TXT_ND_C1_008_UI_05",
                 "Choose an action for each conscious ally. The last valid choice starts the turn. Speed and command determine who acts first.",
-                "Scegli un'azione per ogni alleato in grado di agire. Dopo l'ultima scelta valida il turno parte. Velocita e comando determinano chi agisce prima.");
+                "Scegli un'azione per ogni alleato in grado di agire. Dopo l'ultima scelta valida il turno parte. Velocit\u00e0 e comando determinano chi agisce prima.");
             foreach (int index in new[] { 0, 3, 4 })
                 Text("UI_Combat", "TXT_ND_C1_008_UI_" + (index + 6).ToString("00"),
                     index == 0 ? "Check the target before selecting it. Attacks and support commands have different recipients." :
@@ -247,7 +247,7 @@ namespace DiviniumShardana.Editor
                 "Defend or Dodge can help against a prepared Lunge. Defeating its caster before release cancels it.",
                 "Difendi o Schiva possono aiutare contro un Affondo preparato. Mettere KO la guardia con asta prima del rilascio lo annulla.");
             Text("UI_Combat", "resolution.help", "Actions resolve according to Speed and priority.",
-                "Le azioni si risolvono in base a Velocita e priorita.");
+                "Le azioni si risolvono in base a Velocit\u00e0 e priorit\u00e0.");
             Text("UI_Combat", "analysis.affinities", "Physical x{0} | Angelic x{1} | Demonic x{2}",
                 "Fisico x{0} | Angelico x{1} | Demoniaco x{2}");
             Text("UI_Combat", "status.charging", "Charging", "In carica");
@@ -260,12 +260,12 @@ namespace DiviniumShardana.Editor
                 "Rimuove un controllo, anticipa di 25 Iniziativa l'azione ancora pendente di un alleato e gli concede 15 Schivata fino alla prossima azione.");
             Text("GameData", "technique.tiria.open_way.description",
                 "Removes controls and moves allies who have yet to act immediately after Tiria. Allies who already acted gain 20 Energy. No extra turns.",
-                "Rimuove i controlli e fa agire subito dopo Tiria gli alleati ancora in attesa. Chi ha gia agito riceve 20 Energia. Non concede turni extra.");
+                "Rimuove i controlli e fa agire subito dopo Tiria gli alleati ancora in attesa. Chi ha gi\u00e0 agito riceve 20 Energia. Non concede turni extra.");
             Text("GameData", "technique.arua.grave_toll.description",
                 "Deals 0.70 ATK Physical damage to all enemies, Provokes them and lowers ATK for one round. Provoke affects subsequent compatible choices, not actions already chosen.",
-                "Infligge 0,70 ATK Fisico a tutti i nemici, li Provoca e riduce ATK per un round. Provocato influenza le successive scelte compatibili, non le azioni gia scelte.");
+                "Infligge 0,70 ATK Fisico a tutti i nemici, li Provoca e riduce ATK per un round. Provocato influenza le successive scelte compatibili, non le azioni gi\u00e0 scelte.");
             Text("GameData", "status.countercurrent.description", "Attack and Speed -15%; pending charged techniques lose 20 Initiative.",
-                "Attacco e Velocita -15%; le tecniche caricate ancora in attesa perdono 20 Iniziativa.");
+                "Attacco e Velocit\u00e0 -15%; le tecniche caricate ancora in attesa perdono 20 Iniziativa.");
             Text("UI_GameMenu", "party.technique.effect.analyze_formation", "Analyze formation", "Analizza la formazione");
             Text("UI_GameMenu", "party.technique.effect.technique_initiative", "Charge initiative shift", "Spostamento iniziativa carica");
             Text("UI_Settings", "settings.game.remember_combat_commands.help",

@@ -897,9 +897,10 @@
         "id": "B",
         "at": [
           28.5,
-          127
+          123.5
         ],
         "mount": "console",
+        "wall": "north",
         "accessibleFrom": "B",
         "opens": "Primo Battito"
       },
@@ -1019,21 +1020,23 @@
         "id": "B1",
         "at": [
           49,
-          152
-        ]
+          153.4
+        ],
+        "facing": "north"
       },
       {
         "id": "B2",
         "at": [
           98,
-          164.2
+          165.4
         ],
+        "facing": "north",
         "submerged": true
       },
       {
         "id": "B3",
         "at": [
-          53,
+          51.6,
           162
         ],
         "facing": "east",
@@ -1043,8 +1046,9 @@
         "id": "B4",
         "at": [
           112,
-          116
-        ]
+          117.4
+        ],
+        "facing": "north"
       }
     ],
     "stairs": [

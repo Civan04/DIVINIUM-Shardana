@@ -47,8 +47,7 @@ MonoBehaviour:
     entryKey: TXT_ND_C1_008_UI_05
     englishFallback: Choose an action for each conscious ally. The last valid choice
       starts the turn. Speed and command determine who acts first.
-    italianFallback: Scegli un'azione per ogni alleato in grado di agire. Dopo l'ultima
-      scelta valida il turno parte. Velocita e comando determinano chi agisce prima.
+    italianFallback: "Scegli un'azione per ogni alleato in grado di agire. Dopo l'ultima scelta valida il turno parte. Velocit\u00e0 e comando determinano chi agisce prima."
   requiredPartyIds:
   - kaelo
   - jonah
@@ -90,14 +89,12 @@ MonoBehaviour:
       entryKey: TXT_ND_C1_008_UI_09
       englishFallback: 'Speed and priority determine who acts first: choosing Counsel
         does not guarantee Jonah will precede Kaelo.'
-      italianFallback: 'Velocita e priorita determinano chi agisce prima: scegliere
-        Consiglio non garantisce che Jonah anticipi Kaelo.'
+      italianFallback: "Velocit\u00e0 e priorit\u00e0 determinano chi agisce prima: scegliere Consiglio non garantisce che Jonah anticipi Kaelo."
     defensePlanned:
       tableName: UI_Combat
       entryKey: TXT_ND_C1_008_UI_10
       englishFallback: Protections take effect only after the command is executed.
-      italianFallback: Le protezioni hanno effetto soltanto dopo che il comando e
-        stato eseguito.
+      italianFallback: "Le protezioni hanno effetto soltanto dopo che il comando \u00e8 stato eseguito."
     defenseActive:
       tableName: UI_Combat
       entryKey: TXT_ND_C1_008_UI_11

@@ -37,6 +37,16 @@ namespace DiviniumShardana.World
         private float elapsed;
         private bool notifyOpening;
         public bool IsAnimating { get; private set; }
+        public System.Collections.Generic.IEnumerable<MeshFilter> AbilityMeshes
+        {
+            get
+            {
+                foreach (var part in parts)
+                    if (part?.transform != null)
+                        foreach (var mesh in part.transform.GetComponentsInChildren<MeshFilter>())
+                            if (mesh.sharedMesh != null && mesh.gameObject.layer != AbyssalVisionEffect.OutlineLayer) yield return mesh;
+            }
+        }
         public event Action OpeningCompleted;
 
         public void Configure(StoryConditionSet conditions, ExplorationStateSaveComponent owner,

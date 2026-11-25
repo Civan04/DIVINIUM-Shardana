@@ -22,7 +22,7 @@ MonoBehaviour:
     tableName: GameData
     entryKey: status.provoked.description
     englishFallback: Direct single-target actions prioritize the source.
-    italianFallback: Le azioni dirette a bersaglio singolo danno priorita alla fonte.
+    italianFallback: "Le azioni dirette a bersaglio singolo danno priorit\u00e0 alla fonte."
   category: 1
   defaultDurationRounds: 1
   stackPolicy: 0

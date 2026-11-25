@@ -234,7 +234,7 @@ namespace DiviniumShardana.Puzzles
                     PuzzleLocalization.Get(
                         "puzzle.unavailable",
                         "This mechanism is unavailable.",
-                        "Questo meccanismo non e disponibile."),
+                        "Questo meccanismo non \u00e8 disponibile."),
                     mechanismId);
             }
             if (IsSolved)
@@ -244,7 +244,7 @@ namespace DiviniumShardana.Puzzles
                     PuzzleLocalization.Get(
                         "puzzle.already_solved",
                         "The mechanism has already settled.",
-                        "Il meccanismo si e gia stabilizzato."),
+                        "Il meccanismo si \u00e8 gi\u00e0 stabilizzato."),
                     mechanismId);
             }
 
@@ -257,7 +257,7 @@ namespace DiviniumShardana.Puzzles
                     PuzzleLocalization.Get(
                         "puzzle.unavailable",
                         "This mechanism is unavailable.",
-                        "Questo meccanismo non e disponibile."),
+                        "Questo meccanismo non \u00e8 disponibile."),
                     mechanismId);
             }
 

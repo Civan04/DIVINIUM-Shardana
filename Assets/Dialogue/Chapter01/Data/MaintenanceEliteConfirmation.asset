@@ -26,8 +26,8 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_maintenance_elite_confirmation.0
-      englishFallback: C'e' qualcosa che si muove li' dentro.
-      italianFallback: C'e' qualcosa che si muove li' dentro.
+      englishFallback: "C'\u00e8 qualcosa che si muove l\u00ec dentro."
+      italianFallback: "C'\u00e8 qualcosa che si muove l\u00ec dentro."
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
@@ -60,8 +60,8 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_maintenance_elite_confirmation.2
-      englishFallback: Il baule si muove. Aprirlo puo provocare uno scontro facoltativo.
-      italianFallback: Il baule si muove. Aprirlo puo provocare uno scontro facoltativo.
+      englishFallback: "Il baule si muove. Aprirlo pu\u00f2 provocare uno scontro facoltativo."
+      italianFallback: "Il baule si muove. Aprirlo pu\u00f2 provocare uno scontro facoltativo."
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}

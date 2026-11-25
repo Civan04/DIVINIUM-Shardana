@@ -1785,7 +1785,7 @@ namespace DiviniumShardana.UI
                     passiveMessage = Localize(
                         "inventory.combat_only",
                         "This item can only be used during combat.",
-                        "Questo oggetto puo essere usato solo in combattimento.");
+                        "Questo oggetto pu\u00f2 essere usato solo in combattimento.");
                 }
                 else if (definition is TalismanDefinition)
                 {
@@ -2202,17 +2202,17 @@ namespace DiviniumShardana.UI
                     return Localize(
                         "inventory.item_unavailable",
                         "This item is no longer available.",
-                        "Questo oggetto non e piu disponibile.");
+                        "Questo oggetto non \u00e8 pi\u00f9 disponibile.");
                 case ExplorationItemUseResult.NotUsableInExploration:
                     return Localize(
                         "inventory.combat_only",
                         "This item can only be used during combat.",
-                        "Questo oggetto puo essere usato solo in combattimento.");
+                        "Questo oggetto pu\u00f2 essere usato solo in combattimento.");
                 case ExplorationItemUseResult.TargetAtFullHealth:
                     return Localize(
                         "inventory.target_full_health",
                         "The selected member already has full HP.",
-                        "Il membro selezionato ha gia tutti gli HP.");
+                        "Il membro selezionato ha gi\u00e0 tutti gli HP.");
                 case ExplorationItemUseResult.TargetDefeated:
                     return Localize(
                         "inventory.target_defeated",
@@ -2227,17 +2227,17 @@ namespace DiviniumShardana.UI
                     return Localize(
                         "inventory.maximum_level",
                         "The selected member is already at maximum level.",
-                        "Il membro selezionato e gia al livello massimo.");
+                        "Il membro selezionato \u00e8 gi\u00e0 al livello massimo.");
                 case ExplorationItemUseResult.RestrictedTarget:
                     return Localize(
                         "inventory.restricted_target",
                         "This item cannot be used on the selected member.",
-                        "Questo oggetto non puo essere usato sul membro selezionato.");
+                        "Questo oggetto non pu\u00f2 essere usato sul membro selezionato.");
                 case ExplorationItemUseResult.UnsupportedEffect:
                     return Localize(
                         "inventory.effect_not_available",
                         "This effect cannot be used while exploring.",
-                        "Questo effetto non puo essere usato durante l'esplorazione.");
+                        "Questo effetto non pu\u00f2 essere usato durante l'esplorazione.");
                 default:
                     return Localize(
                         "inventory.invalid_target",
@@ -2569,7 +2569,7 @@ namespace DiviniumShardana.UI
             bool success = party.TryAssignActiveSlot(id, slotIndex);
             pendingPartyReplacementId = null;
             selectedPartyCharacterId = id;
-            partyActionFeedback = success ? string.Empty : Localize("party.action.failed", "The active party could not be changed.", "Non e stato possibile modificare il party attivo.");
+            partyActionFeedback = success ? string.Empty : Localize("party.action.failed", "The active party could not be changed.", "Non \u00e8 stato possibile modificare il party attivo.");
             RefreshPartyContent(false); ShowPartyCharacterDetails();
         }
 
@@ -3171,7 +3171,7 @@ namespace DiviniumShardana.UI
                 values.Add(Localize(
                     "party.technique.initiative_priority",
                     "Initiative priority",
-                    "Priorita iniziativa") + " " +
+                    "Priorit\u00e0 iniziativa") + " " +
                     (technique.InitiativePriority > 0 ? "+" : string.Empty) +
                     technique.InitiativePriority);
             }
@@ -3181,7 +3181,7 @@ namespace DiviniumShardana.UI
                 values.Add(Localize(
                     "party.technique.self_target",
                     "Self-target allowed",
-                    "Puo bersagliare chi la usa"));
+                    "Pu\u00f2 bersagliare chi la usa"));
             }
             return values.Count > 0
                 ? string.Join(" | ", values)
@@ -3359,7 +3359,7 @@ namespace DiviniumShardana.UI
                     return Localize(
                         "party.technique.modifier.speed",
                         "Speed modifier",
-                        "Modificatore Velocita");
+                        "Modificatore Velocit\u00e0");
                 case CombatModifierKind.AccuracyFlat:
                     return Localize(
                         "party.technique.modifier.accuracy",
@@ -3504,7 +3504,7 @@ namespace DiviniumShardana.UI
                 : Localize(
                     "party.talisman.unavailable",
                     "That Talisman is not available.",
-                    "Quel Talismano non e disponibile.");
+                    "Quel Talismano non \u00e8 disponibile.");
             RefreshPartyContent(false);
             Select(activeView.partyTalismanDropdown);
         }
@@ -3570,7 +3570,7 @@ namespace DiviniumShardana.UI
                     ? party.ActiveCharacterIds.Count > 1 && party.Members.Count(candidate => candidate != null && candidate.isAvailable && candidate.activeSlotIndex < 0) < 4 &&
                         party.SetActiveParty(party.ActiveCharacterIds.Where(id => !string.Equals(id, member.characterId, StringComparison.OrdinalIgnoreCase)).ToArray())
                     : party.TryAddToActiveParty(member.characterId);
-                partyActionFeedback = changed ? string.Empty : Localize("party.action.failed", "The active party could not be changed.", "Non e stato possibile modificare il party attivo.");
+                partyActionFeedback = changed ? string.Empty : Localize("party.action.failed", "The active party could not be changed.", "Non \u00e8 stato possibile modificare il party attivo.");
                 RefreshPartyContent(false); Select(activeView.partyDetailsBackButton); return;
             }
             if (member == null || !member.isAvailable || member.activeSlotIndex >= 0)
@@ -3590,7 +3590,7 @@ namespace DiviniumShardana.UI
                 : Localize(
                     "party.action.failed",
                     "The active party could not be changed.",
-                    "Non e stato possibile modificare il party attivo.");
+                    "Non \u00e8 stato possibile modificare il party attivo.");
             PartyMemberSaveData updatedMember = party.FindMember(member.characterId);
             if (updatedMember != null)
             {
@@ -4019,7 +4019,7 @@ namespace DiviniumShardana.UI
                 {
                     Localize("inventory.sort.name", "Sort: name", "Ordina: nome"),
                     Localize("inventory.sort.category", "Sort: category", "Ordina: categoria"),
-                    Localize("inventory.sort.quantity", "Sort: quantity", "Ordina: quantita")
+                    Localize("inventory.sort.quantity", "Sort: quantity", "Ordina: quantit\u00e0")
                 },
                 (int)inventorySortMode);
         }
@@ -4096,10 +4096,10 @@ namespace DiviniumShardana.UI
                         "Nessun oggetto selezionato"));
                 SetText(
                     activeView.inventoryQuantityLabelText,
-                    Localize("inventory.quantity", "Quantity", "Quantita"));
+                    Localize("inventory.quantity", "Quantity", "Quantit\u00e0"));
                 SetText(
                     activeView.inventoryUsageLabelText,
-                    Localize("inventory.usage", "Availability", "Disponibilita"));
+                    Localize("inventory.usage", "Availability", "Disponibilit\u00e0"));
                 SetText(
                     activeView.inventoryEffectLabelText,
                     Localize("inventory.effect", "Effect", "Effetto"));

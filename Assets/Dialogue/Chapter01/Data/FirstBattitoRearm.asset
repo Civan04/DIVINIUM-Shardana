@@ -26,7 +26,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_first_battito_rearm.0
-      englishFallback: Una parte dell'impulso va oltre la porta.
+      englishFallback: "Part of the pulse travels beyond the door."
       italianFallback: Una parte dell'impulso va oltre la porta.
     speakerEmotion: 0
     protagonistEmotion: 0
@@ -43,7 +43,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_first_battito_rearm.1
-      englishFallback: Torna alla rete. Segnala che qualcuno ha riattivato il passaggio.
+      englishFallback: "It feeds back into the network. Signals that someone has reopened the passage."
       italianFallback: Torna alla rete. Segnala che qualcuno ha riattivato il passaggio.
     speakerEmotion: 0
     protagonistEmotion: 0
@@ -73,7 +73,7 @@ MonoBehaviour:
     - text:
         tableName: Dialogue
         entryKey: ven26.gf01_first_battito_rearm.3
-        englishFallback: Potevi avvertirmi.
+        englishFallback: "You could have warned me."
         italianFallback: Potevi avvertirmi.
       protagonistEmotion: 3
       nextNodeId: line_3
@@ -81,7 +81,7 @@ MonoBehaviour:
     - text:
         tableName: Dialogue
         entryKey: ven26.gf01_first_battito_rearm.5
-        englishFallback: Non avevamo un'altra via.
+        englishFallback: "We had no other way through."
         italianFallback: Non avevamo un'altra via.
       protagonistEmotion: 0
       nextNodeId: line_5
@@ -89,8 +89,8 @@ MonoBehaviour:
     - text:
         tableName: Dialogue
         entryKey: ven26.gf01_first_battito_rearm.7
-        englishFallback: Qualcuno verra a cercarci?
-        italianFallback: Qualcuno verra a cercarci?
+        englishFallback: "Will someone come looking for us?"
+        italianFallback: "Qualcuno verr\u00e0 a cercarci?"
       protagonistEmotion: 0
       nextNodeId: line_7
       events: []
@@ -101,7 +101,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_first_battito_rearm.3
-      englishFallback: Potevi avvertirmi.
+      englishFallback: "You could have warned me."
       italianFallback: Potevi avvertirmi.
     speakerEmotion: 3
     protagonistEmotion: 0
@@ -118,7 +118,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_first_battito_rearm.4
-      englishFallback: Hai ragione. Ma lasciare la porta chiusa non ci avrebbe aiutati.
+      englishFallback: "You're right. But leaving the door shut wouldn't have helped us."
       italianFallback: Hai ragione. Ma lasciare la porta chiusa non ci avrebbe aiutati.
     speakerEmotion: 0
     protagonistEmotion: 0
@@ -135,7 +135,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_first_battito_rearm.5
-      englishFallback: Non avevamo un'altra via.
+      englishFallback: "We had no other way through."
       italianFallback: Non avevamo un'altra via.
     speakerEmotion: 0
     protagonistEmotion: 0
@@ -152,7 +152,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_first_battito_rearm.6
-      englishFallback: No. Almeno adesso possiamo muoverci.
+      englishFallback: "No. At least now we can move on."
       italianFallback: No. Almeno adesso possiamo muoverci.
     speakerEmotion: 0
     protagonistEmotion: 0
@@ -169,8 +169,8 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_first_battito_rearm.7
-      englishFallback: Qualcuno verra a cercarci?
-      italianFallback: Qualcuno verra a cercarci?
+      englishFallback: "Will someone come looking for us?"
+      italianFallback: "Qualcuno verr\u00e0 a cercarci?"
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
@@ -186,7 +186,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_first_battito_rearm.8
-      englishFallback: Potrebbero controllare il passaggio.
+      englishFallback: "They might come to check the passage."
       italianFallback: Potrebbero controllare il passaggio.
     speakerEmotion: 0
     protagonistEmotion: 0
@@ -203,7 +203,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_first_battito_rearm.9
-      englishFallback: Prima di avanzare, controlliamo cosa ci aspetta.
+      englishFallback: "Before we go on, let's see what's ahead."
       italianFallback: Prima di avanzare, controlliamo cosa ci aspetta.
     speakerEmotion: 0
     protagonistEmotion: 0
@@ -220,7 +220,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_first_battito_rearm.10
-      englishFallback: D'accordo.
+      englishFallback: "All right."
       italianFallback: D'accordo.
     speakerEmotion: 0
     protagonistEmotion: 0

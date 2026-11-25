@@ -200,7 +200,7 @@ MonoBehaviour:
       m_Items:
       - rid: 5254403943585021953
   - m_Id: 1246203941
-    m_Localized: 'Quantita: {0}'
+    m_Localized: "Quantit\u00e0: {0}"
     m_Metadata:
       m_Items:
       - rid: 5254403943585021953
@@ -287,11 +287,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1246203962
-    m_Localized: La Borsa e gia stata pianificata in questo round.
+    m_Localized: "La Borsa \u00e8 gi\u00e0 stata pianificata in questo round."
     m_Metadata:
       m_Items: []
   - m_Id: 1246203963
-    m_Localized: Quel bersaglio non e compatibile.
+    m_Localized: "Quel bersaglio non \u00e8 compatibile."
     m_Metadata:
       m_Items: []
   - m_Id: 1246203964
@@ -315,7 +315,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1246203969
-    m_Localized: La formazione nemica e stata sconfitta.
+    m_Localized: "La formazione nemica \u00e8 stata sconfitta."
     m_Metadata:
       m_Items: []
   - m_Id: 1246203970
@@ -384,11 +384,11 @@ MonoBehaviour:
       m_Items:
       - rid: 5254403943585021953
   - m_Id: 1246203983
-    m_Localized: La formazione nemica e sconfitta.
+    m_Localized: "La formazione nemica \u00e8 sconfitta."
     m_Metadata:
       m_Items: []
   - m_Id: 1246203984
-    m_Localized: Il party e sconfitto.
+    m_Localized: "Il party \u00e8 sconfitto."
     m_Metadata:
       m_Items: []
   - m_Id: 1246203985
@@ -396,12 +396,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5646162825216
-    m_Localized: I pareggi usano Velocita naturale, fazione, slot e ID interno in
-      quest'ordine.
+    m_Localized: "I pareggi usano Velocit\u00e0 naturale, fazione, slot e ID interno in quest'ordine."
     m_Metadata:
       m_Items: []
   - m_Id: 5646187991040
-    m_Localized: Le azioni si risolvono in base a Velocita e priorita.
+    m_Localized: "Le azioni si risolvono in base a Velocit\u00e0 e priorit\u00e0."
     m_Metadata:
       m_Items: []
   - m_Id: 5646187991041
@@ -431,8 +430,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5646187991047
-    m_Localized: Usa un oggetto da combattimento. Il party puo aprire la Borsa una
-      volta per round.
+    m_Localized: "Usa un oggetto da combattimento. Il party pu\u00f2 aprire la Borsa una volta per round."
     m_Metadata:
       m_Items: []
   - m_Id: 5646187991048
@@ -444,7 +442,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5646187991050
-    m_Localized: Il party puo pianificare una sola azione Borsa per round.
+    m_Localized: "Il party pu\u00f2 pianificare una sola azione Borsa per round."
     m_Metadata:
       m_Items: []
   - m_Id: 5646187991051
@@ -452,15 +450,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5646187991052
-    m_Localized: Questo personaggio ha gia usato la Cura universale.
+    m_Localized: "Questo personaggio ha gi\u00e0 usato la Cura universale."
     m_Metadata:
       m_Items: []
   - m_Id: 5646192185344
-    m_Localized: Quell'azione non puo essere pianificata.
+    m_Localized: "Quell'azione non pu\u00f2 essere pianificata."
     m_Metadata:
       m_Items: []
   - m_Id: 5646192185345
-    m_Localized: Il piano del round non e completo.
+    m_Localized: "Il piano del round non \u00e8 completo."
     m_Metadata:
       m_Items: []
   - m_Id: 5646192185346
@@ -468,12 +466,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5646192185347
-    m_Localized: Il party ha lasciato lo scontro. La Salute attuale e stata conservata.
+    m_Localized: "Il party ha lasciato lo scontro. La Salute attuale \u00e8 stata conservata."
     m_Metadata:
       m_Items: []
   - m_Id: 5646192185348
-    m_Localized: Il party e caduto. Continua per scegliere da dove riprendere il
-      viaggio.
+    m_Localized: "Il party \u00e8 caduto. Continua per scegliere da dove riprendere il viaggio."
     m_Metadata:
       m_Items: []
   - m_Id: 5646192185349
@@ -527,7 +524,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5646192185360
-    m_Localized: Velocita
+    m_Localized: "Velocit\u00e0"
     m_Metadata:
       m_Items: []
   - m_Id: 5646192185361
@@ -742,8 +739,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 25308632380313600
-    m_Localized: Scegli un'azione per ogni alleato in grado di agire. Dopo l'ultima
-      scelta valida il turno parte. Velocita e comando determinano chi agisce prima.
+    m_Localized: "Scegli un'azione per ogni alleato in grado di agire. Dopo l'ultima scelta valida il turno parte. Velocit\u00e0 e comando determinano chi agisce prima."
     m_Metadata:
       m_Items: []
   - m_Id: 25349281494306816
@@ -763,13 +759,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 25349281532055554
-    m_Localized: 'Velocita e priorita determinano chi agisce prima: scegliere Consiglio
-      non garantisce che Jonah anticipi Kaelo.'
+    m_Localized: "Velocit\u00e0 e priorit\u00e0 determinano chi agisce prima: scegliere Consiglio non garantisce che Jonah anticipi Kaelo."
     m_Metadata:
       m_Items: []
   - m_Id: 25349281532055555
-    m_Localized: Le protezioni hanno effetto soltanto dopo che il comando e stato
-      eseguito.
+    m_Localized: "Le protezioni hanno effetto soltanto dopo che il comando \u00e8 stato eseguito."
     m_Metadata:
       m_Items: []
   - m_Id: 25349281532055556

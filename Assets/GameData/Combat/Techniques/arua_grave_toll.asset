@@ -25,9 +25,7 @@ MonoBehaviour:
     englishFallback: Deals 0.70 ATK Earth damage to all enemies, Provokes them and
       lowers ATK for one round. Provoke affects subsequent compatible choices, not
       actions already chosen.
-    italianFallback: Infligge 0,70 ATK da Terra a tutti i nemici, li Provoca e riduce
-      ATK per un round. Provocato influenza le successive scelte compatibili, non
-      le azioni gia scelte.
+    italianFallback: "Infligge 0,70 ATK da Terra a tutti i nemici, li Provoca e riduce ATK per un round. Provocato influenza le successive scelte compatibili, non le azioni gi\u00e0 scelte."
   unlockLevel: 1
   requiredProgressFlag: 
   energyCost: 25

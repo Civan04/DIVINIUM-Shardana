@@ -28,7 +28,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.first_support.0
-      englishFallback: La paratia blocca l'accesso al vano.
+      englishFallback: "The gate is blocking the way into the room."
       italianFallback: La paratia blocca l'accesso al vano.
     speakerEmotion: 0
     protagonistEmotion: 0
@@ -45,7 +45,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.first_support.1
-      englishFallback: Posso sollevarla e fissarla sui fermi laterali.
+      englishFallback: "I can lift it and secure it on the side supports."
       italianFallback: Posso sollevarla e fissarla sui fermi laterali.
     speakerEmotion: 0
     protagonistEmotion: 0
@@ -62,7 +62,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.first_support.2
-      englishFallback: E tu come passi?
+      englishFallback: "How will you get through?"
       italianFallback: E tu come passi?
     speakerEmotion: 0
     protagonistEmotion: 0
@@ -79,8 +79,8 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.first_support.3
-      englishFallback: Quando e' sui fermi resta aperta. Possiamo passare entrambi.
-      italianFallback: Quando e' sui fermi resta aperta. Possiamo passare entrambi.
+      englishFallback: "Once it's on the supports, it will stay open. We can both get through."
+      italianFallback: "Quando \u00e8 sui fermi resta aperta. Possiamo passare entrambi."
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
@@ -110,7 +110,5 @@ MonoBehaviour:
   completionMessages:
   - tableName: Dialogue
     entryKey: ven26.first_support.wheel_help
-    englishFallback: Apri la ruota delle abilita e scegli Sostenere vicino alla lastra.
-      Non serve tenere premuto.
-    italianFallback: Apri la ruota delle abilita e scegli Sostenere vicino alla lastra.
-      Non serve tenere premuto.
+    englishFallback: "Open the ability wheel and choose Support near the slab. There is no need to hold the button."
+    italianFallback: "Apri la ruota delle abilit\u00e0 e scegli Sostenere vicino alla lastra. Non serve tenere premuto."

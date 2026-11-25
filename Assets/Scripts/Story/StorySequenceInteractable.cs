@@ -106,7 +106,7 @@ namespace DiviniumShardana.Story
                 return StoryLocalization.Get(
                     "sequence.unavailable",
                     "This story moment is not available yet.",
-                    "Questo momento della storia non e ancora disponibile.");
+                    "Questo momento della storia non \u00e8 ancora disponibile.");
             }
 
             UIAudioService.Play(UISound.Submit);

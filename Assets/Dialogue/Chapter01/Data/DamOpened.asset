@@ -43,8 +43,8 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_dam_opened.1
-      englishFallback: Meglio cosi'.
-      italianFallback: Meglio cosi'.
+      englishFallback: "Meglio cos\u00ec."
+      italianFallback: "Meglio cos\u00ec."
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}

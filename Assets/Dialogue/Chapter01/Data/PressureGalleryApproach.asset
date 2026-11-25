@@ -77,8 +77,8 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_pressure_gallery_approach.3
-      englishFallback: La poso sugli appoggi. Poi non avra piu bisogno di me.
-      italianFallback: La poso sugli appoggi. Poi non avra piu bisogno di me.
+      englishFallback: "La poso sugli appoggi. Poi non avr\u00e0 pi\u00f9 bisogno di me."
+      italianFallback: "La poso sugli appoggi. Poi non avr\u00e0 pi\u00f9 bisogno di me."
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
@@ -108,7 +108,5 @@ MonoBehaviour:
   completionMessages:
   - tableName: Dialogue
     entryKey: ven26.support.help
-    englishFallback: 'Jonah puo usare Sostenere sugli ostacoli adatti. Usa il comando
-      Interagisci per avviare l''azione: non serve tenere premuto.'
-    italianFallback: 'Jonah puo usare Sostenere sugli ostacoli adatti. Usa il comando
-      Interagisci per avviare l''azione: non serve tenere premuto.'
+    englishFallback: "Jonah pu\u00f2 usare Sostenere sugli ostacoli adatti. Usa il comando Interagisci per avviare l'azione: non serve tenere premuto."
+    italianFallback: "Jonah pu\u00f2 usare Sostenere sugli ostacoli adatti. Usa il comando Interagisci per avviare l'azione: non serve tenere premuto."

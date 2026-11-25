@@ -951,7 +951,7 @@ namespace DiviniumShardana.Editor
                     ["sequence.begin"] = Pair("Witness {0}", "Osserva {0}"),
                     ["sequence.unavailable"] = Pair(
                         "This story moment is not available yet.",
-                        "Questo momento della storia non e ancora disponibile."),
+                        "Questo momento della storia non \u00e8 ancora disponibile."),
                     ["gate.inspect"] = Pair("Inspect {0}", "Esamina {0}"),
                     ["gate.locked"] = Pair(
                         "This route is still closed.",
@@ -963,7 +963,7 @@ namespace DiviniumShardana.Editor
                         "Il passaggio e ancora chiuso."),
                     ["exit.unavailable"] = Pair(
                         "The destination is currently unavailable.",
-                        "La destinazione non e disponibile al momento."),
+                        "La destinazione non \u00e8 disponibile al momento."),
                     ["exit.loading"] = Pair(
                         "Travelling to {0}...",
                         "Viaggio verso {0}..."),

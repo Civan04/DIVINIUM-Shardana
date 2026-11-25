@@ -140,9 +140,11 @@ namespace DiviniumShardana.Editor
             if (advanceLayout != null) Object.DestroyImmediate(advanceLayout);
             view.AdvanceButton.transform.SetParent(toolbar.parent, false);
             var wide = new[] { E(box, .065f, .04f, .935f, .36f), E(view.SpeakerNameText, .03f, .81f, .97f, .96f),
-                E(view.LineText, .03f, .29f, .97f, .79f), E(toolbar, .03f, .045f, .86f, .24f), E(view.AdvanceButton, .90f, .04f, .97f, .23f) };
+                E(view.LineText, .03f, .29f, .97f, .79f), E(toolbar, .03f, .045f, .86f, .24f), E(view.AdvanceButton, .90f, .04f, .97f, .23f),
+                E(view.Choices[0].transform.parent, .15f, .39f, .85f, .68f) };
             var compact = new[] { E(box, .04f, .04f, .96f, .64f), E(view.SpeakerNameText, .03f, .84f, .97f, .97f),
-                E(view.LineText, .03f, .44f, .97f, .82f), E(toolbar, .03f, .035f, .86f, .42f), E(view.AdvanceButton, .90f, .035f, .97f, .18f) };
+                E(view.LineText, .03f, .44f, .97f, .82f), E(toolbar, .03f, .035f, .86f, .42f), E(view.AdvanceButton, .90f, .035f, .97f, .18f),
+                E(view.Choices[0].transform.parent, .08f, .67f, .92f, .97f) };
             SetLayout(data.FindProperty("wideLayout"), wide); SetLayout(data.FindProperty("compactLayout"), compact);
             data.ApplyModifiedPropertiesWithoutUndo();
             foreach (var element in wide) Rect(element.target, element.minimum.x, element.minimum.y, element.maximum.x, element.maximum.y);

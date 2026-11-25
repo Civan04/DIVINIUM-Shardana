@@ -11,12 +11,13 @@ namespace DiviniumShardana.World
     {
         public const string VersionKey="world.veins.approved_layout_20261118";
         public const string SurfaceVersionKey="world.veins.surfaces_20261119";
-        public void CaptureSave(GameSaveData data){data.customData.RemoveAll(v=>v?.key==VersionKey||v?.key==SurfaceVersionKey);data.customData.Add(new SaveKeyValue{key=VersionKey,value="9"});data.customData.Add(new SaveKeyValue{key=SurfaceVersionKey,value="1"});}
+        public const string StairsVersionKey="world.veins.compact_stairs_20261120";
+        public void CaptureSave(GameSaveData data){data.customData.RemoveAll(v=>v?.key==VersionKey||v?.key==SurfaceVersionKey||v?.key==StairsVersionKey);data.customData.Add(new SaveKeyValue{key=VersionKey,value="9"});data.customData.Add(new SaveKeyValue{key=SurfaceVersionKey,value="1"});data.customData.Add(new SaveKeyValue{key=StairsVersionKey,value="1"});}
         public void RestoreSave(GameSaveData data)=>Migrate(data);
         public static bool Migrate(GameSaveData data)
         {
             if(data==null||data.sceneName!="Chapter01_Veins")return false;
-            if(data.customData.Any(v=>v?.key==VersionKey&&v.value=="9"))return MigrateSurfaces(data);
+            if(data.customData.Any(v=>v?.key==VersionKey&&v.value=="9")){bool surfaces=MigrateSurfaces(data);return MigrateStairs(data)||surfaces;}
             bool Has(string key)=>data.customData.Any(v=>v?.key==key&&v.value=="1");
             bool Done(string id)=>Has("world.exploration.interaction."+id.ToLowerInvariant());
             bool Won(string id)=>Has("world.exploration.encounter."+id);
@@ -32,7 +33,21 @@ namespace DiviniumShardana.World
             bool exterior=data.unlockedFlags.Any(f=>string.Equals(f,GameProgressFlags.VeinsCleared,StringComparison.OrdinalIgnoreCase))&&data.player.position.z>=100;
             if(!exterior&&string.IsNullOrEmpty(SceneArrivalCoordinator.GetPendingArrival(data)))data.player.position=new SerializableVector3(p);
             if(data.checkpoint?.IsValid==true&&data.checkpoint.sceneName==data.sceneName&&!exterior)data.checkpoint.position=new SerializableVector3(p);
-            data.customData.Add(new SaveKeyValue{key=VersionKey,value="9"});MigrateSurfaces(data);return true;
+            data.customData.Add(new SaveKeyValue{key=VersionKey,value="9"});MigrateSurfaces(data);MigrateStairs(data);return true;
+        }
+        private static bool MigrateStairs(GameSaveData data)
+        {
+            if(data.customData.Any(v=>v?.key==StairsVersionKey&&v.value=="1"))return false;
+            bool drained=data.customData.Any(v=>v?.key=="world.exploration.interaction.pz_c1_ven_04"&&v.value=="1");
+            Vector3 Safe(Vector3 p){
+                float x=p.x+45.5f,y=133.5f-p.z;
+                bool exterior=data.unlockedFlags.Any(f=>string.Equals(f,GameProgressFlags.VeinsCleared,StringComparison.OrdinalIgnoreCase))&&p.z>=100;
+                return drained&&!exterior&&x>=108.2f&&x<=115.8f&&y>=25.7f&&y<=38.3f&&p.y< -4.65f&&p.y> -9.15f
+                    ?new Vector3(69,-4.47f,91.5f):p;
+            }
+            if(string.IsNullOrEmpty(SceneArrivalCoordinator.GetPendingArrival(data)))data.player.position=new SerializableVector3(Safe(data.player.position.ToVector3()));
+            if(data.checkpoint?.IsValid==true&&data.checkpoint.sceneName==data.sceneName)data.checkpoint.position=new SerializableVector3(Safe(data.checkpoint.position.ToVector3()));
+            data.customData.RemoveAll(v=>v?.key==StairsVersionKey);data.customData.Add(new SaveKeyValue{key=StairsVersionKey,value="1"});return true;
         }
         private static bool MigrateSurfaces(GameSaveData data)
         {

@@ -132,7 +132,7 @@ namespace DiviniumShardana.World
                 return ExplorationLocalization.Get(
                     "shortcut.unavailable",
                     "This shortcut cannot be opened.",
-                    "Questa scorciatoia non puo essere aperta.");
+                    "Questa scorciatoia non pu\u00f2 essere aperta.");
             }
             if (IsUnlocked)
             {
@@ -142,7 +142,7 @@ namespace DiviniumShardana.World
                 return ExplorationLocalization.Get(
                     "shortcut.already_open",
                     "The shortcut is already open.",
-                    "La scorciatoia e gia aperta.");
+                    "La scorciatoia \u00e8 gi\u00e0 aperta.");
             }
 
             if (!GameSaveCommitCoordinator.TryExecute(FindFirstObjectByType<GameSaveSession>(),

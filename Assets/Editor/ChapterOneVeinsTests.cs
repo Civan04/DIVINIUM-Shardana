@@ -80,7 +80,7 @@ namespace DiviniumShardana.Editor.Tests
                     var serialized = new SerializedObject(action);
                     var requirements = serialized.FindProperty("prerequisites.conditions");
                     Assert.That(requirements.arraySize, Is.EqualTo(1));
-                    Assert.That(requirements.GetArrayElementAtIndex(0).FindPropertyRelative("key").stringValue, Is.EqualTo("gf01_veins_patrol"));
+                    Assert.That(requirements.GetArrayElementAtIndex(0).FindPropertyRelative("key").stringValue, Is.EqualTo(action==drain?ChapterOneVeinsContentBuilder.BuriedDiscoveryId.ToLowerInvariant():"gf01_veins_patrol"));
                     Assert.That(serialized.FindProperty("completionFlag").stringValue, Is.Empty);
                 }
                 var pickup = roots.SelectMany(root => root.GetComponentsInChildren<WorldPickupInteractable>(true))
@@ -88,14 +88,13 @@ namespace DiviniumShardana.Editor.Tests
                 Assert.That(pickup.ItemQuantity, Is.EqualTo(1)); Assert.That(pickup.Bronze, Is.Zero);
                 Assert.That(pickup.ItemId, Is.EqualTo("vein_core")); Assert.That(pickup.IsCritical, Is.True);
                 var access = new SerializedObject(pickup).FindProperty("accessConditions.conditions");
-                Assert.That(access.arraySize, Is.EqualTo(1));
-                Assert.That(access.GetArrayElementAtIndex(0).FindPropertyRelative("key").stringValue,
-                    Is.EqualTo(ChapterOneVeinsContentBuilder.DrainId.ToLowerInvariant()));
+                Assert.That(access.arraySize, Is.EqualTo(2));
+                Assert.That(Enumerable.Range(0,access.arraySize).Select(i=>access.GetArrayElementAtIndex(i).FindPropertyRelative("key").stringValue),Is.EquivalentTo(new[]{ChapterOneVeinsContentBuilder.DrainId.ToLowerInvariant(),ChapterOneVeinsContentBuilder.DamId.ToLowerInvariant()}));
                 var presentation = roots.SelectMany(root => root.GetComponentsInChildren<WorldMechanismPresentation>(true))
-                    .Single(value => value.name == "Galleria delle Pressioni");
+                    .Single(value => value.name == "Verso L");
                 var parts = new SerializedObject(presentation).FindProperty("parts");
-                Assert.That(parts.arraySize, Is.EqualTo(4));
-                Assert.That(parts.GetArrayElementAtIndex(2).FindPropertyRelative("delay").floatValue, Is.GreaterThan(0f));
+                Assert.That(parts.arraySize, Is.EqualTo(1));
+                Assert.That(parts.GetArrayElementAtIndex(0).FindPropertyRelative("openPosition").vector3Value.y,Is.LessThan(parts.GetArrayElementAtIndex(0).FindPropertyRelative("closedPosition").vector3Value.y));
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }
@@ -445,7 +444,7 @@ namespace DiviniumShardana.Editor.Tests
             Assert.That(dialogue.Nodes.Count, Is.EqualTo(18));
             var choice = dialogue.Nodes.Single(node => node.type == DialogueNodeType.Choice);
             Assert.That(choice.choices.Select(value => value.text.ItalianFallback), Is.EqualTo(new[] {
-                "Voglio uscire da qui.", "Come sei arrivato quaggiu?", "Perche dovrei fidarmi di te?" }));
+                "Voglio uscire da qui.", "Come sei arrivato quaggi\u00f9?", "Perch\u00e9 dovrei fidarmi di te?" }));
             foreach (var option in choice.choices)
             {
                 var line = dialogue.FindNode(option.nextNodeId);

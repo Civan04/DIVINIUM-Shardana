@@ -191,7 +191,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000044
-    m_Localized: Input gia assegnato.
+    m_Localized: "Input gi\u00e0 assegnato."
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000045
@@ -207,7 +207,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000048
-    m_Localized: Uno slot salvataggio verra usato per questa nuova partita. Continuare?
+    m_Localized: "Uno slot salvataggio verr\u00e0 usato per questa nuova partita. Continuare?"
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000049
@@ -231,8 +231,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000054
-    m_Localized: Questo slot contiene gia progressi. Avviare una nuova partita lo
-      sovrascrivera.
+    m_Localized: "Questo slot contiene gi\u00e0 progressi. Avviare una nuova partita lo sovrascriver\u00e0."
     m_Metadata:
       m_Items: []
   references:

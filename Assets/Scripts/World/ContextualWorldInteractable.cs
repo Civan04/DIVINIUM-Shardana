@@ -40,6 +40,7 @@ namespace DiviniumShardana.World
 
         public string InteractionId => interactionId;
         public bool IsPerception => perception;
+        public GameObject PerceptionVisual => perception ? discoveredVisual : null;
         public bool IsPerceptionPreviewVisible => perception && discoveredVisual != null && discoveredVisual.activeSelf;
         public Transform InteractionTransform => transform;
         public string LastCommitError { get; private set; }

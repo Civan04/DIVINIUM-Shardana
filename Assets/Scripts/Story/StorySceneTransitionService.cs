@@ -38,7 +38,8 @@ namespace DiviniumShardana.Story
             string destinationSceneName,
             string destinationArrivalId,
             GameSaveSession saveSession,
-            bool saveBeforeTransition = true)
+            bool saveBeforeTransition = true,
+            LoadingTransitionStyle transitionStyle = LoadingTransitionStyle.Standard)
         {
             string sceneName = destinationSceneName?.Trim();
             string arrivalId = NormalizeId(destinationArrivalId);
@@ -78,7 +79,7 @@ namespace DiviniumShardana.Story
             }
 
             pendingArrivalId = arrivalId;
-            LoadingScreen.LoadScene(sceneName);
+            LoadingScreen.LoadScene(sceneName, transitionStyle);
             return true;
         }
 

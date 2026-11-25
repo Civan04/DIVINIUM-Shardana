@@ -26,8 +26,8 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_outlet_guard_approach.0
-      englishFallback: Il passaggio e' occupato.
-      italianFallback: Il passaggio e' occupato.
+      englishFallback: "Il passaggio \u00e8 occupato."
+      italianFallback: "Il passaggio \u00e8 occupato."
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}

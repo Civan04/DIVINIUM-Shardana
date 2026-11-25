@@ -178,7 +178,7 @@ namespace DiviniumShardana.Editor
             var shortcut=returnRoot.gameObject.AddComponent<WorldShortcutInteractable>();shortcut.Configure(ChapterOneVeinsContentBuilder.ReturnShortcutId,
                 WorldText("shortcut.name","Ingranaggio di Ritorno"),state,lever,closed.gameObject,null,new Collider[]{collision},new Collider[]{leverTrigger});
             shortcut.ConfigureAccess(Done(ChapterOneVeinsContentBuilder.GalleryId),WorldText("shortcut.open","Aziona il verricello"),
-                WorldText("shortcut.done","Il passaggio torna al Collettore."),WorldText("shortcut.repeat","La paratia e' gia aperta."),dialogs["shortcut"],innerSideOnly:true);
+                WorldText("shortcut.done","Il passaggio torna al Collettore."),WorldText("shortcut.repeat","La paratia \u00e8 gi\u00e0 aperta."),dialogs["shortcut"],innerSideOnly:true);
             Encounter(root,"Posto di blocco",ChapterOneVeinsContentBuilder.CheckpointId,new Vector3(50,0,35),new Vector3(50,0,30),
                 Done(ChapterOneVeinsContentBuilder.GalleryId),dialogs["checkpoint"],new Vector3(12,3,2));
             Gate(root,"Passaggio del Posto di blocco",new Vector3(50,0,40),12,0,Won(ChapterOneVeinsContentBuilder.CheckpointId));
@@ -240,7 +240,7 @@ namespace DiviniumShardana.Editor
         {
             var node=Group(parent,name,position);var collider=node.gameObject.AddComponent<SphereCollider>();collider.isTrigger=true;collider.radius=.55f;
             var action=node.gameObject.AddComponent<ContextualWorldInteractable>();action.Configure(id,perception,WorldText(id+".prompt",prompt),
-                WorldText(id+".repeat",perception?"Il passaggio percepito resta riconoscibile.":"Il comando e' gia stato azionato."),conditions,state,flag,outline,dialogue,once);
+                WorldText(id+".repeat",perception?"Il passaggio percepito resta riconoscibile.":"Il comando \u00e8 gi\u00e0 stato azionato."),conditions,state,flag,outline,dialogue,once);
             if(!perception)Place(node,"VeinsConsole",Vector3.zero);return action;
         }
         private static void Trigger(Transform parent,string name,Vector3 position,Vector3 size,DialogueAsset dialogue,StoryConditionSet conditions)
@@ -258,7 +258,7 @@ namespace DiviniumShardana.Editor
                 parts.Add(new MovingMechanismPart {transform=other,closedPosition=other.localPosition,openPosition=other.localPosition+Vector3.up*3.3f,delay=.35f,blocker=otherCollider});
             }
             var motion=root.gameObject.AddComponent<WorldMechanismPresentation>();motion.Configure(conditions,state,parts.ToArray(),.8f,legacyOwner:puzzles,blockDuringAnimation:true);
-            var gate=root.gameObject.AddComponent<StoryRouteGateInteractable>();gate.Configure(name,GameText(name),GameText("Il passaggio e' chiuso."),conditions,root,null,null,new Collider[]{blocker},Array.Empty<Collider>());
+            var gate=root.gameObject.AddComponent<StoryRouteGateInteractable>();gate.Configure(name,GameText(name),GameText("Il passaggio \u00e8 chiuso."),conditions,root,null,null,new Collider[]{blocker},Array.Empty<Collider>());
             return motion;
         }
         private static Transform ChestVisual(Transform parent,string name,Vector3 position,out Transform lid)
@@ -275,7 +275,7 @@ namespace DiviniumShardana.Editor
             var root=ChestVisual(parent,name,position,out Transform lid);var pickup=root.gameObject.AddComponent<WorldPickupInteractable>();
             pickup.Configure(id,item,amount,0,state,inventory,quests,configuredVisualRoot:root,configuredCriticalPickup:true);
             pickup.ConfigureAccess(conditions,WorldText("chest.capacity","Il contenuto non ricevuto resta da consegnare."));
-            pickup.ConfigurePresentation(inspection,null,WorldText("chest.empty","Il baule e' vuoto."));
+            pickup.ConfigurePresentation(inspection,null,WorldText("chest.empty","Il baule \u00e8 vuoto."));
             var data=new SerializedObject(pickup);data.FindProperty("bobAmplitude").floatValue=0;data.FindProperty("rotationSpeed").floatValue=0;data.ApplyModifiedPropertiesWithoutUndo();
             root.gameObject.AddComponent<WorldChestPresentation>().Configure(state,id,lid);
         }

@@ -22,7 +22,7 @@ MonoBehaviour:
     tableName: GameData
     entryKey: status.immobilized.description
     englishFallback: Initiative -30; cannot Dodge or Escape.
-    italianFallback: Iniziativa -30; non puo Schivare o Fuggire.
+    italianFallback: "Iniziativa -30; non pu\u00f2 Schivare o Fuggire."
   category: 1
   defaultDurationRounds: 1
   stackPolicy: 0

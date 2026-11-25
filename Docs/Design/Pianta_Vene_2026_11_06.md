@@ -1,9 +1,30 @@
 # Vene - Pianta funzionale completa
 
-Precisazione autoriale del 20 novembre 2026: in B il comando e una console
-autonoma al centro della stanza, non piu a parete. Questa decisione supera
-le indicazioni storiche di B sotto; JSON esecutivi e scena sono aggiornati,
-senza cambiare pianta architettonica, accesso o meccanismo del Primo Battito.
+Precisazione autoriale del 21 novembre 2026: in B la console e centrata
+lungo la parete nord, non al centro del pavimento. Questa decisione supera
+la precedente collocazione centrale, senza cambiare pianta architettonica,
+accesso o meccanismo del Primo Battito.
+
+Revisione successiva al playtest: le tre grate scenografiche del canale A
+e dello sbocco F lasciano posto a bocche idrauliche basse sotto la muratura.
+Acqua continua sotto i passaggi coperti di D/E/G/I/L/N. Scala Q compatta a
+quattro rampe, presente anche prima del drenaggio e rivelata dall'acqua che
+scende, non attivata all'apertura. Casse rivolte verso il proprio accesso;
+scaffali B1/H/M riposizionati senza cambiare scala o modello. Nessuna nuova
+pianta o profilo camera: le inquadrature attendono il disegno dell'autore.
+
+Ritocco successivo del 21 novembre: bocche idrauliche A/F con tessitura
+coerente alle pareti e fondazioni adiacenti, senza ulteriori prolungamenti.
+Cocci nel canale iniziale e in F spostati fuori dalla fascia centrale delle
+banchine; numero e funzioni dei dettagli invariati. Accenti di dialoghi e
+fallback corretti, senza riscrivere gli esiti o cambiare gli ID narrativi.
+
+Chiusura del 25 novembre: grana UV di pareti e riempimenti A/F riferita
+alla stessa quota del pavimento, non all'altezza variabile del singolo pezzo.
+Nessuna variazione della geometria o delle luci. Primo blocco inglese di dieci
+conversazioni integrato con gli stessi nodi, scelte ed eventi; non traduzione
+integrale del gioco. Scelte del dialogo separate dal frame anche su schermi
+compatti e ultrawide. La regia rimane in attesa della pianta con frecce.
 
 ## Stato esecutivo - 19 novembre 2026
 

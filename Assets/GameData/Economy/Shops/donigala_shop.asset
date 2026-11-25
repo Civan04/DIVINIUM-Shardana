@@ -22,7 +22,7 @@ MonoBehaviour:
     tableName: GameData
     entryKey: shop.donigala_shop.description
     englishFallback: Salinas stock plus stronger medicines and field supplies.
-    italianFallback: Le scorte di Salinas con medicine e rifornimenti piu efficaci.
+    italianFallback: "Le scorte di Salinas con medicine e rifornimenti pi\u00f9 efficaci."
   stock:
   - item: {fileID: 11400000, guid: 65422d330df61ad0db8d19fbc512d319, type: 2}
     purchaseLimit: 0

@@ -200,12 +200,12 @@ namespace DiviniumShardana.World
                     return ExplorationLocalization.Get(
                         "rest_site.no_party",
                         "There is no active party to recover.",
-                        "Non c'e un party attivo da curare.");
+                        "Non c'\u00e8 un party attivo da curare.");
                 default:
                     return ExplorationLocalization.Get(
                         "rest_site.unavailable",
                         "This rest site is unavailable.",
-                        "Questo luogo di sosta non e disponibile.");
+                        "Questo luogo di sosta non \u00e8 disponibile.");
             }
         }
 

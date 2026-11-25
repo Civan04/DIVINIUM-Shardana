@@ -22,7 +22,7 @@ MonoBehaviour:
     tableName: GameData
     entryKey: status.silenced.description
     englishFallback: Cannot use Techniques.
-    italianFallback: Non puo usare Tecniche.
+    italianFallback: "Non pu\u00f2 usare Tecniche."
   category: 1
   defaultDurationRounds: 1
   stackPolicy: 0

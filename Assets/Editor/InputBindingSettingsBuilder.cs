@@ -207,7 +207,7 @@ namespace DiviniumShardana.Editor
         {
             string[] ids = { "dialogue_auto", "dialogue_fast", "dialogue_log", "world_ability" };
             string[] english = { "Dialogue: auto advance", "Dialogue: fast forward", "Dialogue: conversation log", "Exploration abilities" };
-            string[] italian = { "Dialoghi: avanzamento automatico", "Dialoghi: avanti veloce", "Dialoghi: registro", "Abilita di esplorazione" };
+            string[] italian = { "Dialoghi: avanzamento automatico", "Dialoghi: avanti veloce", "Dialoghi: registro", "Abilit\u00e0 di esplorazione" };
             string[] keyboard = { "<Keyboard>/c", "<Keyboard>/f", "<Keyboard>/l", "<Keyboard>/q" };
             string[] controller = { "<Gamepad>/rightShoulder", "<Gamepad>/rightTrigger", "<Gamepad>/rightStickPress", "<Gamepad>/leftShoulder" };
             var data = new SerializedObject(root.GetComponent<SettingsMenuView>());
@@ -230,7 +230,7 @@ namespace DiviniumShardana.Editor
                     button.GetComponent<InputGlyphDisplay>().SetControlPath(gamepad ? controller[i] : keyboard[i], "?");
                     foreach (var help in row.GetComponentsInChildren<MainMenuHelpTarget>(true))
                         help.Configure(i == 3 ? "Opens the exploration ability wheel." : "Changes this dialogue shortcut; press again to toggle it.",
-                            i == 3 ? "Apre la ruota delle abilita di esplorazione." : "Modifica questo comando dei dialoghi; premi di nuovo per attivarlo o disattivarlo.");
+                            i == 3 ? "Apre la ruota delle abilit\u00e0 di esplorazione." : "Modifica questo comando dei dialoghi; premi di nuovo per attivarlo o disattivarlo.");
                 }
                 ConfigureBindingArray(references.FindPropertyRelative(gamepad ? "controllerBindingRows" : "keyboardBindingRows"),
                     content, gamepad ? ControllerRowNames : KeyboardRowNames);

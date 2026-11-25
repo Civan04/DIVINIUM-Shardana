@@ -251,7 +251,7 @@ namespace DiviniumShardana.UI
             loading = true;
             sceneView.SetActionsInteractable(false);
             UIAudioService.Play(UISound.Submit);
-            LoadingScreen.LoadScene(sceneName);
+            LoadingScreen.LoadScene(sceneName, LoadingTransitionStyle.SavedGame);
         }
 
         private bool CanAcceptAction() => isOpen && !loading && !IsTransitioning && !LoadingScreen.IsLoading;
@@ -315,7 +315,7 @@ namespace DiviniumShardana.UI
                     Localize("save_unavailable", "No save available", "Nessun salvataggio disponibile");
             string message = recoveryErrorKey == "recovery_scene_unavailable"
                 ? Localize(recoveryErrorKey, "This scene is unavailable. Choose another recovery option.",
-                    "Questa scena non e disponibile. Scegli un'altra opzione di ripresa.")
+                    "Questa scena non \u00e8 disponibile. Scegli un'altra opzione di ripresa.")
                 : recoveryErrorKey != null
                     ? Localize("recovery_failed", "Recovery failed. Your saved data has not been overwritten.",
                         "Ripresa non riuscita. I dati salvati non sono stati sovrascritti.")

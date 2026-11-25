@@ -43,8 +43,8 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_veins_blob_victory.1
-      englishFallback: Anche il rumore e' cambiato.
-      italianFallback: Anche il rumore e' cambiato.
+      englishFallback: "Anche il rumore \u00e8 cambiato."
+      italianFallback: "Anche il rumore \u00e8 cambiato."
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}

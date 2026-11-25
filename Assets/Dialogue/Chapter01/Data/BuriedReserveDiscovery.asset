@@ -26,8 +26,8 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_buried_reserve_discovery.0
-      englishFallback: C'e' un contenitore sotto l'acqua. Ha un coperchio.
-      italianFallback: C'e' un contenitore sotto l'acqua. Ha un coperchio.
+      englishFallback: "C'\u00e8 un contenitore sotto l'acqua. Ha un coperchio."
+      italianFallback: "C'\u00e8 un contenitore sotto l'acqua. Ha un coperchio."
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
@@ -43,8 +43,8 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_buried_reserve_discovery.1
-      englishFallback: Lo scarico e' sul bordo. Possiamo abbassare il livello.
-      italianFallback: Lo scarico e' sul bordo. Possiamo abbassare il livello.
+      englishFallback: "Lo scarico \u00e8 sul bordo. Possiamo abbassare il livello."
+      italianFallback: "Lo scarico \u00e8 sul bordo. Possiamo abbassare il livello."
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}

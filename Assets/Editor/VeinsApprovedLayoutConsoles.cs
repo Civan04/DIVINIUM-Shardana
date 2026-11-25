@@ -14,11 +14,12 @@ namespace DiviniumShardana.Editor
     {
         public static readonly Vector3 ConsoleBodySize=new Vector3(2.2f,1.86f,1.04f);
         private static bool UsesConsole(CommandDefinition command)=>command.id=="B"||command.mount=="console";
+        private static Vector3 FirstBattitoConsolePosition(Room room)=>At(room.box[0]+room.box[2]/2,room.box[1]+.5f);
         private static Transform MountConsole(CommandDefinition command,Transform parent,ContextualWorldInteractable action)
         {
             bool firstBattito=command.id=="B";
             var room=firstBattito?layout.plan.rooms.Single(r=>r.id=="B"):null;
-            var position=firstBattito?At(room.at[0],room.at[1]):At(command.at[0],command.at[1]);
+            var position=firstBattito?FirstBattitoConsolePosition(room):At(command.at[0],command.at[1]);
             if(firstBattito)parent.position=position+Vector3.up*1.15f;
             var visual=Native(parent,"VeinsConsole",position);
             foreach(var collider in visual.GetComponentsInChildren<Collider>())Object.DestroyImmediate(collider);
@@ -37,7 +38,7 @@ namespace DiviniumShardana.Editor
                 ReadLayout();var scene=EditorSceneManager.OpenScene(ScenePath);
                 var world=scene.GetRootGameObjects().SelectMany(r=>r.GetComponentsInChildren<Transform>(true)).Single(t=>t.name==RootName);
                 var action=world.GetComponentsInChildren<ContextualWorldInteractable>(true).Single(a=>a.InteractionId==ChapterOneVeinsContentBuilder.FirstBattitoId.ToLowerInvariant());
-                var room=layout.plan.rooms.Single(r=>r.id=="B");var position=At(room.at[0],room.at[1]);
+                var room=layout.plan.rooms.Single(r=>r.id=="B");var position=FirstBattitoConsolePosition(room);
                 action.transform.position=position+Vector3.up*1.15f;action.transform.Find("VeinsConsole").position=position;
                 action.transform.Find("Superficie del comando").position=position+new Vector3(0,1.1f,-.6f);
                 var lighting=world.Find("Luci artificiali coerenti");Physics.SyncTransforms();

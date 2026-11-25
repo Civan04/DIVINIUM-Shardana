@@ -23,8 +23,7 @@ MonoBehaviour:
     entryKey: puzzle.prototype_hydraulic_balance.description
     englishFallback: Align the three sluice valves until the carved channels carry
       an even flow.
-    italianFallback: Allinea le tre valvole finche i canali incisi trasportano un
-      flusso equilibrato.
+    italianFallback: "Allinea le tre valvole finch\u00e9 i canali incisi trasportano un flusso equilibrato."
   solutionMode: 0
   mechanisms:
   - mechanismId: valve_a

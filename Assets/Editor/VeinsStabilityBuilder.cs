@@ -96,20 +96,20 @@ namespace DiviniumShardana.Editor
             if(asset!=null)throw new InvalidOperationException("Preserve the already authored support introduction.");
             asset=ScriptableObject.CreateInstance<DialogueAsset>();
             var nodes=JsonUtility.FromJson<NodeList>(JsonUtility.ToJson(new NodeList{nodes=original.Nodes.ToList()})).nodes;
-            string[] lines={"La paratia blocca l'accesso al vano.","Posso sollevarla e fissarla sui fermi laterali.","E tu come passi?","Quando e' sui fermi resta aperta. Possiamo passare entrambi."};
+            string[] lines={"La paratia blocca l'accesso al vano.","Posso sollevarla e fissarla sui fermi laterali.","E tu come passi?","Quando \u00e8 sui fermi resta aperta. Possiamo passare entrambi."};
             int i=0;foreach(var node in nodes.Where(n=>n.type==DialogueNodeType.Line))node.text=Text("ven26.first_support."+i,lines[i++]);
             asset.Configure(IntroId,original.PresentationMode,original.ProtagonistProfile,null,original.StartNodeId,nodes);
-            asset.ConfigureCompletionMessages(new[]{Text("ven26.first_support.help","Jonah puo usare Sostenere sugli ostacoli adatti. Usa il comando Interagisci: non serve tenere premuto.")});
+            asset.ConfigureCompletionMessages(new[]{Text("ven26.first_support.help","Jonah pu\u00f2 usare Sostenere sugli ostacoli adatti. Usa il comando Interagisci: non serve tenere premuto.")});
             if(!asset.IsValid(out string error))throw new InvalidOperationException(error);AssetDatabase.CreateAsset(asset,IntroPath);return asset;
         }
         [Serializable] private sealed class NodeList{public List<DialogueNodeData> nodes;}
         private static void UpdateSupportReaction(DialogueAsset dialogue)
         {
             var nodes=dialogue.Nodes.ToList();
-            foreach(var node in nodes.Where(n=>n.text.ItalianFallback.Contains("sostegno, non io")))node.text=Text("ven26.first_support.stable","Si'. Adesso la tengono i fermi, non io.");
+            foreach(var node in nodes.Where(n=>n.text.ItalianFallback.Contains("sostegno, non io")))node.text=Text("ven26.first_support.stable","S\u00ec. Adesso la tengono i fermi, non io.");
             dialogue.Configure(dialogue.ConversationId,dialogue.PresentationMode,dialogue.ProtagonistProfile,dialogue.VisualNovelBackground,dialogue.StartNodeId,nodes);EditorUtility.SetDirty(dialogue);
         }
-        private static LocalizedDialogueText Text(string key,string line){ChapterOneOpeningContentBuilder.AddText("Dialogue",key,line,line);var t=new LocalizedDialogueText();t.Configure(key,line,line);return t;}
+        private static LocalizedDialogueText Text(string key,string line)=>VeinsDungeonDialogueBuilder.Text(key,line);
         private static StoryCondition Condition(StoryConditionKind kind,string key,bool negate=false){var c=new StoryCondition();c.Configure(kind,key,configuredNegate:negate);return c;}
         private static StoryConditionSet Conditions(params StoryCondition[] values){var s=new StoryConditionSet();s.Configure(StoryConditionMatchMode.All,values);return s;}
         private static IEnumerable<string> Ids(string text)=>Regex.Matches(text,@"^--- !u!\d+ &(-?\d+)",RegexOptions.Multiline).Cast<Match>().Select(m=>m.Groups[1].Value);

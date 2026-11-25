@@ -511,7 +511,7 @@ namespace DiviniumShardana.Investigation
                 : InvestigationLocalization.Get(
                     "clue.detail_unknown",
                     "Explore the area and interact with anything that may preserve a trace.",
-                    "Esplora l'area e interagisci con cio che potrebbe conservare una traccia.");
+                    "Esplora l'area e interagisci con ci\u00f2 che potrebbe conservare una traccia.");
         }
 
         private void RefreshHypotheses()

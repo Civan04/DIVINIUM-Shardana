@@ -98,7 +98,7 @@ namespace DiviniumShardana.World
                 return ExplorationLocalization.Get(
                     "poi.unavailable",
                     "This point of interest cannot be examined.",
-                    "Questo punto di interesse non puo essere esaminato.");
+                    "Questo punto di interesse non pu\u00f2 essere esaminato.");
             }
 
             bool firstDiscovery =

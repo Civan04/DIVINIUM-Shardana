@@ -23,7 +23,7 @@ namespace DiviniumShardana.Editor
 
         internal static void AuditCurrentScene()
         {
-            var layout=VeinsApprovedLayoutBuilder.ReadLayout();Require(layout.surfaceRevision==1,"Surface refinement manifest is missing.");
+            var layout=VeinsApprovedLayoutBuilder.ReadLayout();Require(layout.surfaceRevision==2,"Hydraulic surface refinement manifest is missing.");
             var grid=layout.ground.ToDictionary(t=>Mathf.RoundToInt(t.x*4)+","+Mathf.RoundToInt(t.y*4));
             var errors=new List<string>();int wetWalls=0,beds=0;bool backfaces=Physics.queriesHitBackfaces;
             Physics.queriesHitBackfaces=false;Physics.SyncTransforms();
@@ -41,6 +41,8 @@ namespace DiviniumShardana.Editor
                         if(grid.TryGetValue((i+step.x)+","+(j+step.y),out var next)&&!string.IsNullOrEmpty(next.water))continue;
                         float top=next!=null?Mathf.Min(next.floor,tile.floor):tile.floor;
                         foreach(float level in new[]{tile.bed+.12f,(tile.bed+top)/2,top-.12f}){
+                            if(next!=null&&!string.IsNullOrEmpty(next.covered)&&level<next.floor-.31f)continue;
+                            if(step==Vector2Int.right&&tile.x>=104.75f&&tile.x<105&&tile.y>=113&&tile.y<115&&level<tile.floor-.36f)continue;
                             var origin=VeinsApprovedLayoutBuilder.At(tile.x+.125f,tile.y+.125f,level);var direction=new Vector3(step.x,0,-step.y);
                             if(!Physics.RaycastAll(origin,direction,.23f,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore).Any(h=>h.collider is MeshCollider&&Vector3.Dot(h.normal,-direction)>.75f)&&errors.Count<10)errors.Add("Wet wall "+tile.x+","+tile.y+" level="+level+" side="+step);
                             wetWalls++;

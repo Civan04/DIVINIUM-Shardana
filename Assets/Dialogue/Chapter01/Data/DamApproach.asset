@@ -120,8 +120,8 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_dam_approach.4
-      englishFallback: Il mare non e' lontano.
-      italianFallback: Il mare non e' lontano.
+      englishFallback: "Il mare non \u00e8 lontano."
+      italianFallback: "Il mare non \u00e8 lontano."
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
@@ -154,8 +154,8 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_dam_approach.6
-      englishFallback: L'ultima di queste Vene, si'.
-      italianFallback: L'ultima di queste Vene, si'.
+      englishFallback: "L'ultima di queste Vene, s\u00ec."
+      italianFallback: "L'ultima di queste Vene, s\u00ec."
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
@@ -188,8 +188,8 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_dam_approach.8
-      englishFallback: Non posso prometterti che sara sicuro. Ma almeno saremo fuori.
-      italianFallback: Non posso prometterti che sara sicuro. Ma almeno saremo fuori.
+      englishFallback: "Non posso prometterti che sar\u00e0 sicuro. Ma almeno saremo fuori."
+      italianFallback: "Non posso prometterti che sar\u00e0 sicuro. Ma almeno saremo fuori."
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}

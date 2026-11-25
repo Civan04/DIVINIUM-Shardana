@@ -413,7 +413,7 @@ namespace DiviniumShardana.UI
 
             WriteLine("Loading slot " + userSlot + "...");
             Close();
-            LoadingScreen.LoadScene(sceneName);
+            LoadingScreen.LoadScene(sceneName, LoadingTransitionStyle.SavedGame);
         }
 
         private void ProgressCommand(string[] args)

@@ -96,7 +96,7 @@ namespace DiviniumShardana.Editor
                 new[]{"save_unavailable","No save available","Nessun salvataggio disponibile"},
                 new[]{"recovery_unavailable","No recovery point is available.","Nessun punto di ripresa disponibile."},
                 new[]{"recovery_failed","Recovery failed. Your saved data has not been overwritten.","Ripresa non riuscita. I dati salvati non sono stati sovrascritti."},
-                new[]{"recovery_scene_unavailable","This scene is unavailable. Choose another recovery option.","Questa scena non e disponibile. Scegli un'altra opzione di ripresa."}};
+                new[]{"recovery_scene_unavailable","This scene is unavailable. Choose another recovery option.","Questa scena non \u00e8 disponibile. Scegli un'altra opzione di ripresa."}};
             for(int i=1;i<=2;i++)
             {
                 var table=(StringTable)collection.GetTable(i==1?"en":"it");

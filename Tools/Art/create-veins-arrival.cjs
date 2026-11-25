@@ -156,7 +156,8 @@ async function authorModels(modelSpecs = models, kitFile = 'ArrivalKit.json', re
                 const p=keys.map(key=>mesh.vertices[key]);
                 const distance=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i]))*2;
                 const width=Math.min(255,distance(p[0],p[1])),height=Math.min(255,distance(p[1],p[2]));
-                keys.forEach((key,i)=>uv[key]=[tx+(i===1||i===2?width:0),ty+(i>=2?height:0)]);
+                const wallFloor=item.wallUvFoundation?Math.max(...p.map(v=>v[1])):Math.min(...p.map(v=>v[1]));
+                keys.forEach((key,i)=>uv[key]=[tx+(i===1||i===2?width:0),ty+(item.wallUvAnchor!==undefined?item.wallUvAnchor-(p[i][1]-wallFloor)*2:(i>=2?height:0))]);
                 mesh.addFaces(new MeshFace(mesh,{vertices:keys,uv,texture:texture.uuid}));
               }
               const points=Object.values(mesh.vertices),center=[0,1,2].map(k=>points.reduce((s,p)=>s+p[k],0)/points.length);
@@ -169,6 +170,11 @@ async function authorModels(modelSpecs = models, kitFile = 'ArrivalKit.json', re
               for(const [side,face]of Object.entries(cube.faces)){
                 const axes=side==='up'||side==='down'?[0,2]:side==='east'||side==='west'?[2,1]:[0,1];
                 face.texture=!item.visibleFace||side===item.visibleFace?texture.uuid:null;face.uv=[tx,ty,tx+Math.min(255,(item.to[axes[0]]-item.from[axes[0]])*32),ty+Math.min(255,(item.to[axes[1]]-item.from[axes[1]])*32)];
+                // Wall grain follows a shared floor datum, not the varying lintel/vault height.
+                if(item.wallUvAnchor!==undefined&&side!=='up'&&side!=='down'){
+                  face.uv[1]=ty+item.wallUvAnchor-item.to[1]*32;
+                  face.uv[3]=ty+item.wallUvAnchor-item.from[1]*32;
+                }
               }
             }
           }return true;
