@@ -36,8 +36,51 @@ menu superata. Tre test dei quattro sorgenti musicali e dei WAV superati.
 
 Verificati anche i sette modelli nativi con esportazione e riapertura in
 Blockbench, UV e superfici chiuse. L'integrazione conserva gli eventi dei
-dialoghi e gli owner persistenti. Build Linux e prova nativa restano il
-passaggio successivo al commit/push, non sono sostituite dai test Editor.
+dialoghi e gli owner persistenti. Integrazione r29: 21 file modificati e
+46 nuovi, nessuna cancellazione o variazione imprevista, nessun nuovo GUID
+duplicato e nessuna modifica a Packages o ProjectSettings.
+
+## Build E Prova Nativa
+
+Checkpoint di progetto `bbbb259`, seguito dai soli ritocchi del verificatore
+`b62b127` e `c590e8e`, tutti pubblicati prima della rispettiva build.
+La build finale usa il codice `c590e8e`, Unity 6000.3.8f1, sei scene,
+778.307.608 byte di rapporto, zero errori e quattro avvisi shader non bloccanti.
+Cartella: `Builds/Alpha_C1_Linux/`; licenze allegate, simboli diagnostici
+separati dalla distribuzione.
+
+Superata nello standalone una nuova partita da slot vuoto, avviata dai menu
+effettivi: prologo, celle, Ordalia/Patto, percorso minimo delle Vene con
+combattimenti e abilità, riva/logo, Mari Ermi, preparazione del rifugio,
+sera/notte/mattino, cancello di Maimoni, partenza, titoli e ritorno al menu.
+Superato anche il caricamento del salvataggio ottenuto, in un nuovo processo,
+con identità, party, missioni e valuta invariati. Nessun errore o eccezione
+nel log delle due prove concluse.
+Controllato inoltre l'avvio normale per dodici secondi, senza argomenti
+di verifica: nessun autoplay diagnostico o errore; arresto del processo
+effettuato deliberatamente dal limite di durata della prova.
+
+Il profilo nativo di collaudo ha applicato 640x480 durante il gameplay;
+le tre viewport sopra indicate sono invece controlli Editor. Verificata
+la riproduzione dei quattro brani nelle rispettive scene; un campione di
+cinque secondi del mix del villaggio sul dispositivo audio isolato era
+non silenzioso, con picco -15,87 dBFS e RMS -27,09 dBFS. Questo non costituisce
+approvazione artistica o certificazione del mix completo.
+
+Due primi tentativi del verificatore sono stati corretti nelle attese dei
+pannelli e della sequenza della notte. Una ricompilazione interrotta dal
+riavvio del computer è stata scartata e rieseguita. Il PASS finale appartiene
+alla nuova esecuzione completa, non a questi tentativi. I WAV intermedi di
+lavorazione sono stati eliminati; sorgenti, loop effettivi e rapporti restano.
+
+Avvisi residui: il compilatore shader svolge un loop con gradienti; nel log
+Editor compare inoltre l'avviso preesistente sul nome `CombatTargetArrow.Start`
+e un riferimento vuoto nel rapporto Addressables. Il driver del monitor non
+fornisce i DPI allo standalone. Non hanno impedito build, rendering e prove;
+non vengono presentati come errori nuovi del finale.
+
+Non rieseguita l'intera suite storica, né certificate tutte le vie opzionali,
+prestazioni su altri computer, altre piattaforme o controller fisici.
 
 Evidenze fuori dalla cache:
 `~/.local/share/divinium-verification/alpha-polish-20261204/evidence/`.

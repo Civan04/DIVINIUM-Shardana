@@ -13,8 +13,12 @@ approvazione artistica resta aperta.
 
 Preflight corrente: 337/337 test mirati, diagnostica del finale e nuova
 partita continua dal prologo ai titoli superati. Tre test audio superati.
-Build e verifica nativa seguiranno il checkpoint Git richiesto; non sono
-ancora dichiarate concluse. Dettagli e limiti del collaudo in
+Commit e push effettuati; build Linux generata dal codice `c590e8e` dopo
+il push, con zero errori e quattro avvisi shader non bloccanti. Superata
+anche una nuova partita nello standalone fino ai titoli e al menu, poi
+il caricamento del salvataggio ottenuto in un secondo processo: identità,
+party, missioni e valuta invariati. Profilo e dati di collaudo separati da
+quelli reali. Eseguibile in `Builds/Alpha_C1_Linux/`. Dettagli e limiti in
 `Docs/Design/Territorio_1a1/Rifinitura_Alfa_29.md`.
 Le note r28 sottostanti descrivono il risultato precedente.
 
