@@ -23,7 +23,7 @@ namespace DiviniumShardana.Editor
 
         internal static void AuditCurrentScene()
         {
-            var layout=VeinsApprovedLayoutBuilder.ReadLayout();Require(layout.surfaceRevision==2,"Hydraulic surface refinement manifest is missing.");
+            var layout=VeinsApprovedLayoutBuilder.ReadLayout();Require(layout.surfaceRevision>=2,"Hydraulic surface refinement manifest is missing.");
             var grid=layout.ground.ToDictionary(t=>Mathf.RoundToInt(t.x*4)+","+Mathf.RoundToInt(t.y*4));
             var errors=new List<string>();int wetWalls=0,beds=0;bool backfaces=Physics.queriesHitBackfaces;
             Physics.queriesHitBackfaces=false;Physics.SyncTransforms();

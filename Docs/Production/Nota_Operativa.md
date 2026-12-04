@@ -1,6 +1,284 @@
 # DIVINIUM: SHARDANA - Nota operativa
 
-Aggiornamento: 25 novembre 2026. **Caricamento limitato a nuova partita, ripresa di un salvataggio e viaggio rapido; 36 suggerimenti bilingui al posto dei cinque provvisori. Passaggi ordinari fra ambienti con solo nero.** Conservati il pacchetto UV/primo inglese, la mappa interna dell'Arena con pietra integra, le correzioni del playtest e la ruota a otto settori. Inquadrature delle Vene NON ridisegnate: l'autore inviera la pianta con frecce; alcune viste restano troppo ravvicinate. Ultimo checkpoint pubblicato `388ee31`; nessuna nuova commit/push per questo pacchetto. Bozza del 17 novembre sempre RESPINTA.
+### Rifinitura dell'alfa C1 - 4 dicembre 2026
+
+Applicata la revisione r29: logo centrale trattenuto sul nero, due
+inquadrature d'arrivo a Mari Ermi, casa opaca con camera interna e lucerne
+calde, cancello di Maimoni con muri continui. I cartelli conservano materiali
+e colori ma usano il font condiviso; i titoli riprendono anche la palette HUD.
+Partenza animata di entrambi i protagonisti, riprova visibile se fallisce
+il salvataggio iniziale e ricevuta persistente della notifica EXP delle Vene.
+Integrati quattro brani nativi per la prossima prova dell'autore: la loro
+approvazione artistica resta aperta.
+
+Preflight corrente: 337/337 test mirati, diagnostica del finale e nuova
+partita continua dal prologo ai titoli superati. Tre test audio superati.
+Build e verifica nativa seguiranno il checkpoint Git richiesto; non sono
+ancora dichiarate concluse. Dettagli e limiti del collaudo in
+`Docs/Design/Territorio_1a1/Rifinitura_Alfa_29.md`.
+Le note r28 sottostanti descrivono il risultato precedente.
+
+### Chiusura funzionale dell'alfa C1 - 4 dicembre 2026
+
+Integrati nella campagna il fondale esterno di Atlantide r27 approvato,
+la regia della riva con il logo centrale, Mari Ermi e l'interno nativo di
+Sa domu. Il copione italiano approvato r22 e la traduzione inglese coprono
+otto conversazioni e 51 battute, conservando identità ed eventi narrativi.
+Preparazione della casa, sera, riposo e mattino restano passaggi distinti.
+Le note sottostanti sugli studi separati descrivono lo storico: per questa
+chiusura fa fede `Docs/Design/Territorio_1a1/Chiusura_Alfa_28.md`.
+
+Completati anche i due rami del crocevia: segnavia leggibili, chiusura C1
+verso Memòria de Maimoni e osservazione del passaggio presso il gregge
+verso Salinas de Putzu Idu. Conservati i limiti fisici, senza nuovi ambienti
+del Capitolo II. La partenza chiude la build con dissolvenza, titoli IT/EN
+scorrevoli e ritorno al menu. Il caricamento concluso mantiene il punto
+sicuro e mostra il pannello finale senza ripetere dialoghi o ricompense.
+Corretto anche un difetto condiviso: le normali interazioni contestuali
+registravano l'uso ma non avanzavano l'obiettivo del diario. Ora lo
+comunicano una sola volta; il ripristino riconcilia le ricevute degli
+obiettivi singoli già conclusi senza ricompense aggiuntive.
+
+Collaudo effettivo: **278/278 EditMode mirati**, zero skip; nuova partita
+continua dal prologo attraverso celle, Arena/Patto e Vene fino a riva,
+Mari Ermi, Sa domu, partenza e titoli superata. Diagnostica separata con
+scritture fallite, controller virtuale e tre viewport superata. Ripresa
+del salvataggio finale dal menu in un nuovo processo superata, con stato
+persistente invariato e nessuna ripetizione. Salvataggi reali non usati.
+
+Build Linux x86_64 pronta in `Builds/Alpha_C1_Linux/`: sei scene,
+719.647.435 byte, zero errori e quattro avvisi di build. Verificati anche
+avvio, menu e nuova partita/prologo nell'eseguibile con tastiera reale;
+il percorso integrale del capitolo è stato verificato in Play Mode,
+non ripetuto integralmente nello standalone. Licenze allegate alla build.
+
+Integrazione controllata: 40 file modificati e 73 nuovi nel manifesto
+autorizzato, nessuna cancellazione o variazione imprevista; file trasferiti
+identici alla copia verificata, nessun nuovo GUID duplicato e nessuna
+modifica a Packages o ProjectSettings. Sorgenti e generatori conservati.
+Evidenze durevoli in
+`~/.local/share/divinium-verification/alpha-closure-20261203/evidence/`.
+
+Restano provvisori gli sprite e i busti 2D ancora da produrre. Atlantide
+non è esplorabile in questa alfa; non aggiunti contenuti C2-C5. Nessuna
+certificazione di prestazioni su altri computer, controller fisici o mix
+audio finale, né riesecuzione dell'intera suite storica. Nessun commit/push
+richiesto o effettuato per questo pacchetto.
+
+### Allestimento esterno C1 alla scala 1:1 - 30 novembre 2026
+
+Rifinita la stessa `Assets/Scenes/Studies/TerritoryScaleStudy.unity`, ancora
+fuori dalla campagna e dai Build Settings. Due superfici locali sostituiscono
+le facce del terreno precedente, senza sovrapposizioni; sentieri dipinti,
+rive raccordate, erba condivisa in batch, macchia bassa da sorgente nativo
+Blockbench, pietre, travi cadute e due focolari spenti. Boschi VN/VS/VE
+conservati nelle masse e nei 2.984 alberi da 8-14 m, redistribuiti in modo
+irregolare. Nessuna nuova interazione, missione, ricompensa o sorgente audio.
+Limiti C1 invisibili, gregge e strada chiusa riusati; collisioni dei tronchi
+separate dai volumi di esclusione della camera per chiome e coperture.
+
+Base geografica r10, acqua r8 e impronte urbane immutate. Scarichi sempre
+sull'anello esterno A, riva R libera. Guglie e cinque case restano parametri
+di studio. Ombre e rendering della vegetazione verificati senza cambiare
+gli asset di qualita condivisi. Scheda `Docs/Design/Territorio_1a1/Allestimento_11.md`.
+
+17/17 controlli GIS dell'allestimento, 19/19 della base e 18/18 EditMode
+mirati superati. Play Mode finale: 307 campioni di passaggio liberi,
+quattro orbite e una prova vicino alla casa; erba e ombre confrontate tramite
+pixel, 21 immagini finali. Nessuna nuova partita C1 integrale o certificazione
+di prestazioni; nessun commit/push. Evidenze durevoli in
+`~/.local/share/divinium-verification/territorio-dressing-20261129/evidence/`.
+Trasferiti e confrontati 1.079 file; nessuna variazione fuori dallo scope,
+8.398 file della base invariati e 31 asset urbani identici byte per byte.
+
+### Studio esterno 1:1 - 29 novembre 2026
+
+Nuova scena separata `Assets/Scenes/Studies/TerritoryScaleStudy.unity`, non
+integrata nella campagna o nei Build Settings. Base geografica UTM 32N,
+un'unita per metro; DSM Copernicus gia acquisito, terreno suddiviso in
+piastrelle e raccordi locali esplicitamente autoriali. Impronte di Atlantide
+da 8 km, rete d'acqua r8 e ancoraggi invariati. Tre viste diagnostiche:
+territorio regionale, riva R e villaggio di Mari Ermi. Riportati i boschi
+VN/VS/VE gia previsti, con alberi da 8-14 m e accessi liberi.
+
+Cinque abitazioni e guglia principale da 2.400 m restano proposte di scala,
+non modelli artistici definitivi. La prova include un confronto a 1.200 m.
+Movimento e camera riusati; Jonah segue senza passi aggiuntivi. Rendering
+vicino/distante separato per evitare la perdita di precisione del depth buffer.
+
+Correzione esplicita dell'autore durante il collaudo: **le tre bocche delle
+Vene sono nel perimetro dell'anello esterno A della citta**, non sulla riva.
+R resta libera. Aperture e condotti di studio nel piede del plinto sul lato
+rivolto a R; non aggiunti collegamenti pedonali o nuoto libero. Le vecchie
+posizioni degli scarichi sulla riva nelle proposte r9 sono superate.
+
+Scheda corrente `Docs/Design/Territorio_1a1/Prova_Unity_10.md`; specifica
+strutturata delle correzioni `Prova_Unity_10.json`. Sorgenti, generatori e
+prove conservati; nessuna modifica ai salvataggi dell'autore e nessun
+commit/push richiesto in questo passaggio. Le note precedenti sullo studio
+compresso del crocevia restano storico, non riferimento di scala corrente.
+
+Collaudo dello studio: 19/19 controlli GIS, 14/14 EditMode e Play Mode con
+11 catture a tre viewport; 31 volumi urbani chiusi e orientati, cammino e
+follower verificati. 7.820 file protetti confrontati senza variazioni
+impreviste; 1.052 file trasferiti identici alla copia testata. Evidenze in
+`~/.local/share/divinium-verification/territorio-unity-20261129/evidence/`.
+
+Aggiornamento: 27 novembre 2026. **Paesaggio e confini del crocevia rifiniti nello studio separato, non ancora integrato nella campagna.** Conservati i due ritocchi all'acqua delle Vene: velo nelle tre uscite R e scarico G arretrato sotto la banchina con InteractiveStylizedWater. Pianta R9 e regia revisione 2 delle Vene immutate; superfici alla revisione 3. Checkpoint precedente `72fe66e` gia pubblicato su GitHub prima delle modifiche alle camere; lavoro successivo ancora locale. Bozza delle Vene del 17 novembre sempre RESPINTA; cascata G funzionante ma non dichiarata artisticamente definitiva.
+
+### Paesaggio e confini del crocevia - 27 novembre 2026
+
+Rifinita la stessa scena di studio, ancora fuori dalla campagna:
+continuazione geografica visiva per 720 m su tutti i lati, senza collider
+o nuove aree accessibili; bordo oltre il far plane da 650 m. Acqua
+estesa fino a 2.500 m dal centro e suddivisa per onde/foschia locali.
+Pesi continui per sentiero, costa e vegetazione asciutta al posto degli
+stacchi dei sottomateriali. Macchia bassa e dettagli fuori dai percorsi:
+640 ciuffi/40 batch, 47 gruppi con LOD e 85 pietre dal modello esistente.
+Stessa griglia fisica, ancoraggi, case, controlli e assenza di nuovi
+eventi o salvataggi. Quote ancora autoriali, non rilievi altimetrici.
+Scheda: `Docs/Design/Crocevia/Paesaggio_Confini_2026_11_27.md`.
+
+**470/470 EditMode**, zero skip; percorso fisico passato e 33 viste
+finali controllate, di cui tre a 2560x1080. Raccordi senza triangoli
+sovrapposti o separazioni sui bordi, nessun pixel magenta rilevato.
+55 asset interni invariati nell'ultimo ampliamento; 53 file di scene
+Story, Mapping e impostazioni invariati; 141 file pertinenti uguali fra
+checkout e copia verificata, senza nuovi GUID duplicati. Evidenze in
+`~/.local/share/divinium-verification/crocevia-landscape-20261127/evidence`
+(`FinalRegression.xml`, `HorizonViews.log`, `PlayMode.log`, `Integration.json`,
+`CoreAssetsIntegrity.json`, `PixelAudit.json`, `Images`). Non nuova partita
+C1 integrale, approvazione artistica o certificazione di prestazioni;
+nessun commit/push.
+
+### Primo studio percorribile del crocevia - 27 novembre 2026
+
+Scena nuova `Assets/Scenes/Studies/Chapter01_CrossroadsStudy.unity`,
+apribile da **DIVINIUM > Studies > Open Crossroads Study**. Studio isolato,
+non sostituzione dell'esterno nella campagna. Geografia reale proiettata
+con nord +Z e compressione di prova 1:40; quote basse autoriali, non DEM.
+Terreno/riva, sentieri A-F e tre case indicative: numero da approvare.
+Atlantide nello stagno di Cabras e solo un ingombro 3D. Tre bocche R,
+regia d'arrivo, scelta della casa e raccordo di campagna ancora da fare.
+
+Ritrovato l'artwork `Sa domu de Mari Ermi Background.jpg`; nuovo sorgente
+Blockbench della casa, 51 elementi, riesportato e riaperto nel programma.
+Recuperate InteractiveGrass (CC0) e StylizedTrees (MIT) di mozankatip:
+solo risorse selezionate, licenze e manifest; niente configurazioni o
+scene demo. Erba aggregata e vegetazione rada fuori dai sentieri.
+Shader dell'acqua condiviso non modificato; materiali locali allo studio.
+
+Camera manuale opt-in con mouse destro/stick destro e C/R3 per ricentrare,
+senza inseguire la rotazione del personaggio. Inquadrature guidate e
+pausa prevalgono; angolo manuale conservato uscendo dalle zone. Le nuove
+azioni sono nell'asset di input dello studio, non ancora nelle pagine
+dei binding della campagna. Camere approvate delle Vene non cambiate.
+Nessuna sessione di salvataggio, nuova progressione, audio o uscita di
+campagna nella scena. Dettagli e limiti in
+`Docs/Design/Crocevia/Primo_Assetto_3D_2026_11_27.md`.
+
+Collaudo finale dello studio: **467/467 EditMode**, zero skip; percorso
+reale riva-case, ritorni e rami nord/sud passato nella Game View con
+input simulati e sette catture a 1920x1080. Corretta l'esposizione della
+posizione nell'erba per MaterialPropertyBlock e il depth test Never
+del target URP degli alberi; chiome ora visibili. Corpo fisico delle
+case separato dalla gerarchia grafica specchiata, nessun avviso di
+scala negativa nella prova finale. Casa esportata senza degenerazioni,
+normali invertite o facce senza texture. 53 file di scene Story,
+Mapping, Packages e ProjectSettings invariati; 114 file pertinenti
+uguali fra checkout e copia verificata, nessun nuovo GUID duplicato.
+Evidenze in `~/.local/share/divinium-verification/crocevia-assembly-20261127/evidence`
+(`FinalRoute.log`, `FinalRegression2.xml/.log`, `IntegrationIntegrity.json`,
+`HouseSurfaces.json`, `Images`). Nessuna nuova partita integrale C1,
+prova hardware, prestazionale o approvazione artistica dichiarata.
+Suite globale storica non rieseguita; nessun commit/push.
+
+### Passaggio alla progettazione del crocevia - 27 novembre 2026
+
+Prima tavola di insieme e confronto reale pronti in
+`Docs/Design/Crocevia`, ancora non approvati. Geometrie OSM proiettate
+con d3-geo, con nuovo riferimento pubblicato per la zona umida di Mari
+Ermi, distinto dal vecchio contorno schematico. Stessa estensione e
+orientamento nelle due viste; strade attuali soltanto nel riferimento.
+Proposto arrivo sulla riva occidentale di Cabras, crocevia irregolare,
+case abbandonate presso Sa domu e direzioni verso Putzu Idu/Maimoni.
+Atlantide compare soltanto nella vista narrativa, dentro lo stagno.
+Circa 6,57 km reali in linea d'aria tra arrivo e case: compressione di
+gioco da concordare, nessuna dimensione definitiva. Numero di case non
+fissato dalle sagome indicative. Tavola interattiva provata a 1000, 736
+e 320 px senza errori, testi fuori quadro o sovrapposti; selezione e
+cambio vista verificati. Evidenze in
+`~/.local/share/divinium-verification/crocevia-plan-20261127/evidence`.
+Nessuna costruzione in Unity, modifica di salvataggi o commit/push.
+
+L'autore decide di proseguire con l'esterno senza dedicare altro tempo
+alla cascata G: la versione corrente resta funzionante, ma non e una
+approvazione artistica definitiva. Prima impostazione in
+`Docs/Design/Crocevia_Prima_Impostazione_2026_11_27.md`: zona esterna
+aperta con riva/panorama, accessi verso Maimoni e Putzu Idu ed esterni
+di piu abitazioni abbandonate. La casa e scelta durante una scena
+narrativa, non dal giocatore; numero di case e pianta ancora da concordare.
+Nessuna costruzione del crocevia eseguita in questo passaggio.
+
+Riferimento geografico confermato dall'autore: la prossima pianta parte
+dal settore reale di Mari Ermi, usando costa, dune e stagno, con verifica
+visiva regionale prima delle quote. Ancoraggi cartografici conservati;
+L'autore precisa che Atlantide sorge dentro lo stagno di Cabras, non
+sulla terraferma circostante o nel mare aperto. Distinguere questo
+stagno da quello di Mari Ermi; posizione della riva d'arrivo e visuale
+da concordare nella pianta. Scheda iniziale aggiornata con fonti e limiti
+del GeoJSON schematico; nessuna ortofoto importata o marker spostato.
+
+### Acqua nelle uscite e scarico sotto la banchina - 27 novembre 2026
+
+- R: aggiunta la superficie mancante nei tre condotti reali, ciascuno largo 3 m e lungo 6 m. Velo di 3,5 cm sul fondo percorribile, raccordato gradualmente agli 8 cm residui di Q senza salto alla giunzione. Nessun collider, proprietario di salvataggio o meccanismo aggiunto: il velo resta al fondo anche prima del drenaggio, quando non e ancora raggiungibile.
+- G: il salto segue ancora le quote effettive di canale e vasca, ma quasi tutta la curva e arretrata sotto la banchina esistente; eliminata la falsa chiazza di contatto sulla vasca. Sostituito il materiale dello shader su misura con un materiale della libreria InteractiveStylizedWater gia scelta, mantenendo la palette dell'acqua. Onde geometriche assenti sul raccordo, minime nelle uscite; interazione emissiva disabilitata nei soli due materiali locali. Shader Graph condiviso e materiale della rete principale non modificati. Eliminati shader e metadata della vecchia cascata, ormai senza riferimenti.
+- Play Mode nella Game View reale sulla scena integrata: G piena, scarico locale, accesso al baule e risalita, salvataggio/ripristino locale e globale, diga senza scarico locale preventivo, ritorno allo stato pieno e occultamento durante il combattimento. Tutte e tre le R attraversate a piedi fino al passaggio nativo alla riva, con controllo del pavimento fisico e save/load nel velo d'acqua. Prova mirata su fixture guadagnate nel percorso precedente, non nuova partita integrale del capitolo; riva e crocevia non ricostruiti.
+- **457/457 test Edit Mode pertinenti passati**, zero skip. Audit fisico di pavimenti, pareti, fondali, appoggi e luci superato. La precedente suite globale conserva il debito di 40 verifiche storiche documentato sotto: non e stata rieseguita ne dichiarata completamente verde in questo passaggio. L'eccezione nativa di indicizzazione SearchDatabase e gestita dal solo collaudo isolato gia esistente; nessuna eccezione del gioco ignorata.
+- Integrazione circoscritta: quattro nuovi record per la superficie R, due record aggiornati per gerarchia e occultamento nel combattimento, altri 4.639 record originali conservati letteralmente. Nessun riferimento locale mancante; 735 file verificati uguali tra progetto e copia di collaudo, inclusi modelli e camere. Pianta, architettura, luci, progressione, ricompense, audio e impostazioni del progetto originale invariati. Nessun commit/push richiesto o eseguito.
+- Evidenze durevoli in `~/.local/share/divinium-verification/veins-water-20261127/evidence`: `WaterReviewFinal.log`, `WaterRegression.xml`, `SceneIntegration.json`, `Integrity.json` e catture reali in `Images`. La cartografia usa gia la grafia geografica **Mal di Ventre**, separata; non confonderla con il nome narrativo `S'Abissu de Malu Entu`, che resta invariato.
+
+La sezione del 26 novembre seguente descrive il raccordo precedente, ora superato dai ritocchi del 27 novembre.
+
+### Raccordo, camera A e ingressi di combattimento - 26 novembre 2026
+
+- G: sostituito il vecchio rettangolo verticale con una superficie curva che supera il bordo dello scarico, correnti morbide e contatto/increspature sulla vasca. Geometria derivata dalle quote effettive, nascosta quando i livelli si pareggiano; stesso scarico locale, diga e velo residuo di 8 cm. Il materiale dedicato resta non HDR; l'acqua orizzontale mantiene InteractiveStylizedWater. Nessun comando, stato persistente, collider o sorgente luminosa aggiunto.
+- A: eliminati dal sorgente canonico mensola, fissaggio bronzeo, blocchi verdi/sedimenti e vecchi cubi di detrito. Rimosso anche il loro reinserimento dai generatori, non soltanto la visibilita nella scena. Modello riesportato e riaperto in Blockbench 5.2.2: cinque elementi architettonici, stessi muri, uscite e dimensioni. Inseriti uno scaffale condiviso alla scala uniforme 1,6 e incrostazioni sottili aderenti al muro, fuori da arrivo, porta di Jonah e percorso. Ora 41 dettagli non interattivi e quattro collider degli scaffali, tutti con appoggi verificati.
+- Sei incontri, quattro profili espliciti e riutilizzabili: tre presidi di Atlantide con breve passo/orientamento e chiusura geometrica bronzea; Limarra con compressione/balzo e chiusura a increspature; Fràzigu con movimento basso e copertura organica; Càscia Macèdda con tremore, apertura del coperchio, scatto e chiusura dentellata. I nomi di gioco accentati restano invariati. Il baule non anticipa piu la sorpresa con il vecchio tremolio di attesa quando dispone del nuovo ingresso. I manichini/sprite disponibili restano provvisori come gia concordato.
+- La musica di combattimento parte prima dell'ingresso; fondale e combattenti vengono attivati soltanto a copertura nera completa. Blocchi di comandi e salvataggio mantenuti dal controller esistente. Pose, scala e campo visivo ripristinati prima del cambio di fondale e anche su interruzione/disattivazione. Movimento ridotto o lampi ridotti usano il semplice fade senza animazione dei corpi. L'Ordalia e gli incontri senza questo profilo conservano la propria regia.
+- Conservati byte per byte 232 file relativi alle camere, 521 file artistici fuori dall'ambito A/dettagli e 188 record di camere, luci e meccanismi. Integrazione sulla scena originale: 16 nuovi record e 11 record esistenti aggiornati; altri 4.614 immutati, senza riscrivere tutti gli identificatori della scena. Nessun riferimento locale pendente. Packages, ProjectSettings, palette, ricompense e proprietari di progressione conservati. Nessun nuovo audio, salvataggio o profilo reale dell'autore usato.
+- Audit: 36 modelli, 363.114 facce, texture/UV/opacita valide, nessuna degenerazione o duplicazione esatta sullo stesso verso; 174 istanze, 373.858 facce, zero sovrapposizioni coplanari rilevate. Audit fisico e tutti gli appoggi dei dettagli superati. Quattro ingressi verificati nella Game View reale, con blocco input, callback a nero completo, ritorno delle pose, interruzione/ripristino e modalita accessibili. Matrice G piena/scarico locale/diga/ripristino e catture reali ripetute.
+- Percorso naturale da fixture post-Ordalia completato sulla scena integrata: arrivo e reclutamento, ruota, primo battito, sei incontri, colonia/cure, bauli, paratie, scorciatoia K, ramo O, diga, scala compatta e tutte e tre le R, con ripristino e confronto delle ricompense. Non e una nuova partita integrale Celle/Arena; riva e crocevia preesistenti sono solo attraversati, non ricostruiti.
+- Regressione finale: **450/450 casi pertinenti passati**, zero skip; suite completa **1.776 passati su 1.816**, con **40 fallimenti preesistenti** identici, riprodotti anche sulla scena precedente. Sono soprattutto verifiche storiche di gerarchie, quote, conteggi e binding non riallineate alle revisioni successive; non dichiarare la suite globale completamente verde e non eliminare/ignorare quei test per nasconderli. Nessun nuovo fallimento rilevato.
+- Passata anche la prova Play Mode condivisa delle transizioni: ingresso/uscita generici, impostazioni accessibili, interruzione, tre viewport e dialoghi con/senza cambio di sfondo in combattimento. Il primo tentativo si era fermato per l'eccezione nativa di indicizzazione `UnityEditor.Search.SearchDatabase`; il solo collaudo isolato ora riprende da quel caso preciso, come il verificatore delle Vene, senza ignorare altre eccezioni di gioco.
+- Evidenze in `~/.local/share/divinium-verification/veins-closure-20261126/evidence`: `PresentationReview.log`, `FullRoute.log`, `SharedTransitions2.log`, `FullFinalRegression.xml`, `LegacyBaseline.xml`, `RegressionSummary.json`, `Integrity.json`, `NativeSurfaces.json`, `CoplanarScene.json` e catture in `Images`. Copia Unity durevole riusata in `final-veins-20261126/project`, fuori dalla cache. Nessun nuovo commit/push in questo passaggio; nessuna certificazione di prestazioni o ascolto del mix audio.
+
+### Rifinitura finale delle Vene - 26 novembre 2026
+
+- Ripristinata la leggibilita delle chiusure scenografiche gia previste: porta settentrionale rivolta verso il canale e porta opposta a K arretrata nella sua vera imboccatura, non oltre il fondo del corridoio. Cornici lapidee opache, senza nuove stanze, collegamenti o interazioni. Paratia inferiore chiusa e porta di Jonah conservate.
+- Corretti contatti coplanari in scale BC/DI/G, scala compatta Q, ponti in legno, corrimani, lampade, console, scaffali, utensili e giunti delle bocche idrauliche. Stessi sorgenti canonici riesportati e riaperti in Blockbench 5.2.2; nessuna variante numerata. Minimi incassi e margini tecnici, senza modificare la pianta. Anticaduta e collider delle chiusure conservati; nessun nuovo ostacolo interattivo.
+- Pareti, fondazioni e raccordi dei due rami condividono il riferimento verticale UV. Densita verticale di 16 pixel/m sulle superfici ancorate, anche sulle pareti alte, senza uscire dalla propria tessera dell'atlante. Palette e materiali architettonici conservati. Audit nativo: **36 modelli, 363.156 facce, nessuna texture/UV mancante, faccia degenere o duplicazione sullo stesso verso**. Controllo esteso sulle **172 istanze, 373.760 facce: zero sovrapposizioni coplanari parziali rilevate**, non solo duplicati esatti.
+- Tutte le otto zone idriche mantengono **8 cm d'acqua sopra il fondo** dopo la diga; i vani asciutti restano asciutti. Eliminato il vecchio spostamento uniforme di 6 m. Rimossa la mesh ridondante `ApprovedWater_E_pozze` e il relativo metadata: la colonia conserva acqua tramite la sua superficie principale, senza due piani sovrapposti. Stessi ID, condizioni, tempi di scarico e ricevute di salvataggio.
+- Il condotto coperto che alimenta G appartiene alla rete principale, non allo scarico locale. Quando viene abbassata soltanto G appare una breve cascata di raccordo; quando la diga pareggia i livelli essa scompare. Geometria derivata dalle posizioni reali delle due superfici, senza nuovo stato da salvare, comandi o ricompense. Acqua orizzontale ancora dalla libreria InteractiveStylizedWater; piccolo raccordo verticale con materiale dedicato non HDR e correnti animate, senza il riflesso sovraesposto emerso nella verifica ravvicinata.
+- Ambiente idraulico attenuato al 18% dopo lo scarico, con sorgenti che seguono la quota dell'acqua. Il comportamento precedente delle altre scene resta il valore predefinito. Nessun nuovo clip audio; configurazione audio del progetto originale immutata.
+- Riposizionati `c_seep` e `i_seep_e` su pareti continue e arretrati i resti della dispensa F. Controllati tutti i 39 dettagli: sagoma completa sostenuta dal muro, appoggio dei dettagli a terra su suolo asciutto, nessuna interazione o nuova luce. Restano soltanto i tre collider degli scaffali, negli angoli. Conservati i 75 punti luce caldi, i nove accenti dei collettori e i tre richiami d'alba.
+- **Percorso Play Mode completato da una nuova fixture post-Ordalia**: reclutamento naturale, binding della ruota, Vista/Sostenere, sei incontri, colonia e cure, bauli, scorciatoia K, percorso O, comando Q, discesa compatta e tutte e tre le uscite. Ripristino sulle scale e confronto dei risultati delle tre R superati. Non e una nuova partita integrale da Celle/Arena; l'esterno preesistente e stato solo attraversato, non rifatto.
+- Prova mirata separata su fixture guadagnate nel percorso: G piena, scarico locale e cascata, raccolta e risalita, salvataggio/ripristino locale e globale, ritorno allo stato pieno e diga azionata senza aver prima usato lo scarico locale. Profondita residua verificata in tutte le zone. **16 catture della Game View reale a 1920x1080**, non vuote e senza pixel magenta; controllo aggiuntivo contro il bagliore anomalo della cascata. Le viste ravvicinate di porte/cascata sono diagnostiche, non nuovi profili camera di gioco. Approvazione artistica dell'autore e controller fisico restano verifiche distinte.
+- **420/420 test Edit Mode, zero skip**, inclusi dodici nuovi casi su profondita, condotto G, cascata, ripristino, visibilita in combattimento e compatibilita dell'ambiente audio. Audit fisico: 6.075 campioni di suolo, 6.728 coppie di coperture, 6.120 raggi delle pareti, 2.884 campioni dei fondi e 11.932 raggi delle banchine/vasche. Confronto finale: 232 file delle camere e 525 file artistici invariati durante l'ultima correzione del materiale; nessun nuovo riferimento locale pendente nella scena.
+- La cache di collaudo iniziale e stata cancellata durante la pulizia del computer; il lavoro gia integrato nel progetto e stato conservato e le prove sono state ripetute. Copia e risultati ora in `~/.local/share/divinium-verification/final-veins-20261126`, fuori da cache e cartelle temporanee. Salvataggi e impostazioni di gioco dell'autore non usati. Audio disabilitato soltanto nella copia per le prove grafiche, poi ripristinato byte per byte. Il collaudo avanza i dialoghi tramite il binding reale e riprende solo dopo la nota eccezione di indicizzazione `UnityEditor.Search.SearchDatabase` che attivava Error Pause nell'Editor isolato; le altre eccezioni non vengono nascoste. Nei log restano avvisi nativi JobTempAlloc: nessuna certificazione di prestazioni, memoria o ascolto del mix audio.
+
+### Regia delle Vene sulla pianta approvata - 25/26 novembre 2026
+
+- Contratto in `Docs/Design/Regia_Vene_2026_11_25.json`, revisione 2 e geometria 9. C e raccordo da B guardano verso D; L guarda nel verso opposto alla bozza iniziale. Conservate le due meta opposte del canale iniziale e tutte le divisioni diagonali approvate. D ha quattro settori triangolari a X, uno per banchina; vani laterali rivolti verso l'interno, K e raccordo I-L con i propri cambi al gomito. Non cambiate le frecce per uniformare arbitrariamente le viste.
+- Sostituite soltanto le 20 vecchie zone interne con 71 impronte convesse, comprese le suddivisioni di incroci, raccordi, scarichi e scala. Le camere esterne preesistenti non sono eliminate. Seguimento della posizione, non della rotazione del personaggio; mantenuti limite di 42 gradi/s, ritardo di cambio di 0,22 s e margine di ritenzione di 0,30 m. M ha ingresso piu interno (110,5 nella pianta) e ritenzione fino alla soglia originale 107,5 al ritorno, per non ruotare attraverso lo stipite. Le impronte opzionali di ingresso/ritenzione non cambiano le collisioni; la soglia approvata e conservata nel confine di ritorno.
+- Continuita del comando di movimento abilitata soltanto nell'istanza di Kaelo nelle Vene: tenere la stessa direzione non la fa ruotare con la camera; rilascio o cambio intenzionale riacquisiscono gli assi attuali. Registrato esplicitamente l'override del prefab, per non perdere l'opzione salvando la scena. Le altre scene mantengono il comportamento precedente. Controlli di verifica adattati agli assi effettivi.
+- Inquadratura ravvicinata opt-in: centraggio senza deriva laterale, controllo delle occlusioni anche sulla posizione interpolata e ampliamento limitato del campo visivo vicino ai muri. Sonda delle Vene a 0,24 m, margine 0,08 m e protezione automatica degli angoli del near plane anche ultrawide. Nelle inversioni a 180 gradi vengono confrontati i due archi intermedi tramite sonde fisiche: si usa il lato libero, senza cambiare destinazione o limite di velocita.
+- Nel gomito di K e sotto la diga la sola compressione fisica della camera tagliava lo sprite. Usate viste piu basse a 42 gradi e distanza costante, conservando i versi approvati, con un piano verticale di sezione ottica: margine posteriore massimo 1 m in K e 0,20 m nella diga, limitato dalla parete effettiva. A camera ferma in K non rimangono fasce esterne ai muri; il limite inferiore del frustum evita di mostrare il vuoto sotto il pavimento. Nessuna parete, materiale o collisione cancellata; nessuna modifica a minimappa o near clip delle altre viste. Ripristino della proiezione normale uscendo dal profilo o disattivando il controller.
+- **408/408 regressioni Edit Mode, zero skip**, comprese 16 prove mirate della regia/stabilita: frecce, confini diagonali, copertura del suolo asciutto, ingresso/ritenzione di M, continuita del movimento, frustum, inversioni, sezione ottica e sua disattivazione. Il controllo dello sprite legge il rettangolo dei pixel opachi dal PNG sorgente, con pivot, scala, billboard e flip reali; conservata anche la sonda separata di 1,70 m, senza abbassarla per far passare le prove.
+- Percorso finale con input simulati: **10.248 fotogrammi continui, 42 cambi di profilo, nessun taglio rilevato dello sprite o della sonda**, nessuna deviazione della direzione mantenuta e risorse conservate. Completati camere laterali, quattro banchine D, ritorni K/M, entrambe le O (quella destra verificata separatamente fra i suoi estremi chiusi), discesa fino al fondo Q e accessi alle tre R. Rapporto `FinalCircuitReport27.json`; 25 pose ferme senza occlusioni rilevate. Non e una nuova partita integrale C1 e non sono stati riaperti artificialmente i meccanismi della fixture.
+- Controllo visivo finale separato nella Game View reale: altri 1.055 fotogrammi misurati durante il percorso diga/scala, nessun taglio rilevato, e **14 catture** a 640x360 / 1920x1080 / 3440x1440. Dimensioni attese, immagini non vuote e nessun pixel magenta del controllo shader; ispezionate anche K, fondo scala e D ultrawide. Esiti in `FinalVisualReport28.json` e `PixelAudit.json`; log, fixture e catture in `~/.cache/divinium-verification/veins-camera-20261125` e `Library/VeinsCameraChecks` della copia isolata.
+- Due tentativi interattivi si sono arrestati nel codice nativo FMOD/TLS dell'Editor, anche con il solo parametro `-noaudio`. Il tentativo senza grafica e stato interrotto per errori RenderTexture della pipeline: non usato come prova grafica. Percorso finale in batch con grafica attiva e controllo visivo interattivo ripetuti senza riproduzione audio nella sola copia di collaudo; relativo `AudioManager.asset` poi ripristinato byte per byte. Audio del progetto originale mai cambiato. Non e una certificazione del sottosistema audio, delle prestazioni o dell'assenza di perdite native; i log di chiusura riportano avvisi JobTempAlloc.
+- Fusione selettiva della scena: record non pertinenti conservati letteralmente, tre record esistenti aggiornati (figli del mondo, controller camera e override del prefab del giocatore), 80 vecchi record camera rimossi e 286 nuovi aggiunti. Nessun nuovo riferimento locale pendente rilevato. Confronto su 7.299 file iniziali: 31 modificati e 23 aggiunti, nessun file iniziale eliminato o cambiamento estraneo; sorgenti e asset integrati coincidono con quelli collaudati. Salvataggi e impostazioni di gioco dell'utente non utilizzati. Prove su fixture C1 guadagnato, non nuova partita integrale; controller fisico, prestazioni e approvazione artistica dell'autore restano verifiche distinte.
 
 ### Suggerimenti e regole del caricamento - 25 novembre 2026
 

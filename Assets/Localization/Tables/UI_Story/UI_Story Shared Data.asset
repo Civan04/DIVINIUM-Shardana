@@ -623,6 +623,38 @@ MonoBehaviour:
     m_Key: cells.tutorial.pause
     m_Metadata:
       m_Items: []
+  - m_Id: 44480319923392512
+    m_Key: c1.ending.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44480319923392513
+    m_Key: c1.ending.menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44480319923392514
+    m_Key: c1.ending.save_error
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44480344707534848
+    m_Key: c1.route.salinas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44480344707534849
+    m_Key: c1.route.flock
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44814822881595392
+    m_Key: c1.ending.retry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44814822915149824
+    m_Key: c1.ending.save_pending
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44819430806884352
+    m_Key: c1.ending.save_error_title
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

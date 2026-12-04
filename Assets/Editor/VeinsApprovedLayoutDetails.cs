@@ -50,7 +50,11 @@ namespace DiviniumShardana.Editor
             foreach(string model in source.models)ImportModel(model,material,false);
             var old=world.Find(DetailRootName);if(old!=null)Object.DestroyImmediate(old.gameObject);
             var root=Group(world,DetailRootName,Vector3.zero);Physics.SyncTransforms();
-            foreach(var item in source.items){
+            foreach(var item in source.items)PlaceDetail(root,item);
+        }
+
+        private static void PlaceDetail(Transform root,AmbientDetail item)
+        {
                 var room=root.Find(item.room)??Group(root,item.room,Vector3.zero);
                 var inward=item.wall=="W"?Vector3.right:item.wall=="E"?Vector3.left:item.wall=="N"?Vector3.back:Vector3.forward;
                 float floor=Height(item.x+(!string.IsNullOrEmpty(item.wall)?inward.x*.1f:0),item.y-(!string.IsNullOrEmpty(item.wall)?inward.z*.1f:0));
@@ -69,7 +73,6 @@ namespace DiviniumShardana.Editor
                     prop.localScale=Vector3.one*ShelfWorldScale;
                     var box=prop.gameObject.AddComponent<BoxCollider>();box.center=new Vector3(0,.58f,.22f);box.size=new Vector3(1.44f,1.16f,.44f);
                 }
-            }
         }
 
         private static string CreatureRoomName(Room room)=>room.id=="F"?"Fr\u00e0zigu":room.id=="M"?"C\u00e0scia Mac\u00e8dda":room.name;
@@ -98,10 +101,20 @@ namespace DiviniumShardana.Editor
                     var inward=prop.forward;var hit=Physics.RaycastAll(prop.position+inward*.3f+Vector3.up*.6f,-inward,.5f,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore)
                         .Any(h=>h.collider is MeshCollider&&h.collider.transform.IsChildOf(world.Find(LayoutName))&&Vector3.Dot(h.normal,inward)>.7f);
                     Require(hit,"Unsupported wall detail: "+item.id);
+                    foreach(var filter in prop.GetComponentsInChildren<MeshFilter>(true))
+                    foreach(var vertex in filter.sharedMesh.vertices)
+                    {
+                        var local=prop.InverseTransformPoint(filter.transform.TransformPoint(vertex));
+                        var wallPoint=prop.TransformPoint(new Vector3(local.x,local.y,0));
+                        bool backed=Physics.RaycastAll(wallPoint+inward*.9f,-inward,1.05f,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore)
+                            .Any(h=>h.collider is MeshCollider&&h.collider.transform.IsChildOf(world.Find(LayoutName))&&Vector3.Dot(h.normal,inward)>.7f);
+                        Require(backed,"Wall detail extends beyond its backing: "+item.id+" at "+wallPoint);
+                    }
                 }
             }
-            Require(root.GetComponentsInChildren<Collider>(true).Length==3,"Only the three open shelves may add solid collision.");
-            Debug.Log("VEINS AMBIENT AUDIT PASS: "+source.items.Length+" details, dry supported footprints, real wall anchors, opaque materials, no interactions, three corner shelf colliders.");
+            int shelves=source.items.Count(i=>i.model=="VeinsMaintenanceShelf");
+            Require(root.GetComponentsInChildren<Collider>(true).Length==shelves,"Only the open shelves may add solid collision.");
+            Debug.Log("VEINS AMBIENT AUDIT PASS: "+source.items.Length+" details, dry supported footprints, real wall anchors, opaque materials, no interactions, "+shelves+" corner shelf colliders.");
         }
         private static void ApplyCreatureNames()
         {

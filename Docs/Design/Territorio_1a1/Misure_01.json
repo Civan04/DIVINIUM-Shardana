@@ -1,0 +1,150 @@
+{
+  "projection": "Local Mercator, latitude 40 N, metres; not a cadastral UTM/DEM survey",
+  "metresPerRealMetre": 1,
+  "oldTraversalCompressionRemoved": true,
+  "widthMetres": 43441.99039068411,
+  "heightMetres": 25018.0158108701,
+  "narrativeSeparationMetres": 6453.27788834734,
+  "localVillagePathMetres": 401.9240846594112,
+  "crossroadsToHousesMetres": 401.9240846594112,
+  "shoreSightlineMetres": 4469.9771355561,
+  "alphaAreaSquareKilometres": 0.2630710565417682,
+  "routes": [
+    {
+      "id": "sa_domu_salinas",
+      "metres": 6978.799987245718
+    },
+    {
+      "id": "donigala_maimoni",
+      "metres": 16292.557366145404
+    },
+    {
+      "id": "sa_domu_maimoni",
+      "metres": 6132.786070706729
+    },
+    {
+      "id": "maimoni_atlantide",
+      "metres": 7860.814779685583
+    },
+    {
+      "id": "salinas_sarchittu",
+      "metres": 10246.413448425548
+    },
+    {
+      "id": "sarchittu_campo",
+      "metres": 10162.571681748548
+    },
+    {
+      "id": "campo_agartha",
+      "metres": 11095.702203677105
+    },
+    {
+      "id": "campo_donigala",
+      "metres": 14915.827366013447
+    },
+    {
+      "id": "sa_domu_malu_entu",
+      "metres": 8560.423367710813
+    }
+  ],
+  "atlantis": {
+    "coreDiameterMetres": 4938.409293820739,
+    "innerDiameterMetres": 3579.693509277467,
+    "widthMetres": 8000,
+    "depthMetres": 7995.914932241198,
+    "urbanAreaSquareKilometres": 26.83736847268165,
+    "beyondCurrentLagoonSquareKilometres": 18.898256172502684,
+    "shoreClearanceMetres": 1997.62889235183,
+    "satelliteGapsMetres": [
+      {
+        "id": "C",
+        "metres": 457.26011979821635
+      },
+      {
+        "id": "D",
+        "metres": 1528.555257611181
+      },
+      {
+        "id": "E",
+        "metres": 457.26011979821754
+      }
+    ],
+    "status": "Author accepted an 8 km starting width excluding the access bridge, with D opposite the Maimoni approach and C-E on a perpendicular axis. Detailed placement and lagoon changes remain proposals.",
+    "core": [
+      8.501,
+      39.967000000000006
+    ],
+    "catalogAnchor": [
+      8.501,
+      39.967
+    ],
+    "southwestGate": [
+      8.477172756409866,
+      39.954345701690805
+    ],
+    "southwestBridgeMetres": 1334.2120620058367
+  },
+  "lagoon": {
+    "status": "r5_rejected_by_author_original_shore_restored_modify_together_step_by_step",
+    "active": false,
+    "currentShape": "original_published_shore",
+    "originalCabrasSquareKilometres": 20.118035687060047,
+    "adaptedBasinSquareKilometres": 54.23423001460019,
+    "visibleWaterSquareKilometres": 27.39686154191855,
+    "addedBasinSquareKilometres": 31.322981964638757,
+    "connectedWaterComponents": 1,
+    "absorbedWaterNames": [
+      "Zona umida senza nome",
+      "Stagno di Funtana Noa",
+      "Stagno Mar'e Sali",
+      "Stagno di Pauli 'e Sali",
+      "Stagno di Pauli Corremilis",
+      "Stagno di Pauli Trottas",
+      "Pauli Su Pischixeddu",
+      "Pauli Istai",
+      "Pauli Domu Su Cuaddu",
+      "Stagno di Pauli Cuccuru Sperrau",
+      "Pauli Cuccuru Casu",
+      "Palude Nigoa Maxia",
+      "Stagno di Piscaredda",
+      "Stagno Mar'e Pauli",
+      "Pauli Oru Simbula",
+      "Stagno di Pauli Istai",
+      "Rio Mare Foghe"
+    ]
+  },
+  "waterRevision": {
+    "status": "author_confirmed_fork_after_C_remove_ponds_between_O_and_B_direct_south_link_geometry_proposed",
+    "upperPondNorthShiftMetres": 700,
+    "upperPondAreaSquareMetres": 321265.6521983953,
+    "southernBasinAreaSquareMetres": 11807246.601896362,
+    "connectedNetworkComponents": 1,
+    "courses": [
+      {
+        "id": "north_river",
+        "metres": 6594.861772722095,
+        "widthMetres": 80
+      },
+      {
+        "id": "upper_fork",
+        "metres": 2930.4506068719256,
+        "widthMetres": 35
+      },
+      {
+        "id": "left_branch",
+        "metres": 1991.6568230081293,
+        "widthMetres": 35
+      },
+      {
+        "id": "lower_branch",
+        "metres": 2540.360697485264,
+        "widthMetres": 35
+      },
+      {
+        "id": "o_south",
+        "metres": 2232.171546945324,
+        "widthMetres": 35
+      }
+    ]
+  }
+}

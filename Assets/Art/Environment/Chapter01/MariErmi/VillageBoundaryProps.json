@@ -1,0 +1,61 @@
+{
+  "schema": "mari-ermi-village-boundary-props-r1",
+  "approved": true,
+  "placedInVillage": true,
+  "brokenVariantsCreated": true,
+  "paletteSha256": "e8d40d9b4eacac828bcad4b3615e2a8321f7d7dce99c6d9bb0ccfe327f3fab8e",
+  "models": [
+    {
+      "name": "MariErmiPalisadeIntact",
+      "label": "Campata di palizzata integra",
+      "nativeRoundtrip": true,
+      "version": "5.2.2",
+      "parts": 35,
+      "materialSlots": 1,
+      "lightSocket": null,
+      "min": [
+        -1.76,
+        -0.12,
+        -0.161
+      ],
+      "max": [
+        1.76,
+        2.12,
+        0.22
+      ],
+      "dimensions": [
+        3.52,
+        2.24,
+        0.381
+      ]
+    },
+    {
+      "name": "MariErmiOilLanternPostIntact",
+      "label": "Lampione a olio integro e spento",
+      "nativeRoundtrip": true,
+      "version": "5.2.2",
+      "parts": 62,
+      "materialSlots": 2,
+      "lightSocket": [
+        0.63,
+        2.24,
+        0
+      ],
+      "min": [
+        -0.125,
+        -0.12,
+        -0.24
+      ],
+      "max": [
+        0.87,
+        2.95,
+        0.24
+      ],
+      "dimensions": [
+        0.995,
+        3.0700000000000003,
+        0.48
+      ]
+    }
+  ]
+}

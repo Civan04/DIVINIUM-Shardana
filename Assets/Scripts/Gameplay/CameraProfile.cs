@@ -10,12 +10,16 @@ namespace DiviniumShardana.Gameplay
         [SerializeField, Range(20f, 90f)] private float fieldOfView = 52f;
         [SerializeField, Min(0.01f)] private float positionSharpness = 8f;
         [SerializeField, Min(0.01f)] private float rotationSharpness = 10f;
+        [SerializeField, Min(0f)] private float nearPlaneCutawayMargin;
 
         public Vector3 WorldOffset => worldOffset;
         public Vector3 LookOffset => lookOffset;
         public float FieldOfView => fieldOfView;
         public float PositionSharpness => positionSharpness;
         public float RotationSharpness => rotationSharpness;
+        public float NearPlaneCutawayMargin => nearPlaneCutawayMargin;
+
+        public void ConfigureNearPlaneCutaway(float visibleRearMargin) => nearPlaneCutawayMargin = Mathf.Max(0f, visibleRearMargin);
 
         public void Configure(Vector3 positionOffset, Vector3 targetLookOffset, float fov, float positionResponse = 8f, float rotationResponse = 10f)
         {

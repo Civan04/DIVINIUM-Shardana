@@ -68,7 +68,7 @@ namespace DiviniumShardana.SaveSystem
             }
 
             quests = CloneQuests(saveData.quests);
-            RestoreCompletedSequenceObjectives(saveData);
+            RestoreDurableObjectives(saveData);
             trackedQuestId = GameSettingsStore.RememberTrackedQuest
                 ? saveData.trackedQuestId
                 : string.Empty;
@@ -588,16 +588,21 @@ namespace DiviniumShardana.SaveSystem
             }
         }
 
-        private void RestoreCompletedSequenceObjectives(GameSaveData saveData)
+        private void RestoreDurableObjectives(GameSaveData saveData)
         {
-            // Reconcile revised sequence goals from durable receipts, not live scene owners
+            // Reconcile sequence and one-shot interaction goals from durable receipts, not live scene owners
             // (which restore later). No events or rewards are replayed here.
             var completed = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            var interactions = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             const string prefix = "story.flow.completed.";
+            const string interactionPrefix = "world.exploration.interaction.";
             if (saveData.customData != null)
                 foreach (SaveKeyValue entry in saveData.customData)
-                    if (entry?.value == "1" && entry.key != null && entry.key.StartsWith(prefix, StringComparison.Ordinal))
-                        completed.Add(entry.key.Substring(prefix.Length));
+                    if (entry?.value == "1" && entry.key != null)
+                    {
+                        if (entry.key.StartsWith(prefix, StringComparison.Ordinal)) completed.Add(entry.key.Substring(prefix.Length));
+                        else if (entry.key.StartsWith(interactionPrefix, StringComparison.Ordinal)) interactions.Add(entry.key.Substring(interactionPrefix.Length));
+                    }
             foreach (QuestSaveData quest in quests)
             {
                 QuestDefinition definition = FindDefinition(quest.questId);
@@ -605,8 +610,10 @@ namespace DiviniumShardana.SaveSystem
                 MergeMissingObjectives(quest, definition);
                 foreach (QuestObjectiveDefinition goal in definition.Objectives)
                 {
-                    if (goal == null || goal.ObjectiveKind != QuestObjectiveKind.CompleteStorySequence ||
-                        goal.RequiredAmount != 1 || !completed.Contains(goal.TargetId)) continue;
+                    if (goal == null || goal.RequiredAmount != 1) continue;
+                    bool done = goal.ObjectiveKind == QuestObjectiveKind.CompleteStorySequence && completed.Contains(goal.TargetId) ||
+                        goal.ObjectiveKind == QuestObjectiveKind.Interaction && interactions.Contains(goal.TargetId);
+                    if (!done) continue;
                     QuestObjectiveSaveData objective = FindObjective(quest, goal.ObjectiveId);
                     objective.currentAmount = Mathf.Max(1, objective.requiredAmount);
                     objective.completed = true;

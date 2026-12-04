@@ -257,11 +257,13 @@ namespace DiviniumShardana.Editor.Tests
             try
             {
                 var roots = scene.GetRootGameObjects();
-                var shortcut = roots.SelectMany(root => root.GetComponentsInChildren<WorldShortcutInteractable>(true))
-                    .Single(value => value.ShortcutId == ChapterOneVeinsContentBuilder.ReturnShortcutId);
+                var shortcut = roots.SelectMany(root => root.GetComponentsInChildren<ContextualWorldInteractable>(true))
+                    .Single(value => value.InteractionId == ChapterOneVeinsContentBuilder.ReturnShortcutId);
                 var data = new SerializedObject(shortcut);
-                Assert.That(data.FindProperty("requireInnerSide").boolValue, Is.True);
                 Assert.That(data.FindProperty("prerequisites.conditions").GetArrayElementAtIndex(0).FindPropertyRelative("key").stringValue, Is.EqualTo(ChapterOneVeinsContentBuilder.GalleryId.ToLowerInvariant()));
+                var command=VeinsApprovedLayoutBuilder.ReadLayout().plan.commands.Single(c=>c.id=="K");
+                var expected=VeinsApprovedLayoutBuilder.At(command.at[0],command.at[1]);
+                Assert.That(Vector2.Distance(new Vector2(shortcut.transform.position.x,shortcut.transform.position.z),new Vector2(expected.x,expected.z)),Is.LessThan(.1f));
                 var actor = roots.SelectMany(root => root.GetComponentsInChildren<WorldEncounterActor>(true))
                     .Single(value => value.WorldEncounterId == ChapterOneVeinsContentBuilder.CheckpointId);
                 Assert.That(actor.TriggerMode, Is.EqualTo(WorldEncounterTriggerMode.Contact));

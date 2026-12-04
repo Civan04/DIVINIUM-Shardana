@@ -220,13 +220,18 @@ namespace DiviniumShardana.World
             bool legacyCompletion = !string.IsNullOrWhiteSpace(legacyPuzzleCompletionId);
             bool success = GameSaveCommitCoordinator.TryExecute(FindFirstObjectByType<GameSaveSession>(),
                 "environment." + interactionId, new IGameSaveParticipant[] { state, progress,
-                    legacyCompletion ? ResolvePuzzleState() : null, legacyCompletion ? quests : null }, () => {
+                    legacyCompletion ? ResolvePuzzleState() : null, quests }, () => {
                     if (!string.IsNullOrWhiteSpace(completionFlag))
                     {
                         if (progress == null) return false;
                         progress.UnlockFlag(completionFlag);
                     }
-                    if (!legacyCompletion) return state.MarkInteractionCompleted(interactionId);
+                    if (!legacyCompletion)
+                    {
+                        if (!state.MarkInteractionCompleted(interactionId)) return false;
+                        quests?.ApplyObjectiveEvent(QuestObjectiveKind.Interaction, interactionId);
+                        return true;
+                    }
                     if (!puzzleState.MarkPuzzleSolved(legacyPuzzleCompletionId)) return false;
                     quests?.ApplyObjectiveEvent(QuestObjectiveKind.SolvePuzzle, legacyPuzzleCompletionId);
                     return true;

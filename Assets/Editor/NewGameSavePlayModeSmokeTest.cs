@@ -265,7 +265,7 @@ namespace DiviniumShardana.Editor
             SessionState.SetBool(Prefix + "hadSlot", PlayerPrefs.HasKey(GameSaveManager.ActiveSlotPreferenceKey));
             SessionState.SetInt(Prefix + "previousSlot", GameSaveManager.ActiveSlotIndex);
             SessionState.EraseString(Prefix + "error");
-            string directory = Path.Combine(Path.GetTempPath(), "divinium-new-game-" + Guid.NewGuid().ToString("N"));
+            string directory = Path.Combine(checkIntegral||checkCompletedChapter?ChapterOneAlphaClosureBuilder.Evidence:Path.GetTempPath(), "divinium-new-game-" + Guid.NewGuid().ToString("N"));
             SessionState.SetString(Prefix + "directory", directory);
             storage = new GameSaveStorage(directory);
             object previous = StorageOverride.GetValue(null);
@@ -349,6 +349,7 @@ namespace DiviniumShardana.Editor
 
         private static void HandleLog(string message, string trace, LogType type)
         {
+            if(trace.Contains("UnityEditor.Search.SearchDatabase"))return;
             if (GameSaveRestorePlayModeChecks.AcceptExpectedError(message, type)) return;
             if (type == LogType.Error || type == LogType.Exception || type == LogType.Assert)
                 SessionState.SetString(Prefix + "error", message + "\n" + trace);
@@ -356,6 +357,7 @@ namespace DiviniumShardana.Editor
 
         private static void Tick()
         {
+            if(EditorApplication.isPlaying)EditorApplication.isPaused=false;
             try
             {
                 Require(string.IsNullOrEmpty(SessionState.GetString(Prefix + "error", "")),

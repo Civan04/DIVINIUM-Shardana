@@ -1,0 +1,30 @@
+{
+  "repository": "https://github.com/mozankatip/StylizedTrees",
+  "commit": "58b417fdb348e1f5350901efa380a539dc8c2b3f",
+  "license": "MIT",
+  "copied": {
+    "Shaders/Leaves.shadergraph": "d3a17b8a529d035b97df7149a2d8af60c4674e57bf57a3e628d8a627b026fe81",
+    "Shaders/Leaves.shadergraph.meta": "5f90c74b2046676ca1dd82668c948285afd9d9e334c0ec5cbe9f104b5a3d69e0",
+    "Models/Tree_01_LOD0.fbx": "2ca9ec16a431c52ea8a656f077ff751d3674c2d1f67e9c3ec560896505093f25",
+    "Models/Tree_01_LOD0.fbx.meta": "beb5748415e76ce0e24cde9b549c8103f1f1515276027961c3a7a44ea578be8b",
+    "Models/Tree_01_LOD1.fbx": "cb6c6740653591ad329417028be073c4981c63bb0d15a61b5f395b97a933daa9",
+    "Models/Tree_01_LOD1.fbx.meta": "209f87b85b6f537578acd6130aa1745655d8b1ebf05d32aef85b158c7cad4f67",
+    "Models/Tree_01_LOD2.fbx": "7211fee8c109c208263f327415290c74104cc35a3af197d026c2cfdcadae69ac",
+    "Models/Tree_01_LOD2.fbx.meta": "130f9c69eac4299afe94e85072b75561e6986d214ec33f92d319fbd4ced9a697",
+    "Textures/T_Leaf_01_Mask.png": "aac3f0b08558cfec9ffbfdbfe9746a169c1c190578f9ca085aed4732c9674def",
+    "Textures/T_Leaf_01_Mask.png.meta": "6ec546a89ccf23a96a69833426f0799a571710fcbb71c443b6d7f0efe9452a08",
+    "Textures/T_Trunk_BaseColor.png": "9a494f89fb8c5be132bcb522492144fb7684fd867618cc3206aac95848e237cb",
+    "Textures/T_Trunk_BaseColor.png.meta": "14753ba13592dc8dc2128ba845f3572d565ea4d15a8f427d4d4838509ed28b8f",
+    "LICENSE.txt": "58aef39628c9c58c68d30599181a35cf81b78123be08887e7f6b973d0c0ae146"
+  },
+  "adaptations": [
+    "Set Universal target depth test to LEqual (4), not Never (1), so foliage is visible."
+  ],
+  "excluded": [
+    "demo scenes",
+    "project settings",
+    "package manifests",
+    "demo scripts",
+    "wind particles"
+  ]
+}

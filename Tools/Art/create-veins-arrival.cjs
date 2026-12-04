@@ -67,14 +67,7 @@ const room = [box('Dry foundation', [-3.5, -.25, -4], [3.5, .025, 4]),
   box('Door recess south', [-4.4, 0, -1.35], [-3.5, 2.8, -1.1], 1),
   box('Door recess north', [-4.4, 0, 1.1], [-3.5, 2.8, 1.35], 1),
   box('Door recess ceiling', [-4.4, 2.8, -1.35], [-3.5, 3.1, 1.35], 2),
-  box('North wall ledge', [-2.5, .9, 3.16], [1.4, 1.06, 3.5], 2),
-  box('Local moss west', [-2.99, .05, 1.8], [-2.97, .45, 2.9], 4),
-  box('Local sediment east', [2.97, .03, -3.1], [2.99, .27, -1.9], 5),
-  box('Wall bronze fastening', [-1.9, 1.15, 3.12], [-1.75, 1.48, 3.18], 3),
-  ...vault(7, 8, 3.6, 1.75, true),
-  box('Settled debris 1', [-2.7, .025, -3.1], [-2.1, .28, -2.7], 2),
-  box('Settled debris 2', [-2.2, .025, -3.25], [-1.65, .19, -2.9]),
-  box('Settled debris 3', [1.9, .025, -3.0], [2.55, .22, -2.5], 1)];
+  ...vault(7, 8, 3.6, 1.75, true)];
 const connector = [box('Dry connector foundation', [.5, -.25, -1.5], [3.5, .025, 1.5]),
   ...wall('Connector south', [.5, 0, -1.5], [3.5, 3.1, -1.25]),
   ...wall('Connector north', [.5, 0, 1.25], [3.5, 3.1, 1.5]),
@@ -83,7 +76,10 @@ const connector = [box('Dry connector foundation', [.5, -.25, -1.5], [3.5, .025,
 const door = [box('Closed bronze leaf', [-.1, .025, -1.09], [.1, 2.78, 1.09], 3),
   box('Lower brace', [.1, .5, -1.05], [.17, .63, 1.05], 7),
   box('Upper brace', [.1, 2.12, -1.05], [.17, 2.25, 1.05], 7),
-  box('Small grip', [.16, 1.12, .58], [.26, 1.4, .66], 3)];
+  box('Small grip', [.16, 1.12, .58], [.26, 1.4, .66], 3),
+  box('Left stone door jamb',[-.13,0,-1.28],[.21,2.78,-1.09],2),
+  box('Right stone door jamb',[-.13,0,1.09],[.21,2.78,1.28],2),
+  box('Stone door lintel',[-.13,2.78,-1.28],[.21,3.12,1.28],2)];
 const models = { VeinsArrivalRoom: room, VeinsDryConnector: connector, VeinsServiceDoor: door };
 
 async function evaluate(client, expression) {
@@ -157,7 +153,7 @@ async function authorModels(modelSpecs = models, kitFile = 'ArrivalKit.json', re
                 const distance=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i]))*2;
                 const width=Math.min(255,distance(p[0],p[1])),height=Math.min(255,distance(p[1],p[2]));
                 const wallFloor=item.wallUvFoundation?Math.max(...p.map(v=>v[1])):Math.min(...p.map(v=>v[1]));
-                keys.forEach((key,i)=>uv[key]=[tx+(i===1||i===2?width:0),ty+(item.wallUvAnchor!==undefined?item.wallUvAnchor-(p[i][1]-wallFloor)*2:(i>=2?height:0))]);
+                keys.forEach((key,i)=>uv[key]=[tx+(i===1||i===2?width:0),ty+(item.wallUvAnchor!==undefined?item.wallUvAnchor-(p[i][1]-wallFloor):(i>=2?height:0))]);
                 mesh.addFaces(new MeshFace(mesh,{vertices:keys,uv,texture:texture.uuid}));
               }
               const points=Object.values(mesh.vertices),center=[0,1,2].map(k=>points.reduce((s,p)=>s+p[k],0)/points.length);
@@ -172,8 +168,8 @@ async function authorModels(modelSpecs = models, kitFile = 'ArrivalKit.json', re
                 face.texture=!item.visibleFace||side===item.visibleFace?texture.uuid:null;face.uv=[tx,ty,tx+Math.min(255,(item.to[axes[0]]-item.from[axes[0]])*32),ty+Math.min(255,(item.to[axes[1]]-item.from[axes[1]])*32)];
                 // Wall grain follows a shared floor datum, not the varying lintel/vault height.
                 if(item.wallUvAnchor!==undefined&&side!=='up'&&side!=='down'){
-                  face.uv[1]=ty+item.wallUvAnchor-item.to[1]*32;
-                  face.uv[3]=ty+item.wallUvAnchor-item.from[1]*32;
+                  face.uv[1]=ty+item.wallUvAnchor-item.to[1]*16;
+                  face.uv[3]=ty+item.wallUvAnchor-item.from[1]*16;
                 }
               }
             }

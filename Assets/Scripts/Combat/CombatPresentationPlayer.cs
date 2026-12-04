@@ -65,6 +65,7 @@ namespace DiviniumShardana.Combat
             new List<CombatFloatingTextView>();
         private int presentedCueCount;
         private int spawnedFloatingTextCount;
+        private CombatEncounterEntrance encounterEntrance;
 
         public bool HasCoreReferences =>
             combatCanvasGroup != null &&
@@ -115,9 +116,12 @@ namespace DiviniumShardana.Combat
         public void PrepareForEncounter(
             IReadOnlyList<CombatantCardView> cards,
             bool immediateOpening,
-            Action coveredTransition = null)
+            Action coveredTransition = null,
+            CombatEncounterEntrance entrance = null)
         {
             ResetImmediate(cards);
+            encounterEntrance=entrance;
+            openingMask?.SetStyle(entrance!=null?entrance.Style:EncounterEntranceStyle.Default);
             presentedCueCount = 0;
             spawnedFloatingTextCount = 0;
             gameObject.SetActive(true);
@@ -136,7 +140,7 @@ namespace DiviniumShardana.Combat
             {
                 StartCoroutine(AnimateOpening(coveredTransition));
             }
-            else coveredTransition?.Invoke();
+            else {encounterEntrance?.Restore();encounterEntrance=null;coveredTransition?.Invoke();}
         }
 
         public IEnumerator PlayClosing(Action coveredTransition = null)
@@ -148,6 +152,7 @@ namespace DiviniumShardana.Combat
             }
 
             StopAllCoroutines();
+            encounterEntrance?.Restore();encounterEntrance=null;
             IsOpening = false;
             IsPresenting = false;
             IsClosing = true;
@@ -268,6 +273,8 @@ namespace DiviniumShardana.Combat
         {
             if (cards != null) foreach (var card in cards) card?.ResetApproach();
             StopAllCoroutines();
+            encounterEntrance?.Restore();encounterEntrance=null;
+            openingMask?.SetStyle(EncounterEntranceStyle.Default);
             IsPresenting = false;
             IsOpening = false;
             IsClosing = false;
@@ -377,8 +384,10 @@ namespace DiviniumShardana.Combat
 
         private IEnumerator AnimateOpening(Action coveredTransition)
         {
+            if(encounterEntrance!=null)yield return encounterEntrance.Play();
             yield return AnimateCurtain(0f, 1f, UsesPixelatedOpening);
             yield return null;
+            encounterEntrance?.Restore();encounterEntrance=null;
             coveredTransition?.Invoke();
             float coveredUntil = Time.unscaledTime + coveredHoldDuration;
             while (Time.unscaledTime < coveredUntil) yield return null;
@@ -391,6 +400,11 @@ namespace DiviniumShardana.Combat
             combatCanvasGroup.interactable = true;
             combatCanvasGroup.blocksRaycasts = true;
             IsOpening = false;
+        }
+
+        private void OnDisable()
+        {
+            encounterEntrance?.Restore();encounterEntrance=null;
         }
 
         private IEnumerator AnimateCurtain(float from, float to, bool pixelated = false)

@@ -433,7 +433,7 @@ namespace DiviniumShardana.Combat
                     EncounterCovered?.Invoke();
                     if (session != null && worldStage != null && worldStage.isActiveAndEnabled && worldStage.Begin(session, sceneView))
                     { sceneView.SetWorldStage(worldStage); LayoutCombatants(); }
-                });
+                },source!=null?source.GetComponent<CombatEncounterEntrance>():null);
             UIAudioService.Play(UISound.Submit);
             return true;
         }

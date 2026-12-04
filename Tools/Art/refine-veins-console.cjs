@@ -16,7 +16,7 @@ const model=[
     [-1.06,1.03,.10],[1.06,1.03,.10],[1.06,1.16,.10],[-1.06,1.16,.10]],faces},
 ];
 for(const [x,height]of [[-.56,.19],[0,.29],[.56,.13]]){
-  model.push(box('Carved hydraulic gauge',[x-.045,1.32,.042],[x+.045,1.32+height,.063],7));
+  model.push(box('Carved hydraulic gauge',[x-.045,1.35,.042],[x+.045,1.32+height,.063],7));
   model.push(box('Gauge footing',[x-.10,1.32,.04],[x+.10,1.35,.063],2));
 }
 for(const x of [-.61,.61]){

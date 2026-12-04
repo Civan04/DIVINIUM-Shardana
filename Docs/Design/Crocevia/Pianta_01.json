@@ -1,0 +1,31 @@
+{
+  "revision": 1,
+  "status": "proposal_not_approved",
+  "date": "2026-11-27",
+  "bounds": [8.385, 39.945, 8.52, 39.988],
+  "projection": "Mercator, north up; geographic comparison, not a Unity metric plan",
+  "distancePolicy": "Preserve geographic relationships; compress traversal distances later, with author approval. No final playable dimensions.",
+  "points": [
+    {"id":"A","name":"Riva e tre scarichi","at":[8.4790593,39.9649021],"description":"Proposta: arrivo sulla riva occidentale dello stagno di Cabras. Tre bocche vicine, acqua bassa, scena dell'alba e panorama rivedibile. Non sono scarichi reali."},
+    {"id":"B","name":"Terreno aperto","at":[8.455,39.9643],"description":"Spazio esplorabile tra riva e crocevia, con vegetazione bassa e andamento naturale. Sentiero e allestimento sono proposti; quote ancora da studiare."},
+    {"id":"C","name":"Crocevia naturale","at":[8.4294,39.966],"description":"Bivio irregolare in uno spazio aperto: verso la riva, le abitazioni e i due percorsi. Nessuna croce geometrica obbligatoria o nuova missione."},
+    {"id":"D","name":"Abitazioni abbandonate","at":[8.4023,39.9678],"description":"Ancoraggio di Sa domu già presente nella cartografia. Piccolo nucleo di case tutte abbandonate; numero e disposizione da approvare. Il gruppo sceglie la casa durante una scena narrativa."},
+    {"id":"E","name":"Verso Putzu Idu","at":[8.421,39.9855],"description":"Uscita verso Salinas de Putzu Idu, a nord. Il tracciato del gioco non è la copia di una strada asfaltata moderna e non concede nuovi sblocchi."},
+    {"id":"F","name":"Verso Maimoni","at":[8.416,39.948],"description":"Uscita verso Memòria de Maimoni, a sud. Collegamento di progetto: progressione e limiti della build restano da raccordare, senza aprire automaticamente il percorso."}
+  ],
+  "atlantide": {"at":[8.501,39.967],"name":"Atlantide","fictional":true,"placement":"inside_Stagno_di_Cabras"},
+  "paths": [
+    {"id":"riva_case","coordinates":[[8.4790593,39.9649021],[8.473,39.9644],[8.465,39.9649],[8.455,39.9643],[8.445,39.9638],[8.438,39.9653],[8.4294,39.966],[8.421,39.9671],[8.413,39.9668],[8.407,39.9675],[8.4023,39.9678]]},
+    {"id":"putzu_idu","coordinates":[[8.4294,39.966],[8.4278,39.971],[8.426,39.976],[8.424,39.9802],[8.421,39.9855]]},
+    {"id":"maimoni","coordinates":[[8.4294,39.966],[8.427,39.962],[8.423,39.9583],[8.419,39.9535],[8.416,39.948]]}
+  ],
+  "houseCount": null,
+  "houseDrawing": "Three enlarged indicative footprints only; not a decision on number, architecture, size or selected house.",
+  "arrivalPlacement": "proposal_requires_author_approval",
+  "noChangesTo": ["Unity scenes", "world map anchors", "Vene geometry", "progression", "rewards", "saves"],
+  "realReferences": [
+    "https://api.openstreetmap.org/api/0.6/map?bbox=8.39,39.947,8.48,39.985",
+    "https://api.openstreetmap.org/api/0.6/map?bbox=8.48,39.947,8.52,39.985",
+    "https://idese.cultura.gov.it/place/spiaggia-di-mari-ermi/"
+  ]
+}

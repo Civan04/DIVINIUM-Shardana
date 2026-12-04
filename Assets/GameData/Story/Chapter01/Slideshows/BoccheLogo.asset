@@ -15,17 +15,27 @@ MonoBehaviour:
   slideshowId: gf01_bocche_logo
   skippable: 1
   worldOverlay: 1
+  fadeThroughBlack: 0
+  dialogueOverWorld: 0
+  musicIntro: {fileID: 0}
+  musicLoop: {fileID: 0}
   slides:
   - image: {fileID: 21300000, guid: 93d89db62afc320dfa7ec13fa4225cb6, type: 3}
     title:
-      tableName: UI_Story
-      entryKey: gf01.logo.title
-      englishFallback: 'DIVINIUM: SHARDANA'
-      italianFallback: 'DIVINIUM: SHARDANA'
+      tableName: GameData
+      entryKey: 
+      englishFallback: 
+      italianFallback: 
     body:
       tableName: GameData
       entryKey: 
       englishFallback: 
       italianFallback: 
-    minimumDuration: 0.6
+    speakerName:
+      tableName: GameData
+      entryKey: 
+      englishFallback: 
+      italianFallback: 
+    innerThought: 0
+    minimumDuration: 14.5
     autoAdvanceDelay: 0

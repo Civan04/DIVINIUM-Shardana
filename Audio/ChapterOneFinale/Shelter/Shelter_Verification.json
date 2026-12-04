@@ -1,0 +1,49 @@
+{
+  "status": "native_render_verified_see_README_for_approval_and_integration",
+  "furnace_version": "0.6.8.3",
+  "native_format": 127,
+  "module_sha256": "dee3140828f19feffb3a7d97e46dbfdfddab6c0ea21c896969f0a17ad32c9aea",
+  "sample_manifest_sha256": "03aef53e4377d3d704624156638792d7f1a90592b566318ed8d8c425df5e6ebb",
+  "audio_origin": "Original score, existing CC0 VCSL/VSCO acoustic samples; native Furnace YMZ280B. No new sample sources, vocals or authenticated Sardinian recordings.",
+  "sample_rate": 44100,
+  "channels": 2,
+  "pcm_bits": 16,
+  "time_signature": "6/8",
+  "quarter_bpm": 60.0,
+  "intro_seconds": 12.0,
+  "cycle_seconds": 96.0,
+  "runtime_opening_seconds": 108.0,
+  "runtime_opening_wrap_delta_full_scale": [
+    0.0,
+    0.0
+  ],
+  "postprocessing": "Exact cycle trimming; 4s preview-only fade, no loop fade or export normalization",
+  "checks": {
+    "preview": {
+      "duration_seconds": 120.0,
+      "peak_dbfs": -13.855178483673267,
+      "rms_dbfs": -30.42005684481273,
+      "clipped_samples": 0,
+      "stereo_difference_samples": 4634069
+    },
+    "loop": {
+      "duration_seconds": 96.0,
+      "peak_dbfs": -13.855178483673267,
+      "rms_dbfs": -30.06756217345672,
+      "clipped_samples": 0,
+      "stereo_difference_samples": 3763944,
+      "wrap_delta_full_scale": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "not_verified_by_renderer": [
+    "Artistic approval and physical speaker/headphone audition",
+    "Unity playback and integration: see operational note"
+  ],
+  "dotted_quarter_bpm": 40.0,
+  "Shelter_Preview.wav_sha256": "4aede02e426e2d65a4ed1dacd283d13af2b759c13e227adbb793d34664bde7ca",
+  "Shelter_Loop.wav_sha256": "713c511f72d4287a64665dad20e4660cb70b02e20d71fea8135c3fdb8077cdaf",
+  "Shelter_Intro.wav_sha256": "b1a573c81f3646c72780504d6c94b5b3dad35cfcc76745cf56a1e927c3d75a04"
+}

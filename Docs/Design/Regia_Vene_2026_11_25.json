@@ -1,0 +1,790 @@
+{
+  "schema": "veins-camera-plan",
+  "revision": 2,
+  "date": "2026-11-25",
+  "approval": "User requested implementation of revision 2; initial corridor and all diagonal boundaries retained.",
+  "geometry": "Assets/Art/Environment/Chapter01/Veins/ApprovedLayout.json",
+  "geometryRevision": 9,
+  "arrows": [
+    {
+      "id": "A",
+      "point": {
+        "x": 3.5,
+        "y": 178
+      },
+      "direction": {
+        "x": -1,
+        "y": 0
+      },
+      "area": "arrival"
+    },
+    {
+      "id": "B",
+      "point": {
+        "x": 28.5,
+        "y": 127
+      },
+      "direction": {
+        "x": 0,
+        "y": -1
+      },
+      "area": "arrival"
+    },
+    {
+      "id": "B1",
+      "point": {
+        "x": 49,
+        "y": 150
+      },
+      "direction": {
+        "x": 0,
+        "y": 1
+      },
+      "area": "arrival"
+    },
+    {
+      "id": "C",
+      "point": {
+        "x": 47,
+        "y": 138
+      },
+      "direction": {
+        "x": 1,
+        "y": 0
+      },
+      "area": "arrival"
+    },
+    {
+      "id": "Canale alto",
+      "point": {
+        "x": 14,
+        "y": 117
+      },
+      "direction": {
+        "x": 0,
+        "y": -1
+      },
+      "area": "arrival"
+    },
+    {
+      "id": "Canale basso",
+      "point": {
+        "x": 14,
+        "y": 162
+      },
+      "direction": {
+        "x": 0,
+        "y": 1
+      },
+      "area": "arrival"
+    },
+    {
+      "id": "Raccordo B",
+      "point": {
+        "x": 22,
+        "y": 138
+      },
+      "direction": {
+        "x": 1,
+        "y": 0
+      },
+      "area": "arrival"
+    },
+    {
+      "id": "D nord",
+      "point": {
+        "x": 78,
+        "y": 126.5
+      },
+      "direction": {
+        "x": 0,
+        "y": -1
+      },
+      "area": "collector"
+    },
+    {
+      "id": "D est",
+      "point": {
+        "x": 89.5,
+        "y": 138
+      },
+      "direction": {
+        "x": 1,
+        "y": 0
+      },
+      "area": "collector"
+    },
+    {
+      "id": "D sud",
+      "point": {
+        "x": 78,
+        "y": 149.5
+      },
+      "direction": {
+        "x": 0,
+        "y": 1
+      },
+      "area": "collector"
+    },
+    {
+      "id": "D ovest",
+      "point": {
+        "x": 66.5,
+        "y": 138
+      },
+      "direction": {
+        "x": -1,
+        "y": 0
+      },
+      "area": "collector"
+    },
+    {
+      "id": "E",
+      "point": {
+        "x": 58,
+        "y": 114
+      },
+      "direction": {
+        "x": -1,
+        "y": 0
+      },
+      "area": "branches"
+    },
+    {
+      "id": "F",
+      "point": {
+        "x": 98,
+        "y": 110.5
+      },
+      "direction": {
+        "x": 1,
+        "y": 0
+      },
+      "area": "branches"
+    },
+    {
+      "id": "H",
+      "point": {
+        "x": 58,
+        "y": 162
+      },
+      "direction": {
+        "x": -1,
+        "y": 0
+      },
+      "area": "branches"
+    },
+    {
+      "id": "G",
+      "point": {
+        "x": 98,
+        "y": 162
+      },
+      "direction": {
+        "x": 1,
+        "y": 0
+      },
+      "area": "branches"
+    },
+    {
+      "id": "Verso E",
+      "point": {
+        "x": 69,
+        "y": 114
+      },
+      "direction": {
+        "x": -1,
+        "y": 0
+      },
+      "area": "branches"
+    },
+    {
+      "id": "Verso F",
+      "point": {
+        "x": 86,
+        "y": 114
+      },
+      "direction": {
+        "x": 1,
+        "y": 0
+      },
+      "area": "branches"
+    },
+    {
+      "id": "D verso EF",
+      "point": {
+        "x": 78,
+        "y": 121
+      },
+      "direction": {
+        "x": 0,
+        "y": -1
+      },
+      "area": "branches"
+    },
+    {
+      "id": "D verso HG",
+      "point": {
+        "x": 78,
+        "y": 155
+      },
+      "direction": {
+        "x": 0,
+        "y": 1
+      },
+      "area": "branches"
+    },
+    {
+      "id": "Verso H",
+      "point": {
+        "x": 69,
+        "y": 162
+      },
+      "direction": {
+        "x": -1,
+        "y": 0
+      },
+      "area": "branches"
+    },
+    {
+      "id": "Verso G",
+      "point": {
+        "x": 86,
+        "y": 162
+      },
+      "direction": {
+        "x": 1,
+        "y": 0
+      },
+      "area": "branches"
+    },
+    {
+      "id": "I",
+      "point": {
+        "x": 112,
+        "y": 133.5
+      },
+      "direction": {
+        "x": 1,
+        "y": 0
+      },
+      "area": "gallery"
+    },
+    {
+      "id": "Raccordo I alto",
+      "point": {
+        "x": 132,
+        "y": 119
+      },
+      "direction": {
+        "x": 0,
+        "y": -1
+      },
+      "area": "gallery"
+    },
+    {
+      "id": "Raccordo I basso",
+      "point": {
+        "x": 132,
+        "y": 144
+      },
+      "direction": {
+        "x": 0,
+        "y": 1
+      },
+      "area": "gallery"
+    },
+    {
+      "id": "Gomito L",
+      "point": {
+        "x": 125,
+        "y": 100
+      },
+      "direction": {
+        "x": -1,
+        "y": 0
+      },
+      "area": "gallery"
+    },
+    {
+      "id": "L",
+      "point": {
+        "x": 115,
+        "y": 100
+      },
+      "direction": {
+        "x": -1,
+        "y": 0
+      },
+      "area": "gallery"
+    },
+    {
+      "id": "M",
+      "point": {
+        "x": 112,
+        "y": 114
+      },
+      "direction": {
+        "x": 0,
+        "y": 1
+      },
+      "area": "gallery"
+    },
+    {
+      "id": "K orizzontale",
+      "point": {
+        "x": 88,
+        "y": 100
+      },
+      "direction": {
+        "x": -1,
+        "y": 0
+      },
+      "area": "gallery"
+    },
+    {
+      "id": "K verticale",
+      "point": {
+        "x": 78,
+        "y": 106
+      },
+      "direction": {
+        "x": 0,
+        "y": 1
+      },
+      "area": "gallery"
+    },
+    {
+      "id": "Ingresso N",
+      "point": {
+        "x": 112,
+        "y": 91
+      },
+      "direction": {
+        "x": 0,
+        "y": -1
+      },
+      "area": "node"
+    },
+    {
+      "id": "O sinistro",
+      "point": {
+        "x": 94,
+        "y": 76
+      },
+      "direction": {
+        "x": 0,
+        "y": -1
+      },
+      "area": "node"
+    },
+    {
+      "id": "O destro",
+      "point": {
+        "x": 130,
+        "y": 76
+      },
+      "direction": {
+        "x": 0,
+        "y": -1
+      },
+      "area": "node"
+    },
+    {
+      "id": "N raccordo inferiore",
+      "point": {
+        "x": 112,
+        "y": 89.5
+      },
+      "direction": {
+        "x": 0,
+        "y": -1
+      },
+      "area": "node"
+    },
+    {
+      "id": "N raccordo superiore",
+      "point": {
+        "x": 112,
+        "y": 62
+      },
+      "direction": {
+        "x": 0,
+        "y": -1
+      },
+      "area": "node"
+    },
+    {
+      "id": "P",
+      "point": {
+        "x": 112,
+        "y": 53
+      },
+      "direction": {
+        "x": 0,
+        "y": -1
+      },
+      "area": "node"
+    },
+    {
+      "id": "Q",
+      "point": {
+        "x": 112,
+        "y": 40
+      },
+      "direction": {
+        "x": 0,
+        "y": -1
+      },
+      "area": "outlet"
+    },
+    {
+      "id": "R1",
+      "point": {
+        "x": 104,
+        "y": 17
+      },
+      "direction": {
+        "x": 0,
+        "y": -1
+      },
+      "area": "outlet"
+    },
+    {
+      "id": "R2",
+      "point": {
+        "x": 112,
+        "y": 17
+      },
+      "direction": {
+        "x": 0,
+        "y": -1
+      },
+      "area": "outlet"
+    },
+    {
+      "id": "R3",
+      "point": {
+        "x": 120,
+        "y": 17
+      },
+      "direction": {
+        "x": 0,
+        "y": -1
+      },
+      "area": "outlet"
+    }
+  ],
+  "boundaries": [
+    {
+      "id": "Bivio iniziale",
+      "area": "arrival",
+      "lines": [
+        {
+          "points": [
+            {
+              "x": 14,
+              "y": 138
+            },
+            {
+              "x": 18,
+              "y": 134
+            }
+          ]
+        },
+        {
+          "points": [
+            {
+              "x": 14,
+              "y": 138
+            },
+            {
+              "x": 18,
+              "y": 142
+            }
+          ]
+        },
+        {
+          "points": [
+            {
+              "x": 10,
+              "y": 138
+            },
+            {
+              "x": 14,
+              "y": 138
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Soglia A",
+      "area": "arrival",
+      "lines": [
+        {
+          "points": [
+            {
+              "x": 8.75,
+              "y": 176.75
+            },
+            {
+              "x": 8.75,
+              "y": 179.25
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Soglia B",
+      "area": "arrival",
+      "lines": [
+        {
+          "points": [
+            {
+              "x": 27,
+              "y": 131.7
+            },
+            {
+              "x": 30,
+              "y": 131.7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Soglia B1",
+      "area": "arrival",
+      "lines": [
+        {
+          "points": [
+            {
+              "x": 47.5,
+              "y": 145
+            },
+            {
+              "x": 50.5,
+              "y": 145
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D X",
+      "area": "collector",
+      "lines": [
+        {
+          "points": [
+            {
+              "x": 64,
+              "y": 124
+            },
+            {
+              "x": 92,
+              "y": 152
+            }
+          ]
+        },
+        {
+          "points": [
+            {
+              "x": 92,
+              "y": 124
+            },
+            {
+              "x": 64,
+              "y": 152
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Bivio EF",
+      "area": "branches",
+      "lines": [
+        {
+          "points": [
+            {
+              "x": 74,
+              "y": 110
+            },
+            {
+              "x": 82,
+              "y": 118
+            }
+          ]
+        },
+        {
+          "points": [
+            {
+              "x": 82,
+              "y": 110
+            },
+            {
+              "x": 74,
+              "y": 118
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Bivio HG",
+      "area": "branches",
+      "lines": [
+        {
+          "points": [
+            {
+              "x": 74,
+              "y": 158
+            },
+            {
+              "x": 78,
+              "y": 162
+            },
+            {
+              "x": 82,
+              "y": 158
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Paratie I",
+      "area": "gallery",
+      "lines": [
+        {
+          "points": [
+            {
+              "x": 132,
+              "y": 138
+            },
+            {
+              "x": 128,
+              "y": 134
+            }
+          ]
+        },
+        {
+          "points": [
+            {
+              "x": 132,
+              "y": 138
+            },
+            {
+              "x": 128,
+              "y": 142
+            }
+          ]
+        },
+        {
+          "points": [
+            {
+              "x": 132,
+              "y": 138
+            },
+            {
+              "x": 136,
+              "y": 138
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Gomito IL",
+      "area": "gallery",
+      "lines": [
+        {
+          "points": [
+            {
+              "x": 128,
+              "y": 104
+            },
+            {
+              "x": 136,
+              "y": 96
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Gomito K",
+      "area": "gallery",
+      "lines": [
+        {
+          "points": [
+            {
+              "x": 76,
+              "y": 98
+            },
+            {
+              "x": 80,
+              "y": 102
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Soglia M",
+      "area": "gallery",
+      "lines": [
+        {
+          "points": [
+            {
+              "x": 110.5,
+              "y": 107.5
+            },
+            {
+              "x": 113.5,
+              "y": 107.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L verso K",
+      "area": "gallery",
+      "lines": [
+        {
+          "points": [
+            {
+              "x": 100.5,
+              "y": 98
+            },
+            {
+              "x": 100.5,
+              "y": 102
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L verso N",
+      "area": "node",
+      "lines": [
+        {
+          "points": [
+            {
+              "x": 108,
+              "y": 93.5
+            },
+            {
+              "x": 116,
+              "y": 93.5
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

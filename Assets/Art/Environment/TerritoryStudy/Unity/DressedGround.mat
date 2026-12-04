@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: DIVINIUM/Territory Ground
+  m_Shader: {fileID: 4800000, guid: 9b23e80e2f2a4feb681bb6b51576641d, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BaseMap:
+        m_Texture: {fileID: 2800000, guid: 15117dae645faae4ebcd35a4192e21c9, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _PathMask:
+        m_Texture: {fileID: 2800000, guid: 250c9d8ce579b468891731b7ad78c4fd, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _UseMask:
+        m_Texture: {fileID: 2800000, guid: 7f1587ddddb87f1e2ab9f3f816c4d109, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats: []
+    m_Colors:
+    - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
+    - _DetailBounds: {r: -256, g: -384, b: 896, a: 384}
+    - _DryColor: {r: 0.55, g: 0.57, b: 0.37, a: 1}
+    - _GrassColor: {r: 0.32, g: 0.45, b: 0.24, a: 1}
+    - _PathColor: {r: 0.51, g: 0.49, b: 0.39, a: 1}
+    - _SandColor: {r: 0.8, g: 0.81, b: 0.73, a: 1}
+    - _UseBounds: {r: -80, g: -68, b: 80, a: 68}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

@@ -17,12 +17,15 @@ namespace DiviniumShardana.Audio
         [SerializeField] private Transform listenerTarget;
         [SerializeField] private Renderer[] waterSurfaces = Array.Empty<Renderer>();
         [SerializeField] private Bounds[] waterRegions = Array.Empty<Bounds>();
+        [SerializeField] private Transform waterRegionAnchor;
+        [SerializeField] private Vector3 waterRegionReferencePosition;
         [SerializeField] private WorldWaterFlowPresentation flow;
         [SerializeField] private GameProgressSaveComponent progress;
         [SerializeField] private string stopAfterFlag;
         [SerializeField] private ExplorationStateSaveComponent exploration;
         [SerializeField] private string stopAfterInteraction;
         [SerializeField] private string additionalStopAfterInteraction;
+        [SerializeField,Range(0,1)] private float drainedVolumeMultiplier;
         [SerializeField, Range(0, 1)] private float quietVolume = .04f;
         [SerializeField, Range(0, 1)] private float flowingVolume = .12f;
         [SerializeField, Range(0, 1)] private float dialogueMultiplier = .6f;
@@ -37,13 +40,15 @@ namespace DiviniumShardana.Audio
             source = output; loop = ambience; listenerTarget = target;
             loopRequested = false;
             waterSurfaces = surfaces ?? Array.Empty<Renderer>(); waterRegions = Array.Empty<Bounds>(); flow = current;
+            waterRegionAnchor = null; waterRegionReferencePosition = Vector3.zero;
             progress = flags; stopAfterFlag = completedFlag;
             quietVolume = quiet; flowingVolume = flowing; dialogueMultiplier = dialogueScale;
         }
 
-        public void ConfigureDrain(ExplorationStateSaveComponent state, string interactionId, string additionalInteractionId = null)
-        { exploration = state; stopAfterInteraction = interactionId; additionalStopAfterInteraction = additionalInteractionId; }
-        public void ConfigureWaterRegions(Bounds[] regions) => waterRegions = regions ?? Array.Empty<Bounds>();
+        public void ConfigureDrain(ExplorationStateSaveComponent state, string interactionId, string additionalInteractionId = null,float residualVolume = 0)
+        { exploration = state; stopAfterInteraction = interactionId; additionalStopAfterInteraction = additionalInteractionId; drainedVolumeMultiplier=Mathf.Clamp01(residualVolume); }
+        public void ConfigureWaterRegions(Bounds[] regions,Transform movingAnchor=null)
+        {waterRegions=regions??Array.Empty<Bounds>();waterRegionAnchor=movingAnchor;waterRegionReferencePosition=movingAnchor!=null?movingAnchor.position:Vector3.zero;}
 
         private void LateUpdate()
         {
@@ -51,13 +56,16 @@ namespace DiviniumShardana.Audio
             bool audible = loop != null && !AudioListener.pause && GameSaveSession.IsGameplayReady && !GameSaveSession.IsRestoring &&
                 !LoadingScreen.IsLoading && !CombatController.IsCombatActive && !GameOverController.IsOpen &&
                 !NarrativeSlideshowController.IsPlaying &&
-                (progress == null || string.IsNullOrEmpty(stopAfterFlag) || !progress.HasFlag(stopAfterFlag)) &&
-                (exploration == null || string.IsNullOrEmpty(stopAfterInteraction) || !exploration.IsInteractionCompleted(stopAfterInteraction)) &&
-                (exploration == null || string.IsNullOrEmpty(additionalStopAfterInteraction) || !exploration.IsInteractionCompleted(additionalStopAfterInteraction));
+                (progress == null || string.IsNullOrEmpty(stopAfterFlag) || !progress.HasFlag(stopAfterFlag));
+            bool drained=exploration!=null&&
+                ((!string.IsNullOrEmpty(stopAfterInteraction)&&exploration.IsInteractionCompleted(stopAfterInteraction))||
+                 (!string.IsNullOrEmpty(additionalStopAfterInteraction)&&exploration.IsInteractionCompleted(additionalStopAfterInteraction)));
+            audible&=!drained||drainedVolumeMultiplier>0;
             if(audible && waterRegions.Length>0)
             {
                 float closest=float.PositiveInfinity;
-                if(listenerTarget!=null)foreach(var region in waterRegions){var point=region.ClosestPoint(listenerTarget.position);float distance=(point-listenerTarget.position).sqrMagnitude;if(distance<closest){closest=distance;source.transform.position=point;}}
+                var offset=waterRegionAnchor!=null?waterRegionAnchor.position-waterRegionReferencePosition:Vector3.zero;
+                if(listenerTarget!=null)foreach(var region in waterRegions){var moved=new Bounds(region.center+offset,region.size);var point=moved.ClosestPoint(listenerTarget.position);float distance=(point-listenerTarget.position).sqrMagnitude;if(distance<closest){closest=distance;source.transform.position=point;}}
                 audible=closest<source.maxDistance*source.maxDistance;
             }
             else if (audible && waterSurfaces.Length > 0)
@@ -74,7 +82,7 @@ namespace DiviniumShardana.Audio
                 audible = closest < source.maxDistance * source.maxDistance;
             }
             float motion = flow == null ? 0 : Mathf.Clamp01(Mathf.Abs(flow.CurrentSpeed) / .035f);
-            TargetVolume = audible ? Mathf.Lerp(quietVolume, flowingVolume, motion) *
+            TargetVolume = audible ? Mathf.Lerp(quietVolume, flowingVolume, motion) * (drained?drainedVolumeMultiplier:1f) *
                 (DialogueController.IsDialogueActive ? dialogueMultiplier : 1f) : 0;
             if (audible && !loopRequested)
             {

@@ -31,7 +31,7 @@ namespace DiviniumShardana.Editor.Tests
             Assert.That(Exit.QuestEffects, Is.Empty);
             Assert.That(Exit.SetTimeOfDayPhase, Is.True);
             Assert.That(Exit.TimeOfDayPhase, Is.EqualTo(DiviniumShardana.World.TimeOfDayPhase.Dawn));
-            Assert.That(Exit.DestinationSceneName, Is.EqualTo("Chapter01_Veins"));
+            Assert.That(Exit.DestinationSceneName, Is.EqualTo(ChapterOneTerritoryBuilder.SceneName));
             Assert.That(Exit.DestinationArrivalId, Is.EqualTo(ChapterOneVeinsContentBuilder.ExteriorArrivalId));
             Assert.That(Exit.NextSequenceId, Is.Empty);
         }
@@ -72,23 +72,22 @@ namespace DiviniumShardana.Editor.Tests
             try
             {
                 var nodes = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<Transform>(true)).ToArray();
-                var threshold = nodes.Select(node => node.GetComponent<WorldStoryThreshold>()).Single(value => value != null);
+                var thresholds = nodes.Select(node => node.GetComponent<WorldStoryThreshold>()).Where(value => value != null).ToArray();
+                Assert.That(thresholds.Length, Is.EqualTo(3));
+                Assert.That(thresholds.Select(t=>t.name),Is.EquivalentTo(new[]{"Bocca R1","Bocca R2","Bocca R3"}));
+                foreach(var threshold in thresholds)
+                {
                 Assert.That(threshold.Sequence, Is.SameAs(Exit));
                 Assert.That(threshold.GetComponent<BoxCollider>().isTrigger, Is.True);
-                Assert.That(threshold.transform.position.z, Is.GreaterThan(nodes.Single(node => node.name == "Final Dam Controls").position.z + 4f));
-                var arrival = nodes.Select(node => node.GetComponent<SceneArrivalPoint>())
-                    .Single(value => value != null && value.ArrivalId == ChapterOneVeinsContentBuilder.ExteriorArrivalId);
-                Assert.That(arrival.ArrivalPosition.z, Is.GreaterThan(threshold.transform.position.z + 1f));
-                var floor = nodes.Single(node => node.name == "Suolo esterno delle Bocche").GetComponent<BoxCollider>();
-                Assert.That(floor.bounds.Contains(arrival.ArrivalPosition - Vector3.up * 0.1f), Is.True);
-                Assert.That(nodes.Single(node => node.name == "Confine definitivo delle Vene").GetComponent<BoxCollider>().bounds.size.x,
-                    Is.GreaterThanOrEqualTo(threshold.GetComponent<BoxCollider>().size.x));
+                Assert.That(threshold.transform.position.y,Is.EqualTo(-9.3f).Within(.01f));
+                Assert.That(threshold.GetComponent<BoxCollider>().size,Is.EqualTo(new Vector3(2.6f,3,1.5f)));
                 Assert.That(nodes.Any(node => node.name == "Limite temporaneo della soglia esterna"), Is.False);
                 var data = new SerializedObject(threshold);
                 Assert.That(data.FindProperty("warning.entryKey").stringValue, Is.EqualTo("TXT_ND_C1_016_UI_01"));
                 Assert.That(data.FindProperty("recordedReward.entryKey").stringValue, Is.EqualTo("TXT_ND_C1_016_UI_02"));
                 Assert.That(data.FindProperty("storyFlow").objectReferenceValue, Is.Not.Null);
                 Assert.That(data.FindProperty("prompt").objectReferenceValue, Is.Not.Null);
+                }
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }

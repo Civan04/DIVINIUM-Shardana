@@ -78,8 +78,8 @@ for(const [id,name] of Object.entries(names)){
 function quad(id,tag,vertices,material=0){
   const key=id+'/'+tag+'/'+material;
   let part=surfaces[key];if(!part){part={name:tag,material,vertices:[],faces:[],preserveWinding:true};
-    if(['channel','F'].includes(id)&&['Continuous enclosing wall','Damp wall foundation'].includes(tag)){
-      part.wallUvAnchor=128;part.wallUvFoundation=tag==='Damp wall foundation';
+    if(['Continuous enclosing wall','Damp wall foundation','Water channel continuous bank','Covered conduit side'].includes(tag)){
+      part.wallUvAnchor=128;part.wallUvFoundation=tag!=='Continuous enclosing wall';
     }
     surfaces[key]=part;models[names[id]].push(part);}
   const n=part.vertices.length;part.vertices.push(...vertices.map(v=>v.map((a,i)=>a-origins[id][i])));part.faces.push([n,n+1,n+2,n+3]);
@@ -116,11 +116,9 @@ for(const c of cells.values()){
   quad(id,'Opaque outer roof',ceiling);
   ground.push({x,y,width:S,height:S,floor:h,water:c.water||'',bed:top,...(c.conduit?{covered:c.conduit}:{})});
   if(hydraulic&&id!=='R'){
-    const zone=hydraulic==='E'?'E':hydraulic==='G'?'G':hydraulic==='Q'?'Q':x>=111&&x<113&&y<64?'P':h>=-.01?'arrival':h>=-1.51?'collector':h>=-3.01?'gallery':'lower';
-    const surface=hydraulic==='Q'?-4.55:h-(hydraulic==='G'?.05:.65);
-    (water[zone]??=[]).push({x,y,width:S,height:S,yLevel:surface,bed,heights:points.map(([a,b])=>hydraulic==='Q'?-4.55:floorPlane(c,a,b)-(hydraulic==='G'?.05:.65))});
-    if(c.water==='E'&&[[54,110,1.5,1.5],[59,114,1.5,1.5],[55,116,1.5,1.5]].some(b=>inside(b,x+S/2,y+S/2)))
-      (water.E_pozze??=[]).push({x,y,width:S,height:S,yLevel:bed+.07,bed,heights:[bed+.07,bed+.07,bed+.07,bed+.07]});
+    const zone=hydraulic==='E'?'E':hydraulic==='G'&&!c.conduit?'G':hydraulic==='Q'?'Q':x>=111&&x<113&&y<64?'P':h>=-.01?'arrival':h>=-1.51?'collector':h>=-3.01?'gallery':'lower';
+    const surface=hydraulic==='Q'?-4.55:h-(zone==='G'?.05:.65);
+    (water[zone]??=[]).push({x,y,width:S,height:S,yLevel:surface,bed,heights:points.map(([a,b])=>hydraulic==='Q'?-4.55:floorPlane(c,a,b)-(zone==='G'?.05:.65))});
   }
   for(const [di,dj,edge]of [[0,-1,[0,1]],[1,0,[1,2]],[0,1,[2,3]],[-1,0,[3,0]]]){
     const n=get(i+di,j+dj),[a,b]=edge.map(k=>points[k]);
@@ -152,22 +150,24 @@ for(const c of cells.values()){
 for(const [y,sign]of [[94,-1],[188,1]]){
   const ceiling=roofVertex(56,Math.round(y/S))+.04;
   for(let x=13;x<15;x+=S){
-    block('channel','Hydraulic mouth wall-matched stone',world(x,Math.max(y,y+sign*.3),0),world(x+S,Math.min(y,y+sign*.3),ceiling),0);
-    block('channel','Hydraulic mouth damp foundation',world(x,Math.max(y,y+sign*.3),-.35),world(x+S,Math.min(y,y+sign*.3),0),1);
+    const left=x===13?x-.02:x,right=x+S===15?x+S+.02:x+S;
+    block('channel','Hydraulic mouth wall-matched stone',world(left,Math.max(y-sign*.02,y+sign*.3),-.015),world(right,Math.min(y-sign*.02,y+sign*.3),ceiling),0);
+    block('channel','Hydraulic mouth damp foundation',world(left,Math.max(y-sign*.02,y+sign*.3),-.35),world(right,Math.min(y-sign*.02,y+sign*.3),-.015),1);
   }
 }
 // F continues only below its existing wall, with a closed, textured recess rather than a walkable annex.
-block('F','Low outlet soffit',world(105,115,-1.85),world(105.75,113,-1.5),1);
-block('F','Low outlet bed',world(105,115,-3.15),world(105.75,113,-3),1);
-block('F','Low outlet north side',world(105,113,-3),world(105.75,112.9,-1.85),1);
-block('F','Low outlet south side',world(105,115.1,-3),world(105.75,115,-1.85),1);
-block('F','Low outlet distant closure',world(105.7,115,-3),world(105.8,113,-1.85),1);
+block('F','Low outlet soffit',world(104.98,115.02,-1.85),world(105.75,112.98,-1.48),1);
+block('F','Low outlet bed',world(105,115.02,-3.15),world(105.75,112.98,-3),1);
+block('F','Low outlet north side',world(104.98,113.02,-3),world(105.75,112.9,-1.85),1);
+block('F','Low outlet south side',world(104.98,115.1,-3),world(105.75,114.98,-1.85),1);
+block('F','Low outlet distant closure',world(105.7,115,-3.02),world(105.8,113,-1.83),1);
 for(let x=105;x<105.7-.001;x+=.25){const width=Math.min(.25,105.7-x);(water.collector??=[]).push({x,y:113,width,height:2,yLevel:-2.15,bed:-3,heights:[-2.15,-2.15,-2.15,-2.15]});}
 // The bridge decks are separate from the flooded bed, with no invisible floor over water.
 for(const b of p.bridges){const [x,y,w,h]=b.box,id=owner(x+w/2,y+h/2),f=height(x+w/2,y+h/2);
-  for(let a=x;a<x+w;a+=.25)block(id,'Wood crossing '+b.id,world(a,y+h,f-.12),world(a+.235,y,f+.025),6);
+  for(let a=x;a<x+w;a+=.25)block(id,'Wood crossing '+b.id,world(a===x?a-.025:a,y+h+.025,f-.12),world(a+.235,y-.025,f+.025),6);
 }
 for(const gate of p.gates){
+  if(gate.kind==='blocked'&&gate.id!=='Porta scenografica')continue;
   const dx=gate.b[0]-gate.a[0],dy=gate.b[1]-gate.a[1],len=Math.hypot(dx,dy),steps=Math.ceil(len/S);
   for(let k=0;k<steps;k++){
     const a=[gate.a[0]+dx*k/steps,gate.a[1]+dy*k/steps],b=[gate.a[0]+dx*(k+1)/steps,gate.a[1]+dy*(k+1)/steps];
@@ -180,8 +180,8 @@ for(const gate of p.gates){
 // Supported steps remain submerged until their respective outlet is drained.
 for(const [kind,x,y,length,high,low]of [['BC',34,134,5,0,-1.5],['DI',94,134,6,-1.5,-3]])
   for(const bankY of [y,y+5])for(let k=0;k<10;k++){
-    const id=owner(x+(k+.5)*length/10,bankY+1.5),floor=high+(low-high)*k/10;
-    block(id,kind+' supported bank step '+k,world(x+k*length/10,bankY+3,low-.5),world(x+(k+1)*length/10,bankY,floor),2);
+    const id=owner(x+(k+.5)*length/10,bankY+1.5),floor=high+(low-high)*k/10+.018;
+    block(id,kind+' supported bank step '+k,world(x+k*length/10,bankY+2.98,low-.5),world(x+(k+1)*length/10,bankY+.02,floor),2);
   }
 const stairId='VeinsDamDescent';models[stairId]=[];names.Qstairs=stairId;origins.Qstairs=[0,0,0];
 for(let f=0;f<4;f++){
@@ -195,25 +195,27 @@ for(let f=0;f<4;f++){
     const vertices=[[edge,h0,start],[edge+.06,h0,start],[edge+.06,h0+.07,start],[edge,h0+.07,start],
       [edge,h1,start+direction*2.4],[edge+.06,h1,start+direction*2.4],[edge+.06,h1+.07,start+direction*2.4],[edge,h1+.07,start+direction*2.4]].map(([a,h,b])=>world(a,b,h));
     models[stairId].push({name:'Q compact flight handrail',material:3,vertices,faces});
-    for(const k of [0,4,8]){const y=start+direction*k*.3,h=-4.5-f*1.2-k*.15;block('Qstairs','Q handrail support',world(edge,y+.03,h-.15),world(edge+.06,y-.03,h+.9),3);}
+    for(const k of f===3?[4,8]:[4]){const y=start+direction*k*.3,h=-4.5-f*1.2-k*.15;block('Qstairs','Q handrail support',world(edge+.01,y+.02,h-.15),world(edge+.05,y-.02,h+.9),3);}
   }
 }
 for(let level=0;level<=4;level++){
-  const y=level%2===0?36.9:33.4,h=-4.5-level*1.2+(level===4?.02:0);
-  block('Qstairs','Q compact landing '+level,world(110.5,y+1.1,h-.18),world(113.5,y,h),2);
+  const y=level%2===0?36.9:33.4,h=-4.5-level*1.2+([0,4].includes(level)?.02:0);
+  block('Qstairs','Q compact landing '+level,world(110.5,y+1.1+(level%2===0?.035:0),h-.18),world(113.5,y,h),2);
   if(level<4){
     const posts=new Set();
     const rail=(x0,y0,x1,y1)=>{
-      block('Qstairs','Q landing handrail',world(Math.min(x0,x1)-.03,Math.max(y0,y1)+.03,h+.9),world(Math.max(x0,x1)+.03,Math.min(y0,y1)-.03,h+.97),3);
-      for(const [x,z]of [[x0,y0],[x1,y1]])if(!posts.has(x+','+z)){posts.add(x+','+z);block('Qstairs','Q landing rail post',world(x-.03,z+.03,h),world(x+.03,z-.03,h+.9),3);}
+      const alongX=x0!==x1;
+      block('Qstairs','Q landing handrail',world(Math.min(x0,x1)-(alongX?0:.03),Math.max(y0,y1)+(alongX?.03:0),h+.9),world(Math.max(x0,x1)+(alongX?0:.03),Math.min(y0,y1)-(alongX?.03:0),h+.97),3);
+      for(const [x,z]of [[x0,y0],[x1,y1]])if(!posts.has(x+','+z)){posts.add(x+','+z);block('Qstairs','Q landing rail post',world(x-.02,z+.02,h),world(x+.02,z-.02,h+.9),3);}
     };
-    rail(110.47,y,110.47,y+1.1);rail(113.53,y,113.53,y+1.1);
-    if(level!==0)rail(110.47,level%2?y:y+1.1,113.53,level%2?y:y+1.1);
+    const rear=y+(level===2?1.16:1.1);
+    rail(110.47,y,110.47,rear);rail(113.53,y,113.53,rear);
+    if(level!==0)rail(110.47,level%2?y:rear,113.53,level%2?y:rear);
     rail(111.73,level%2?y+1.1:y,level===0?113.53:112.27,level%2?y+1.1:y);
   }
 }
-for(const x of [110.35,113.55])for(const y of [33.3,38])block('Qstairs','Q fixed scaffold support',world(x,y+.1,-9.45),world(x+.1,y,-3.5),3);
-for(let k=0;k<10;k++)block('G','G submerged supported step '+k,world(94,158+(k+1)*.4,-3.25),world(96,158+k*.4,-1.5-(k+1)*.15),2);
+for(const x of [110.52,113.38])for(const y of [33.42,37.84])block('Qstairs','Q fixed scaffold support',world(x,y+.1,-9.45),world(x+.1,y,-3.5),3);
+for(let k=0;k<10;k++)block('G','G submerged supported step '+k,world(94.02,158+(k+1)*.4,-3.25),world(95.98,158+k*.4-(k===0?.02:0),-1.5-(k+1)*.15+.018),2);
 // Fixed hydraulic collectors share I's silhouette; N has two vertical rows of three.
 for(const c of p.hydraulicCollectors)for(const [x,y]of c.centres){
   const id=c.room,base=height(x,y)-1.5,top=height(x,y)+1.3;
@@ -222,27 +224,18 @@ for(const c of p.hydraulicCollectors)for(const [x,y]of c.centres){
     models[names[id]].push({name:'Fixed hydraulic collector',material:mat,vertices:pts.map(v=>v.map((a,i)=>a-origins[id][i])),faces:[...Array.from({length:8},(_,i)=>[i,(i+1)%8,(i+1)%8+8,i+8]),[0,1,2,3,4,5,6,7],[15,14,13,12,11,10,9,8]]});
   }
 }
-const existingA=JSON.parse(fs.readFileSync(path.join(root,'Assets/Art/Environment/Chapter01/Veins/Sources/VeinsArrivalRoom.bbmodel'),'utf8'));
-for(const e of existingA.elements||[])if(e.type!=='mesh'&&/^(North wall ledge|Local moss|Local sediment|Wall bronze fastening|Settled debris)/.test(e.name)){
-  const face=Object.values(e.faces||{}).find(f=>f.texture!==null&&f.uv);
-  const mat=face?Math.floor(face.uv[0]/256)+Math.floor(face.uv[1]/256)*4:0;
-  const a=e.from.map(v=>v/16),b=e.to.map(v=>v/16);
-  if(/North wall ledge|Wall bronze fastening/.test(e.name)){const shift=4-b[2];a[2]+=shift;b[2]+=shift;}
-  if(/Local moss west/.test(e.name)){const shift=-3.98-a[0];a[0]+=shift;b[0]+=shift;}
-  if(/Local sediment east/.test(e.name)){const shift=3.98-b[0];a[0]+=shift;b[0]+=shift;}
-  models.VeinsArrivalRoom.push(box(e.name,a,b,mat));
-}
+// Room A uses the shared dressing kit; never carry legacy ledges/cubes into its shell.
 for(const [key,parts]of Object.entries(models))if(!parts.length)delete models[key];
 const barrierRuns=new Map();
 for(const b of barriers){const vertical=b.a[0]===b.b[0],fixed=vertical?b.a[0]:b.a[1],key=[b.zone,b.stairEntry,b.floor.toFixed(3),vertical,fixed].join('|');
   (barrierRuns.get(key)||barrierRuns.set(key,[]).get(key)).push({...b,vertical,fixed,start:Math.min(b.a[vertical?1:0],b.b[vertical?1:0]),end:Math.max(b.a[vertical?1:0],b.b[vertical?1:0])});}
 const merged=[];for(const run of barrierRuns.values()){run.sort((a,b)=>a.start-b.start);let last;for(const b of run){if(last&&Math.abs(last.end-b.start)<.001)last.end=b.end;else{last={...b};merged.push(last);}}}
 const compactBarriers=merged.map(b=>({a:b.vertical?[b.fixed,b.start]:[b.start,b.fixed],b:b.vertical?[b.fixed,b.end]:[b.end,b.fixed],floor:b.floor,zone:b.zone,stairEntry:b.stairEntry}));
-const output={revision:9,surfaceRevision:2,models:Object.keys(models).map(name=>({name,origin:origins[Object.keys(names).find(k=>names[k]===name)]})),ground,water:Object.entries(water).map(([id,tiles])=>({id,tiles})),barriers:compactBarriers,plan:p};
+const output={revision:9,surfaceRevision:3,models:Object.keys(models).map(name=>({name,origin:origins[Object.keys(names).find(k=>names[k]===name)]})),ground,water:Object.entries(water).map(([id,tiles])=>({id,tiles})),barriers:compactBarriers,plan:p};
 // The canonical lamp is a supported wall sconce, not a floor brazier suspended in air.
 models.VeinsLamp=[
   box('Bronze wall backplate',[-.14,0,-.04],[.14,.72,.055],3),
-  box('Bronze support arm',[-.065,.12,.035],[.065,.22,.34],3),
+  box('Bronze support arm',[-.065,.12,.035],[.065,.22,.255],3),
   box('Bronze cup support',[-.065,.20,.255],[.065,.42,.355],3),
   box('Oil cup base',[-.21,.40,.10],[.21,.46,.52],3),
   box('Cup front rim',[-.23,.46,.48],[.23,.55,.54],3),

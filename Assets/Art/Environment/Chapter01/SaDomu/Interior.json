@@ -1,0 +1,68 @@
+{
+  "schema": "sa-domu-interior-c1-r29",
+  "models": [
+    {
+      "name": "SaDomuBed",
+      "parts": 16,
+      "triangles": 192,
+      "nativeReload": true,
+      "maximumReloadDelta": 2.7755575615628914e-17,
+      "blockbench": "5.2.4"
+    },
+    {
+      "name": "SaDomuTable",
+      "parts": 11,
+      "triangles": 132,
+      "nativeReload": true,
+      "maximumReloadDelta": 2.220446049250313e-16,
+      "blockbench": "5.2.4"
+    },
+    {
+      "name": "MariErmiRouteSign",
+      "parts": 2,
+      "triangles": 28,
+      "nativeReload": true,
+      "maximumReloadDelta": 0,
+      "blockbench": "5.2.4"
+    },
+    {
+      "name": "SaDomuInterior",
+      "parts": 108,
+      "triangles": 1296,
+      "nativeReload": true,
+      "maximumReloadDelta": 8.881784197001252e-16,
+      "blockbench": "5.2.4"
+    },
+    {
+      "name": "SaDomuWallLamp",
+      "parts": 7,
+      "triangles": 84,
+      "nativeReload": true,
+      "maximumReloadDelta": 0,
+      "blockbench": "5.2.4"
+    },
+    {
+      "name": "MariErmiRoadWall",
+      "parts": 70,
+      "triangles": 840,
+      "nativeReload": true,
+      "maximumReloadDelta": 2.220446049250313e-16,
+      "blockbench": "5.2.4"
+    },
+    {
+      "name": "MariErmiRouteGate",
+      "parts": 35,
+      "triangles": 420,
+      "nativeReload": true,
+      "maximumReloadDelta": 6.661338147750939e-16,
+      "blockbench": "5.2.4"
+    }
+  ],
+  "sourcePalette": "MariErmiHousePalette.png",
+  "cutawayCeiling": false,
+  "roomFootprint": [
+    9,
+    8
+  ],
+  "newGameplay": false
+}

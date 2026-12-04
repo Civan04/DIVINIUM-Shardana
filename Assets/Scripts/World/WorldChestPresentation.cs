@@ -19,7 +19,9 @@ namespace DiviniumShardana.World
         [SerializeField] private AudioClip openingClip;
         private bool openingSoundPending;
         private bool wasOpen;
+        private CombatEncounterEntrance entrance;
         public int OpeningSoundsPlayed { get; private set; }
+        private void Awake()=>entrance=GetComponent<CombatEncounterEntrance>();
         public bool IsOpen => state != null && (encounter ? state.IsEncounterDefeated(completedId) : state.IsPickupCollected(completedId));
         public void Configure(ExplorationStateSaveComponent owner, string id, Transform cover, bool battle = false)
         {
@@ -40,7 +42,7 @@ namespace DiviniumShardana.World
                 ? target : Mathf.MoveTowards(opening, target, Time.unscaledDeltaTime * 2.5f);
             initialized = true;
             wasOpen = target > 0;
-            float tremble = infested && target == 0 && !GameSettingsStore.ReduceMotion
+            float tremble = infested && entrance == null && target == 0 && !GameSettingsStore.ReduceMotion
                 ? Mathf.Sin(Time.time * 13f) * Mathf.Max(0, Mathf.Sin(Time.time * .7f) - .65f) * 4 : 0;
             lid.localRotation = Quaternion.Euler(opening * 72, 0, tremble);
             if (openingSoundPending && opening >= 1)

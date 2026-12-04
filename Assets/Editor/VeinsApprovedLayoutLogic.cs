@@ -67,7 +67,7 @@ namespace DiviniumShardana.Editor
                 var player=Object.FindFirstObjectByType<PlayerMotor>();var arrival=Object.FindObjectsByType<SceneArrivalPoint>(FindObjectsInactive.Include,FindObjectsSortMode.None).Single(v=>v.ArrivalId=="veins_entry");
                 arrival.transform.position=At(3.5f,178)+Vector3.up*.03f;player.transform.SetPositionAndRotation(arrival.transform.position,Quaternion.Euler(0,90,0));
                 exploration.gameObject.AddComponent<ApprovedVeinsLayoutSaveMigration>();
-                Mechanisms();RelocateActors(actors,pickups,colony);ScenicClosures();Exits(threshold);Cameras(world,player);Lighting(world);AmbientDetails(world);Map(world,player);Audio(world,player);
+                Mechanisms();WaterfallGeometry();RelocateActors(actors,pickups,colony);ConfigureEncounterEntrances(actors);ScenicClosures();Exits(threshold);Cameras(world,player);Lighting(world);AmbientDetails(world);Map(world,player);Audio(world,player);
                 var theme=player.GetComponent<DiviniumUiThemeContext>()??player.gameObject.AddComponent<DiviniumUiThemeContext>();theme.Configure(AssetDatabase.LoadAssetAtPath<DiviniumUiTheme>("Assets/Art/UI/DiviniumUiTheme.asset"));
                 player.gameObject.AddComponent<WorldAbilityWheel>().ConfigureTutorial(ChapterOneVeinsContentBuilder.FirstDiscoveryId);InputBindingSettingsBuilder.Build();
                 ChapterOneOpeningContentBuilder.AddText("UI_Exploration","ability.title","Abilities","Abilit\u00e0");
@@ -97,7 +97,7 @@ namespace DiviniumShardana.Editor
         {
             var g=layout.plan.gates.Single(v=>v.id==name);Vector3 a=At(g.a[0],g.a[1]),b=At(g.b[0],g.b[1]);var center=(a+b)/2;float width=Vector3.Distance(a,b),depth=support?0:1.5f;
             var t=Group(logicRoot,name,center);float yaw=Mathf.Abs(a.x-b.x)>Mathf.Abs(a.z-b.z)?90:0;
-            var leaf=Native(t,"VeinsFinalGateLeaf",center-Vector3.up*depth,yaw);leaf.localScale=new Vector3(1,(3.2f+depth)/2.8f,width/4);
+            var leaf=Native(t,"VeinsFinalGateLeaf",center-Vector3.up*depth,yaw);leaf.localScale=new Vector3(1,(3.2f+depth)/2.8f,(width-.04f)/4);
             foreach(var c in leaf.GetComponentsInChildren<Collider>())Object.DestroyImmediate(c);
             var blocker=t.gameObject.AddComponent<BoxCollider>();blocker.center=Vector3.up*(1.6f-depth/2);blocker.size=yaw==90?new Vector3(width,3.2f+depth,.28f):new Vector3(.28f,3.2f+depth,width);
             var motion=t.gameObject.AddComponent<WorldMechanismPresentation>();motion.Configure(condition,exploration,new[]{new MovingMechanismPart{transform=leaf,closedPosition=leaf.localPosition,openPosition=leaf.localPosition+Vector3.up*(support?3.25f:-(3.8f+depth)),blocker=blocker}},1.3f,legacyOwner:puzzleState,blockDuringAnimation:true);
@@ -173,7 +173,7 @@ namespace DiviniumShardana.Editor
         }
         private static void Drain(string name,StoryConditionSet condition,IEnumerable<Renderer> renderers,string zone)
         {
-            var t=Group(logicRoot,name,Vector3.zero);var motion=t.gameObject.AddComponent<WorldMechanismPresentation>();var parts=renderers.Select(r=>new MovingMechanismPart{transform=r.transform,closedPosition=r.transform.localPosition,openPosition=r.transform.localPosition+Vector3.down*6}).ToList();
+            var t=Group(logicRoot,name,Vector3.zero);var motion=t.gameObject.AddComponent<WorldMechanismPresentation>();var parts=renderers.Select(r=>new MovingMechanismPart{transform=r.transform,closedPosition=r.transform.localPosition,openPosition=r.transform.localPosition+Vector3.down*DrainDistance(r.name.Substring("Acqua - ".Length))}).ToList();
             if(entryBarriers.TryGetValue(zone,out var blockers))foreach(var b in blockers){var target=Group(t,"Fermo invisibile del bordo",b.transform.position);parts.Add(new MovingMechanismPart{transform=target,closedPosition=target.localPosition,openPosition=target.localPosition,blocker=b});}
             motion.Configure(condition,exploration,parts.ToArray(),3,legacyOwner:puzzleState,blockDuringAnimation:true);motions[name]=motion;
         }
@@ -196,8 +196,10 @@ namespace DiviniumShardana.Editor
         }
         private static void ScenicClosures()
         {
-            var upper=Native(artRoot,"VeinsServiceDoor",At(7.5f,104),180);upper.name="Porta chiusa - stanza di servizio settentrionale";
-            var south=Native(artRoot,"VeinsServiceDoor",At(78,169),90);south.name="Porta scenografica opposta alla scorciatoia K";
+            var upper=artRoot.Find("Porta chiusa - stanza di servizio settentrionale")??Native(artRoot,"VeinsServiceDoor",At(7.5f,104));
+            upper.name="Porta chiusa - stanza di servizio settentrionale";upper.SetPositionAndRotation(At(7.5f,104),Quaternion.identity);
+            var south=artRoot.Find("Porta scenografica opposta alla scorciatoia K")??Native(artRoot,"VeinsServiceDoor",At(78,167),270);
+            south.name="Porta scenografica opposta alla scorciatoia K";south.SetPositionAndRotation(At(78,167),Quaternion.Euler(0,270,0));south.localScale=new Vector3(1,1,4.04f/2.56f);
         }
         private static void Exits(WorldStoryThreshold original)
         {

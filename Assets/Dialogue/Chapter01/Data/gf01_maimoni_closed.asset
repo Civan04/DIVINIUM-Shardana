@@ -16,6 +16,10 @@ MonoBehaviour:
   presentationMode: 0
   protagonistProfile: {fileID: 0}
   visualNovelBackground: {fileID: 0}
+  blackBackdrop: 0
+  blackFadeDuration: 0.8
+  blackRevealNodeId: 
+  blackOpeningHoldDuration: 0
   startNodeId: TXT_ND_C1_017_UI_02
   nodes:
   - nodeId: TXT_ND_C1_017_UI_02
@@ -23,12 +27,13 @@ MonoBehaviour:
     speaker: {fileID: 0}
     text:
       tableName: Dialogue
-      entryKey: TXT_ND_C1_017_UI_02
-      englishFallback: "La strada per Maimoni \xE8 chiusa. Da qui non si pu\xF2 proseguire."
-      italianFallback: "La strada per Maimoni \xE8 chiusa. Da qui non si pu\xF2 proseguire."
+      entryKey: c1.route.maimoni.dialogue
+      englishFallback: "The way to Mem\xF2ria de Maimoni is closed."
+      italianFallback: "Il passaggio per Mem\xF2ria de Maimoni \xE8 chiuso."
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
+    innerThought: 0
     autoAdvanceDelay: 2.5
     minimumAdvanceDelay: 0
     nextNodeId: end
@@ -45,6 +50,7 @@ MonoBehaviour:
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
+    innerThought: 0
     autoAdvanceDelay: 2
     minimumAdvanceDelay: 0
     nextNodeId: 

@@ -1,0 +1,26 @@
+{
+  "repository": "https://github.com/mozankatip/InteractiveGrass",
+  "commit": "a77cde9df2fcfb4bc2f7e8a405df201c4f73ea71",
+  "license": "CC0-1.0",
+  "copied": {
+    "Shaders/Grass.shadergraph": "b062420e577ca80bc955fd4fbe9226e5c42c809a40b1233a19cfd63df590edb5",
+    "Shaders/Grass.shadergraph.meta": "9ec4d52b33352cfc82078725f7e4908581109d56d0781e7b2a3fee9a74a01c54",
+    "Models/Grass.fbx": "59f3a1bca8a55935324b6864dd20e27b47938789f26ca47f1544a6a550b4f0ce",
+    "Models/Grass.fbx.meta": "c6e25f6df2298b2956b84386e4c8f759a4bec7bbba8213e3cd0e5acffe48a299",
+    "Textures/T_Grass_BaseColor.png": "f8619f39686962213435c6452538f79116c3b825fe7ed460747b369cfb963fe9",
+    "Textures/T_Grass_BaseColor.png.meta": "0094ee4d60c25008df3728a06f90e421da681ae1820f2192f4fcb91a264f0cb0",
+    "Textures/T_Terrain_BaseColor.png": "ddd0e58c906a567fdf3b885cbcbf533c53a4ca822edab15b206908fe51ac06ae",
+    "Textures/T_Terrain_BaseColor.png.meta": "b3524a0f07c43eef811c29390a918a9ade46cff3a85978831d72b980fa485428",
+    "LICENSE.txt": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+  },
+  "adaptations": [
+    "Expose _InteractorPosition as a per-material Shader Graph property for MaterialPropertyBlock interaction."
+  ],
+  "excluded": [
+    "demo scenes",
+    "project settings",
+    "package manifests",
+    "demo scripts",
+    "wind particles"
+  ]
+}

@@ -2,6 +2,7 @@ using System;
 using System.Linq;
 using System.Reflection;
 using DiviniumShardana.Gameplay;
+using DiviniumShardana.World;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -72,8 +73,10 @@ namespace DiviniumShardana.Editor.Tests
             var scene = EditorSceneManager.OpenPreviewScene("Assets/Scenes/Story/Chapter01/Chapter01_" + sceneName + ".unity");
             try
             {
-                var nodes = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<Transform>(true));
-                var actors = nodes.Where(node => node.name == "Jonah" || node.name.StartsWith("Jonah -", StringComparison.Ordinal) || node.name == "Jonah at Sa Domu").ToArray();
+                var nodes = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<Transform>(true)).ToArray();
+                var supportAnchors = nodes.Select(node => node.GetComponent<CompanionSupportInteractable>()).Where(support => support != null)
+                    .Select(support => new SerializedObject(support).FindProperty("actorPoint").objectReferenceValue as Transform).ToArray();
+                var actors = nodes.Where(node => !supportAnchors.Contains(node) && (node.name == "Jonah" || node.name.StartsWith("Jonah -", StringComparison.Ordinal) || node.name == "Jonah at Sa Domu")).ToArray();
                 Assert.That(actors.Length, Is.EqualTo(expectedCount));
                 foreach (var actor in actors)
                 {

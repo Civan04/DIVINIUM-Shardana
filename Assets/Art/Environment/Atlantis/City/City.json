@@ -1,0 +1,55 @@
+{
+  "schema": "atlantis-city-r23",
+  "nativeReload": true,
+  "closedOrientedParts": true,
+  "opaquePalette": true,
+  "parts": 6438,
+  "triangles": 120010,
+  "maximumReloadDelta": 0.0000010321622856968027,
+  "blockbench": "5.2.4",
+  "cityCentre": {
+    "x": 8428.5301,
+    "y": 0,
+    "z": -140.6129
+  },
+  "horizontalMetresPerUnit": 1,
+  "layoutSha256": "42ba871de3dfd56efe0ede7fb1fd5676e1adb86a1db8c5c45b71e2862de6e912",
+  "platforms": [
+    {
+      "id": "A",
+      "x": 0.00001979166700039059,
+      "z": 0.0031729166665286357,
+      "r": 2462.488126603847
+    },
+    {
+      "id": "C",
+      "x": -2056.380325000001,
+      "z": 2992.6078635416666,
+      "r": 701.2345704195528
+    },
+    {
+      "id": "D",
+      "x": 4186.569593750004,
+      "z": 2856.5991729166676,
+      "r": 1059.8548793380216
+    },
+    {
+      "id": "E",
+      "x": 2169.0949500000006,
+      "z": -3154.7164416666674,
+      "r": 897.5577128579727
+    }
+  ],
+  "residentialWings": 180,
+  "mainTowers": 9,
+  "peripheralCrystals": 30,
+  "closedSatelliteRoofs": [
+    "C",
+    "E"
+  ],
+  "roofOpenings": [
+    "D"
+  ],
+  "mainSpireHeight": 2400,
+  "purpose": "Canonical reusable city exterior model for C1 vistas; not the future navigable city interiors. Artistic acceptance remains separate from technical validation."
+}

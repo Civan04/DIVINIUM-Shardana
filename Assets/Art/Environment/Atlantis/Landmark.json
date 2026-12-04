@@ -1,0 +1,83 @@
+{
+  "exports": [
+    {
+      "name": "AtlantisLandmark",
+      "parts": 343,
+      "blockbench": "5.2.2",
+      "maximumReloadDelta": {
+        "v": 3.123770362378764e-7,
+        "vn": 0.0000066394720236173654,
+        "vt": 7.751121078314327e-9
+      }
+    },
+    {
+      "name": "AtlantisCauseway",
+      "parts": 17,
+      "blockbench": "5.2.2",
+      "maximumReloadDelta": {
+        "v": 2.8634665127924563e-7,
+        "vn": 0.0000010191494680955593,
+        "vt": 1.3877787807814457e-17
+      }
+    },
+    {
+      "name": "AtlantisCausewayJoint",
+      "parts": 2,
+      "blockbench": "5.2.2",
+      "maximumReloadDelta": {
+        "v": 2.7663668200617053e-7,
+        "vn": 6.242921853916172e-7,
+        "vt": 7.751121078314327e-9
+      }
+    }
+  ],
+  "nativeReload": true,
+  "toleranceMetres": 0.000001,
+  "parts": 343,
+  "closedOrientedParts": true,
+  "satellites": 3,
+  "mainSpires": 9,
+  "peripheralShards": 13,
+  "reference": "/mnt/01DA36695086D2D0/Documenti/UNIVERSITÀ/DIVINIUM SHARDANA/Divinium Shardana Map.png",
+  "referenceSha256": "55088903d1f7247009d2d3e5ec32d549b8c34c012f072c9f43de4b97782ac14f",
+  "purpose": "Reusable distant 3D landmark; not the navigable city or a real-world metric reconstruction",
+  "sections": [
+    "Central rings",
+    "Eastern ring",
+    "Forecourt disc",
+    "Western ring",
+    "Crystal crown",
+    "Peripheral shards",
+    "Causeways"
+  ],
+  "bridgeEnds": [
+    {
+      "name": "Southwestern",
+      "x": -30,
+      "z": -19,
+      "dx": -18.5,
+      "dz": -11.8
+    },
+    {
+      "name": "Eastern",
+      "x": 38,
+      "z": 10.5,
+      "dx": 1,
+      "dz": 0
+    },
+    {
+      "name": "Northern",
+      "x": 18.6,
+      "z": 30,
+      "dx": 0,
+      "dz": 1
+    },
+    {
+      "name": "Forecourt",
+      "x": 33.5,
+      "z": -10.1,
+      "dx": 1,
+      "dz": 0
+    }
+  ]
+}

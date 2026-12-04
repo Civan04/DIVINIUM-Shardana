@@ -1,0 +1,73 @@
+{
+  "schema": "sinis-three-plans-r9",
+  "date": "2026-11-28",
+  "status": "three_coordinated_design_proposals_not_unity_implementation",
+  "approvedBase": "Pianta_01.json r8; water network accepted in conversation, no geometry changes in this package",
+  "terrain": {
+    "dataset": "Copernicus DEM GLO-30 Public, AWS 2021 release, DSM not bare-earth DTM",
+    "gridStepDegrees": 0.0018,
+    "contourLevelsMetres": [10,25,50,100,200,400,600],
+    "sceneryBounds": [8.225,39.845,8.835,40.15],
+    "waterLevelsRelativeToSouthMetres": {"north_river":[0.6,0.4],"upper_fork":[0.4,0.3],"left_branch":[0.3,0.25],"lower_branch":[0.3,0.08],"o_south":[0.08,0]},
+    "note": "The sampled DSM is reference data. Fictional river beds and local scene earthworks are independent proposals, not measured elevations."
+  },
+  "shore": {
+    "anchorFrom": "r8 alphaNodes A = R on the map",
+    "extentMetres": [-30,-22,30,33],
+    "outletWidthMetres": 3,
+    "outletDepthMetres": 6,
+    "outletSpacingMetres": 8,
+    "outletHeightMetresProposed": 3,
+    "outletInlandMetres": 3,
+    "apronMetresProposed": [-17,-9,17,8],
+    "bankTopAboveProjectWaterMetres": 3.2,
+    "outletInvertAboveProjectWaterMetres": 0.15,
+    "wadingBedBelowProjectWaterMetres": 0.45,
+    "actors": [{"id":"K","name":"Kaelo","along":0,"inland":-4},{"id":"J","name":"Jonah","along":-2.4,"inland":-4.8}],
+    "cameraBehindActorMetres": 14,
+    "cameraHeightMetres": 2.3,
+    "horizontalFieldOfViewDegrees": 108,
+    "sunAzimuthDegreesProposed": 80,
+    "sunElevationDegreesProposed": 3,
+    "story": "One-shot dawn scene; all three exits reach this shore. No return, free swimming or walking link to the village. Black-fade ellipsis directly into the shared village outdoor area."
+  },
+  "cityHeights": {
+    "status": "proposed_for_panorama_review_not_measured_from_artwork",
+    "platformAboveProjectWaterMetres": 24,
+    "outerWallTopMetres": 140,
+    "innerWallTopMetres": 100,
+    "satelliteTopsMetres": {"C":85,"D":180,"E":110},
+    "mainSpireHeightMetres": 2400,
+    "spireNativeSpecs": [[0.4,2.5,32.8,1.6],[-5.4,2.8,25.5,1.0],[5.0,3.6,22.0,1.15],[1.4,-2.9,17.2,1.5],[7.4,0.2,16.1,0.98],[-7.3,-0.2,15.4,1.12],[-2.3,6.3,20.1,0.84],[4.2,7.3,17.8,0.79],[-2.2,-0.8,12.5,1.33]],
+    "note": "Reuse only the previous landmark's irregular spire arrangement as an artwork-derived study. Do not reuse its rejected rings, holes, bridges or compressed world scale. No new canonical room assigned to a spire."
+  },
+  "village": {
+    "anchorId": "ft_sa_domu",
+    "detailExtentMetres": [-70,-65,100,85],
+    "contextExtentMetres": [-240,-330,700,350],
+    "houseFootprintMetres": [6.1,7.1],
+    "houseHeightMetres": 4.5,
+    "houseCountStatus": "five_abandoned_houses_proposed_not_previously_approved",
+    "houses": [
+      {"id":"H1","east":-8,"north":8,"doorBearing":90,"condition":"Riparabile; candidata per la scelta narrativa"},
+      {"id":"H2","east":-12,"north":35,"doorBearing":135,"condition":"Tetto molto danneggiato"},
+      {"id":"H3","east":30,"north":39,"doorBearing":180,"condition":"Copertura lesionata"},
+      {"id":"H4","east":45,"north":-6,"doorBearing":270,"condition":"Abbandonata, accesso chiuso"},
+      {"id":"H5","east":-12,"north":-32,"doorBearing":45,"condition":"Rudere parzialmente crollato"}
+    ],
+    "arrival": [66,4],
+    "gathering": [17,7],
+    "narrativeHouseProposal": "H1",
+    "pathsMetres": [[[145,0],[66,4],[17,7],[-3.8,8]],[[17,7],[1,26],[-9,32]],[[17,7],[30,24],[30,34.5]],[[17,7],[40,-6]],[[17,7],[1,-18],[-8.7,-28.7]]],
+    "pathWidthMetres": 3,
+    "narrativePathMetres": [[66,4],[17,7],[-3.8,8]],
+    "coldCamps": [{"id":"F1","at":[-38,4]},{"id":"F2","at":[38,-42]}],
+    "forestHeightMetres": [8,14],
+    "woodsLocalMetres": [
+      {"id":"VN","name":"Bosco settentrionale proposto","ring":[[-130,65],[-50,83],[30,77],[110,56],[200,65],[330,60],[440,84],[590,100],[620,240],[-130,240]]},
+      {"id":"VS","name":"Bosco meridionale proposto","ring":[[-130,-75],[-40,-65],[70,-75],[180,-62],[320,-85],[440,-100],[610,-145],[640,-320],[-130,-320]]},
+      {"id":"VE","name":"Quinta orientale profonda proposta","ring":[[560,200],[740,220],[790,40],[750,-180],[570,-160],[585,-65],[650,0],[585,75]]}
+    ],
+    "rules": "All houses abandoned, no shops or new quests. H1 is a design candidate, not a silent story choice. Existing herd and closed-road progression preserved. Jonah follows Kaelo without companion footsteps. Interiors remain separate scenes; no shore return path."
+  }
+}

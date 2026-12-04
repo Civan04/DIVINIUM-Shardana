@@ -63,11 +63,13 @@ MonoBehaviour:
       negate: 0
   repeatable: 0
   slideshow: {fileID: 0}
+  dialogue: {fileID: 0}
   unlockFlags:
   - gf01_veins_cleared
   questEffects: []
   beginStoryDayId: 
   setTimeOfDayPhase: 1
+  immediateTimeChange: 0
   timeOfDayPhase: 0
   weatherEffect: 0
   weatherId: 
@@ -77,6 +79,7 @@ MonoBehaviour:
   experienceRecipients:
   - kaelo
   - jonah
-  destinationSceneName: Chapter01_Veins
+  destinationSceneName: Chapter01_Territory
   destinationArrivalId: veins_exterior
   saveBeforeSceneTransition: 1
+  transitionStyle: 2

@@ -14,38 +14,78 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Dialogue.DialogueAsset
   conversationId: gf01_morning_departure
   presentationMode: 0
-  protagonistProfile: {fileID: 0}
+  protagonistProfile: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
   visualNovelBackground: {fileID: 0}
-  startNodeId: TXT_ND_C1_019_01
+  blackBackdrop: 0
+  blackFadeDuration: 0.8
+  blackRevealNodeId: 
+  blackOpeningHoldDuration: 0
+  startNodeId: c1.final.d07.01
   nodes:
-  - nodeId: TXT_ND_C1_019_01
+  - nodeId: c1.final.d07.01
     type: 0
     speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
     text:
       tableName: Dialogue
-      entryKey: TXT_ND_C1_019_01
-      englishFallback: Sei pronto?
-      italianFallback: Sei pronto?
+      entryKey: c1.final.d07.01
+      englishFallback: Did you sleep?
+      italianFallback: Hai dormito?
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
-    autoAdvanceDelay: 2.5
+    innerThought: 0
+    autoAdvanceDelay: 3
     minimumAdvanceDelay: 0
-    nextNodeId: TXT_ND_C1_019_02
+    nextNodeId: c1.final.d07.02
     choices: []
     events: []
-  - nodeId: TXT_ND_C1_019_02
+  - nodeId: c1.final.d07.02
     type: 0
     speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
     text:
       tableName: Dialogue
-      entryKey: TXT_ND_C1_019_02
-      englishFallback: "S\xEC. Torniamo al crocevia."
-      italianFallback: "S\xEC. Torniamo al crocevia."
+      entryKey: c1.final.d07.02
+      englishFallback: Enough. Are you ready already?
+      italianFallback: "Abbastanza. Sei gi\xE0 pronto?"
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
-    autoAdvanceDelay: 2.5
+    innerThought: 0
+    autoAdvanceDelay: 3
+    minimumAdvanceDelay: 0
+    nextNodeId: c1.final.d07.03
+    choices: []
+    events: []
+  - nodeId: c1.final.d07.03
+    type: 0
+    speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: c1.final.d07.03
+      englishFallback: Yes. If the way is clear, we can leave.
+      italianFallback: "S\xEC. Se il passaggio \xE8 libero, possiamo partire."
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 3
+    minimumAdvanceDelay: 0
+    nextNodeId: c1.final.d07.04
+    choices: []
+    events: []
+  - nodeId: c1.final.d07.04
+    type: 0
+    speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: c1.final.d07.04
+      englishFallback: Then let's check.
+      italianFallback: Allora controlliamolo.
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 3
     minimumAdvanceDelay: 0
     nextNodeId: end
     choices: []
@@ -55,15 +95,16 @@ MonoBehaviour:
     speaker: {fileID: 0}
     text:
       tableName: Dialogue
-      entryKey:
-      englishFallback:
-      italianFallback:
+      entryKey: 
+      englishFallback: 
+      italianFallback: 
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
+    innerThought: 0
     autoAdvanceDelay: 2
     minimumAdvanceDelay: 0
-    nextNodeId:
+    nextNodeId: 
     choices: []
     events: []
   completionMessages: []

@@ -15,17 +15,27 @@ MonoBehaviour:
   slideshowId: gf01_first_evening
   skippable: 1
   worldOverlay: 0
+  fadeThroughBlack: 0
+  dialogueOverWorld: 0
+  musicIntro: {fileID: 0}
+  musicLoop: {fileID: 0}
   slides:
   - image: {fileID: 0}
     title:
       tableName: GameData
-      entryKey:
-      englishFallback:
-      italianFallback:
+      entryKey: 
+      englishFallback: 
+      italianFallback: 
     body:
-      tableName: UI_Story
-      entryKey: TXT_ND_C1_018_UI_02
-      englishFallback: Una notte al riparo. Domani, verso Salinas.
-      italianFallback: Una notte al riparo. Domani, verso Salinas.
-    minimumDuration: 0.8
+      tableName: GameData
+      entryKey: 
+      englishFallback: 
+      italianFallback: 
+    speakerName:
+      tableName: GameData
+      entryKey: 
+      englishFallback: 
+      italianFallback: 
+    innerThought: 0
+    minimumDuration: 1.5
     autoAdvanceDelay: 0

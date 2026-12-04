@@ -1,0 +1,20 @@
+{
+  "schema": "sinis-unity-study-overrides-r10",
+  "date": "2026-11-29",
+  "outlets": {
+    "placement": "atlantis_outer_ring_not_shore",
+    "platformId": "A",
+    "sector": "perimeter_facing_R",
+    "count": 3,
+    "widthMetres": 3,
+    "depthMetres": 6,
+    "spacingMetres": 8,
+    "invertAboveProjectWaterMetres": 0.15,
+    "clearHeightMetres": 3,
+    "shoreStructuresAllowed": false,
+    "status": "location_explicitly_corrected_by_author; dimensions_reused_for_study"
+  },
+  "shoreCamera": "restore_original_r9_planning_camera",
+  "cityHeightsAndFiveHouses": "review_parameters_not_final_artistic_approval",
+  "narrative": "no_walk_link_or_free_swimming_added; water_escape_direction_requires_later_cinematic_staging"
+}

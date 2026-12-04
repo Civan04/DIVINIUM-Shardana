@@ -22,9 +22,12 @@ namespace DiviniumShardana.Gameplay
         private float pendingSince;
         private float lastObstructionTime = float.NegativeInfinity;
         private float lastObstructionDistance;
+        [SerializeField, Min(0f)] private float closeFramingDistance;
+        [SerializeField, Range(20f, 90f)] private float closeFramingMaximumFieldOfView = 80f;
 
         [Header("Occlusion Avoidance")]
         [SerializeField] private bool avoidObstructions = true;
+        [SerializeField] private bool includeCameraVolumes;
         [SerializeField] private LayerMask obstructionLayers =
             Physics.DefaultRaycastLayers;
         [SerializeField, Min(0.01f)] private float obstructionProbeRadius =
@@ -46,6 +49,7 @@ namespace DiviniumShardana.Gameplay
         private readonly List<CameraZone> activeZones = new List<CameraZone>();
         private readonly RaycastHit[] obstructionHits = new RaycastHit[32];
         private Camera controlledCamera;
+        private bool usesCutawayProjection;
         private bool isViewObstructed;
         private bool recoveringFromObstruction;
         private float currentCameraDistance;
@@ -58,6 +62,7 @@ namespace DiviniumShardana.Gameplay
         private float shakeAmplitude;
         private float shakeFrequency;
         private float shakeSeed;
+        private OpenZoneCameraOrbit orbitController;
 
         public CameraProfile ActiveProfile => GetActiveProfile();
         public Transform Target => target;
@@ -77,6 +82,8 @@ namespace DiviniumShardana.Gameplay
 
         private void OnDisable()
         {
+            if (controlledCamera != null && usesCutawayProjection) controlledCamera.ResetProjectionMatrix();
+            usesCutawayProjection = false;
             RemoveShakeOffset();
             shakeRemaining = 0f;
             isViewObstructed = false;
@@ -118,6 +125,14 @@ namespace DiviniumShardana.Gameplay
             settledProfile = pendingProfile = null;
         }
 
+        public void ConfigureCloseFraming(float distance, float maximumFieldOfView = 80f)
+        {
+            closeFramingDistance = Mathf.Max(0f, distance);
+            closeFramingMaximumFieldOfView = Mathf.Clamp(maximumFieldOfView, 20f, 90f);
+        }
+
+        public void ConfigureCameraVolumes(bool enabled) => includeCameraVolumes = enabled;
+
         public void ConfigureOcclusionAvoidance(
             bool enabled,
             LayerMask collisionLayers,
@@ -140,6 +155,8 @@ namespace DiviniumShardana.Gameplay
         {
             target = followTarget;
         }
+
+        internal void SetOrbitController(OpenZoneCameraOrbit controller) => orbitController = controller;
 
         public void EnterZone(CameraZone zone)
         {
@@ -272,21 +289,42 @@ namespace DiviniumShardana.Gameplay
             {
                 return;
             }
+            controlledCamera ??= GetComponent<Camera>();
+            if (usesCutawayProjection) { controlledCamera.ResetProjectionMatrix(); usesCutawayProjection = false; }
+            bool cutaway = profile.NearPlaneCutawayMargin > 0f;
 
-            Vector3 desiredPosition = target.position + profile.WorldOffset;
+            Vector3 worldOffset = orbitController != null ? orbitController.ResolveOffset(profile) : profile.WorldOffset;
+            Vector3 desiredPosition = target.position + worldOffset;
             Vector3 lookPosition = target.position + profile.LookOffset;
             Quaternion stableRotation = transform.rotation;
             if (maximumAngularSpeed > 0f)
             {
-                Quaternion bearing = Quaternion.LookRotation(profile.LookOffset - profile.WorldOffset, Vector3.up);
-                stableRotation = immediate ? bearing : Quaternion.RotateTowards(transform.rotation, bearing,
+                Quaternion bearing = Quaternion.LookRotation(profile.LookOffset - worldOffset, Vector3.up);
+                Quaternion rotationTarget = bearing;
+                if (!immediate && closeFramingDistance > 0f && avoidObstructions &&
+                    Mathf.Abs(Mathf.DeltaAngle(transform.eulerAngles.y,bearing.eulerAngles.y)) > 179f)
+                {
+                    float distance = Vector3.Distance(desiredPosition,lookPosition);
+                    float positive = HalfTurnClearance(lookPosition,bearing,distance,1f);
+                    float negative = HalfTurnClearance(lookPosition,bearing,distance,-1f);
+                    float sign = positive >= negative ? 1f : -1f;
+                    rotationTarget = Quaternion.AngleAxis(sign*90f,Vector3.up)*transform.rotation;
+                }
+                stableRotation = immediate ? bearing : Quaternion.RotateTowards(transform.rotation, rotationTarget,
                     maximumAngularSpeed * Mathf.Min(deltaTime, .05f));
                 // Follow position, not the character's facing; blend the rig and its bearing together.
                 desiredPosition = lookPosition - stableRotation * Vector3.forward * Vector3.Distance(desiredPosition, lookPosition);
             }
-            Vector3 resolvedPosition = ResolveCameraPosition(
-                lookPosition,
-                desiredPosition);
+            Vector3 resolvedPosition;
+            if (cutaway)
+            {
+                // A cramped authored interior can clip the rear wall optically without changing its mesh or collision.
+                SetObstructionState(false); lastObstructionTime = float.NegativeInfinity;
+                lastLookPosition = lookPosition; lastUnobstructedPosition = lastResolvedPosition = desiredPosition;
+                currentCameraDistance = Vector3.Distance(lookPosition, desiredPosition);
+                resolvedPosition = desiredPosition;
+            }
+            else resolvedPosition = ResolveCameraPosition(lookPosition,desiredPosition);
             Quaternion desiredRotation = Quaternion.LookRotation(
                 lookPosition - resolvedPosition,
                 Vector3.up);
@@ -296,14 +334,42 @@ namespace DiviniumShardana.Gameplay
                 : 1f - Mathf.Exp(-positionSharpness * deltaTime);
             float rotationT = immediate ? 1f : 1f - Mathf.Exp(-profile.RotationSharpness * deltaTime);
 
-            transform.position = Vector3.Lerp(
+            Vector3 smoothedPosition = Vector3.Lerp(
                 transform.position,
                 resolvedPosition,
                 positionT);
+            if (closeFramingDistance > 0f)
+            {
+                // Distance may ease, but lateral follow lag must not push the sprite out of a tight fixed-bearing view.
+                if (maximumAngularSpeed > 0f)
+                {
+                    Vector3 backward = -(stableRotation * Vector3.forward);
+                    float distance = cutaway ? Vector3.Distance(desiredPosition,lookPosition) :
+                        Mathf.Max(minimumCameraDistance, Vector3.Dot(smoothedPosition - lookPosition, backward));
+                    smoothedPosition = lookPosition + backward * distance;
+                }
+                Vector3 delta = smoothedPosition - lookPosition;
+                if (!cutaway && avoidObstructions && delta.sqrMagnitude > .0001f &&
+                    TryGetClosestObstruction(lookPosition, delta.normalized, delta.magnitude, out var hit))
+                {
+                    float safe = Mathf.Clamp(hit.distance - obstructionPadding, minimumCameraDistance, delta.magnitude);
+                    smoothedPosition = lookPosition + delta.normalized * safe;
+                    SetObstructionState(true); lastObstructionTime = Time.unscaledTime; lastObstructionDistance = safe;
+                }
+                currentCameraDistance = Vector3.Distance(lookPosition, smoothedPosition);
+                lastResolvedPosition = smoothedPosition;
+            }
+            transform.position = smoothedPosition;
             transform.rotation = maximumAngularSpeed > 0f ? stableRotation : Quaternion.Slerp(transform.rotation, desiredRotation, rotationT);
             if (controlledCamera != null)
             {
-                controlledCamera.fieldOfView = Mathf.Lerp(controlledCamera.fieldOfView, profile.FieldOfView, positionT);
+                float targetFov = profile.FieldOfView;
+                if (closeFramingDistance > 0f && currentCameraDistance < closeFramingDistance)
+                    targetFov = Mathf.Clamp(2f * Mathf.Atan(Mathf.Tan(profile.FieldOfView * .5f * Mathf.Deg2Rad) *
+                        closeFramingDistance / Mathf.Max(.01f, currentCameraDistance)) * Mathf.Rad2Deg,
+                        profile.FieldOfView, Mathf.Max(profile.FieldOfView, closeFramingMaximumFieldOfView));
+                float framingT = immediate ? 1f : 1f - Mathf.Exp(-(targetFov > controlledCamera.fieldOfView ? obstructionSharpness : recoverySharpness) * deltaTime);
+                controlledCamera.fieldOfView = Mathf.Lerp(controlledCamera.fieldOfView, targetFov, closeFramingDistance > 0f ? framingT : positionT);
             }
 
             if (immediate)
@@ -319,6 +385,28 @@ namespace DiviniumShardana.Gameplay
             }
 
             ApplyShake(deltaTime, immediate);
+            if (cutaway)
+            {
+                Vector3 normal = Vector3.ProjectOnPlane(transform.forward, Vector3.up).normalized;
+                float margin = profile.NearPlaneCutawayMargin;
+                Vector3 backward = transform.position-lookPosition;
+                if (TryGetClosestObstruction(lookPosition,backward.normalized,backward.magnitude,out var rearWall))
+                {
+                    float clearance = -Vector3.Dot(rearWall.point-target.position,normal);
+                    margin = Mathf.Min(margin,Mathf.Max(.05f,clearance-.05f));
+                }
+                Vector3 point = target.position - normal * margin;
+                // Keep the lower view ray above the floor where it enters the optical cutaway.
+                float horizontalDistance = Vector3.Dot(point-transform.position,normal);
+                float floorAngle = Mathf.Atan2(transform.position.y-target.position.y,horizontalDistance)*Mathf.Rad2Deg;
+                float downwardPitch = -Mathf.Asin(Mathf.Clamp(transform.forward.y,-1f,1f))*Mathf.Rad2Deg;
+                float floorSafeFov = Mathf.Clamp(2f*(floorAngle-downwardPitch)-.5f,20f,profile.FieldOfView);
+                controlledCamera.fieldOfView = Mathf.Min(controlledCamera.fieldOfView,floorSafeFov);
+                Vector4 worldPlane = new Vector4(normal.x,normal.y,normal.z,-Vector3.Dot(normal,point));
+                Vector4 cameraPlane = controlledCamera.cameraToWorldMatrix.transpose * worldPlane;
+                controlledCamera.projectionMatrix = controlledCamera.CalculateObliqueMatrix(cameraPlane);
+                usesCutawayProjection = true;
+            }
         }
 
         private Vector3 ResolveCameraPosition(
@@ -371,6 +459,21 @@ namespace DiviniumShardana.Gameplay
             return lastResolvedPosition;
         }
 
+        private float HalfTurnClearance(Vector3 look,Quaternion destination,float distance,float sign)
+        {
+            float clearance=distance;
+            for(int sample=1;sample<=5;sample++)
+            {
+                float t=sample/6f;
+                Quaternion rotation=Quaternion.Euler(Mathf.LerpAngle(transform.eulerAngles.x,destination.eulerAngles.x,t),
+                    transform.eulerAngles.y+sign*180f*t,0);
+                Vector3 direction=-(rotation*Vector3.forward);
+                if(TryGetClosestObstruction(look,direction,distance,out var hit))
+                    clearance=Mathf.Min(clearance,Mathf.Max(0,hit.distance-obstructionPadding));
+            }
+            return clearance;
+        }
+
         private bool TryGetClosestObstruction(
             Vector3 origin,
             Vector3 direction,
@@ -384,7 +487,7 @@ namespace DiviniumShardana.Gameplay
                 obstructionHits,
                 maximumDistance,
                 obstructionLayers,
-                QueryTriggerInteraction.Ignore);
+                includeCameraVolumes ? QueryTriggerInteraction.Collide : QueryTriggerInteraction.Ignore);
             float closestDistance = float.PositiveInfinity;
             int closestIndex = -1;
             for (int i = 0; i < count; i++)
@@ -394,6 +497,9 @@ namespace DiviniumShardana.Gameplay
                 {
                     continue;
                 }
+                if (collider.isTrigger && (!includeCameraVolumes ||
+                    !collider.TryGetComponent<CameraOcclusionVolume>(out _)))
+                    continue;
 
                 float distance = obstructionHits[i].distance;
                 if (distance < closestDistance)

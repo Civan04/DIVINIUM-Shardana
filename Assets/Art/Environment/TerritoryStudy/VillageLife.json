@@ -1,0 +1,845 @@
+{
+  "schema": "mari-ermi-village-life-r16",
+  "studyOnly": true,
+  "interactive": false,
+  "sourcePlanSha256": "c3a57e4c2d95be088abcaa2b421773a6b4786f5dba724ac66710ec4a3f9a5224",
+  "sourceAssemblySha256": "df0970ea8042bc639ea23b042f4d86dde72ecd75cb9b29379a0032e6218a4591",
+  "sourceKitSha256": "26a74fed2b2bed43bb765f0e88ee9169497f5aec8ca96287e108d9256c6720c6",
+  "spaces": [
+    {
+      "id": "L1",
+      "kind": "work",
+      "x": -57,
+      "z": -15,
+      "w": 16,
+      "d": 12,
+      "detail": "Stenditoi delle reti, resti di cordame e banco basso; disposizione proposta, modelli ancora da concordare."
+    },
+    {
+      "id": "L2",
+      "kind": "work",
+      "x": -22,
+      "z": -47,
+      "w": 10,
+      "d": 8,
+      "detail": "Spazio agricolo condiviso con resti di attrezzi e tettoia, fuori dal vicolo."
+    },
+    {
+      "id": "C1",
+      "kind": "court",
+      "x": 22,
+      "z": -11,
+      "w": 10,
+      "d": 5,
+      "detail": "Corte della casa candidata; ingresso libero e vegetazione concentrata sul perimetro."
+    },
+    {
+      "id": "C2",
+      "kind": "court",
+      "x": -37,
+      "z": 27,
+      "w": 14,
+      "d": 7,
+      "detail": "Corte condivisa nord-ovest, muretti parzialmente ceduti e varco sul vicolo."
+    },
+    {
+      "id": "C3",
+      "kind": "court",
+      "x": 41,
+      "z": 20,
+      "w": 13,
+      "d": 8,
+      "detail": "Cortile orientale con passaggio tra le case e vecchi supporti in legno."
+    },
+    {
+      "id": "O1",
+      "kind": "garden",
+      "x": -13,
+      "z": 51,
+      "w": 17,
+      "d": 9,
+      "detail": "Orti abbandonati: solchi appena leggibili e vegetazione spontanea, non coltivazioni attive."
+    },
+    {
+      "id": "O2",
+      "kind": "garden",
+      "x": -10,
+      "z": -43,
+      "w": 8,
+      "d": 11,
+      "detail": "Piccolo orto domestico delimitato da pietre, invaso ai margini."
+    },
+    {
+      "id": "R1",
+      "kind": "fence",
+      "x": -40,
+      "z": -49,
+      "w": 15,
+      "d": 10,
+      "detail": "Recinto dismesso con parti mancanti, senza animali o ricompense."
+    }
+  ],
+  "objects": [
+    {
+      "id": "L1_01",
+      "space": "L1",
+      "model": "MariErmiNetRack",
+      "position": {
+        "x": -61.7,
+        "y": 6.8127,
+        "z": -12.2
+      },
+      "yaw": 12,
+      "collision": true
+    },
+    {
+      "id": "L1_02",
+      "space": "L1",
+      "model": "MariErmiNetRack",
+      "position": {
+        "x": -61.3,
+        "y": 6.8225,
+        "z": -18.6
+      },
+      "yaw": -9,
+      "collision": true
+    },
+    {
+      "id": "L1_03",
+      "space": "L1",
+      "model": "MariErmiWorkBench",
+      "position": {
+        "x": -56.2,
+        "y": 7.1086,
+        "z": -16.5
+      },
+      "yaw": -8,
+      "collision": true
+    },
+    {
+      "id": "L1_04",
+      "space": "L1",
+      "model": "MariErmiFishingCrate",
+      "position": {
+        "x": -51.8,
+        "y": 7.352,
+        "z": -17.8
+      },
+      "yaw": 17,
+      "collision": true
+    },
+    {
+      "id": "L1_05",
+      "space": "L1",
+      "model": "MariErmiWeatheredBarrel",
+      "position": {
+        "x": -58.8,
+        "y": 7.0041,
+        "z": -19.7
+      },
+      "yaw": 0,
+      "collision": true
+    },
+    {
+      "id": "L1_06",
+      "space": "L1",
+      "model": "MariErmiRopeCoil",
+      "position": {
+        "x": -54,
+        "y": 7.2269,
+        "z": -12.3
+      },
+      "yaw": 30,
+      "collision": false
+    },
+    {
+      "id": "L2_01",
+      "space": "L2",
+      "model": "MariErmiWorkBench",
+      "position": {
+        "x": -23.2,
+        "y": 8.28,
+        "z": -47.2
+      },
+      "yaw": 7,
+      "collision": true
+    },
+    {
+      "id": "L2_02",
+      "space": "L2",
+      "model": "MariErmiToolRest",
+      "position": {
+        "x": -19.1,
+        "y": 8.4077,
+        "z": -48.5
+      },
+      "yaw": -12,
+      "collision": true
+    },
+    {
+      "id": "L2_03",
+      "space": "L2",
+      "model": "MariErmiFishingCrate",
+      "position": {
+        "x": -25.8,
+        "y": 8.1635,
+        "z": -49
+      },
+      "yaw": 5,
+      "collision": true
+    },
+    {
+      "id": "L2_04",
+      "space": "L2",
+      "model": "MariErmiWeatheredBarrel",
+      "position": {
+        "x": -25.4,
+        "y": 8.2865,
+        "z": -44.4
+      },
+      "yaw": 0,
+      "collision": true
+    },
+    {
+      "id": "C1_01",
+      "space": "C1",
+      "model": "MariErmiWeatheredBarrel",
+      "position": {
+        "x": 25.7,
+        "y": 10.8185,
+        "z": -10.8
+      },
+      "yaw": 0,
+      "collision": true
+    },
+    {
+      "id": "C2_01",
+      "space": "C2",
+      "model": "MariErmiFishingCrate",
+      "position": {
+        "x": -41.8,
+        "y": 8.0358,
+        "z": 29.2
+      },
+      "yaw": 8,
+      "collision": true
+    },
+    {
+      "id": "C2_02",
+      "space": "C2",
+      "model": "MariErmiRopeCoil",
+      "position": {
+        "x": -38.2,
+        "y": 8.2268,
+        "z": 29
+      },
+      "yaw": 18,
+      "collision": false
+    },
+    {
+      "id": "C3_01",
+      "space": "C3",
+      "model": "MariErmiWeatheredBarrel",
+      "position": {
+        "x": 44.4,
+        "y": 11.7753,
+        "z": 18.5
+      },
+      "yaw": 0,
+      "collision": true
+    },
+    {
+      "id": "C3_02",
+      "space": "C3",
+      "model": "MariErmiFishingCrate",
+      "position": {
+        "x": 38.9,
+        "y": 11.6045,
+        "z": 20.2
+      },
+      "yaw": -13,
+      "collision": true
+    },
+    {
+      "id": "O1_01",
+      "space": "O1",
+      "model": "MariErmiToolRest",
+      "position": {
+        "x": -19.8,
+        "y": 9.3215,
+        "z": 51
+      },
+      "yaw": -8,
+      "collision": true
+    },
+    {
+      "id": "O2_01",
+      "space": "O2",
+      "model": "MariErmiToolRest",
+      "position": {
+        "x": -12.5,
+        "y": 8.7992,
+        "z": -45.9
+      },
+      "yaw": 8,
+      "collision": true
+    },
+    {
+      "id": "C1_02",
+      "space": "C1",
+      "model": "MariErmiCourtWall",
+      "position": {
+        "x": 24.9667,
+        "y": 10.5974,
+        "z": -12.95
+      },
+      "yaw": -0.0,
+      "collision": true
+    },
+    {
+      "id": "C1_03",
+      "space": "C1",
+      "model": "MariErmiCourtWall",
+      "position": {
+        "x": 24.9667,
+        "y": 10.8025,
+        "z": -9.05
+      },
+      "yaw": -180.0,
+      "collision": true
+    },
+    {
+      "id": "C2_03",
+      "space": "C2",
+      "model": "MariErmiCourtWallBroken",
+      "position": {
+        "x": -37.0,
+        "y": 8.3205,
+        "z": 29.95
+      },
+      "yaw": -180.0,
+      "collision": true
+    },
+    {
+      "id": "C2_04",
+      "space": "C2",
+      "model": "MariErmiCourtWall",
+      "position": {
+        "x": -39.58,
+        "y": 8.1457,
+        "z": 29.95
+      },
+      "yaw": -180.0,
+      "collision": true
+    },
+    {
+      "id": "C2_05",
+      "space": "C2",
+      "model": "MariErmiCourtWall",
+      "position": {
+        "x": -42.16,
+        "y": 7.997,
+        "z": 29.95
+      },
+      "yaw": -180.0,
+      "collision": true
+    },
+    {
+      "id": "C3_03",
+      "space": "C3",
+      "model": "MariErmiCourtWall",
+      "position": {
+        "x": 36.24,
+        "y": 11.4915,
+        "z": 16.55
+      },
+      "yaw": -0.0,
+      "collision": true
+    },
+    {
+      "id": "C3_04",
+      "space": "C3",
+      "model": "MariErmiCourtWallBroken",
+      "position": {
+        "x": 38.62,
+        "y": 11.5677,
+        "z": 16.55
+      },
+      "yaw": -0.0,
+      "collision": true
+    },
+    {
+      "id": "C3_05",
+      "space": "C3",
+      "model": "MariErmiCourtWall",
+      "position": {
+        "x": 41.0,
+        "y": 11.6433,
+        "z": 16.55
+      },
+      "yaw": -0.0,
+      "collision": true
+    },
+    {
+      "id": "C3_06",
+      "space": "C3",
+      "model": "MariErmiCourtWallBroken",
+      "position": {
+        "x": 45.76,
+        "y": 11.7888,
+        "z": 16.55
+      },
+      "yaw": -0.0,
+      "collision": true
+    },
+    {
+      "id": "C3_07",
+      "space": "C3",
+      "model": "MariErmiCourtWallBroken",
+      "position": {
+        "x": 46.95,
+        "y": 11.8463,
+        "z": 18.275
+      },
+      "yaw": -90.0,
+      "collision": true
+    },
+    {
+      "id": "C3_08",
+      "space": "C3",
+      "model": "MariErmiCourtWall",
+      "position": {
+        "x": 46.95,
+        "y": 11.8789,
+        "z": 21.725
+      },
+      "yaw": -90.0,
+      "collision": true
+    },
+    {
+      "id": "C3_09",
+      "space": "C3",
+      "model": "MariErmiCourtWall",
+      "position": {
+        "x": 45.76,
+        "y": 11.8323,
+        "z": 23.45
+      },
+      "yaw": -180.0,
+      "collision": true
+    },
+    {
+      "id": "C3_10",
+      "space": "C3",
+      "model": "MariErmiCourtWallBroken",
+      "position": {
+        "x": 41.0,
+        "y": 11.6659,
+        "z": 23.45
+      },
+      "yaw": -180.0,
+      "collision": true
+    },
+    {
+      "id": "C3_11",
+      "space": "C3",
+      "model": "MariErmiCourtWall",
+      "position": {
+        "x": 38.62,
+        "y": 11.596,
+        "z": 23.45
+      },
+      "yaw": -180.0,
+      "collision": true
+    },
+    {
+      "id": "C3_12",
+      "space": "C3",
+      "model": "MariErmiCourtWall",
+      "position": {
+        "x": 36.24,
+        "y": 11.5063,
+        "z": 23.45
+      },
+      "yaw": -180.0,
+      "collision": true
+    },
+    {
+      "id": "C3_13",
+      "space": "C3",
+      "model": "MariErmiCourtWallBroken",
+      "position": {
+        "x": 35.05,
+        "y": 11.4728,
+        "z": 18.275
+      },
+      "yaw": 90.0,
+      "collision": true
+    },
+    {
+      "id": "O1_02",
+      "space": "O1",
+      "model": "MariErmiFenceBroken",
+      "position": {
+        "x": -5.1,
+        "y": 9.773,
+        "z": 49.05
+      },
+      "yaw": -90.0,
+      "collision": true
+    },
+    {
+      "id": "O1_03",
+      "space": "O1",
+      "model": "MariErmiFence",
+      "position": {
+        "x": -5.1,
+        "y": 9.7902,
+        "z": 52.95
+      },
+      "yaw": -90.0,
+      "collision": true
+    },
+    {
+      "id": "O1_04",
+      "space": "O1",
+      "model": "MariErmiFence",
+      "position": {
+        "x": -6.68,
+        "y": 9.811,
+        "z": 54.9
+      },
+      "yaw": -180.0,
+      "collision": true
+    },
+    {
+      "id": "O1_05",
+      "space": "O1",
+      "model": "MariErmiFenceBroken",
+      "position": {
+        "x": -13.0,
+        "y": 9.5996,
+        "z": 54.9
+      },
+      "yaw": -180.0,
+      "collision": true
+    },
+    {
+      "id": "O1_06",
+      "space": "O1",
+      "model": "MariErmiFence",
+      "position": {
+        "x": -16.16,
+        "y": 9.4779,
+        "z": 54.9
+      },
+      "yaw": -180.0,
+      "collision": true
+    },
+    {
+      "id": "O1_07",
+      "space": "O1",
+      "model": "MariErmiFence",
+      "position": {
+        "x": -19.32,
+        "y": 9.3517,
+        "z": 54.9
+      },
+      "yaw": -180.0,
+      "collision": true
+    },
+    {
+      "id": "O1_08",
+      "space": "O1",
+      "model": "MariErmiFenceBroken",
+      "position": {
+        "x": -20.9,
+        "y": 9.2761,
+        "z": 49.05
+      },
+      "yaw": 90.0,
+      "collision": true
+    },
+    {
+      "id": "O2_02",
+      "space": "O2",
+      "model": "MariErmiFenceBroken",
+      "position": {
+        "x": -6.6,
+        "y": 8.8439,
+        "z": -46.2667
+      },
+      "yaw": -90.0,
+      "collision": true
+    },
+    {
+      "id": "O2_03",
+      "space": "O2",
+      "model": "MariErmiFence",
+      "position": {
+        "x": -6.6,
+        "y": 9.0226,
+        "z": -43.0
+      },
+      "yaw": -90.0,
+      "collision": true
+    },
+    {
+      "id": "O2_04",
+      "space": "O2",
+      "model": "MariErmiFence",
+      "position": {
+        "x": -8.3,
+        "y": 9.2106,
+        "z": -38.1
+      },
+      "yaw": -180.0,
+      "collision": true
+    },
+    {
+      "id": "O2_05",
+      "space": "O2",
+      "model": "MariErmiFenceBroken",
+      "position": {
+        "x": -13.4,
+        "y": 8.9483,
+        "z": -43.0
+      },
+      "yaw": 90.0,
+      "collision": true
+    },
+    {
+      "id": "O2_06",
+      "space": "O2",
+      "model": "MariErmiFence",
+      "position": {
+        "x": -13.4,
+        "y": 8.695,
+        "z": -46.2667
+      },
+      "yaw": 90.0,
+      "collision": true
+    },
+    {
+      "id": "R1_01",
+      "space": "R1",
+      "model": "MariErmiFence",
+      "position": {
+        "x": -45.52,
+        "y": 7.1501,
+        "z": -53.4
+      },
+      "yaw": -0.0,
+      "collision": true
+    },
+    {
+      "id": "R1_02",
+      "space": "R1",
+      "model": "MariErmiFenceBroken",
+      "position": {
+        "x": -42.76,
+        "y": 7.2825,
+        "z": -53.4
+      },
+      "yaw": -0.0,
+      "collision": true
+    },
+    {
+      "id": "R1_03",
+      "space": "R1",
+      "model": "MariErmiFence",
+      "position": {
+        "x": -40.0,
+        "y": 7.4211,
+        "z": -53.4
+      },
+      "yaw": -0.0,
+      "collision": true
+    },
+    {
+      "id": "R1_04",
+      "space": "R1",
+      "model": "MariErmiFenceBroken",
+      "position": {
+        "x": -34.48,
+        "y": 7.6919,
+        "z": -53.4
+      },
+      "yaw": -0.0,
+      "collision": true
+    },
+    {
+      "id": "R1_05",
+      "space": "R1",
+      "model": "MariErmiFence",
+      "position": {
+        "x": -33.1,
+        "y": 7.8817,
+        "z": -49.0
+      },
+      "yaw": -90.0,
+      "collision": true
+    },
+    {
+      "id": "R1_06",
+      "space": "R1",
+      "model": "MariErmiFence",
+      "position": {
+        "x": -34.48,
+        "y": 7.9741,
+        "z": -44.6
+      },
+      "yaw": -180.0,
+      "collision": true
+    },
+    {
+      "id": "R1_07",
+      "space": "R1",
+      "model": "MariErmiFenceBroken",
+      "position": {
+        "x": -40.0,
+        "y": 7.5817,
+        "z": -44.6
+      },
+      "yaw": -180.0,
+      "collision": true
+    },
+    {
+      "id": "R1_08",
+      "space": "R1",
+      "model": "MariErmiFence",
+      "position": {
+        "x": -42.76,
+        "y": 7.4479,
+        "z": -44.6
+      },
+      "yaw": -180.0,
+      "collision": true
+    },
+    {
+      "id": "R1_09",
+      "space": "R1",
+      "model": "MariErmiFence",
+      "position": {
+        "x": -45.52,
+        "y": 7.3141,
+        "z": -44.6
+      },
+      "yaw": -180.0,
+      "collision": true
+    },
+    {
+      "id": "R1_10",
+      "space": "R1",
+      "model": "MariErmiFenceBroken",
+      "position": {
+        "x": -46.9,
+        "y": 7.1936,
+        "z": -49.0
+      },
+      "yaw": 90.0,
+      "collision": true
+    },
+    {
+      "id": "R1_11",
+      "space": "R1",
+      "model": "MariErmiFence",
+      "position": {
+        "x": -46.9,
+        "y": 7.1424,
+        "z": -51.9333
+      },
+      "yaw": 90.0,
+      "collision": true
+    }
+  ],
+  "hiddenGrassIndices": [
+    4462
+  ],
+  "omittedForClearance": [
+    {
+      "space": "C1",
+      "model": "FishingCrate",
+      "x": 18.5,
+      "z": -12.2
+    },
+    {
+      "space": "C1",
+      "model": "CourtWall",
+      "x": 19.033333333333335,
+      "z": -12.95
+    },
+    {
+      "space": "C1",
+      "model": "CourtWallBroken",
+      "x": 22.0,
+      "z": -12.95
+    },
+    {
+      "space": "C1",
+      "model": "CourtWallBroken",
+      "x": 26.45,
+      "z": -11.0
+    },
+    {
+      "space": "C1",
+      "model": "CourtWallBroken",
+      "x": 19.03333333333333,
+      "z": -9.05
+    },
+    {
+      "space": "C2",
+      "model": "CourtWall",
+      "x": -42.160000000000004,
+      "z": 24.05
+    },
+    {
+      "space": "C2",
+      "model": "CourtWallBroken",
+      "x": -39.580000000000005,
+      "z": 24.05
+    },
+    {
+      "space": "C2",
+      "model": "CourtWall",
+      "x": -37.0,
+      "z": 24.05
+    },
+    {
+      "space": "C2",
+      "model": "CourtWallBroken",
+      "x": -31.84,
+      "z": 24.05
+    },
+    {
+      "space": "C2",
+      "model": "CourtWallBroken",
+      "x": -30.55,
+      "z": 25.525
+    },
+    {
+      "space": "C2",
+      "model": "CourtWall",
+      "x": -30.55,
+      "z": 28.475
+    },
+    {
+      "space": "C2",
+      "model": "CourtWall",
+      "x": -31.84,
+      "z": 29.95
+    },
+    {
+      "space": "C2",
+      "model": "CourtWallBroken",
+      "x": -43.45,
+      "z": 25.525
+    },
+    {
+      "space": "R1",
+      "model": "FenceBroken",
+      "x": -33.1,
+      "z": -51.93333333333333
+    }
+  ]
+}

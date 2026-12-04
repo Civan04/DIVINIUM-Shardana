@@ -37,7 +37,7 @@ namespace DiviniumShardana.Editor
             var palette=AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Art/Environment/Chapter01/Veins/Textures/VeinsArrivalPalette.png");Assert.That(palette,Is.Not.Null);
         }
         [Serializable] private sealed class NativeModel { public NativeElement[] elements; }
-        [Serializable] private sealed class NativeElement { public string name;public NativeFaces faces; }
+        [Serializable] private sealed class NativeElement { public string name;public float[] from,to;public NativeFaces faces; }
         [Serializable] private sealed class NativeFaces { public NativeFace north,south; }
         [Serializable] private sealed class NativeFace { public float[] uv; }
         [Test]
@@ -46,7 +46,7 @@ namespace DiviniumShardana.Editor
             var data=JsonUtility.FromJson<NativeModel>(File.ReadAllText("Assets/Art/Environment/Chapter01/Veins/Sources/VeinsChannelStraight.bbmodel"));
             var panels=data.elements.Where(e=>e.name=="Hydraulic mouth wall-matched stone").ToArray();Assert.That(panels.Length,Is.EqualTo(16));
             foreach(var panel in panels)foreach(var face in new[]{panel.faces.north,panel.faces.south}){
-                Assert.That(face.uv[0],Is.Zero);Assert.That(Mathf.Abs(face.uv[2]-face.uv[0]),Is.EqualTo(8).Within(.001));
+                Assert.That(face.uv[0],Is.Zero);Assert.That(Mathf.Abs(face.uv[2]-face.uv[0]),Is.EqualTo((panel.to[0]-panel.from[0])*2).Within(.001));
             }
         }
         [Test]

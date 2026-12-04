@@ -31,6 +31,26 @@
       "yaw": 0
     },
     {
+      "id": "a_shelf",
+      "room": "A",
+      "model": "VeinsMaintenanceShelf",
+      "x": 1.25,
+      "y": 174,
+      "wall": "N",
+      "lift": 0,
+      "yaw": 0
+    },
+    {
+      "id": "a_seep",
+      "room": "A",
+      "model": "VeinsMineralSeep",
+      "x": -0.5,
+      "y": 180.3,
+      "wall": "W",
+      "lift": 0.05,
+      "yaw": 0
+    },
+    {
       "id": "b_rope",
       "room": "B",
       "model": "VeinsRopeCoil",
@@ -65,7 +85,7 @@
       "room": "C",
       "model": "VeinsMineralSeep",
       "x": 57.95,
-      "y": 142,
+      "y": 143,
       "wall": "E",
       "lift": -0.35,
       "yaw": 0
@@ -175,7 +195,7 @@
       "room": "F",
       "model": "VeinsPantryRemains",
       "x": 103.6,
-      "y": 108.1,
+      "y": 107.36,
       "wall": "",
       "lift": 0,
       "yaw": 0
@@ -275,7 +295,7 @@
       "room": "I",
       "model": "VeinsMineralSeep",
       "x": 124,
-      "y": 142,
+      "y": 143,
       "wall": "E",
       "lift": -0.4,
       "yaw": 0

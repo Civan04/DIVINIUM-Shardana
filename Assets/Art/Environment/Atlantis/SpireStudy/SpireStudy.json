@@ -1,0 +1,148 @@
+{
+  "schema": "atlantis-main-spire-r24",
+  "heightMetres": 2400,
+  "studyOnly": true,
+  "cityAndCampaignReplaced": false,
+  "artisticApproval": false,
+  "reference": "/mnt/01DA36695086D2D0/Documenti/UNIVERSITÀ/DIVINIUM SHARDANA/Divinium Shardana Main Menu Background.jpg",
+  "originalCitySha256": "a889ad8054dda25e2a2e20052248dcf5afc6b13ca75cd38e0b6de4d011c33e16",
+  "bodyProfile": [
+    [
+      0,
+      -145,
+      95,
+      0,
+      90,
+      76
+    ],
+    [
+      0.24,
+      -110,
+      92,
+      6,
+      73,
+      65
+    ],
+    [
+      0.49,
+      -116,
+      105,
+      14,
+      86,
+      67
+    ],
+    [
+      0.61,
+      -155,
+      132,
+      18,
+      98,
+      70
+    ],
+    [
+      0.67,
+      -130,
+      124,
+      20,
+      85,
+      65
+    ],
+    [
+      0.85,
+      -94,
+      100,
+      24,
+      70,
+      53
+    ],
+    [
+      0.91,
+      -83,
+      81,
+      27,
+      51,
+      39
+    ],
+    [
+      0.975,
+      -10,
+      52,
+      30,
+      21,
+      19
+    ]
+  ],
+  "branchProfile": [
+    [
+      0.25,
+      52,
+      135,
+      90,
+      65,
+      56
+    ],
+    [
+      0.34,
+      110,
+      190,
+      150,
+      56,
+      48
+    ],
+    [
+      0.43,
+      207,
+      265,
+      233,
+      42,
+      37
+    ],
+    [
+      0.49,
+      247,
+      287,
+      265,
+      31,
+      28
+    ],
+    [
+      0.68,
+      247,
+      279,
+      263,
+      22,
+      18
+    ],
+    [
+      0.72,
+      257,
+      280,
+      269,
+      17,
+      14
+    ]
+  ],
+  "baseNote": "Conservative interpretation of the partly occluded base; no new city plan or navigable building.",
+  "models": [
+    {
+      "name": "AtlantisMainSpire",
+      "parts": 6,
+      "triangles": 240,
+      "nativeReload": true,
+      "closedOrientedComponents": true,
+      "paletteAssigned": true,
+      "maximumReloadDelta": 1.9358407099545616e-8,
+      "blockbench": "5.2.4"
+    },
+    {
+      "name": "AtlantisPreviousSpire",
+      "parts": 5,
+      "triangles": 330,
+      "nativeReload": true,
+      "closedOrientedComponents": true,
+      "paletteAssigned": true,
+      "maximumReloadDelta": 1.9355432256951133e-8,
+      "blockbench": "5.2.4"
+    }
+  ]
+}

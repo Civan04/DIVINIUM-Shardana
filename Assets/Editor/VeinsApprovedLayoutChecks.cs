@@ -32,7 +32,7 @@ using InputKey=UnityEngine.InputSystem.Key;
 namespace DiviniumShardana.Editor
 {
     [InitializeOnLoad]
-    public static class VeinsApprovedLayoutChecks
+    public static partial class VeinsApprovedLayoutChecks
     {
         private const string Key="divinium.approved.veins.check";
         private static readonly Stack<IEnumerator> stack=new Stack<IEnumerator>();
@@ -43,7 +43,14 @@ namespace DiviniumShardana.Editor
         private static bool started;
         private static double deadline;
         private static int groundSamples;
-        static VeinsApprovedLayoutChecks()=>EditorApplication.playModeStateChanged+=Changed;
+        static VeinsApprovedLayoutChecks()
+        {
+            EditorApplication.playModeStateChanged+=Changed;
+            Application.logMessageReceived+=(message,trace,type)=>{
+                if(type==LogType.Exception&&trace.Contains("UnityEditor.Search.SearchDatabase")&&SessionState.GetBool(Key,false))
+                    SessionState.SetBool(Key+"indexingError",true);
+            };
+        }
         private static void Require(bool condition,string message){if(!condition)throw new InvalidOperationException(message);}
         private static Vector3 At(float x,float y)=>VeinsApprovedLayoutBuilder.At(x,y);
 
@@ -70,12 +77,16 @@ namespace DiviniumShardana.Editor
         public static void CapturePlaythroughReviewViews()=>RunStage(32);
         public static void RunTextMapReview()=>RunStage(34);
         public static void RunUvEnglishReview()=>RunStage(35);
+        public static void RunFinalPolishReview()=>RunStage(36);
+        public static void RunClosurePresentationReview()=>RunStage(37);
+        public static void RunWaterFinishingReview()=>RunStage(38);
         private static void RunStage(int stage)
         {try{StartRun(stage);}catch(Exception error){SessionState.SetBool(Key,false);Debug.LogException(error);EditorApplication.Exit(1);}}
         private static void StartRun(int stage)
         {
             Require((Application.isBatchMode||Environment.GetCommandLineArgs().Contains("-ability-real-frame"))&&Application.companyName=="Divinium Save Verification","Use the isolated verification project.");
             SessionState.SetBool(Key,true);SessionState.EraseString(Key+"error");
+            SessionState.SetBool(Key+"indexingError",false);
             SessionState.SetInt(Key+"stage",stage);
             string directory=Path.Combine(Path.GetTempPath(),"divinium-approved-"+Guid.NewGuid().ToString("N"));Directory.CreateDirectory(directory);SessionState.SetString(Key+"directory",directory);
             Storage.SetValue(null,new GameSaveStorage(directory));GameSaveManager.ActiveSlotIndex=0;
@@ -145,6 +156,11 @@ namespace DiviniumShardana.Editor
         private static void Tick()
         {
             try{
+                if(SessionState.GetBool(Key+"indexingError",false))
+                {
+                    SessionState.SetBool(Key+"indexingError",false);
+                    if(EditorApplication.isPaused){Debug.Log("Resuming isolated Play Mode after Unity's SearchDatabase indexing exception.");EditorApplication.isPaused=false;}
+                }
                 Require(EditorApplication.timeSinceStartup<deadline,"Approved route timed out.");
                 if(!started){if(Save?.IsReady!=true)return;started=true;VeinsApprovedLayoutBuilder.ReadLayout();LocalizationSettings.SelectedLocale=LocalizationSettings.AvailableLocales.GetLocale("it");stack.Push(Input.WithInput(Flow()));}
                 if(stack.Count>0){var t=stack.Peek();if(!t.MoveNext()){(stack.Pop() as IDisposable)?.Dispose();}else if(t.Current is IEnumerator nested)stack.Push(nested);return;}
@@ -167,6 +183,9 @@ namespace DiviniumShardana.Editor
             if(requestedStage==32){yield return CapturePlaythroughViews();yield break;}
             if(requestedStage==34){yield return ReviewTextAndMouths();yield break;}
             if(requestedStage==35){yield return ReviewUvAndEnglish();yield break;}
+            if(requestedStage==36){yield return ReviewFinalPolish();yield break;}
+            if(requestedStage==37){yield return ReviewClosurePresentation();yield break;}
+            if(requestedStage==38){yield return ReviewWaterFinishing();yield break;}
             if(requestedStage==22){
                 yield return Walk(68,126);yield return Walk(80.5f,126);yield return Walk(80.5f,116.5f);yield return Walk(98,116.5f);yield return Walk(98,119);
                 Require(World.IsEncounterDefeated("gf01_veins_blob")&&!World.IsEncounterDefeated("gf01_veins_colony"),"Blob-first path incorrectly forced the colony battle.");
@@ -250,6 +269,25 @@ namespace DiviniumShardana.Editor
                 if(expectedParty==null)expectedParty=party;else Require(party==expectedParty,"The R outlets did not converge to identical party/reward state.");
             }
             Debug.Log("APPROVED ROUTE PASS: post-Ordalia fixture, natural recruitment, explicit abilities, native shared fights, B1, K loop, O route, Q drain and stair/exit, persisted reload.");
+        }
+        public static IEnumerator VerifyContinuousMinimum()
+        {
+            // Current approved plan, reached from a genuine New Game; no fixtures or progress writes.
+            yield return Input.Wait(()=>DialogueController.IsDialogueActive,"Jonah arrival missing.",30);yield return FinishDialogue();
+            foreach(var p in new[]{new Vector2(9,178),new Vector2(11.2f,178),new Vector2(11.2f,104),new Vector2(16.5f,104),new Vector2(16.5f,135.5f),new Vector2(23,135.5f),new Vector2(28.5f,135.5f)})yield return Walk(p.x,p.y);
+            yield return CampaignAbility(0);yield return CampaignAbility(1);yield return Walk(28.5f,126);yield return Walk(28.5f,125);yield return Action(ChapterOneVeinsContentBuilder.FirstBattitoId);
+            foreach(var p in new[]{new Vector2(28.5f,135.5f),new Vector2(40,135.5f),new Vector2(49,135.5f),new Vector2(49,141),new Vector2(60,141),new Vector2(68,141),new Vector2(68,126),new Vector2(89,126),new Vector2(89,135.5f),new Vector2(102,135.5f),new Vector2(102,133.5f),new Vector2(122.5f,133.5f),new Vector2(122.5f,135.5f),new Vector2(129.5f,135.5f),new Vector2(129.5f,132)})yield return Walk(p.x,p.y);
+            yield return Action(ChapterOneVeinsContentBuilder.GalleryId);
+            foreach(var p in new[]{new Vector2(129.5f,102.5f),new Vector2(119,102.5f),new Vector2(112,103),new Vector2(109.5f,103),new Vector2(109.5f,90),new Vector2(112,90)})yield return Walk(p.x,p.y);
+            yield return CampaignAbility(0);yield return Walk(99.2f,90);yield return CampaignAbility(1);yield return Walk(94,90);yield return Walk(94,62);yield return Walk(96.8f,62);yield return CampaignAbility(1);yield return Walk(104,62);yield return Walk(118,62);yield return Action(ChapterOneVeinsContentBuilder.NodeId);
+            yield return Walk(114.5f,62);yield return Walk(114.5f,50);yield return Walk(114.5f,43);yield return Walk(112,41);yield return Action(ChapterOneVeinsContentBuilder.DamId);
+            foreach(var p in new[]{new Vector2(114.5f,41),new Vector2(114.5f,38.6f),new Vector2(112,38.6f),new Vector2(112,37.5f),new Vector2(111.1f,37.4f),new Vector2(111.1f,33.95f),new Vector2(112.9f,33.95f),new Vector2(112.9f,37.45f),new Vector2(111.1f,37.45f),new Vector2(111.1f,33.95f),new Vector2(112.9f,33.95f),new Vector2(112.9f,37.45f),new Vector2(114,37.45f)})yield return WalkStair(p.x,p.y);
+            yield return Walk(114.5f,24);yield return Walk(112,24);yield return Exit(112);
+            Debug.Log("CURRENT VEINS CONTINUOUS MINIMUM PASSED: actual approved route, wheel, commands, shared encounters, dam and switchback; no fixture restore or synthetic outcome.");
+        }
+        private static IEnumerator CampaignAbility(int index)
+        {
+            var wheel=Player.GetComponent<WorldAbilityWheel>();Require(wheel.TryOpen(),"Wheel did not open on continuous route.");wheel.Activate(index);yield return Settle();
         }
         private static void Snapshot(string name)
         {Require(Save.SaveNow(),"Cannot persist "+name);File.WriteAllText("Library/ApprovedVeinsChecks/"+name+".json",JsonUtility.ToJson(GameSaveManager.Load(Save.ActiveSlotIndex),true));}
@@ -479,9 +517,9 @@ namespace DiviniumShardana.Editor
                 while(Vector3.ProjectOnPlane(Player.transform.position-target,Vector3.up).magnitude>.06f){
                     Require(EditorApplication.timeSinceStartup<end,"Blocked on compact stairs at "+Player.transform.position+" to "+x+","+y);
                     if(DialogueController.IsDialogueActive){InputSystem.QueueStateEvent(pad,new GamepadState());yield return FinishDialogue();continue;}
-                    var delta=Vector3.ProjectOnPlane(target-Player.transform.position,Vector3.up);var camera=Camera.main.transform;
+                    var delta=Vector3.ProjectOnPlane(target-Player.transform.position,Vector3.up);
                     float minimum=Mathf.Clamp(InputSystem.settings.defaultDeadzoneMin+.08f,.2f,.95f);
-                    var stick=new Vector2(Vector3.Dot(delta.normalized,Vector3.ProjectOnPlane(camera.right,Vector3.up).normalized),Vector3.Dot(delta.normalized,Vector3.ProjectOnPlane(camera.forward,Vector3.up).normalized))*Mathf.Lerp(minimum,1,Mathf.Clamp01(delta.magnitude*1.25f));
+                    var stick=new Vector2(Vector3.Dot(delta.normalized,Player.MovementInputRight),Vector3.Dot(delta.normalized,Player.MovementInputForward))*Mathf.Lerp(minimum,1,Mathf.Clamp01(delta.magnitude*1.25f));
                     InputSystem.QueueStateEvent(pad,new GamepadState{leftStick=PlayerInputReader.CanReadGameplayInput?stick:Vector2.zero});yield return null;
                 }
                 InputSystem.QueueStateEvent(pad,new GamepadState());yield return Input.Delay(.2f);
@@ -507,7 +545,7 @@ namespace DiviniumShardana.Editor
         private static IEnumerator FinishDialogue()
         {
             var d=DialogueController.Instance;double end=EditorApplication.timeSinceStartup+60;
-            while(DialogueController.IsDialogueActive){Require(EditorApplication.timeSinceStartup<end,"Dialogue stuck "+d.ActiveDialogue?.ConversationId);if(d.IsWaitingForChoice)d.SelectChoice(0);else if(d.View.AdvanceButton.isActiveAndEnabled)Input.Submit(d.View.AdvanceButton);yield return Input.Delay(.15f);}
+            while(DialogueController.IsDialogueActive){Require(EditorApplication.timeSinceStartup<end,"Dialogue stuck "+d.ActiveDialogue?.ConversationId+"; node="+d.CurrentNode?.nodeId+", editorPaused="+EditorApplication.isPaused+", frame="+Time.frameCount+", visible="+d.View.IsPresentationContentVisible+", transition="+d.View.TransitionOpacity+", loading="+LoadingScreen.IsLoading);if(d.IsWaitingForChoice)d.SelectChoice(0);else yield return Input.AdvanceDialogueInput();yield return Input.Delay(.15f);}
             yield return Input.Delay(.25f);
         }
         private static IEnumerator VerifyWheelInputs()

@@ -1,9 +1,13 @@
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using DiviniumShardana.Quests;
 using DiviniumShardana.SaveSystem;
+using DiviniumShardana.World;
+using DiviniumShardana.Audio;
 using NUnit.Framework;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 
 namespace DiviniumShardana.Editor.Tests
@@ -140,6 +144,47 @@ namespace DiviniumShardana.Editor.Tests
             log.RestoreSave(data);
             Assert.That(log.FindQuest("future").progressPercent, Is.EqualTo(99));
             Assert.That(log.FindQuest("future").state, Is.EqualTo(QuestSaveState.Active));
+        }
+
+        [TestCase(QuestSaveState.Active,1,"1",true)]
+        [TestCase(QuestSaveState.Active,2,"1",false)]
+        [TestCase(QuestSaveState.Failed,1,"1",false)]
+        [TestCase(QuestSaveState.Active,1,"0",false)]
+        public void OnlyDurableSingleInteractionReceiptsReconcileActiveGoals(QuestSaveState state,int amount,string receipt,bool completed)
+        {
+            ConfigureTemporary(amount);
+            var data=new GameSaveData();data.quests.Add(new QuestSaveData{questId="test",state=state});
+            data.customData.Add(new SaveKeyValue{key="world.exploration.interaction.sequence",value=receipt});
+            log.RestoreSave(data);
+            Assert.That(log.FindQuest("test").objectives.Single().completed,Is.EqualTo(completed));
+            Assert.That(log.FindQuest("test").state,Is.EqualTo(completed?QuestSaveState.Completed:state));
+            Assert.That(log.FindQuest("test").rewardsClaimed,Is.False);
+        }
+
+        [Test]
+        public void OrdinaryContextualCommandReportsItsGoalOnlyOnFirstCompletion()
+        {
+            EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
+            root=new GameObject("Isolated contextual quest");log=root.AddComponent<QuestLogSaveComponent>();
+            if(catalog!=null)Object.DestroyImmediate(catalog);catalog=ScriptableObject.CreateInstance<QuestCatalog>();
+            ConfigureTemporary(2);log.SetQuestState("test",QuestSaveState.Active);
+            var audioInstance=typeof(UIAudioService).GetField("instance",BindingFlags.Static|BindingFlags.NonPublic);
+            var beforeAudio=audioInstance.GetValue(null);audioInstance.SetValue(null,root.AddComponent<UIAudioService>());
+            try
+            {
+                var world=root.AddComponent<ExplorationStateSaveComponent>();
+                var action=root.AddComponent<ContextualWorldInteractable>();action.Configure("sequence",false,null,null,null,world);
+                Assert.That(action.CanInteract(root),Is.True);action.Interact(root);
+                Assert.That(world.IsInteractionCompleted("sequence"),Is.True);
+                Assert.That(log.FindQuest("test").objectives.Single().currentAmount,Is.EqualTo(1));
+                action.Interact(root);
+                Assert.That(log.FindQuest("test").objectives.Single().currentAmount,Is.EqualTo(1));
+                Assert.That(log.FindQuest("test").state,Is.EqualTo(QuestSaveState.Active));
+            }
+            finally
+            {
+                audioInstance.SetValue(null,beforeAudio);
+            }
         }
 
         private void ConfigureTemporary(int amount = 1, QuestObjectiveKind kind = QuestObjectiveKind.Interaction)

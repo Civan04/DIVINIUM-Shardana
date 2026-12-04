@@ -1,0 +1,66 @@
+{
+  "schema": "mari-ermi-village-plan-r12",
+  "status": "proposal_for_review_not_built_in_world",
+  "metresPerUnit": 1,
+  "coordinateSystem": "existing UTM32N study origin; x east, z north",
+  "originEasting": 448956.3873088457,
+  "originNorthing": 4424354.367676835,
+  "bounds": [-76, -64, 76, 66],
+  "identity": "Fishing village with secondary agriculture, abandoned for many years; linked to Mal di Ventre.",
+  "plaza": {"id":"P", "x":0, "z":0, "radius":11, "centreDecoration":null},
+  "buildings": [
+    {"id":"H1","x":23,"z":-18,"w":6.1,"d":7.1,"bearing":305,"kind":"house","condition":"riparabile","detail":"Candidata alla scelta narrativa; copertura ancora protettiva, cortile invaso ai bordi."},
+    {"id":"H2","x":40,"z":-30,"w":6.1,"d":7.1,"bearing":300,"kind":"house","condition":"tetto ceduto","detail":"Casa sul vicolo sud-est; macerie nel lotto, non sul passaggio."},
+    {"id":"H3","x":17,"z":-43,"w":6.1,"d":7.1,"bearing":350,"kind":"house","condition":"rudere","detail":"Murature basse e corte con vegetazione spontanea."},
+    {"id":"H4","x":-10,"z":-32,"w":6.1,"d":7.1,"bearing":70,"kind":"house","condition":"lesionata","detail":"Affaccio sul vicolo meridionale; orto non più coltivato sul retro."},
+    {"id":"H5","x":-32,"z":-39,"w":6.1,"d":7.1,"bearing":55,"kind":"house","condition":"tetto ceduto","detail":"Casa agricola presso il recinto dismesso."},
+    {"id":"H6","x":-43,"z":-15,"w":6.1,"d":7.1,"bearing":85,"kind":"house","condition":"lesionata","detail":"Abitazione del nucleo dei pescatori, con corte di lavoro a ovest."},
+    {"id":"H7","x":-35,"z":13,"w":6.1,"d":7.1,"bearing":110,"kind":"house","condition":"rudere","detail":"Resti di casa vicino al deposito; vegetazione negli spazi crollati."},
+    {"id":"H8","x":-38,"z":36,"w":6.1,"d":7.1,"bearing":120,"kind":"house","condition":"tetto ceduto","detail":"Casa del vicolo nord-ovest; vecchio cortile delimitato da muri bassi."},
+    {"id":"H9","x":-13,"z":39,"w":6.1,"d":7.1,"bearing":180,"kind":"house","condition":"lesionata","detail":"Abitazione dietro la casa comune, con orto abbandonato."},
+    {"id":"H10","x":15,"z":36,"w":6.1,"d":7.1,"bearing":205,"kind":"house","condition":"rudere","detail":"Casa sul vicolo orientale del mercato; imposte, travi e porzioni di copertura mancanti nelle future varianti."},
+    {"id":"H11","x":39,"z":31,"w":6.1,"d":7.1,"bearing":225,"kind":"house","condition":"tetto ceduto","detail":"Abitazione con corte condivisa e passaggio laterale."},
+    {"id":"H12","x":44,"z":8,"w":6.1,"d":7.1,"bearing":265,"kind":"house","condition":"lesionata","detail":"Prima casa visibile arrivando dal bivio; nessun nuovo servizio attivo."},
+    {"id":"CC","x":-17,"z":17,"w":9,"d":9,"bearing":135,"kind":"civic","condition":"da modellare","detail":"Casa comune con funzione di municipio, sobria e di un solo piano; edificio distinto senza monumentalità."},
+    {"id":"ME","x":5,"z":21,"w":13,"d":5.5,"bearing":180,"kind":"market","condition":"da modellare","detail":"Un solo mercato: tettoia e pochi banchi abbandonati; non un negozio funzionante."},
+    {"id":"DP","x":-57,"z":4,"w":8,"d":8,"bearing":90,"kind":"fishing","condition":"da modellare","detail":"Deposito delle reti e degli attrezzi; identità marinara, nessun nuovo interno previsto."}
+  ],
+  "roads": [
+    {"id":"V1","width":3.6,"points":[[8,1],[18,3],[29,0],[39,-2],[53,0],[66.1974,3.5514],[76,3]],"detail":"Via principale verso il bivio esistente; nessun nuovo collegamento alla riva R."},
+    {"id":"V2","width":3.1,"points":[[-7,5],[-20,4],[-34,0],[-47,-3],[-63,-4]],"detail":"Via dei pescatori fino alla corte di lavoro e al deposito."},
+    {"id":"V3","width":2.8,"points":[[-4,8],[-9,26],[-22,29],[-31,25],[-47,25]],"detail":"Vicolo nord-ovest, con allargamento dietro la casa comune."},
+    {"id":"V4","width":2.8,"points":[[6,7],[15,17],[24,23],[29,36],[27,50]],"detail":"Vicolo del mercato; termina nel nucleo delle case, non in un nuovo percorso."},
+    {"id":"V5","width":3.0,"points":[[4,-8],[7,-20],[1,-30],[4,-43],[0,-52]],"detail":"Via degli orti, più consumata e invasa ai margini."},
+    {"id":"V6","width":2.5,"points":[[-6,-7],[-21,-20],[-32,-25],[-45,-26]],"detail":"Vicolo sud-ovest tra abitazioni, recinto e lavoro agricolo."},
+    {"id":"V7","width":2.2,"points":[[10,-21],[21,-29],[32,-24],[47,-21],[51,-8]],"detail":"Passaggio secondario sud-est, tracciato discontinuo nell'erba."},
+    {"id":"V8","width":2.2,"points":[[29,1],[31,11],[26,19]],"detail":"Vicolo laterale orientale; raccorda due vie senza attraversare le case."}
+  ],
+  "spaces": [
+    {"id":"L1","kind":"work","x":-57,"z":-15,"w":16,"d":12,"detail":"Stenditoi delle reti, resti di cordame e banco basso; disposizione proposta, modelli ancora da concordare."},
+    {"id":"L2","kind":"work","x":-22,"z":-47,"w":10,"d":8,"detail":"Spazio agricolo condiviso con resti di attrezzi e tettoia, fuori dal vicolo."},
+    {"id":"C1","kind":"court","x":22,"z":-11,"w":10,"d":5,"detail":"Corte della casa candidata; ingresso libero e vegetazione concentrata sul perimetro."},
+    {"id":"C2","kind":"court","x":-37,"z":27,"w":14,"d":7,"detail":"Corte condivisa nord-ovest, muretti parzialmente ceduti e varco sul vicolo."},
+    {"id":"C3","kind":"court","x":41,"z":20,"w":13,"d":8,"detail":"Cortile orientale con passaggio tra le case e vecchi supporti in legno."},
+    {"id":"O1","kind":"garden","x":-13,"z":51,"w":17,"d":9,"detail":"Orti abbandonati: solchi appena leggibili e vegetazione spontanea, non coltivazioni attive."},
+    {"id":"O2","kind":"garden","x":-10,"z":-43,"w":8,"d":11,"detail":"Piccolo orto domestico delimitato da pietre, invaso ai margini."},
+    {"id":"R1","kind":"fence","x":-40,"z":-49,"w":15,"d":10,"detail":"Recinto dismesso con parti mancanti, senza animali o ricompense."}
+  ],
+  "doorConnections": {
+    "H1":[23,3],"H2":[34,-23.6],"H3":[4,-41],"H4":[2.5,-34],"H5":[-29,-24],"H6":[-35,0],
+    "H7":[-29,2],"H8":[-35,25],"H9":[-15,28],"H10":[23,23],"H11":[28,31],"H12":[31,9],
+    "CC":[-7,7],"ME":[5,9],"DP":[-49,-2]
+  },
+  "vegetation": [
+    {"id":"VN","kind":"wood","points":[[-69,59],[-60,64],[65,64],[67,51],[52,48],[43,50],[31,58],[1,60],[-25,59],[-47,49]],"detail":"Margine boschivo nord da infittire in profondita; la massa prosegue oltre il dettaglio di questa pianta."},
+    {"id":"VS","kind":"wood","points":[[-69,-61],[67,-61],[64,-42],[54,-37],[50,-49],[34,-54],[14,-56],[-5,-59],[-25,-57],[-53,-58]],"detail":"Bosco meridionale, fuori da orti e recinti; mantenere una transizione irregolare."},
+    {"id":"VE","kind":"wood","points":[[60,53],[72,57],[73,15],[64,13],[59,29]],"detail":"Bosco orientale con apertura libera verso il bivio."},
+    {"id":"A1","kind":"scrub","points":[[-29,8],[-24,13],[-28,23],[-33,20],[-30,14]],"detail":"Macchia bassa tra casa comune e abitazioni; nuova forma vegetale ancora da approvare, non il cespuglio scartato."},
+    {"id":"A2","kind":"scrub","points":[[49,-33],[55,-30],[56,-17],[51,-14],[47,-18]],"detail":"Macchia ai margini della corte, con varchi sul vicolo."},
+    {"id":"A3","kind":"scrub","points":[[-66,13],[-60,18],[-58,31],[-63,38],[-69,25]],"detail":"Macchia sul lato del deposito, senza nascondere l'accesso."},
+    {"id":"A4","kind":"grass","points":[[-24,-3],[-14,-10],[-10,-17],[-18,-17],[-29,-10]],"detail":"Erba alta nelle aree non calpestate tra i raggi della piazza."},
+    {"id":"A5","kind":"grass","points":[[15,5],[20,8],[22,16],[17,14],[13,9]],"detail":"Erba che interrompe i margini tra via principale e mercato."},
+    {"id":"A6","kind":"grass","points":[[8,-33],[12,-29],[16,-34],[12,-39],[7,-41]],"detail":"Vegetazione spontanea sul bordo degli orti e tra le case meridionali."}
+  ],
+  "pathTreatment": {"centre":"worn compacted earth","edges":"variable width, broken soil patches and grass intrusion","secondary":"fainter discontinuous traces","noContinuousKerb":true,"noFloatingPathMeshes":true},
+  "constraints": ["Existing city, water network, regional anchors and outer-A outlets unchanged.","No fountain, cistern or monument placed without discussion.","All buildings abandoned; intact house is a reusable source model, not a pristine occupied building in the village.","No new services, campaign exits, quests or freely accessible narrative shore R.","Wood margins and local building positions are proposals awaiting review."]
+}

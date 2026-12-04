@@ -380,3 +380,12 @@ MonoBehaviour:
       worldEnd: {x: -38, y: 110.6}
       mapStart: {x: 0.27550516, y: 0.42642498}
       mapEnd: {x: 0.26996735, y: 0.42593142}
+  - area: {fileID: 11400000, guid: 0f9dd917f100ba4798fb34831b6a130c, type: 2}
+    revealedLocationId:
+    mapRegion:
+      serializedVersion: 2
+      x: 0.22831136
+      y: 0.40802157
+      width: 0.033702828
+      height: 0.06321449
+    routeSegments: []

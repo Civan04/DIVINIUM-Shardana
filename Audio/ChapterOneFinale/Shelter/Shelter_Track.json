@@ -1,0 +1,23 @@
+{
+  "stem": "Shelter",
+  "title": "Un tetto fra le rovine",
+  "speed": 15,
+  "pattern_rows": 48,
+  "quarter_rows": 4,
+  "bar_rows": 12,
+  "time_signature": "6/8",
+  "instrument_count": 8,
+  "sample_count": 9,
+  "sample_tuning_cents": {
+    "recorder_c5.wav": -5,
+    "cello_d3.wav": -16,
+    "viola_c5.wav": 2,
+    "pizz_c4.wav": -9,
+    "harp_c4.wav": 4
+  },
+  "module_sha256": "dee3140828f19feffb3a7d97e46dbfdfddab6c0ea21c896969f0a17ad32c9aea",
+  "sample_manifest": "../../Studies/Samples/Sources.json",
+  "sample_manifest_sha256": "03aef53e4377d3d704624156638792d7f1a90592b566318ed8d8c425df5e6ebb",
+  "audio_origin": "Original score, existing CC0 VCSL/VSCO acoustic samples; native Furnace YMZ280B. No new sample sources, vocals or authenticated Sardinian recordings.",
+  "status": "integrated_for_author_audition_not_artistic_approval"
+}

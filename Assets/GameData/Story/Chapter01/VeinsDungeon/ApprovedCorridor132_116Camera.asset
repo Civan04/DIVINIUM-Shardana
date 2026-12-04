@@ -12,8 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1acd38f984c258f0395f5d52436a8e60, type: 3}
   m_Name: ApprovedCorridor132_116Camera
   m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Gameplay.CameraProfile
-  worldOffset: {x: 0, y: 2.7, z: -3.5}
+  worldOffset: {x: -0, y: 2.7, z: -3.5}
   lookOffset: {x: 0, y: 1.1, z: 0}
   fieldOfView: 60
   positionSharpness: 7
   rotationSharpness: 8
+  nearPlaneCutawayMargin: 0

@@ -1,0 +1,3146 @@
+{
+  "schema": "mari-ermi-furnishing-layout-r18",
+  "status": "implemented_in_study",
+  "approved": true,
+  "damageModelsCreated": true,
+  "metresPerUnit": 1,
+  "originEasting": 448956.3873088457,
+  "originNorthing": 4424354.367676835,
+  "sources": [
+    {
+      "path": "Docs/Design/Territorio_1a1/Mari_Ermi_12.json",
+      "sha256": "c3a57e4c2d95be088abcaa2b421773a6b4786f5dba724ac66710ec4a3f9a5224"
+    },
+    {
+      "path": "Assets/Art/Environment/TerritoryStudy/VillageAssembly.json",
+      "sha256": "df0970ea8042bc639ea23b042f4d86dde72ecd75cb9b29379a0032e6218a4591"
+    },
+    {
+      "path": "Assets/Art/Environment/TerritoryStudy/VillageLife.json",
+      "sha256": "62b888be1249331dacf55ade2cd348d4590b7248405dff5bdb969c12e960009e"
+    },
+    {
+      "path": "Assets/Art/Environment/TerritoryStudy/Landscape.json",
+      "sha256": "ce124c960a6e04121bcd2273a0eaffbd6967642bc7730bbfb4b8c97e63d73434"
+    },
+    {
+      "path": "Assets/Art/Environment/Chapter01/MariErmi/VillageBoundaryProps.json",
+      "sha256": "a8162e7f582a84cae5be8af304353cdfb9977f8805d7e569bfc815ef32ead254"
+    },
+    {
+      "path": "Assets/Art/Environment/Chapter01/MariErmi/FoliageShrubPrototype.json",
+      "sha256": "c120d19289037616254a51769dd46ed2ead51fe2fae06f1d9074b140f18520cd"
+    }
+  ],
+  "variants": {
+    "P0": {
+      "label": "Integra, consumata",
+      "detail": "Modello madre approvato. Pali e traverse ancora in posizione, con il legno già coerente con il villaggio."
+    },
+    "P1": {
+      "label": "Pali spezzati",
+      "detail": "Tre o quattro pali centrali spezzati a quote diverse; traverse ancora sostenute. Nessun pezzo sospeso e nessun taglio uniforme."
+    },
+    "P2": {
+      "label": "Campata ceduta",
+      "detail": "Montanti bassi e parte della campata poggiata sul terreno verso l'esterno. Il materiale caduto resta fuori da strade e passaggi."
+    },
+    "PX": {
+      "label": "Tratto scomparso",
+      "detail": "Assenza della campata, non un nuovo modello. Lascia leggere il deterioramento del perimetro e rispetta gli alberi già presenti."
+    },
+    "L0": {
+      "label": "Integro, spento",
+      "detail": "Modello madre approvato. Resta spento nella scena abbandonata; l'eventuale accensione della base non è implementata da questa pianta."
+    },
+    "L1": {
+      "label": "Lanterna mancante",
+      "detail": "Palo e braccio restano; gancio deformato e lanterna perduta. Eventuali resti sono raccolti alla base, sul lato fuori dal passaggio."
+    },
+    "L2": {
+      "label": "Palo spezzato",
+      "detail": "Moncone di circa 40 cm e parte superiore poggiata a terra verso l'esterno. Nessun elemento galleggiante e nessun crollo su una via."
+    }
+  },
+  "palisades": [
+    {
+      "id": "T1",
+      "kind": "palisade",
+      "label": "Margine nord-est",
+      "points": [
+        [
+          65,
+          7
+        ],
+        [
+          64,
+          20
+        ],
+        [
+          57,
+          39
+        ],
+        [
+          48,
+          48
+        ]
+      ],
+      "labelAt": [
+        70,
+        26
+      ],
+      "modules": [
+        {
+          "x": 64.864,
+          "z": 8.765,
+          "yaw": -94.399,
+          "variant": "P0",
+          "outward": [
+            0.99705,
+            0.0767
+          ]
+        },
+        {
+          "x": 64.593,
+          "z": 12.294,
+          "yaw": -94.399,
+          "variant": "P0",
+          "outward": [
+            0.99705,
+            0.0767
+          ]
+        },
+        {
+          "x": 64.321,
+          "z": 15.823,
+          "yaw": -94.399,
+          "variant": "P0",
+          "outward": [
+            0.99705,
+            0.0767
+          ]
+        },
+        {
+          "x": 64.05,
+          "z": 19.352,
+          "yaw": -94.399,
+          "variant": "P0",
+          "outward": [
+            0.99705,
+            0.0767
+          ]
+        },
+        {
+          "x": 63.001,
+          "z": 22.712,
+          "yaw": -110.225,
+          "variant": "PX",
+          "outward": [
+            0.93834,
+            0.34571
+          ]
+        },
+        {
+          "x": 61.777,
+          "z": 26.033,
+          "yaw": -110.225,
+          "variant": "P1",
+          "outward": [
+            0.93834,
+            0.34571
+          ]
+        },
+        {
+          "x": 60.554,
+          "z": 29.354,
+          "yaw": -110.225,
+          "variant": "P2",
+          "outward": [
+            0.93834,
+            0.34571
+          ]
+        },
+        {
+          "x": 59.33,
+          "z": 32.676,
+          "yaw": -110.225,
+          "variant": "P2",
+          "outward": [
+            0.93834,
+            0.34571
+          ]
+        },
+        {
+          "x": 58.106,
+          "z": 35.997,
+          "yaw": -110.225,
+          "variant": "P1",
+          "outward": [
+            0.93834,
+            0.34571
+          ]
+        },
+        {
+          "x": 56.76,
+          "z": 39.24,
+          "yaw": -131.09,
+          "variant": "P0",
+          "outward": [
+            0.75367,
+            0.65725
+          ]
+        },
+        {
+          "x": 54.257,
+          "z": 41.743,
+          "yaw": -135,
+          "variant": "P0",
+          "outward": [
+            0.70711,
+            0.70711
+          ]
+        },
+        {
+          "x": 51.754,
+          "z": 44.246,
+          "yaw": -135,
+          "variant": "P0",
+          "outward": [
+            0.70711,
+            0.70711
+          ]
+        },
+        {
+          "x": 49.251,
+          "z": 46.749,
+          "yaw": -135,
+          "variant": "P0",
+          "outward": [
+            0.70711,
+            0.70711
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T2",
+      "kind": "palisade",
+      "label": "Margine nord-est alto",
+      "points": [
+        [
+          48,
+          48
+        ],
+        [
+          27,
+          56
+        ],
+        [
+          1,
+          58
+        ]
+      ],
+      "labelAt": [
+        41,
+        61
+      ],
+      "modules": [
+        {
+          "x": 46.38,
+          "z": 48.617,
+          "yaw": -159.146,
+          "variant": "P0",
+          "outward": [
+            0.356,
+            0.93449
+          ]
+        },
+        {
+          "x": 43.139,
+          "z": 49.852,
+          "yaw": -159.146,
+          "variant": "P0",
+          "outward": [
+            0.356,
+            0.93449
+          ]
+        },
+        {
+          "x": 39.898,
+          "z": 51.086,
+          "yaw": -159.146,
+          "variant": "P1",
+          "outward": [
+            0.356,
+            0.93449
+          ]
+        },
+        {
+          "x": 36.658,
+          "z": 52.321,
+          "yaw": -159.146,
+          "variant": "P1",
+          "outward": [
+            0.356,
+            0.93449
+          ]
+        },
+        {
+          "x": 33.417,
+          "z": 53.555,
+          "yaw": -159.146,
+          "variant": "P2",
+          "outward": [
+            0.356,
+            0.93449
+          ]
+        },
+        {
+          "x": 30.177,
+          "z": 54.79,
+          "yaw": -159.146,
+          "variant": "P2",
+          "outward": [
+            0.356,
+            0.93449
+          ]
+        },
+        {
+          "x": 26.932,
+          "z": 56.005,
+          "yaw": -168.507,
+          "variant": "P1",
+          "outward": [
+            0.19925,
+            0.97995
+          ]
+        },
+        {
+          "x": 23.474,
+          "z": 56.271,
+          "yaw": -175.601,
+          "variant": "P0",
+          "outward": [
+            0.0767,
+            0.99705
+          ]
+        },
+        {
+          "x": 20.017,
+          "z": 56.537,
+          "yaw": -175.601,
+          "variant": "P0",
+          "outward": [
+            0.0767,
+            0.99705
+          ]
+        },
+        {
+          "x": 16.559,
+          "z": 56.803,
+          "yaw": -175.601,
+          "variant": "P0",
+          "outward": [
+            0.0767,
+            0.99705
+          ]
+        },
+        {
+          "x": 13.102,
+          "z": 57.069,
+          "yaw": -175.601,
+          "variant": "P0",
+          "outward": [
+            0.0767,
+            0.99705
+          ]
+        },
+        {
+          "x": 9.644,
+          "z": 57.335,
+          "yaw": -175.601,
+          "variant": "P0",
+          "outward": [
+            0.0767,
+            0.99705
+          ]
+        },
+        {
+          "x": 6.186,
+          "z": 57.601,
+          "yaw": -175.601,
+          "variant": "P1",
+          "outward": [
+            0.0767,
+            0.99705
+          ]
+        },
+        {
+          "x": 2.729,
+          "z": 57.867,
+          "yaw": -175.601,
+          "variant": "P1",
+          "outward": [
+            0.0767,
+            0.99705
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T3",
+      "kind": "palisade",
+      "label": "Margine nord",
+      "points": [
+        [
+          1,
+          58
+        ],
+        [
+          -25,
+          58
+        ],
+        [
+          -47,
+          47
+        ]
+      ],
+      "labelAt": [
+        -23,
+        65
+      ],
+      "modules": [
+        {
+          "x": -0.807,
+          "z": 58,
+          "yaw": -180,
+          "variant": "P1",
+          "outward": [
+            0,
+            1
+          ]
+        },
+        {
+          "x": -4.421,
+          "z": 58,
+          "yaw": -180,
+          "variant": "P1",
+          "outward": [
+            0,
+            1
+          ]
+        },
+        {
+          "x": -8.035,
+          "z": 58,
+          "yaw": -180,
+          "variant": "P2",
+          "outward": [
+            0,
+            1
+          ]
+        },
+        {
+          "x": -11.649,
+          "z": 58,
+          "yaw": -180,
+          "variant": "P2",
+          "outward": [
+            0,
+            1
+          ]
+        },
+        {
+          "x": -15.263,
+          "z": 58,
+          "yaw": -180,
+          "variant": "P1",
+          "outward": [
+            0,
+            1
+          ]
+        },
+        {
+          "x": -18.877,
+          "z": 58,
+          "yaw": -180,
+          "variant": "P0",
+          "outward": [
+            0,
+            1
+          ]
+        },
+        {
+          "x": -22.491,
+          "z": 58,
+          "yaw": -180,
+          "variant": "P0",
+          "outward": [
+            0,
+            1
+          ]
+        },
+        {
+          "x": -25.989,
+          "z": 57.506,
+          "yaw": 153.435,
+          "variant": "P0",
+          "outward": [
+            -0.44721,
+            0.89443
+          ]
+        },
+        {
+          "x": -29.221,
+          "z": 55.889,
+          "yaw": 153.435,
+          "variant": "P0",
+          "outward": [
+            -0.44721,
+            0.89443
+          ]
+        },
+        {
+          "x": -32.454,
+          "z": 54.273,
+          "yaw": 153.435,
+          "variant": "P0",
+          "outward": [
+            -0.44721,
+            0.89443
+          ]
+        },
+        {
+          "x": -35.686,
+          "z": 52.657,
+          "yaw": 153.435,
+          "variant": "P1",
+          "outward": [
+            -0.44721,
+            0.89443
+          ]
+        },
+        {
+          "x": -38.919,
+          "z": 51.041,
+          "yaw": 153.435,
+          "variant": "P1",
+          "outward": [
+            -0.44721,
+            0.89443
+          ]
+        },
+        {
+          "x": -42.151,
+          "z": 49.424,
+          "yaw": 153.435,
+          "variant": "P2",
+          "outward": [
+            -0.44721,
+            0.89443
+          ]
+        },
+        {
+          "x": -45.384,
+          "z": 47.808,
+          "yaw": 153.435,
+          "variant": "P2",
+          "outward": [
+            -0.44721,
+            0.89443
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T4",
+      "kind": "palisade",
+      "label": "Margine nord-ovest",
+      "points": [
+        [
+          -47,
+          47
+        ],
+        [
+          -61,
+          40
+        ],
+        [
+          -68,
+          21
+        ],
+        [
+          -70,
+          -1
+        ]
+      ],
+      "labelAt": [
+        -76,
+        26
+      ],
+      "modules": [
+        {
+          "x": -48.526,
+          "z": 46.237,
+          "yaw": 153.435,
+          "variant": "P2",
+          "outward": [
+            -0.44721,
+            0.89443
+          ]
+        },
+        {
+          "x": -51.577,
+          "z": 44.712,
+          "yaw": 153.435,
+          "variant": "P2",
+          "outward": [
+            -0.44721,
+            0.89443
+          ]
+        },
+        {
+          "x": -54.628,
+          "z": 43.186,
+          "yaw": 153.435,
+          "variant": "P1",
+          "outward": [
+            -0.44721,
+            0.89443
+          ]
+        },
+        {
+          "x": -57.679,
+          "z": 41.661,
+          "yaw": 153.435,
+          "variant": "P0",
+          "outward": [
+            -0.44721,
+            0.89443
+          ]
+        },
+        {
+          "x": -60.73,
+          "z": 40.135,
+          "yaw": 145.271,
+          "variant": "P0",
+          "outward": [
+            -0.56969,
+            0.82186
+          ]
+        },
+        {
+          "x": -62.075,
+          "z": 37.082,
+          "yaw": 110.225,
+          "variant": "P0",
+          "outward": [
+            -0.93834,
+            0.34571
+          ]
+        },
+        {
+          "x": -63.254,
+          "z": 33.881,
+          "yaw": 110.225,
+          "variant": "P0",
+          "outward": [
+            -0.93834,
+            0.34571
+          ]
+        },
+        {
+          "x": -64.434,
+          "z": 30.68,
+          "yaw": 110.225,
+          "variant": "P0",
+          "outward": [
+            -0.93834,
+            0.34571
+          ]
+        },
+        {
+          "x": -65.613,
+          "z": 27.479,
+          "yaw": 110.225,
+          "variant": "P1",
+          "outward": [
+            -0.93834,
+            0.34571
+          ]
+        },
+        {
+          "x": -66.792,
+          "z": 24.278,
+          "yaw": 110.225,
+          "variant": "P1",
+          "outward": [
+            -0.93834,
+            0.34571
+          ]
+        },
+        {
+          "x": -67.971,
+          "z": 21.077,
+          "yaw": 103.957,
+          "variant": "P2",
+          "outward": [
+            -0.97047,
+            0.2412
+          ]
+        },
+        {
+          "x": -68.301,
+          "z": 17.685,
+          "yaw": 95.194,
+          "variant": "P2",
+          "outward": [
+            -0.99589,
+            0.09054
+          ]
+        },
+        {
+          "x": -68.61,
+          "z": 14.288,
+          "yaw": 95.194,
+          "variant": "P1",
+          "outward": [
+            -0.99589,
+            0.09054
+          ]
+        },
+        {
+          "x": -68.919,
+          "z": 10.89,
+          "yaw": 95.194,
+          "variant": "P0",
+          "outward": [
+            -0.99589,
+            0.09054
+          ]
+        },
+        {
+          "x": -69.228,
+          "z": 7.493,
+          "yaw": 95.194,
+          "variant": "P0",
+          "outward": [
+            -0.99589,
+            0.09054
+          ]
+        },
+        {
+          "x": -69.537,
+          "z": 4.096,
+          "yaw": 95.194,
+          "variant": "P0",
+          "outward": [
+            -0.99589,
+            0.09054
+          ]
+        },
+        {
+          "x": -69.846,
+          "z": 0.699,
+          "yaw": 95.194,
+          "variant": "P0",
+          "outward": [
+            -0.99589,
+            0.09054
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T5",
+      "kind": "palisade",
+      "label": "Margine sud-ovest",
+      "points": [
+        [
+          -70,
+          -7
+        ],
+        [
+          -69,
+          -31
+        ],
+        [
+          -62,
+          -49
+        ],
+        [
+          -51,
+          -57
+        ]
+      ],
+      "labelAt": [
+        -76,
+        -31
+      ],
+      "modules": [
+        {
+          "x": -69.926,
+          "z": -8.778,
+          "yaw": 87.614,
+          "variant": "P1",
+          "outward": [
+            -0.99913,
+            -0.04163
+          ]
+        },
+        {
+          "x": -69.778,
+          "z": -12.333,
+          "yaw": 87.614,
+          "variant": "P0",
+          "outward": [
+            -0.99913,
+            -0.04163
+          ]
+        },
+        {
+          "x": -69.63,
+          "z": -15.888,
+          "yaw": 87.614,
+          "variant": "P0",
+          "outward": [
+            -0.99913,
+            -0.04163
+          ]
+        },
+        {
+          "x": -69.482,
+          "z": -19.444,
+          "yaw": 87.614,
+          "variant": "P0",
+          "outward": [
+            -0.99913,
+            -0.04163
+          ]
+        },
+        {
+          "x": -69.333,
+          "z": -22.999,
+          "yaw": 87.614,
+          "variant": "P0",
+          "outward": [
+            -0.99913,
+            -0.04163
+          ]
+        },
+        {
+          "x": -69.185,
+          "z": -26.555,
+          "yaw": 87.614,
+          "variant": "P0",
+          "outward": [
+            -0.99913,
+            -0.04163
+          ]
+        },
+        {
+          "x": -69.037,
+          "z": -30.11,
+          "yaw": 87.614,
+          "variant": "P1",
+          "outward": [
+            -0.99913,
+            -0.04163
+          ]
+        },
+        {
+          "x": -68.033,
+          "z": -33.486,
+          "yaw": 68.749,
+          "variant": "P1",
+          "outward": [
+            -0.932,
+            -0.36245
+          ]
+        },
+        {
+          "x": -66.743,
+          "z": -36.803,
+          "yaw": 68.749,
+          "variant": "P2",
+          "outward": [
+            -0.932,
+            -0.36245
+          ]
+        },
+        {
+          "x": -65.454,
+          "z": -40.119,
+          "yaw": 68.749,
+          "variant": "P2",
+          "outward": [
+            -0.932,
+            -0.36245
+          ]
+        },
+        {
+          "x": -64.164,
+          "z": -43.436,
+          "yaw": 68.749,
+          "variant": "P1",
+          "outward": [
+            -0.932,
+            -0.36245
+          ]
+        },
+        {
+          "x": -62.874,
+          "z": -46.752,
+          "yaw": 68.749,
+          "variant": "P0",
+          "outward": [
+            -0.932,
+            -0.36245
+          ]
+        },
+        {
+          "x": -61.073,
+          "z": -49.675,
+          "yaw": 36.027,
+          "variant": "P0",
+          "outward": [
+            -0.58817,
+            -0.80874
+          ]
+        },
+        {
+          "x": -58.195,
+          "z": -51.768,
+          "yaw": 36.027,
+          "variant": "P0",
+          "outward": [
+            -0.58817,
+            -0.80874
+          ]
+        },
+        {
+          "x": -55.317,
+          "z": -53.861,
+          "yaw": 36.027,
+          "variant": "P0",
+          "outward": [
+            -0.58817,
+            -0.80874
+          ]
+        },
+        {
+          "x": -52.439,
+          "z": -55.954,
+          "yaw": 36.027,
+          "variant": "P0",
+          "outward": [
+            -0.58817,
+            -0.80874
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T6",
+      "kind": "palisade",
+      "label": "Margine degli orti",
+      "points": [
+        [
+          -51,
+          -57
+        ],
+        [
+          -27,
+          -58
+        ],
+        [
+          -2,
+          -59
+        ]
+      ],
+      "labelAt": [
+        -28,
+        -65
+      ],
+      "modules": [
+        {
+          "x": -49.25,
+          "z": -57.073,
+          "yaw": 2.386,
+          "variant": "P0",
+          "outward": [
+            -0.04163,
+            -0.99913
+          ]
+        },
+        {
+          "x": -45.75,
+          "z": -57.219,
+          "yaw": 2.386,
+          "variant": "P0",
+          "outward": [
+            -0.04163,
+            -0.99913
+          ]
+        },
+        {
+          "x": -42.25,
+          "z": -57.365,
+          "yaw": 2.386,
+          "variant": "P0",
+          "outward": [
+            -0.04163,
+            -0.99913
+          ]
+        },
+        {
+          "x": -38.75,
+          "z": -57.51,
+          "yaw": 2.386,
+          "variant": "P0",
+          "outward": [
+            -0.04163,
+            -0.99913
+          ]
+        },
+        {
+          "x": -35.251,
+          "z": -57.656,
+          "yaw": 2.386,
+          "variant": "P1",
+          "outward": [
+            -0.04163,
+            -0.99913
+          ]
+        },
+        {
+          "x": -31.751,
+          "z": -57.802,
+          "yaw": 2.386,
+          "variant": "P1",
+          "outward": [
+            -0.04163,
+            -0.99913
+          ]
+        },
+        {
+          "x": -28.251,
+          "z": -57.948,
+          "yaw": 2.386,
+          "variant": "P2",
+          "outward": [
+            -0.04163,
+            -0.99913
+          ]
+        },
+        {
+          "x": -24.751,
+          "z": -58.09,
+          "yaw": 2.291,
+          "variant": "P2",
+          "outward": [
+            -0.03997,
+            -0.9992
+          ]
+        },
+        {
+          "x": -21.251,
+          "z": -58.23,
+          "yaw": 2.291,
+          "variant": "P1",
+          "outward": [
+            -0.03997,
+            -0.9992
+          ]
+        },
+        {
+          "x": -17.751,
+          "z": -58.37,
+          "yaw": 2.291,
+          "variant": "P0",
+          "outward": [
+            -0.03997,
+            -0.9992
+          ]
+        },
+        {
+          "x": -14.25,
+          "z": -58.51,
+          "yaw": 2.291,
+          "variant": "P0",
+          "outward": [
+            -0.03997,
+            -0.9992
+          ]
+        },
+        {
+          "x": -10.75,
+          "z": -58.65,
+          "yaw": 2.291,
+          "variant": "P0",
+          "outward": [
+            -0.03997,
+            -0.9992
+          ]
+        },
+        {
+          "x": -7.25,
+          "z": -58.79,
+          "yaw": 2.291,
+          "variant": "P0",
+          "outward": [
+            -0.03997,
+            -0.9992
+          ]
+        },
+        {
+          "x": -3.75,
+          "z": -58.93,
+          "yaw": 2.291,
+          "variant": "P0",
+          "outward": [
+            -0.03997,
+            -0.9992
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T7",
+      "kind": "palisade",
+      "label": "Margine meridionale",
+      "points": [
+        [
+          -2,
+          -59
+        ],
+        [
+          22,
+          -56
+        ],
+        [
+          45,
+          -50
+        ],
+        [
+          60,
+          -38
+        ]
+      ],
+      "labelAt": [
+        27,
+        -65
+      ],
+      "modules": [
+        {
+          "x": -0.246,
+          "z": -58.781,
+          "yaw": -7.125,
+          "variant": "P0",
+          "outward": [
+            0.12403,
+            -0.99228
+          ]
+        },
+        {
+          "x": 3.262,
+          "z": -58.342,
+          "yaw": -7.125,
+          "variant": "P0",
+          "outward": [
+            0.12403,
+            -0.99228
+          ]
+        },
+        {
+          "x": 6.769,
+          "z": -57.904,
+          "yaw": -7.125,
+          "variant": "P1",
+          "outward": [
+            0.12403,
+            -0.99228
+          ]
+        },
+        {
+          "x": 10.277,
+          "z": -57.465,
+          "yaw": -7.125,
+          "variant": "P1",
+          "outward": [
+            0.12403,
+            -0.99228
+          ]
+        },
+        {
+          "x": 13.785,
+          "z": -57.027,
+          "yaw": -7.125,
+          "variant": "P2",
+          "outward": [
+            0.12403,
+            -0.99228
+          ]
+        },
+        {
+          "x": 17.293,
+          "z": -56.588,
+          "yaw": -7.125,
+          "variant": "P2",
+          "outward": [
+            0.12403,
+            -0.99228
+          ]
+        },
+        {
+          "x": 20.8,
+          "z": -56.15,
+          "yaw": -7.125,
+          "variant": "P1",
+          "outward": [
+            0.12403,
+            -0.99228
+          ]
+        },
+        {
+          "x": 24.251,
+          "z": -55.413,
+          "yaw": -14.621,
+          "variant": "P0",
+          "outward": [
+            0.25242,
+            -0.96762
+          ]
+        },
+        {
+          "x": 27.671,
+          "z": -54.521,
+          "yaw": -14.621,
+          "variant": "P0",
+          "outward": [
+            0.25242,
+            -0.96762
+          ]
+        },
+        {
+          "x": 31.092,
+          "z": -53.628,
+          "yaw": -14.621,
+          "variant": "P0",
+          "outward": [
+            0.25242,
+            -0.96762
+          ]
+        },
+        {
+          "x": 34.512,
+          "z": -52.736,
+          "yaw": -14.621,
+          "variant": "P0",
+          "outward": [
+            0.25242,
+            -0.96762
+          ]
+        },
+        {
+          "x": 37.933,
+          "z": -51.844,
+          "yaw": -14.621,
+          "variant": "P0",
+          "outward": [
+            0.25242,
+            -0.96762
+          ]
+        },
+        {
+          "x": 41.354,
+          "z": -50.951,
+          "yaw": -14.621,
+          "variant": "P1",
+          "outward": [
+            0.25242,
+            -0.96762
+          ]
+        },
+        {
+          "x": 44.774,
+          "z": -50.059,
+          "yaw": -20.965,
+          "variant": "P1",
+          "outward": [
+            0.3578,
+            -0.9338
+          ]
+        },
+        {
+          "x": 47.578,
+          "z": -47.937,
+          "yaw": -38.66,
+          "variant": "PX",
+          "outward": [
+            0.6247,
+            -0.78087
+          ]
+        },
+        {
+          "x": 50.339,
+          "z": -45.729,
+          "yaw": -38.66,
+          "variant": "PX",
+          "outward": [
+            0.6247,
+            -0.78087
+          ]
+        },
+        {
+          "x": 53.099,
+          "z": -43.521,
+          "yaw": -38.66,
+          "variant": "P1",
+          "outward": [
+            0.6247,
+            -0.78087
+          ]
+        },
+        {
+          "x": 55.859,
+          "z": -41.312,
+          "yaw": -38.66,
+          "variant": "PX",
+          "outward": [
+            0.6247,
+            -0.78087
+          ]
+        },
+        {
+          "x": 58.62,
+          "z": -39.104,
+          "yaw": -38.66,
+          "variant": "P0",
+          "outward": [
+            0.6247,
+            -0.78087
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T8",
+      "kind": "palisade",
+      "label": "Margine sud-est",
+      "points": [
+        [
+          60,
+          -38
+        ],
+        [
+          65,
+          -18
+        ],
+        [
+          65,
+          -1
+        ]
+      ],
+      "labelAt": [
+        72,
+        -22
+      ],
+      "modules": [
+        {
+          "x": 60.415,
+          "z": -36.341,
+          "yaw": -75.964,
+          "variant": "P1",
+          "outward": [
+            0.97014,
+            -0.24254
+          ]
+        },
+        {
+          "x": 61.244,
+          "z": -33.024,
+          "yaw": -75.964,
+          "variant": "P1",
+          "outward": [
+            0.97014,
+            -0.24254
+          ]
+        },
+        {
+          "x": 62.073,
+          "z": -29.706,
+          "yaw": -75.964,
+          "variant": "P2",
+          "outward": [
+            0.97014,
+            -0.24254
+          ]
+        },
+        {
+          "x": 62.903,
+          "z": -26.389,
+          "yaw": -75.964,
+          "variant": "P2",
+          "outward": [
+            0.97014,
+            -0.24254
+          ]
+        },
+        {
+          "x": 63.732,
+          "z": -23.071,
+          "yaw": -75.964,
+          "variant": "P1",
+          "outward": [
+            0.97014,
+            -0.24254
+          ]
+        },
+        {
+          "x": 64.562,
+          "z": -19.754,
+          "yaw": -75.964,
+          "variant": "P0",
+          "outward": [
+            0.97014,
+            -0.24254
+          ]
+        },
+        {
+          "x": 65,
+          "z": -16.388,
+          "yaw": -90,
+          "variant": "P0",
+          "outward": [
+            1,
+            0
+          ]
+        },
+        {
+          "x": 65,
+          "z": -12.969,
+          "yaw": -90,
+          "variant": "P0",
+          "outward": [
+            1,
+            0
+          ]
+        },
+        {
+          "x": 65,
+          "z": -9.549,
+          "yaw": -90,
+          "variant": "P0",
+          "outward": [
+            1,
+            0
+          ]
+        },
+        {
+          "x": 65,
+          "z": -6.129,
+          "yaw": -90,
+          "variant": "P0",
+          "outward": [
+            1,
+            0
+          ]
+        },
+        {
+          "x": 65,
+          "z": -2.71,
+          "yaw": -90,
+          "variant": "P1",
+          "outward": [
+            1,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "lamps": [
+    {
+      "id": "L01",
+      "kind": "lamp",
+      "label": "Ingresso orientale",
+      "x": 60,
+      "z": -1.7,
+      "yaw": -105.061,
+      "variant": "L0",
+      "fall": [
+        1,
+        0
+      ],
+      "lit": false
+    },
+    {
+      "id": "L02",
+      "kind": "lamp",
+      "label": "Bordo orientale della piazza",
+      "x": 12.4,
+      "z": -2,
+      "yaw": -101.31,
+      "variant": "L0",
+      "fall": [
+        1,
+        0
+      ],
+      "lit": false
+    },
+    {
+      "id": "L03",
+      "kind": "lamp",
+      "label": "Accesso alla casa comune",
+      "x": -11,
+      "z": 8.5,
+      "yaw": -105.945,
+      "variant": "L0",
+      "fall": [
+        -1,
+        0
+      ],
+      "lit": false
+    },
+    {
+      "id": "L04",
+      "kind": "lamp",
+      "label": "Lato del mercato",
+      "x": 14.2,
+      "z": 22,
+      "yaw": 136.123,
+      "variant": "L0",
+      "fall": [
+        1,
+        0
+      ],
+      "lit": false
+    },
+    {
+      "id": "L05",
+      "kind": "lamp",
+      "label": "Vicinanza della corte C1, senza scegliere il rifugio narrativo",
+      "x": 15.5,
+      "z": -13.7,
+      "yaw": 16.113,
+      "variant": "L0",
+      "fall": [
+        1,
+        0
+      ],
+      "lit": false
+    },
+    {
+      "id": "L06",
+      "kind": "lamp",
+      "label": "Davanti al deposito della pesca",
+      "x": -50,
+      "z": 9.5,
+      "yaw": 109.983,
+      "variant": "L0",
+      "fall": [
+        -1,
+        0
+      ],
+      "lit": false
+    },
+    {
+      "id": "L07",
+      "kind": "lamp",
+      "label": "Via degli orti",
+      "x": -2,
+      "z": -27,
+      "yaw": 19.231,
+      "variant": "L1",
+      "fall": [
+        -1,
+        0
+      ],
+      "lit": false
+    },
+    {
+      "id": "L08",
+      "kind": "lamp",
+      "label": "Vicolo nord-ovest",
+      "x": -26.5,
+      "z": 31.5,
+      "yaw": 74.291,
+      "variant": "L1",
+      "fall": [
+        -1,
+        0
+      ],
+      "lit": false
+    },
+    {
+      "id": "L09",
+      "kind": "lamp",
+      "label": "Margine delle case nord-est",
+      "x": 48,
+      "z": 30,
+      "yaw": -167.528,
+      "variant": "L2",
+      "fall": [
+        1,
+        0
+      ],
+      "lit": false
+    },
+    {
+      "id": "L10",
+      "kind": "lamp",
+      "label": "Vicolo sud-ovest",
+      "x": -46,
+      "z": -29.3,
+      "yaw": -73.142,
+      "variant": "L2",
+      "fall": [
+        -1,
+        0
+      ],
+      "lit": false
+    }
+  ],
+  "shrubGroups": [
+    {
+      "id": "B01",
+      "kind": "shrub",
+      "label": "Macchia A1, fra casa comune e abitazioni",
+      "x": -28.33,
+      "z": 17.16,
+      "plants": [
+        {
+          "x": -27.392,
+          "z": 10.324,
+          "yaw": 126.4
+        },
+        {
+          "x": -28.155,
+          "z": 17.989,
+          "yaw": 150.3
+        },
+        {
+          "x": -26.549,
+          "z": 15.99,
+          "yaw": 105.95
+        },
+        {
+          "x": -25.172,
+          "z": 13.992,
+          "yaw": 228
+        },
+        {
+          "x": -29.865,
+          "z": 20.109,
+          "yaw": 287.72
+        },
+        {
+          "x": -32.091,
+          "z": 20.538,
+          "yaw": 204.69
+        },
+        {
+          "x": -27.736,
+          "z": 21.884,
+          "yaw": 119.58
+        },
+        {
+          "x": -29.703,
+          "z": 16.479,
+          "yaw": 64.13
+        }
+      ]
+    },
+    {
+      "id": "B02",
+      "kind": "shrub",
+      "label": "Macchia A2, margine sud-est",
+      "x": 52.09,
+      "z": -22.28,
+      "plants": [
+        {
+          "x": 50.881,
+          "z": -25.285,
+          "yaw": 305.57
+        },
+        {
+          "x": 50.846,
+          "z": -30.354,
+          "yaw": 33.94
+        },
+        {
+          "x": 52.848,
+          "z": -18.713,
+          "yaw": 200.95
+        },
+        {
+          "x": 51.873,
+          "z": -22.836,
+          "yaw": 241.18
+        },
+        {
+          "x": 53.535,
+          "z": -20.986,
+          "yaw": 127.78
+        },
+        {
+          "x": 54.639,
+          "z": -22.776,
+          "yaw": 298.11
+        },
+        {
+          "x": 53.476,
+          "z": -15.91,
+          "yaw": 107.99
+        },
+        {
+          "x": 48.653,
+          "z": -21.388,
+          "yaw": 290.1
+        }
+      ]
+    },
+    {
+      "id": "B03",
+      "kind": "shrub",
+      "label": "Macchia A3, lato del deposito",
+      "x": -62.68,
+      "z": 23.45,
+      "plants": [
+        {
+          "x": -65.524,
+          "z": 21.754,
+          "yaw": 309.36
+        },
+        {
+          "x": -62.88,
+          "z": 20.73,
+          "yaw": 322.57
+        },
+        {
+          "x": -58.859,
+          "z": 26.975,
+          "yaw": 225.91
+        },
+        {
+          "x": -60.281,
+          "z": 18.913,
+          "yaw": 88.08
+        },
+        {
+          "x": -61.667,
+          "z": 28.39,
+          "yaw": 352.92
+        },
+        {
+          "x": -68.125,
+          "z": 25.762,
+          "yaw": 266.63
+        },
+        {
+          "x": -62.62,
+          "z": 18.365,
+          "yaw": 59.5
+        },
+        {
+          "x": -66.268,
+          "z": 16.235,
+          "yaw": 197.63
+        },
+        {
+          "x": -60.163,
+          "z": 33.223,
+          "yaw": 118.48
+        },
+        {
+          "x": -60.397,
+          "z": 24.122,
+          "yaw": 132.33
+        }
+      ]
+    },
+    {
+      "id": "B04",
+      "kind": "shrub",
+      "label": "Esterno del rudere H3",
+      "x": 23.86,
+      "z": -44.38,
+      "plants": [
+        {
+          "x": 23.742,
+          "z": -48.437,
+          "yaw": 56.15
+        },
+        {
+          "x": 22.331,
+          "z": -40.215,
+          "yaw": 231.98
+        },
+        {
+          "x": 26.353,
+          "z": -44.634,
+          "yaw": 138.61
+        },
+        {
+          "x": 23.006,
+          "z": -44.23,
+          "yaw": 154.29
+        }
+      ]
+    },
+    {
+      "id": "B05",
+      "kind": "shrub",
+      "label": "Esterno del rudere H7",
+      "x": -43.37,
+      "z": 16.16,
+      "plants": [
+        {
+          "x": -40.51,
+          "z": 17.936,
+          "yaw": 272.08
+        },
+        {
+          "x": -42.777,
+          "z": 16.649,
+          "yaw": 151.68
+        },
+        {
+          "x": -45.264,
+          "z": 13.105,
+          "yaw": 45.27
+        },
+        {
+          "x": -44.921,
+          "z": 16.966,
+          "yaw": 292.66
+        }
+      ]
+    },
+    {
+      "id": "B06",
+      "kind": "shrub",
+      "label": "Esterno del rudere H10",
+      "x": 17.47,
+      "z": 44.4,
+      "plants": [
+        {
+          "x": 19.141,
+          "z": 41.98,
+          "yaw": 157.74
+        },
+        {
+          "x": 15.994,
+          "z": 46.113,
+          "yaw": 116.66
+        },
+        {
+          "x": 20.816,
+          "z": 44.87,
+          "yaw": 16.07
+        },
+        {
+          "x": 13.948,
+          "z": 44.626,
+          "yaw": 107.1
+        }
+      ]
+    },
+    {
+      "id": "B07",
+      "kind": "shrub",
+      "label": "Transizione verso il bosco nord-ovest",
+      "x": -48.49,
+      "z": 39.46,
+      "plants": [
+        {
+          "x": -47.656,
+          "z": 39.48,
+          "yaw": 206.6
+        },
+        {
+          "x": -51.116,
+          "z": 35.706,
+          "yaw": 206.74
+        },
+        {
+          "x": -47.158,
+          "z": 42.91,
+          "yaw": 140.04
+        },
+        {
+          "x": -50.313,
+          "z": 38.235,
+          "yaw": 336.53
+        },
+        {
+          "x": -46.222,
+          "z": 40.966,
+          "yaw": 150.24
+        }
+      ]
+    },
+    {
+      "id": "B08",
+      "kind": "shrub",
+      "label": "Margine esterno dell'orto O1",
+      "x": -24.84,
+      "z": 53.64,
+      "plants": [
+        {
+          "x": -25.641,
+          "z": 52.899,
+          "yaw": 36.56
+        },
+        {
+          "x": -23.449,
+          "z": 55.848,
+          "yaw": 82.68
+        },
+        {
+          "x": -24.023,
+          "z": 50.86,
+          "yaw": 60.01
+        },
+        {
+          "x": -26.262,
+          "z": 54.956,
+          "yaw": 336.6
+        }
+      ]
+    },
+    {
+      "id": "B09",
+      "kind": "shrub",
+      "label": "Margine meridionale degli orti",
+      "x": -12.96,
+      "z": -54.35,
+      "plants": [
+        {
+          "x": -13.16,
+          "z": -54.954,
+          "yaw": 129.28
+        },
+        {
+          "x": -14.96,
+          "z": -52.607,
+          "yaw": 341.05
+        },
+        {
+          "x": -10.759,
+          "z": -55.483,
+          "yaw": 100.37
+        }
+      ]
+    },
+    {
+      "id": "B10",
+      "kind": "shrub",
+      "label": "Esterno della corte C3",
+      "x": 51.57,
+      "z": 23.47,
+      "plants": [
+        {
+          "x": 53.297,
+          "z": 21.76,
+          "yaw": 85.31
+        },
+        {
+          "x": 53.32,
+          "z": 24.25,
+          "yaw": 310.19
+        },
+        {
+          "x": 50.269,
+          "z": 21.005,
+          "yaw": 263.67
+        },
+        {
+          "x": 49.507,
+          "z": 24.725,
+          "yaw": 90.4
+        },
+        {
+          "x": 51.446,
+          "z": 25.616,
+          "yaw": 184.13
+        }
+      ]
+    },
+    {
+      "id": "B11",
+      "kind": "shrub",
+      "label": "Retro dello spazio di lavoro L1",
+      "x": -62.61,
+      "z": -25.45,
+      "plants": [
+        {
+          "x": -62.635,
+          "z": -27.203,
+          "yaw": 56.26
+        },
+        {
+          "x": -60.724,
+          "z": -23.77,
+          "yaw": 199.86
+        },
+        {
+          "x": -60.742,
+          "z": -26.152,
+          "yaw": 294.77
+        },
+        {
+          "x": -66.337,
+          "z": -24.681,
+          "yaw": 205.88
+        }
+      ]
+    },
+    {
+      "id": "B12",
+      "kind": "shrub",
+      "label": "Transizione verso il bosco sud-est",
+      "x": 41.79,
+      "z": -42.29,
+      "plants": [
+        {
+          "x": 43.41,
+          "z": -45.17,
+          "yaw": 266.34
+        },
+        {
+          "x": 38.09,
+          "z": -42.09,
+          "yaw": 150.9
+        },
+        {
+          "x": 45.92,
+          "z": -40.87,
+          "yaw": 75.09
+        },
+        {
+          "x": 42.097,
+          "z": -38.522,
+          "yaw": 313.51
+        },
+        {
+          "x": 39.449,
+          "z": -44.796,
+          "yaw": 53.22
+        }
+      ]
+    }
+  ],
+  "gates": [
+    {
+      "id": "E",
+      "x": 65,
+      "z": 3,
+      "width": 8,
+      "label": "Varco sulla strada esistente verso il bivio"
+    },
+    {
+      "id": "O",
+      "x": -70,
+      "z": -4,
+      "width": 6,
+      "label": "Varco di servizio; nessun nuovo collegamento di campagna"
+    }
+  ],
+  "basePlan": {
+    "schema": "mari-ermi-village-plan-r12",
+    "status": "proposal_for_review_not_built_in_world",
+    "metresPerUnit": 1,
+    "coordinateSystem": "existing UTM32N study origin; x east, z north",
+    "originEasting": 448956.3873088457,
+    "originNorthing": 4424354.367676835,
+    "bounds": [
+      -76,
+      -64,
+      76,
+      66
+    ],
+    "identity": "Fishing village with secondary agriculture, abandoned for many years; linked to Mal di Ventre.",
+    "plaza": {
+      "id": "P",
+      "x": 0,
+      "z": 0,
+      "radius": 11,
+      "centreDecoration": null
+    },
+    "buildings": [
+      {
+        "id": "H1",
+        "x": 23,
+        "z": -18,
+        "w": 6.1,
+        "d": 7.1,
+        "bearing": 305,
+        "kind": "house",
+        "condition": "riparabile",
+        "detail": "Candidata alla scelta narrativa; copertura ancora protettiva, cortile invaso ai bordi."
+      },
+      {
+        "id": "H2",
+        "x": 40,
+        "z": -30,
+        "w": 6.1,
+        "d": 7.1,
+        "bearing": 300,
+        "kind": "house",
+        "condition": "tetto ceduto",
+        "detail": "Casa sul vicolo sud-est; macerie nel lotto, non sul passaggio."
+      },
+      {
+        "id": "H3",
+        "x": 17,
+        "z": -43,
+        "w": 6.1,
+        "d": 7.1,
+        "bearing": 350,
+        "kind": "house",
+        "condition": "rudere",
+        "detail": "Murature basse e corte con vegetazione spontanea."
+      },
+      {
+        "id": "H4",
+        "x": -10,
+        "z": -32,
+        "w": 6.1,
+        "d": 7.1,
+        "bearing": 70,
+        "kind": "house",
+        "condition": "lesionata",
+        "detail": "Affaccio sul vicolo meridionale; orto non più coltivato sul retro."
+      },
+      {
+        "id": "H5",
+        "x": -32,
+        "z": -39,
+        "w": 6.1,
+        "d": 7.1,
+        "bearing": 55,
+        "kind": "house",
+        "condition": "tetto ceduto",
+        "detail": "Casa agricola presso il recinto dismesso."
+      },
+      {
+        "id": "H6",
+        "x": -43,
+        "z": -15,
+        "w": 6.1,
+        "d": 7.1,
+        "bearing": 85,
+        "kind": "house",
+        "condition": "lesionata",
+        "detail": "Abitazione del nucleo dei pescatori, con corte di lavoro a ovest."
+      },
+      {
+        "id": "H7",
+        "x": -35,
+        "z": 13,
+        "w": 6.1,
+        "d": 7.1,
+        "bearing": 110,
+        "kind": "house",
+        "condition": "rudere",
+        "detail": "Resti di casa vicino al deposito; vegetazione negli spazi crollati."
+      },
+      {
+        "id": "H8",
+        "x": -38,
+        "z": 36,
+        "w": 6.1,
+        "d": 7.1,
+        "bearing": 120,
+        "kind": "house",
+        "condition": "tetto ceduto",
+        "detail": "Casa del vicolo nord-ovest; vecchio cortile delimitato da muri bassi."
+      },
+      {
+        "id": "H9",
+        "x": -13,
+        "z": 39,
+        "w": 6.1,
+        "d": 7.1,
+        "bearing": 180,
+        "kind": "house",
+        "condition": "lesionata",
+        "detail": "Abitazione dietro la casa comune, con orto abbandonato."
+      },
+      {
+        "id": "H10",
+        "x": 15,
+        "z": 36,
+        "w": 6.1,
+        "d": 7.1,
+        "bearing": 205,
+        "kind": "house",
+        "condition": "rudere",
+        "detail": "Casa sul vicolo orientale del mercato; imposte, travi e porzioni di copertura mancanti nelle future varianti."
+      },
+      {
+        "id": "H11",
+        "x": 39,
+        "z": 31,
+        "w": 6.1,
+        "d": 7.1,
+        "bearing": 225,
+        "kind": "house",
+        "condition": "tetto ceduto",
+        "detail": "Abitazione con corte condivisa e passaggio laterale."
+      },
+      {
+        "id": "H12",
+        "x": 44,
+        "z": 8,
+        "w": 6.1,
+        "d": 7.1,
+        "bearing": 265,
+        "kind": "house",
+        "condition": "lesionata",
+        "detail": "Prima casa visibile arrivando dal bivio; nessun nuovo servizio attivo."
+      },
+      {
+        "id": "CC",
+        "x": -17,
+        "z": 17,
+        "w": 9,
+        "d": 9,
+        "bearing": 135,
+        "kind": "civic",
+        "condition": "da modellare",
+        "detail": "Casa comune con funzione di municipio, sobria e di un solo piano; edificio distinto senza monumentalità."
+      },
+      {
+        "id": "ME",
+        "x": 5,
+        "z": 21,
+        "w": 13,
+        "d": 5.5,
+        "bearing": 180,
+        "kind": "market",
+        "condition": "da modellare",
+        "detail": "Un solo mercato: tettoia e pochi banchi abbandonati; non un negozio funzionante."
+      },
+      {
+        "id": "DP",
+        "x": -57,
+        "z": 4,
+        "w": 8,
+        "d": 8,
+        "bearing": 90,
+        "kind": "fishing",
+        "condition": "da modellare",
+        "detail": "Deposito delle reti e degli attrezzi; identità marinara, nessun nuovo interno previsto."
+      }
+    ],
+    "roads": [
+      {
+        "id": "V1",
+        "width": 3.6,
+        "points": [
+          [
+            8,
+            1
+          ],
+          [
+            18,
+            3
+          ],
+          [
+            29,
+            0
+          ],
+          [
+            39,
+            -2
+          ],
+          [
+            53,
+            0
+          ],
+          [
+            66.1974,
+            3.5514
+          ],
+          [
+            76,
+            3
+          ]
+        ],
+        "detail": "Via principale verso il bivio esistente; nessun nuovo collegamento alla riva R."
+      },
+      {
+        "id": "V2",
+        "width": 3.1,
+        "points": [
+          [
+            -7,
+            5
+          ],
+          [
+            -20,
+            4
+          ],
+          [
+            -34,
+            0
+          ],
+          [
+            -47,
+            -3
+          ],
+          [
+            -63,
+            -4
+          ]
+        ],
+        "detail": "Via dei pescatori fino alla corte di lavoro e al deposito."
+      },
+      {
+        "id": "V3",
+        "width": 2.8,
+        "points": [
+          [
+            -4,
+            8
+          ],
+          [
+            -9,
+            26
+          ],
+          [
+            -22,
+            29
+          ],
+          [
+            -31,
+            25
+          ],
+          [
+            -47,
+            25
+          ]
+        ],
+        "detail": "Vicolo nord-ovest, con allargamento dietro la casa comune."
+      },
+      {
+        "id": "V4",
+        "width": 2.8,
+        "points": [
+          [
+            6,
+            7
+          ],
+          [
+            15,
+            17
+          ],
+          [
+            24,
+            23
+          ],
+          [
+            29,
+            36
+          ],
+          [
+            27,
+            50
+          ]
+        ],
+        "detail": "Vicolo del mercato; termina nel nucleo delle case, non in un nuovo percorso."
+      },
+      {
+        "id": "V5",
+        "width": 3,
+        "points": [
+          [
+            4,
+            -8
+          ],
+          [
+            7,
+            -20
+          ],
+          [
+            1,
+            -30
+          ],
+          [
+            4,
+            -43
+          ],
+          [
+            0,
+            -52
+          ]
+        ],
+        "detail": "Via degli orti, più consumata e invasa ai margini."
+      },
+      {
+        "id": "V6",
+        "width": 2.5,
+        "points": [
+          [
+            -6,
+            -7
+          ],
+          [
+            -21,
+            -20
+          ],
+          [
+            -32,
+            -25
+          ],
+          [
+            -45,
+            -26
+          ]
+        ],
+        "detail": "Vicolo sud-ovest tra abitazioni, recinto e lavoro agricolo."
+      },
+      {
+        "id": "V7",
+        "width": 2.2,
+        "points": [
+          [
+            10,
+            -21
+          ],
+          [
+            21,
+            -29
+          ],
+          [
+            32,
+            -24
+          ],
+          [
+            47,
+            -21
+          ],
+          [
+            51,
+            -8
+          ]
+        ],
+        "detail": "Passaggio secondario sud-est, tracciato discontinuo nell'erba."
+      },
+      {
+        "id": "V8",
+        "width": 2.2,
+        "points": [
+          [
+            29,
+            1
+          ],
+          [
+            31,
+            11
+          ],
+          [
+            26,
+            19
+          ]
+        ],
+        "detail": "Vicolo laterale orientale; raccorda due vie senza attraversare le case."
+      }
+    ],
+    "spaces": [
+      {
+        "id": "L1",
+        "kind": "work",
+        "x": -57,
+        "z": -15,
+        "w": 16,
+        "d": 12,
+        "detail": "Stenditoi delle reti, resti di cordame e banco basso; disposizione proposta, modelli ancora da concordare."
+      },
+      {
+        "id": "L2",
+        "kind": "work",
+        "x": -22,
+        "z": -47,
+        "w": 10,
+        "d": 8,
+        "detail": "Spazio agricolo condiviso con resti di attrezzi e tettoia, fuori dal vicolo."
+      },
+      {
+        "id": "C1",
+        "kind": "court",
+        "x": 22,
+        "z": -11,
+        "w": 10,
+        "d": 5,
+        "detail": "Corte della casa candidata; ingresso libero e vegetazione concentrata sul perimetro."
+      },
+      {
+        "id": "C2",
+        "kind": "court",
+        "x": -37,
+        "z": 27,
+        "w": 14,
+        "d": 7,
+        "detail": "Corte condivisa nord-ovest, muretti parzialmente ceduti e varco sul vicolo."
+      },
+      {
+        "id": "C3",
+        "kind": "court",
+        "x": 41,
+        "z": 20,
+        "w": 13,
+        "d": 8,
+        "detail": "Cortile orientale con passaggio tra le case e vecchi supporti in legno."
+      },
+      {
+        "id": "O1",
+        "kind": "garden",
+        "x": -13,
+        "z": 51,
+        "w": 17,
+        "d": 9,
+        "detail": "Orti abbandonati: solchi appena leggibili e vegetazione spontanea, non coltivazioni attive."
+      },
+      {
+        "id": "O2",
+        "kind": "garden",
+        "x": -10,
+        "z": -43,
+        "w": 8,
+        "d": 11,
+        "detail": "Piccolo orto domestico delimitato da pietre, invaso ai margini."
+      },
+      {
+        "id": "R1",
+        "kind": "fence",
+        "x": -40,
+        "z": -49,
+        "w": 15,
+        "d": 10,
+        "detail": "Recinto dismesso con parti mancanti, senza animali o ricompense."
+      }
+    ],
+    "doorConnections": {
+      "H1": [
+        23,
+        3
+      ],
+      "H2": [
+        34,
+        -23.6
+      ],
+      "H3": [
+        4,
+        -41
+      ],
+      "H4": [
+        2.5,
+        -34
+      ],
+      "H5": [
+        -29,
+        -24
+      ],
+      "H6": [
+        -35,
+        0
+      ],
+      "H7": [
+        -29,
+        2
+      ],
+      "H8": [
+        -35,
+        25
+      ],
+      "H9": [
+        -15,
+        28
+      ],
+      "H10": [
+        23,
+        23
+      ],
+      "H11": [
+        28,
+        31
+      ],
+      "H12": [
+        31,
+        9
+      ],
+      "CC": [
+        -7,
+        7
+      ],
+      "ME": [
+        5,
+        9
+      ],
+      "DP": [
+        -49,
+        -2
+      ]
+    },
+    "vegetation": [
+      {
+        "id": "VN",
+        "kind": "wood",
+        "points": [
+          [
+            -69,
+            59
+          ],
+          [
+            -60,
+            64
+          ],
+          [
+            65,
+            64
+          ],
+          [
+            67,
+            51
+          ],
+          [
+            52,
+            48
+          ],
+          [
+            43,
+            50
+          ],
+          [
+            31,
+            58
+          ],
+          [
+            1,
+            60
+          ],
+          [
+            -25,
+            59
+          ],
+          [
+            -47,
+            49
+          ]
+        ],
+        "detail": "Margine boschivo nord da infittire in profondita; la massa prosegue oltre il dettaglio di questa pianta."
+      },
+      {
+        "id": "VS",
+        "kind": "wood",
+        "points": [
+          [
+            -69,
+            -61
+          ],
+          [
+            67,
+            -61
+          ],
+          [
+            64,
+            -42
+          ],
+          [
+            54,
+            -37
+          ],
+          [
+            50,
+            -49
+          ],
+          [
+            34,
+            -54
+          ],
+          [
+            14,
+            -56
+          ],
+          [
+            -5,
+            -59
+          ],
+          [
+            -25,
+            -57
+          ],
+          [
+            -53,
+            -58
+          ]
+        ],
+        "detail": "Bosco meridionale, fuori da orti e recinti; mantenere una transizione irregolare."
+      },
+      {
+        "id": "VE",
+        "kind": "wood",
+        "points": [
+          [
+            60,
+            53
+          ],
+          [
+            72,
+            57
+          ],
+          [
+            73,
+            15
+          ],
+          [
+            64,
+            13
+          ],
+          [
+            59,
+            29
+          ]
+        ],
+        "detail": "Bosco orientale con apertura libera verso il bivio."
+      },
+      {
+        "id": "A1",
+        "kind": "scrub",
+        "points": [
+          [
+            -29,
+            8
+          ],
+          [
+            -24,
+            13
+          ],
+          [
+            -28,
+            23
+          ],
+          [
+            -33,
+            20
+          ],
+          [
+            -30,
+            14
+          ]
+        ],
+        "detail": "Macchia bassa tra casa comune e abitazioni; nuova forma vegetale ancora da approvare, non il cespuglio scartato."
+      },
+      {
+        "id": "A2",
+        "kind": "scrub",
+        "points": [
+          [
+            49,
+            -33
+          ],
+          [
+            55,
+            -30
+          ],
+          [
+            56,
+            -17
+          ],
+          [
+            51,
+            -14
+          ],
+          [
+            47,
+            -18
+          ]
+        ],
+        "detail": "Macchia ai margini della corte, con varchi sul vicolo."
+      },
+      {
+        "id": "A3",
+        "kind": "scrub",
+        "points": [
+          [
+            -66,
+            13
+          ],
+          [
+            -60,
+            18
+          ],
+          [
+            -58,
+            31
+          ],
+          [
+            -63,
+            38
+          ],
+          [
+            -69,
+            25
+          ]
+        ],
+        "detail": "Macchia sul lato del deposito, senza nascondere l'accesso."
+      },
+      {
+        "id": "A4",
+        "kind": "grass",
+        "points": [
+          [
+            -24,
+            -3
+          ],
+          [
+            -14,
+            -10
+          ],
+          [
+            -10,
+            -17
+          ],
+          [
+            -18,
+            -17
+          ],
+          [
+            -29,
+            -10
+          ]
+        ],
+        "detail": "Erba alta nelle aree non calpestate tra i raggi della piazza."
+      },
+      {
+        "id": "A5",
+        "kind": "grass",
+        "points": [
+          [
+            15,
+            5
+          ],
+          [
+            20,
+            8
+          ],
+          [
+            22,
+            16
+          ],
+          [
+            17,
+            14
+          ],
+          [
+            13,
+            9
+          ]
+        ],
+        "detail": "Erba che interrompe i margini tra via principale e mercato."
+      },
+      {
+        "id": "A6",
+        "kind": "grass",
+        "points": [
+          [
+            8,
+            -33
+          ],
+          [
+            12,
+            -29
+          ],
+          [
+            16,
+            -34
+          ],
+          [
+            12,
+            -39
+          ],
+          [
+            7,
+            -41
+          ]
+        ],
+        "detail": "Vegetazione spontanea sul bordo degli orti e tra le case meridionali."
+      }
+    ],
+    "pathTreatment": {
+      "centre": "worn compacted earth",
+      "edges": "variable width, broken soil patches and grass intrusion",
+      "secondary": "fainter discontinuous traces",
+      "noContinuousKerb": true,
+      "noFloatingPathMeshes": true
+    },
+    "constraints": [
+      "Existing city, water network, regional anchors and outer-A outlets unchanged.",
+      "No fountain, cistern or monument placed without discussion.",
+      "All buildings abandoned; intact house is a reusable source model, not a pristine occupied building in the village.",
+      "No new services, campaign exits, quests or freely accessible narrative shore R.",
+      "Wood margins and local building positions are proposals awaiting review."
+    ]
+  },
+  "accessPaths": [
+    {
+      "id": "H1",
+      "points": [
+        [
+          19.9937119974594,
+          -15.89497447859166
+        ],
+        [
+          18.519238317739216,
+          -14.862536893159778
+        ],
+        [
+          23,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "H2",
+      "points": [
+        [
+          36.82168676811111,
+          -28.165
+        ],
+        [
+          35.26284104129912,
+          -27.265
+        ],
+        [
+          34,
+          -23.6
+        ]
+      ]
+    },
+    {
+      "id": "H3",
+      "points": [
+        [
+          16.362711187962365,
+          -39.385755546445196
+        ],
+        [
+          16.05014446816189,
+          -37.613101591023224
+        ],
+        [
+          4,
+          -41
+        ]
+      ]
+    },
+    {
+      "id": "H4",
+      "points": [
+        [
+          -6.551328081715717,
+          -30.744786073994796
+        ],
+        [
+          -4.859881364301081,
+          -30.129149816008592
+        ],
+        [
+          2.5,
+          -34
+        ]
+      ]
+    },
+    {
+      "id": "H5",
+      "points": [
+        [
+          -28.9937119974594,
+          -36.894974478591664
+        ],
+        [
+          -27.519238317739216,
+          -35.86253689315978
+        ],
+        [
+          -29,
+          -24
+        ]
+      ]
+    },
+    {
+      "id": "H6",
+      "points": [
+        [
+          -39.3439654580033,
+          -14.680138424116095
+        ],
+        [
+          -37.55081500143815,
+          -14.52325808717031
+        ],
+        [
+          -35,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "H7",
+      "points": [
+        [
+          -31.551328081715717,
+          11.744786073994796
+        ],
+        [
+          -29.85988136430108,
+          11.129149816008592
+        ],
+        [
+          -29,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "H8",
+      "points": [
+        [
+          -34.82168676811111,
+          34.165
+        ],
+        [
+          -33.26284104129912,
+          33.265
+        ],
+        [
+          -35,
+          25
+        ]
+      ]
+    },
+    {
+      "id": "H9",
+      "points": [
+        [
+          -13,
+          35.33
+        ],
+        [
+          -13,
+          33.53
+        ],
+        [
+          -15,
+          28
+        ]
+      ]
+    },
+    {
+      "id": "H10",
+      "points": [
+        [
+          13.448990979411633,
+          32.673850421575494
+        ],
+        [
+          12.688278108278375,
+          31.042496404909524
+        ],
+        [
+          23,
+          23
+        ]
+      ]
+    },
+    {
+      "id": "H11",
+      "points": [
+        [
+          36.40491811304537,
+          28.40491811304537
+        ],
+        [
+          35.132125906909586,
+          27.132125906909582
+        ],
+        [
+          28,
+          31
+        ]
+      ]
+    },
+    {
+      "id": "H12",
+      "points": [
+        [
+          40.3439654580033,
+          7.680138424116095
+        ],
+        [
+          38.55081500143815,
+          7.523258087170309
+        ],
+        [
+          31,
+          9
+        ]
+      ]
+    },
+    {
+      "id": "CC",
+      "points": [
+        [
+          -13.73316667091815,
+          13.73316667091815
+        ],
+        [
+          -12.460374464782365,
+          12.460374464782365
+        ],
+        [
+          -7,
+          7
+        ]
+      ]
+    },
+    {
+      "id": "ME",
+      "points": [
+        [
+          5,
+          18.13
+        ],
+        [
+          5,
+          16.33
+        ],
+        [
+          5,
+          9
+        ]
+      ]
+    },
+    {
+      "id": "DP",
+      "points": [
+        [
+          -52.88,
+          4
+        ],
+        [
+          -51.080000000000005,
+          4
+        ],
+        [
+          -49,
+          -2
+        ]
+      ]
+    }
+  ]
+}

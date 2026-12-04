@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd78503b41f4859689b7518b6545aa54, type: 3}
+  m_Name: MariErmiMap
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Mapping.MapAreaDefinition
+  areaId: chapter01_mari_ermi
+  displayName:
+    tableName: UI_GameMenu
+    entryKey: territory.mari_ermi
+    englishFallback: Mari Ermi
+    italianFallback: Mari Ermi
+  description:
+    tableName: UI_GameMenu
+    entryKey: territory.mari_ermi.description
+    englishFallback: Abandoned village and nearby paths.
+    italianFallback: Villaggio abbandonato e sentieri vicini.
+  worldBounds:
+    m_Center: {x: 100, y: 25, z: 100}
+    m_Extent: {x: 900, y: 50, z: 950}
+  minimapOrthographicSize: 28
+  mapCameraHeight: 180
+  indoorCutaway: 0
+  cutawayHeightAbovePlayer: 2.5
+  cutawayFollowsPlayer: 1
+  revealRadius: 22
+  fogResolution: 256
+  cameraBackground: {r: 0.15, g: 0.2, b: 0.19, a: 1}
+  markers: []

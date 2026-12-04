@@ -1,0 +1,186 @@
+{
+  "schema": "mari-ermi-life-kit-r16",
+  "paletteSha256": "e8d40d9b4eacac828bcad4b3615e2a8321f7d7dce99c6d9bb0ccfe327f3fab8e",
+  "models": [
+    {
+      "name": "MariErmiCourtWall",
+      "label": "Muretto di corte",
+      "collision": true,
+      "parts": 12,
+      "nativeRoundtrip": true,
+      "version": "5.2.2",
+      "min": [
+        -1,
+        -0.12,
+        -0.19
+      ],
+      "max": [
+        1,
+        0.414,
+        0.19
+      ]
+    },
+    {
+      "name": "MariErmiCourtWallBroken",
+      "label": "Muretto ceduto",
+      "collision": true,
+      "parts": 13,
+      "nativeRoundtrip": true,
+      "version": "5.2.2",
+      "min": [
+        -1,
+        -0.12,
+        -0.38
+      ],
+      "max": [
+        1,
+        0.414,
+        0.48
+      ]
+    },
+    {
+      "name": "MariErmiFence",
+      "label": "Recinto consumato",
+      "collision": true,
+      "parts": 4,
+      "nativeRoundtrip": true,
+      "version": "5.2.2",
+      "min": [
+        -1.165,
+        -0.2,
+        -0.07
+      ],
+      "max": [
+        1.165,
+        1.03,
+        0.08
+      ]
+    },
+    {
+      "name": "MariErmiFenceBroken",
+      "label": "Recinto spezzato",
+      "collision": true,
+      "parts": 4,
+      "nativeRoundtrip": true,
+      "version": "5.2.2",
+      "min": [
+        -1.165,
+        -0.2,
+        -0.07
+      ],
+      "max": [
+        1.165,
+        1.03,
+        0.4947999662243781
+      ]
+    },
+    {
+      "name": "MariErmiNetRack",
+      "label": "Telaio delle reti abbandonato",
+      "collision": true,
+      "parts": 48,
+      "nativeRoundtrip": true,
+      "version": "5.2.2",
+      "min": [
+        -1.49,
+        -0.22,
+        -0.08
+      ],
+      "max": [
+        1.49,
+        2.08,
+        0.5675
+      ]
+    },
+    {
+      "name": "MariErmiWorkBench",
+      "label": "Banco di lavoro consumato",
+      "collision": true,
+      "parts": 29,
+      "nativeRoundtrip": true,
+      "version": "5.2.2",
+      "min": [
+        -1.1,
+        -0.14,
+        -0.425
+      ],
+      "max": [
+        1.1,
+        1.06,
+        0.41300000000000003
+      ]
+    },
+    {
+      "name": "MariErmiFishingCrate",
+      "label": "Cassetta vuota e rovinata",
+      "collision": true,
+      "parts": 21,
+      "nativeRoundtrip": true,
+      "version": "5.2.2",
+      "min": [
+        -0.49,
+        -0.07,
+        -0.334
+      ],
+      "max": [
+        0.49,
+        0.59,
+        0.334
+      ]
+    },
+    {
+      "name": "MariErmiToolRest",
+      "label": "Rastrelliera degli attrezzi",
+      "collision": true,
+      "parts": 9,
+      "nativeRoundtrip": true,
+      "version": "5.2.2",
+      "min": [
+        -0.56,
+        -0.110914103126635,
+        -0.43
+      ],
+      "max": [
+        0.56,
+        1.3280605355956039,
+        0.39365641250653993
+      ]
+    },
+    {
+      "name": "MariErmiWeatheredBarrel",
+      "label": "Botte dismessa",
+      "collision": true,
+      "parts": 50,
+      "nativeRoundtrip": true,
+      "version": "5.2.2",
+      "min": [
+        -0.3915,
+        -0.08,
+        -0.3915
+      ],
+      "max": [
+        0.3915,
+        0.92,
+        0.3915
+      ]
+    },
+    {
+      "name": "MariErmiRopeCoil",
+      "label": "Cordame abbandonato",
+      "collision": false,
+      "parts": 65,
+      "nativeRoundtrip": true,
+      "version": "5.2.2",
+      "min": [
+        -0.30800000000000005,
+        0.00500010030748101,
+        -0.30800000000000005
+      ],
+      "max": [
+        0.46922849898790436,
+        0.113,
+        0.30800000000000005
+      ]
+    }
+  ]
+}

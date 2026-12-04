@@ -49,7 +49,7 @@ namespace DiviniumShardana.Editor
                     Assert.That(prop.GetComponentsInChildren<Light>(true),Is.Empty);
                     foreach(var renderer in prop.GetComponentsInChildren<Renderer>(true))foreach(var material in renderer.sharedMaterials){Assert.That(material,Is.Not.Null);Assert.That(material.renderQueue,Is.LessThan(3000));}
                 }
-                Assert.That(root.GetComponentsInChildren<Collider>(true).Length,Is.EqualTo(3));
+                Assert.That(root.GetComponentsInChildren<Collider>(true).Length,Is.EqualTo(source.items.Count(i=>i.model=="VeinsMaintenanceShelf")));
                 Assert.That(root.GetComponentsInChildren<Collider>(true).All(c=>c is BoxCollider&&!c.isTrigger&&c.gameObject.layer==2),Is.True);
             }finally{EditorSceneManager.ClosePreviewScene(scene);}
         }

@@ -1,0 +1,30 @@
+{
+  "schema": "sinis-vegetation-plan-r20",
+  "date": "2026-12-02",
+  "status": "layout_approved_future_regional_forests_deferred",
+  "implementation": "Retain existing chapter-one vegetation; regional F1-F5 remain planning only. New r20 polygons are not a claim of additional Unity installation.",
+  "unityChanges": false,
+  "geographyChanged": false,
+  "regionalForests": [
+    {"id":"F1","name":"Boschi verso Salinas","ring":[[8.391,39.975],[8.414,39.975],[8.429,39.99],[8.425,40.009],[8.411,40.017],[8.392,40.006]],"detail":"Masse discontinue oltre la quinta nord di Mari Ermi, con radure lungo la direzione di Salinas de Putzu Idu. Non una parete uniforme di alberi lungo tutto il percorso."},
+    {"id":"F2","name":"Boschi verso Maimoni","ring":[[8.394,39.957],[8.426,39.958],[8.443,39.944],[8.432,39.925],[8.414,39.917],[8.393,39.927]],"detail":"Alternanza di bosco e prati sul lato terrestre, arretrata dalle dune. Restano leggibili il percorso e l'arrivo a Memòria de Maimoni."},
+    {"id":"F3","name":"Quinta interna di Mari Ermi","ring":[[8.411,39.957],[8.438,39.954],[8.45,39.971],[8.443,39.989],[8.423,39.991],[8.411,39.98]],"detail":"Profondità vegetale oltre il bivio e ai lati dei percorsi futuri. Il bivio e i due blocchi narrativi mantengono una radura; stagni e affacci restano aperti."},
+    {"id":"F4","name":"Boschi del settore settentrionale","ring":[[8.503,40.081],[8.529,40.074],[8.572,40.079],[8.611,40.098],[8.591,40.115],[8.535,40.112]],"detail":"Riserva di progetto tra Piscadoris de S’Archittu e il settore di Milis: boschi più ampi intervallati da vallate aperte. Sagome indicative da riprendere nel capitolo dedicato."},
+    {"id":"F5","name":"Boschi dell'entroterra orientale","ring":[[8.638,40.073],[8.67,40.062],[8.713,40.062],[8.752,40.075],[8.74,40.101],[8.686,40.107]],"detail":"Boschi futuri attorno al settore di Sa Cità de is Corrus, non sopra la città sotterranea. Accesso e sentieri restano liberi; nessun nuovo ostacolo o contenuto di campagna."}
+  ],
+  "localAreas": [
+    {"id":"B1","name":"Bosco costiero nord","kind":"forest","ring":[[-545,70],[-515,790],[-365,815],[-95,600],[-95,105],[-210,105],[-250,10],[-340,0]],"detail":"Conservare la profondità già montata, ma articolare il fronte con cespugli e piccole rientranze. La spiaggia e la traccia di accesso non vengono chiuse dagli alberi."},
+    {"id":"B2","name":"Bosco costiero sud","kind":"forest","ring":[[-490,-150],[-430,-460],[-95,-465],[45,-310],[45,-125],[-115,-110],[-220,-125],[-320,-120]],"detail":"Quinta meridionale profonda, con bordo irregolare e vegetazione bassa verso il mare. Non prolungare il bosco sulla sabbia né trasformarlo in un nuovo sentiero."},
+    {"id":"B3","name":"Bosco interno e margini del bivio","kind":"forest","ring":[[100,200],[165,560],[580,690],[810,430],[750,-340],[540,-390],[315,-285],[220,-120],[180,80]],"detail":"Proposta di raccordo delle masse già presenti: alberi fitti sullo sfondo, bordi più radi presso la radura del bivio. Lasciare liberi gli accessi a gregge e strada chiusa."},
+    {"id":"R1","name":"Radura del villaggio","kind":"clearing","ring":[[-79,-67],[68,-67],[80,-28],[76,52],[30,67],[-67,61],[-79,21]],"detail":"Piazza, case, corti e orti rimangono leggibili. Erba alta nelle parti abbandonate e cespugli approvati ai margini; niente nuovi alberi davanti a porte, vie e punti narrativi."},
+    {"id":"R2","name":"Radura del bivio","kind":"clearing","ring":[[290,-105],[325,60],[420,95],[498,24],[483,-118],[390,-146]],"detail":"Uno slargo aperto attorno all'incrocio, non un corridoio uniforme. Erba più bassa al centro e alberi solo sul margine; gregge e strada chiusa non vengono spostati."}
+  ],
+  "rules": [
+    "Le nuove sagome sono scelte di ambientazione fantasy, non un censimento dei boschi reali.",
+    "Nessuna variazione di costa, stagni, ancoraggi, città da 8 km o percorsi approvati.",
+    "Le masse regionali sono riserve future, non aree già esplorabili o nuove barriere della build.",
+    "Mare, stagni, visuale narrativa su Atlantide e spazi di servizio rimangono aperti.",
+    "Un bosco non sostituisce le collisioni: i limiti di esplorazione si verificano separatamente.",
+    "Riutilizzare alberi adulti e cespuglio approvati; erba, arbusti, tronchi e chiome hanno scale distinte."
+  ]
+}

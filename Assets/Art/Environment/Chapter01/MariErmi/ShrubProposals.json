@@ -1,0 +1,24 @@
+{
+  "schema": "mari-ermi-shrub-proposals-r17",
+  "approved": false,
+  "placedInVillage": false,
+  "paletteSha256": "f4236fe15b322b05a41d549f2ca9fe2d2de8d77f8aa8d4a6315724d3ba045be2",
+  "models": [
+    {
+      "name": "MariErmiCompactShrub",
+      "label": "Macchia compatta",
+      "radius": 0.95,
+      "height": 0.88,
+      "nativeRoundtrip": true,
+      "version": "5.2.2"
+    },
+    {
+      "name": "MariErmiSpreadingShrub",
+      "label": "Macchia bassa espansa",
+      "radius": 1.2,
+      "height": 0.64,
+      "nativeRoundtrip": true,
+      "version": "5.2.2"
+    }
+  ]
+}

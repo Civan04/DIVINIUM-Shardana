@@ -16,37 +16,26 @@ MonoBehaviour:
   presentationMode: 0
   protagonistProfile: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
   visualNovelBackground: {fileID: 0}
-  startNodeId: TXT_ND_C1_016_DESC_01
+  blackBackdrop: 0
+  blackFadeDuration: 0.8
+  blackRevealNodeId: 
+  blackOpeningHoldDuration: 0
+  startNodeId: TXT_ND_C1_016_01
   nodes:
-  - nodeId: TXT_ND_C1_016_DESC_01
-    type: 0
-    speaker: {fileID: 0}
-    text:
-      tableName: Dialogue
-      entryKey: TXT_ND_C1_016_DESC_01
-      englishFallback: All'alba, Kaelo e Jonah sono fuori dalle Bocche. Atlantide
-        si staglia in lontananza.
-      italianFallback: All'alba, Kaelo e Jonah sono fuori dalle Bocche. Atlantide
-        si staglia in lontananza.
-    speakerEmotion: 0
-    protagonistEmotion: 0
-    backgroundOverride: {fileID: 0}
-    autoAdvanceDelay: 3
-    nextNodeId: TXT_ND_C1_016_01
-    choices: []
-    events: []
   - nodeId: TXT_ND_C1_016_01
     type: 0
     speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
     text:
       tableName: Dialogue
       entryKey: TXT_ND_C1_016_01
-      englishFallback: "\xC8 gi\xE0 mattina?"
+      englishFallback: Is it morning already?
       italianFallback: "\xC8 gi\xE0 mattina?"
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
-    autoAdvanceDelay: 2.2
+    innerThought: 0
+    autoAdvanceDelay: 3
+    minimumAdvanceDelay: 0
     nextNodeId: TXT_ND_C1_016_02
     choices: []
     events: []
@@ -56,13 +45,14 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: TXT_ND_C1_016_02
-      englishFallback: Sta sorgendo il sole.
+      englishFallback: The sun is rising.
       italianFallback: Sta sorgendo il sole.
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
-    autoAdvanceDelay: 3.2
-    minimumAdvanceDelay: 0.6
+    innerThought: 0
+    autoAdvanceDelay: 3
+    minimumAdvanceDelay: 1
     nextNodeId: TXT_ND_C1_016_03
     choices: []
     events: []
@@ -72,12 +62,14 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: TXT_ND_C1_016_03
-      englishFallback: "Pensavo che non sarei pi\xF9 uscito."
+      englishFallback: I thought I'd never get out.
       italianFallback: "Pensavo che non sarei pi\xF9 uscito."
-    speakerEmotion: 0
+    speakerEmotion: 2
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
-    autoAdvanceDelay: 2.2
+    innerThought: 0
+    autoAdvanceDelay: 3
+    minimumAdvanceDelay: 0
     nextNodeId: TXT_ND_C1_016_04
     choices: []
     events: []
@@ -87,12 +79,48 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: TXT_ND_C1_016_04
-      englishFallback: E invece eccoci.
+      englishFallback: And yet, here we are.
       italianFallback: E invece eccoci.
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
-    autoAdvanceDelay: 2.2
+    innerThought: 0
+    autoAdvanceDelay: 3
+    minimumAdvanceDelay: 0
+    nextNodeId: c1.final.d01.05
+    choices: []
+    events: []
+  - nodeId: c1.final.d01.05
+    type: 0
+    speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: c1.final.d01.05
+      englishFallback: Is Atlantis still close?
+      italianFallback: "Atlantide \xE8 ancora vicina?"
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 3
+    minimumAdvanceDelay: 0
+    nextNodeId: c1.final.d01.06
+    choices: []
+    events: []
+  - nodeId: c1.final.d01.06
+    type: 0
+    speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: c1.final.d01.06
+      englishFallback: Yes. But now we can leave it behind.
+      italianFallback: "S\xEC. Ma adesso possiamo allontanarci."
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 3
+    minimumAdvanceDelay: 0
     nextNodeId: end
     choices: []
     events: []
@@ -107,7 +135,9 @@ MonoBehaviour:
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
+    innerThought: 0
     autoAdvanceDelay: 2
+    minimumAdvanceDelay: 0
     nextNodeId: 
     choices: []
     events: []

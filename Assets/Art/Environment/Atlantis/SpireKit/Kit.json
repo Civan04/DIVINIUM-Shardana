@@ -1,0 +1,184 @@
+{
+  "schema": "atlantis-spire-kit-r25",
+  "studyOnly": true,
+  "cityAndCampaignReplaced": false,
+  "artisticApproval": false,
+  "approvedMainGeometrySha256": "cc833ddc95f976f3c2ac2b6fe232aa75ecc706424ff4ed212426396980734e58",
+  "citySourceSha256": "a889ad8054dda25e2a2e20052248dcf5afc6b13ca75cd38e0b6de4d011c33e16",
+  "layoutSha256": "42ba871de3dfd56efe0ede7fb1fd5676e1adb86a1db8c5c45b71e2862de6e912",
+  "palette": "Exact previous city atlas; new face assignments favour aquamarine on crystal front planes.",
+  "models": [
+    {
+      "name": "AtlantisSpireT1",
+      "id": "T1",
+      "label": "Dominant fork",
+      "description": "Approved r24 geometry, recoloured with the previous city atlas",
+      "height": 2400,
+      "position": {
+        "x": 8491.745,
+        "y": 24,
+        "z": -548.7029
+      },
+      "radius": 261.29149702755234,
+      "triangles": 240,
+      "parts": 6,
+      "nativeReload": true,
+      "maximumReloadDelta": 1.9358407099545616e-8,
+      "blockbench": "5.2.4"
+    },
+    {
+      "name": "AtlantisSpireT2",
+      "id": "T2",
+      "label": "High arch",
+      "description": "Tall parallel shaft with a descending structural branch and an open negative space",
+      "height": 1865.8536585365855,
+      "position": {
+        "x": 7541.7758,
+        "y": 24,
+        "z": -592.2676
+      },
+      "radius": 163.3071856422202,
+      "triangles": 182,
+      "parts": 4,
+      "nativeReload": true,
+      "maximumReloadDelta": 3.042203786662867e-7,
+      "blockbench": "5.2.4"
+    },
+    {
+      "name": "AtlantisSpireT3",
+      "id": "T3",
+      "label": "Reed",
+      "description": "Narrow upright blade, long bevelled crown and low offset root",
+      "height": 1609.7560975609756,
+      "position": {
+        "x": 9243.9628,
+        "y": 24,
+        "z": -732.278
+      },
+      "radius": 187.8032634885532,
+      "triangles": 158,
+      "parts": 4,
+      "nativeReload": true,
+      "maximumReloadDelta": 3.0793410132901045e-7,
+      "blockbench": "5.2.4"
+    },
+    {
+      "name": "AtlantisSpireT4",
+      "id": "T4",
+      "label": "Shouldered crown",
+      "description": "Broad intermediate crystal with a flared shoulder and asymmetrical cap",
+      "height": 1258.5365853658536,
+      "position": {
+        "x": 8660.385,
+        "y": 24,
+        "z": 331.0407
+      },
+      "radius": 244.96077846333029,
+      "triangles": 166,
+      "parts": 4,
+      "nativeReload": true,
+      "maximumReloadDelta": 3.065826206238853e-7,
+      "blockbench": "5.2.4"
+    },
+    {
+      "name": "AtlantisSpireT5",
+      "id": "T5",
+      "label": "Slanted sail",
+      "description": "Wide oblique crown carried by a narrow lower shaft",
+      "height": 1178.048780487805,
+      "position": {
+        "x": 9639.9608,
+        "y": 24,
+        "z": -179.9119
+      },
+      "radius": 160.04104192937578,
+      "triangles": 136,
+      "parts": 3,
+      "nativeReload": true,
+      "maximumReloadDelta": 3.0619872859460884e-7,
+      "blockbench": "5.2.4"
+    },
+    {
+      "name": "AtlantisSpireT6",
+      "id": "T6",
+      "label": "Bent blade",
+      "description": "Low blade with a leaning chisel crown",
+      "height": 1126.829268292683,
+      "position": {
+        "x": 7233.4824,
+        "y": 24,
+        "z": -101.2154
+      },
+      "radius": 182.90404791928663,
+      "triangles": 136,
+      "parts": 3,
+      "nativeReload": true,
+      "maximumReloadDelta": 3.081278237004881e-7,
+      "blockbench": "5.2.4"
+    },
+    {
+      "name": "AtlantisSpireT7",
+      "id": "T7",
+      "label": "Bifid crown",
+      "description": "Two connected upper points of unequal height",
+      "height": 1470.7317073170734,
+      "position": {
+        "x": 8046.1506,
+        "y": 24,
+        "z": -1166.0026
+      },
+      "radius": 137.17803593946496,
+      "triangles": 152,
+      "parts": 3,
+      "nativeReload": true,
+      "maximumReloadDelta": 2.974752391082802e-7,
+      "blockbench": "5.2.4"
+    },
+    {
+      "name": "AtlantisSpireT8",
+      "id": "T8",
+      "label": "Reverse arch",
+      "description": "Opposite-facing lower arch with a differently proportioned primary shaft",
+      "height": 1302.439024390244,
+      "position": {
+        "x": 9109.6469,
+        "y": 24,
+        "z": -1335.0432
+      },
+      "radius": 129.01267665735395,
+      "triangles": 160,
+      "parts": 3,
+      "nativeReload": true,
+      "maximumReloadDelta": 2.784159107704909e-7,
+      "blockbench": "5.2.4"
+    },
+    {
+      "name": "AtlantisSpireT9",
+      "id": "T9",
+      "label": "Low bulwark",
+      "description": "Broad low crystal with a pronounced upper mass",
+      "height": 914.6341463414634,
+      "position": {
+        "x": 8069.0583,
+        "y": 24,
+        "z": -8.1221
+      },
+      "radius": 217.19855690415287,
+      "triangles": 166,
+      "parts": 4,
+      "nativeReload": true,
+      "maximumReloadDelta": 3.1211556006383034e-7,
+      "blockbench": "5.2.4"
+    }
+  ],
+  "reviewShell": {
+    "name": "AtlantisSpireReviewShell",
+    "triangles": 117040,
+    "shell": true,
+    "removedOldParts": 45,
+    "parts": 6393,
+    "nativeReload": true,
+    "maximumReloadDelta": 0,
+    "blockbench": "5.2.4"
+  }
+}

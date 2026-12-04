@@ -84,12 +84,14 @@ namespace DiviniumShardana.Editor
             var canvas = view.Canvas;
             var mode = canvas.renderMode; var worldCamera = canvas.worldCamera; float distance = canvas.planeDistance;
             var priorTarget = camera.targetTexture; var active = RenderTexture.active;
-            float aspect = camera.aspect;
+            float aspect = camera.aspect; var projection = camera.projectionMatrix;
             var target = new RenderTexture(640, 360, 24);
             var texture = new Texture2D(640, 360, TextureFormat.RGB24, false);
             try
             {
                 target.Create(); camera.targetTexture = target; camera.aspect = 640f / 360f;
+                // Overlay canvases are not subject to the world's authored oblique cutaway plane.
+                camera.ResetProjectionMatrix();
                 canvas.renderMode = RenderMode.ScreenSpaceCamera; canvas.worldCamera = camera;
                 // Overlay UI normally ignores world depth. Keep its capture plane just past the near clip,
                 // so nearby tunnel walls cannot occlude it merely because the fixture uses Camera mode.
@@ -107,7 +109,7 @@ namespace DiviniumShardana.Editor
             finally
             {
                 canvas.renderMode = mode; canvas.worldCamera = worldCamera; canvas.planeDistance = distance;
-                camera.targetTexture = priorTarget; camera.aspect = aspect; RenderTexture.active = active;
+                camera.targetTexture = priorTarget; camera.aspect = aspect; camera.projectionMatrix = projection; RenderTexture.active = active;
                 target.Release(); Object.DestroyImmediate(target); Object.DestroyImmediate(texture);
             }
         }

@@ -42,7 +42,11 @@ namespace DiviniumShardana.Editor
                     Assert.That(data.FindProperty("loop").objectReferenceValue, Is.Not.Null);
                     Assert.That(sound.Source.outputAudioMixerGroup.name, Is.EqualTo("SFX"));
                     Assert.That(sound.Source.playOnAwake, Is.False);
-                    if (index == 2) Assert.That(data.FindProperty("stopAfterFlag").stringValue, Is.EqualTo(GameProgressFlags.VeinsCleared));
+                    if (index == 2)
+                    {
+                        Assert.That(data.FindProperty("stopAfterFlag").stringValue,Is.Empty,"The residual water remains audible on return.");
+                        Assert.That(data.FindProperty("drainedVolumeMultiplier").floatValue,Is.EqualTo(.18f).Within(.001f));
+                    }
                 }
                 if (index == 2)
                 {

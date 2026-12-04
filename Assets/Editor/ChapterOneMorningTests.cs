@@ -38,11 +38,10 @@ namespace DiviniumShardana.Editor.Tests
             var crossroads = Dialogue(ChapterOneMorningContentBuilder.CrossroadsDialogueId);
             Assert.That(house.IsValid(out string error), Is.True, error); Assert.That(crossroads.IsValid(out error), Is.True, error);
             Assert.That(house.Nodes.Where(node => node.type == DialogueNodeType.Line).Select(node => node.text.ItalianFallback),
-                Is.EqualTo(new[] { "Sei pronto?", "Sì. Torniamo al crocevia." }));
-            Assert.That(house.Nodes.Where(node => node.type == DialogueNodeType.Line).Select(node => node.speaker.SpeakerId), Is.EqualTo(new[] { "jonah", "kaelo" }));
-            Assert.That(crossroads.FindNode("TXT_ND_C1_019_04").speaker.SpeakerId, Is.EqualTo("jonah"));
-            Assert.That(crossroads.FindNode("TXT_ND_C1_019_UI_01").speaker, Is.Null);
-            Assert.That(crossroads.CompletionMessages.Single().EntryKey, Is.EqualTo("TXT_ND_C1_019_UI_02"));
+                Is.EqualTo(new[] { "Hai dormito?", "Abbastanza. Sei già pronto?", "Sì. Se il passaggio è libero, possiamo partire.", "Allora controlliamolo." }));
+            Assert.That(house.Nodes.Where(node => node.type == DialogueNodeType.Line).Select(node => node.speaker.SpeakerId), Is.EqualTo(new[] { "jonah", "kaelo", "jonah", "kaelo" }));
+            Assert.That(crossroads.Nodes.Where(n=>n.type==DialogueNodeType.Line).Select(n=>n.speaker.SpeakerId),Is.EqualTo(new[]{"jonah","kaelo","jonah"}));
+            Assert.That(crossroads.CompletionMessages,Is.Empty);
             Assert.That(house.Nodes.Concat(crossroads.Nodes).SelectMany(node => node.events), Is.Empty);
             Assert.That(house.Nodes.Concat(crossroads.Nodes).Any(node => node.type == DialogueNodeType.Choice), Is.False);
             var boundary = Dialogue(ChapterOneMorningContentBuilder.BoundaryDialogueId);

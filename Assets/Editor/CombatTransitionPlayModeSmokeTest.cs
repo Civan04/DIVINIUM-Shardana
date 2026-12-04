@@ -26,13 +26,22 @@ namespace DiviniumShardana.Editor
         private static string failure;
         private static double deadline;
 
-        static CombatTransitionPlayModeSmokeTest() { EditorApplication.playModeStateChanged += StateChanged; }
+        static CombatTransitionPlayModeSmokeTest()
+        {
+            EditorApplication.playModeStateChanged += StateChanged;
+            Application.logMessageReceived += (message, trace, type) =>
+            {
+                if (type == LogType.Exception && SessionState.GetBool(Key, false) && trace.Contains("UnityEditor.Search.SearchDatabase"))
+                    SessionState.SetBool(Key + ".indexingError", true);
+            };
+        }
 
         public static void RunFromCommandLine()
         {
             if (!Application.isBatchMode || Application.companyName != "Divinium Save Verification" ||
                 Application.productName != "Isolated C1 Save Tests") throw new InvalidOperationException("Use the isolated verification project.");
             SessionState.SetBool(Key, true);
+            SessionState.SetBool(Key + ".indexingError", false);
             SessionState.SetString(Key + ".settings", JsonUtility.ToJson(GameSettingsStore.Load()));
             EditorSceneManager.OpenScene("Assets/Scenes/CheatRoom.unity");
             var session = Object.FindFirstObjectByType<GameSaveSession>();
@@ -64,6 +73,11 @@ namespace DiviniumShardana.Editor
         {
             try
             {
+                if (SessionState.GetBool(Key + ".indexingError", false))
+                {
+                    SessionState.SetBool(Key + ".indexingError", false);
+                    if (EditorApplication.isPaused) EditorApplication.isPaused = false;
+                }
                 Require(EditorApplication.timeSinceStartup < deadline, "Transition test timed out.");
                 if (routines.Count > 0)
                 {

@@ -23,7 +23,7 @@ namespace DiviniumShardana.Editor.Tests
             var effect = dialogue.Nodes.SelectMany(node => node.events).Single();
             Assert.That(effect.type, Is.EqualTo(DialogueEventType.BeginStorySequence));
             Assert.That(effect.key, Is.EqualTo(ChapterOneShelterContentBuilder.HabitableId));
-            Assert.That(dialogue.CompletionMessages.Single().EntryKey, Is.EqualTo("TXT_ND_C1_018_UI_01"));
+            Assert.That(dialogue.CompletionMessages,Is.Empty);
             var sequence = Load<StorySequenceDefinition>(ChapterOneShelterContentBuilder.SequenceFolder + "SaDomuHabitable.asset");
             Assert.That(sequence.SetTimeOfDayPhase, Is.True); Assert.That(sequence.TimeOfDayPhase, Is.EqualTo(TimeOfDayPhase.Night));
             Assert.That(sequence.FixedExperience, Is.Zero); Assert.That(sequence.UnlockFlags, Is.Empty);
@@ -36,10 +36,10 @@ namespace DiviniumShardana.Editor.Tests
             var asset = Load<DialogueAsset>(ChapterOneCrossroadsContentBuilder.Folder + "SaDomuEvening.asset");
             Assert.That(asset.IsValid(out string error), Is.True, error);
             var lines = asset.Nodes.Where(node => node.type == DialogueNodeType.Line).ToArray();
-            Assert.That(lines.Length, Is.EqualTo(14));
-            Assert.That(lines.Select(node => node.text.ItalianFallback), Is.EqualTo(ChapterOneShelterContentBuilder.Lines.Skip(2).Where(line => line != "")));
+            Assert.That(lines.Length, Is.EqualTo(18));
+            Assert.That(lines[2].text.ItalianFallback,Is.EqualTo("Nelle Vene serviva a entrambi. Adesso sei fuori."));
             Assert.That(lines.First().speaker.SpeakerId, Is.EqualTo("kaelo"));
-            Assert.That(lines.Select(node => node.speaker.SpeakerId), Is.EqualTo(new[] { "kaelo", "jonah", "kaelo", "jonah", "kaelo", "jonah", "kaelo", "jonah", "kaelo", "jonah", "kaelo", "jonah", "kaelo", "jonah" }));
+            Assert.That(lines.Select(node => node.speaker.SpeakerId), Is.EqualTo(Enumerable.Range(0,18).Select(i=>i%2==0?"kaelo":"jonah")));
             Assert.That(lines.Single(node => node.nodeId == "TXT_ND_C1_018_09").minimumAdvanceDelay, Is.GreaterThan(0));
             Assert.That(asset.Nodes.SelectMany(node => node.events), Is.Empty);
             Assert.That(asset.Nodes.Any(node => node.type == DialogueNodeType.Choice), Is.False);
@@ -49,7 +49,7 @@ namespace DiviniumShardana.Editor.Tests
                 ChapterOneShelterContentBuilder.HabitableId, ChapterOneShelterContentBuilder.RestId, ChapterOneContentBuilder.SaDomuEveningDialogueId }));
             Assert.That(close.UnlockFlags, Is.Empty); Assert.That(close.BeginStoryDayId, Is.Empty);
             Assert.That(close.SetTimeOfDayPhase, Is.False); Assert.That(close.FixedExperience, Is.Zero);
-            Assert.That(close.Slideshow.Slides.Single().Body.EntryKey, Is.EqualTo("TXT_ND_C1_018_UI_02"));
+            Assert.That(close.Slideshow.Slides.Single().Body.IsEmpty,Is.True);
         }
 
         [Test]

@@ -27,8 +27,9 @@ namespace DiviniumShardana.Editor
             foreach (var item in stone.Concat(footing))
             foreach (var face in new[] { item.faces.north, item.faces.south })
             {
-                Assert.That(face.uv[1], Is.EqualTo(128 - item.to[1] * 2).Within(.001));
-                Assert.That(face.uv[3], Is.EqualTo(128 - item.from[1] * 2).Within(.001));
+                Assert.That(face.uv[1], Is.EqualTo(128 - item.to[1]).Within(.001));
+                Assert.That(face.uv[3], Is.EqualTo(128 - item.from[1]).Within(.001));
+                Assert.That(face.uv[1],Is.InRange(0,256));Assert.That(face.uv[3],Is.InRange(0,256));
             }
         }
 

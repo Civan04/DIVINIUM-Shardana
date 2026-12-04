@@ -16,6 +16,10 @@ MonoBehaviour:
   presentationMode: 0
   protagonistProfile: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
   visualNovelBackground: {fileID: 0}
+  blackBackdrop: 0
+  blackFadeDuration: 0.8
+  blackRevealNodeId: 
+  blackOpeningHoldDuration: 0
   startNodeId: TXT_ND_C1_017_06
   nodes:
   - nodeId: TXT_ND_C1_017_06
@@ -24,28 +28,30 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: TXT_ND_C1_017_06
-      englishFallback: "C'\xE8 qualcuno?"
+      englishFallback: Is anyone there?
       italianFallback: "C'\xE8 qualcuno?"
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
-    autoAdvanceDelay: 2.5
-    minimumAdvanceDelay: 0.7
-    nextNodeId: TXT_ND_C1_017_07
+    innerThought: 0
+    autoAdvanceDelay: 3
+    minimumAdvanceDelay: 1
+    nextNodeId: c1.final.d04.02
     choices: []
     events: []
-  - nodeId: TXT_ND_C1_017_07
+  - nodeId: c1.final.d04.02
     type: 0
     speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
     text:
       tableName: Dialogue
-      entryKey: TXT_ND_C1_017_07
-      englishFallback: Non sembra abitata.
-      italianFallback: Non sembra abitata.
+      entryKey: c1.final.d04.02
+      englishFallback: No answer. The roof looks sound.
+      italianFallback: Non risponde nessuno. Il tetto sembra reggere.
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
-    autoAdvanceDelay: 2.5
+    innerThought: 0
+    autoAdvanceDelay: 3
     minimumAdvanceDelay: 0
     nextNodeId: TXT_ND_C1_017_08
     choices: []
@@ -56,12 +62,13 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: TXT_ND_C1_017_08
-      englishFallback: "Sai di chi \xE8?"
+      englishFallback: Do you know whose house it is?
       italianFallback: "Sai di chi \xE8?"
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
-    autoAdvanceDelay: 2.5
+    innerThought: 0
+    autoAdvanceDelay: 3
     minimumAdvanceDelay: 0
     nextNodeId: TXT_ND_C1_017_09
     choices: []
@@ -77,23 +84,59 @@ MonoBehaviour:
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
-    autoAdvanceDelay: 2.5
+    innerThought: 0
+    autoAdvanceDelay: 3
     minimumAdvanceDelay: 0
-    nextNodeId: TXT_ND_C1_017_10
+    nextNodeId: c1.final.d04.05
     choices: []
     events: []
-  - nodeId: TXT_ND_C1_017_10
+  - nodeId: c1.final.d04.05
     type: 0
     speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
     text:
       tableName: Dialogue
-      entryKey: TXT_ND_C1_017_10
-      englishFallback: "Fermiamoci. Senza spostare pi\xF9 del necessario."
-      italianFallback: "Fermiamoci. Senza spostare pi\xF9 del necessario."
+      entryKey: c1.final.d04.05
+      englishFallback: Let's not move more than we need to.
+      italianFallback: "Non spostiamo pi\xF9 del necessario."
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
-    autoAdvanceDelay: 2.5
+    innerThought: 0
+    autoAdvanceDelay: 3
+    minimumAdvanceDelay: 0
+    nextNodeId: c1.final.d04.06
+    choices: []
+    events: []
+  - nodeId: c1.final.d04.06
+    type: 0
+    speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: c1.final.d04.06
+      englishFallback: We only need to clear a corner and close the door.
+      italianFallback: Basta liberare un angolo e chiudere la porta.
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 3
+    minimumAdvanceDelay: 0
+    nextNodeId: c1.final.d04.07
+    choices: []
+    events: []
+  - nodeId: c1.final.d04.07
+    type: 0
+    speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: c1.final.d04.07
+      englishFallback: Then we'll stay here.
+      italianFallback: Allora ci fermiamo qui.
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 3
     minimumAdvanceDelay: 0
     nextNodeId: end
     choices: []
@@ -109,6 +152,7 @@ MonoBehaviour:
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
+    innerThought: 0
     autoAdvanceDelay: 2
     minimumAdvanceDelay: 0
     nextNodeId: 
@@ -121,8 +165,4 @@ MonoBehaviour:
       value: 
       amount: 1
       questState: 1
-  completionMessages:
-  - tableName: Dialogue
-    entryKey: TXT_ND_C1_017_UI_04
-    englishFallback: Sa domu de Mari Ermi
-    italianFallback: Sa domu de Mari Ermi
+  completionMessages: []

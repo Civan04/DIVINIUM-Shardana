@@ -35,7 +35,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 503812098
-    m_Localized: "Questo momento della storia non \u00e8 ancora disponibile."
+    m_Localized: "Questo momento della storia non \xE8 ancora disponibile."
     m_Metadata:
       m_Items: []
   - m_Id: 503812099
@@ -59,7 +59,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 503812104
-    m_Localized: "La destinazione non \u00e8 disponibile al momento."
+    m_Localized: "La destinazione non \xE8 disponibile al momento."
     m_Metadata:
       m_Items: []
   - m_Id: 503812105
@@ -658,6 +658,39 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 34314104437444610
     m_Localized: per mettere in pausa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44480319923392512
+    m_Localized: Capitolo I completato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44480319923392513
+    m_Localized: Menu principale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44480319923392514
+    m_Localized: Impossibile salvare il completamento. Riprova.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44480344707534848
+    m_Localized: Salinas de Putzu Idu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44480344707534849
+    m_Localized: Il gregge occupa il passaggio per Salinas de Putzu Idu. Per ora
+      non si passa.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44814822881595392
+    m_Localized: Riprova
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44814822915149824
+    m_Localized: La partita resta aperta. Riprova per proseguire.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44819430806884352
+    m_Localized: Salvataggio non riuscito
     m_Metadata:
       m_Items: []
   references:

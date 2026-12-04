@@ -1,0 +1,67 @@
+{
+  "revision": 2,
+  "date": "2026-11-27",
+  "status": "built_in_unity_study_campaign_integration_pending",
+  "coordinateSystem": "Existing Unity study metres; north +Z, geography compressed 1:40; vegetation height NOT compressed",
+  "scope": "Finish the Chapter 1 crossroads; no Chapter 2 combat, monsters, quests or investigative interactions",
+  "bounds": [-100, -85, 275, 110],
+  "replaceMiniatureTrees": true,
+  "treeHeightMetres": [6, 10],
+  "occasionalTallTreesMetres": [12, 14],
+  "treeCentrePathClearanceMetres": 8,
+  "waterBankClearanceMetres": 3,
+  "playableEnvelope": {
+    "status": "built_in_study_physical_colliders_and_original_gates",
+    "polygon": [[-85,-65],[-85,72],[-38,73],[-25,60],[-22,54.5],[-14,54.5],[-11,43],[5,34],[55,29],[88,22],[115,10],[115,-15],[90,-27],[60,-35],[6,-39],[-23,-45],[-24,-56],[-33,-56],[-34,-45],[-45,-40],[-71,-48],[-80,-65]],
+    "gateOpeningSegments": [4],
+    "exclude": ["sea", "lakes", "wetlands", "houses_collision_volumes"],
+    "description": "Built perimeter intersected with dry land. Forest masses extend beyond it as scenery; the whole green territory is not playable. Original dynamic route gate conditions are preserved.",
+    "barrierPresentation": [
+      "Irregular rocks, genuine dense vegetation and terrain breaks where they read naturally; physical colliders, never leaf alpha alone.",
+      "Invisible safety colliders at water margins and hidden inside scenic borders; no arbitrary wall across an open clearing.",
+      "North and south route closures must span their entire accessible cross section without a bypass; preserve the flock and closed-road logic.",
+      "Foreground limits do not remove the geographic backdrop or block the panoramic sightline across Cabras."
+    ]
+  },
+  "atlantisReference": {
+    "map": "/mnt/01DA36695086D2D0/Documenti/UNIVERSITÀ/DIVINIUM SHARDANA/Divinium Shardana Map.png",
+    "mapSha256": "55088903d1f7247009d2d3e5ec32d549b8c34c012f072c9f43de4b97782ac14f",
+    "panorama": "/mnt/01DA36695086D2D0/Documenti/UNIVERSITÀ/DIVINIUM SHARDANA/Divinium Shardana Main Menu Background.jpg",
+    "panoramaSha256": "5ff9aa0b81a361e78cf6eaf6f3e490ed7bbba7c902cef131be898fbd9f2cd1d0",
+    "use": "Main core with tall pointed spires, satellite circular rings and bridges. Use as architectural/composition reference, not a measured cartographic footprint.",
+    "placement": "Inside Stagno di Cabras; preserve the existing geographic anchor and the shore view. C1 city is scenery, not a walkable destination.",
+    "metricFootprint": null,
+    "finalModelApproved": false,
+    "modelPrefab": "Assets/Prefabs/Environment/Atlantis/AtlantisLandmark.prefab",
+    "modelStatus": "implemented_pending_author_visual_review"
+  },
+  "forestAreas": [
+    {"id":"V1","name":"Bosco nord-ovest","labelAt":[-60,78],"polygon":[[-85,30],[-75,82],[-25,82],[-25,54],[-38,39],[-43,24],[-66,22]],"description":"Dietro e a nord delle abitazioni; bordo fitto e margine irregolare, senza circondare gli ingressi delle case."},
+    {"id":"V2","name":"Bosco nord-est","labelAt":[63,49],"polygon":[[18,20],[30,79],[95,82],[102,42],[87,20],[57,13],[35,16]],"description":"A nord del raccordo riva-crocevia; apre e chiude le visuali lungo il cammino senza occupare le zone umide."},
+    {"id":"V3","name":"Bosco meridionale","labelAt":[55,-60],"polygon":[[-72,-24],[-62,-78],[89,-78],[99,-49],[68,-24],[24,-19],[-27,-22]],"description":"Masse irregolari ai due lati della direzione Maimoni; il percorso rimane leggibile e la chiusura narrativa non cambia."},
+    {"id":"V4","name":"Quinta oltre Cabras","labelAt":[246,35],"polygon":[[200,-65],[270,-65],[270,100],[215,100],[201,76],[219,50],[219,13],[208,-12]],"description":"Alberi sulla terraferma oltre lo stagno, dietro Atlantide; solo fondale 3D non percorribile, nessuna nuova localita."}
+  ],
+  "clearings": [
+    {"id":"riva","name":"Riva panoramica","center":[101.8,-3.05],"radius":18},
+    {"id":"crocevia","name":"Radura centrale","center":[0,0],"radius":17},
+    {"id":"case","name":"Radura delle case","center":[-57.74,5],"radius":23}
+  ],
+  "camps": [
+    {"id":"campo_1","label":"a","name":"Focolare del bosco nord-ovest","at":[-55,54],"radius":5,"description":"Piccola schiarita nel bosco: cerchio di pietre, cenere vecchia e pochi resti di legno. Fuoco spento, nessuna interazione."},
+    {"id":"campo_2","label":"b","name":"Focolare del ramo meridionale","at":[-10,-31],"radius":5,"description":"Resti di un accampamento laterale lungo la direzione Maimoni, non sul passaggio. Nessun bottino, cura, missione o nemico."}
+  ],
+  "preservedGates": [
+    {"id":"gregge","point":"E","name":"Gregge verso Salinas de Putzu Idu","legacyId":"gf01_salinas_flock","openingCondition":"Existing SalinasRouteOpen condition, unchanged"},
+    {"id":"maimoni","point":"F","name":"Strada chiusa verso Memoria de Maimoni","legacyDialogue":"gf01_maimoni_closed","openingCondition":"Closed in Chapter 1; no new unlock"}
+  ],
+  "rules": [
+    "Forest polygons are proposed masses, not exact tree positions; exclude water, shore margins, paths, clearings and camp pockets.",
+    "Leave the sight corridor from shore A to Atlantide open; background forest V4 remains beyond the city.",
+    "Dense edge thickets and tree groups close unwanted views; fog is atmosphere, not the visual boundary solution.",
+    "No shrunken tree models as shrubs; real shrubs require their own shape if needed.",
+    "Reuse CompanionFollower for Jonah, preserve the current party and story state, and keep footsteps restricted to Kaelo.",
+    "Camps are cold environmental remains only; no prompts, map POIs, healing, saving, rewards, quests or enemy spawns.",
+    "Forest arrangement approved by author and built with the outer boundary in the study scene. No campaign scene is changed by this package.",
+    "Tree foliage is not a physical boundary. Test player and Jonah against the actual colliders and both route gates."
+  ]
+}

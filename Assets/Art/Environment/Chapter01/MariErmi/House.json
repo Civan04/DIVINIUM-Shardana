@@ -1,0 +1,21 @@
+{
+  "schema": "mari-ermi-house-r1",
+  "nativeRoundtrip": true,
+  "version": "5.2.2",
+  "elements": 174,
+  "wallFootprint": [
+    6,
+    7
+  ],
+  "roofFootprint": [
+    6.8,
+    7.8
+  ],
+  "height": 4.65,
+  "windows": 5,
+  "lowerBand": "grey_block_masonry",
+  "gable": "same_light_plaster_as_walls",
+  "door": "wood_with_iron_ring",
+  "status": "intact_mother_model_for_review_not_in_campaign",
+  "reference": "Sa domu de Mari Ermi Background.jpg"
+}

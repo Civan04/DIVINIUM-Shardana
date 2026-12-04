@@ -33,6 +33,29 @@ namespace DiviniumShardana.Gameplay
         private bool manualPoseProgress;
         private Vector3 previousScenePosition;
         private bool cardinalFacing;
+        private Object narrativeMotionOwner;
+        private Vector3 narrativeVelocity;
+
+        public bool BeginNarrativeMotion(Object owner)
+        {
+            if (owner == null || narrativeMotionOwner != null) return false;
+            narrativeMotionOwner = owner;
+            narrativeVelocity = Vector3.zero;
+            ClearPose();
+            return true;
+        }
+
+        public void SetNarrativeVelocity(Object owner, Vector3 velocity)
+        {
+            if (narrativeMotionOwner == owner) narrativeVelocity = Vector3.ProjectOnPlane(velocity, Vector3.up);
+        }
+
+        public void EndNarrativeMotion(Object owner)
+        {
+            if (narrativeMotionOwner != owner) return;
+            narrativeMotionOwner = null;
+            narrativeVelocity = Vector3.zero;
+        }
 
         public PlayerSpriteAnimationProfile AnimationProfile => animationProfile;
         public PlayerSpritePose ActivePose => activePose;
@@ -99,6 +122,7 @@ namespace DiviniumShardana.Gameplay
 
         private void OnDisable()
         {
+            narrativeMotionOwner = null;
             ClearPose();
         }
 
@@ -163,7 +187,7 @@ namespace DiviniumShardana.Gameplay
             if (animationProfile != null)
             {
                 UpdateDirectionalSprite(cameraTransform,
-                    motor == null && useUnscaledSceneTime ? Time.unscaledDeltaTime : Time.deltaTime);
+                    narrativeMotionOwner != null || motor == null && useUnscaledSceneTime ? Time.unscaledDeltaTime : Time.deltaTime);
             }
             else if (cameraTransform != null && spriteRenderer != null && motor != null && motor.IsMoving)
             {
@@ -181,7 +205,13 @@ namespace DiviniumShardana.Gameplay
             bool moving = motor != null && motor.IsMoving;
             bool running = moving && motor.IsRunning;
             Vector3 velocity = motor != null ? motor.PlanarVelocity : Vector3.zero;
-            if (motor == null && sceneMotionSource != null)
+            if (narrativeMotionOwner != null)
+            {
+                velocity = narrativeVelocity;
+                moving = velocity.sqrMagnitude > .0001f;
+                running = false;
+            }
+            else if (motor == null && sceneMotionSource != null)
             {
                 Vector3 displacement = Vector3.ProjectOnPlane(sceneMotionSource.position - previousScenePosition, Vector3.up);
                 previousScenePosition = sceneMotionSource.position;

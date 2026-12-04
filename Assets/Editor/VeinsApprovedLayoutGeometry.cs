@@ -97,6 +97,7 @@ namespace DiviniumShardana.Editor
                 var renderer=t.GetComponent<MeshRenderer>()??t.gameObject.AddComponent<MeshRenderer>();renderer.sharedMaterial=waterMaterial;renderer.shadowCastingMode=ShadowCastingMode.Off;
                 waterByZone[zone.id]=new List<Renderer>{renderer};
             }
+            OutletWaterGeometry();
         }
         private static void CreateBarriers()
         {

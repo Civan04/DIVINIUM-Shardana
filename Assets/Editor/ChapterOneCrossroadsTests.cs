@@ -1,4 +1,5 @@
 using System.Linq;
+using System.IO;
 using DiviniumShardana.Dialogue;
 using DiviniumShardana.SaveSystem;
 using DiviniumShardana.Story;
@@ -13,10 +14,10 @@ namespace DiviniumShardana.Editor.Tests
 {
     public sealed class ChapterOneCrossroadsTests
     {
-        [TestCase(ChapterOneCrossroadsContentBuilder.FlockId, 1, 3, "kaelo,jonah,kaelo")]
-        [TestCase(ChapterOneCrossroadsContentBuilder.SightId, 4, 2, "jonah,kaelo")]
-        [TestCase(ChapterOneCrossroadsContentBuilder.DiscoveryId, 6, 5, "kaelo,jonah,kaelo,jonah,kaelo")]
-        public void ApprovedLinesKeepTheirSpeakersAndOnlyDiscoverySetsTheHouseFlag(string id, int first, int count, string speakers)
+        [TestCase(ChapterOneCrossroadsContentBuilder.FlockId, 3, "kaelo,jonah,kaelo")]
+        [TestCase(ChapterOneCrossroadsContentBuilder.SightId, 8, "jonah,kaelo,jonah,kaelo,jonah,kaelo,jonah,kaelo")]
+        [TestCase(ChapterOneCrossroadsContentBuilder.DiscoveryId, 7, "kaelo,jonah,kaelo,jonah,kaelo,jonah,kaelo")]
+        public void ApprovedLinesKeepTheirSpeakersAndOnlyDiscoverySetsTheHouseFlag(string id, int count, string speakers)
         {
             var asset = AssetDatabase.LoadAssetAtPath<DialogueAsset>(ChapterOneCrossroadsContentBuilder.Folder + id + ".asset");
             Assert.That(asset.IsValid(out string error), Is.True, error);
@@ -24,10 +25,11 @@ namespace DiviniumShardana.Editor.Tests
             var lines = asset.Nodes.Where(node => node.type == DialogueNodeType.Line).ToArray();
             Assert.That(lines.Length, Is.EqualTo(count));
             Assert.That(string.Join(",", lines.Select(node => node.speaker.SpeakerId)), Is.EqualTo(speakers));
+            var approved=JsonUtility.FromJson<ChapterOneAlphaClosureBuilder.Script>(File.ReadAllText("Docs/Design/Territorio_1a1/Riva_SaDomu_22_Storyboard_Dialoghi.json")).conversations.Single(c=>c.runtimeOwner==id);
             for (int i = 0; i < count; i++)
             {
-                Assert.That(lines[i].nodeId, Is.EqualTo("TXT_ND_C1_017_" + (first + i).ToString("00")));
-                Assert.That(lines[i].text.ItalianFallback, Is.EqualTo(ChapterOneCrossroadsContentBuilder.Lines[first + i - 1]));
+                Assert.That(lines[i].text.ItalianFallback, Is.EqualTo(approved.lines[i].text));
+                if(!string.IsNullOrEmpty(approved.lines[i].retainedKey))Assert.That(lines[i].nodeId,Is.EqualTo(approved.lines[i].retainedKey));
             }
             var events = asset.Nodes.SelectMany(node => node.events).ToArray();
             if (id == ChapterOneCrossroadsContentBuilder.DiscoveryId)
@@ -35,7 +37,7 @@ namespace DiviniumShardana.Editor.Tests
                 Assert.That(events.Length, Is.EqualTo(1)); Assert.That(events[0].type, Is.EqualTo(DialogueEventType.UnlockFlag));
                 Assert.That(events[0].key, Is.EqualTo(GameProgressFlags.SaDomuFound));
                 Assert.That(lines[0].minimumAdvanceDelay, Is.GreaterThan(0));
-                Assert.That(asset.CompletionMessages.Single().ItalianFallback, Is.EqualTo("Sa domu de Mari Ermi"));
+                Assert.That(asset.CompletionMessages,Is.Empty);
             }
             else Assert.That(events, Is.Empty);
         }
@@ -83,7 +85,7 @@ namespace DiviniumShardana.Editor.Tests
                 Assert.That(nodes.Select(node => node.GetComponent<SceneArrivalPoint>()).Single(value => value?.ArrivalId == "sa_domu_entry")
                     .ArrivalPosition, Is.EqualTo(new Vector3(3f, 0f, -4f)));
                 var exit = nodes.Select(node => node.GetComponent<StorySceneExitInteractable>()).Single(value => value != null);
-                Assert.That(exit.DestinationSceneName, Is.EqualTo(ChapterOneContentBuilder.VeinsSceneName));
+                Assert.That(exit.DestinationSceneName, Is.EqualTo(ChapterOneTerritoryBuilder.SceneName));
                 Assert.That(exit.DestinationArrivalId, Is.EqualTo(ChapterOneCrossroadsContentBuilder.ReturnArrival));
                 Assert.That(nodes.Count(node => node.GetComponent<WorldDialogueTrigger>()?.Dialogue?.ConversationId == ChapterOneCrossroadsContentBuilder.DiscoveryId), Is.EqualTo(1));
             }

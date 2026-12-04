@@ -55,6 +55,7 @@ namespace DiviniumShardana.Story
         public NarrativeMusicPlayer MusicPlayer => musicPlayer;
         public bool IsTransitioning => changingSlide;
         public bool IsAutoAdvanceEnabled => autoAdvanceEnabled;
+        public bool HasCompletionError => completionPending;
 
         public static bool TryHandleBackInput()
         {
@@ -281,6 +282,13 @@ namespace DiviniumShardana.Story
 
         public void Advance()
         {
+            TryAdvance(true);
+        }
+
+        public void AdvanceAutomatically() => TryAdvance(false);
+
+        private void TryAdvance(bool playSound)
+        {
             if (activeSlideshow == null || changingSlide || LoadingScreen.IsLoading ||
                 lastActionFrame == Time.frameCount)
             {
@@ -303,7 +311,7 @@ namespace DiviniumShardana.Story
             }
 
             lastActionFrame = Time.frameCount;
-            UIAudioService.Play(UISound.Submit);
+            if (playSound) UIAudioService.Play(UISound.Submit);
             if (slideIndex + 1 >= activeSlideshow.Slides.Count)
             {
                 Finish();

@@ -270,15 +270,27 @@ namespace DiviniumShardana.Editor
         internal static void MoveTowards(PlayerMotor player, Vector3 destination, bool running = false)
         {
             var direction = Vector3.ProjectOnPlane(destination - player.transform.position, Vector3.up).normalized;
-            var camera = Camera.main.transform; var keys = new List<Key>();
-            float horizontal = Vector3.Dot(direction, Vector3.ProjectOnPlane(camera.right, Vector3.up).normalized);
-            float vertical = Vector3.Dot(direction, Vector3.ProjectOnPlane(camera.forward, Vector3.up).normalized);
+            var keys = new List<Key>();
+            float horizontal = Vector3.Dot(direction, player.MovementInputRight);
+            float vertical = Vector3.Dot(direction, player.MovementInputForward);
             if (horizontal > 0.35f) keys.Add(Key.D); if (horizontal < -0.35f) keys.Add(Key.A);
             if (vertical > 0.35f) keys.Add(Key.W); if (vertical < -0.35f) keys.Add(Key.S);
             if (running) keys.Add(Key.LeftShift);
             InputSystem.QueueStateEvent(keyboard, new KeyboardState(keys.ToArray()));
         }
         internal static void StopMovement() => InputSystem.QueueStateEvent(keyboard, new KeyboardState());
+        internal static IEnumerator AdvanceDialogueInput()
+        {
+            var action=InputSystem.actions.FindAction("Player/Interact",true);
+            var control=System.Linq.Enumerable.FirstOrDefault(System.Linq.Enumerable.OfType<UnityEngine.InputSystem.Controls.KeyControl>(action.controls),c=>c.device==keyboard);
+            Require(control!=null,"The test keyboard has no bound dialogue advance control.");
+            int frame=Time.frameCount;InputSystem.QueueStateEvent(keyboard,new KeyboardState());
+            yield return Wait(()=>Time.frameCount>frame,"Player loop stalled before dialogue input.");
+            frame=Time.frameCount;InputSystem.QueueStateEvent(keyboard,new KeyboardState(control.keyCode));
+            yield return Wait(()=>Time.frameCount>frame,"Player loop stalled during dialogue input.");
+            frame=Time.frameCount;InputSystem.QueueStateEvent(keyboard,new KeyboardState());
+            yield return Wait(()=>Time.frameCount>frame,"Player loop stalled after dialogue input.");yield return Delay(.12f);
+        }
         internal static IEnumerator Restore(GameSaveData snapshot)
         {
             var previous = Object.FindFirstObjectByType<GameSaveSession>();

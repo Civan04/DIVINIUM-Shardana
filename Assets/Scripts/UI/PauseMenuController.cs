@@ -118,6 +118,7 @@ namespace DiviniumShardana.UI
 
         private void Update()
         {
+            if (DiviniumShardana.Story.ChapterOneEndingDirector.IsOpen) return;
             if (DiviniumShardana.World.WorldAbilityWheel.IsOpen) return;
             if (CheatConsole.IsOpen ||
                 GameOverController.IsOpen)

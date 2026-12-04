@@ -1,0 +1,1888 @@
+{
+  "schema": "mari-ermi-village-furnishing-r18",
+  "approved": true,
+  "studyOnly": true,
+  "sourcePlanSha256": "fa936666d782db3d6d10d9c2b125880e409c20c9d19902e274ca9fba2d1ef3af",
+  "objects": [
+    {
+      "id": "T1-01",
+      "group": "T1",
+      "model": "MariErmiPalisadeIntact",
+      "variant": "P0",
+      "x": 64.864,
+      "z": 8.765,
+      "yaw": -94.399,
+      "collision": true
+    },
+    {
+      "id": "T1-02",
+      "group": "T1",
+      "model": "MariErmiPalisadeIntact",
+      "variant": "P0",
+      "x": 64.593,
+      "z": 12.294,
+      "yaw": -94.399,
+      "collision": true
+    },
+    {
+      "id": "T1-03",
+      "group": "T1",
+      "model": "MariErmiPalisadeIntact",
+      "variant": "P0",
+      "x": 64.321,
+      "z": 15.823,
+      "yaw": -94.399,
+      "collision": true
+    },
+    {
+      "id": "T1-04",
+      "group": "T1",
+      "model": "MariErmiPalisadeIntact",
+      "variant": "P0",
+      "x": 64.05,
+      "z": 19.352,
+      "yaw": -94.399,
+      "collision": true
+    },
+    {
+      "id": "T1-06",
+      "group": "T1",
+      "model": "MariErmiPalisadeBroken",
+      "variant": "P1",
+      "x": 61.777,
+      "z": 26.033,
+      "yaw": -110.225,
+      "collision": true
+    },
+    {
+      "id": "T1-07",
+      "group": "T1",
+      "model": "MariErmiPalisadeFallen",
+      "variant": "P2",
+      "x": 60.554,
+      "z": 29.354,
+      "yaw": -110.225,
+      "collision": true
+    },
+    {
+      "id": "T1-08",
+      "group": "T1",
+      "model": "MariErmiPalisadeFallen",
+      "variant": "P2",
+      "x": 59.33,
+      "z": 32.676,
+      "yaw": -110.225,
+      "collision": true
+    },
+    {
+      "id": "T1-09",
+      "group": "T1",
+      "model": "MariErmiPalisadeBroken",
+      "variant": "P1",
+      "x": 58.106,
+      "z": 35.997,
+      "yaw": -110.225,
+      "collision": true
+    },
+    {
+      "id": "T1-10",
+      "group": "T1",
+      "model": "MariErmiPalisadeIntact",
+      "variant": "P0",
+      "x": 56.76,
+      "z": 39.24,
+      "yaw": -131.09,
+      "collision": true
+    },
+    {
+      "id": "T1-11",
+      "group": "T1",
+      "model": "MariErmiPalisadeIntact",
+      "variant": "P0",
+      "x": 54.257,
+      "z": 41.743,
+      "yaw": -135,
+      "collision": true
+    },
+    {
+      "id": "T1-12",
+      "group": "T1",
+      "model": "MariErmiPalisadeIntact",
+      "variant": "P0",
+      "x": 51.754,
+      "z": 44.246,
+      "yaw": -135,
+      "collision": true
+    },
+    {
+      "id": "T1-13",
+      "group": "T1",
+      "model": "MariErmiPalisadeIntact",
+      "variant": "P0",
+      "x": 49.251,
+      "z": 46.749,
+      "yaw": -135,
+      "collision": true
+    },
+    {
+      "id": "T2-01",
+      "group": "T2",
+      "model": "MariErmiPalisadeIntact",
+      "variant": "P0",
+      "x": 46.38,
+      "z": 48.617,
+      "yaw": -159.146,
+      "collision": true
+    },
+    {
+      "id": "T2-02",
+      "group": "T2",
+      "model": "MariErmiPalisadeIntact",
+      "variant": "P0",
+      "x": 43.139,
+      "z": 49.852,
+      "yaw": -159.146,
+      "collision": true
+    },
+    {
+      "id": "T2-03",
+      "group": "T2",
+      "model": "MariErmiPalisadeBroken",
+      "variant": "P1",
+      "x": 39.898,
+      "z": 51.086,
+      "yaw": -159.146,
+      "collision": true
+    },
+    {
+      "id": "T2-04",
+      "group": "T2",
+      "model": "MariErmiPalisadeBroken",
+      "variant": "P1",
+      "x": 36.658,
+      "z": 52.321,
+      "yaw": -159.146,
+      "collision": true
+    },
+    {
+      "id": "T2-05",
+      "group": "T2",
+      "model": "MariErmiPalisadeFallen",
+      "variant": "P2",
+      "x": 33.417,
+      "z": 53.555,
+      "yaw": -159.146,
+      "collision": true
+    },
+    {
+      "id": "T2-06",
+      "group": "T2",
+      "model": "MariErmiPalisadeFallen",
+      "variant": "P2",
+      "x": 30.177,
+      "z": 54.79,
+      "yaw": -159.146,
+      "collision": true
+    },
+    {
+      "id": "T2-07",
+      "group": "T2",
+      "model": "MariErmiPalisadeBroken",
+      "variant": "P1",
+      "x": 26.932,
+      "z": 56.005,
+      "yaw": -168.507,
+      "collision": true
+    },
+    {
+      "id": "T2-08",
+      "group": "T2",
+      "model": "MariErmiPalisadeIntact",
+      "variant": "P0",
+      "x": 23.474,
+      "z": 56.271,
+      "yaw": -175.601,
+      "collision": true
+    },
+    {
+      "id": "T2-09",
+      "group": "T2",
+      "model": "MariErmiPalisadeIntact",
+      "variant": "P0",
+      "x": 20.017,
+      "z": 56.537,
+      "yaw": -175.601,
+      "collision": true
+    },
+    {
+      "id": "T2-10",
+      "group": "T2",
+      "model": "MariErmiPalisadeIntact",
+      "variant": "P0",
+      "x": 16.559,
+      "z": 56.803,
+      "yaw": -175.601,
+      "collision": true
+    },
+    {
+      "id": "T2-11",
+      "group": "T2",
+      "model": "MariErmiPalisadeIntact",
+      "variant": "P0",
+      "x": 13.102,
+      "z": 57.069,
+      "yaw": -175.601,
+      "collision": true
+    },
+    {
+      "id": "T2-12",
+      "group": "T2",
+      "model": "MariErmiPalisadeIntact",
+      "variant": "P0",
+      "x": 9.644,
+      "z": 57.335,
+      "yaw": -175.601,
+      "collision": true
+    },
+    {
+      "id": "T2-13",
+      "group": "T2",
+      "model": "MariErmiPalisadeBroken",
+      "variant": "P1",
+      "x": 6.186,
+      "z": 57.601,
+      "yaw": -175.601,
+      "collision": true
+    },
+    {
+      "id": "T2-14",
+      "group": "T2",
+      "model": "MariErmiPalisadeBroken",
+      "variant": "P1",
+      "x": 2.729,
+      "z": 57.867,
+      "yaw": -175.601,
+      "collision": true
+    },
+    {
+      "id": "T3-01",
+      "group": "T3",
+      "model": "MariErmiPalisadeBroken",
+      "variant": "P1",
+      "x": -0.807,
+      "z": 58,
+      "yaw": -180,
+      "collision": true
+    },
+    {
+      "id": "T3-02",
+      "group": "T3",
+      "model": "MariErmiPalisadeBroken",
+      "variant": "P1",
+      "x": -4.421,
+      "z": 58,
+      "yaw": -180,
+      "collision": true
+    },
+    {
+      "id": "T3-03",
+      "group": "T3",
+      "model": "MariErmiPalisadeFallen",
+      "variant": "P2",
+      "x": -8.035,
+      "z": 58,
+      "yaw": -180,
+      "collision": true
+    },
+    {
+      "id": "T3-04",
+      "group": "T3",
+      "model": "MariErmiPalisadeFallen",
+      "variant": "P2",
+      "x": -11.649,
+      "z": 58,
+      "yaw": -180,
+      "collision": true
+    },
+    {
+      "id": "T3-05",
+      "group": "T3",
+      "model": "MariErmiPalisadeBroken",
+      "variant": "P1",
+      "x": -15.263,
+      "z": 58,
+      "yaw": -180,
+      "collision": true
+    },
+    {
+      "id": "T3-06",
+      "group": "T3",
+      "model": "MariErmiPalisadeIntact",
+      "variant": "P0",
+      "x": -18.877,
+      "z": 58,
+      "yaw": -180,
+      "collision": true
+    },
+    {
+      "id": "T3-07",
+      "group": "T3",
+      "model": "MariErmiPalisadeIntact",
+      "variant": "P0",
+      "x": -22.491,
+      "z": 58,
+      "yaw": -180,
+      "collision": true
+    },
+    {
+      "id": "T3-08",
+      "group": "T3",
+      "model": "MariErmiPalisadeIntact",
+      "variant": "P0",
+      "x": -25.989,
+      "z": 57.506,
+      "yaw": 153.435,
+      "collision": true
+    },
+    {
+      "id": "T3-09",
+      "group": "T3",
+      "model": "MariErmiPalisadeIntact",
+      "variant": "P0",
+      "x": -29.221,
+      "z": 55.889,
+      "yaw": 153.435,
+      "collision": true
+    },
+    {
+      "id": "T3-10",
+      "group": "T3",
+      "model": "MariErmiPalisadeIntact",
+      "variant": "P0",
+      "x": -32.454,
+      "z": 54.273,
+      "yaw": 153.435,
+      "collision": true
+    },
+    {
+      "id": "T3-11",
+      "group": "T3",
+      "model": "MariErmiPalisadeBroken",
+      "variant": "P1",
+      "x": -35.686,
+      "z": 52.657,
+      "yaw": 153.435,
+      "collision": true
+    },
+    {
+      "id": "T3-12",
+      "group": "T3",
+      "model": "MariErmiPalisadeBroken",
+      "variant": "P1",
+      "x": -38.919,
+      "z": 51.041,
+      "yaw": 153.435,
+      "collision": true
+    },
+    {
+      "id": "T3-13",
+      "group": "T3",
+      "model": "MariErmiPalisadeFallen",
+      "variant": "P2",
+      "x": -42.151,
+      "z": 49.424,
+      "yaw": 153.435,
+      "collision": true
+    },
+    {
+      "id": "T3-14",
+      "group": "T3",
+      "model": "MariErmiPalisadeFallen",
+      "variant": "P2",
+      "x": -45.384,
+      "z": 47.808,
+      "yaw": 153.435,
+      "collision": true
+    },
+    {
+      "id": "T4-01",
+      "group": "T4",
+      "model": "MariErmiPalisadeFallen",
+      "variant": "P2",
+      "x": -48.526,
+      "z": 46.237,
+      "yaw": 153.435,
+      "collision": true
+    },
+    {
+      "id": "T4-02",
+      "group": "T4",
+      "model": "MariErmiPalisadeFallen",
+      "variant": "P2",
+      "x": -51.577,
+      "z": 44.712,
+      "yaw": 153.435,
+      "collision": true
+    },
+    {
+      "id": "T4-03",
+      "group": "T4",
+      "model": "MariErmiPalisadeBroken",
+      "variant": "P1",
+      "x": -54.628,
+      "z": 43.186,
+      "yaw": 153.435,
+      "collision": true
+    },
+    {
+      "id": "T4-04",
+      "group": "T4",
+      "model": "MariErmiPalisadeIntact",
+      "variant": "P0",
+      "x": -57.679,
+      "z": 41.661,
+      "yaw": 153.435,
+      "collision": true
+    },
+    {
+      "id": "T4-05",
+      "group": "T4",
+      "model": "MariErmiPalisadeIntact",
+      "variant": "P0",
+      "x": -60.73,
+      "z": 40.135,
+      "yaw": 145.271,
+      "collision": true
+    },
+    {
+      "id": "T4-06",
+      "group": "T4",
+      "model": "MariErmiPalisadeIntact",
+      "variant": "P0",
+      "x": -62.075,
+      "z": 37.082,
+      "yaw": 110.225,
+      "collision": true
+    },
+    {
+      "id": "T4-07",
+      "group": "T4",
+      "model": "MariErmiPalisadeIntact",
+      "variant": "P0",
+      "x": -63.254,
+      "z": 33.881,
+      "yaw": 110.225,
+      "collision": true
+    },
+    {
+      "id": "T4-08",
+      "group": "T4",
+      "model": "MariErmiPalisadeIntact",
+      "variant": "P0",
+      "x": -64.434,
+      "z": 30.68,
+      "yaw": 110.225,
+      "collision": true
+    },
+    {
+      "id": "T4-09",
+      "group": "T4",
+      "model": "MariErmiPalisadeBroken",
+      "variant": "P1",
+      "x": -65.613,
+      "z": 27.479,
+      "yaw": 110.225,
+      "collision": true
+    },
+    {
+      "id": "T4-10",
+      "group": "T4",
+      "model": "MariErmiPalisadeBroken",
+      "variant": "P1",
+      "x": -66.792,
+      "z": 24.278,
+      "yaw": 110.225,
+      "collision": true
+    },
+    {
+      "id": "T4-11",
+      "group": "T4",
+      "model": "MariErmiPalisadeFallen",
+      "variant": "P2",
+      "x": -67.971,
+      "z": 21.077,
+      "yaw": 103.957,
+      "collision": true
+    },
+    {
+      "id": "T4-12",
+      "group": "T4",
+      "model": "MariErmiPalisadeFallen",
+      "variant": "P2",
+      "x": -68.301,
+      "z": 17.685,
+      "yaw": 95.194,
+      "collision": true
+    },
+    {
+      "id": "T4-13",
+      "group": "T4",
+      "model": "MariErmiPalisadeBroken",
+      "variant": "P1",
+      "x": -68.61,
+      "z": 14.288,
+      "yaw": 95.194,
+      "collision": true
+    },
+    {
+      "id": "T4-14",
+      "group": "T4",
+      "model": "MariErmiPalisadeIntact",
+      "variant": "P0",
+      "x": -68.919,
+      "z": 10.89,
+      "yaw": 95.194,
+      "collision": true
+    },
+    {
+      "id": "T4-15",
+      "group": "T4",
+      "model": "MariErmiPalisadeIntact",
+      "variant": "P0",
+      "x": -69.228,
+      "z": 7.493,
+      "yaw": 95.194,
+      "collision": true
+    },
+    {
+      "id": "T4-16",
+      "group": "T4",
+      "model": "MariErmiPalisadeIntact",
+      "variant": "P0",
+      "x": -69.537,
+      "z": 4.096,
+      "yaw": 95.194,
+      "collision": true
+    },
+    {
+      "id": "T4-17",
+      "group": "T4",
+      "model": "MariErmiPalisadeIntact",
+      "variant": "P0",
+      "x": -69.846,
+      "z": 0.699,
+      "yaw": 95.194,
+      "collision": true
+    },
+    {
+      "id": "T5-01",
+      "group": "T5",
+      "model": "MariErmiPalisadeBroken",
+      "variant": "P1",
+      "x": -69.926,
+      "z": -8.778,
+      "yaw": 87.614,
+      "collision": true
+    },
+    {
+      "id": "T5-02",
+      "group": "T5",
+      "model": "MariErmiPalisadeIntact",
+      "variant": "P0",
+      "x": -69.778,
+      "z": -12.333,
+      "yaw": 87.614,
+      "collision": true
+    },
+    {
+      "id": "T5-03",
+      "group": "T5",
+      "model": "MariErmiPalisadeIntact",
+      "variant": "P0",
+      "x": -69.63,
+      "z": -15.888,
+      "yaw": 87.614,
+      "collision": true
+    },
+    {
+      "id": "T5-04",
+      "group": "T5",
+      "model": "MariErmiPalisadeIntact",
+      "variant": "P0",
+      "x": -69.482,
+      "z": -19.444,
+      "yaw": 87.614,
+      "collision": true
+    },
+    {
+      "id": "T5-05",
+      "group": "T5",
+      "model": "MariErmiPalisadeIntact",
+      "variant": "P0",
+      "x": -69.333,
+      "z": -22.999,
+      "yaw": 87.614,
+      "collision": true
+    },
+    {
+      "id": "T5-06",
+      "group": "T5",
+      "model": "MariErmiPalisadeIntact",
+      "variant": "P0",
+      "x": -69.185,
+      "z": -26.555,
+      "yaw": 87.614,
+      "collision": true
+    },
+    {
+      "id": "T5-07",
+      "group": "T5",
+      "model": "MariErmiPalisadeBroken",
+      "variant": "P1",
+      "x": -69.037,
+      "z": -30.11,
+      "yaw": 87.614,
+      "collision": true
+    },
+    {
+      "id": "T5-08",
+      "group": "T5",
+      "model": "MariErmiPalisadeBroken",
+      "variant": "P1",
+      "x": -68.033,
+      "z": -33.486,
+      "yaw": 68.749,
+      "collision": true
+    },
+    {
+      "id": "T5-09",
+      "group": "T5",
+      "model": "MariErmiPalisadeFallen",
+      "variant": "P2",
+      "x": -66.743,
+      "z": -36.803,
+      "yaw": 68.749,
+      "collision": true
+    },
+    {
+      "id": "T5-10",
+      "group": "T5",
+      "model": "MariErmiPalisadeFallen",
+      "variant": "P2",
+      "x": -65.454,
+      "z": -40.119,
+      "yaw": 68.749,
+      "collision": true
+    },
+    {
+      "id": "T5-11",
+      "group": "T5",
+      "model": "MariErmiPalisadeBroken",
+      "variant": "P1",
+      "x": -64.164,
+      "z": -43.436,
+      "yaw": 68.749,
+      "collision": true
+    },
+    {
+      "id": "T5-12",
+      "group": "T5",
+      "model": "MariErmiPalisadeIntact",
+      "variant": "P0",
+      "x": -62.874,
+      "z": -46.752,
+      "yaw": 68.749,
+      "collision": true
+    },
+    {
+      "id": "T5-13",
+      "group": "T5",
+      "model": "MariErmiPalisadeIntact",
+      "variant": "P0",
+      "x": -61.073,
+      "z": -49.675,
+      "yaw": 36.027,
+      "collision": true
+    },
+    {
+      "id": "T5-14",
+      "group": "T5",
+      "model": "MariErmiPalisadeIntact",
+      "variant": "P0",
+      "x": -58.195,
+      "z": -51.768,
+      "yaw": 36.027,
+      "collision": true
+    },
+    {
+      "id": "T5-15",
+      "group": "T5",
+      "model": "MariErmiPalisadeIntact",
+      "variant": "P0",
+      "x": -55.317,
+      "z": -53.861,
+      "yaw": 36.027,
+      "collision": true
+    },
+    {
+      "id": "T5-16",
+      "group": "T5",
+      "model": "MariErmiPalisadeIntact",
+      "variant": "P0",
+      "x": -52.439,
+      "z": -55.954,
+      "yaw": 36.027,
+      "collision": true
+    },
+    {
+      "id": "T6-01",
+      "group": "T6",
+      "model": "MariErmiPalisadeIntact",
+      "variant": "P0",
+      "x": -49.25,
+      "z": -57.073,
+      "yaw": 2.386,
+      "collision": true
+    },
+    {
+      "id": "T6-02",
+      "group": "T6",
+      "model": "MariErmiPalisadeIntact",
+      "variant": "P0",
+      "x": -45.75,
+      "z": -57.219,
+      "yaw": 2.386,
+      "collision": true
+    },
+    {
+      "id": "T6-03",
+      "group": "T6",
+      "model": "MariErmiPalisadeIntact",
+      "variant": "P0",
+      "x": -42.25,
+      "z": -57.365,
+      "yaw": 2.386,
+      "collision": true
+    },
+    {
+      "id": "T6-04",
+      "group": "T6",
+      "model": "MariErmiPalisadeIntact",
+      "variant": "P0",
+      "x": -38.75,
+      "z": -57.51,
+      "yaw": 2.386,
+      "collision": true
+    },
+    {
+      "id": "T6-05",
+      "group": "T6",
+      "model": "MariErmiPalisadeBroken",
+      "variant": "P1",
+      "x": -35.251,
+      "z": -57.656,
+      "yaw": 2.386,
+      "collision": true
+    },
+    {
+      "id": "T6-06",
+      "group": "T6",
+      "model": "MariErmiPalisadeBroken",
+      "variant": "P1",
+      "x": -31.751,
+      "z": -57.802,
+      "yaw": 2.386,
+      "collision": true
+    },
+    {
+      "id": "T6-07",
+      "group": "T6",
+      "model": "MariErmiPalisadeFallen",
+      "variant": "P2",
+      "x": -28.251,
+      "z": -57.948,
+      "yaw": 2.386,
+      "collision": true
+    },
+    {
+      "id": "T6-08",
+      "group": "T6",
+      "model": "MariErmiPalisadeFallen",
+      "variant": "P2",
+      "x": -24.751,
+      "z": -58.09,
+      "yaw": 2.291,
+      "collision": true
+    },
+    {
+      "id": "T6-09",
+      "group": "T6",
+      "model": "MariErmiPalisadeBroken",
+      "variant": "P1",
+      "x": -21.251,
+      "z": -58.23,
+      "yaw": 2.291,
+      "collision": true
+    },
+    {
+      "id": "T6-10",
+      "group": "T6",
+      "model": "MariErmiPalisadeIntact",
+      "variant": "P0",
+      "x": -17.751,
+      "z": -58.37,
+      "yaw": 2.291,
+      "collision": true
+    },
+    {
+      "id": "T6-11",
+      "group": "T6",
+      "model": "MariErmiPalisadeIntact",
+      "variant": "P0",
+      "x": -14.25,
+      "z": -58.51,
+      "yaw": 2.291,
+      "collision": true
+    },
+    {
+      "id": "T6-12",
+      "group": "T6",
+      "model": "MariErmiPalisadeIntact",
+      "variant": "P0",
+      "x": -10.75,
+      "z": -58.65,
+      "yaw": 2.291,
+      "collision": true
+    },
+    {
+      "id": "T6-13",
+      "group": "T6",
+      "model": "MariErmiPalisadeIntact",
+      "variant": "P0",
+      "x": -7.25,
+      "z": -58.79,
+      "yaw": 2.291,
+      "collision": true
+    },
+    {
+      "id": "T6-14",
+      "group": "T6",
+      "model": "MariErmiPalisadeIntact",
+      "variant": "P0",
+      "x": -3.75,
+      "z": -58.93,
+      "yaw": 2.291,
+      "collision": true
+    },
+    {
+      "id": "T7-01",
+      "group": "T7",
+      "model": "MariErmiPalisadeIntact",
+      "variant": "P0",
+      "x": -0.246,
+      "z": -58.781,
+      "yaw": -7.125,
+      "collision": true
+    },
+    {
+      "id": "T7-02",
+      "group": "T7",
+      "model": "MariErmiPalisadeIntact",
+      "variant": "P0",
+      "x": 3.262,
+      "z": -58.342,
+      "yaw": -7.125,
+      "collision": true
+    },
+    {
+      "id": "T7-03",
+      "group": "T7",
+      "model": "MariErmiPalisadeBroken",
+      "variant": "P1",
+      "x": 6.769,
+      "z": -57.904,
+      "yaw": -7.125,
+      "collision": true
+    },
+    {
+      "id": "T7-04",
+      "group": "T7",
+      "model": "MariErmiPalisadeBroken",
+      "variant": "P1",
+      "x": 10.277,
+      "z": -57.465,
+      "yaw": -7.125,
+      "collision": true
+    },
+    {
+      "id": "T7-05",
+      "group": "T7",
+      "model": "MariErmiPalisadeFallen",
+      "variant": "P2",
+      "x": 13.785,
+      "z": -57.027,
+      "yaw": -7.125,
+      "collision": true
+    },
+    {
+      "id": "T7-06",
+      "group": "T7",
+      "model": "MariErmiPalisadeFallen",
+      "variant": "P2",
+      "x": 17.293,
+      "z": -56.588,
+      "yaw": -7.125,
+      "collision": true
+    },
+    {
+      "id": "T7-07",
+      "group": "T7",
+      "model": "MariErmiPalisadeBroken",
+      "variant": "P1",
+      "x": 20.8,
+      "z": -56.15,
+      "yaw": -7.125,
+      "collision": true
+    },
+    {
+      "id": "T7-08",
+      "group": "T7",
+      "model": "MariErmiPalisadeIntact",
+      "variant": "P0",
+      "x": 24.251,
+      "z": -55.413,
+      "yaw": -14.621,
+      "collision": true
+    },
+    {
+      "id": "T7-09",
+      "group": "T7",
+      "model": "MariErmiPalisadeIntact",
+      "variant": "P0",
+      "x": 27.671,
+      "z": -54.521,
+      "yaw": -14.621,
+      "collision": true
+    },
+    {
+      "id": "T7-10",
+      "group": "T7",
+      "model": "MariErmiPalisadeIntact",
+      "variant": "P0",
+      "x": 31.092,
+      "z": -53.628,
+      "yaw": -14.621,
+      "collision": true
+    },
+    {
+      "id": "T7-11",
+      "group": "T7",
+      "model": "MariErmiPalisadeIntact",
+      "variant": "P0",
+      "x": 34.512,
+      "z": -52.736,
+      "yaw": -14.621,
+      "collision": true
+    },
+    {
+      "id": "T7-12",
+      "group": "T7",
+      "model": "MariErmiPalisadeIntact",
+      "variant": "P0",
+      "x": 37.933,
+      "z": -51.844,
+      "yaw": -14.621,
+      "collision": true
+    },
+    {
+      "id": "T7-13",
+      "group": "T7",
+      "model": "MariErmiPalisadeBroken",
+      "variant": "P1",
+      "x": 41.354,
+      "z": -50.951,
+      "yaw": -14.621,
+      "collision": true
+    },
+    {
+      "id": "T7-14",
+      "group": "T7",
+      "model": "MariErmiPalisadeBroken",
+      "variant": "P1",
+      "x": 44.774,
+      "z": -50.059,
+      "yaw": -20.965,
+      "collision": true
+    },
+    {
+      "id": "T7-17",
+      "group": "T7",
+      "model": "MariErmiPalisadeBroken",
+      "variant": "P1",
+      "x": 53.099,
+      "z": -43.521,
+      "yaw": -38.66,
+      "collision": true
+    },
+    {
+      "id": "T7-19",
+      "group": "T7",
+      "model": "MariErmiPalisadeIntact",
+      "variant": "P0",
+      "x": 58.62,
+      "z": -39.104,
+      "yaw": -38.66,
+      "collision": true
+    },
+    {
+      "id": "T8-01",
+      "group": "T8",
+      "model": "MariErmiPalisadeBroken",
+      "variant": "P1",
+      "x": 60.415,
+      "z": -36.341,
+      "yaw": -75.964,
+      "collision": true
+    },
+    {
+      "id": "T8-02",
+      "group": "T8",
+      "model": "MariErmiPalisadeBroken",
+      "variant": "P1",
+      "x": 61.244,
+      "z": -33.024,
+      "yaw": -75.964,
+      "collision": true
+    },
+    {
+      "id": "T8-03",
+      "group": "T8",
+      "model": "MariErmiPalisadeFallen",
+      "variant": "P2",
+      "x": 62.073,
+      "z": -29.706,
+      "yaw": -75.964,
+      "collision": true
+    },
+    {
+      "id": "T8-04",
+      "group": "T8",
+      "model": "MariErmiPalisadeFallen",
+      "variant": "P2",
+      "x": 62.903,
+      "z": -26.389,
+      "yaw": -75.964,
+      "collision": true
+    },
+    {
+      "id": "T8-05",
+      "group": "T8",
+      "model": "MariErmiPalisadeBroken",
+      "variant": "P1",
+      "x": 63.732,
+      "z": -23.071,
+      "yaw": -75.964,
+      "collision": true
+    },
+    {
+      "id": "T8-06",
+      "group": "T8",
+      "model": "MariErmiPalisadeIntact",
+      "variant": "P0",
+      "x": 64.562,
+      "z": -19.754,
+      "yaw": -75.964,
+      "collision": true
+    },
+    {
+      "id": "T8-07",
+      "group": "T8",
+      "model": "MariErmiPalisadeIntact",
+      "variant": "P0",
+      "x": 65,
+      "z": -16.388,
+      "yaw": -90,
+      "collision": true
+    },
+    {
+      "id": "T8-08",
+      "group": "T8",
+      "model": "MariErmiPalisadeIntact",
+      "variant": "P0",
+      "x": 65,
+      "z": -12.969,
+      "yaw": -90,
+      "collision": true
+    },
+    {
+      "id": "T8-09",
+      "group": "T8",
+      "model": "MariErmiPalisadeIntact",
+      "variant": "P0",
+      "x": 65,
+      "z": -9.549,
+      "yaw": -90,
+      "collision": true
+    },
+    {
+      "id": "T8-10",
+      "group": "T8",
+      "model": "MariErmiPalisadeIntact",
+      "variant": "P0",
+      "x": 65,
+      "z": -6.129,
+      "yaw": -90,
+      "collision": true
+    },
+    {
+      "id": "T8-11",
+      "group": "T8",
+      "model": "MariErmiPalisadeBroken",
+      "variant": "P1",
+      "x": 65,
+      "z": -2.71,
+      "yaw": -90,
+      "collision": true
+    },
+    {
+      "id": "L01",
+      "group": "Lampioni",
+      "model": "MariErmiOilLanternPostIntact",
+      "variant": "L0",
+      "x": 60,
+      "z": -1.7,
+      "yaw": -105.061,
+      "collision": true
+    },
+    {
+      "id": "L02",
+      "group": "Lampioni",
+      "model": "MariErmiOilLanternPostIntact",
+      "variant": "L0",
+      "x": 12.4,
+      "z": -2,
+      "yaw": -101.31,
+      "collision": true
+    },
+    {
+      "id": "L03",
+      "group": "Lampioni",
+      "model": "MariErmiOilLanternPostIntact",
+      "variant": "L0",
+      "x": -11,
+      "z": 8.5,
+      "yaw": -105.945,
+      "collision": true
+    },
+    {
+      "id": "L04",
+      "group": "Lampioni",
+      "model": "MariErmiOilLanternPostIntact",
+      "variant": "L0",
+      "x": 14.2,
+      "z": 22,
+      "yaw": 136.123,
+      "collision": true
+    },
+    {
+      "id": "L05",
+      "group": "Lampioni",
+      "model": "MariErmiOilLanternPostIntact",
+      "variant": "L0",
+      "x": 15.5,
+      "z": -13.7,
+      "yaw": 16.113,
+      "collision": true
+    },
+    {
+      "id": "L06",
+      "group": "Lampioni",
+      "model": "MariErmiOilLanternPostIntact",
+      "variant": "L0",
+      "x": -50,
+      "z": 9.5,
+      "yaw": 109.983,
+      "collision": true
+    },
+    {
+      "id": "L07",
+      "group": "Lampioni",
+      "model": "MariErmiOilLanternPostMissing",
+      "variant": "L1",
+      "x": -2,
+      "z": -27,
+      "yaw": 19.231,
+      "collision": true
+    },
+    {
+      "id": "L08",
+      "group": "Lampioni",
+      "model": "MariErmiOilLanternPostMissing",
+      "variant": "L1",
+      "x": -26.5,
+      "z": 31.5,
+      "yaw": 74.291,
+      "collision": true
+    },
+    {
+      "id": "L09",
+      "group": "Lampioni",
+      "model": "MariErmiOilLanternPostFallen",
+      "variant": "L2",
+      "x": 48,
+      "z": 30,
+      "yaw": 0,
+      "collision": true
+    },
+    {
+      "id": "L10",
+      "group": "Lampioni",
+      "model": "MariErmiOilLanternPostFallen",
+      "variant": "L2",
+      "x": -46,
+      "z": -29.3,
+      "yaw": 180,
+      "collision": true
+    },
+    {
+      "id": "B01-01",
+      "group": "B01",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": -27.392,
+      "z": 10.324,
+      "yaw": 126.4,
+      "collision": false
+    },
+    {
+      "id": "B01-02",
+      "group": "B01",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": -28.155,
+      "z": 17.989,
+      "yaw": 150.3,
+      "collision": false
+    },
+    {
+      "id": "B01-03",
+      "group": "B01",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": -26.549,
+      "z": 15.99,
+      "yaw": 105.95,
+      "collision": false
+    },
+    {
+      "id": "B01-04",
+      "group": "B01",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": -25.172,
+      "z": 13.992,
+      "yaw": 228,
+      "collision": false
+    },
+    {
+      "id": "B01-05",
+      "group": "B01",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": -29.865,
+      "z": 20.109,
+      "yaw": 287.72,
+      "collision": false
+    },
+    {
+      "id": "B01-06",
+      "group": "B01",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": -32.091,
+      "z": 20.538,
+      "yaw": 204.69,
+      "collision": false
+    },
+    {
+      "id": "B01-07",
+      "group": "B01",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": -27.736,
+      "z": 21.884,
+      "yaw": 119.58,
+      "collision": false
+    },
+    {
+      "id": "B01-08",
+      "group": "B01",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": -29.703,
+      "z": 16.479,
+      "yaw": 64.13,
+      "collision": false
+    },
+    {
+      "id": "B02-01",
+      "group": "B02",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": 50.881,
+      "z": -25.285,
+      "yaw": 305.57,
+      "collision": false
+    },
+    {
+      "id": "B02-02",
+      "group": "B02",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": 50.846,
+      "z": -30.354,
+      "yaw": 33.94,
+      "collision": false
+    },
+    {
+      "id": "B02-03",
+      "group": "B02",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": 52.848,
+      "z": -18.713,
+      "yaw": 200.95,
+      "collision": false
+    },
+    {
+      "id": "B02-04",
+      "group": "B02",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": 51.873,
+      "z": -22.836,
+      "yaw": 241.18,
+      "collision": false
+    },
+    {
+      "id": "B02-05",
+      "group": "B02",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": 53.535,
+      "z": -20.986,
+      "yaw": 127.78,
+      "collision": false
+    },
+    {
+      "id": "B02-06",
+      "group": "B02",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": 54.639,
+      "z": -22.776,
+      "yaw": 298.11,
+      "collision": false
+    },
+    {
+      "id": "B02-07",
+      "group": "B02",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": 53.476,
+      "z": -15.91,
+      "yaw": 107.99,
+      "collision": false
+    },
+    {
+      "id": "B02-08",
+      "group": "B02",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": 48.653,
+      "z": -21.388,
+      "yaw": 290.1,
+      "collision": false
+    },
+    {
+      "id": "B03-01",
+      "group": "B03",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": -65.524,
+      "z": 21.754,
+      "yaw": 309.36,
+      "collision": false
+    },
+    {
+      "id": "B03-02",
+      "group": "B03",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": -62.88,
+      "z": 20.73,
+      "yaw": 322.57,
+      "collision": false
+    },
+    {
+      "id": "B03-03",
+      "group": "B03",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": -58.859,
+      "z": 26.975,
+      "yaw": 225.91,
+      "collision": false
+    },
+    {
+      "id": "B03-04",
+      "group": "B03",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": -60.281,
+      "z": 18.913,
+      "yaw": 88.08,
+      "collision": false
+    },
+    {
+      "id": "B03-05",
+      "group": "B03",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": -61.667,
+      "z": 28.39,
+      "yaw": 352.92,
+      "collision": false
+    },
+    {
+      "id": "B03-06",
+      "group": "B03",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": -68.125,
+      "z": 25.762,
+      "yaw": 266.63,
+      "collision": false
+    },
+    {
+      "id": "B03-07",
+      "group": "B03",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": -62.62,
+      "z": 18.365,
+      "yaw": 59.5,
+      "collision": false
+    },
+    {
+      "id": "B03-08",
+      "group": "B03",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": -66.268,
+      "z": 16.235,
+      "yaw": 197.63,
+      "collision": false
+    },
+    {
+      "id": "B03-09",
+      "group": "B03",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": -60.163,
+      "z": 33.223,
+      "yaw": 118.48,
+      "collision": false
+    },
+    {
+      "id": "B03-10",
+      "group": "B03",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": -60.397,
+      "z": 24.122,
+      "yaw": 132.33,
+      "collision": false
+    },
+    {
+      "id": "B04-01",
+      "group": "B04",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": 23.742,
+      "z": -48.437,
+      "yaw": 56.15,
+      "collision": false
+    },
+    {
+      "id": "B04-02",
+      "group": "B04",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": 22.331,
+      "z": -40.215,
+      "yaw": 231.98,
+      "collision": false
+    },
+    {
+      "id": "B04-03",
+      "group": "B04",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": 26.353,
+      "z": -44.634,
+      "yaw": 138.61,
+      "collision": false
+    },
+    {
+      "id": "B04-04",
+      "group": "B04",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": 23.006,
+      "z": -44.23,
+      "yaw": 154.29,
+      "collision": false
+    },
+    {
+      "id": "B05-01",
+      "group": "B05",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": -40.51,
+      "z": 17.936,
+      "yaw": 272.08,
+      "collision": false
+    },
+    {
+      "id": "B05-02",
+      "group": "B05",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": -42.777,
+      "z": 16.649,
+      "yaw": 151.68,
+      "collision": false
+    },
+    {
+      "id": "B05-03",
+      "group": "B05",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": -45.264,
+      "z": 13.105,
+      "yaw": 45.27,
+      "collision": false
+    },
+    {
+      "id": "B05-04",
+      "group": "B05",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": -44.921,
+      "z": 16.966,
+      "yaw": 292.66,
+      "collision": false
+    },
+    {
+      "id": "B06-01",
+      "group": "B06",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": 19.141,
+      "z": 41.98,
+      "yaw": 157.74,
+      "collision": false
+    },
+    {
+      "id": "B06-02",
+      "group": "B06",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": 15.994,
+      "z": 46.113,
+      "yaw": 116.66,
+      "collision": false
+    },
+    {
+      "id": "B06-03",
+      "group": "B06",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": 20.816,
+      "z": 44.87,
+      "yaw": 16.07,
+      "collision": false
+    },
+    {
+      "id": "B06-04",
+      "group": "B06",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": 13.948,
+      "z": 44.626,
+      "yaw": 107.1,
+      "collision": false
+    },
+    {
+      "id": "B07-01",
+      "group": "B07",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": -47.656,
+      "z": 39.48,
+      "yaw": 206.6,
+      "collision": false
+    },
+    {
+      "id": "B07-02",
+      "group": "B07",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": -51.116,
+      "z": 35.706,
+      "yaw": 206.74,
+      "collision": false
+    },
+    {
+      "id": "B07-03",
+      "group": "B07",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": -47.158,
+      "z": 42.91,
+      "yaw": 140.04,
+      "collision": false
+    },
+    {
+      "id": "B07-04",
+      "group": "B07",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": -50.313,
+      "z": 38.235,
+      "yaw": 336.53,
+      "collision": false
+    },
+    {
+      "id": "B07-05",
+      "group": "B07",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": -46.222,
+      "z": 40.966,
+      "yaw": 150.24,
+      "collision": false
+    },
+    {
+      "id": "B08-01",
+      "group": "B08",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": -25.641,
+      "z": 52.899,
+      "yaw": 36.56,
+      "collision": false
+    },
+    {
+      "id": "B08-02",
+      "group": "B08",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": -23.449,
+      "z": 55.848,
+      "yaw": 82.68,
+      "collision": false
+    },
+    {
+      "id": "B08-03",
+      "group": "B08",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": -24.023,
+      "z": 50.86,
+      "yaw": 60.01,
+      "collision": false
+    },
+    {
+      "id": "B08-04",
+      "group": "B08",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": -26.262,
+      "z": 54.956,
+      "yaw": 336.6,
+      "collision": false
+    },
+    {
+      "id": "B09-01",
+      "group": "B09",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": -13.16,
+      "z": -54.954,
+      "yaw": 129.28,
+      "collision": false
+    },
+    {
+      "id": "B09-02",
+      "group": "B09",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": -14.96,
+      "z": -52.607,
+      "yaw": 341.05,
+      "collision": false
+    },
+    {
+      "id": "B09-03",
+      "group": "B09",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": -10.759,
+      "z": -55.483,
+      "yaw": 100.37,
+      "collision": false
+    },
+    {
+      "id": "B10-01",
+      "group": "B10",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": 53.297,
+      "z": 21.76,
+      "yaw": 85.31,
+      "collision": false
+    },
+    {
+      "id": "B10-02",
+      "group": "B10",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": 53.32,
+      "z": 24.25,
+      "yaw": 310.19,
+      "collision": false
+    },
+    {
+      "id": "B10-03",
+      "group": "B10",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": 50.269,
+      "z": 21.005,
+      "yaw": 263.67,
+      "collision": false
+    },
+    {
+      "id": "B10-04",
+      "group": "B10",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": 49.507,
+      "z": 24.725,
+      "yaw": 90.4,
+      "collision": false
+    },
+    {
+      "id": "B10-05",
+      "group": "B10",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": 51.446,
+      "z": 25.616,
+      "yaw": 184.13,
+      "collision": false
+    },
+    {
+      "id": "B11-01",
+      "group": "B11",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": -62.635,
+      "z": -27.203,
+      "yaw": 56.26,
+      "collision": false
+    },
+    {
+      "id": "B11-02",
+      "group": "B11",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": -60.724,
+      "z": -23.77,
+      "yaw": 199.86,
+      "collision": false
+    },
+    {
+      "id": "B11-03",
+      "group": "B11",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": -60.742,
+      "z": -26.152,
+      "yaw": 294.77,
+      "collision": false
+    },
+    {
+      "id": "B11-04",
+      "group": "B11",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": -66.337,
+      "z": -24.681,
+      "yaw": 205.88,
+      "collision": false
+    },
+    {
+      "id": "B12-01",
+      "group": "B12",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": 43.41,
+      "z": -45.17,
+      "yaw": 266.34,
+      "collision": false
+    },
+    {
+      "id": "B12-02",
+      "group": "B12",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": 38.09,
+      "z": -42.09,
+      "yaw": 150.9,
+      "collision": false
+    },
+    {
+      "id": "B12-03",
+      "group": "B12",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": 45.92,
+      "z": -40.87,
+      "yaw": 75.09,
+      "collision": false
+    },
+    {
+      "id": "B12-04",
+      "group": "B12",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": 42.097,
+      "z": -38.522,
+      "yaw": 313.51,
+      "collision": false
+    },
+    {
+      "id": "B12-05",
+      "group": "B12",
+      "model": "MariErmiFoliageShrub",
+      "variant": "shrub",
+      "x": 39.449,
+      "z": -44.796,
+      "yaw": 53.22,
+      "collision": false
+    }
+  ]
+}

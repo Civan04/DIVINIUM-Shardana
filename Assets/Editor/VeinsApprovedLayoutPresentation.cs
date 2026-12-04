@@ -19,13 +19,7 @@ namespace DiviniumShardana.Editor
     {
         private static void Cameras(Transform world,PlayerMotor player)
         {
-            var controller=Object.FindFirstObjectByType<ZoneCameraController>();
-            CameraProfile Profile(string name,Vector3 offset){string path=Data+"/Approved"+name+"Camera.asset";var p=AssetDatabase.LoadAssetAtPath<CameraProfile>(path);if(p==null){p=ScriptableObject.CreateInstance<CameraProfile>();AssetDatabase.CreateAsset(p,path);}p.Configure(offset,new Vector3(0,1.1f,0),60,7,8);EditorUtility.SetDirty(p);return p;}
-            var fallback=Profile("Default",new Vector3(0,2.8f,-4));controller.Configure(player.transform,fallback,true);controller.ConfigureStability(.22f,42,.25f);
-            foreach(var room in layout.plan.rooms){var b=room.box;var c=At(b[0]+b[2]/2,b[1]+b[3]/2);var offset=room.id=="C"||room.id=="I"?new Vector3(-4,2.8f,0):new Vector3(0,room.id=="D"?3.3f:2.8f,room.id=="D"?-5:-3.5f);
-                var t=Group(world,"Camera "+room.id,c+Vector3.up);var box=t.gameObject.AddComponent<BoxCollider>();box.isTrigger=true;box.size=new Vector3(b[2],16,b[3]);var zone=t.gameObject.AddComponent<CameraZone>();zone.Configure(Profile(room.id,offset),controller,100);zone.ConfigureBoundaryStability(.3f);
-            }
-            foreach(var data in new[]{new[]{14f,141f,8f,94f},new[]{78f,106f,4f,8f},new[]{89f,100f,22f,4f},new[]{94f,76f,4f,32f},new[]{130f,76f,4f,32f},new[]{132f,116f,8f,32f}}){bool horizontal=data[2]>data[3];var t=Group(world,"Camera corridoio "+data[0]+" "+data[1],At(data[0],data[1])+Vector3.up);var b=t.gameObject.AddComponent<BoxCollider>();b.isTrigger=true;b.size=new Vector3(data[2],16,data[3]);var z=t.gameObject.AddComponent<CameraZone>();z.Configure(Profile("Corridor"+data[0]+"_"+data[1],horizontal?new Vector3(3.3f,2.7f,0):new Vector3(0,2.7f,-3.5f)),controller,80);z.ConfigureBoundaryStability(.35f);}
+            VeinsCameraPlanBuilder.ApplyCurrentScene(world,player);
             foreach(var c in Object.FindObjectsByType<Camera>(FindObjectsInactive.Include,FindObjectsSortMode.None).Where(c=>c.CompareTag("MainCamera"))){var data=c.GetUniversalAdditionalCameraData();data.requiresDepthTexture=true;data.requiresColorTexture=true;data.renderPostProcessing=true;}
         }
         private static void Lighting(Transform world)
@@ -76,9 +70,9 @@ namespace DiviniumShardana.Editor
             foreach(var zone in waterByZone.Where(z=>z.Key!="E_pozze")){
             var copy=Object.Instantiate(original.gameObject,world);copy.name="Ambiente idraulico - "+zone.Key;var a=copy.GetComponent<WorldAmbienceAudio>();
             var flow=logicRoot.GetComponents<WorldWaterFlowPresentation>().FirstOrDefault(f=>{var refs=new SerializedObject(f).FindProperty("surfaces");return Enumerable.Range(0,refs.arraySize).Any(i=>zone.Value.Contains(refs.GetArrayElementAtIndex(i).objectReferenceValue as Renderer));});
-            a.Configure(copy.GetComponent<AudioSource>(),clip,player.transform,zone.Value.ToArray(),flow,Object.FindFirstObjectByType<GameProgressSaveComponent>(),GameProgressFlags.VeinsCleared,.015f,.055f,.6f);
-            a.ConfigureDrain(exploration,zone.Key=="G"?ChapterOneVeinsContentBuilder.DrainId:ChapterOneVeinsContentBuilder.DamId,zone.Key=="G"?ChapterOneVeinsContentBuilder.DamId:null);
-            a.ConfigureWaterRegions(WaterRegions(layout.water.Single(z=>z.id==zone.Key)));}
+            a.Configure(copy.GetComponent<AudioSource>(),clip,player.transform,zone.Value.ToArray(),flow,Object.FindFirstObjectByType<GameProgressSaveComponent>(),string.Empty,.015f,.055f,.6f);
+            a.ConfigureDrain(exploration,zone.Key=="G"?ChapterOneVeinsContentBuilder.DrainId:ChapterOneVeinsContentBuilder.DamId,zone.Key=="G"?ChapterOneVeinsContentBuilder.DamId:null,.18f);
+            a.ConfigureWaterRegions(WaterRegions(layout.water.Single(z=>z.id==zone.Key)),zone.Value[0].transform);}
             foreach(var old in existing)Object.DestroyImmediate(old.gameObject);
             var contact=AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Audio/World/Veins/impactMetal_light_000.ogg");
             var mixer=player.GetComponentInChildren<WorldFootstepAudio>().Source.outputAudioMixerGroup;

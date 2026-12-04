@@ -16,36 +16,145 @@ MonoBehaviour:
   presentationMode: 0
   protagonistProfile: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
   visualNovelBackground: {fileID: 0}
-  startNodeId: TXT_ND_C1_017_04
+  blackBackdrop: 0
+  blackFadeDuration: 0.8
+  blackRevealNodeId: 
+  blackOpeningHoldDuration: 0
+  startNodeId: c1.final.d02.01
   nodes:
-  - nodeId: TXT_ND_C1_017_04
+  - nodeId: c1.final.d02.01
     type: 0
     speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
     text:
       tableName: Dialogue
-      entryKey: TXT_ND_C1_017_04
-      englishFallback: "C'\xE8 una casa, verso lo stagno."
-      italianFallback: "C'\xE8 una casa, verso lo stagno."
+      entryKey: c1.final.d02.01
+      englishFallback: Mari Ermi.
+      italianFallback: Mari Ermi.
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
-    autoAdvanceDelay: 2.5
+    innerThought: 0
+    autoAdvanceDelay: 3
     minimumAdvanceDelay: 0
-    nextNodeId: TXT_ND_C1_017_05
+    nextNodeId: c1.final.d02.02
     choices: []
     events: []
-  - nodeId: TXT_ND_C1_017_05
+  - nodeId: c1.final.d02.02
     type: 0
     speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
     text:
       tableName: Dialogue
-      entryKey: TXT_ND_C1_017_05
-      englishFallback: Andiamo a vedere.
-      italianFallback: Andiamo a vedere.
+      entryKey: c1.final.d02.02
+      englishFallback: I can't hear anyone.
+      italianFallback: Non sento nessuno.
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
-    autoAdvanceDelay: 2.5
+    innerThought: 0
+    autoAdvanceDelay: 3
+    minimumAdvanceDelay: 0
+    nextNodeId: c1.final.d02.03
+    choices: []
+    events: []
+  - nodeId: c1.final.d02.03
+    type: 0
+    speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: c1.final.d02.03
+      englishFallback: I can't see anyone. Some of the roofs have already fallen
+        in.
+      italianFallback: "Non vedo nessuno. Alcuni tetti sono gi\xE0 venuti gi\xF9."
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 3
+    minimumAdvanceDelay: 0
+    nextNodeId: c1.final.d02.04
+    choices: []
+    events: []
+  - nodeId: c1.final.d02.04
+    type: 0
+    speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: c1.final.d02.04
+      englishFallback: How long has it been empty?
+      italianFallback: "Da quanto \xE8 vuoto?"
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 3
+    minimumAdvanceDelay: 0
+    nextNodeId: c1.final.d02.05
+    choices: []
+    events: []
+  - nodeId: c1.final.d02.05
+    type: 0
+    speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: c1.final.d02.05
+      englishFallback: I don't know. The grass has made its way inside the houses.
+      italianFallback: "Non lo so. L'erba \xE8 entrata anche nelle case."
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 3
+    minimumAdvanceDelay: 0
+    nextNodeId: c1.final.d02.06
+    choices: []
+    events: []
+  - nodeId: c1.final.d02.06
+    type: 0
+    speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: c1.final.d02.06
+      englishFallback: There must be somewhere we can stop.
+      italianFallback: "Sar\xE0 rimasto un posto dove fermarsi."
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 3
+    minimumAdvanceDelay: 0
+    nextNodeId: c1.final.d02.07
+    choices: []
+    events: []
+  - nodeId: c1.final.d02.07
+    type: 0
+    speaker: {fileID: 11400000, guid: 6e4ca6a5522379a9d9362c59fcc5c6ca, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: c1.final.d02.07
+      englishFallback: Let's find a roof that will hold.
+      italianFallback: Cerchiamone uno con un tetto che regga.
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 3
+    minimumAdvanceDelay: 0
+    nextNodeId: c1.final.d02.08
+    choices: []
+    events: []
+  - nodeId: c1.final.d02.08
+    type: 0
+    speaker: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
+    text:
+      tableName: Dialogue
+      entryKey: c1.final.d02.08
+      englishFallback: And make sure no one's there.
+      italianFallback: E controlliamo che non ci sia nessuno.
+    speakerEmotion: 0
+    protagonistEmotion: 0
+    backgroundOverride: {fileID: 0}
+    innerThought: 0
+    autoAdvanceDelay: 3
     minimumAdvanceDelay: 0
     nextNodeId: end
     choices: []
@@ -61,6 +170,7 @@ MonoBehaviour:
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
+    innerThought: 0
     autoAdvanceDelay: 2
     minimumAdvanceDelay: 0
     nextNodeId: 

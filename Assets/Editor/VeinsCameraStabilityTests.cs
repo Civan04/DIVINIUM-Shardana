@@ -60,7 +60,7 @@ namespace DiviniumShardana.Editor.Tests
             finally { Object.DestroyImmediate(go); Object.DestroyImmediate(body); }
         }
         [Test]
-        public void VeinsZonesUseStableFramingAndTheCollectorDoesNotOrbitAtEachBank()
+        public void VeinsZonesUseStableFramingAndFourApprovedCollectorSectors()
         {
             var scene = EditorSceneManager.OpenPreviewScene(VeinsDungeonBuilder.ScenePath);
             try
@@ -70,17 +70,24 @@ namespace DiviniumShardana.Editor.Tests
                 var data = new SerializedObject(camera);
                 Assert.That(data.FindProperty("maximumAngularSpeed").floatValue, Is.EqualTo(42));
                 Assert.That(data.FindProperty("zoneSwitchDelay").floatValue, Is.GreaterThan(0));
+                Assert.That(data.FindProperty("obstructionProbeRadius").floatValue, Is.EqualTo(.24f).Within(.001f));
+                Assert.That(data.FindProperty("obstructionPadding").floatValue, Is.EqualTo(.08f).Within(.001f));
+                var lens=camera.GetComponent<Camera>();lens.aspect=3440f/1440; lens.fieldOfView=90;
+                Assert.That(lens.nearClipPlane,Is.EqualTo(.1f).Within(.0001f));
+                float nearRadius=lens.nearClipPlane*Mathf.Tan(lens.fieldOfView*.5f*Mathf.Deg2Rad)*Mathf.Sqrt(1+lens.aspect*lens.aspect);
+                Assert.That(camera.EffectiveObstructionProbeRadius,Is.GreaterThanOrEqualTo(nearRadius-.0001f));
                 var world = all.Single(t => t.name == VeinsDungeonBuilder.RootName);
                 var zones = world.GetComponentsInChildren<CameraZone>(true);
                 Assert.That(zones, Is.Not.Empty);
                 foreach (var zone in zones)
                     Assert.That(new SerializedObject(zone).FindProperty("boundaryHysteresis").floatValue, Is.InRange(.25f,.4f), zone.name);
-                var collector = zones.Single(z => z.name == "Camera D");
-                Assert.That(collector.Profile.name, Is.EqualTo("ApprovedDCamera"));
+                var collector = zones.Where(z => z.name.StartsWith("Camera D ")).ToArray();
+                Assert.That(collector.Length, Is.EqualTo(4));
+                Assert.That(collector.All(z => z.Footprint.Count == 3), Is.True);
                 var reserve = zones.Single(z => z.name == "Camera G");
-                Assert.That(reserve.Profile.WorldOffset, Is.EqualTo(new Vector3(0,2.8f,-3.5f)),
+                Assert.That(reserve.Profile.WorldOffset, Is.EqualTo(new Vector3(-4,2.8f,0)),
                     "The basin and command share one fixed world bearing, not a camera per bank.");
-                Assert.That(zones.Count(z=>z.name.StartsWith("Camera G")), Is.EqualTo(1));
+                Assert.That(reserve.Footprint.Count, Is.EqualTo(4));
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }

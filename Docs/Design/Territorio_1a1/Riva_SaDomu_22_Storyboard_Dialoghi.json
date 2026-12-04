@@ -1,0 +1,192 @@
+{
+  "schema": "chapter-one-shore-shelter-script-r22",
+  "date": "2026-12-02",
+  "status": "author_approved_storyboard_and_script_not_yet_runtime",
+  "approval": {"date":"2026-12-02","statement":"approvo questo storyboard"},
+  "directionApproved": true,
+  "newDialogueApproved": true,
+  "runtimeChanges": false,
+  "authoredLanguage": "it",
+  "englishTranslation": "not_yet_authored",
+  "editorialIdsAreRuntimeIds": false,
+  "document": "Riva_SaDomu_22_Storyboard_Dialoghi.md",
+  "sources": [
+    {"path":"/mnt/01DA36695086D2D0/Documenti/UNIVERSITÀ/DIVINIUM SHARDANA/DOCUMENTI/Divinium_Shardana_Documentazione_IT_2026-10-03/output/pdf/Divinium_Shardana_Narrative_Dialogue_Bible_IT_v1_1.pdf","pages":[41,42,43,44,45,46,47,48]},
+    {"path":"/mnt/01DA36695086D2D0/Documenti/UNIVERSITÀ/DIVINIUM SHARDANA/DOCUMENTI/Divinium_Shardana_Documentazione_IT_2026-10-03/output/pdf/Divinium_Shardana_Character_Bible_IT_v2_6.pdf","pages":[5,6,7,8,9]},
+    {"path":"/mnt/01DA36695086D2D0/Documenti/UNIVERSITÀ/DIVINIUM SHARDANA/DOCUMENTI/DIVINIUM_SHARDANA_Rebirth_Concept_Bible_IT_v0_1.pdf","pages":[3,6]}
+  ],
+  "constraints": {
+    "blindfoldStays": true,
+    "jonahIdentityRevealed": false,
+    "pastResidentsIdentified": false,
+    "newResponseChoices": false,
+    "newGameplayRewards": false,
+    "newGlobalFlags": false,
+    "newLocationsOrEncounters": false,
+    "futureRegionalForestsInstalled": false,
+    "shoreWalkableAfterSequence": false,
+    "cinematicSwimmingUnlocksSwimming": false,
+    "titleIsDiegeticObject": false,
+    "chapterClosureOwner": "gf01_first_evening",
+    "morningIsExistingClosingCoda": true
+  },
+  "shoreShots": [
+    {"id":"R01","kind":"black_fade_reveal","durationSeconds":[1,2],"dialogue":null},
+    {"id":"R02","kind":"human_city_scale_establishing","durationSeconds":[3,4],"dialogue":null},
+    {"id":"R03","kind":"stable_wide_with_portraits","durationSeconds":null,"dialogue":"D01"},
+    {"id":"R04","kind":"slow_rise_and_tilt_clear_sky","durationSeconds":[3,4],"dialogue":null},
+    {"id":"R05","kind":"screen_composed_title_city_reveal","riseSeconds":[2,3],"minimumHoldSeconds":3,"dialogue":null},
+    {"id":"R06","kind":"black_fade_ellipsis_to_village","durationSeconds":null,"dialogue":null}
+  ],
+  "titleComposition": {
+    "centerInSafeAreaFromTop":[0.5,0.45],
+    "targetWidthFraction":[0.5,0.6],
+    "maximumHeightFraction":0.3,
+    "reuseOriginalLogo":true,
+    "excludeWorldFog":true,
+    "noFinalCityOcclusion":true,
+    "noDialogueOrRewardOverlay":true,
+    "reducedMotion":"Stable panorama and soft appearance in final composition.",
+    "durationsAreMontageTargetsNotFinalRuntimeValues":true
+  },
+  "conversations": [
+    {
+      "id":"D01","name":"Sulla riva, all'alba","runtimeOwner":"gf01_bocche_dawn","asset":"Assets/Dialogue/Chapter01/Data/BoccheDawn.asset",
+      "entry":"First isolated shore arrival after Veins exit; never ordinary exploration.",
+      "pausesAfter":[{"line":"D01.02","seconds":[1,1.5]}],
+      "completion":"Existing dialogue completion only; title handled separately by gf01_bocche_logo.",
+      "lines":[
+        {"id":"D01.01","speaker":"Kaelo","emotion":"Neutral","text":"È già mattina?","retainedKey":"TXT_ND_C1_016_01"},
+        {"id":"D01.02","speaker":"Jonah","emotion":"Neutral","text":"Sta sorgendo il sole.","retainedKey":"TXT_ND_C1_016_02"},
+        {"id":"D01.03","speaker":"Kaelo","emotion":"Sad","text":"Pensavo che non sarei più uscito.","retainedKey":"TXT_ND_C1_016_03"},
+        {"id":"D01.04","speaker":"Jonah","emotion":"Neutral","text":"E invece eccoci.","retainedKey":"TXT_ND_C1_016_04"},
+        {"id":"D01.05","speaker":"Kaelo","emotion":"Neutral","text":"Atlantide è ancora vicina?"},
+        {"id":"D01.06","speaker":"Jonah","emotion":"Neutral","text":"Sì. Ma adesso possiamo allontanarci."}
+      ]
+    },
+    {
+      "id":"D02","name":"Arrivo a Mari Ermi","runtimeOwner":"gf01_house_sighted","asset":"Assets/Dialogue/Chapter01/Data/gf01_house_sighted.asset",
+      "entry":"First village arrival in the square, during the first day; no second-day flag.",
+      "completion":"Return control; shelter objective only, no house discovery or rewards.",
+      "lines":[
+        {"id":"D02.01","speaker":"Jonah","emotion":"Neutral","text":"Mari Ermi."},
+        {"id":"D02.02","speaker":"Kaelo","emotion":"Neutral","text":"Non sento nessuno."},
+        {"id":"D02.03","speaker":"Jonah","emotion":"Neutral","text":"Non vedo nessuno. Alcuni tetti sono già venuti giù."},
+        {"id":"D02.04","speaker":"Kaelo","emotion":"Neutral","text":"Da quanto è vuoto?"},
+        {"id":"D02.05","speaker":"Jonah","emotion":"Neutral","text":"Non lo so. L'erba è entrata anche nelle case."},
+        {"id":"D02.06","speaker":"Kaelo","emotion":"Neutral","text":"Sarà rimasto un posto dove fermarsi."},
+        {"id":"D02.07","speaker":"Jonah","emotion":"Neutral","text":"Cerchiamone uno con un tetto che regga."},
+        {"id":"D02.08","speaker":"Kaelo","emotion":"Neutral","text":"E controlliamo che non ci sia nessuno."}
+      ]
+    },
+    {
+      "id":"D03","name":"Il gregge, facoltativo","runtimeOwner":"gf01_crossroads_flock","asset":"Assets/Dialogue/Chapter01/Data/gf01_crossroads_flock.asset",
+      "entry":"Optional inspection before house discovery and before next morning. Not required for H1.",
+      "completion":"No route opening, time change, quest prerequisite or animal removal.",
+      "lines":[
+        {"id":"D03.01","speaker":"Kaelo","emotion":"Neutral","text":"È tutta occupata?","retainedKey":"TXT_ND_C1_017_01"},
+        {"id":"D03.02","speaker":"Jonah","emotion":"Happy","text":"La strada, sì. E non credo che il gregge abbia fretta.","retainedKey":"TXT_ND_C1_017_02"},
+        {"id":"D03.03","speaker":"Kaelo","emotion":"Neutral","text":"Nemmeno io, se troviamo dove sederci.","retainedKey":"TXT_ND_C1_017_03"}
+      ]
+    },
+    {
+      "id":"D04","name":"La casa scelta","runtimeOwner":"gf01_sa_domu_discovery","asset":"Assets/Dialogue/Chapter01/Data/gf01_sa_domu_discovery.asset",
+      "entry":"Voluntary H1 interaction; threshold/interior staging must be aligned before runtime integration.",
+      "pausesAfter":[{"line":"D04.01","seconds":[1,1.5]}],
+      "completion":"Existing house discovery only, after narrative choice; no healing, habitation or fast travel.",
+      "lines":[
+        {"id":"D04.01","speaker":"Kaelo","emotion":"Neutral","text":"C'è qualcuno?","retainedKey":"TXT_ND_C1_017_06"},
+        {"id":"D04.02","speaker":"Jonah","emotion":"Neutral","text":"Non risponde nessuno. Il tetto sembra reggere."},
+        {"id":"D04.03","speaker":"Kaelo","emotion":"Neutral","text":"Sai di chi è?","retainedKey":"TXT_ND_C1_017_08"},
+        {"id":"D04.04","speaker":"Jonah","emotion":"Neutral","text":"No.","retainedKey":"TXT_ND_C1_017_09"},
+        {"id":"D04.05","speaker":"Kaelo","emotion":"Neutral","text":"Non spostiamo più del necessario."},
+        {"id":"D04.06","speaker":"Jonah","emotion":"Neutral","text":"Basta liberare un angolo e chiudere la porta."},
+        {"id":"D04.07","speaker":"Kaelo","emotion":"Neutral","text":"Allora ci fermiamo qui."}
+      ]
+    },
+    {
+      "id":"D05","name":"Un posto per la notte","runtimeOwner":"gf01_sa_domu_preparation","asset":"Assets/Dialogue/Chapter01/Data/gf01_sa_domu_preparation.asset",
+      "entry":"After voluntary preparation and shared work montage, not on house entry.",
+      "completion":"Existing habitation owner makes rest available; actual first rest remains separate.",
+      "lines":[
+        {"id":"D05.01","speaker":"Jonah","emotion":"Neutral","text":"Per stanotte dovrebbe bastare.","retainedKey":"TXT_ND_C1_018_01"},
+        {"id":"D05.02","speaker":"Kaelo","emotion":"Neutral","text":"Siediti anche tu.","retainedKey":"TXT_ND_C1_018_02"}
+      ]
+    },
+    {
+      "id":"D06","name":"La sera, a Sa domu","runtimeOwner":"gf01_sa_domu_evening","asset":"Assets/Dialogue/Chapter01/Data/SaDomuEvening.asset",
+      "entry":"After habitation and the actual first rest, with first evening still pending.",
+      "pausesAfter":[{"line":"D06.06","seconds":[0.7,1]},{"line":"D06.07","seconds":[0.7,1]},{"line":"D06.09","seconds":[0.7,1]}],
+      "completion":"Existing evening dialogue completion followed by gf01_first_evening; no new reward or route opening.",
+      "lines":[
+        {"id":"D06.01","speaker":"Kaelo","emotion":"Neutral","text":"Perché sei rimasto con me?","retainedKey":"TXT_ND_C1_018_03"},
+        {"id":"D06.02","speaker":"Jonah","emotion":"Neutral","text":"Ci siamo aiutati. Mi sembrava un buon motivo.","retainedKey":"TXT_ND_C1_018_04"},
+        {"id":"D06.03","speaker":"Kaelo","emotion":"Neutral","text":"Nelle Vene serviva a entrambi. Adesso sei fuori."},
+        {"id":"D06.04","speaker":"Jonah","emotion":"Neutral","text":"Atlantide è ancora lì."},
+        {"id":"D06.05","speaker":"Kaelo","emotion":"Neutral","text":"Tu non volevi soltanto uscirne."},
+        {"id":"D06.06","speaker":"Jonah","emotion":"Neutral","text":"No."},
+        {"id":"D06.07","speaker":"Kaelo","emotion":"Neutral","text":"Che cosa vuoi fare?","retainedKey":"TXT_ND_C1_018_09"},
+        {"id":"D06.08","speaker":"Jonah","emotion":"Angry","text":"Voglio che Cleito non possa più decidere chi esce vivo da quell'Arena.","retainedKey":"TXT_ND_C1_018_11"},
+        {"id":"D06.09","speaker":"Kaelo","emotion":"Sad","text":"Mi hanno detto che avrei dovuto esserne felice."},
+        {"id":"D06.10","speaker":"Jonah","emotion":"Neutral","text":"Non sono loro a scendere nell'Arena."},
+        {"id":"D06.11","speaker":"Kaelo","emotion":"Angry","text":"Io non torno a farmi ammazzare.","retainedKey":"TXT_ND_C1_018_12"},
+        {"id":"D06.12","speaker":"Jonah","emotion":"Neutral","text":"Non te lo sto chiedendo.","retainedKey":"TXT_ND_C1_018_13"},
+        {"id":"D06.13","speaker":"Kaelo","emotion":"Neutral","text":"E allora che cosa mi stai chiedendo?"},
+        {"id":"D06.14","speaker":"Jonah","emotion":"Neutral","text":"Vieni a Salinas de Putzu Idu. Possiamo cercare provviste e parlare con chi ci vive."},
+        {"id":"D06.15","speaker":"Kaelo","emotion":"Neutral","text":"Per fare cosa?"},
+        {"id":"D06.16","speaker":"Jonah","emotion":"Neutral","text":"Per sapere che cosa succede fuori da quelle mura. Non ti chiedo di prendere posizione stanotte."},
+        {"id":"D06.17","speaker":"Kaelo","emotion":"Neutral","text":"Domani vengo con te. Il resto lo decido dopo."},
+        {"id":"D06.18","speaker":"Jonah","emotion":"Neutral","text":"D'accordo.","retainedKey":"TXT_ND_C1_018_17"}
+      ]
+    },
+    {
+      "id":"D07","name":"Il mattino seguente","runtimeOwner":"gf01_morning_departure","asset":"Assets/Dialogue/Chapter01/Data/gf01_morning_departure.asset",
+      "entry":"Existing narrative next day only after completed first evening, habitation and first rest.",
+      "completion":"Existing departure sequence returns control inside the house; player walks to crossroads.",
+      "lines":[
+        {"id":"D07.01","speaker":"Jonah","emotion":"Neutral","text":"Hai dormito?"},
+        {"id":"D07.02","speaker":"Kaelo","emotion":"Neutral","text":"Abbastanza. Sei già pronto?"},
+        {"id":"D07.03","speaker":"Jonah","emotion":"Neutral","text":"Sì. Se il passaggio è libero, possiamo partire."},
+        {"id":"D07.04","speaker":"Kaelo","emotion":"Neutral","text":"Allora controlliamolo."}
+      ]
+    },
+    {
+      "id":"D08","name":"La strada aperta","runtimeOwner":"gf01_crossroads_open","asset":"Assets/Dialogue/Chapter01/Data/gf01_crossroads_open.asset",
+      "entry":"Actual crossroads reached the next morning; independent of optional D03.",
+      "completion":"A few staged steps and black fade to chapter-one build credits, not C2 loading. Credits persistence policy still needs production integration.",
+      "lines":[
+        {"id":"D08.01","speaker":"Jonah","emotion":"Neutral","text":"Il passaggio per Salinas de Putzu Idu è libero."},
+        {"id":"D08.02","speaker":"Kaelo","emotion":"Neutral","text":"Andiamo. Voglio sentire che cosa hanno da dire."},
+        {"id":"D08.03","speaker":"Jonah","emotion":"Neutral","text":"D'accordo."}
+      ]
+    }
+  ],
+  "serviceTexts": [
+    {"id":"U01","when":"After D02, objective","text":"Trova un riparo a Mari Ermi."},
+    {"id":"U02","when":"Objective description","text":"Esplora il villaggio e cerca una casa in condizioni sicure."},
+    {"id":"U03","when":"H1 interaction","text":"Esamina la casa"},
+    {"id":"U04","when":"Flock before next morning","text":"Il gregge occupa il passaggio per Salinas de Putzu Idu. Per ora non si passa."},
+    {"id":"U05","when":"Maimoni inspection","text":"Il passaggio per Memòria de Maimoni è chiuso."},
+    {"id":"U06","when":"House discovery committed","text":"Sa domu de Mari Ermi"},
+    {"id":"U07","when":"Preparation command","text":"Prepara il rifugio"},
+    {"id":"U08","when":"Rest service available","text":"Puoi riposare qui gratuitamente."},
+    {"id":"U09","when":"Rest command","text":"Riposa"},
+    {"id":"U10","when":"After D07, objective","text":"Raggiungi il crocevia."},
+    {"id":"U11","when":"Ending presentation, outside fiction","text":"Capitolo I completato"}
+  ],
+  "accessibleDescription": "All'alba, Kaelo e Jonah sono nell'acqua bassa presso la riva. La mole di Atlantide domina il panorama. Dopo il loro scambio, il titolo emerge sopra la città.",
+  "retiredPresentationAfterApproval": [
+    "Mandatory spoken panorama description overlapping dialogue or title.",
+    "A single isolated house instead of the abandoned village.",
+    "Text-only night recap when the montage already communicates it.",
+    "gf01_slice_boundary as an in-world dialogue about a prototype."
+  ],
+  "productionOrder": [
+    "Approved full storyboard and Italian script on 2026-12-02.",
+    "Create and approve definitive reusable Atlantis model from original artwork.",
+    "Stage final shore and large title using the real model.",
+    "Refine village and Sa domu interior narrative staging.",
+    "Integrate script and translate approved Italian into English.",
+    "Implement morning ending, verified chapter-one build credits and full C1 playthrough."
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "schema": "sinis-1to1-plan-r8",
+  "date": "2026-11-28",
+  "status": "proposal_requires_author_review_no_unity_changes",
+  "scalePolicy": "One geographic exterior at real horizontal distances; interiors remain separate. No 1:40 traversal compression.",
+  "bounds": [8.275, 39.885, 8.785, 40.11],
+  "alphaBounds": [8.389, 39.905, 8.575, 40.015],
+  "origin": [8.4790593, 39.9649021],
+  "metricLatitude": 40,
+  "atlantisBounds": [8.455,39.922,8.576,40.015],
+  "waterRevision": {
+    "active": true,
+    "status": "author_confirmed_fork_after_C_remove_ponds_between_O_and_B_direct_south_link_geometry_proposed",
+    "exportFile": "Acque_08_Biforcazione_O.geojson",
+    "upperPondNorthShiftMetres": 700,
+    "upperPondSouthernClearanceMetres": 80,
+    "riverWidthMetres": 80,
+    "streamWidthMetres": 35,
+    "westernPondNames": ["Stagno di Pauli Civas", "Stagno di Funtana Noa", "Pauli Cuccuru Casu", "Stagno di Pauli Trottas"],
+    "removedWesternPondNames": ["Stagno di Pauli Cuccuru Sperrau", "Pauli Su Pischixeddu", "Pauli Domu Su Cuaddu"],
+    "northernRiverWaypoints": [[8.573,40.0018],[8.568,40.0058],[8.560,40.0068],[8.550,40.007],[8.540,40.0065],[8.532,40.0048],[8.524,40.0028],[8.519,40.000]],
+    "upperToForkWaypoints": [[8.5058,39.9972],[8.501,39.9968],[8.496,39.995],[8.492,39.992],[8.488,39.9885],[8.483,39.9855]],
+    "forkAt": [8.4818,39.9851],
+    "leftBranchWaypoints": [[8.476,39.9852],[8.468,39.9845]],
+    "lowerBranchWaypoints": [[8.4778,39.9839],[8.4748,39.9825]],
+    "southBasinEndpoint": [8.470,39.950],
+    "scope": "Retain the river north of D and upper pond. Fork downstream of the C bridge: one branch to the leftmost pond, the other through the lower western ponds to O. Delete the three small ponds between O and B from the fictional plan; connect O directly to the unchanged southern basin. Original source geography remains intact. Exact geometry is a proposal; no changes to Atlantis, R, routes, distant ponds or Unity."
+  },
+  "lagoon": {
+    "active": false,
+    "status": "r5_rejected_by_author_original_shore_restored_modify_together_step_by_step",
+    "platformClearanceMetres": 450,
+    "connectorWaterHalfWidthMetres": 300,
+    "shoreSmoothingMetres": 650,
+    "preserveShoreNode": "A",
+    "scope": "Adapt the Cabras basin around the unchanged 8 km city. Connect overlapping nearby waters, keep water under the three internal bridges, preserve the southwestern shore and dry Maimoni approach. Do not merge unrelated regional ponds."
+  },
+  "atlantis": {
+    "artwork": "/mnt/01DA36695086D2D0/Documenti/UNIVERSIT\u00c0/DIVINIUM SHARDANA/Divinium Shardana Map.png",
+    "status": "Author accepted an 8 km starting width excluding the access bridge, with D opposite the Maimoni approach and C-E on a perpendicular axis. Detailed placement and lagoon changes remain proposals.",
+    "anchorMeaning": "The core is centred on the unchanged original catalog anchor. The previous unapproved 800 m westward offset is removed.",
+    "coreOffsetMetres": [0,0],
+    "targetWidthMetres": 8000,
+    "crossAxisReference": "maimoni",
+    "nativeCoreRadius": 15.12,
+    "nativeInnerRadius": 10.96,
+    "coreName": "Corte di Cleito e quartiere governativo",
+    "coreDetail": "Anello esterno: corte di Cleito, edifici governativi e residenze degli umani di alto livello.",
+    "innerName": "Quartiere degli umani di basso livello",
+    "innerDetail": "Anello interno, concentrico ad A: residenze degli umani di basso livello.",
+    "satellites": [
+      {"id":"C","name":"Magazzino (proposta)","axis":"CE","side":1,"nativeCentreDistance":22.24,"radius":4.32,"roofOpeningRadius":0,"detail":"Satellite chiuso, opposto a E sul secondo asse. La funzione di magazzino resta una proposta."},
+      {"id":"D","name":"Arena della Concordia","axis":"DM","side":1,"nativeCentreDistance":31,"radius":6.52,"roofOpeningRadius":3,"detail":"Arena opposta al ponte da Maimoni. Il foro centrale \u00e8 un'apertura sul tetto per la luce, non acqua al suolo."},
+      {"id":"E","name":"Celle e prigioni","axis":"CE","side":-1,"nativeCentreDistance":23.44,"radius":5.52,"roofOpeningRadius":0,"detail":"Complesso delle celle, opposto a C e separato dal corpo principale."}
+    ],
+    "bridgeWidthMetres": 60,
+    "scope": "One Maimoni access bridge plus three radial satellite connectors on two perpendicular axes. No extra external exits or Unity edits."
+  },
+  "routeOverrides": [
+    {
+      "id":"maimoni_atlantide",
+      "status":"author_requested_axis_alignment_same_connection",
+      "mode":"straight_on_D_axis",
+      "endAt":"southwestern_city_gate_via_explicit_causeway",
+      "reason":"Maimoni, access bridge, city centre and Arena D share one axis. C-E occupy the perpendicular axis."
+    }
+  ],
+  "locationSource": "Docs/Design/Cartografia/Sinis_Localita_Percorsi.json",
+  "preserveLocations": ["atlantide", "ft_sa_domu", "salinas", "maimoni", "donigala", "sarchittu", "campo_entroterra", "agartha", "malu_entu"],
+  "alphaNodes": [
+    {"id":"A","name":"Riva e panorama (sequenza unica)","at":[8.4663331,39.9368378],"status":"shore_position_refined_south_of_access_bridge","detail":"Posizione di regia sulla sponda reale, sotto il ponte da Maimoni e fuori dalla citt\u00e0. Sequenza unica all'alba; nessun ritorno dopo l'ellissi verso Mari Ermi."},
+    {"id":"C","name":"Bivio presso le abitazioni","at":[8.407,39.9675],"status":"new_proposal","detail":"Proposto vicino alle case, non nel vecchio punto intermedio. Raccorda riva, case e direzioni nord/sud."},
+    {"id":"D","name":"Villaggio abbandonato di Mari Ermi","at":[8.4023,39.9678],"status":"village_arrival_confirmed_layout_proposed","detail":"Arrivo diretto dopo la scena sulla riva e un'ellissi. Ancoraggio conservato; scelta della casa nella scena narrativa, allestimento delle abitazioni ancora proposto."},
+    {"id":"E","name":"Gregge verso Salinas de Putzu Idu","at":[8.4086,39.969],"status":"new_proposal","detail":"Blocco del percorso futuro, vicino al bivio. Stesse condizioni narrative; nessun nuovo sblocco."},
+    {"id":"F","name":"Strada chiusa verso Mem\u00f2ria de Maimoni","at":[8.4074,39.966],"status":"new_proposal","detail":"Secondo blocco del percorso futuro. Collocazione da discutere; non una nuova uscita della build."}
+  ],
+  "alphaRoute": [[8.407,39.9675],[8.4023,39.9678]],
+  "alphaRouteStatus": "Local village approach only. The old shore-to-crossroads corridor is retired and not playable.",
+  "retiredAlphaRoute": [[8.4790593,39.9649021],[8.473,39.9644],[8.465,39.9649],[8.455,39.9643],[8.445,39.9638],[8.438,39.9653],[8.4294,39.966],[8.421,39.9671],[8.413,39.9668],[8.407,39.9675],[8.4023,39.9678]],
+  "narrativeTransition": {
+    "shoreOneShot": true,
+    "shoreReturnAllowed": false,
+    "arrivalNode": "D",
+    "arrivalArea": "outdoor_village_space_before_house_choice",
+    "arrivalConfirmedByAuthor": true,
+    "style": "black_fade_narrative_ellipsis",
+    "loadingScreen": false,
+    "fastTravel": false,
+    "retiredShoreAnchor": [8.4790593,39.9649021],
+    "runtimeStatus": "planning_only_not_implemented_in_unity"
+  },
+  "playableHalfWidthMetres": 160,
+  "screenBandDepthMetres": 120,
+  "pocketRadiiMetres": {"C":220,"D":160},
+  "micro": {
+    "extentMetres": [-100,-100,145,100],
+    "houses": [
+      {"id":"D1","east":0,"north":0,"width":6.1,"depth":7.1,"door":"east"},
+      {"id":"D2","east":6,"north":18,"width":6.1,"depth":7.1,"door":"east"},
+      {"id":"D3","east":10,"north":-18,"width":6.1,"depth":7.1,"door":"east"}
+    ],
+    "screenInnerMetres": [[-48,-42],[-18,-58],[28,-47],[53,-23],[48,17],[25,46],[-20,53],[-52,25]],
+    "screenOuterMetres": [[-98,-79],[-38,-98],[43,-91],[108,-50],[99,30],[46,98],[-42,96],[-98,43]],
+    "status": "Three indicative existing model footprints, not an approved house count or selected dwelling. Clipped against mapped land and water."
+  },
+  "boundaryRules": [
+    "Deep scenery belts hide incomplete future zones and block traversal; not a single row of rocks or a visible technical edge.",
+    "Forest belts are design proposals, not existing woodland surveys. Depth must be checked against accessible camera views.",
+    "No invented measured ridges: real elevation data and designed heights remain to be selected.",
+    "Keep the sea and the shore-to-Atlantis panorama open. The entire geographic base does not mean the entire exterior is currently playable.",
+    "No surface escape road from Atlantis to the shore: the Vene connection remains an interior/underground transition.",
+    "The final return camp is distinct from Milis and remains unplaced; do not invent a tenth approved coordinate."
+  ]
+}

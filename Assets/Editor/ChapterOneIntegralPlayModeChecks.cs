@@ -35,8 +35,8 @@ namespace DiviniumShardana.Editor
 
         private static IEnumerator ResumedCompletion()
         {
-            yield return Gameplay();
-            yield return PathChecks.Delay(1.2f);
+            yield return PathChecks.Wait(()=>GameSaveSession.IsGameplayReady&&!LoadingScreen.IsLoading,"Completed save did not load.");
+            yield return PathChecks.Wait(()=>Object.FindFirstObjectByType<ChapterOneEndingDirector>()?.IsShowing==true,"Completed save did not show its end card.");
             RequireNoStaleExitNotice();
             Require(!DialogueController.IsDialogueActive && !NarrativeSlideshowController.IsPlaying && !CombatController.IsCombatActive,
                 "A completed chapter restarted narrative or combat after process restart.");
@@ -46,8 +46,10 @@ namespace DiviniumShardana.Editor
                 Object.FindFirstObjectByType<GameProgressSaveComponent>().HasFlag(GameProgressFlags.SalinasRouteOpen), "Restart lost the morning/route.");
             var gate = Object.FindObjectsByType<StoryRouteGateInteractable>(FindObjectsSortMode.None).Single(value => value.GateId == "gf01_salinas_flock");
             gate.RefreshState(true); Require(gate.IsOpen, "Restart restored the flock barrier.");
-            yield return PathChecks.Push(Player, WorldPoint(-18f, 60f), 1f);
-            Require(Player.transform.position.z < 57.9f + VeinsLayoutSaveMigration.ExteriorOffset.z && Player.transform.position.y > -3.4f, "Restart lost the production endpoint floor/barrier.");
+            Require(SceneManager.GetActiveScene().name==ChapterOneTerritoryBuilder.SceneName&&Player.transform.position.y>0,
+                "Restart lost the safe campaign endpoint.");
+            Require(Object.FindFirstObjectByType<ChapterOneEndingDirector>().IsCommitted,"Restart lost the completion receipt.");
+            yield return TerritoryScaleStudyChecks.CaptureCampaign("Capitolo_Completato_Ricaricato",1920,1080);
             Debug.Log("C1 COMPLETED RESTART PASSED: fresh Unity process, actual Main Menu Load/slot selection, unchanged save identity/party/quests/currency/inventory/progression/playtime, persistent morning/open route, no replay/rewards and safe endpoint.");
         }
 
@@ -80,43 +82,12 @@ namespace DiviniumShardana.Editor
                 Debug.Log("C1 FOCUSED OPENING PASSED: current Cells/Arena/Veins arrival, real UI battle and authored dialogue recruitment; no legacy waypoints.");
                 yield break;
             }
-            yield return VeinsDungeonPlayModeChecks.Flow(false);
-            Require(!World.IsShortcutUnlocked(ChapterOneVeinsContentBuilder.ReturnShortcutId)&&
-                !World.IsEncounterDefeated(VeinsBestiaryContentBuilder.LegacySlotId)&&
-                !World.IsEncounterDefeated("gf01_veins_colony")&&!World.IsEncounterDefeated("gf01_veins_blob")&&
-                !World.IsInteractionCompleted(ChapterOneVeinsContentBuilder.DrainId),"Minimum route performed an optional branch.");
-            Debug.Log("C1 integral: all three mandatory Veins battles won; Dam, exit and logo completed without optional branches.");
-            yield return Contact(0f, 41.7f, ChapterOneCrossroadsContentBuilder.ObjectiveId);
-            yield return Walk(0f, 46f); yield return Walk(-27f, 46f);
-            yield return Contact(-31f, 46f, ChapterOneCrossroadsContentBuilder.SightId);
-            yield return Walk(-36.6f, 46f); yield return PathChecks.Interact("Ingresso a Sa domu");
-            yield return Ready("Chapter01_SaDomu");
-            yield return Contact(3f, -1.5f, ChapterOneCrossroadsContentBuilder.DiscoveryId);
-            yield return Walk(2.4f, -0.2f); yield return PathChecks.Interact("Rendi abitabile la casa");
-            yield return Dialogue(ChapterOneShelterContentBuilder.PreparationId); yield return Gameplay();
-            yield return Walk(6f, -0.2f); yield return Walk(6f, 0.8f);
-            yield return Interact(Object.FindFirstObjectByType<WorldRestSiteInteractable>());
-            yield return Dialogue(ChapterOneContentBuilder.SaDomuEveningDialogueId);
-            Require(GameSaveManager.Load(Session.ActiveSlotIndex).quests.Single(value => value.questId == ChapterOneContentBuilder.QuestId)
-                .state == QuestSaveState.Active, "Evening dialogue completed the quest before the closing cut.");
-            yield return Slides("gf01_first_evening", 1);
-            yield return Dialogue(ChapterOneMorningContentBuilder.HouseDialogueId); yield return Gameplay();
-            Require(Object.FindFirstObjectByType<WorldEnvironmentController>().CurrentDayNumber == 2 &&
-                Object.FindFirstObjectByType<GameProgressSaveComponent>().HasFlag(GameProgressFlags.SalinasRouteOpen), "Morning did not open Salinas.");
-            Require(Party.Members.All(member => member.currentHealth == Party.GetMaximumHealth(member)), "Real free rest did not recover the party.");
-            yield return Walk(3f, -5.6f); yield return PathChecks.Interact("Ritorno al Sentiero degli Stagni"); yield return Ready("Chapter01_Veins");
-            yield return Walk(-18f, 46f); yield return Contact(-18f, 50f, ChapterOneMorningContentBuilder.CrossroadsDialogueId);
-            yield return Walk(-18f, 54.8f); yield return SaveReload("morning_crossroads", saveId);
-            yield return Contact(-18f, 56.4f, ChapterOneMorningContentBuilder.BoundaryDialogueId);
-            var final = GameSaveManager.Load(Session.ActiveSlotIndex);
-            Require(final.quests.Single(value => value.questId == ChapterOneContentBuilder.QuestId).state == QuestSaveState.Completed,
-                "The integral route did not complete the chapter quest.");
-            Require(final.saveId == saveId && string.IsNullOrEmpty(SceneArrivalCoordinator.GetPendingArrival(final)), "Final save changed identity or retained a pending arrival.");
-            File.WriteAllText(Path.GetFullPath(Path.Combine(Application.dataPath, "..", "ChapterOneMinimumCompleted.json")), JsonUtility.ToJson(final, true));
-            File.Copy(GameSaveManager.GetSaveSlotPath(Session.ActiveSlotIndex), CompletedSavePath, true);
-            RequireNoStaleExitNotice();
-            yield return ChapterOnePanoramaPlayModeChecks.Capture("ChapterOneIntegralMorning.png");
-            Debug.Log("C1 INTEGRAL MINIMUM PASSED: fresh New Game, all 12 prologue slides, Weight, real Ordalia/Pact/Eye/full recovery, Jonah, First Battito, Patrol, Gallery, Checkpoint, Node, Outlet Guard, Dam, threshold/grant/panorama/logo, direct house/work/free rest/evening/closing cut, morning/crossroads/open route. Real save/scene reloads; no cheats, teleports, forced HP/outcomes, elite, Sfogo or Ingranaggio.");
+            yield return VeinsApprovedLayoutChecks.VerifyContinuousMinimum();
+            yield return ChapterOneAlphaClosurePlayModeChecks.VerifyTail(false);
+            var completedAlpha=GameSaveManager.Load(GameSaveManager.ActiveSlotIndex);
+            Require(completedAlpha.quests.Single(q=>q.questId==ChapterOneContentBuilder.QuestId).state==QuestSaveState.Completed,"Chapter quest did not complete.");
+            File.WriteAllText(CompletedSavePath,File.ReadAllText(GameSaveManager.GetSaveSlotPath(GameSaveManager.ActiveSlotIndex)));
+            Debug.Log("C1 INTEGRAL ALPHA PASSED: genuine New Game through prologue, Cells, Ordalia/Pact, approved Veins plan, shore/cinematic title, Mari Ermi, shelter preparation/rest/evening/morning, Maimoni closure, Salinas departure, credits and Main Menu.");
         }
 
         internal static IEnumerator Battle(bool ordeal)

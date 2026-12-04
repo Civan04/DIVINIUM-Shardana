@@ -16,6 +16,10 @@ MonoBehaviour:
   presentationMode: 0
   protagonistProfile: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
   visualNovelBackground: {fileID: 0}
+  blackBackdrop: 0
+  blackFadeDuration: 0.8
+  blackRevealNodeId: 
+  blackOpeningHoldDuration: 0
   startNodeId: TXT_ND_C1_018_01
   nodes:
   - nodeId: TXT_ND_C1_018_01
@@ -24,12 +28,13 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: TXT_ND_C1_018_01
-      englishFallback: Per stanotte dovrebbe bastare.
+      englishFallback: This should do for tonight.
       italianFallback: Per stanotte dovrebbe bastare.
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
-    autoAdvanceDelay: 2.5
+    innerThought: 0
+    autoAdvanceDelay: 3
     minimumAdvanceDelay: 0
     nextNodeId: TXT_ND_C1_018_02
     choices: []
@@ -40,12 +45,13 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: TXT_ND_C1_018_02
-      englishFallback: Siediti anche tu.
+      englishFallback: You should sit down too.
       italianFallback: Siediti anche tu.
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
-    autoAdvanceDelay: 2.5
+    innerThought: 0
+    autoAdvanceDelay: 3
     minimumAdvanceDelay: 0
     nextNodeId: end
     choices: []
@@ -55,26 +61,23 @@ MonoBehaviour:
     speaker: {fileID: 0}
     text:
       tableName: Dialogue
-      entryKey:
-      englishFallback:
-      italianFallback:
+      entryKey: 
+      englishFallback: 
+      italianFallback: 
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
+    innerThought: 0
     autoAdvanceDelay: 2
     minimumAdvanceDelay: 0
-    nextNodeId:
+    nextNodeId: 
     choices: []
     events:
     - eventId: gf01.sa_domu.habitable
       execution: 1
       type: 12
       key: gf01_sa_domu_habitable
-      value:
+      value: 
       amount: 1
       questState: 1
-  completionMessages:
-  - tableName: Dialogue
-    entryKey: TXT_ND_C1_018_UI_01
-    englishFallback: Qui puoi riposare gratuitamente e recuperare tutti gli HP.
-    italianFallback: Qui puoi riposare gratuitamente e recuperare tutti gli HP.
+  completionMessages: []

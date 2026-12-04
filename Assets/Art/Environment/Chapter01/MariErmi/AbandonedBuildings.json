@@ -1,0 +1,147 @@
+{
+  "schema": "mari-ermi-abandoned-r1",
+  "status": "derived_variants_for_review_not_assembled",
+  "approvedIntactModels": true,
+  "sharedPalette": "MariErmiHousePalette.png",
+  "models": [
+    {
+      "name": "MariErmiHouseRepairable",
+      "base": "MariErmiHouse",
+      "kind": "repairable",
+      "label": "Casa riparabile",
+      "condition": "riparabile",
+      "baseSha256": "c46fe0b67ce30f88d28bd97f7c1390743640d5d1f05d0f7691b03f34f4d2cfe2",
+      "nativeRoundtrip": true,
+      "version": "5.2.2",
+      "elements": 196
+    },
+    {
+      "name": "MariErmiHouseWeathered",
+      "base": "MariErmiHouse",
+      "kind": "weathered",
+      "label": "Casa lesionata",
+      "condition": "lesionata",
+      "baseSha256": "c46fe0b67ce30f88d28bd97f7c1390743640d5d1f05d0f7691b03f34f4d2cfe2",
+      "nativeRoundtrip": true,
+      "version": "5.2.2",
+      "elements": 197
+    },
+    {
+      "name": "MariErmiHouseCollapsedRoof",
+      "base": "MariErmiHouse",
+      "kind": "collapsed",
+      "label": "Casa con tetto ceduto",
+      "condition": "tetto ceduto",
+      "baseSha256": "c46fe0b67ce30f88d28bd97f7c1390743640d5d1f05d0f7691b03f34f4d2cfe2",
+      "nativeRoundtrip": true,
+      "version": "5.2.2",
+      "elements": 207
+    },
+    {
+      "name": "MariErmiHouseRuin",
+      "base": "MariErmiHouse",
+      "kind": "ruin",
+      "label": "Rudere",
+      "condition": "rudere",
+      "baseSha256": "c46fe0b67ce30f88d28bd97f7c1390743640d5d1f05d0f7691b03f34f4d2cfe2",
+      "nativeRoundtrip": true,
+      "version": "5.2.2",
+      "elements": 55
+    },
+    {
+      "name": "MariErmiMarketAbandoned",
+      "base": "MariErmiMarket",
+      "kind": "market",
+      "label": "Mercato abbandonato",
+      "plot": "ME",
+      "baseSha256": "f9918e504a3e98669299cee576b21f1f3da1f218276fcaae56077a880d9ff090",
+      "nativeRoundtrip": true,
+      "version": "5.2.2",
+      "elements": 49
+    },
+    {
+      "name": "MariErmiCivicHouseAbandoned",
+      "base": "MariErmiCivicHouse",
+      "kind": "civic",
+      "label": "Casa comune abbandonata",
+      "plot": "CC",
+      "baseSha256": "409a122b6967db01b38d354c08aacd30e114218df9eebbf0a0b780af34ae5665",
+      "nativeRoundtrip": true,
+      "version": "5.2.2",
+      "elements": 263
+    },
+    {
+      "name": "MariErmiFishingStoreAbandoned",
+      "base": "MariErmiFishingStore",
+      "kind": "store",
+      "label": "Deposito abbandonato",
+      "plot": "DP",
+      "baseSha256": "ba18320c8aede98006753b36b55ec9503509ae16ec108c06efd24b487e43cc30",
+      "nativeRoundtrip": true,
+      "version": "5.2.2",
+      "elements": 147
+    }
+  ],
+  "bindings": [
+    {
+      "id": "H1",
+      "model": "MariErmiHouseRepairable"
+    },
+    {
+      "id": "H2",
+      "model": "MariErmiHouseCollapsedRoof"
+    },
+    {
+      "id": "H3",
+      "model": "MariErmiHouseRuin"
+    },
+    {
+      "id": "H4",
+      "model": "MariErmiHouseWeathered"
+    },
+    {
+      "id": "H5",
+      "model": "MariErmiHouseCollapsedRoof"
+    },
+    {
+      "id": "H6",
+      "model": "MariErmiHouseWeathered"
+    },
+    {
+      "id": "H7",
+      "model": "MariErmiHouseRuin"
+    },
+    {
+      "id": "H8",
+      "model": "MariErmiHouseCollapsedRoof"
+    },
+    {
+      "id": "H9",
+      "model": "MariErmiHouseWeathered"
+    },
+    {
+      "id": "H10",
+      "model": "MariErmiHouseRuin"
+    },
+    {
+      "id": "H11",
+      "model": "MariErmiHouseCollapsedRoof"
+    },
+    {
+      "id": "H12",
+      "model": "MariErmiHouseWeathered"
+    },
+    {
+      "id": "CC",
+      "model": "MariErmiCivicHouseAbandoned"
+    },
+    {
+      "id": "ME",
+      "model": "MariErmiMarketAbandoned"
+    },
+    {
+      "id": "DP",
+      "model": "MariErmiFishingStoreAbandoned"
+    }
+  ]
+}

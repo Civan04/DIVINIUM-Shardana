@@ -1,0 +1,49 @@
+{
+  "status": "native_render_verified_see_README_for_approval_and_integration",
+  "furnace_version": "0.6.8.3",
+  "native_format": 127,
+  "module_sha256": "dcc0f6ba69d2480aab0120acaf5521fd01e2a4730df33b0e22d393bc360178d3",
+  "sample_manifest_sha256": "03aef53e4377d3d704624156638792d7f1a90592b566318ed8d8c425df5e6ebb",
+  "audio_origin": "Original score, existing CC0 VCSL/VSCO acoustic samples; native Furnace YMZ280B. No new sample sources, vocals or authenticated Sardinian recordings.",
+  "sample_rate": 44100,
+  "channels": 2,
+  "pcm_bits": 16,
+  "time_signature": "6/8",
+  "quarter_bpm": 64.28571428571429,
+  "intro_seconds": 11.2,
+  "cycle_seconds": 89.6,
+  "runtime_opening_seconds": 100.8,
+  "runtime_opening_wrap_delta_full_scale": [
+    0.0,
+    0.0
+  ],
+  "postprocessing": "Exact cycle trimming; 4s preview-only fade, no loop fade or export normalization",
+  "checks": {
+    "preview": {
+      "duration_seconds": 112.0,
+      "peak_dbfs": -14.767715604345767,
+      "rms_dbfs": -27.035999564066113,
+      "clipped_samples": 0,
+      "stereo_difference_samples": 4425380
+    },
+    "loop": {
+      "duration_seconds": 89.6,
+      "peak_dbfs": -14.767715604345767,
+      "rms_dbfs": -26.590550169818616,
+      "clipped_samples": 0,
+      "stereo_difference_samples": 3599183,
+      "wrap_delta_full_scale": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "not_verified_by_renderer": [
+    "Artistic approval and physical speaker/headphone audition",
+    "Unity playback and integration: see operational note"
+  ],
+  "dotted_quarter_bpm": 42.85714285714286,
+  "MariErmi_Preview.wav_sha256": "d6fc452b6687d96d99a9b4d0def26e14ed94873210fd076a72b542cafeef761f",
+  "MariErmi_Loop.wav_sha256": "32d35cc825195b127ebb0eac30286fd5d279cb5344860e99f73f5fb50b514562",
+  "MariErmi_Intro.wav_sha256": "be820274def2f295e66b9bd08e69e5117aef3c0b1cb5229f664d1ac844fc2072"
+}

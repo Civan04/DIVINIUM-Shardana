@@ -1,0 +1,52 @@
+{
+  "schema": "mari-ermi-public-buildings-r1",
+  "status": "intact_prototypes_for_review_not_in_world",
+  "approvedLayout": true,
+  "approvedHouse": true,
+  "planSha256": "c3a57e4c2d95be088abcaa2b421773a6b4786f5dba724ac66710ec4a3f9a5224",
+  "paletteSha256": "e8d40d9b4eacac828bcad4b3615e2a8321f7d7dce99c6d9bb0ccfe327f3fab8e",
+  "models": [
+    {
+      "id": "ME",
+      "name": "MariErmiMarket",
+      "label": "Mercato",
+      "footprint": [
+        13,
+        5.5
+      ],
+      "nativeRoundtrip": true,
+      "version": "5.2.2",
+      "elements": 50,
+      "intentionallyOpen": true,
+      "opaqueWindows": 0
+    },
+    {
+      "id": "CC",
+      "name": "MariErmiCivicHouse",
+      "label": "Casa comune",
+      "footprint": [
+        9,
+        9
+      ],
+      "nativeRoundtrip": true,
+      "version": "5.2.2",
+      "elements": 225,
+      "intentionallyOpen": false,
+      "opaqueWindows": 6
+    },
+    {
+      "id": "DP",
+      "name": "MariErmiFishingStore",
+      "label": "Deposito della pesca",
+      "footprint": [
+        8,
+        8
+      ],
+      "nativeRoundtrip": true,
+      "version": "5.2.2",
+      "elements": 123,
+      "intentionallyOpen": false,
+      "opaqueWindows": 2
+    }
+  ]
+}

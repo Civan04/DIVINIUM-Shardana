@@ -1,0 +1,54 @@
+{
+  "schema": "mari-ermi-foliage-shrub-r1",
+  "name": "MariErmiFoliageShrub",
+  "approved": true,
+  "placedInVillage": true,
+  "nativeRoundtrip": true,
+  "blockbenchVersion": "5.2.2",
+  "leafCards": 280,
+  "meshParts": 2,
+  "basalBranches": 7,
+  "min": [
+    -1.0748755552778548,
+    -0.0770855352173756,
+    -0.9271235533365654
+  ],
+  "max": [
+    1.0498876718864762,
+    1.300693447471639,
+    0.8842551361474151
+  ],
+  "dimensions": [
+    2.124763227164331,
+    1.3777789826890146,
+    1.8113786894839805
+  ],
+  "foliageSurface": "Curved cards with paired front/back faces, alpha-clipped by the unchanged tree shader; no opaque canopy hull.",
+  "sourceInputs": [
+    {
+      "path": "Assets/ThirdParty/StylizedTrees/Textures/T_Leaf_01_Mask.png",
+      "sha256": "aac3f0b08558cfec9ffbfdbfe9746a169c1c190578f9ca085aed4732c9674def"
+    },
+    {
+      "path": "Assets/ThirdParty/StylizedTrees/Textures/T_Trunk_BaseColor.png",
+      "sha256": "9a494f89fb8c5be132bcb522492144fb7684fd867618cc3206aac95848e237cb"
+    },
+    {
+      "path": "Assets/ThirdParty/StylizedTrees/Shaders/Leaves.shadergraph",
+      "sha256": "97c6abfa1351697c034d224601368be2691d58ea342bfc23bd4f3515294bd924"
+    },
+    {
+      "path": "Assets/Art/Environment/TerritoryStudy/Unity/DressingLeaves.mat",
+      "sha256": "50aace27af1a19d1589de9c455974b27833d401fdd87b22826f619ef16b27dc4"
+    },
+    {
+      "path": "Assets/Art/Environment/TerritoryStudy/Unity/DressingTrunk.mat",
+      "sha256": "95ebab279b4577bd9a918636d1b29aaa8dc5b37fcefc71c2f44b33a400984568"
+    }
+  ],
+  "rejectedPreviousForms": [
+    "CoastalScrub",
+    "MariErmiCompactShrub",
+    "MariErmiSpreadingShrub"
+  ]
+}

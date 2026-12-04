@@ -36,6 +36,18 @@ function overlap(a,b) {
   }
   return out.length>2?Math.abs(area(out)):0;
 }
+function* candidatePairs(group) {
+  const bins=new Map();
+  for(let i=0;i<group.length;i++){
+    const face=group[i],seen=new Set();
+    for(let x=Math.floor(face.min[0]);x<=Math.floor(face.max[0]-1e-6);x++)
+    for(let y=Math.floor(face.min[1]);y<=Math.floor(face.max[1]-1e-6);y++){
+      const key=x+','+y,prior=bins.get(key)||[];
+      for(const j of prior)if(!seen.has(j)){seen.add(j);yield [group[j],face];}
+      prior.push(i);bins.set(key,prior);
+    }
+  }
+}
 function audit(inspection) {
   const buckets=new Map(),faces=[],degenerate=[];
   for(const [instanceIndex,instance] of inspection.instances.entries()) {
@@ -63,8 +75,7 @@ function audit(inspection) {
     }
   }
   const overlaps=[];
-  for(const group of buckets.values())for(let i=0;i<group.length;i++)for(let j=i+1;j<group.length;j++) {
-    const a=group[i],b=group[j];
+  for(const group of buckets.values())for(const [a,b] of candidatePairs(group)) {
     if(dot(a.normal,b.normal)<.999||a.instance===b.instance&&a.element===b.element||[0,1].some(k=>Math.min(a.max[k],b.max[k])-Math.max(a.min[k],b.min[k])<1e-5))continue;
     const size=overlap(a.polygon,b.polygon);
     if(size>1e-5)overlaps.push({a:{model:a.model,element:a.element,instance:a.instance},b:{model:b.model,element:b.element,instance:b.instance},area:size,plane:a.plane});

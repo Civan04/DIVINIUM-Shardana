@@ -28,33 +28,33 @@ namespace DiviniumShardana.Editor.Tests
             finally { Object.DestroyImmediate(slideshow); }
         }
         [Test]
-        public void DescriptionIsUnspokenAndFourLinesKeepApprovedSpeakersAndText()
+        public void SixApprovedShoreLinesAreSpokenWithoutTheRetiredDescription()
         {
             var dialogue = AssetDatabase.LoadAssetAtPath<DialogueAsset>(ChapterOnePanoramaContentBuilder.DialoguePath);
             Assert.That(dialogue.IsValid(out string error), Is.True, error);
             var lines = dialogue.Nodes.Where(value => value.type == DialogueNodeType.Line).ToArray();
-            Assert.That(lines.Length, Is.EqualTo(5)); Assert.That(lines[0].speaker, Is.Null);
-            Assert.That(lines[0].text.ItalianFallback, Is.EqualTo("All'alba, Kaelo e Jonah sono fuori dalle Bocche. Atlantide si staglia in lontananza."));
+            Assert.That(lines.Length, Is.EqualTo(6)); Assert.That(lines.All(l=>l.speaker!=null),Is.True);
             for (int i = 0; i < 4; i++)
             {
-                Assert.That(lines[i + 1].speaker.SpeakerId, Is.EqualTo(i % 2 == 0 ? "kaelo" : "jonah"));
-                Assert.That(lines[i + 1].text.ItalianFallback, Is.EqualTo(ChapterOnePanoramaContentBuilder.Lines[i]));
+                Assert.That(lines[i].speaker.SpeakerId, Is.EqualTo(i % 2 == 0 ? "kaelo" : "jonah"));
+                Assert.That(lines[i].text.ItalianFallback, Is.EqualTo(ChapterOnePanoramaContentBuilder.Lines[i]));
             }
-            Assert.That(lines[2].autoAdvanceDelay, Is.GreaterThan(lines[1].autoAdvanceDelay));
-            Assert.That(lines[2].minimumAdvanceDelay, Is.EqualTo(0.6f));
+            Assert.That(lines[1].minimumAdvanceDelay, Is.GreaterThanOrEqualTo(1));
             var end = dialogue.Nodes.Single(value => value.type == DialogueNodeType.End);
             Assert.That(end.events, Is.Empty);
             Assert.That(dialogue.CompletionMessages, Is.Empty);
         }
 
         [Test]
-        public void LogoOnlyRecordsHandledPresentationWithoutNewRewardsTravelOrChapterClose()
+        public void LogoRecordsHandledPresentationAndVillageEllipsisWithoutRewardsOrChapterClose()
         {
             var sequence = AssetDatabase.LoadAssetAtPath<StorySequenceDefinition>(ChapterOnePanoramaContentBuilder.LogoPath);
             Assert.That(sequence.IsValid(out string error), Is.True, error);
             Assert.That(sequence.FixedExperience, Is.Zero); Assert.That(sequence.ExperienceRecipients, Is.Empty);
             Assert.That(sequence.Repeatable, Is.False); Assert.That(sequence.UnlockFlags, Is.EquivalentTo(new[] { GameProgressFlags.LogoShown.ToLowerInvariant() }));
-            Assert.That(sequence.QuestEffects, Is.Empty); Assert.That(sequence.HasSceneTransition, Is.False);
+            Assert.That(sequence.QuestEffects, Is.Empty); Assert.That(sequence.HasSceneTransition, Is.True);
+            Assert.That(sequence.DestinationSceneName, Is.EqualTo(ChapterOneTerritoryBuilder.SceneName));
+            Assert.That(sequence.DestinationArrivalId, Is.EqualTo(ChapterOneTerritoryBuilder.VillageArrival));
             Assert.That(sequence.BeginStoryDayId, Is.Empty); Assert.That(sequence.SetTimeOfDayPhase, Is.False);
             Assert.That(sequence.NextSequenceId, Is.Empty);
             Assert.That(sequence.Slideshow.WorldOverlay, Is.True); Assert.That(sequence.Slideshow.Skippable, Is.True);
@@ -122,10 +122,14 @@ namespace DiviniumShardana.Editor.Tests
                 Assert.That(presentation.CompanionVisual.activeSelf, Is.False);
                 var zone = presentation.GetComponentInChildren<CameraZone>();
                 Assert.That(zone.Profile, Is.SameAs(AssetDatabase.LoadAssetAtPath<CameraProfile>(ChapterOnePanoramaContentBuilder.CameraPath)));
-                var threshold = nodes.Select(value => value.GetComponent<WorldStoryThreshold>()).Single(value => value != null);
+                var thresholds = nodes.Select(value => value.GetComponent<WorldStoryThreshold>()).Where(value => value != null).ToArray();
+                Assert.That(thresholds.Length,Is.EqualTo(3));
+                foreach(var threshold in thresholds)
+                {
                 var serialized = new SerializedObject(threshold);
                 Assert.That(serialized.FindProperty("rewardNoticeHandledFlag").stringValue, Is.EqualTo(GameProgressFlags.SaDomuFound));
                 Assert.That(serialized.FindProperty("rewardNoticeRequiredFlag").stringValue, Is.EqualTo(GameProgressFlags.LogoShown));
+                }
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }
