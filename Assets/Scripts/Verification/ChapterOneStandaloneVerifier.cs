@@ -106,8 +106,15 @@ namespace DiviniumShardana.Verification
             var menu = FindFirstObjectByType<MainMenuView>();
             yield return Wait(() => menu.mainMenuGroup.alpha > .95f && menu.mainMenuGroup.interactable, "Native menu did not open.");
             yield return Shot("Menu"); Submit(reload ? menu.loadGameButton : menu.newGameButton);
-            yield return Delay(.4f); Submit(menu.saveSlots[0].button);
-            if (!reload) { yield return Delay(.25f); Submit(menu.confirmationConfirmButton); }
+            yield return Wait(() => menu.loadGameGroup.alpha > .99f && menu.loadGameGroup.interactable &&
+                menu.saveSlots[0].button.IsInteractable(), "Native save-slot panel did not finish opening.");
+            Submit(menu.saveSlots[0].button);
+            if (!reload)
+            {
+                yield return Wait(() => menu.confirmationDialogGroup.alpha > .99f && menu.confirmationDialogGroup.interactable &&
+                    menu.confirmationConfirmButton.IsInteractable(), "Native new-game confirmation did not finish opening.");
+                Submit(menu.confirmationConfirmButton);
+            }
             if (reload)
             {
                 yield return Wait(() => FindFirstObjectByType<ChapterOneEndingDirector>()?.IsShowing == true, "Finished save did not load safely.", 90);
@@ -281,7 +288,7 @@ namespace DiviniumShardana.Verification
         private void StopMovement(){if(keyboard!=null)InputSystem.QueueStateEvent(keyboard,new KeyboardState());}
         private IEnumerator KeyPress(Key key){InputSystem.QueueStateEvent(keyboard,new KeyboardState(key));yield return null;yield return null;StopMovement();yield return Delay(.25f);}
         private void Submit(Button button)
-        {Require(button!=null&&button.isActiveAndEnabled&&button.IsInteractable(),"Native UI command unavailable.");EventSystem.current.SetSelectedGameObject(button.gameObject);ExecuteEvents.Execute(button.gameObject,new BaseEventData(EventSystem.current),ExecuteEvents.submitHandler);}
+        {Require(button!=null&&button.isActiveAndEnabled&&button.IsInteractable(),"Native UI command unavailable: "+(button!=null?button.name:"null")+" in "+SceneManager.GetActiveScene().name);EventSystem.current.SetSelectedGameObject(button.gameObject);ExecuteEvents.Execute(button.gameObject,new BaseEventData(EventSystem.current),ExecuteEvents.submitHandler);}
         private IEnumerator Shot(string name)
         {
             var music=FindFirstObjectByType<ChapterOneFinalMusic>();
