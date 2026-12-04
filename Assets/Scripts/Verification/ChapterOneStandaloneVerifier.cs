@@ -149,8 +149,12 @@ namespace DiviniumShardana.Verification
             yield return Walk(new Vector3(2.4f, 0, -.2f)); FindFirstObjectByType<WorldPreparationInteractable>().Interact(Player.gameObject);
             yield return Activities(); yield return Walk(new Vector3(6, 0, -.2f)); yield return Walk(new Vector3(6, 0, .8f));
             FindFirstObjectByType<WorldRestSiteInteractable>().Interact(Player.gameObject);
-            yield return Wait(() => DialogueController.IsDialogueActive, "Missing evening."); yield return Shot("Casa_Sera"); yield return Activities();
-            yield return Wait(() => PlayerInputReader.CanReadGameplayInput, "Morning did not unlock.", 90); yield return Shot("Casa_Mattino");
+            yield return Wait(() => DialogueController.IsDialogueActive, "Missing evening."); yield return Shot("Casa_Sera");
+            yield return Dialogue(); yield return Slideshow("gf01_first_evening");
+            yield return Wait(() => DialogueController.IsDialogueActive, "Missing morning dialogue.", 90); yield return Dialogue();
+            yield return Wait(() => PlayerInputReader.CanReadGameplayInput &&
+                FindFirstObjectByType<GameProgressSaveComponent>().HasFlag(GameProgressFlags.SalinasRouteOpen), "Morning did not unlock.", 90);
+            yield return Shot("Casa_Mattino");
             Require(FindFirstObjectByType<GameProgressSaveComponent>().HasFlag(GameProgressFlags.SalinasRouteOpen), "Morning did not open the route.");
             yield return Walk(new Vector3(3, 0, -.2f)); yield return Walk(new Vector3(3, 0, -5.6f));
             FindFirstObjectByType<StorySceneExitInteractable>().Interact(Player.gameObject); yield return Ready("Chapter01_Territory");
@@ -221,6 +225,19 @@ namespace DiviniumShardana.Verification
                 yield return Delay(.15f);
             }
             yield return Delay(.25f);
+        }
+        private IEnumerator Slideshow(string id)
+        {
+            yield return Wait(() => NarrativeSlideshowController.IsPlaying, "Missing slideshow " + id);
+            double until = Now + 90;
+            while (NarrativeSlideshowController.IsPlaying)
+            {
+                Require(Now < until, "Native slideshow stuck: " + id);
+                var slides = FindFirstObjectByType<NarrativeSlideshowController>();
+                Require(slides.ActiveSlideshow.SlideshowId == id, "Unexpected native slideshow.");
+                if (!slides.IsTransitioning && slides.View.continueButton.interactable) Submit(slides.View.continueButton);
+                yield return Delay(.15f);
+            }
         }
         private IEnumerator Battle(bool ordeal)
         {
