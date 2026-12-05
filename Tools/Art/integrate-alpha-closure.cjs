@@ -4,6 +4,7 @@ const iso='/home/ivan-pc/.local/share/divinium-verification/final-veins-20261126
 const evidence=process.argv[2];assert(evidence,'Pass the durable evidence directory.');
 const yaml=require('/home/ivan-pc/.local/share/divinium-verification/territory-story-20261202/evidence/runtime/node_modules/js-yaml');
 const before=JSON.parse(fs.readFileSync(path.join(evidence,'Before.json')));
+const visualRevision=process.argv.includes('--presentation-revision');
 const hash=p=>crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
 function files(base,relative){
   const p=path.join(base,relative);if(!fs.existsSync(p))return[];
@@ -20,6 +21,8 @@ for(const name of ['ChapterOneAlphaClosureBuilder','ChapterOneAlphaClosureTests'
  'ChapterOneCrossroadsTests','ChapterOneCheckpointTests','ChapterOneMorningTests','ChapterOnePanoramaTests','ChapterOneShelterTests',
  'ChapterOneVeinsExitTests','ChapterOneIntegralPlayModeChecks','ChapterOneQuestTests','NewGameSavePlayModeSmokeTest','LoadingFadePlayModeObserver','VeinsApprovedLayoutChecks'])pair('Assets/Editor/'+name+'.cs');
 pair('Assets/Editor/JonahSpriteTests.cs');
+for(const p of ['Assets/Editor/ChapterOneFinaleRevision.cs','Assets/Editor/ChapterOneFinaleRevisionTests.cs',
+ 'Assets/Scripts/World/WorldPreparationInteractable.cs','Assets/Scripts/Story/ShelterTableau.cs','Assets/Shaders/CinematicWorldLogo.shader'])pair(p);
 for(const p of ['Assets/Scripts/UI/PauseMenuController.cs','Assets/Scripts/Story/ChapterOneEndingDirector.cs','Assets/Scripts/Story/ChapterOneTerritoryStage.cs','Assets/Scripts/World/WorldRouteSignText.cs'])pair(p);
 for(const p of ['Assets/Scripts/Gameplay/PlayerSpritePresenter.cs','Assets/Scripts/Story/NarrativeSlideshowController.cs',
  'Assets/Scripts/Audio/ChapterOneFinalMusic.cs','Assets/Scripts/World/ShelterLampController.cs'])pair(p);
@@ -56,20 +59,34 @@ if(process.argv.includes('--audit')){
         if(name.endsWith('WorldPreparationInteractable')){
           assert.deepEqual(next.MonoBehaviour.prompt,{tableName:'UI_World',entryKey:'c1.shelter.prepare',englishFallback:'Prepare the shelter',italianFallback:'Prepara il rifugio'});
           next.MonoBehaviour.prompt=v.MonoBehaviour.prompt;
+          if(visualRevision){
+            assert.deepEqual(next.MonoBehaviour.dialogue,v.MonoBehaviour.dialogue);
+            assert.deepEqual(next.MonoBehaviour.prerequisites,v.MonoBehaviour.prerequisites);
+            assert.equal(next.MonoBehaviour.parts.length,2);
+            for(const part of next.MonoBehaviour.parts)assert.deepEqual(part.closedPosition,part.openPosition);
+            for(const key of ['parts','blackout','clutter','workAudio','workSounds']){
+              if(Object.hasOwn(v.MonoBehaviour,key))next.MonoBehaviour[key]=v.MonoBehaviour[key];else delete next.MonoBehaviour[key];
+            }
+          }
         }
         assert.deepEqual(next,v,'Durable owner changed: '+p+' '+name);
       }
     }
   }
   fs.writeFileSync(path.join(evidence,'SemanticAudit.json'),JSON.stringify({passed:true,
-    scope:[...verified],dialogueOwnersAndTerminalEffects:'preserved',persistentSceneOwners:'preserved',
-    protected:'No project settings, packages, saves, world-map geometry, vegetation, Veins/Arena/Cells scenes or approved Atlantis source assets are transferred.'},null,2));
+    scope:[...verified],visualRevision,dialogueOwnersAndTerminalEffects:'preserved',persistentSceneOwners:'preserved',
+    protected:'No project settings, packages, saves, geographic sources, Veins/Arena/Cells scenes or approved Atlantis source assets are transferred; revision clearings remain within the Territory scene.'},null,2));
 }
 if(process.argv.includes('--transfer')){
   assert(JSON.parse(fs.readFileSync(path.join(evidence,'SemanticAudit.json'))).passed);
   assert(/<test-run[^>]+result="Passed"/.test(fs.readFileSync(path.join(evidence,'EditMode.xml'),'utf8')));
   assert(fs.readFileSync(path.join(evidence,'PlayModeGpu.log'),'utf8').includes('C1 ALPHA TAIL PLAY MODE PASSED'));
-  assert(fs.readFileSync(path.join(evidence,'Integral.log'),'utf8').includes('C1 INTEGRAL ALPHA PASSED'));
+  if(visualRevision){
+    assert(JSON.parse(fs.readFileSync(path.join(evidence,'SemanticAudit.json'))).visualRevision);
+    const report=JSON.parse(fs.readFileSync(path.join(evidence,'Preflight.json')));
+    assert(report.passed);assert.deepEqual(report.scope,['EditMode','PlayModeGpu']);
+    assert(fs.readFileSync(path.join(evidence,'EditMode.xml'),'utf8').includes('ChapterOneFinaleRevisionTests'));
+  }else assert(fs.readFileSync(path.join(evidence,'Integral.log'),'utf8').includes('C1 INTEGRAL ALPHA PASSED'));
   if(!process.argv.includes('--before-build'))assert.equal(JSON.parse(fs.readFileSync(path.join(evidence,'StandaloneBuild.json'))).result,'Succeeded');
   for(const p of verified){
     const from=path.join(iso,p),to=path.join(root,p);

@@ -46,6 +46,13 @@ namespace DiviniumShardana.Story
         private bool needsVillageIntro, villageIntroRunning, villageHold;
         private GameSaveSession villageSession;
         private bool[] villageHudDefaults;
+        private MaterialPropertyBlock logoProperties;
+        [SerializeField] private Vector3 dryShorePlayer, shoreLookAt;
+        [SerializeField] private bool dryShore;
+        public Vector3 ShoreLookAt => shoreLookAt;
+        public void ConfigureDryShore(Vector3 actor, Vector3 friend, Vector3 camera, Vector3 lookAt)
+        { dryShore = true; dryShorePlayer = actor; shoreCompanion = friend; shoreCamera = camera; shoreLookAt = lookAt;
+            shoreYaw = Quaternion.LookRotation(Vector3.ProjectOnPlane(lookAt - camera, Vector3.up)).eulerAngles.y; }
         public bool IsVillageIntroRunning => villageIntroRunning;
         public float TitleElapsed => logoStarted < 0 ? 0 : Time.unscaledTime - logoStarted;
 
@@ -109,9 +116,12 @@ namespace DiviniumShardana.Story
             companion.enabled = !shore;
             if (shore)
             {
+                if (dryShore) player.transform.SetPositionAndRotation(dryShorePlayer,
+                    Quaternion.LookRotation(Vector3.ProjectOnPlane(shoreLookAt - dryShorePlayer, Vector3.up)));
                 companion.transform.SetPositionAndRotation(shoreCompanion, Quaternion.Euler(0, shoreYaw, 0));
+                if (dryShore) companion.Presenter?.FaceTowards(shoreLookAt);
                 rig.enabled = false; if (orbit != null) orbit.enabled = false;
-                nearCamera.transform.SetPositionAndRotation(shoreCamera, Quaternion.Euler(-12, shoreYaw, 0));
+                nearCamera.transform.SetPositionAndRotation(shoreCamera, Quaternion.Euler(dryShore ? 0 : -12, shoreYaw, 0));
                 ApplyLens();
             }
             else
@@ -138,7 +148,15 @@ namespace DiviniumShardana.Story
         {
             if (!initialized) return;
             atmosphere?.ApplyView(shore ? 1 : 2);
-            if (shore) ApplyLens();
+            if (shore)
+            {
+                ApplyLens();
+                if (dryShore)
+                {
+                    player.transform.rotation = Quaternion.LookRotation(Vector3.ProjectOnPlane(shoreLookAt - player.transform.position, Vector3.up));
+                    companion.Presenter?.FaceTowards(shoreLookAt);
+                }
+            }
             SyncCamera();
             if (!shore)
             {
@@ -172,7 +190,8 @@ namespace DiviniumShardana.Story
                 {
                     logoStarted = -1;
                     cinematicTitle.gameObject.SetActive(false);
-                    nearCamera.transform.SetPositionAndRotation(shoreCamera, Quaternion.Euler(-12, shoreYaw, 0));
+                    nearCamera.transform.SetPositionAndRotation(shoreCamera, Quaternion.Euler(dryShore ? 0 : -12, shoreYaw, 0));
+                    if (worldLogo != null) worldLogo.gameObject.SetActive(false);
                 }
                 else
                 {
@@ -180,25 +199,37 @@ namespace DiviniumShardana.Story
                     float elapsed = Time.unscaledTime - logoStarted;
                     // The city disappears first. The title alone then holds on black before the ellipsis.
                     if (openingBlack != null) openingBlack.alpha = Mathf.SmoothStep(0, 1, (elapsed - 8) / 2);
-                    float move = GameSettingsStore.ReduceMotion ? 1 : Mathf.SmoothStep(0, 1, elapsed / 3.5f);
-                    nearCamera.transform.SetPositionAndRotation(shoreCamera + Vector3.up * (18 * move),
-                        Quaternion.Euler(Mathf.Lerp(-12, -33, move), shoreYaw, 0));
+                    float move = GameSettingsStore.ReduceMotion ? 1 : Mathf.SmoothStep(0, 1, elapsed / 6);
+                    nearCamera.fieldOfView = Camera.HorizontalToVerticalFieldOfView(Mathf.Lerp(horizontalFov, 86, move), Mathf.Max(.1f, nearCamera.aspect));
+                    var end = shoreCamera + Quaternion.Euler(0, shoreYaw, 0) * Vector3.forward * 7;
+                    float tilt = Mathf.Atan(.38f * Mathf.Tan(nearCamera.fieldOfView * Mathf.Deg2Rad / 2)) * Mathf.Rad2Deg;
+                    var look = Quaternion.LookRotation(titleCityPeak - end) * Quaternion.Euler(-tilt, 0, 0);
+                    nearCamera.transform.SetPositionAndRotation(Vector3.Lerp(shoreCamera, end, move),
+                        Quaternion.Slerp(Quaternion.Euler(dryShore ? 0 : -12, shoreYaw, 0), look, move));
                     var rect = cinematicTitle.rectTransform;
                     float aspect = Mathf.Max(.1f, nearCamera.aspect);
                     float logoAspect = cinematicTitle.sprite.rect.width / cinematicTitle.sprite.rect.height;
                     float width = Mathf.Min(.56f, .30f * logoAspect / aspect);
                     float height = width * aspect / logoAspect;
-                    float show = GameSettingsStore.ReduceMotion ? Mathf.Clamp01(elapsed / 1.2f) :
-                        Mathf.SmoothStep(0, 1, (elapsed - 3.5f) / 2.5f);
-                    show *= 1 - Mathf.SmoothStep(0, 1, (elapsed - 13) / 1.3f);
-                    float centre = Mathf.Max(.55f, nearCamera.WorldToViewportPoint(titleCityPeak).y + height / 2 + .03f);
-                    centre = Mathf.Min(centre, .95f - height / 2);
-                    centre = Mathf.Lerp(centre, .5f, Mathf.SmoothStep(0, 1, (elapsed - 8) / 2));
-                    rect.anchorMin = new Vector2(.5f - width / 2, centre - height / 2 - (1 - show) * .1f);
+                    float show = 1 - Mathf.SmoothStep(0, 1, (elapsed - 13) / 1.3f);
+                    rect.anchorMin = new Vector2(.5f - width / 2, .5f - height / 2);
                     rect.anchorMax = rect.anchorMin + new Vector2(width, height);
                     rect.offsetMin = rect.offsetMax = Vector2.zero;
                     cinematicTitle.color = new Color(1, 1, 1, show);
-                    cinematicTitle.gameObject.SetActive(true);
+                    cinematicTitle.gameObject.SetActive(elapsed >= 8);
+                    if (worldLogo != null)
+                    {
+                        worldLogo.gameObject.SetActive(elapsed < 8);
+                        float rise = GameSettingsStore.ReduceMotion ? 1 : Mathf.SmoothStep(0, 1, (elapsed - 1.5f) / 5.5f);
+                        float depth = Vector3.Distance(shoreCamera, titleCityPeak) + 3600;
+                        worldLogo.transform.position = nearCamera.ViewportToWorldPoint(new Vector3(.5f, Mathf.Lerp(-.3f, .5f, rise), depth));
+                        worldLogo.transform.rotation = nearCamera.transform.rotation;
+                        float worldWidth = width * 2 * depth * Mathf.Tan(nearCamera.fieldOfView * Mathf.Deg2Rad / 2) * aspect;
+                        worldLogo.transform.localScale = Vector3.one * (worldWidth / worldLogo.sprite.bounds.size.x);
+                        worldLogo.color = new Color(1, 1, 1, Mathf.SmoothStep(0, 1, (elapsed - 1.5f) / .7f));
+                        logoProperties ??= new MaterialPropertyBlock();
+                        logoProperties.SetColor("_Tint", worldLogo.color); worldLogo.SetPropertyBlock(logoProperties);
+                    }
                     if (slideshow.View?.overlayLogo != null) slideshow.View.overlayLogo.gameObject.SetActive(false);
                     if (slideshow.HasCompletionError)
                     {
@@ -249,9 +280,13 @@ namespace DiviniumShardana.Story
             }
             rig.enabled = false; if (orbit != null) orbit.enabled = false;
             SetVillageCamera(villageDetailCamera, villageDetailLook, 58);
-            yield return new WaitForSecondsRealtime(2.2f);
-            SetVillageCamera(villageWideCamera, villageWideLook, 62);
-            yield return new WaitForSecondsRealtime(3);
+            for (float time = 0; time < 5.2f; time += Time.unscaledDeltaTime)
+            {
+                float t = GameSettingsStore.ReduceMotion ? 1 : Mathf.SmoothStep(0, 1, time / 5.2f);
+                SetVillageCamera(Vector3.Lerp(villageDetailCamera, villageWideCamera, t),
+                    Vector3.Lerp(villageDetailLook, villageWideLook, t), 65);
+                yield return null;
+            }
             rig.enabled = true; if (orbit != null) orbit.enabled = true;
             nearCamera.fieldOfView = rig.ActiveProfile.FieldOfView; rig.SnapToActiveProfile(); SyncCamera();
             DialogueController.TryStartSceneDialogue(villageDialogue, gameObject);

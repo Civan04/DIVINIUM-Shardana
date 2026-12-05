@@ -25,10 +25,19 @@ namespace DiviniumShardana.World
         private bool staged;
         private bool hiddenPlayer;
         private bool originalPlayerVisible;
+        [SerializeField] private CanvasGroup blackout;
+        [SerializeField] private GameObject clutter;
+        [SerializeField] private AudioSource workAudio;
+        [SerializeField] private AudioClip[] workSounds;
+        public bool IsPreparedVisually => Completed || staged || dialogue != null &&
+            FindFirstObjectByType<DialogueController>()?.ActiveDialogue == dialogue;
+        public float BlackoutOpacity => blackout != null ? blackout.alpha : 0;
         public DialogueAsset Dialogue => dialogue;
         public StoryConditionSet Prerequisites => prerequisites;
         public bool IsPreparing => routine != null;
         public Transform InteractionTransform => transform;
+        public void ConfigureBlackout(CanvasGroup curtain, GameObject disorder, AudioSource audio, AudioClip[] sounds)
+        { blackout = curtain; clutter = disorder; workAudio = audio; workSounds = sounds; }
 
         public void Configure(DialogueAsset conversation, StoryConditionSet requirements, LocalizedWorldText action,
             MovingMechanismPart[] movingParts, GameObject sceneActors, Renderer visual, GameObject workActor)
@@ -55,6 +64,26 @@ namespace DiviniumShardana.World
         {
             session = FindFirstObjectByType<GameSaveSession>();
             session?.SuspendSaving(this); GameplayTimeCoordinator.Pause(this);
+            if (blackout != null)
+            {
+                yield return Fade(1, .55f);
+                for (int i = 0; i < 3; i++)
+                {
+                    if (workAudio != null && workSounds?.Length > 0)
+                        workAudio.PlayOneShot(workSounds[i % workSounds.Length], .24f);
+                    yield return new WaitForSecondsRealtime(.65f);
+                }
+                Apply(1); staged = true; if (clutter != null) clutter.SetActive(false);
+                preparationOnlyActor?.SetActive(false);
+                Release();
+                if (!DialogueController.TryStartDialogue(dialogue, gameObject))
+                { staged = false; Apply(0); if (clutter != null) clutter.SetActive(true); }
+                else { actors?.SetActive(true); GameplayTimeCoordinator.Pause(this); }
+                yield return Fade(0, .8f);
+                GameplayTimeCoordinator.Resume(this);
+                routine = null;
+                yield break;
+            }
             if (playerVisual != null)
             {
                 originalPlayerVisible = playerVisual.enabled; hiddenPlayer = true; playerVisual.enabled = false;
@@ -79,7 +108,8 @@ namespace DiviniumShardana.World
             if (IsPreparing) return;
             bool speaking = FindFirstObjectByType<DialogueController>()?.ActiveDialogue == dialogue;
             if (!speaking) staged = false;
-            Apply(Completed || staged ? 1f : 0f);
+            Apply(IsPreparedVisually ? 1f : 0f);
+            if (clutter != null) clutter.SetActive(!IsPreparedVisually);
             actors?.SetActive(speaking);
         }
 
@@ -88,6 +118,14 @@ namespace DiviniumShardana.World
             foreach (var part in parts)
                 if (part?.transform != null)
                     part.transform.localPosition = Vector3.Lerp(part.closedPosition, part.openPosition, Mathf.SmoothStep(0f, 1f, progress));
+        }
+        private IEnumerator Fade(float target, float seconds)
+        {
+            blackout.blocksRaycasts = true;
+            float start = blackout.alpha;
+            for (float time = 0; time < seconds; time += Time.unscaledDeltaTime)
+            { blackout.alpha = Mathf.Lerp(start, target, Mathf.SmoothStep(0, 1, time / seconds)); yield return null; }
+            blackout.alpha = target; blackout.blocksRaycasts = target > 0;
         }
 
         private void Release()
@@ -101,6 +139,9 @@ namespace DiviniumShardana.World
         {
             if (routine != null) StopCoroutine(routine);
             routine = null; staged = false; Release(); Apply(Completed ? 1f : 0f); actors?.SetActive(false);
+            if (workAudio != null) workAudio.Stop();
+            if (blackout != null) { blackout.alpha = 0; blackout.blocksRaycasts = false; }
+            if (clutter != null) clutter.SetActive(!Completed);
         }
     }
 }

@@ -12,7 +12,8 @@ namespace DiviniumShardana.World
         private void LateUpdate()
         {
             state ??= FindFirstObjectByType<StoryFlowStateSaveComponent>();
-            bool lit = state != null && state.IsSequenceCompleted("gf01_sa_domu_habitable");
+            bool lit = state != null && state.IsSequenceCompleted("gf01_sa_domu_habitable") ||
+                FindFirstObjectByType<WorldPreparationInteractable>()?.IsPreparedVisually == true;
             foreach (var lamp in lamps) if (lamp != null) lamp.enabled = lit;
         }
     }

@@ -35,7 +35,7 @@ for(const x of[1.9,3.95])box('Stipite ingresso '+x,[x,0,-2.3],[x+.15,2.45,-1.95]
 for(const z of[-1.8,.65,3.1,5.8])box('Trave di copertura '+z,[-1.5,3.22,z],[7.5,3.36,z+.13],6);
 box('Soffitto opaco',[-1.7,3.36,-2.25],[7.7,3.52,6.25],6);
 box('Soffitto ingresso',[1.7,2.7,-7.9],[4.3,2.86,-2.2],6);
-for(const x of[.1,5.25]){
+for(const x of[.1,4.65]){
  box('Imposta chiusa '+x,[x,1.15,5.91],[x+1.25,2.45,5.99],4);
  for(const y of[1.1,2.45])box('Cornice finestra '+x+' '+y,[x-.08,y,5.84],[x+1.33,y+.08,6],6);
  for(const xx of[x-.08,x+1.25])box('Montante finestra '+xx,[xx,1.1,5.84],[xx+.08,2.53,6],6);

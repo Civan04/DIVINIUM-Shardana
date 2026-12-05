@@ -26,7 +26,7 @@ using Object = UnityEngine.Object;
 
 namespace DiviniumShardana.Editor
 {
-    public static class ChapterOneAlphaClosureBuilder
+    public static partial class ChapterOneAlphaClosureBuilder
     {
         public const string Data = "Assets/GameData/Story/Chapter01/AlphaClosure";
         public const string Art = "Assets/Art/Environment/Chapter01/SaDomu";
@@ -77,6 +77,7 @@ namespace DiviniumShardana.Editor
             {
                 VeinsRefinementBuilder.Guard(); Directory.CreateDirectory(Data); Directory.CreateDirectory(Art + "/Unity"); AssetDatabase.Refresh();
                 ConfigureFinalAudioImports(); ConfigureScript(); ConfigureCredits(); ImportInterior(); ConfigureTerritory(); ConfigureInterior();
+                ReviseHouse(); ReviseExterior();
                 AssetDatabase.SaveAssets(); Debug.Log("C1 ALPHA CLOSURE BUILT"); EditorApplication.Exit(0);
             }
             catch(Exception e) { Debug.LogException(e); EditorApplication.Exit(1); }

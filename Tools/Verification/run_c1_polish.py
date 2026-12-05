@@ -15,7 +15,7 @@ FILTERS = (
     "GameSaveRestorePlanTests", "LoadingTipsTests", "InputGlyphTests", "CombatTransitionTests", "CombatReserveTests",
     "CombatRewardsTests", "CombatPanelDeckTests", "CombatDirectFlowTests", "CombatInspectionInputTests",
     "ChapterOneWorldAudioTests", "MainMenuMusicTests", "CombatMusicTests", "NarrativePresentationTests",
-    "CurrentCharacterSpriteTests", "KaeloSpriteTests", "JonahSpriteTests")
+    "CurrentCharacterSpriteTests", "KaeloSpriteTests", "JonahSpriteTests", "ChapterOneFinaleRevisionTests")
 
 
 def main():
@@ -23,6 +23,7 @@ def main():
     parser.add_argument("--unity", type=Path, required=True)
     parser.add_argument("--project", type=Path, required=True)
     parser.add_argument("--evidence", type=Path, required=True)
+    parser.add_argument("--presentation-only", action="store_true", help="Run regression and the post-Veins diagnostic, without claiming a fresh complete chapter run.")
     args = parser.parse_args()
     args.evidence.mkdir(parents=True, exist_ok=True)
     env = dict(os.environ, DIVINIUM_ALPHA_EVIDENCE=str(args.evidence))
@@ -32,6 +33,8 @@ def main():
                       "-testResults", str(args.evidence / "EditMode.xml")], None),
         ("PlayModeGpu", ["-executeMethod", "DiviniumShardana.Editor.ChapterOneAlphaClosurePlayModeChecks.Run"], "C1 ALPHA TAIL PLAY MODE PASSED"),
         ("Integral", ["-executeMethod", "DiviniumShardana.Editor.NewGameSavePlayModeSmokeTest.RunIntegralChapterOneFromCommandLine"], "C1 INTEGRAL ALPHA PASSED")]
+    if args.presentation_only:
+        jobs = jobs[:2]
     for name, options, marker in jobs:
         print("Starting " + name, flush=True)
         log = args.evidence / (name + ".log")

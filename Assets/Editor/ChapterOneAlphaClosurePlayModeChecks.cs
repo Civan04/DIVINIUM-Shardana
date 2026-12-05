@@ -50,6 +50,7 @@ namespace DiviniumShardana.Editor
             {
                 VeinsRefinementBuilder.Guard();Directory.CreateDirectory(Evidence+"/Saves");Directory.CreateDirectory(Evidence+"/Images");
                 SessionState.SetString(Key+"settings",JsonUtility.ToJson(GameSettingsStore.Load()));SessionState.SetInt(Key+"slot",GameSaveManager.ActiveSlotIndex);
+                var settings=GameSettingsStore.Load();settings.autoAdvanceDialogues=false;settings.autoAdvanceNarrativeSequences=false;settings.reduceMotion=false;GameSettingsStore.Save(settings);
                 Storage.SetValue(null,new GameSaveStorage(Evidence+"/Saves"));GameSaveManager.ActiveSlotIndex=0;
                 var scene=EditorSceneManager.OpenScene(ChapterOneTerritoryBuilder.ScenePath);
                 var data=GameSaveManager.CreateNewGame(0,ChapterOneTerritoryBuilder.SceneName,"Fuori dalle Bocche",ChapterOneVeinsContentBuilder.ExteriorArrivalId);
@@ -136,6 +137,9 @@ namespace DiviniumShardana.Editor
             LocalizationSettings.SelectedLocale=LocalizationSettings.AvailableLocales.GetLocale("it");
             var initial=GameSaveManager.Load(GameSaveManager.ActiveSlotIndex);int slot=initial.slotIndex;
             Require(Object.FindFirstObjectByType<ChapterOneTerritoryStage>().IsShore,"Wrong shore stage.");
+            var shoreCamera=Camera.main;var shoreFriend=Object.FindFirstObjectByType<CompanionFollower>();
+            Require(shoreCamera.WorldToViewportPoint(Player.GetComponentInChildren<PlayerSpritePresenter>().Renderer.bounds.center).y>.4f &&
+                shoreCamera.WorldToViewportPoint(shoreFriend.Presenter.Renderer.bounds.center).y>.4f,"Shore actors are hidden behind the dialogue panel.");
             yield return Shot("Riva_Dialogo");
             yield return FinishDialogue(ChapterOnePanoramaContentBuilder.DialogueId);
             yield return Input.Wait(()=>NarrativeSlideshowController.IsPlaying,"No title.");
@@ -177,7 +181,20 @@ namespace DiviniumShardana.Editor
             Require(!Object.FindFirstObjectByType<WorldRestSiteInteractable>().CanInteract(Player.gameObject),"Discovery granted rest before preparation.");
             yield return Shot("Sa_Domu_Scoperta");
             yield return Walk(new Vector3(2.4f,0,-.2f));
-            var preparation=Object.FindFirstObjectByType<WorldPreparationInteractable>();Require(preparation.CanInteract(Player.gameObject),"Preparation unavailable.");preparation.Interact(Player.gameObject);
+            var preparation=Object.FindFirstObjectByType<WorldPreparationInteractable>();Require(preparation.CanInteract(Player.gameObject),"Preparation unavailable.");
+            var clutter=GameObject.Find("Disordine prima dell'allestimento");Require(clutter!=null&&clutter.activeSelf,"The unprepared house has no disorder.");
+            var beds=Object.FindObjectsByType<Transform>(FindObjectsSortMode.None).Where(t=>t.name.StartsWith("Giaciglio provvisorio ")).ToArray();
+            var bedPositions=beds.Select(t=>t.position).ToArray();bool sawBlack=false;double preparationDeadline=EditorApplication.timeSinceStartup+20;
+            preparation.Interact(Player.gameObject);
+            while(preparation.IsPreparing)
+            {
+                Require(EditorApplication.timeSinceStartup<preparationDeadline,"Blackout preparation timed out.");
+                sawBlack|=preparation.BlackoutOpacity>.999f;
+                for(int i=0;i<beds.Length;i++)Require(Vector3.Distance(beds[i].position,bedPositions[i])<.001f,"A bed is still sliding through the room.");
+                yield return null;
+            }
+            Require(sawBlack&&!clutter.activeSelf&&preparation.BlackoutOpacity<.001f,"Preparation failed to swap disorder under black.");
+            yield return Shot("Sa_Domu_Allestita_Prima_Del_Dialogo");
             yield return FinishDialogue(ChapterOneShelterContentBuilder.PreparationId);
             yield return Input.Wait(()=>PlayerInputReader.CanReadGameplayInput,"Preparation did not unlock.");
             yield return Walk(new Vector3(6,0,-.2f));yield return Walk(new Vector3(6,0,.8f));

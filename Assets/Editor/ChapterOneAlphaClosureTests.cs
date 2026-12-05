@@ -74,7 +74,7 @@ namespace DiviniumShardana.Editor.Tests
                 Assert.That(all.Count(t=>t.GetComponent<WorldRouteSignText>()!=null),Is.EqualTo(4));
                 Assert.That(all.Single(t=>t.name=="Strada esistente verso Maimoni").GetComponentsInChildren<Renderer>(true).All(r=>!r.enabled),Is.True);
                 Assert.That(all.Any(t=>t.name=="Maimoni - chiusura in legno caduto"),Is.False);
-                Assert.That(all.Single(t=>t.name=="Maimoni - cancello e mura").childCount,Is.EqualTo(13));
+                Assert.That(all.Single(t=>t.name=="Maimoni - cancello e mura").childCount,Is.GreaterThanOrEqualTo(301));
                 var font=AssetDatabase.LoadAssetAtPath<DiviniumUiTheme>("Assets/Art/UI/DiviniumUiTheme.asset").MenuFont;
                 Assert.That(all.Select(t=>t.GetComponent<TextMesh>()).Where(t=>t!=null).All(t=>t.font==font),Is.True);
                 Assert.That(all.Select(t=>t.GetComponent<WorldDialogueTrigger>()).Where(t=>t!=null).Any(t=>t.Dialogue?.ConversationId==ChapterOneMorningContentBuilder.BoundaryDialogueId),Is.False);

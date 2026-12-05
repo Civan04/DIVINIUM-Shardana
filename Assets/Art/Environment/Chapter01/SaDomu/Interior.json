@@ -26,14 +26,6 @@
       "blockbench": "5.2.4"
     },
     {
-      "name": "SaDomuInterior",
-      "parts": 108,
-      "triangles": 1296,
-      "nativeReload": true,
-      "maximumReloadDelta": 8.881784197001252e-16,
-      "blockbench": "5.2.4"
-    },
-    {
       "name": "SaDomuWallLamp",
       "parts": 7,
       "triangles": 84,
@@ -55,6 +47,14 @@
       "triangles": 420,
       "nativeReload": true,
       "maximumReloadDelta": 6.661338147750939e-16,
+      "blockbench": "5.2.4"
+    },
+    {
+      "name": "SaDomuInterior",
+      "parts": 108,
+      "triangles": 1296,
+      "nativeReload": true,
+      "maximumReloadDelta": 8.881784197001252e-16,
       "blockbench": "5.2.4"
     }
   ],
