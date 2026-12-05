@@ -10,6 +10,7 @@ import shutil
 import signal
 import subprocess
 import time
+import xml.etree.ElementTree as ET
 
 
 def command(*args):
@@ -27,8 +28,21 @@ def stop(process, sig=signal.SIGTERM):
         process.wait()
 
 
-def window_for(pid, deadline):
+def route_game_audio(pid, sink, sink_index):
+    streams = json.loads(command("pactl", "-f", "json", "list", "sink-inputs"))
+    owned = [s for s in streams if s.get("properties", {}).get("application.process.id") == str(pid)]
+    for stream in owned:
+        if stream["sink"] != sink_index:
+            command("pactl", "move-sink-input", str(stream["index"]), sink)
+    return bool(owned)
+
+
+def window_for(pid, ready_frame, deadline):
     while time.monotonic() < deadline:
+        # Settings may resize the initial window. Wait for the runner's actual menu frame.
+        if not ready_frame.exists():
+            time.sleep(.02)
+            continue
         result = subprocess.run(["xdotool", "search", "--onlyvisible", "--pid", str(pid)],
                                 text=True, capture_output=True)
         for window in result.stdout.splitlines():
@@ -45,6 +59,8 @@ def main():
     parser.add_argument("--build", type=Path, required=True)
     parser.add_argument("--evidence", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--resolution-index", type=int, required=True,
+                        help="Index of 1280x720 in this machine's Unity display mode list.")
     args = parser.parse_args()
     for binary in ("ffmpeg", "ffprobe", "xdotool", "pactl"):
         if shutil.which(binary) is None:
@@ -62,11 +78,26 @@ def main():
     evidence.mkdir(parents=True)
     home = evidence / "Home"
     (home / ".config").mkdir(parents=True)
+    # Unity Linux reads this early native preference location on this shipping build.
+    # These are display preferences only, in the new isolated profile, never campaign data.
+    prefs = home / ".config/unity3d/unknown/unknown/prefs"
+    prefs.parent.mkdir(parents=True)
+    tree = ET.Element("unity_prefs", version_major="1", version_minor="1")
+    for name, value in {
+        "divinium.settings.display.mode": 3,
+        "divinium.settings.display.resolution": args.resolution_index,
+        "Screenmanager Fullscreen mode": 3,
+        "Screenmanager Resolution Width": 1280,
+        "Screenmanager Resolution Height": 720,
+    }.items():
+        ET.SubElement(tree, "pref", name=name, type="int").text = str(value)
+    ET.ElementTree(tree).write(prefs, encoding="utf-8")
     (evidence / "AllowNativeVerification").touch()
     output.parent.mkdir(parents=True, exist_ok=True)
     sink = "divinium_gameplay_" + str(os.getpid())
     module = command("pactl", "load-module", "module-null-sink", "sink_name=" + sink,
                      "sink_properties=device.description=DIVINIUM-Gameplay-Recording")
+    sink_index = next(s["index"] for s in json.loads(command("pactl", "-f", "json", "list", "sinks")) if s["name"] == sink)
     game = recorder = None
     suspended = False
     raw = evidence / "Gameplay_R30.mkv"
@@ -78,7 +109,16 @@ def main():
                 "-screen-fullscreen", "0", "-screen-width", "1280", "-screen-height", "720",
                 "-logFile", str(evidence / "Player.log"), "--verify-chapter-one"],
                 env=env, stdout=launch, stderr=subprocess.STDOUT)
-            window, width, height = window_for(game.pid, time.monotonic() + 60)
+            # FMOD may restore a previous hardware output despite PULSE_SINK.
+            # Move only streams owned by this exact game process, never other applications.
+            audio_deadline = time.monotonic() + 60
+            while not route_game_audio(game.pid, sink, sink_index):
+                if game.poll() is not None or time.monotonic() > audio_deadline:
+                    raise RuntimeError("The game did not open its own audio output.")
+                time.sleep(.1)
+            window, width, height = window_for(game.pid, evidence / "Native_Menu.png", time.monotonic() + 90)
+            if (width, height) != (1280, 720):
+                raise RuntimeError(f"Display mode index did not select 1280x720: {width}x{height}.")
             game.send_signal(signal.SIGSTOP)
             suspended = True
             width -= width % 2
@@ -101,8 +141,24 @@ def main():
             while game.poll() is None:
                 if time.monotonic() > until:
                     raise RuntimeError("The full chapter exceeded the recording deadline.")
+                route_game_audio(game.pid, sink, sink_index)
                 if recorder.poll() is not None:
+                    result = evidence / "StandaloneIntegral.txt"
+                    if result.exists() and result.read_text().strip() == "PASS":
+                        game.wait(timeout=15)
+                        break
                     raise RuntimeError("Capture stopped before the game; see Recording.log.")
+                geometry_query = subprocess.run(["xdotool", "getwindowgeometry", "--shell", window],
+                                                text=True, capture_output=True)
+                if geometry_query.returncode:
+                    result = evidence / "StandaloneIntegral.txt"
+                    if result.exists() and result.read_text().strip() == "PASS":
+                        game.wait(timeout=15)
+                        break
+                    raise RuntimeError("The recording window closed before chapter completion.")
+                geometry = dict(line.split("=", 1) for line in geometry_query.stdout.splitlines() if "=" in line)
+                if (int(geometry["WIDTH"]), int(geometry["HEIGHT"])) != (width, height):
+                    raise RuntimeError("The game window resized; do not deliver a cropped recording.")
                 log = evidence / "Player.log"
                 if log.exists():
                     walks = [line for line in log.read_text(errors="replace").splitlines()
@@ -140,4 +196,7 @@ def main():
 
 
 if __name__ == "__main__":
+    def terminate(_signal, _frame):
+        raise KeyboardInterrupt
+    signal.signal(signal.SIGTERM, terminate)
     main()

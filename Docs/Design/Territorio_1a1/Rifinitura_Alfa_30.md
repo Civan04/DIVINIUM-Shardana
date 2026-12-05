@@ -68,14 +68,47 @@ Evidenze in
 `IntegrationIntegrity.json`, `StandaloneBuild.json`, `NativeSmoke.log`
 e cartella `Images/`.
 
-La prova mirata parte da una fixture post-Vene: non equivale a una nuova
-partita integrale nello standalone r30. I test integrali della r29 sono
-storici e non vengono presentati come risultati di questa revisione.
+La prova mirata del 4 dicembre parte da una fixture post-Vene: non equivale
+a una nuova partita integrale nello standalone r30. I test integrali della
+r29 sono storici e non vengono presentati come risultati di quella prova.
 L'approvazione artistica dei nuovi allestimenti e delle musiche finali
 resta alla prova dell'autore; i materiali 2D ancora provvisori non cambiano.
 
 La nuova build è in `Builds/Alpha_C1_R30_Linux/`; la r29 in
 `Builds/Alpha_C1_Linux/` resta intatta. `BuildInfo.json` riporta la base Git
-e dichiara esplicitamente le modifiche locali r30, non ancora pubblicate.
+e dichiara esplicitamente le modifiche locali al momento della compilazione.
+Questi sorgenti sono stati pubblicati il 5 dicembre nel commit `fd25fae`.
 Le scene già concluse non vengono ripetute caricando salvataggi successivi:
 per rivederle occorre uno slot precedente o una nuova partita.
+
+## Gameplay Integrale Del 5 Dicembre
+
+Successivamente è stata eseguita una vera nuova partita nello stesso binario
+Linux r30, senza ricompilarlo: menu, Celle, Ordalia, percorso principale delle
+Vene, riva e titolo, Mari Ermi, preparazione/sera/notte/mattino, cancello di
+Maimoni, partenza verso Salinas, titoli e ritorno al menu. Esito nativo `PASS`,
+nessuna eccezione nel log. Il completamento della missione del capitolo e la
+ricevuta finale sono verificati sui salvataggi guadagnati dalla sessione.
+
+Registrazione continua di 613,95 secondi, 1280x720 a 30 fps nominali,
+H.264 e audio stereo AAC a 48 kHz. Decodifica completa senza errori;
+audio misurato presente, picco -3,6 dBFS. Solo la finestra del gioco e il
+suo flusso audio: nessun desktop, microfono o salvataggio personale.
+
+La guida è automatica (`--verify-chapter-one`): dialoghi avanzati rapidamente,
+prime opzioni di risposta e percorso principale. Non è un'esplorazione al
+100% di bauli e diramazioni facoltative. Non vengono iniettati esiti della
+campagna, flag, ricompense o livelli; il filmato non è accelerato o montato.
+
+Video locale: `Builds/Gameplay_R30/Gameplay_completo_R30.mp4` (158.280.928 byte).
+SHA-256: `f66580e89a66b643290e213730aadae5256be98f43b15b1bd87b13ac7b38568d`.
+Evidenze: `~/.local/share/divinium-verification/gameplay-r30-20261205-take4/`,
+in particolare `StandaloneIntegral.txt`, `Player.log`, `Completed.json`,
+`RecordingReport.json` e acquisizioni native. Video e salvataggi di collaudo
+non sono aggiunti al repository.
+
+Lo script `Tools/Verification/record_c1_gameplay.py` controlla gli hash della
+build, usa nuovi percorsi senza sovrascrivere registrazioni, fissa solo le
+preferenze del profilo isolato e controlla che la finestra non cambi dimensioni.
+Su questa macchina l'indice Unity di 1280x720 è 14; altre macchine richiedono
+di verificare il proprio elenco prima di passare `--resolution-index`.
