@@ -128,7 +128,7 @@ namespace DiviniumShardana.Editor.Tests
             finally{EditorSceneManager.ClosePreviewScene(scene);}
         }
         [Test]
-        public void FinaleCuesAreDedicatedAndOldMenuMusicIsDisabled()
+        public void RejectedFinaleCuesAndOldMenuMusicAreNotPlayed()
         {
             foreach(var path in new[]{ChapterOneTerritoryBuilder.ScenePath,ChapterOneAlphaClosureBuilder.House})
             {
@@ -138,15 +138,13 @@ namespace DiviniumShardana.Editor.Tests
                     var all=scene.GetRootGameObjects().SelectMany(r=>r.GetComponentsInChildren<Transform>(true)).ToArray();
                     var music=all.Select(t=>t.GetComponent<ChapterOneFinalMusic>()).Single(t=>t!=null);
                     var serialized=new SerializedObject(music);
-                    foreach(var name in new[]{"shore","village","shelter","credits"})
+                    foreach(var name in new[]{"shore","village","shelter","credits","shoreIntro","shoreReveal"})
                     {
-                        var clip=serialized.FindProperty(name).objectReferenceValue as AudioClip;
-                        Assert.That(clip,Is.Not.Null);Assert.That(clip.length,Is.GreaterThan(60));
-                        Assert.That(AssetDatabase.GetAssetPath(clip),Does.Contain("/ChapterOneFinale/"));
-                        var importer=(AudioImporter)AssetImporter.GetAtPath(AssetDatabase.GetAssetPath(clip));
-                        Assert.That(importer.defaultSampleSettings.compressionFormat,Is.EqualTo(AudioCompressionFormat.PCM));
-                        Assert.That(importer.defaultSampleSettings.preloadAudioData,Is.True);
+                        var clip=serialized.FindProperty(name).objectReferenceValue;
+                        Assert.That(clip,Is.Not.Null);
+                        Assert.That(AssetDatabase.GetAssetPath(clip),Does.StartWith(ChapterOneFinalMusicRevision.Folder+"/"));
                     }
+                    Assert.That(music.HasAssignedCues,Is.True);
                     Assert.That(all.Select(t=>t.GetComponent<SceneMusicController>()).Where(t=>t!=null).All(t=>!t.enabled),Is.True);
                 }
                 finally{EditorSceneManager.ClosePreviewScene(scene);}

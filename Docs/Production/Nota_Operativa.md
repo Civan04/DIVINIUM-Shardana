@@ -1,5 +1,58 @@
 # DIVINIUM: SHARDANA - Nota operativa
 
+### Integrazione finale sprite C1 - 13 dicembre 2026
+
+Integrati i 192 nuovi fotogrammi e 18 profili approvati per NPC, pubblico,
+gregge e creature. Regolatore conservato per la consegna; cursore personalizzato
+respinto e rimosso dal workspace artistico, mantenuto quello di sistema.
+Completati anche 215 valori inglesi e il README principale di GitHub.
+
+1481/1481 EditMode, zero skip, partita integrale dal menu ai titoli con le
+attività facoltative delle Vene e otto ricaricamenti intermedi, quindi
+caricamento concluso in un processo nuovo: PASS. Passata anche la diagnostica
+visiva reale di ingressi, accessibilità e matrice dell'acqua delle Vene.
+Corretto il filtro che inizialmente nascondeva gli slot di battaglia.
+
+Il congelamento Git precede la nuova build Linux r35 e il suo collaudo nativo.
+La candidata sarà in `Builds/Alpha_C1_R35_Linux/`; gli esiti e il commit di
+origine sono riportati nel rapporto `Integrazione_Sprite_35.md` e nel manifest
+della build. Nessuna dichiarazione di verifica su altri computer o gamepad
+fisici. Le sezioni seguenti descrivono lo storico.
+
+### Collaudo funzionale integrale C1 - 6 dicembre 2026
+
+Completato il primo pacchetto della scaletta finale: 1469/1469 EditMode,
+zero skip, nuova partita effettiva dal prologo ai titoli con le attivita
+facoltative delle Vene e otto ricaricamenti intermedi. Passati anche il
+caricamento concluso in un nuovo processo, blob-prima, O destro, tutte
+le tre R, due sconfitte naturali con recuperi distinti, Game Over e
+riparazione legacy del checkpoint M. Nessuna vittoria o statistica
+iniettata nella campagna; fixture diagnostiche separate e dichiarate.
+
+Corretti l'ancora ruotata dietro M e i tre materiali narrativi di Jonah
+nella casa. Riparazione dei vecchi tentativi senza inventare vittorie.
+Integrazione verificata: 17 file modificati e otto nuovi in Assets rispetto
+alla base di questo pacchetto, nessuna rimozione o modifica fuori ambito.
+Dettagli, evidenze, tentativi non riusciti e avvisi residui non bloccanti
+in `Docs/Design/Territorio_1a1/Collaudo_Funzionale_34.md`.
+
+Non e' una nuova build standalone o una prova hardware. Nessun commit/push:
+la r32 distribuita resta invariata. Ordine dei prossimi pacchetti:
+integrazione 2D approvata, QA finale, README GitHub, congelamento Git e
+build dal commit con prova della candidata. Le note sottostanti sono storico.
+
+### Quattro musiche approvate integrate - 5 dicembre 2026
+
+Completato il solo punto musicale della checklist: riva/titolo, Mari Ermi,
+Sa domu e partenza/titoli usano ora le composizioni R2 approvate all'ascolto,
+con segmenti adattivi, loop, dissolvenze e bus Music/SFX indipendenti.
+Conservati i master e la presenza libera di Jonah corretta nella r32.
+365/365 test EditMode mirati, undici test Python e diagnostica post-Vene con
+audio reale superati. Non e' una nuova partita integrale del capitolo.
+Nessuna nuova build o pubblicazione Git in questo passaggio: la r32 resta
+invariata. Dettagli, avviso Editor preesistente e prossimi punti in
+`Docs/Design/Territorio_1a1/Musiche_Finali_33.md`. Le note precedenti sono storico.
+
 ### Rifinitura dell'alfa C1 - 4 dicembre 2026
 
 Applicata la revisione r29: logo centrale trattenuto sul nero, due

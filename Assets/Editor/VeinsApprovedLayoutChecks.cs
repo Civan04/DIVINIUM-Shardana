@@ -80,6 +80,9 @@ namespace DiviniumShardana.Editor
         public static void RunFinalPolishReview()=>RunStage(36);
         public static void RunClosurePresentationReview()=>RunStage(37);
         public static void RunWaterFinishingReview()=>RunStage(38);
+        public static void RunFunctionalCheckpointDefeat()=>RunStage(39);
+        public static void RunFunctionalSaveDefeat()=>RunStage(40);
+        public static void RunFunctionalLegacyCheckpoint()=>RunStage(42);
         private static void RunStage(int stage)
         {try{StartRun(stage);}catch(Exception error){SessionState.SetBool(Key,false);Debug.LogException(error);EditorApplication.Exit(1);}}
         private static void StartRun(int stage)
@@ -91,9 +94,15 @@ namespace DiviniumShardana.Editor
             string directory=Path.Combine(Path.GetTempPath(),"divinium-approved-"+Guid.NewGuid().ToString("N"));Directory.CreateDirectory(directory);SessionState.SetString(Key+"directory",directory);
             Storage.SetValue(null,new GameSaveStorage(directory));GameSaveManager.ActiveSlotIndex=0;
             var names=new[]{"","AfterPatrol","AfterCheckpoint","AfterNode","AfterDam"};
-            var data=stage==31?GameSaveManager.CreateNewGame(0,"Chapter01_Arena","Arena della Concordia"):stage==0||stage==28?GameSaveManager.CreateNewGame(0,"Chapter01_Veins","Vene di Atlantide"):JsonUtility.FromJson<GameSaveData>(File.ReadAllText("Library/ApprovedVeinsChecks/"+(stage==11?"AfterColony":stage==12?"AfterBranches":stage==21||stage==24||stage==29?"AfterCheckpoint":stage==25?"AfterDam":stage==22||stage==23||stage==26||stage==27||stage==32||stage>=34?"AfterPatrol":names[stage])+".json"));
+            var data=stage==31?GameSaveManager.CreateNewGame(0,"Chapter01_Arena","Arena della Concordia"):stage==0||stage==28?GameSaveManager.CreateNewGame(0,"Chapter01_Veins","Vene di Atlantide"):JsonUtility.FromJson<GameSaveData>(File.ReadAllText("Library/ApprovedVeinsChecks/"+(stage==42?"AfterMimic.checkpoint":stage==39||stage==40?"BeforeMimic":stage==11?"AfterColony":stage==12?"AfterBranches":stage==21||stage==24||stage==29?"AfterCheckpoint":stage==25?"AfterDam":stage==22||stage==23||stage==26||stage==27||stage==32||stage>=34?"AfterPatrol":names[stage])+".json"));
             if(stage==0||stage==28){data.unlockedFlags.Add(GameProgressFlags.PactActive);SceneArrivalCoordinator.SetPendingArrival(data,"veins_entry");}
+            if(stage==42){
+                // Reproduce only the old coordinate bug using this run's actual pre-battle checkpoint.
+                data.player.position=data.checkpoint.position=new SerializableVector3(new Vector3(66.5f,-4.47f,8.1f));
+            }
             Require(GameSaveManager.Save(data),"Cannot create isolated post-Ordalia fixture.");
+            if(stage==39||stage==40)
+                File.Copy("Library/ApprovedVeinsChecks/BeforeMimic.checkpoint.json",GameSaveManager.GetCheckpointSlotPath(0),true);
             EditorSceneManager.OpenScene(stage==31?ChapterOneArenaArtBuilder.ScenePath:VeinsDungeonBuilder.ScenePath);if(stage!=31)AuditGeometry();
             var settings=new SerializedObject(Save);settings.FindProperty("autoSaveOnPause").boolValue=false;settings.FindProperty("autoSaveOnQuit").boolValue=false;settings.ApplyModifiedPropertiesWithoutUndo();
             EditorApplication.EnterPlaymode();
@@ -186,11 +195,13 @@ namespace DiviniumShardana.Editor
             if(requestedStage==36){yield return ReviewFinalPolish();yield break;}
             if(requestedStage==37){yield return ReviewClosurePresentation();yield break;}
             if(requestedStage==38){yield return ReviewWaterFinishing();yield break;}
+            if(requestedStage==39||requestedStage==40){yield return FunctionalDefeat(requestedStage==39);yield break;}
+            if(requestedStage==42){yield return FunctionalLegacyCheckpoint();yield break;}
             if(requestedStage==22){
                 yield return Walk(68,126);yield return Walk(80.5f,126);yield return Walk(80.5f,116.5f);yield return Walk(98,116.5f);yield return Walk(98,119);
                 Require(World.IsEncounterDefeated("gf01_veins_blob")&&!World.IsEncounterDefeated("gf01_veins_colony"),"Blob-first path incorrectly forced the colony battle.");
                 yield return Walk(98,111.5f);yield return Walk(63.5f,111.5f);yield return Walk(63.5f,108.5f);yield return Walk(52.5f,108.5f);yield return Walk(52.5f,114.5f);
-                var healer=Object.FindFirstObjectByType<VeinsColonyService>();Require(healer.CanInteract(Player.gameObject),"Blob-first recovery is unavailable.");healer.Interact(Player.gameObject);yield return Settle();yield return Shot("E_Blob_Prima");
+                var healer=Object.FindFirstObjectByType<VeinsColonyService>();Require(healer.CanInteract(Player.gameObject),"Blob-first recovery is unavailable.");yield return FunctionalColonyService(healer);yield return Shot("E_Blob_Prima");
                 Require(Camera.main.GetComponent<ZoneCameraController>().CurrentCameraDistance>3,"A peaceful NPC still compresses the colony camera.");
                 Require(!World.IsEncounterDefeated("gf01_veins_colony"),"Peaceful recovery incorrectly granted the colony battle.");
                 Debug.Log("APPROVED BLOB FIRST PASS: F before E, no forced slime battle, peaceful recovery and camera unobstructed by NPC colliders.");yield break;
@@ -270,17 +281,31 @@ namespace DiviniumShardana.Editor
             }
             Debug.Log("APPROVED ROUTE PASS: post-Ordalia fixture, natural recruitment, explicit abilities, native shared fights, B1, K loop, O route, Q drain and stair/exit, persisted reload.");
         }
-        public static IEnumerator VerifyContinuousMinimum()
+        public static IEnumerator VerifyContinuousMinimum(bool includeOptional=false)
         {
             // Current approved plan, reached from a genuine New Game; no fixtures or progress writes.
             yield return Input.Wait(()=>DialogueController.IsDialogueActive,"Jonah arrival missing.",30);yield return FinishDialogue();
             foreach(var p in new[]{new Vector2(9,178),new Vector2(11.2f,178),new Vector2(11.2f,104),new Vector2(16.5f,104),new Vector2(16.5f,135.5f),new Vector2(23,135.5f),new Vector2(28.5f,135.5f)})yield return Walk(p.x,p.y);
             yield return CampaignAbility(0);yield return CampaignAbility(1);yield return Walk(28.5f,126);yield return Walk(28.5f,125);yield return Action(ChapterOneVeinsContentBuilder.FirstBattitoId);
-            foreach(var p in new[]{new Vector2(28.5f,135.5f),new Vector2(40,135.5f),new Vector2(49,135.5f),new Vector2(49,141),new Vector2(60,141),new Vector2(68,141),new Vector2(68,126),new Vector2(89,126),new Vector2(89,135.5f),new Vector2(102,135.5f),new Vector2(102,133.5f),new Vector2(122.5f,133.5f),new Vector2(122.5f,135.5f),new Vector2(129.5f,135.5f),new Vector2(129.5f,132)})yield return Walk(p.x,p.y);
+            foreach(var p in new[]{new Vector2(28.5f,135.5f),new Vector2(40,135.5f),new Vector2(49,135.5f),new Vector2(49,141)})yield return Walk(p.x,p.y);
+            if(includeOptional){yield return Walk(49,151.8f);yield return FunctionalPickup(ChapterOneVeinsContentBuilder.BandageReserveId);yield return Walk(49,141);}
+            yield return Walk(60,141);yield return Walk(68,141);
+            if(includeOptional){yield return ChapterOneFunctionalChecks.Record("AfterPatrol",true);yield return FunctionalColony();yield return FunctionalReservoir();}
+            else{yield return Walk(68,126);yield return Walk(89,126);yield return Walk(89,135.5f);}
+            foreach(var p in new[]{new Vector2(102,135.5f),new Vector2(102,133.5f),new Vector2(122.5f,133.5f),new Vector2(122.5f,135.5f),new Vector2(129.5f,135.5f),new Vector2(129.5f,132)})yield return Walk(p.x,p.y);
             yield return Action(ChapterOneVeinsContentBuilder.GalleryId);
             foreach(var p in new[]{new Vector2(129.5f,102.5f),new Vector2(119,102.5f),new Vector2(112,103),new Vector2(109.5f,103),new Vector2(109.5f,90),new Vector2(112,90)})yield return Walk(p.x,p.y);
+            if(includeOptional){
+                yield return ChapterOneFunctionalChecks.Record("AfterCheckpoint",true);
+                yield return Walk(109.5f,90);yield return Walk(109.5f,103);yield return Walk(112,103);
+                yield return FunctionalMimic();
+                yield return Walk(109.5f,90);yield return Walk(109.5f,103);yield return Walk(112,103);yield return Walk(103,100);yield return Walk(81,100);yield return Walk(78,106);
+                yield return Action(ChapterOneVeinsContentBuilder.ReturnShortcutId);yield return Walk(78,112);yield return Walk(78,106);yield return Walk(78,100);
+                yield return Walk(103,100);yield return Walk(109.5f,100);yield return Walk(109.5f,90);yield return Walk(112,90);
+            }
             yield return CampaignAbility(0);yield return Walk(99.2f,90);yield return CampaignAbility(1);yield return Walk(94,90);yield return Walk(94,62);yield return Walk(96.8f,62);yield return CampaignAbility(1);yield return Walk(104,62);yield return Walk(118,62);yield return Action(ChapterOneVeinsContentBuilder.NodeId);
             yield return Walk(114.5f,62);yield return Walk(114.5f,50);yield return Walk(114.5f,43);yield return Walk(112,41);yield return Action(ChapterOneVeinsContentBuilder.DamId);
+            if(includeOptional)yield return ChapterOneFunctionalChecks.Record("AfterDam",true);
             foreach(var p in new[]{new Vector2(114.5f,41),new Vector2(114.5f,38.6f),new Vector2(112,38.6f),new Vector2(112,37.5f),new Vector2(111.1f,37.4f),new Vector2(111.1f,33.95f),new Vector2(112.9f,33.95f),new Vector2(112.9f,37.45f),new Vector2(111.1f,37.45f),new Vector2(111.1f,33.95f),new Vector2(112.9f,33.95f),new Vector2(112.9f,37.45f),new Vector2(114,37.45f)})yield return WalkStair(p.x,p.y);
             yield return Walk(114.5f,24);yield return Walk(112,24);yield return Exit(112);
             Debug.Log("CURRENT VEINS CONTINUOUS MINIMUM PASSED: actual approved route, wheel, commands, shared encounters, dam and switchback; no fixture restore or synthetic outcome.");
@@ -491,8 +516,13 @@ namespace DiviniumShardana.Editor
             Require(DialogueController.Instance.ActiveDialogue.ConversationId==ChapterOnePanoramaContentBuilder.DialogueId,"Wrong shore dialogue.");yield return FinishDialogue();
             yield return Input.Wait(()=>NarrativeSlideshowController.IsPlaying,"Missing existing logo sequence.",20);
             double end=EditorApplication.timeSinceStartup+40;
-            while(NarrativeSlideshowController.IsPlaying){Require(EditorApplication.timeSinceStartup<end,"Logo sequence did not close.");var slides=Object.FindFirstObjectByType<NarrativeSlideshowController>();if(!slides.IsTransitioning&&slides.View.continueButton.interactable)Input.Submit(slides.View.continueButton);yield return Input.Delay(.15f);}
-            yield return Input.Wait(()=>PlayerInputReader.CanReadGameplayInput,"Shore did not release gameplay.");
+            while(NarrativeSlideshowController.IsPlaying){Require(EditorApplication.timeSinceStartup<end,"Logo sequence did not close.");yield return Input.Delay(.15f);}
+            end=EditorApplication.timeSinceStartup+60;
+            while(!PlayerInputReader.CanReadGameplayInput||LoadingScreen.IsLoading){
+                Require(EditorApplication.timeSinceStartup<end,"Village arrival did not release gameplay.");
+                if(DialogueController.IsDialogueActive)yield return FinishDialogue();else yield return null;
+            }
+            Require(Object.FindFirstObjectByType<ChapterOneTerritoryStage>()?.IsShore==false,"R outlet did not converge to the village after the isolated shore scene.");
             Require(Object.FindFirstObjectByType<GameProgressSaveComponent>().HasFlag(GameProgressFlags.LogoShown)&&Save.SaveNow(),"Shore completion was not saved.");
         }
 
@@ -542,7 +572,7 @@ namespace DiviniumShardana.Editor
             }
             yield return ChapterOneIntegralPlayModeChecks.Battle(false);
         }
-        private static IEnumerator FinishDialogue()
+        internal static IEnumerator FinishDialogue()
         {
             var d=DialogueController.Instance;double end=EditorApplication.timeSinceStartup+60;
             while(DialogueController.IsDialogueActive){Require(EditorApplication.timeSinceStartup<end,"Dialogue stuck "+d.ActiveDialogue?.ConversationId+"; node="+d.CurrentNode?.nodeId+", editorPaused="+EditorApplication.isPaused+", frame="+Time.frameCount+", visible="+d.View.IsPresentationContentVisible+", transition="+d.View.TransitionOpacity+", loading="+LoadingScreen.IsLoading);if(d.IsWaitingForChoice)d.SelectChoice(0);else yield return Input.AdvanceDialogueInput();yield return Input.Delay(.15f);}

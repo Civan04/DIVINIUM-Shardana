@@ -47,7 +47,10 @@ namespace DiviniumShardana.Editor
             yield return Input.Restore(local);yield return Input.Delay(.5f);yield return Settle();
             fall=Object.FindFirstObjectByType<WorldWaterfallLink>();
             Require(fall.IsFlowVisible,"G fall lost after restoring the local drain.");
-            var ready=JsonUtility.FromJson<GameSaveData>(File.ReadAllText("Library/ApprovedVeinsChecks/AfterNode.json"));
+            var ready=JsonUtility.FromJson<GameSaveData>(File.ReadAllText("Library/ApprovedVeinsChecks/AfterDam.json"));
+            Require(ready.saveId==initial.saveId,"Water review requires an AfterDam fixture earned by this campaign.");
+            // Rewind only the water command for this visual matrix; retain the earned campaign identity.
+            ready.customData.RemoveAll(e=>e.key=="world.exploration.interaction."+ChapterOneVeinsContentBuilder.DamId.ToLowerInvariant());
             yield return Input.Restore(ready);yield return Settle();fall=Object.FindFirstObjectByType<WorldWaterfallLink>();
             yield return Frame(114.5f,62);yield return Walk(114.5f,50);yield return Walk(114.5f,43);
             ready=Save.CaptureCurrentStateSnapshot();yield return Frame(112,41);yield return Settle();

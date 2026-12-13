@@ -17,6 +17,9 @@ def main():
     parser.add_argument("--evidence", type=Path, required=True)
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[2]
+    approval = root / "Audio/ChapterOneFinale/Approval.json"
+    if approval.exists() and json.loads(approval.read_text())["status"].startswith("rejected"):
+        parser.error("The author rejected these four cues. Do not republish them as runtime music.")
     runtime = root / "Assets/Audio/Music/ChapterOneFinale"
     runtime.mkdir(parents=True, exist_ok=True)
     results = {}

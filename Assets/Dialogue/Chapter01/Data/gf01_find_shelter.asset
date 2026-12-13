@@ -16,6 +16,10 @@ MonoBehaviour:
   presentationMode: 0
   protagonistProfile: {fileID: 0}
   visualNovelBackground: {fileID: 0}
+  blackBackdrop: 0
+  blackFadeDuration: 0.8
+  blackRevealNodeId: 
+  blackOpeningHoldDuration: 0
   startNodeId: TXT_ND_C1_017_UI_03
   nodes:
   - nodeId: TXT_ND_C1_017_UI_03
@@ -24,11 +28,12 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: TXT_ND_C1_017_UI_03
-      englishFallback: Cerca un riparo presso lo stagno.
+      englishFallback: Find shelter near the lagoon.
       italianFallback: Cerca un riparo presso lo stagno.
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
+    innerThought: 0
     autoAdvanceDelay: 2.5
     minimumAdvanceDelay: 0
     nextNodeId: end
@@ -45,6 +50,7 @@ MonoBehaviour:
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
+    innerThought: 0
     autoAdvanceDelay: 2
     minimumAdvanceDelay: 0
     nextNodeId: 

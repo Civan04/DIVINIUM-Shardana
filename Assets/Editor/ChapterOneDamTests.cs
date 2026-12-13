@@ -57,24 +57,34 @@ namespace DiviniumShardana.Editor.Tests
                 Assert.That(command.GetPrompt(), Is.EqualTo("Apri le Bocche"));
                 Assert.That(data.FindProperty("completionFlag").stringValue, Is.Empty);
                 Assert.That(data.FindProperty("legacyPuzzleCompletionId").stringValue, Is.Empty);
-                Assert.That(data.FindProperty("retainCompletionOnSaveFailure").boolValue, Is.True);
+                Assert.That(data.FindProperty("retainCompletionOnSaveFailure").boolValue, Is.False, "A failed write must roll back the drain receipt and presentation.");
                 var requirements = data.FindProperty("prerequisites.conditions");
-                Assert.That(requirements.arraySize, Is.EqualTo(7));
-                var expected = new[] { GameProgressFlags.JonahJoined.ToLowerInvariant(), ChapterOneVeinsContentBuilder.FirstBattitoId.ToLowerInvariant(),
+                Assert.That(requirements.arraySize, Is.EqualTo(6));
+                var expected = new[] { ChapterOneVeinsContentBuilder.FirstBattitoId.ToLowerInvariant(),
                     "gf01_veins_patrol", ChapterOneVeinsContentBuilder.GalleryId.ToLowerInvariant(), ChapterOneVeinsContentBuilder.CheckpointId, ChapterOneVeinsContentBuilder.NodeId,
                     ChapterOneVeinsContentBuilder.OutletGuardId };
                 for (int i = 0; i < expected.Length; i++)
                     Assert.That(requirements.GetArrayElementAtIndex(i).FindPropertyRelative("key").stringValue, Is.EqualTo(expected[i]));
-                Assert.That(data.FindProperty("missingRequirementTexts").arraySize, Is.EqualTo(7));
+                Assert.That(data.FindProperty("missingRequirementTexts").arraySize, Is.EqualTo(0), "The current command uses the shared missing-requirement message.");
                 Assert.That(command.GetComponent<StorySequenceInteractable>(), Is.Null);
-                var gate = nodes.Single(value => value.name == "Accesso al Presidio delle Bocche").GetComponent<StoryRouteGateInteractable>();
-                Assert.That(new SerializedObject(gate).FindProperty("allowReturnFromBlockedSide").boolValue, Is.False);
-                var view = nodes.Single(value => value.name == "Diga delle Bocche").GetComponent<WorldMechanismPresentation>();
+                var view = nodes.Single(value => value.name == "Drenaggio della rete").GetComponent<WorldMechanismPresentation>();
                 Assert.That(new SerializedObject(view).FindProperty("blockGameplayDuringAnimation").boolValue, Is.True);
-                Assert.That(new SerializedObject(view).FindProperty("parts").arraySize, Is.EqualTo(2), "One command opens the pedestrian leaf and hydraulic outlet together.");
+                var parts = new SerializedObject(view).FindProperty("parts");
+                Assert.That(parts.arraySize, Is.GreaterThan(2), "One command drains the current network and releases the stair barriers.");
+                int waterParts = 0;
+                for (int i = 0; i < parts.arraySize; i++)
+                {
+                    var part = parts.GetArrayElementAtIndex(i);
+                    var transform = (Transform)part.FindPropertyRelative("transform").objectReferenceValue;
+                    if (!transform.name.StartsWith("Acqua - ")) continue;
+                    Assert.That(part.FindPropertyRelative("openPosition").vector3Value.y, Is.LessThan(part.FindPropertyRelative("closedPosition").vector3Value.y));
+                    waterParts++;
+                }
+                Assert.That(waterParts, Is.GreaterThan(2));
                 Assert.That(nodes.Any(value => value.name == "Limite temporaneo della soglia esterna"), Is.False);
-                Assert.That(nodes.Single(value => value.name == "Confine definitivo delle Vene").GetComponent<Collider>(), Is.Not.Null);
-                foreach(var boundary in nodes.Where(value=>value.name=="Confine definitivo delle Vene"||value.name=="Limite del primo spazio esterno")){Assert.That(boundary.GetComponent<Collider>().enabled,Is.True);Assert.That(boundary.GetComponent<Renderer>().enabled,Is.False);Assert.That(boundary.gameObject.layer,Is.EqualTo(2),"Invisible limits must not push the panorama camera forward.");}
+                Assert.That(nodes.Select(t => t.GetComponent<WorldStoryThreshold>()).Count(t => t != null && t.name.StartsWith("Bocca R")), Is.EqualTo(3));
+                foreach (var boundary in nodes.Select(t => t.GetComponent<Collider>()).Where(c => c != null && c.name.StartsWith("Bordo sicuro")))
+                    Assert.That(boundary.gameObject.layer, Is.EqualTo(2), "Invisible water limits must not obstruct the camera.");
                 var ordinaryNode = nodes.Select(value => value.GetComponent<ContextualWorldInteractable>())
                     .Single(value => value != null && value.InteractionId == ChapterOneVeinsContentBuilder.NodeId);
                 Assert.That(new SerializedObject(ordinaryNode).FindProperty("retainCompletionOnSaveFailure").boolValue, Is.False);

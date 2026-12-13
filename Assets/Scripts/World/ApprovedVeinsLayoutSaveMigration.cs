@@ -17,7 +17,7 @@ namespace DiviniumShardana.World
         public static bool Migrate(GameSaveData data)
         {
             if(data==null||data.sceneName!="Chapter01_Veins")return false;
-            if(data.customData.Any(v=>v?.key==VersionKey&&v.value=="9")){bool surfaces=MigrateSurfaces(data);return MigrateStairs(data)||surfaces;}
+            if(data.customData.Any(v=>v?.key==VersionKey&&v.value=="9")){bool mimic=MigrateMimicCheckpoint(data);bool surfaces=MigrateSurfaces(data);return MigrateStairs(data)||surfaces||mimic;}
             bool Has(string key)=>data.customData.Any(v=>v?.key==key&&v.value=="1");
             bool Done(string id)=>Has("world.exploration.interaction."+id.ToLowerInvariant());
             bool Won(string id)=>Has("world.exploration.encounter."+id);
@@ -34,6 +34,17 @@ namespace DiviniumShardana.World
             if(!exterior&&string.IsNullOrEmpty(SceneArrivalCoordinator.GetPendingArrival(data)))data.player.position=new SerializableVector3(p);
             if(data.checkpoint?.IsValid==true&&data.checkpoint.sceneName==data.sceneName&&!exterior)data.checkpoint.position=new SerializableVector3(p);
             data.customData.Add(new SaveKeyValue{key=VersionKey,value="9"});MigrateSurfaces(data);MigrateStairs(data);return true;
+        }
+        private static bool MigrateMimicCheckpoint(GameSaveData data)
+        {
+            if(data.checkpoint?.IsValid!=true||data.checkpoint.sceneName!=data.sceneName||
+                !string.Equals(data.checkpoint.checkpointId,"encounter.gf01_veins_maintenance_elite",StringComparison.OrdinalIgnoreCase))return false;
+            var old=new Vector3(66.5f,-4.47f,8.1f);var safe=new Vector3(66.5f,-4.47f,25.5f);bool changed=false;
+            // The pre-battle checkpoint needs no victory receipt. Repair only its known rotated anchor.
+            if(Vector3.Distance(data.checkpoint.position.ToVector3(),old)<.4f){data.checkpoint.position=new SerializableVector3(safe);changed=true;}
+            if(string.IsNullOrEmpty(SceneArrivalCoordinator.GetPendingArrival(data))&&Vector3.Distance(data.player.position.ToVector3(),old)<.4f)
+            {data.player.position=new SerializableVector3(safe);changed=true;}
+            return changed;
         }
         private static bool MigrateStairs(GameSaveData data)
         {

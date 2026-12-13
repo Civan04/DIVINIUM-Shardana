@@ -1,0 +1,90 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b05d3be27bd564cceedefc3878fcb82d, type: 3}
+  m_Name: PastoreExplorationAnimations
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Gameplay.PlayerSpriteAnimationProfile
+  front:
+    idle: {fileID: 21300000, guid: 394aa8d6999029827975458ec48f2b79, type: 3}
+    walk: []
+    run: []
+    inspect: {fileID: 0}
+    pickup: {fileID: 0}
+    hurt: {fileID: 0}
+    kneel: {fileID: 0}
+    seated: []
+  back:
+    idle: {fileID: 21300000, guid: 518742fa9a2724719b374ed51d0949d5, type: 3}
+    walk: []
+    run: []
+    inspect: {fileID: 0}
+    pickup: {fileID: 0}
+    hurt: {fileID: 0}
+    kneel: {fileID: 0}
+    seated: []
+  right:
+    idle: {fileID: 21300000, guid: e7f66b6b64dc73bf18558a28a7bf2486, type: 3}
+    walk: []
+    run: []
+    inspect: {fileID: 0}
+    pickup: {fileID: 0}
+    hurt: {fileID: 0}
+    kneel: {fileID: 0}
+    seated: []
+  left:
+    idle: {fileID: 21300000, guid: 6afacf1da085f25dda0882ba10f93c25, type: 3}
+    walk: []
+    run: []
+    inspect: {fileID: 0}
+    pickup: {fileID: 0}
+    hurt: {fileID: 0}
+    kneel: {fileID: 0}
+    seated: []
+  frontRight:
+    idle: {fileID: 21300000, guid: cffc342807fbfe41c8b8f1dde93e55ef, type: 3}
+    walk: []
+    run: []
+    inspect: {fileID: 0}
+    pickup: {fileID: 0}
+    hurt: {fileID: 0}
+    kneel: {fileID: 0}
+    seated: []
+  frontLeft:
+    idle: {fileID: 21300000, guid: 78fe5f26698c88b00816aea205e32fb7, type: 3}
+    walk: []
+    run: []
+    inspect: {fileID: 0}
+    pickup: {fileID: 0}
+    hurt: {fileID: 0}
+    kneel: {fileID: 0}
+    seated: []
+  backRight:
+    idle: {fileID: 21300000, guid: 9f9b2b5afe69a8771845333ae137d30f, type: 3}
+    walk: []
+    run: []
+    inspect: {fileID: 0}
+    pickup: {fileID: 0}
+    hurt: {fileID: 0}
+    kneel: {fileID: 0}
+    seated: []
+  backLeft:
+    idle: {fileID: 21300000, guid: 1916070ce9aae63eeaf72cadba24c71c, type: 3}
+    walk: []
+    run: []
+    inspect: {fileID: 0}
+    pickup: {fileID: 0}
+    hurt: {fileID: 0}
+    kneel: {fileID: 0}
+    seated: []
+  walkCycleDuration: 0.72
+  runCycleDuration: 0.43
+  seatedHoldFrame: 2
+  standUpFrames: 020000000300000000000000

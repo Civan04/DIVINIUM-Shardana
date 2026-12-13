@@ -54,7 +54,7 @@ namespace DiviniumShardana.Editor.Tests
         }
 
         [Test]
-        public void ArenaStagingPreservesSystemsAndUsesMannequinsForMissingCast()
+        public void ArenaStagingPreservesSystemsAndUsesApprovedCourtSprites()
         {
             var setup = EditorSceneManager.GetSceneManagerSetup();
             try
@@ -69,7 +69,8 @@ namespace DiviniumShardana.Editor.Tests
                 {
                     var actor = nodes.Single(n => n.name == name);
                     Assert.That(actor.GetComponent<CapsuleCollider>(), Is.Not.Null);
-                    Assert.That(AssetDatabase.GetAssetPath(actor.GetComponentInChildren<PlayerSpritePresenter>().AnimationProfile), Is.EqualTo(CharacterPlaceholderBuilder.MannequinProfile));
+                    string character = name.StartsWith("Caliel") ? "Caliel" : "Chamuel";
+                    Assert.That(actor.GetComponentInChildren<PlayerSpritePresenter>().AnimationProfile, Is.SameAs(ChapterOneSpriteIntegration.Profile(character)));
                 }
                 Assert.That(nodes.Count(n => n.name.StartsWith("Spectator - MANNEQUIN")), Is.EqualTo(126));
                 var camera = nodes.Select(n => n.GetComponent<ArenaCinematicCamera>()).First(c => c != null);

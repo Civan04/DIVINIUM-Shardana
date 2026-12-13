@@ -18,6 +18,8 @@ MonoBehaviour:
   visualNovelBackground: {fileID: 0}
   blackBackdrop: 0
   blackFadeDuration: 0.8
+  blackRevealNodeId: 
+  blackOpeningHoldDuration: 0
   startNodeId: line_0
   nodes:
   - nodeId: line_0
@@ -26,7 +28,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_pressure_gallery_restored.0
-      englishFallback: Questa volta niente segnalazioni?
+      englishFallback: No alarm this time?
       italianFallback: Questa volta niente segnalazioni?
     speakerEmotion: 0
     protagonistEmotion: 0
@@ -43,7 +45,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_pressure_gallery_restored.1
-      englishFallback: No. Qui si aprono soltanto le paratie.
+      englishFallback: No. This only opens the gates.
       italianFallback: No. Qui si aprono soltanto le paratie.
     speakerEmotion: 0
     protagonistEmotion: 0

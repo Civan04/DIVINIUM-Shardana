@@ -98,21 +98,31 @@ namespace DiviniumShardana.Editor.Tests
             try
             {
                 var nodes = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<Transform>(true)).ToArray();
-                var root = nodes.Single(value => value.name == "5 - Nodo delle Tre Correnti");
+                var root = nodes.Single(value => value.name == "Meccanismi e progressione conservata");
                 Assert.That(root.GetComponent<WorldPuzzleController>(), Is.Null);
                 Assert.That(root.GetComponentsInChildren<PuzzleMechanismInteractable>(true), Is.Empty);
-                var actions = root.GetComponentsInChildren<ContextualWorldInteractable>(true);
+                var actions = root.GetComponentsInChildren<ContextualWorldInteractable>(true).Where(a =>
+                    a.InteractionId == ChapterOneVeinsContentBuilder.NodeId || a.InteractionId == ChapterOneVeinsContentBuilder.NodeDiscoveryId).ToArray();
                 Assert.That(actions.Length, Is.EqualTo(2));
                 var command = actions.Single(value => value.InteractionId == ChapterOneVeinsContentBuilder.NodeId);
                 Assert.That(command.IsPerception, Is.False);
                 var data = new SerializedObject(command);
                 Assert.That(data.FindProperty("legacyPuzzleCompletionId").stringValue, Is.EqualTo(ChapterOneVeinsContentBuilder.NodeId));
                 Assert.That(data.FindProperty("completionFlag").stringValue, Is.Empty);
-                Assert.That(FinalVeinsLayoutSaveMigration.GroundAt(50.6f,70,out float floor), Is.True, "The perceived side corridor must be physically walkable.");
-                Assert.That(floor, Is.EqualTo(-1.475f));
-                Assert.That(Vector3.Distance(command.transform.position,new Vector3(36,-.275f,79.88f)),Is.LessThan(.001f));
-                Assert.That(data.FindProperty("prerequisites.conditions").arraySize,Is.EqualTo(3));
-                Assert.That(nodes.Single(value => value.name == "Final Dam Controls").GetComponent<StorySequenceInteractable>(), Is.Null);
+                var layout = VeinsApprovedLayoutBuilder.ReadLayout();
+                foreach (float x in new[] {94f,130f})
+                {
+                    Assert.That(layout.ground.Any(t => string.IsNullOrEmpty(t.water) && x >= t.x && x < t.x+t.width && 76 >= t.y && 76 < t.y+t.height), Is.True,
+                        "Both alternative O corridors must retain dry ground.");
+                    Assert.That(VeinsApprovedLayoutBuilder.Height(x,76), Is.EqualTo(-4.5f));
+                }
+                var position = layout.plan.commands.Single(c => c.id == "Nodo").at;
+                Assert.That(Vector3.Distance(command.transform.position,VeinsApprovedLayoutBuilder.At(position[0],position[1])+Vector3.up*1.15f),Is.LessThan(.001f));
+                Assert.That(data.FindProperty("prerequisites.conditions").arraySize,Is.EqualTo(1), "Neither O alternative may become mandatory for the other.");
+                Assert.That(data.FindProperty("prerequisites.conditions").GetArrayElementAtIndex(0).FindPropertyRelative("key").stringValue, Is.EqualTo(ChapterOneVeinsContentBuilder.NodeDiscoveryId));
+                Assert.That(root.GetComponentsInChildren<CompanionSupportInteractable>(true).Count(s=>s.name.Contains("O sinistro")||s.name.Contains("O destro")), Is.EqualTo(4));
+                Assert.That(nodes.Select(value => value.GetComponent<ContextualWorldInteractable>()).Single(a => a != null && a.InteractionId == ChapterOneVeinsContentBuilder.DamId.ToLowerInvariant())
+                    .GetComponent<StorySequenceInteractable>(), Is.Null);
                 var perception = actions.Single(value => value.IsPerception);
                 var conditions = new SerializedObject(perception).FindProperty("prerequisites.conditions");
                 Assert.That(conditions.GetArrayElementAtIndex(0).FindPropertyRelative("key").stringValue, Is.EqualTo(ChapterOneVeinsContentBuilder.CheckpointId));

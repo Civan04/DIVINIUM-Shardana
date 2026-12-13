@@ -140,6 +140,12 @@ namespace DiviniumShardana.Editor.Tests
                 {
                     foreach (var p in scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<PlayerSpritePresenter>(true)).Where(p => p.AnimationProfile != null))
                     {
+                        if (path == ChapterOneAlphaClosureBuilder.House && p.name == "Jonah - presenza di scena provvisoria")
+                        {
+                            Assert.That(p.gameObject.activeSelf, Is.False, "The superseded unlit actor must never replace the current Jonah presence.");
+                            Assert.That(scene.GetRootGameObjects().Any(r => r.GetComponent<DiviniumShardana.Story.ShelterCompanionPresence>() != null), Is.True);
+                            continue;
+                        }
                         Assert.That(p.Renderer.sharedMaterial.shader.name, Is.EqualTo("Divinium/Characters/World Sprite"), path + "/" + p.name);
                         Assert.That(p.Renderer.receiveShadows, Is.True);
                         Assert.That(p.GetComponentsInChildren<CharacterGroundShadow>(true).Length, Is.EqualTo(1), path + "/" + p.name);

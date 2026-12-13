@@ -95,6 +95,12 @@ H.264 e audio stereo AAC a 48 kHz. Decodifica completa senza errori;
 audio misurato presente, picco -3,6 dBFS. Solo la finestra del gioco e il
 suo flusso audio: nessun desktop, microfono o salvataggio personale.
 
+Rettifica del 5 dicembre, dopo la segnalazione dell'autore: il picco globale
+non dimostra la continuita' dell'audio. L'analisi segmentata ha rilevato
+silenzio da 329,467 secondi alla fine del filmato. Il gameplay e' completo,
+ma non la sua copertura sonora. Vedere `Audio_Ambientale_31.md` per il
+successivo intervento, che non modifica questo video storico.
+
 La guida è automatica (`--verify-chapter-one`): dialoghi avanzati rapidamente,
 prime opzioni di risposta e percorso principale. Non è un'esplorazione al
 100% di bauli e diramazioni facoltative. Non vengono iniettati esiti della

@@ -99,9 +99,15 @@ namespace DiviniumShardana.Verification
             yield return Wait(() => LocalizationSettings.InitializationOperation.IsDone, "Localization unavailable.");
             LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.GetLocale("it");
             var settings = GameSettingsStore.Load(); settings.autoAdvanceDialogues = false;
+            var modes = Screen.resolutions.Select(r => new Vector2Int(r.width, r.height)).Distinct().ToList();
+            settings.resolutionIndex = modes.IndexOf(new Vector2Int(1280, 720));
+            Require(settings.resolutionIndex >= 0, "The verification viewport is unavailable on this display.");
+            settings.screenModeIndex = 3;
             settings.autoAdvanceNarrativeSequences = false; settings.rememberPreviousCombatCommands = false;
             settings.muteAudioWhenUnfocused = false;
             settings.rememberLastCombatTarget = false; GameSettingsStore.Save(settings);
+            Screen.SetResolution(1280, 720, FullScreenMode.Windowed);
+            yield return Wait(() => Screen.width == 1280 && Screen.height == 720, "Verification viewport did not settle.");
             yield return KeyPress(Key.Enter);
             var menu = FindFirstObjectByType<MainMenuView>();
             yield return Wait(() => menu.mainMenuGroup.alpha > .95f && menu.mainMenuGroup.interactable, "Native menu did not open.");
@@ -241,7 +247,7 @@ namespace DiviniumShardana.Verification
         }
         private IEnumerator Battle(bool ordeal)
         {
-            StopMovement();double until=Now+300;
+            StopMovement();double until=Now+300;bool captured=false;
             while(CombatController.IsCombatActive)
             {
                 Require(Now<until,"Native battle stuck.");var combat=FindFirstObjectByType<CombatController>();Require(combat.Session.Outcome!=CombatOutcome.Defeat,"Native party defeated.");
@@ -249,6 +255,20 @@ namespace DiviniumShardana.Verification
                 if(combat.View.presentationPlayer.IsPresenting||combat.View.presentationPlayer.IsOpening||combat.View.presentationPlayer.IsClosing||combat.View.panels.IsTransitioning){yield return null;continue;}
                 var options=combat.View.root.GetComponentsInChildren<CombatOptionButtonView>().Where(o=>o.isActiveAndEnabled&&o.Button.interactable).ToArray();
                 string mode=combat.CurrentSelectionMode;
+                if(!captured&&mode=="Commands")
+                {
+                    var actors=combat.Session.Party.Concat(combat.Session.Enemies).ToArray();
+                    foreach(var slot in combat.View.ActiveStageSlots.Where(s=>s.IsWorldFighter))
+                    {
+                        var actor=actors.Single(a=>a.RuntimeId==slot.RuntimeId);
+                        var expected=combat.View.fighterVisuals.Single(v=>v.characterId==actor.DefinitionId).sprites;
+                        Require(slot.worldPresenter.AnimationProfile==expected,"Wrong native fighter sprite: "+actor.DefinitionId);
+                        Require(slot.worldPresenter.Renderer.enabled&&!slot.worldPresenter.Renderer.forceRenderingOff&&
+                            slot.worldPresenter.Renderer.gameObject.activeInHierarchy,"Native fighter is hidden: "+actor.DefinitionId);
+                    }
+                    string ids=string.Join("_",combat.Session.Enemies.Select(e=>e.DefinitionId).Distinct());
+                    yield return Shot("Native_Battle_"+ids);captured=true;
+                }
                 if(mode=="Commands")
                 {
                     if(!combat.IsActionMenuOpen)Submit(options.Single(o=>o.Title=="Azione"||o.Title=="Action").Button);
@@ -309,7 +329,7 @@ namespace DiviniumShardana.Verification
         private IEnumerator Shot(string name)
         {
             var music=FindFirstObjectByType<ChapterOneFinalMusic>();
-            if(music!=null)
+            if(music!=null && music.HasAssignedCues)
             {
                 yield return Wait(()=>music.IsPlaying,"Dedicated finale cue is not playing.");
                 Debug.Log("C1 NATIVE MUSIC: "+name+" -> "+music.CurrentCue.name);

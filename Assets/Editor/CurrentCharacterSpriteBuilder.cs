@@ -51,10 +51,19 @@ namespace DiviniumShardana.Editor
             Debug.Log("CURRENT CHARACTER SPRITES READY: " + manifest.entries.Length + " exact source PNGs; cast and neutral profiles; existing scene/prefab GUIDs preserved.");
         }
 
-        private static void ConfigureTexture(string path)
+        public static void ConfigureTexture(string path)
         {
             var importer = (TextureImporter)AssetImporter.GetAtPath(path);
             var settings = new TextureImporterSettings();
+            importer.ReadTextureSettings(settings);
+            importer.GetSourceTextureWidthAndHeight(out _, out int height);
+            var pivot = new Vector2(.5f, 4f / height);
+            if (importer.textureType == TextureImporterType.Sprite && importer.spriteImportMode == SpriteImportMode.Single &&
+                importer.spritePixelsPerUnit == 32 && importer.filterMode == FilterMode.Point && !importer.mipmapEnabled &&
+                importer.textureCompression == TextureImporterCompression.Uncompressed && importer.alphaIsTransparency &&
+                importer.wrapMode == TextureWrapMode.Clamp && importer.npotScale == TextureImporterNPOTScale.None &&
+                settings.spriteAlignment == (int)SpriteAlignment.Custom && settings.spritePivot == pivot &&
+                settings.spriteMeshType == SpriteMeshType.FullRect && !settings.spriteGenerateFallbackPhysicsShape) return;
             importer.textureType = TextureImporterType.Sprite;
             importer.spriteImportMode = SpriteImportMode.Single;
             importer.spritePixelsPerUnit = 32;
@@ -66,7 +75,7 @@ namespace DiviniumShardana.Editor
             importer.npotScale = TextureImporterNPOTScale.None;
             importer.ReadTextureSettings(settings);
             settings.spriteAlignment = (int)SpriteAlignment.Custom;
-            settings.spritePivot = new Vector2(.5f, 4f / 64f);
+            settings.spritePivot = pivot;
             settings.spriteMeshType = SpriteMeshType.FullRect;
             settings.spriteGenerateFallbackPhysicsShape = false;
             importer.SetTextureSettings(settings);
@@ -74,7 +83,7 @@ namespace DiviniumShardana.Editor
             AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceUpdate);
         }
 
-        private static void ConfigureProfile(string character, Entry[] entries)
+        public static void ConfigureProfile(string character, Entry[] entries)
         {
             string path = ProfilePath(character);
             var profile = AssetDatabase.LoadAssetAtPath<PlayerSpriteAnimationProfile>(path);

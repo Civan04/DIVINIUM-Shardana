@@ -23,6 +23,7 @@ using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.UI;
 using Object=UnityEngine.Object;
 using Input=DiviniumShardana.Editor.ChapterOneCrossroadsPlayModeChecks;
+using MusicPhase=DiviniumShardana.Audio.ChapterOneFinalMusic.MusicPhase;
 
 namespace DiviniumShardana.Editor
 {
@@ -44,13 +45,22 @@ namespace DiviniumShardana.Editor
             EditorApplication.playModeStateChanged+=Changed;
             Application.logMessageReceived+=(m,t,k)=>{if(SessionState.GetBool(Key+"running",false)&&k==LogType.Exception&&!t.Contains("UnityEditor.Search"))SessionState.SetString(Key+"error",m+"\n"+t);};
         }
-        public static void Run()
+        public static void Run()=>Run(false);
+        internal static void RunWithNativeAudio()=>Run(true);
+        private static void Run(bool nativeAudio)
         {
             try
             {
-                VeinsRefinementBuilder.Guard();Directory.CreateDirectory(Evidence+"/Saves");Directory.CreateDirectory(Evidence+"/Images");
+                if(nativeAudio)
+                {
+                    if(Application.isBatchMode||Application.companyName!="Divinium Save Verification"||Application.productName!="Isolated C1 Save Tests")
+                        throw new InvalidOperationException("Native audio checks require the interactive isolated verification profile.");
+                }
+                else VeinsRefinementBuilder.Guard();
+                Directory.CreateDirectory(Evidence+"/Saves");Directory.CreateDirectory(Evidence+"/Images");
                 SessionState.SetString(Key+"settings",JsonUtility.ToJson(GameSettingsStore.Load()));SessionState.SetInt(Key+"slot",GameSaveManager.ActiveSlotIndex);
-                var settings=GameSettingsStore.Load();settings.autoAdvanceDialogues=false;settings.autoAdvanceNarrativeSequences=false;settings.reduceMotion=false;GameSettingsStore.Save(settings);
+                var settings=GameSettingsStore.Load();settings.autoAdvanceDialogues=false;settings.autoAdvanceNarrativeSequences=false;settings.reduceMotion=false;settings.muteAudioWhenUnfocused=false;GameSettingsStore.Save(settings);
+                if(nativeAudio){settings.masterVolume=1;settings.sfxVolume=1;settings.uiVolume=1;settings.musicVolume=1;GameSettingsStore.Save(settings);}
                 Storage.SetValue(null,new GameSaveStorage(Evidence+"/Saves"));GameSaveManager.ActiveSlotIndex=0;
                 var scene=EditorSceneManager.OpenScene(ChapterOneTerritoryBuilder.ScenePath);
                 var data=GameSaveManager.CreateNewGame(0,ChapterOneTerritoryBuilder.SceneName,"Fuori dalle Bocche",ChapterOneVeinsContentBuilder.ExteriorArrivalId);
@@ -71,12 +81,14 @@ namespace DiviniumShardana.Editor
         private static void Changed(PlayModeStateChange state)
         {
             if(!SessionState.GetBool(Key+"running",false))return;
-            if(state==PlayModeStateChange.EnteredPlayMode){deadline=EditorApplication.timeSinceStartup+1200;frame=-1;work.Clear();work.Push(Input.WithInput(VerifyTail(true)));EditorApplication.update+=Tick;}
+            if(state==PlayModeStateChange.EnteredPlayMode){deadline=EditorApplication.timeSinceStartup+1200;frame=-1;work.Clear();work.Push(Input.WithInput(ChapterOneAmbientPCMChecks.IsProbe?ChapterOneAmbientPCMChecks.Probe():VerifyTail(true)));EditorApplication.update+=Tick;}
             if(state!=PlayModeStateChange.EnteredEditMode)return;
             SessionState.SetBool(Key+"running",false);Storage.SetValue(null,null);GameSaveManager.ActiveSlotIndex=SessionState.GetInt(Key+"slot",-1);
             GameSettingsStore.Save(JsonUtility.FromJson<GameSettingsData>(SessionState.GetString(Key+"settings","")));
-            string error=SessionState.GetString(Key+"error","");File.WriteAllText(Evidence+"/PlayModeResult.txt",error.Length==0?"PASS: isolated post-Veins diagnostic, not fresh chapter run.":error);
-            Debug.Log(error.Length==0?"C1 ALPHA TAIL PLAY MODE PASSED":"C1 ALPHA TAIL FAILED: "+error);EditorApplication.Exit(error.Length==0?0:1);
+            bool probe=ChapterOneAmbientPCMChecks.IsProbe;
+            string error=ChapterOneAmbientPCMChecks.Complete(SessionState.GetString(Key+"error",""));
+            error=ChapterOneFinalMusicPCMChecks.Complete(error);File.WriteAllText(Evidence+"/PlayModeResult.txt",error.Length==0?(probe?"PASS: focused environmental audio probe.":"PASS: isolated post-Veins diagnostic, not fresh chapter run."):error);
+            Debug.Log(error.Length==0?(probe?"C1 AMBIENT PROBE PASSED":"C1 ALPHA TAIL PLAY MODE PASSED"):"C1 ALPHA TAIL FAILED: "+error);EditorApplication.Exit(error.Length==0?0:1);
         }
         private static void Tick()
         {
@@ -92,6 +104,13 @@ namespace DiviniumShardana.Editor
             EditorApplication.update-=Tick;EditorApplication.ExitPlaymode();
         }
         private static IEnumerator Shot(string name,int width=1920,int height=1080)=>TerritoryScaleStudyChecks.CaptureCampaign(name,width,height);
+        private static void CheckShelterCompanion(bool visible)
+        {
+            var presence=Object.FindFirstObjectByType<ShelterCompanionPresence>();
+            Require(presence!=null&&presence.IsVisible==visible,"Wrong free-play Jonah visibility.");
+            Require(Vector3.Distance(presence.transform.position,new Vector3(4.95f,.015f,1.25f))<.001f,"Stationary Jonah followed the player.");
+            Require(Object.FindObjectsByType<CompanionFollower>(FindObjectsSortMode.None).Length==0,"Shelter must not spawn a following companion.");
+        }
         private static IEnumerator ShotNow(string name)
         {
             string path=Evidence+"/Images/"+name+".png";if(File.Exists(path))File.Delete(path);
@@ -133,6 +152,7 @@ namespace DiviniumShardana.Editor
         }
         public static IEnumerator VerifyTail(bool diagnostic)
         {
+            Directory.CreateDirectory(Evidence+"/Images");
             yield return Input.Wait(()=>GameSaveSession.IsGameplayReady&&DialogueController.IsDialogueActive,"Shore did not start.",45);
             LocalizationSettings.SelectedLocale=LocalizationSettings.AvailableLocales.GetLocale("it");
             var initial=GameSaveManager.Load(GameSaveManager.ActiveSlotIndex);int slot=initial.slotIndex;
@@ -141,14 +161,16 @@ namespace DiviniumShardana.Editor
             Require(shoreCamera.WorldToViewportPoint(Player.GetComponentInChildren<PlayerSpritePresenter>().Renderer.bounds.center).y>.4f &&
                 shoreCamera.WorldToViewportPoint(shoreFriend.Presenter.Renderer.bounds.center).y>.4f,"Shore actors are hidden behind the dialogue panel.");
             yield return Shot("Riva_Dialogo");
+            yield return ChapterOneFinalMusicPCMChecks.Inspect("shore-dialogue",MusicPhase.ShoreDialogue,true);
             yield return FinishDialogue(ChapterOnePanoramaContentBuilder.DialogueId);
             yield return Input.Wait(()=>NarrativeSlideshowController.IsPlaying,"No title.");
             var stage=Object.FindFirstObjectByType<ChapterOneTerritoryStage>();
-            yield return Input.Wait(()=>stage.TitleElapsed>=6.5f,"Title did not emerge.");
-            foreach(var size in new[]{new Vector2Int(1920,1080),new Vector2Int(3440,1440),new Vector2Int(640,360)})yield return Shot("Riva_Titolo_"+size.x,size.x,size.y);
-            var slides=Object.FindFirstObjectByType<NarrativeSlideshowController>();
             string titleTmp=GameSaveManager.GetSaveSlotPath(slot)+".tmp";
             if(diagnostic)Directory.CreateDirectory(titleTmp);
+            yield return Input.Wait(()=>stage.TitleElapsed>=6.5f,"Title did not emerge.");
+            yield return ChapterOneFinalMusicPCMChecks.Inspect("shore-reveal",MusicPhase.ShoreReveal);
+            foreach(var size in new[]{new Vector2Int(1920,1080),new Vector2Int(3440,1440),new Vector2Int(640,360)})yield return Shot("Riva_Titolo_"+size.x,size.x,size.y);
+            var slides=Object.FindFirstObjectByType<NarrativeSlideshowController>();
             yield return Input.Wait(()=>stage.TitleElapsed>=10.3f,"Title did not reach black.");
             yield return Shot("Logo_Su_Nero");
             Require(stage.CinematicTitle.color.a>.95f,"Title disappeared with the city instead of holding on black.");
@@ -167,6 +189,7 @@ namespace DiviniumShardana.Editor
             Require(GameSaveManager.Load(slot).bronze==initial.bronze,"Exterior granted currency.");
             Require(Object.FindObjectsByType<CompanionFollower>(FindObjectsSortMode.None).Length==1,"Duplicate follower.");
             yield return Shot("Mari_Ermi_Arrivo");
+            yield return ChapterOneFinalMusicPCMChecks.Inspect("village",MusicPhase.Village,true);
             if(diagnostic)
             {
                 Require(Save.SaveNow(),"Village acknowledgement did not save.");var acknowledged=GameSaveManager.Load(slot);
@@ -178,8 +201,10 @@ namespace DiviniumShardana.Editor
             var entrance=Object.FindFirstObjectByType<StorySceneExitInteractable>();Require(entrance.IsUnlocked,"House entry locked.");entrance.Interact(Player.gameObject);
             yield return Input.Wait(()=>SceneManager.GetActiveScene().name=="Chapter01_SaDomu"&&GameSaveSession.IsGameplayReady&&!LoadingScreen.IsLoading,"House transfer failed.",60);
             yield return Walk(new Vector3(3,0,-1.5f),true);yield return FinishDialogue(ChapterOneCrossroadsContentBuilder.DiscoveryId);
+            CheckShelterCompanion(true);
             Require(!Object.FindFirstObjectByType<WorldRestSiteInteractable>().CanInteract(Player.gameObject),"Discovery granted rest before preparation.");
             yield return Shot("Sa_Domu_Scoperta");
+            yield return ChapterOneFinalMusicPCMChecks.Inspect("shelter-unprepared",MusicPhase.None);
             yield return Walk(new Vector3(2.4f,0,-.2f));
             var preparation=Object.FindFirstObjectByType<WorldPreparationInteractable>();Require(preparation.CanInteract(Player.gameObject),"Preparation unavailable.");
             var clutter=GameObject.Find("Disordine prima dell'allestimento");Require(clutter!=null&&clutter.activeSelf,"The unprepared house has no disorder.");
@@ -197,17 +222,20 @@ namespace DiviniumShardana.Editor
             yield return Shot("Sa_Domu_Allestita_Prima_Del_Dialogo");
             yield return FinishDialogue(ChapterOneShelterContentBuilder.PreparationId);
             yield return Input.Wait(()=>PlayerInputReader.CanReadGameplayInput,"Preparation did not unlock.");
+            CheckShelterCompanion(true);
             yield return Walk(new Vector3(6,0,-.2f));yield return Walk(new Vector3(6,0,.8f));
+            yield return ChapterOneFinalMusicPCMChecks.Inspect("shelter",MusicPhase.Shelter,true);
             var rest=Object.FindFirstObjectByType<WorldRestSiteInteractable>();Require(rest.CanInteract(Player.gameObject),"Rest unavailable.");rest.Interact(Player.gameObject);
-            yield return Input.Wait(()=>DialogueController.IsDialogueActive,"Evening did not start.");yield return Shot("Sa_Domu_Sera");
+            yield return Input.Wait(()=>DialogueController.IsDialogueActive,"Evening did not start.");yield return Shot("Sa_Domu_Sera");CheckShelterCompanion(false);
             yield return FinishDialogue(ChapterOneContentBuilder.SaDomuEveningDialogueId);
             yield return Slides(ChapterOneShelterContentBuilder.ClosureId);
             yield return FinishDialogue(ChapterOneMorningContentBuilder.HouseDialogueId);
             yield return Input.Wait(()=>PlayerInputReader.CanReadGameplayInput,"Morning did not unlock.");
+            CheckShelterCompanion(true);
             Require(Object.FindFirstObjectByType<GameProgressSaveComponent>().HasFlag(GameProgressFlags.SalinasRouteOpen),"Narrative morning did not open Salinas.");
             yield return Shot("Sa_Domu_Mattino");
             Require(Save.SaveNow(),"Cannot save morning.");var morning=GameSaveManager.Load(slot);
-            if(diagnostic){yield return Input.Restore(morning);yield return Input.Delay(1);Require(!DialogueController.IsDialogueActive,"Morning replayed after reload.");}
+            if(diagnostic){yield return Input.Restore(morning);yield return Input.Delay(1);Require(!DialogueController.IsDialogueActive,"Morning replayed after reload.");CheckShelterCompanion(true);}
             yield return Walk(new Vector3(3,0,-.2f));yield return Walk(new Vector3(3,0,-5.6f));Object.FindFirstObjectByType<StorySceneExitInteractable>().Interact(Player.gameObject);
             Debug.Log("C1 alpha: leaving the shelter through its actual doorway.");
             yield return Input.Wait(()=>SceneManager.GetActiveScene().name==ChapterOneTerritoryBuilder.SceneName&&GameSaveSession.IsGameplayReady&&!LoadingScreen.IsLoading,"Return to village failed.",60);
@@ -247,6 +275,7 @@ namespace DiviniumShardana.Editor
             Require(playerFrames.Count>1&&friendFrames.Count>1,"Departure slides frozen sprites instead of walking.");
             yield return Shot("Partenza_Due_Protagonisti");
             yield return Input.Wait(()=>Ending!=null&&Ending.IsShowing,"Credits did not start.",30);yield return Input.Delay(2.2f);
+            yield return ChapterOneFinalMusicPCMChecks.Inspect("credits",MusicPhase.Credits,true);
             foreach(var size in new[]{new Vector2Int(1920,1080),new Vector2Int(3440,1440),new Vector2Int(640,360)})
             {
                 yield return Shot("Titoli_"+size.x,size.x,size.y);
@@ -267,6 +296,7 @@ namespace DiviniumShardana.Editor
             {
                 yield return Input.Restore(final);yield return Input.Wait(()=>Ending?.IsShowing==true,"Completed save has no safe end card.",30);
                 Require(Ending.IsCommitted&&!DialogueController.IsDialogueActive,"Completed save replayed the narrative.");yield return Shot("Capitolo_Completato_Ricaricato");
+                yield return ChapterOneFinalMusicPCMChecks.Inspect("completed-save",MusicPhase.None);
             }
             Debug.Log("C1 ALPHA TAIL VERIFIED: shore/title, village, native shelter, separate preparation/rest/night/morning, real Maimoni barrier, Salinas departure, credits, stable resume"+(diagnostic?", diagnostic fixture and write failures.":", continuous earned campaign state."));
         }

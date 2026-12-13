@@ -18,6 +18,8 @@ MonoBehaviour:
   visualNovelBackground: {fileID: 0}
   blackBackdrop: 0
   blackFadeDuration: 0.8
+  blackRevealNodeId: 
+  blackOpeningHoldDuration: 0
   startNodeId: line_0
   nodes:
   - nodeId: line_0
@@ -26,7 +28,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_veins_blob_return.0
-      englishFallback: Torniamo alla vasca.
+      englishFallback: Let's go back to the basin.
       italianFallback: Torniamo alla vasca.
     speakerEmotion: 0
     protagonistEmotion: 0

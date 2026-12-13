@@ -64,23 +64,27 @@ namespace DiviniumShardana.Editor.Tests
         }
 
         [Test]
-        public void SceneRetainsSixEncountersFourOriginalChestsAndOnlySixNewCameraZones()
+        public void ApprovedSceneRetainsSixEncountersOriginalChestRewardsAndCurrentColonyFlow()
         {
             var scene = EditorSceneManager.OpenPreviewScene(VeinsDungeonBuilder.ScenePath);
             try
             {
                 var all = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<Transform>(true)).ToArray();
-                var root = all.Single(t => t.name == VeinsColonyBuilder.RootName);
-                Assert.That(root.position, Is.EqualTo(new Vector3(-31, -3, 1)));
-                Assert.That(root.position, Is.EqualTo(ColonyLayoutSaveMigration.Origin));
-                Assert.That(root.GetComponent<ColonyLayoutSaveMigration>(), Is.Not.Null);
-                Assert.That(root.GetComponentsInChildren<CameraZone>(true).Length, Is.EqualTo(6));
-                Assert.That(all.Single(t => t.name == VeinsDungeonBuilder.RootName).GetComponentsInChildren<CameraZone>(true).Length, Is.EqualTo(VeinsFinalSectorBuilder.TotalCameraCount));
-                foreach (string model in Models)
+                var root = all.Single(t => t.name == VeinsApprovedLayoutBuilder.RootName);
+                var art = root.Find(VeinsApprovedLayoutBuilder.LayoutName);
+                var layout = VeinsApprovedLayoutBuilder.ReadLayout();
+                Assert.That(art, Is.Not.Null);
+                Assert.That(all.Count(t => t.GetComponent<ApprovedVeinsLayoutSaveMigration>() != null), Is.EqualTo(1));
+                Assert.That(all.Any(t => t.GetComponent<ColonyLayoutSaveMigration>() != null), Is.False, "Legacy migration runs before the approved layout migration, not as a second scene owner.");
+                var cameraRoot = root.Find(VeinsCameraPlanBuilder.RootName);
+                Assert.That(cameraRoot, Is.Not.Null);
+                Assert.That(root.GetComponentsInChildren<CameraZone>(true).All(z => z.transform.IsChildOf(cameraRoot)), Is.True);
+                foreach (string name in new[] {"Camera E","Camera F","Camera D nord","Camera D sud","Camera D est","Camera D ovest"})
+                    Assert.That(all.Any(t => t.name == name && t.GetComponent<CameraZone>() != null), Is.True, name);
+                foreach (string model in new[] { "VeinsColonyRoom", "VeinsBlobPantry" })
                 {
-                    var instance = root.Find(model);
+                    var instance = art.Find(model);
                     Assert.That(instance, Is.Not.Null, model);
-                    Assert.That(instance.position, Is.EqualTo(root.position));
                     Assert.That(PrefabUtility.GetCorrespondingObjectFromSource(instance.gameObject),
                         Is.SameAs(AssetDatabase.LoadAssetAtPath<GameObject>(VeinsDungeonBuilder.Prefabs + "/" + model + ".prefab")));
                 }
@@ -103,16 +107,16 @@ namespace DiviniumShardana.Editor.Tests
                 AssertChest(pickups.Single(p => p.PickupId == ChapterOneVeinsContentBuilder.BandageReserveId.ToLowerInvariant()), "linen_bandage", 2, 0);
                 AssertChest(pickups.Single(p => p.PickupId == ChapterOneVeinsContentBuilder.CorePickupId.ToLowerInvariant()), "vein_core", 1, 0);
                 AssertChest(pickups.Single(p => p.PickupId == kit.dryChest.pickupId), kit.dryChest.itemId, kit.dryChest.quantity, kit.dryChest.bronze);
-                Assert.That(root.GetComponentsInChildren<WorldPickupInteractable>(true), Is.Empty);
                 var colony = encounters.Single(a => a.WorldEncounterId == "gf01_veins_colony");
                 var blob = encounters.Single(a => a.WorldEncounterId == "gf01_veins_blob");
-                Assert.That(colony.transform.position, Is.EqualTo(new Vector3(-29.4f, -2.975f, 5.5f)));
-                Assert.That(root.GetComponentInChildren<VeinsColonyService>(true).transform.position, Is.EqualTo(colony.transform.position));
-                Assert.That(blob.transform.position, Is.EqualTo(new Vector3(-23.9f, -2.975f, 24.2f)));
+                Assert.That(Vector3.Distance(colony.transform.position,VeinsApprovedLayoutBuilder.At(58,119)+Vector3.up*.025f), Is.LessThan(.001f));
+                Assert.That(Vector3.Distance(root.GetComponentInChildren<VeinsColonyService>(true).transform.position,VeinsApprovedLayoutBuilder.At(53,116)), Is.LessThan(.001f));
+                Assert.That(Vector3.Distance(blob.transform.position,VeinsApprovedLayoutBuilder.At(98,117)+Vector3.up*.025f), Is.LessThan(.001f));
                 var visual = blob.transform.Find("Presenza visibile");
                 Assert.That(visual.localPosition, Is.EqualTo(new Vector3(-1.25f, 0, 0)));
-                Assert.That(visual.position.x, Is.EqualTo(-25.15f).Within(.001f));
-                Assert.That(ColonyLayoutSaveMigration.GroundAt(visual.position.x, visual.position.z, out _), Is.True, "The current mannequin must stand on the dry edge, not span the water.");
+                float x=visual.position.x+45.5f,y=133.5f-visual.position.z;
+                Assert.That(layout.ground.Any(t => string.IsNullOrEmpty(t.water) && x>=t.x && x<t.x+t.width && y>=t.y && y<t.y+t.height), Is.True,
+                    "The actual blob visual must stand on the approved dry bank.");
                 Assert.That(new SerializedObject(colony).FindProperty("hideWhenActivationConditionsFail").boolValue, Is.True);
                 Assert.That(encounters.Where(a => a != colony).All(a => !new SerializedObject(a).FindProperty("hideWhenActivationConditionsFail").boolValue), Is.True, "Visibility opt-in must not change patrols or other encounters.");
                 var quest = AssetDatabase.LoadAssetAtPath<QuestDefinition>("Assets/GameData/Quests/VeinsQuietWaters.asset");
@@ -123,29 +127,22 @@ namespace DiviniumShardana.Editor.Tests
                 var stage = new SerializedObject(all.Single(t => t.GetComponent<CombatWorldStage>() != null).GetComponent<CombatWorldStage>()).FindProperty("explorationVisuals");
                 var hiddenInBattle = Enumerable.Range(0, stage.arraySize).Select(i => stage.GetArrayElementAtIndex(i).objectReferenceValue).ToArray();
                 Assert.That(root.GetComponentsInChildren<Renderer>(true).All(r => hiddenInBattle.Contains(r)), Is.True);
-                Assert.That(root.GetComponentsInChildren<Light>(true).All(l => l.shadows == LightShadows.None), Is.True);
-                foreach (var edge in root.GetComponentsInChildren<BoxCollider>(true).Where(c => c.name.StartsWith("Limite")))
+                foreach (var edge in root.GetComponentsInChildren<BoxCollider>(true).Where(c => c.name.StartsWith("Bordo sicuro")))
                 {
                     Assert.That(edge.gameObject.layer, Is.EqualTo(2));
                     Assert.That(edge.isTrigger, Is.False);
                     Assert.That(edge.GetComponent<MapSightSurface>(), Is.Not.Null);
                 }
                 Assert.That(all.Any(t => t.name == "Acqua Colonia" || t.name == "Fondo -29 4"), Is.False);
-                var mesh = AssetDatabase.LoadAssetAtPath<Mesh>(VeinsDungeonBuilder.Data + "/DryWalkways.asset");
-                var vertices = mesh.vertices; var triangles = mesh.triangles;
-                for (int i = 0; i < triangles.Length; i += 3)
-                {
-                    var center = (vertices[triangles[i]] + vertices[triangles[i + 1]] + vertices[triangles[i + 2]]) / 3;
-                    Assert.That(VeinsColonyBuilder.Replaced.Any(r => r.Contains(new Vector2(center.x, center.z))), Is.False, "Retired E/F floor at " + center);
-                }
-                var flow = new SerializedObject(root.GetComponent<WorldWaterFlowPresentation>());
+                var flow = root.GetComponentsInChildren<WorldWaterFlowPresentation>(true).Select(f=>new SerializedObject(f))
+                    .Single(f=>f.FindProperty("defeatedEncounterId").stringValue=="gf01_veins_blob");
                 Assert.That(flow.FindProperty("defeatedEncounterId").stringValue, Is.EqualTo("gf01_veins_blob"));
                 Assert.That(flow.FindProperty("interactionId").stringValue, Is.Empty);
                 Assert.That(flow.FindProperty("gate").objectReferenceValue, Is.Null);
                 Assert.That(flow.FindProperty("surfaces").arraySize, Is.EqualTo(1));
                 Assert.That(flow.FindProperty("surfaces").GetArrayElementAtIndex(0).objectReferenceValue,
-                    Is.SameAs(root.Find("Alimentazione della colonia").GetComponent<Renderer>()));
-                var pool = root.Find("Acqua della colonia");
+                    Is.SameAs(art.Find("Acqua - E").GetComponent<Renderer>()));
+                var pool = art.Find("Acqua - E");
                 Assert.That(pool.GetComponent<Renderer>().enabled && pool.gameObject.activeSelf, Is.True);
                 Assert.That(pool.GetComponentsInChildren<Collider>(true), Is.Empty);
                 Assert.That(pool.GetComponentsInChildren<WorldMechanismPresentation>(true), Is.Empty);

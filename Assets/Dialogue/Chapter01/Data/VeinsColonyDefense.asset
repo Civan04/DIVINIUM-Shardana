@@ -18,6 +18,8 @@ MonoBehaviour:
   visualNovelBackground: {fileID: 0}
   blackBackdrop: 0
   blackFadeDuration: 0.8
+  blackRevealNodeId: 
+  blackOpeningHoldDuration: 0
   startNodeId: line_0
   nodes:
   - nodeId: line_0
@@ -43,7 +45,8 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_veins_colony_defense.1
-      englishFallback: Sono in due. Ci stanno sbarrando il bordo della vasca.
+      englishFallback: There are two of them. They're blocking the walkway around
+        the basin.
       italianFallback: Sono in due. Ci stanno sbarrando il bordo della vasca.
     speakerEmotion: 0
     protagonistEmotion: 0
@@ -60,7 +63,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_veins_colony_defense.2
-      englishFallback: Fermiamoci.
+      englishFallback: Let's stop here.
       italianFallback: Fermiamoci.
     speakerEmotion: 0
     protagonistEmotion: 0

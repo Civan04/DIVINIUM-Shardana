@@ -12,9 +12,9 @@ namespace DiviniumShardana.Editor.Tests
     public sealed class CharacterPlaceholderTests
     {
         [TestCase("Assets/Scenes/CheatRoom.unity", 3)]
-        [TestCase("Assets/Scenes/Story/Chapter01/Chapter01_Arena.unity", 131)]
-        [TestCase("Assets/Scenes/Story/Chapter01/Chapter01_Veins.unity", 11)]
-        [TestCase("Assets/Scenes/Story/Chapter01/Chapter01_Cells.unity", 3)]
+        [TestCase("Assets/Scenes/Story/Chapter01/Chapter01_Arena.unity", 0)]
+        [TestCase("Assets/Scenes/Story/Chapter01/Chapter01_Veins.unity", 0)]
+        [TestCase("Assets/Scenes/Story/Chapter01/Chapter01_Cells.unity", 0)]
         [TestCase("Assets/Scenes/Story/Chapter01/Chapter01_SaDomu.unity", 0)]
         public void NeutralVisualsAreFootAlignedAndOwnedByExistingActors(string path, int expected)
         {
@@ -47,11 +47,13 @@ namespace DiviniumShardana.Editor.Tests
                 {
                     if(actor.GetComponent<WorldChestPresentation>() != null)
                     {
-                        Assert.That(actor.GetComponentsInChildren<MeshRenderer>(true).Any(r=>r.enabled),Is.True,"The mimic is an actual chest, not a humanoid mannequin.");
+                        Assert.That(actor.GetComponent<InfestedChestSpritePresentation>(), Is.Not.Null);
+                        Assert.That(actor.GetComponentInChildren<PlayerSpritePresenter>(true).AnimationProfile,
+                            Is.SameAs(ChapterOneSpriteIntegration.Profile("CasciaChiusa")));
                         continue;
                     }
                     var visualRoot = (Transform)new SerializedObject(actor).FindProperty("visualRoot").objectReferenceValue;
-                    Assert.That(visualRoot.GetComponentsInChildren<PlayerSpritePresenter>(true).Any(p => p.AnimationProfile == neutral), Is.True, actor.name);
+                    Assert.That(visualRoot.GetComponentsInChildren<PlayerSpritePresenter>(true).All(p => p.AnimationProfile != null), Is.True, actor.name);
                     Assert.That(visualRoot.GetComponentsInChildren<MeshRenderer>(true)
                         .Where(r => r.GetComponent<CharacterGroundShadow>() == null).All(r => !r.enabled), Is.True, actor.name);
                     Assert.That(actor.GetComponentsInChildren<Collider>(true), Is.Not.Empty, "Original encounter trigger must remain.");

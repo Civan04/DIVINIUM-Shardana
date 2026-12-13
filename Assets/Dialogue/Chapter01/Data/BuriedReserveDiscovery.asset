@@ -18,6 +18,8 @@ MonoBehaviour:
   visualNovelBackground: {fileID: 0}
   blackBackdrop: 0
   blackFadeDuration: 0.8
+  blackRevealNodeId: 
+  blackOpeningHoldDuration: 0
   startNodeId: line_0
   nodes:
   - nodeId: line_0
@@ -26,8 +28,8 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_buried_reserve_discovery.0
-      englishFallback: "C'\u00e8 un contenitore sotto l'acqua. Ha un coperchio."
-      italianFallback: "C'\u00e8 un contenitore sotto l'acqua. Ha un coperchio."
+      englishFallback: There's a container under the water. It has a lid.
+      italianFallback: "C'\xE8 un contenitore sotto l'acqua. Ha un coperchio."
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
@@ -43,8 +45,8 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_buried_reserve_discovery.1
-      englishFallback: "Lo scarico \u00e8 sul bordo. Possiamo abbassare il livello."
-      italianFallback: "Lo scarico \u00e8 sul bordo. Possiamo abbassare il livello."
+      englishFallback: The drain is at the edge. We can lower the water level.
+      italianFallback: "Lo scarico \xE8 sul bordo. Possiamo abbassare il livello."
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}

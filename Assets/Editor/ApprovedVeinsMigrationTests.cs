@@ -87,6 +87,25 @@ namespace DiviniumShardana.Editor
             Assert.That(ApprovedVeinsLayoutSaveMigration.Migrate(save),Is.False);Assert.That(JsonUtility.ToJson(save),Is.EqualTo(before));
         }
 
+        [TestCase(true,true)] [TestCase(false,true)] [TestCase(true,false)] [TestCase(false,false)]
+        public void RotatedMimicCheckpointRepairsAttemptsWithoutInventingVictory(bool unsafePlayer,bool won)
+        {
+            var save=Legacy();
+            foreach(var pair in new[]{(ApprovedVeinsLayoutSaveMigration.VersionKey,"9"),(ApprovedVeinsLayoutSaveMigration.SurfaceVersionKey,"1"),(ApprovedVeinsLayoutSaveMigration.StairsVersionKey,"1")})
+                save.customData.Add(new SaveKeyValue{key=pair.Item1,value=pair.Item2});
+            if(won)save.customData.Add(new SaveKeyValue{key="world.exploration.encounter.gf01_veins_maintenance_elite",value="1"});
+            var bad=new Vector3(66.5f,-4.47f,8.1f);var safe=new Vector3(66.5f,-4.47f,25.5f);var ordinary=new Vector3(66.5f,-4.47f,19);
+            save.player.position=new SerializableVector3(unsafePlayer?bad:ordinary);
+            save.checkpoint=new CheckpointSaveData{valid=true,checkpointId="encounter.gf01_veins_maintenance_elite",sceneName=save.sceneName,position=new SerializableVector3(bad)};
+            string receipts=string.Join(";",save.customData.Select(v=>v.key+"="+v.value));
+            Assert.That(ApprovedVeinsLayoutSaveMigration.Migrate(save),Is.True);
+            Assert.That(save.checkpoint.position.ToVector3(),Is.EqualTo(safe));
+            Assert.That(save.player.position.ToVector3(),Is.EqualTo(unsafePlayer?safe:ordinary));
+            Assert.That(save.bronze,Is.EqualTo(731));Assert.That(save.saveId,Is.EqualTo("retained"));
+            Assert.That(string.Join(";",save.customData.Select(v=>v.key+"="+v.value)),Is.EqualTo(receipts));
+            Assert.That(ApprovedVeinsLayoutSaveMigration.Migrate(save),Is.False);
+        }
+
         [Test]
         public void AbilityInvocationScopeAlwaysReleases()
         {

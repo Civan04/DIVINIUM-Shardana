@@ -18,6 +18,8 @@ MonoBehaviour:
   visualNovelBackground: {fileID: 0}
   blackBackdrop: 0
   blackFadeDuration: 0.8
+  blackRevealNodeId: 
+  blackOpeningHoldDuration: 0
   startNodeId: line_0
   nodes:
   - nodeId: line_0
@@ -26,7 +28,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_three_currents_restored.0
-      englishFallback: Il flusso prosegue dall'altra parte.
+      englishFallback: The flow continues on the other side.
       italianFallback: Il flusso prosegue dall'altra parte.
     speakerEmotion: 0
     protagonistEmotion: 0
@@ -43,7 +45,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_three_currents_restored.1
-      englishFallback: Verso le Bocche. Andiamo.
+      englishFallback: Towards the Outlets. Let's go.
       italianFallback: Verso le Bocche. Andiamo.
     speakerEmotion: 0
     protagonistEmotion: 0

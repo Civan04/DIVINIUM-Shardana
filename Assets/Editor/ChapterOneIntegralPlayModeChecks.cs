@@ -82,7 +82,7 @@ namespace DiviniumShardana.Editor
                 Debug.Log("C1 FOCUSED OPENING PASSED: current Cells/Arena/Veins arrival, real UI battle and authored dialogue recruitment; no legacy waypoints.");
                 yield break;
             }
-            yield return VeinsApprovedLayoutChecks.VerifyContinuousMinimum();
+            yield return VeinsApprovedLayoutChecks.VerifyContinuousMinimum(ChapterOneFunctionalChecks.Enabled);
             yield return ChapterOneAlphaClosurePlayModeChecks.VerifyTail(false);
             var completedAlpha=GameSaveManager.Load(GameSaveManager.ActiveSlotIndex);
             Require(completedAlpha.quests.Single(q=>q.questId==ChapterOneContentBuilder.QuestId).state==QuestSaveState.Completed,"Chapter quest did not complete.");

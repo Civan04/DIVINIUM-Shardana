@@ -18,6 +18,8 @@ MonoBehaviour:
   visualNovelBackground: {fileID: 0}
   blackBackdrop: 0
   blackFadeDuration: 0.8
+  blackRevealNodeId: 
+  blackOpeningHoldDuration: 0
   startNodeId: line_0
   nodes:
   - nodeId: line_0
@@ -26,7 +28,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_veins_checkpoint_approach.0
-      englishFallback: Abbiamo ordine di riportarvi vivi.
+      englishFallback: We have orders to bring you back alive.
       italianFallback: Abbiamo ordine di riportarvi vivi.
     speakerEmotion: 0
     protagonistEmotion: 0
@@ -43,7 +45,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_veins_checkpoint_approach.1
-      englishFallback: Dillo anche al tuo compagno.
+      englishFallback: Tell your companion that too.
       italianFallback: Dillo anche al tuo compagno.
     speakerEmotion: 0
     protagonistEmotion: 0
@@ -60,7 +62,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_veins_checkpoint_approach.2
-      englishFallback: Lasciateci passare.
+      englishFallback: Let us through.
       italianFallback: Lasciateci passare.
     speakerEmotion: 0
     protagonistEmotion: 0
@@ -77,8 +79,8 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_veins_checkpoint_approach.3
-      englishFallback: "Il passaggio \u00e8 chiuso. Tornate indietro."
-      italianFallback: "Il passaggio \u00e8 chiuso. Tornate indietro."
+      englishFallback: The passage is closed. Turn back.
+      italianFallback: "Il passaggio \xE8 chiuso. Tornate indietro."
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}

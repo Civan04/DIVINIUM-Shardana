@@ -18,6 +18,8 @@ MonoBehaviour:
   visualNovelBackground: {fileID: 0}
   blackBackdrop: 0
   blackFadeDuration: 0.8
+  blackRevealNodeId: 
+  blackOpeningHoldDuration: 0
   startNodeId: line_0
   nodes:
   - nodeId: line_0
@@ -26,8 +28,8 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_buried_reserve_panel.0
-      englishFallback: "Ora il baule \u00e8 raggiungibile."
-      italianFallback: "Ora il baule \u00e8 raggiungibile."
+      englishFallback: We can reach the chest now.
+      italianFallback: "Ora il baule \xE8 raggiungibile."
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}

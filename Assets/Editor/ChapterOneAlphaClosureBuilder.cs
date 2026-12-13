@@ -77,7 +77,7 @@ namespace DiviniumShardana.Editor
             {
                 VeinsRefinementBuilder.Guard(); Directory.CreateDirectory(Data); Directory.CreateDirectory(Art + "/Unity"); AssetDatabase.Refresh();
                 ConfigureFinalAudioImports(); ConfigureScript(); ConfigureCredits(); ImportInterior(); ConfigureTerritory(); ConfigureInterior();
-                ReviseHouse(); ReviseExterior();
+                ReviseHouse(); ReviseExterior(); ChapterOneAmbientRevision.ApplyToExistingScenes();
                 AssetDatabase.SaveAssets(); Debug.Log("C1 ALPHA CLOSURE BUILT"); EditorApplication.Exit(0);
             }
             catch(Exception e) { Debug.LogException(e); EditorApplication.Exit(1); }
@@ -86,14 +86,7 @@ namespace DiviniumShardana.Editor
         private static AudioMixerGroup Mixer(string name) => AssetDatabase.LoadAllAssetsAtPath("Assets/Audio/MainAudioMixer.mixer").OfType<AudioMixerGroup>().Single(g=>g.name==name);
         private static void ConfigureFinalAudioImports()
         {
-            foreach(string cue in new[]{"Shore","MariErmi","Shelter","Credits"})
-            {
-                var importer=(AudioImporter)AssetImporter.GetAtPath("Assets/Audio/Music/ChapterOneFinale/"+cue+"_Loop.wav");
-                var settings=importer.defaultSampleSettings;settings.compressionFormat=AudioCompressionFormat.PCM;
-                settings.loadType=AudioClipLoadType.DecompressOnLoad;settings.sampleRateSetting=AudioSampleRateSetting.PreserveSampleRate;
-                settings.preloadAudioData=true;
-                importer.defaultSampleSettings=settings;importer.forceToMono=false;importer.SaveAndReimport();
-            }
+            ChapterOneFinalMusicRevision.ConfigureImports();
         }
         private static T Save<T>(T value, string p) where T : Object
         {
@@ -379,6 +372,8 @@ namespace DiviniumShardana.Editor
                 {
                     Set(presenter,"animationProfile",Load<PlayerSpriteAnimationProfile>("Assets/GameData/Characters/JonahExplorationAnimations.asset"));
                     var setting=new SerializedObject(presenter);setting.FindProperty("sceneFacing").vector3Value=Vector3.right;setting.ApplyModifiedPropertiesWithoutUndo();
+                    if(actor.name!="Jonah - presenza di scena provvisoria")
+                        CharacterWorldPresentationBuilder.ConfigureVisual(presenter,Load<Material>(CharacterWorldPresentationBuilder.MaterialPath),Load<Material>(CharacterWorldPresentationBuilder.ShadowMaterialPath));
                 }
             }
             var legacy=Nodes(scene).SingleOrDefault(t=>t.name=="Jonah at Sa Domu");if(legacy!=null)legacy.gameObject.SetActive(false);
@@ -429,8 +424,8 @@ namespace DiviniumShardana.Editor
                 music=source.gameObject.AddComponent<NarrativeMusicPlayer>();music.Configure(intro,source,source.outputAudioMixerGroup);
             }
             var finalMusic=root.GetComponent<ChapterOneFinalMusic>()??root.AddComponent<ChapterOneFinalMusic>();
-            AudioClip Cue(string name)=>Load<AudioClip>("Assets/Audio/Music/ChapterOneFinale/"+name+"_Loop.wav");
-            finalMusic.Configure(music,Cue("Shore"),Cue("MariErmi"),Cue("Shelter"),Cue("Credits"),house);
+            // The four shared-theme candidates were rejected by the author on 2026-12-05.
+            finalMusic.Configure(music,null,null,null,null,house);
             if(house && !Nodes(scene).Any(t=>t.GetComponent<WorldFootstepAudio>()!=null))
             {
                 var player=One<PlayerMotor>(scene);var source=player.gameObject.AddComponent<AudioSource>();source.playOnAwake=false;source.spatialBlend=1;source.volume=.12f;

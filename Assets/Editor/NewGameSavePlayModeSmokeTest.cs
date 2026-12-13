@@ -331,7 +331,7 @@ namespace DiviniumShardana.Editor
                 prologueSlides.Clear();
                 wakeSlides.Clear(); wakeFailureInjected = false;
                 standObserved = standPauseChecked = standResumed = false; standFrames.Clear();
-                deadline = EditorApplication.timeSinceStartup + (SessionState.GetBool(Prefix + "checkIntegral", false) ? 1500d : SessionState.GetBool(Prefix + "checkMaintenanceElite", false) ||
+                deadline = EditorApplication.timeSinceStartup + (SessionState.GetBool(Prefix + "checkIntegral", false) ? ChapterOneFunctionalChecks.Enabled ? 2400d : 1500d : SessionState.GetBool(Prefix + "checkMaintenanceElite", false) ||
                     SessionState.GetBool(Prefix + "checkPanorama", false) ||
                     SessionState.GetBool(Prefix + "checkVeinsExit", false) ? 1200d :
                     SessionState.GetBool(Prefix + "checkOutletGuard", false) ? 900d :

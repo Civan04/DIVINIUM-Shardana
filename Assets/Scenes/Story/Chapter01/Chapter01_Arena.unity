@@ -608,7 +608,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 57002990}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 2f012bfd7063af848a6d726b746112cc, type: 2}
   sceneMotionSource: {fileID: 1321117547}
   sceneFacing: {x: -0.2079116, y: 0, z: 0.9781476}
   useUnscaledSceneTime: 1
@@ -736,7 +736,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 2ffc7ea07afcb54eabc15bc8831392fe, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -827,7 +827,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: e9a1c20ff2346d362bf24f46d50e8671, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -1112,7 +1112,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 97476821}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 44e38f51910743b0480665057def9c2f, type: 2}
   sceneMotionSource: {fileID: 1504334163}
   sceneFacing: {x: 0.20791176, y: 0, z: 0.9781476}
   useUnscaledSceneTime: 1
@@ -1245,7 +1245,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 192616221}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 44e38f51910743b0480665057def9c2f, type: 2}
   sceneMotionSource: {fileID: 168336896}
   sceneFacing: {x: 0.45399055, y: 0, z: 0.89100647}
   useUnscaledSceneTime: 1
@@ -1303,7 +1303,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 685964332}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 2f012bfd7063af848a6d726b746112cc, type: 2}
   sceneMotionSource: {fileID: 1676587856}
   sceneFacing: {x: 0.97814757, y: 0, z: 0.20791197}
   useUnscaledSceneTime: 1
@@ -1450,7 +1450,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: e0bf1fe2166a190659e3da03897ea359, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -1527,7 +1527,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1412634707}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 2f012bfd7063af848a6d726b746112cc, type: 2}
   sceneMotionSource: {fileID: 8309176}
   sceneFacing: {x: 0.8386705, y: 0, z: -0.5446391}
   useUnscaledSceneTime: 1
@@ -1585,7 +1585,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 595748132}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: f2ff45cc2d59d2436a74a3f40dc8bd05, type: 2}
   sceneMotionSource: {fileID: 1276567099}
   sceneFacing: {x: 0.54463893, y: 0, z: 0.8386706}
   useUnscaledSceneTime: 1
@@ -1683,7 +1683,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 843816662}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 44e38f51910743b0480665057def9c2f, type: 2}
   sceneMotionSource: {fileID: 1710161172}
   sceneFacing: {x: 0.9781477, y: 0, z: -0.20791143}
   useUnscaledSceneTime: 1
@@ -1852,7 +1852,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 390375814}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 2f012bfd7063af848a6d726b746112cc, type: 2}
   sceneMotionSource: {fileID: 1812247763}
   sceneFacing: {x: 0.05233598, y: 0, z: 0.9986295}
   useUnscaledSceneTime: 1
@@ -1910,7 +1910,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 2071582248}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: cf9593dcc6beff3388a44742574c96a2, type: 2}
   sceneMotionSource: {fileID: 1287053333}
   sceneFacing: {x: -0.66913056, y: 0, z: -0.74314487}
   useUnscaledSceneTime: 1
@@ -2194,7 +2194,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7826052a92d57c6379c14d2491b233a7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -2396,7 +2396,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7826052a92d57c6379c14d2491b233a7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -2592,7 +2592,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 462257100}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 44e38f51910743b0480665057def9c2f, type: 2}
   sceneMotionSource: {fileID: 154732221}
   sceneFacing: {x: 0.66913056, y: 0, z: 0.74314487}
   useUnscaledSceneTime: 1
@@ -2902,6 +2902,140 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1541638037446845556, guid: 2751e6793b9c3d2b3b1e61ba5fc0e906, type: 3}
   m_PrefabInstance: {fileID: 83187382}
   m_PrefabAsset: {fileID: 0}
+--- !u!23 &83187384 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 5111377779369639327, guid: 2751e6793b9c3d2b3b1e61ba5fc0e906, type: 3}
+  m_PrefabInstance: {fileID: 83187382}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &84411338
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 84411339}
+  - component: {fileID: 84411340}
+  m_Layer: 0
+  m_Name: Footsteps - SFX
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &84411339
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 84411338}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2012171223}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!82 &84411340
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 84411338}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 5478695387029247462, guid: c416b18ad4be54f7abec30a030cdcab1, type: 2}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 0.13
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 0
+  MinDistance: 1.5
+  MaxDistance: 16
+  Pan2D: 0
+  rolloffMode: 1
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &88142825
 GameObject:
   m_ObjectHideFlags: 0
@@ -2954,7 +3088,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1274276669}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: cf9593dcc6beff3388a44742574c96a2, type: 2}
   sceneMotionSource: {fileID: 898565417}
   sceneFacing: {x: 0.74314475, y: 0, z: -0.6691307}
   useUnscaledSceneTime: 1
@@ -3026,7 +3160,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7826052a92d57c6379c14d2491b233a7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -3103,7 +3237,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1839829302}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 2f012bfd7063af848a6d726b746112cc, type: 2}
   sceneMotionSource: {fileID: 1137249219}
   sceneFacing: {x: 0.54463893, y: 0, z: 0.8386706}
   useUnscaledSceneTime: 1
@@ -3161,7 +3295,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 909733671}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 2bb5155adf54dbb99b64c81e33b7e947, type: 2}
   sceneMotionSource: {fileID: 665247195}
   sceneFacing: {x: -0.95105654, y: 0, z: -0.309017}
   useUnscaledSceneTime: 1
@@ -3233,7 +3367,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: e9a1c20ff2346d362bf24f46d50e8671, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -3366,7 +3500,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 454728264}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 2bb5155adf54dbb99b64c81e33b7e947, type: 2}
   sceneMotionSource: {fileID: 1757633077}
   sceneFacing: {x: -0.30901703, y: 0, z: 0.9510565}
   useUnscaledSceneTime: 1
@@ -3438,7 +3572,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 6c7540c950f78fc9abd40ca63c071133, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -3515,7 +3649,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1540112266}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 2f012bfd7063af848a6d726b746112cc, type: 2}
   sceneMotionSource: {fileID: 1724789602}
   sceneFacing: {x: -0.83867055, y: 0, z: 0.54463905}
   useUnscaledSceneTime: 1
@@ -4113,7 +4247,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 2031587003}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: cf9593dcc6beff3388a44742574c96a2, type: 2}
   sceneMotionSource: {fileID: 2065813132}
   sceneFacing: {x: -0.30901703, y: 0, z: 0.9510565}
   useUnscaledSceneTime: 1
@@ -4795,7 +4929,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 2134628027}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: f2ff45cc2d59d2436a74a3f40dc8bd05, type: 2}
   sceneMotionSource: {fileID: 1287111576}
   sceneFacing: {x: -0.8910065, y: 0, z: -0.45399052}
   useUnscaledSceneTime: 1
@@ -4853,7 +4987,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 2009151406}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 1371c1a1122e49c38a8ef1b8fbb61194, type: 2}
   sceneMotionSource: {fileID: 609707121}
   sceneFacing: {x: -0.9510565, y: 0, z: 0.30901703}
   useUnscaledSceneTime: 1
@@ -5167,7 +5301,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 597037952}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: f2ff45cc2d59d2436a74a3f40dc8bd05, type: 2}
   sceneMotionSource: {fileID: 1404240797}
   sceneFacing: {x: 0.45399052, y: 0, z: -0.8910065}
   useUnscaledSceneTime: 1
@@ -5838,7 +5972,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: e0bf1fe2166a190659e3da03897ea359, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -5929,7 +6063,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: e9a1c20ff2346d362bf24f46d50e8671, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -6021,6 +6155,11 @@ PrefabInstance:
 --- !u!4 &194306454 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1541638037446845556, guid: 2751e6793b9c3d2b3b1e61ba5fc0e906, type: 3}
+  m_PrefabInstance: {fileID: 194306453}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &194306455 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 5111377779369639327, guid: 2751e6793b9c3d2b3b1e61ba5fc0e906, type: 3}
   m_PrefabInstance: {fileID: 194306453}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &195281903
@@ -6248,7 +6387,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 891362081}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 2bb5155adf54dbb99b64c81e33b7e947, type: 2}
   sceneMotionSource: {fileID: 1036680382}
   sceneFacing: {x: 0.20791179, y: 0, z: 0.97814757}
   useUnscaledSceneTime: 1
@@ -7053,7 +7192,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1893206930}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 2bb5155adf54dbb99b64c81e33b7e947, type: 2}
   sceneMotionSource: {fileID: 721910675}
   sceneFacing: {x: -0.544639, y: 0, z: 0.8386706}
   useUnscaledSceneTime: 1
@@ -7243,7 +7382,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 56908e6cd3f30da4cb8c503247c417d7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -7506,7 +7645,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 831220812}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 44e38f51910743b0480665057def9c2f, type: 2}
   sceneMotionSource: {fileID: 2025565365}
   sceneFacing: {x: -0.7431448, y: 0, z: 0.6691306}
   useUnscaledSceneTime: 1
@@ -7626,7 +7765,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1274278546}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 44e38f51910743b0480665057def9c2f, type: 2}
   sceneMotionSource: {fileID: 423253562}
   sceneFacing: {x: -0.8910066, y: 0, z: 0.45399046}
   useUnscaledSceneTime: 1
@@ -7684,7 +7823,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1935039562}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 1371c1a1122e49c38a8ef1b8fbb61194, type: 2}
   sceneMotionSource: {fileID: 1727022368}
   sceneFacing: {x: 0.54463893, y: 0, z: 0.8386706}
   useUnscaledSceneTime: 1
@@ -7742,7 +7881,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1961949865}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 2f012bfd7063af848a6d726b746112cc, type: 2}
   sceneMotionSource: {fileID: 335307134}
   sceneFacing: {x: -0.5446391, y: 0, z: -0.83867055}
   useUnscaledSceneTime: 1
@@ -7876,7 +8015,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 56908e6cd3f30da4cb8c503247c417d7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -8028,6 +8167,11 @@ PrefabInstance:
 --- !u!4 &250438784 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1541638037446845556, guid: 2751e6793b9c3d2b3b1e61ba5fc0e906, type: 3}
+  m_PrefabInstance: {fileID: 250438783}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &250438785 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 5111377779369639327, guid: 2751e6793b9c3d2b3b1e61ba5fc0e906, type: 3}
   m_PrefabInstance: {fileID: 250438783}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &253442537
@@ -8492,7 +8636,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 6c7540c950f78fc9abd40ca63c071133, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -9148,7 +9292,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1841926580}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: cf9593dcc6beff3388a44742574c96a2, type: 2}
   sceneMotionSource: {fileID: 360295317}
   sceneFacing: {x: 0.9986295, y: 0, z: 0.052336108}
   useUnscaledSceneTime: 1
@@ -9378,7 +9522,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1918685017}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: f2ff45cc2d59d2436a74a3f40dc8bd05, type: 2}
   sceneMotionSource: {fileID: 280234337}
   sceneFacing: {x: 0.66913056, y: 0, z: -0.74314487}
   useUnscaledSceneTime: 1
@@ -9739,6 +9883,135 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 303249391}
   m_CullTransparentMesh: 1
+--- !u!1 &305114415
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 305114416}
+  - component: {fileID: 305114417}
+  m_Layer: 0
+  m_Name: Footsteps - SFX
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &305114416
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 305114415}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1955544265}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!82 &305114417
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 305114415}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 5478695387029247462, guid: c416b18ad4be54f7abec30a030cdcab1, type: 2}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 0.18
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 0
+  MinDistance: 1.5
+  MaxDistance: 16
+  Pan2D: 0
+  rolloffMode: 1
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1001 &306451363
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10055,7 +10328,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 249437636}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 1371c1a1122e49c38a8ef1b8fbb61194, type: 2}
   sceneMotionSource: {fileID: 1148686086}
   sceneFacing: {x: 0.89100647, y: 0, z: 0.45399067}
   useUnscaledSceneTime: 1
@@ -10113,7 +10386,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 10687753}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 44e38f51910743b0480665057def9c2f, type: 2}
   sceneMotionSource: {fileID: 311614489}
   sceneFacing: {x: -0.6691306, y: 0, z: -0.74314487}
   useUnscaledSceneTime: 1
@@ -10283,7 +10556,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1379545743}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 1371c1a1122e49c38a8ef1b8fbb61194, type: 2}
   sceneMotionSource: {fileID: 1735480565}
   sceneFacing: {x: -0.20791163, y: 0, z: 0.9781476}
   useUnscaledSceneTime: 1
@@ -10486,7 +10759,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: e9a1c20ff2346d362bf24f46d50e8671, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -11035,7 +11308,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 411351195}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 1371c1a1122e49c38a8ef1b8fbb61194, type: 2}
   sceneMotionSource: {fileID: 1758847175}
   sceneFacing: {x: -0.74314487, y: 0, z: -0.6691306}
   useUnscaledSceneTime: 1
@@ -11155,7 +11428,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1228325448}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 2bb5155adf54dbb99b64c81e33b7e947, type: 2}
   sceneMotionSource: {fileID: 397395498}
   sceneFacing: {x: 0.9510565, y: 0, z: 0.30901706}
   useUnscaledSceneTime: 1
@@ -11342,7 +11615,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 2015793012}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 2f012bfd7063af848a6d726b746112cc, type: 2}
   sceneMotionSource: {fileID: 1891247980}
   sceneFacing: {x: -0.9781476, y: 0, z: -0.20791174}
   useUnscaledSceneTime: 1
@@ -11737,7 +12010,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: e9a1c20ff2346d362bf24f46d50e8671, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -12219,7 +12492,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 346164534}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 44e38f51910743b0480665057def9c2f, type: 2}
   sceneMotionSource: {fileID: 1463751932}
   sceneFacing: {x: -0.9986295, y: 0, z: -0.05233603}
   useUnscaledSceneTime: 1
@@ -12937,7 +13210,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7826052a92d57c6379c14d2491b233a7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -13384,6 +13657,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 400518036}
   m_CullTransparentMesh: 1
+--- !u!1 &408022060 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1419745740601176862, guid: 7e82450f6cf79bac7b444e8f72f8946c, type: 3}
+  m_PrefabInstance: {fileID: 1955544264}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &411351193
 GameObject:
   m_ObjectHideFlags: 0
@@ -13450,7 +13728,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 56908e6cd3f30da4cb8c503247c417d7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -14915,7 +15193,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7826052a92d57c6379c14d2491b233a7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -14996,6 +15274,39 @@ CapsuleCollider:
   m_Height: 1.5
   m_Direction: 1
   m_Center: {x: 0, y: 0.75, z: 0}
+--- !u!1 &452263210
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 452263211}
+  m_Layer: 0
+  m_Name: Chapter One World Audio
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &452263211
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 452263210}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 942187501}
+  - {fileID: 1447285151}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &454728262
 GameObject:
   m_ObjectHideFlags: 0
@@ -15062,7 +15373,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 2ffc7ea07afcb54eabc15bc8831392fe, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -15489,7 +15800,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: e9a1c20ff2346d362bf24f46d50e8671, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -16821,7 +17132,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1553304557}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 44e38f51910743b0480665057def9c2f, type: 2}
   sceneMotionSource: {fileID: 1811421700}
   sceneFacing: {x: 0.89100665, y: 0, z: -0.45399028}
   useUnscaledSceneTime: 1
@@ -16935,7 +17246,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 748184529}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 2bb5155adf54dbb99b64c81e33b7e947, type: 2}
   sceneMotionSource: {fileID: 492823162}
   sceneFacing: {x: 0.99862957, y: 0, z: 0.052336097}
   useUnscaledSceneTime: 1
@@ -17399,6 +17710,270 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 505456804}
   m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &507819274
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 507819279}
+  - component: {fileID: 507819278}
+  - component: {fileID: 507819277}
+  - component: {fileID: 507819276}
+  - component: {fileID: 507819275}
+  m_Layer: 0
+  m_Name: Arena Music
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &507819275
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 507819274}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 944f6b7970ec0b02a99dc815f161ca42, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Audio.SceneMusicController
+  player: {fileID: 507819278}
+  loop: {fileID: 8300000, guid: 1b77b82f23958519ea125cc366457994, type: 3}
+  intro: {fileID: 8300000, guid: e83d63a52501233fda235a4854d7dce1, type: 3}
+  stopForCombatMusic: 1
+  storyState: {fileID: 0}
+  waitForSequenceId: 
+  fadeIn: 1.2
+  fadeOut: 0.35
+--- !u!82 &507819276
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 507819274}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 6604645316749204965, guid: c416b18ad4be54f7abec30a030cdcab1, type: 2}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 1
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 64
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!82 &507819277
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 507819274}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 6604645316749204965, guid: c416b18ad4be54f7abec30a030cdcab1, type: 2}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 64
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!114 &507819278
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 507819274}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08392fed01b6627b2a4680a1909327c9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Story.NarrativeMusicPlayer
+  introSource: {fileID: 507819277}
+  loopSource: {fileID: 507819276}
+  musicMixerGroup: {fileID: 6604645316749204965, guid: c416b18ad4be54f7abec30a030cdcab1, type: 2}
+--- !u!4 &507819279
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 507819274}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &508246637
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -17694,7 +18269,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 6c7540c950f78fc9abd40ca63c071133, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -17785,7 +18360,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 2ffc7ea07afcb54eabc15bc8831392fe, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -18045,7 +18620,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: e0bf1fe2166a190659e3da03897ea359, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -18198,7 +18773,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: e9a1c20ff2346d362bf24f46d50e8671, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -18275,7 +18850,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1324093618}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 1371c1a1122e49c38a8ef1b8fbb61194, type: 2}
   sceneMotionSource: {fileID: 584836099}
   sceneFacing: {x: 0.052335985, y: 0, z: 0.99862957}
   useUnscaledSceneTime: 1
@@ -18404,6 +18979,11 @@ PrefabInstance:
 --- !u!4 &545506880 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1541638037446845556, guid: 2751e6793b9c3d2b3b1e61ba5fc0e906, type: 3}
+  m_PrefabInstance: {fileID: 545506879}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &545506881 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 5111377779369639327, guid: 2751e6793b9c3d2b3b1e61ba5fc0e906, type: 3}
   m_PrefabInstance: {fileID: 545506879}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &547881706
@@ -18547,7 +19127,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 6c7540c950f78fc9abd40ca63c071133, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -19333,7 +19913,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 56908e6cd3f30da4cb8c503247c417d7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -19973,7 +20553,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 6c7540c950f78fc9abd40ca63c071133, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -20139,7 +20719,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: e0bf1fe2166a190659e3da03897ea359, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -20216,7 +20796,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1227802239}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: f2ff45cc2d59d2436a74a3f40dc8bd05, type: 2}
   sceneMotionSource: {fileID: 212158000}
   sceneFacing: {x: -0.9986295, y: 0, z: 0.05233586}
   useUnscaledSceneTime: 1
@@ -20288,7 +20868,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: e0bf1fe2166a190659e3da03897ea359, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -20380,6 +20960,11 @@ PrefabInstance:
 --- !u!4 &599394989 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1541638037446845556, guid: 2751e6793b9c3d2b3b1e61ba5fc0e906, type: 3}
+  m_PrefabInstance: {fileID: 599394988}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &599394990 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 5111377779369639327, guid: 2751e6793b9c3d2b3b1e61ba5fc0e906, type: 3}
   m_PrefabInstance: {fileID: 599394988}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &603696470
@@ -20570,6 +21155,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1541638037446845556, guid: 2751e6793b9c3d2b3b1e61ba5fc0e906, type: 3}
   m_PrefabInstance: {fileID: 606431604}
   m_PrefabAsset: {fileID: 0}
+--- !u!23 &606431606 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 5111377779369639327, guid: 2751e6793b9c3d2b3b1e61ba5fc0e906, type: 3}
+  m_PrefabInstance: {fileID: 606431604}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &609707120
 GameObject:
   m_ObjectHideFlags: 0
@@ -20748,7 +21338,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: e0bf1fe2166a190659e3da03897ea359, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -20936,7 +21526,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1919888553}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 2bb5155adf54dbb99b64c81e33b7e947, type: 2}
   sceneMotionSource: {fileID: 1002231885}
   sceneFacing: {x: -0.9781476, y: 0, z: 0.20791163}
   useUnscaledSceneTime: 1
@@ -20994,7 +21584,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1016450781}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 9340595225dd8e3a78ceb26f29cf4790, type: 2}
   sceneMotionSource: {fileID: 1146638152}
   sceneFacing: {x: 0, y: 0, z: -1}
   useUnscaledSceneTime: 1
@@ -21178,7 +21768,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7826052a92d57c6379c14d2491b233a7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -21564,7 +22154,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 28cc77c9bae86eb27bcd4c27bf838de6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -22499,7 +23089,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 5795819dd7f9b4760a2d8a7dff3a7681, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -22763,7 +23353,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: e0bf1fe2166a190659e3da03897ea359, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -22916,7 +23506,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7826052a92d57c6379c14d2491b233a7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -23214,7 +23804,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 754175257}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 5e5834cca7980e34f9467891f130ab96, type: 2}
   sceneMotionSource: {fileID: 151212981}
   sceneFacing: {x: 0, y: 0, z: -1}
   useUnscaledSceneTime: 1
@@ -23926,7 +24516,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1603409657}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 2bb5155adf54dbb99b64c81e33b7e947, type: 2}
   sceneMotionSource: {fileID: 1615640962}
   sceneFacing: {x: -0.4539905, y: 0, z: -0.8910065}
   useUnscaledSceneTime: 1
@@ -23998,7 +24588,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 6c7540c950f78fc9abd40ca63c071133, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -24311,7 +24901,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 2ffc7ea07afcb54eabc15bc8831392fe, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -24493,7 +25083,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 28cc77c9bae86eb27bcd4c27bf838de6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -24570,7 +25160,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1127395940}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 1371c1a1122e49c38a8ef1b8fbb61194, type: 2}
   sceneMotionSource: {fileID: 707792284}
   sceneFacing: {x: 0.45399055, y: 0, z: -0.8910065}
   useUnscaledSceneTime: 1
@@ -24725,7 +25315,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1287754293}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: cf9593dcc6beff3388a44742574c96a2, type: 2}
   sceneMotionSource: {fileID: 1474381728}
   sceneFacing: {x: 0.9510565, y: 0, z: 0.3090171}
   useUnscaledSceneTime: 1
@@ -24783,7 +25373,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1980948819}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 1371c1a1122e49c38a8ef1b8fbb61194, type: 2}
   sceneMotionSource: {fileID: 1727666867}
   sceneFacing: {x: 0.30901697, y: 0, z: 0.95105654}
   useUnscaledSceneTime: 1
@@ -25291,7 +25881,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 2ffc7ea07afcb54eabc15bc8831392fe, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -25382,7 +25972,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 56908e6cd3f30da4cb8c503247c417d7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -25597,7 +26187,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 56908e6cd3f30da4cb8c503247c417d7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -25958,7 +26548,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: e9a1c20ff2346d362bf24f46d50e8671, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -26235,7 +26825,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 6c7540c950f78fc9abd40ca63c071133, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -26503,7 +27093,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1122846134}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 2f012bfd7063af848a6d726b746112cc, type: 2}
   sceneMotionSource: {fileID: 1848027335}
   sceneFacing: {x: -0.95105654, y: 0, z: 0.30901703}
   useUnscaledSceneTime: 1
@@ -26833,7 +27423,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: e9a1c20ff2346d362bf24f46d50e8671, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -27021,7 +27611,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 862843195}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 1371c1a1122e49c38a8ef1b8fbb61194, type: 2}
   sceneMotionSource: {fileID: 2086368862}
   sceneFacing: {x: 0.66913056, y: 0, z: -0.74314487}
   useUnscaledSceneTime: 1
@@ -27079,7 +27669,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1829138115}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 2f012bfd7063af848a6d726b746112cc, type: 2}
   sceneMotionSource: {fileID: 562726991}
   sceneFacing: {x: -0.6691307, y: 0, z: 0.7431448}
   useUnscaledSceneTime: 1
@@ -27199,7 +27789,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1772970323}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: cf9593dcc6beff3388a44742574c96a2, type: 2}
   sceneMotionSource: {fileID: 714530268}
   sceneFacing: {x: -0.45399052, y: 0, z: -0.8910065}
   useUnscaledSceneTime: 1
@@ -27257,7 +27847,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 897263157}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 44e38f51910743b0480665057def9c2f, type: 2}
   sceneMotionSource: {fileID: 98601435}
   sceneFacing: {x: 0.7431448, y: 0, z: -0.6691306}
   useUnscaledSceneTime: 1
@@ -27330,6 +27920,11 @@ PrefabInstance:
 --- !u!4 &843129984 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1541638037446845556, guid: 2751e6793b9c3d2b3b1e61ba5fc0e906, type: 3}
+  m_PrefabInstance: {fileID: 843129983}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &843129985 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 5111377779369639327, guid: 2751e6793b9c3d2b3b1e61ba5fc0e906, type: 3}
   m_PrefabInstance: {fileID: 843129983}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &843553113
@@ -27509,7 +28104,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: e9a1c20ff2346d362bf24f46d50e8671, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -27600,7 +28195,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7826052a92d57c6379c14d2491b233a7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -27989,7 +28584,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 56908e6cd3f30da4cb8c503247c417d7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -28280,7 +28875,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1141454045}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 44e38f51910743b0480665057def9c2f, type: 2}
   sceneMotionSource: {fileID: 823660262}
   sceneFacing: {x: -0.544639, y: 0, z: 0.8386706}
   useUnscaledSceneTime: 1
@@ -28352,7 +28947,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 2ffc7ea07afcb54eabc15bc8831392fe, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -28489,7 +29084,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 218581840}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 1371c1a1122e49c38a8ef1b8fbb61194, type: 2}
   sceneMotionSource: {fileID: 1786059664}
   sceneFacing: {x: 0.83867055, y: 0, z: -0.5446391}
   useUnscaledSceneTime: 1
@@ -28547,7 +29142,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 2045722774}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 1371c1a1122e49c38a8ef1b8fbb61194, type: 2}
   sceneMotionSource: {fileID: 1163623222}
   sceneFacing: {x: -0.8910065, y: 0, z: -0.45399055}
   useUnscaledSceneTime: 1
@@ -28619,7 +29214,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 2ffc7ea07afcb54eabc15bc8831392fe, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -29170,7 +29765,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: e9a1c20ff2346d362bf24f46d50e8671, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -29317,7 +29912,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: e9a1c20ff2346d362bf24f46d50e8671, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -29408,7 +30003,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 2ffc7ea07afcb54eabc15bc8831392fe, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -29777,7 +30372,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 2ffc7ea07afcb54eabc15bc8831392fe, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -29979,7 +30574,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 56908e6cd3f30da4cb8c503247c417d7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -30224,6 +30819,158 @@ MonoBehaviour:
   presentation: {fileID: 203995297}
   showOnMinimap: 1
   showOnZoneMap: 1
+--- !u!1 &942187500
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 942187501}
+  - component: {fileID: 942187503}
+  - component: {fileID: 942187502}
+  m_Layer: 0
+  m_Name: Concordia crowd
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &942187501
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 942187500}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 452263211}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &942187502
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 942187500}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4befe2fe72691b6e79cf9ef1f109b19a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Audio.WorldAmbienceAudio
+  source: {fileID: 942187503}
+  loop: {fileID: 8300000, guid: 7a6154e572f4473b69ebbd3b1b48ce52, type: 3}
+  listenerTarget: {fileID: 1955544265}
+  waterSurfaces: []
+  flow: {fileID: 0}
+  progress: {fileID: 2000000103}
+  stopAfterFlag: 
+  quietVolume: 0.35
+  flowingVolume: 0.35
+  dialogueMultiplier: 0.28
+--- !u!82 &942187503
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 942187500}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 5478695387029247462, guid: c416b18ad4be54f7abec30a030cdcab1, type: 2}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 0
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 0
+  MinDistance: 1.5
+  MaxDistance: 14
+  Pan2D: 0
+  rolloffMode: 1
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &946701151
 GameObject:
   m_ObjectHideFlags: 0
@@ -30509,7 +31256,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 639169434}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 5e5834cca7980e34f9467891f130ab96, type: 2}
   sceneMotionSource: {fileID: 2012171223}
   sceneFacing: {x: 0, y: 0, z: -1}
   useUnscaledSceneTime: 1
@@ -30811,7 +31558,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 6c7540c950f78fc9abd40ca63c071133, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -31185,7 +31932,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 2088362959}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: f2ff45cc2d59d2436a74a3f40dc8bd05, type: 2}
   sceneMotionSource: {fileID: 1026341059}
   sceneFacing: {x: 0.89100647, y: 0, z: 0.45399067}
   useUnscaledSceneTime: 1
@@ -31445,7 +32192,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1283223797}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: f2ff45cc2d59d2436a74a3f40dc8bd05, type: 2}
   sceneMotionSource: {fileID: 275704122}
   sceneFacing: {x: 0.8386705, y: 0, z: -0.54463917}
   useUnscaledSceneTime: 1
@@ -31989,7 +32736,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 001bfd651933163e5bac1fa29728b76a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -32835,7 +33582,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 673030004}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: f2ff45cc2d59d2436a74a3f40dc8bd05, type: 2}
   sceneMotionSource: {fileID: 914119184}
   sceneFacing: {x: 0.30901697, y: 0, z: 0.95105654}
   useUnscaledSceneTime: 1
@@ -32893,7 +33640,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1959674364}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: f2ff45cc2d59d2436a74a3f40dc8bd05, type: 2}
   sceneMotionSource: {fileID: 1641828959}
   sceneFacing: {x: 0.052335985, y: 0, z: 0.9986295}
   useUnscaledSceneTime: 1
@@ -32965,7 +33712,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 2ffc7ea07afcb54eabc15bc8831392fe, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -33143,7 +33890,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 6c7540c950f78fc9abd40ca63c071133, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -33338,7 +34085,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1909900413}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: f2ff45cc2d59d2436a74a3f40dc8bd05, type: 2}
   sceneMotionSource: {fileID: 1978410183}
   sceneFacing: {x: -0.83867055, y: 0, z: 0.54463905}
   useUnscaledSceneTime: 1
@@ -33836,6 +34583,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1541638037446845556, guid: 2751e6793b9c3d2b3b1e61ba5fc0e906, type: 3}
   m_PrefabInstance: {fileID: 1068302304}
   m_PrefabAsset: {fileID: 0}
+--- !u!23 &1068302306 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 5111377779369639327, guid: 2751e6793b9c3d2b3b1e61ba5fc0e906, type: 3}
+  m_PrefabInstance: {fileID: 1068302304}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1069306936
 GameObject:
   m_ObjectHideFlags: 0
@@ -33888,7 +34640,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 576115353}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 1371c1a1122e49c38a8ef1b8fbb61194, type: 2}
   sceneMotionSource: {fileID: 1090131386}
   sceneFacing: {x: -0.83867055, y: 0, z: 0.54463905}
   useUnscaledSceneTime: 1
@@ -34084,7 +34836,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: e0bf1fe2166a190659e3da03897ea359, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -34175,7 +34927,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: e9a1c20ff2346d362bf24f46d50e8671, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -34425,7 +35177,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1962665255}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: f2ff45cc2d59d2436a74a3f40dc8bd05, type: 2}
   sceneMotionSource: {fileID: 1391486014}
   sceneFacing: {x: 0.9510565, y: 0, z: -0.3090172}
   useUnscaledSceneTime: 1
@@ -34483,7 +35235,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 2139137711}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 1371c1a1122e49c38a8ef1b8fbb61194, type: 2}
   sceneMotionSource: {fileID: 850419781}
   sceneFacing: {x: 0.74314475, y: 0, z: 0.6691307}
   useUnscaledSceneTime: 1
@@ -34616,7 +35368,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 550781251}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: cf9593dcc6beff3388a44742574c96a2, type: 2}
   sceneMotionSource: {fileID: 287979920}
   sceneFacing: {x: 0.9781477, y: 0, z: -0.20791146}
   useUnscaledSceneTime: 1
@@ -34730,7 +35482,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1936506834}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: cf9593dcc6beff3388a44742574c96a2, type: 2}
   sceneMotionSource: {fileID: 1716315280}
   sceneFacing: {x: -0.9986295, y: 0, z: -0.052336033}
   useUnscaledSceneTime: 1
@@ -34788,7 +35540,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 930426279}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 2bb5155adf54dbb99b64c81e33b7e947, type: 2}
   sceneMotionSource: {fileID: 1797275723}
   sceneFacing: {x: 0.54463893, y: 0, z: -0.8386706}
   useUnscaledSceneTime: 1
@@ -37559,7 +38311,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 100684143}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: cf9593dcc6beff3388a44742574c96a2, type: 2}
   sceneMotionSource: {fileID: 441026216}
   sceneFacing: {x: 0.8386705, y: 0, z: 0.5446391}
   useUnscaledSceneTime: 1
@@ -37846,7 +38598,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 71049847}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 2f012bfd7063af848a6d726b746112cc, type: 2}
   sceneMotionSource: {fileID: 816205536}
   sceneFacing: {x: -0.4539906, y: 0, z: 0.89100647}
   useUnscaledSceneTime: 1
@@ -37918,7 +38670,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7826052a92d57c6379c14d2491b233a7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -38217,7 +38969,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 56908e6cd3f30da4cb8c503247c417d7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -38370,7 +39122,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 2ffc7ea07afcb54eabc15bc8831392fe, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -38584,7 +39336,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1456797273}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 44e38f51910743b0480665057def9c2f, type: 2}
   sceneMotionSource: {fileID: 501905492}
   sceneFacing: {x: 0.9986295, y: 0, z: 0.052336097}
   useUnscaledSceneTime: 1
@@ -38934,7 +39686,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 56908e6cd3f30da4cb8c503247c417d7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -39025,7 +39777,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: e9a1c20ff2346d362bf24f46d50e8671, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -39485,7 +40237,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1033456574}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 2bb5155adf54dbb99b64c81e33b7e947, type: 2}
   sceneMotionSource: {fileID: 1026665654}
   sceneFacing: {x: 0.83867055, y: 0, z: 0.5446391}
   useUnscaledSceneTime: 1
@@ -39766,7 +40518,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 9396221}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 2bb5155adf54dbb99b64c81e33b7e947, type: 2}
   sceneMotionSource: {fileID: 512741684}
   sceneFacing: {x: -0.7431448, y: 0, z: 0.6691307}
   useUnscaledSceneTime: 1
@@ -39824,7 +40576,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1208088902}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 2bb5155adf54dbb99b64c81e33b7e947, type: 2}
   sceneMotionSource: {fileID: 117194814}
   sceneFacing: {x: -0.99862957, y: 0, z: -0.052336037}
   useUnscaledSceneTime: 1
@@ -40007,7 +40759,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7826052a92d57c6379c14d2491b233a7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -40621,7 +41373,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 844975512}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 2f012bfd7063af848a6d726b746112cc, type: 2}
   sceneMotionSource: {fileID: 2003780823}
   sceneFacing: {x: 0.7431448, y: 0, z: 0.6691307}
   useUnscaledSceneTime: 1
@@ -40755,7 +41507,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 2ffc7ea07afcb54eabc15bc8831392fe, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -40832,7 +41584,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1074613598}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 44e38f51910743b0480665057def9c2f, type: 2}
   sceneMotionSource: {fileID: 1367469813}
   sceneFacing: {x: 0.95105654, y: 0, z: 0.3090171}
   useUnscaledSceneTime: 1
@@ -41001,7 +41753,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1195923426}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 2bb5155adf54dbb99b64c81e33b7e947, type: 2}
   sceneMotionSource: {fileID: 851770691}
   sceneFacing: {x: 0.9781477, y: 0, z: -0.20791146}
   useUnscaledSceneTime: 1
@@ -41059,7 +41811,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 936097928}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 1371c1a1122e49c38a8ef1b8fbb61194, type: 2}
   sceneMotionSource: {fileID: 1660468826}
   sceneFacing: {x: -0.4539906, y: 0, z: 0.8910065}
   useUnscaledSceneTime: 1
@@ -41179,7 +41931,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 793926171}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 1371c1a1122e49c38a8ef1b8fbb61194, type: 2}
   sceneMotionSource: {fileID: 462950373}
   sceneFacing: {x: -0.6691307, y: 0, z: 0.7431448}
   useUnscaledSceneTime: 1
@@ -41251,7 +42003,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 2ffc7ea07afcb54eabc15bc8831392fe, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -41342,7 +42094,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 56908e6cd3f30da4cb8c503247c417d7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -41570,7 +42322,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: e0bf1fe2166a190659e3da03897ea359, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -41661,7 +42413,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 2ffc7ea07afcb54eabc15bc8831392fe, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -41996,7 +42748,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1409457977}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 2f012bfd7063af848a6d726b746112cc, type: 2}
   sceneMotionSource: {fileID: 394961689}
   sceneFacing: {x: -0.9986295, y: 0, z: 0.052335855}
   useUnscaledSceneTime: 1
@@ -42226,7 +42978,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 804876624}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 44e38f51910743b0480665057def9c2f, type: 2}
   sceneMotionSource: {fileID: 298995179}
   sceneFacing: {x: -0.9781476, y: 0, z: 0.20791161}
   useUnscaledSceneTime: 1
@@ -42416,7 +43168,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: e0bf1fe2166a190659e3da03897ea359, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -42618,7 +43370,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 6c7540c950f78fc9abd40ca63c071133, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -42709,7 +43461,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: e9a1c20ff2346d362bf24f46d50e8671, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -42786,7 +43538,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1042838308}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: cf9593dcc6beff3388a44742574c96a2, type: 2}
   sceneMotionSource: {fileID: 1163051781}
   sceneFacing: {x: -0.7431448, y: 0, z: 0.6691307}
   useUnscaledSceneTime: 1
@@ -42900,7 +43652,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1760516457}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: cf9593dcc6beff3388a44742574c96a2, type: 2}
   sceneMotionSource: {fileID: 1920437328}
   sceneFacing: {x: -0.95105654, y: 0, z: -0.30901703}
   useUnscaledSceneTime: 1
@@ -42972,7 +43724,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: e0bf1fe2166a190659e3da03897ea359, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -43063,7 +43815,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 2ffc7ea07afcb54eabc15bc8831392fe, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -43328,7 +44080,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 6c7540c950f78fc9abd40ca63c071133, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -43627,7 +44379,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1072314356}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: f2ff45cc2d59d2436a74a3f40dc8bd05, type: 2}
   sceneMotionSource: {fileID: 432334064}
   sceneFacing: {x: -0.9781476, y: 0, z: -0.20791171}
   useUnscaledSceneTime: 1
@@ -44344,7 +45096,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 56908e6cd3f30da4cb8c503247c417d7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -44483,7 +45235,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 536708331}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 44e38f51910743b0480665057def9c2f, type: 2}
   sceneMotionSource: {fileID: 1309223332}
   sceneFacing: {x: 0.83867055, y: 0, z: 0.5446391}
   useUnscaledSceneTime: 1
@@ -45838,7 +46590,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 56908e6cd3f30da4cb8c503247c417d7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -46168,7 +46920,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1955436487}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: c1fa768225688957dbc55095c4b5fac6, type: 2}
   sceneMotionSource: {fileID: 1106512003}
   sceneFacing: {x: 0, y: 0, z: -1}
   useUnscaledSceneTime: 1
@@ -46389,7 +47141,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: e0bf1fe2166a190659e3da03897ea359, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -46545,7 +47297,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1437779679}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 2f012bfd7063af848a6d726b746112cc, type: 2}
   sceneMotionSource: {fileID: 1189284309}
   sceneFacing: {x: 0.9986295, y: 0, z: -0.052336227}
   useUnscaledSceneTime: 1
@@ -46617,7 +47369,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7826052a92d57c6379c14d2491b233a7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -46819,7 +47571,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7826052a92d57c6379c14d2491b233a7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -46910,7 +47662,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 56908e6cd3f30da4cb8c503247c417d7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -47395,7 +48147,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1675236391}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 2f012bfd7063af848a6d726b746112cc, type: 2}
   sceneMotionSource: {fileID: 1680316663}
   sceneFacing: {x: 0.3090169, y: 0, z: 0.95105654}
   useUnscaledSceneTime: 1
@@ -47523,7 +48275,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7826052a92d57c6379c14d2491b233a7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -47600,7 +48352,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1503612155}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 44e38f51910743b0480665057def9c2f, type: 2}
   sceneMotionSource: {fileID: 321469217}
   sceneFacing: {x: 0.54463893, y: 0, z: -0.8386706}
   useUnscaledSceneTime: 1
@@ -47870,6 +48622,151 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1445639324}
   m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1447285150
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1447285151}
+  - component: {fileID: 1447285153}
+  - component: {fileID: 1447285152}
+  m_Layer: 0
+  m_Name: Ritual stone contact
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1447285151
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1447285150}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 5.2}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 452263211}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1447285152
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1447285150}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df9bea0b297148b068bea97889cdd75b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Audio.ArenaSceneAudio
+  director: {fileID: 205191687}
+  source: {fileID: 1447285153}
+  stoneBreak: {fileID: 8300000, guid: 9f20dff0f81ab366fbb38d5da975ed19, type: 3}
+--- !u!82 &1447285153
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1447285150}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 5478695387029247462, guid: c416b18ad4be54f7abec30a030cdcab1, type: 2}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 0.32
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 0
+  MinDistance: 1.5
+  MaxDistance: 16
+  Pan2D: 0
+  rolloffMode: 1
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &1449251823
 GameObject:
   m_ObjectHideFlags: 0
@@ -47936,7 +48833,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: e0bf1fe2166a190659e3da03897ea359, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -48013,7 +48910,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1662750442}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: cf9593dcc6beff3388a44742574c96a2, type: 2}
   sceneMotionSource: {fileID: 609920186}
   sceneFacing: {x: -0.8386706, y: 0, z: -0.544639}
   useUnscaledSceneTime: 1
@@ -48071,7 +48968,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 191131427}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: f2ff45cc2d59d2436a74a3f40dc8bd05, type: 2}
   sceneMotionSource: {fileID: 138299921}
   sceneFacing: {x: 0.97814757, y: 0, z: 0.20791195}
   useUnscaledSceneTime: 1
@@ -48129,7 +49026,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1415703045}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 1371c1a1122e49c38a8ef1b8fbb61194, type: 2}
   sceneMotionSource: {fileID: 186770495}
   sceneFacing: {x: 0.97814757, y: 0, z: 0.20791197}
   useUnscaledSceneTime: 1
@@ -48187,7 +49084,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1266105517}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: f2ff45cc2d59d2436a74a3f40dc8bd05, type: 2}
   sceneMotionSource: {fileID: 3369422}
   sceneFacing: {x: -0.5446391, y: 0, z: -0.83867055}
   useUnscaledSceneTime: 1
@@ -48259,7 +49156,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: e9a1c20ff2346d362bf24f46d50e8671, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -48398,7 +49295,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 440741574}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 2f012bfd7063af848a6d726b746112cc, type: 2}
   sceneMotionSource: {fileID: 1045954506}
   sceneFacing: {x: 0.8910064, y: 0, z: 0.45399067}
   useUnscaledSceneTime: 1
@@ -48560,7 +49457,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: e9a1c20ff2346d362bf24f46d50e8671, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -48804,7 +49701,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1139359041}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 1371c1a1122e49c38a8ef1b8fbb61194, type: 2}
   sceneMotionSource: {fileID: 383160932}
   sceneFacing: {x: -0.9781476, y: 0, z: -0.20791171}
   useUnscaledSceneTime: 1
@@ -48862,7 +49759,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1471830070}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 44e38f51910743b0480665057def9c2f, type: 2}
   sceneMotionSource: {fileID: 2033559312}
   sceneFacing: {x: -0.95105654, y: 0, z: -0.309017}
   useUnscaledSceneTime: 1
@@ -49297,7 +50194,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: e9a1c20ff2346d362bf24f46d50e8671, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -50238,7 +51135,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1906341876}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 44e38f51910743b0480665057def9c2f, type: 2}
   sceneMotionSource: {fileID: 316267507}
   sceneFacing: {x: -0.052336045, y: 0, z: 0.9986295}
   useUnscaledSceneTime: 1
@@ -50368,7 +51265,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7826052a92d57c6379c14d2491b233a7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -50459,7 +51356,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 6c7540c950f78fc9abd40ca63c071133, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -50612,7 +51509,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 2ffc7ea07afcb54eabc15bc8831392fe, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -50703,7 +51600,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: e9a1c20ff2346d362bf24f46d50e8671, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -50962,7 +51859,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1129820662}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 2bb5155adf54dbb99b64c81e33b7e947, type: 2}
   sceneMotionSource: {fileID: 1820680058}
   sceneFacing: {x: 0.66913056, y: 0, z: 0.7431449}
   useUnscaledSceneTime: 1
@@ -51929,7 +52826,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 2ffc7ea07afcb54eabc15bc8831392fe, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -52020,7 +52917,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 56908e6cd3f30da4cb8c503247c417d7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -52208,7 +53105,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1928853714}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 44e38f51910743b0480665057def9c2f, type: 2}
   sceneMotionSource: {fileID: 699246380}
   sceneFacing: {x: -0.8386706, y: 0, z: -0.544639}
   useUnscaledSceneTime: 1
@@ -52495,7 +53392,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 32297987}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: f2ff45cc2d59d2436a74a3f40dc8bd05, type: 2}
   sceneMotionSource: {fileID: 279964395}
   sceneFacing: {x: -0.4539906, y: 0, z: 0.8910065}
   useUnscaledSceneTime: 1
@@ -52718,7 +53615,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1917112020}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 1371c1a1122e49c38a8ef1b8fbb61194, type: 2}
   sceneMotionSource: {fileID: 557487225}
   sceneFacing: {x: 0.9510565, y: 0, z: -0.30901715}
   useUnscaledSceneTime: 1
@@ -53139,7 +54036,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 588188859}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: cf9593dcc6beff3388a44742574c96a2, type: 2}
   sceneMotionSource: {fileID: 1430205921}
   sceneFacing: {x: -0.9781476, y: 0, z: 0.20791161}
   useUnscaledSceneTime: 1
@@ -53616,7 +54513,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 6c7540c950f78fc9abd40ca63c071133, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -53755,7 +54652,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 260530408}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: cf9593dcc6beff3388a44742574c96a2, type: 2}
   sceneMotionSource: {fileID: 213197291}
   sceneFacing: {x: -0.544639, y: 0, z: 0.8386706}
   useUnscaledSceneTime: 1
@@ -53881,7 +54778,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: e0bf1fe2166a190659e3da03897ea359, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -54020,7 +54917,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1286487353}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 2bb5155adf54dbb99b64c81e33b7e947, type: 2}
   sceneMotionSource: {fileID: 556974398}
   sceneFacing: {x: 0.89100665, y: 0, z: -0.45399028}
   useUnscaledSceneTime: 1
@@ -54092,7 +54989,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7826052a92d57c6379c14d2491b233a7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -55078,7 +55975,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 813808114}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: cf9593dcc6beff3388a44742574c96a2, type: 2}
   sceneMotionSource: {fileID: 47945331}
   sceneFacing: {x: 0.8910066, y: 0, z: -0.45399022}
   useUnscaledSceneTime: 1
@@ -55679,7 +56576,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 966360339}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: cf9593dcc6beff3388a44742574c96a2, type: 2}
   sceneMotionSource: {fileID: 1912710938}
   sceneFacing: {x: -0.8910065, y: 0, z: 0.45399043}
   useUnscaledSceneTime: 1
@@ -56251,7 +57148,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 524547625}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: cf9593dcc6beff3388a44742574c96a2, type: 2}
   sceneMotionSource: {fileID: 503233685}
   sceneFacing: {x: 0.45399055, y: 0, z: 0.8910065}
   useUnscaledSceneTime: 1
@@ -56476,7 +57373,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 875530572}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 2bb5155adf54dbb99b64c81e33b7e947, type: 2}
   sceneMotionSource: {fileID: 542618589}
   sceneFacing: {x: -0.66913056, y: 0, z: -0.74314487}
   useUnscaledSceneTime: 1
@@ -56548,7 +57445,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 2ffc7ea07afcb54eabc15bc8831392fe, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -57097,7 +57994,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 6c7540c950f78fc9abd40ca63c071133, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -57263,7 +58160,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 6c7540c950f78fc9abd40ca63c071133, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -57340,7 +58237,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1546321277}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 2bb5155adf54dbb99b64c81e33b7e947, type: 2}
   sceneMotionSource: {fileID: 1316591551}
   sceneFacing: {x: 0.74314475, y: 0, z: -0.66913074}
   useUnscaledSceneTime: 1
@@ -57885,7 +58782,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7826052a92d57c6379c14d2491b233a7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -58261,7 +59158,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1670466657}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: f2ff45cc2d59d2436a74a3f40dc8bd05, type: 2}
   sceneMotionSource: {fileID: 633614908}
   sceneFacing: {x: 0.9986295, y: 0, z: -0.052336212}
   useUnscaledSceneTime: 1
@@ -58319,7 +59216,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1997009738}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 2bb5155adf54dbb99b64c81e33b7e947, type: 2}
   sceneMotionSource: {fileID: 255328087}
   sceneFacing: {x: 0.45399055, y: 0, z: 0.8910065}
   useUnscaledSceneTime: 1
@@ -58439,7 +59336,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1605262285}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 1371c1a1122e49c38a8ef1b8fbb61194, type: 2}
   sceneMotionSource: {fileID: 2008520269}
   sceneFacing: {x: -0.54463905, y: 0, z: -0.83867055}
   useUnscaledSceneTime: 1
@@ -58671,7 +59568,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 737372881}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: cf9593dcc6beff3388a44742574c96a2, type: 2}
   sceneMotionSource: {fileID: 662962976}
   sceneFacing: {x: 0.54463893, y: 0, z: -0.8386706}
   useUnscaledSceneTime: 1
@@ -58785,7 +59682,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1787316338}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 2f012bfd7063af848a6d726b746112cc, type: 2}
   sceneMotionSource: {fileID: 2009473735}
   sceneFacing: {x: 0.45399055, y: 0, z: -0.8910065}
   useUnscaledSceneTime: 1
@@ -59038,7 +59935,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7826052a92d57c6379c14d2491b233a7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -59332,7 +60229,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7826052a92d57c6379c14d2491b233a7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -59423,7 +60320,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 6c7540c950f78fc9abd40ca63c071133, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -59742,7 +60639,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 670640833}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 8a73611ec6ba58d7983ff7dc781a4931, type: 2}
   sceneMotionSource: {fileID: 332816513}
   sceneFacing: {x: 0, y: 0, z: -1}
   useUnscaledSceneTime: 1
@@ -59833,7 +60730,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1173645704}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 2f012bfd7063af848a6d726b746112cc, type: 2}
   sceneMotionSource: {fileID: 1496833287}
   sceneFacing: {x: 0.9510565, y: 0, z: -0.30901718}
   useUnscaledSceneTime: 1
@@ -59953,7 +60850,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1449251825}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: f2ff45cc2d59d2436a74a3f40dc8bd05, type: 2}
   sceneMotionSource: {fileID: 1254645955}
   sceneFacing: {x: -0.6691307, y: 0, z: 0.7431448}
   useUnscaledSceneTime: 1
@@ -60197,7 +61094,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 525506165}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 2bb5155adf54dbb99b64c81e33b7e947, type: 2}
   sceneMotionSource: {fileID: 315328730}
   sceneFacing: {x: -0.05233605, y: 0, z: 0.99862957}
   useUnscaledSceneTime: 1
@@ -60857,7 +61754,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 2ffc7ea07afcb54eabc15bc8831392fe, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -60948,7 +61845,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 6c7540c950f78fc9abd40ca63c071133, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -61025,7 +61922,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1901296093}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: cf9593dcc6beff3388a44742574c96a2, type: 2}
   sceneMotionSource: {fileID: 631102939}
   sceneFacing: {x: 0.20791179, y: 0, z: 0.9781476}
   useUnscaledSceneTime: 1
@@ -61453,7 +62350,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: e9a1c20ff2346d362bf24f46d50e8671, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -61530,7 +62427,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 2095745555}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: cf9593dcc6beff3388a44742574c96a2, type: 2}
   sceneMotionSource: {fileID: 1928201124}
   sceneFacing: {x: -0.052336045, y: 0, z: 0.9986295}
   useUnscaledSceneTime: 1
@@ -61664,7 +62561,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: e0bf1fe2166a190659e3da03897ea359, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -61984,7 +62881,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 56908e6cd3f30da4cb8c503247c417d7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -62075,7 +62972,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: e0bf1fe2166a190659e3da03897ea359, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -62166,7 +63063,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 2ffc7ea07afcb54eabc15bc8831392fe, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -63025,7 +63922,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 88492331}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 2f012bfd7063af848a6d726b746112cc, type: 2}
   sceneMotionSource: {fileID: 463833882}
   sceneFacing: {x: 0.6691306, y: 0, z: -0.74314487}
   useUnscaledSceneTime: 1
@@ -63097,7 +63994,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: e9a1c20ff2346d362bf24f46d50e8671, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -63300,7 +64197,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 56908e6cd3f30da4cb8c503247c417d7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -63453,7 +64350,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 6c7540c950f78fc9abd40ca63c071133, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -63530,7 +64427,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 786464994}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 2bb5155adf54dbb99b64c81e33b7e947, type: 2}
   sceneMotionSource: {fileID: 1676118145}
   sceneFacing: {x: -0.8910066, y: 0, z: 0.45399043}
   useUnscaledSceneTime: 1
@@ -63948,7 +64845,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 6a2f3fef797672656a8a6f437d0fb943, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -64081,6 +64978,26 @@ SpriteRenderer:
   m_CorrespondingSourceObject: {fileID: 1707594934321808249, guid: 7e82450f6cf79bac7b444e8f72f8946c, type: 3}
   m_PrefabInstance: {fileID: 1955544264}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1955544270
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 408022060}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0826f63e69e1f570db45a4450ae0c9de, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Audio.WorldFootstepAudio
+  source: {fileID: 305114417}
+  clips:
+  - {fileID: 8300000, guid: 2f572991e0433995fb714fc6de8170a1, type: 3}
+  - {fileID: 8300000, guid: ab3c0b096e6a3405eb804cc9bfba62eb, type: 3}
+  - {fileID: 8300000, guid: 6920d98a5f5f4a5e7829b995cf39962d, type: 3}
+  - {fileID: 8300000, guid: 592b0a29966f960598f55e5dab0cd8b4, type: 3}
+  stepDistance: 0.95
+  scriptedApproach: {fileID: 0}
 --- !u!1 &1959674362
 GameObject:
   m_ObjectHideFlags: 0
@@ -64147,7 +65064,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: e0bf1fe2166a190659e3da03897ea359, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -64269,7 +65186,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7826052a92d57c6379c14d2491b233a7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -64360,7 +65277,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: e0bf1fe2166a190659e3da03897ea359, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -64693,7 +65610,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 56908e6cd3f30da4cb8c503247c417d7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -64770,7 +65687,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 535215882}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: f2ff45cc2d59d2436a74a3f40dc8bd05, type: 2}
   sceneMotionSource: {fileID: 937909834}
   sceneFacing: {x: 0.74314475, y: 0, z: 0.6691307}
   useUnscaledSceneTime: 1
@@ -64939,7 +65856,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 2078536253}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 2f012bfd7063af848a6d726b746112cc, type: 2}
   sceneMotionSource: {fileID: 1734486423}
   sceneFacing: {x: -0.8910065, y: 0, z: -0.45399055}
   useUnscaledSceneTime: 1
@@ -65135,7 +66052,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 2ffc7ea07afcb54eabc15bc8831392fe, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -66090,7 +67007,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 56908e6cd3f30da4cb8c503247c417d7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -66570,6 +67487,26 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.7, y: 2, z: 1.7}
   m_Center: {x: 0, y: 0.9, z: 0}
+--- !u!114 &2012171227
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2012171222}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0826f63e69e1f570db45a4450ae0c9de, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Audio.WorldFootstepAudio
+  source: {fileID: 84411340}
+  clips:
+  - {fileID: 8300000, guid: 2f572991e0433995fb714fc6de8170a1, type: 3}
+  - {fileID: 8300000, guid: ab3c0b096e6a3405eb804cc9bfba62eb, type: 3}
+  - {fileID: 8300000, guid: 6920d98a5f5f4a5e7829b995cf39962d, type: 3}
+  - {fileID: 8300000, guid: 592b0a29966f960598f55e5dab0cd8b4, type: 3}
+  stepDistance: 0.95
+  scriptedApproach: {fileID: 205191688}
 --- !u!1001 &2012506843
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -66701,6 +67638,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1541638037446845556, guid: 2751e6793b9c3d2b3b1e61ba5fc0e906, type: 3}
   m_PrefabInstance: {fileID: 2013820193}
   m_PrefabAsset: {fileID: 0}
+--- !u!23 &2013820195 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 5111377779369639327, guid: 2751e6793b9c3d2b3b1e61ba5fc0e906, type: 3}
+  m_PrefabInstance: {fileID: 2013820193}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &2015056178
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -66829,7 +67771,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7826052a92d57c6379c14d2491b233a7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -67197,7 +68139,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1744652625}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 2bb5155adf54dbb99b64c81e33b7e947, type: 2}
   sceneMotionSource: {fileID: 1725469595}
   sceneFacing: {x: -0.8386706, y: 0, z: -0.54463905}
   useUnscaledSceneTime: 1
@@ -67388,7 +68330,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: e0bf1fe2166a190659e3da03897ea359, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -67479,7 +68421,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 6c7540c950f78fc9abd40ca63c071133, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -67612,7 +68554,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 318455460}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 44e38f51910743b0480665057def9c2f, type: 2}
   sceneMotionSource: {fileID: 1115975970}
   sceneFacing: {x: -0.309017, y: 0, z: 0.95105654}
   useUnscaledSceneTime: 1
@@ -67684,7 +68626,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 56908e6cd3f30da4cb8c503247c417d7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -67825,7 +68767,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1404542469}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: f2ff45cc2d59d2436a74a3f40dc8bd05, type: 2}
   sceneMotionSource: {fileID: 464319803}
   sceneFacing: {x: -0.20791161, y: 0, z: 0.9781476}
   useUnscaledSceneTime: 1
@@ -68236,7 +69178,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1217854774}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 1371c1a1122e49c38a8ef1b8fbb61194, type: 2}
   sceneMotionSource: {fileID: 2064063416}
   sceneFacing: {x: -0.99862957, y: 0, z: 0.052335855}
   useUnscaledSceneTime: 1
@@ -68496,7 +69438,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 634153632}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 2f012bfd7063af848a6d726b746112cc, type: 2}
   sceneMotionSource: {fileID: 1499145233}
   sceneFacing: {x: -0.74314487, y: 0, z: -0.6691306}
   useUnscaledSceneTime: 1
@@ -68679,7 +69621,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 6c7540c950f78fc9abd40ca63c071133, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -68907,7 +69849,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7826052a92d57c6379c14d2491b233a7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -69172,7 +70114,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: e0bf1fe2166a190659e3da03897ea359, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -69263,7 +70205,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 6c7540c950f78fc9abd40ca63c071133, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -69340,7 +70282,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 615256902}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: f2ff45cc2d59d2436a74a3f40dc8bd05, type: 2}
   sceneMotionSource: {fileID: 2053544448}
   sceneFacing: {x: -0.74314487, y: 0, z: -0.6691306}
   useUnscaledSceneTime: 1
@@ -69629,7 +70571,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 908883408}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 44e38f51910743b0480665057def9c2f, type: 2}
   sceneMotionSource: {fileID: 253442538}
   sceneFacing: {x: -0.45399052, y: 0, z: -0.8910065}
   useUnscaledSceneTime: 1
@@ -69744,7 +70686,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 786683495}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: 1371c1a1122e49c38a8ef1b8fbb61194, type: 2}
   sceneMotionSource: {fileID: 659881894}
   sceneFacing: {x: 0.99862957, y: 0, z: -0.05233622}
   useUnscaledSceneTime: 1
@@ -69927,7 +70869,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: e0bf1fe2166a190659e3da03897ea359, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -69960,6 +70902,162 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2718698412881221218, guid: 7985c06711ef1bce0b3683828d7fde05, type: 3}
+      propertyPath: fighterVisuals.Array.size
+      value: 19
+      objectReference: {fileID: 0}
+    - target: {fileID: 2718698412881221218, guid: 7985c06711ef1bce0b3683828d7fde05, type: 3}
+      propertyPath: fighterVisuals.Array.data[0].sprites
+      value: 
+      objectReference: {fileID: 11400000, guid: 14d6a3c2a482356fbab0fba22b392b12, type: 2}
+    - target: {fileID: 2718698412881221218, guid: 7985c06711ef1bce0b3683828d7fde05, type: 3}
+      propertyPath: fighterVisuals.Array.data[1].sprites
+      value: 
+      objectReference: {fileID: 11400000, guid: a6abb3c3a076c572297fdd9b3241c771, type: 2}
+    - target: {fileID: 2718698412881221218, guid: 7985c06711ef1bce0b3683828d7fde05, type: 3}
+      propertyPath: fighterVisuals.Array.data[2].sprites
+      value: 
+      objectReference: {fileID: 11400000, guid: 5e5834cca7980e34f9467891f130ab96, type: 2}
+    - target: {fileID: 2718698412881221218, guid: 7985c06711ef1bce0b3683828d7fde05, type: 3}
+      propertyPath: fighterVisuals.Array.data[3].sprites
+      value: 
+      objectReference: {fileID: 11400000, guid: 5e5834cca7980e34f9467891f130ab96, type: 2}
+    - target: {fileID: 2718698412881221218, guid: 7985c06711ef1bce0b3683828d7fde05, type: 3}
+      propertyPath: fighterVisuals.Array.data[4].sprites
+      value: 
+      objectReference: {fileID: 11400000, guid: 8a73611ec6ba58d7983ff7dc781a4931, type: 2}
+    - target: {fileID: 2718698412881221218, guid: 7985c06711ef1bce0b3683828d7fde05, type: 3}
+      propertyPath: fighterVisuals.Array.data[5].sprites
+      value: 
+      objectReference: {fileID: 11400000, guid: 5e5834cca7980e34f9467891f130ab96, type: 2}
+    - target: {fileID: 2718698412881221218, guid: 7985c06711ef1bce0b3683828d7fde05, type: 3}
+      propertyPath: fighterVisuals.Array.data[6].sprites
+      value: 
+      objectReference: {fileID: 11400000, guid: 1a8676250dcf36d569e94bc768630da1, type: 2}
+    - target: {fileID: 2718698412881221218, guid: 7985c06711ef1bce0b3683828d7fde05, type: 3}
+      propertyPath: fighterVisuals.Array.data[7].sprites
+      value: 
+      objectReference: {fileID: 11400000, guid: 90c907e406a1cb4679a1d3c2f02ea208, type: 2}
+    - target: {fileID: 2718698412881221218, guid: 7985c06711ef1bce0b3683828d7fde05, type: 3}
+      propertyPath: fighterVisuals.Array.data[8].sprites
+      value: 
+      objectReference: {fileID: 11400000, guid: 291a844f54349fca6db45f437559821f, type: 2}
+    - target: {fileID: 2718698412881221218, guid: 7985c06711ef1bce0b3683828d7fde05, type: 3}
+      propertyPath: fighterVisuals.Array.data[9].sprites
+      value: 
+      objectReference: {fileID: 11400000, guid: 5e5834cca7980e34f9467891f130ab96, type: 2}
+    - target: {fileID: 2718698412881221218, guid: 7985c06711ef1bce0b3683828d7fde05, type: 3}
+      propertyPath: fighterVisuals.Array.data[10].sprites
+      value: 
+      objectReference: {fileID: 11400000, guid: c88c1cf9852720b0e9a0f54b86d44481, type: 2}
+    - target: {fileID: 2718698412881221218, guid: 7985c06711ef1bce0b3683828d7fde05, type: 3}
+      propertyPath: fighterVisuals.Array.data[11].sprites
+      value: 
+      objectReference: {fileID: 11400000, guid: c88c1cf9852720b0e9a0f54b86d44481, type: 2}
+    - target: {fileID: 2718698412881221218, guid: 7985c06711ef1bce0b3683828d7fde05, type: 3}
+      propertyPath: fighterVisuals.Array.data[12].sprites
+      value: 
+      objectReference: {fileID: 11400000, guid: c88c1cf9852720b0e9a0f54b86d44481, type: 2}
+    - target: {fileID: 2718698412881221218, guid: 7985c06711ef1bce0b3683828d7fde05, type: 3}
+      propertyPath: fighterVisuals.Array.data[13].sprites
+      value: 
+      objectReference: {fileID: 11400000, guid: c88c1cf9852720b0e9a0f54b86d44481, type: 2}
+    - target: {fileID: 2718698412881221218, guid: 7985c06711ef1bce0b3683828d7fde05, type: 3}
+      propertyPath: fighterVisuals.Array.data[14].sprites
+      value: 
+      objectReference: {fileID: 11400000, guid: 76ccda804866d8f208492f39eb1b01c9, type: 2}
+    - target: {fileID: 2718698412881221218, guid: 7985c06711ef1bce0b3683828d7fde05, type: 3}
+      propertyPath: fighterVisuals.Array.data[15].sprites
+      value: 
+      objectReference: {fileID: 11400000, guid: 9da039ba525a5b2d4a0bfcf39757650a, type: 2}
+    - target: {fileID: 2718698412881221218, guid: 7985c06711ef1bce0b3683828d7fde05, type: 3}
+      propertyPath: fighterVisuals.Array.data[16].sprites
+      value: 
+      objectReference: {fileID: 11400000, guid: d0264410424cc929bbbe0f03f8133237, type: 2}
+    - target: {fileID: 2718698412881221218, guid: 7985c06711ef1bce0b3683828d7fde05, type: 3}
+      propertyPath: fighterVisuals.Array.data[17].sprites
+      value: 
+      objectReference: {fileID: 11400000, guid: d0264410424cc929bbbe0f03f8133237, type: 2}
+    - target: {fileID: 2718698412881221218, guid: 7985c06711ef1bce0b3683828d7fde05, type: 3}
+      propertyPath: fighterVisuals.Array.data[18].sprites
+      value: 
+      objectReference: {fileID: 11400000, guid: 42efbc8a8e202ca3bb5a26eae3960ef7, type: 2}
+    - target: {fileID: 2718698412881221218, guid: 7985c06711ef1bce0b3683828d7fde05, type: 3}
+      propertyPath: fighterVisuals.Array.data[0].characterId
+      value: arua
+      objectReference: {fileID: 0}
+    - target: {fileID: 2718698412881221218, guid: 7985c06711ef1bce0b3683828d7fde05, type: 3}
+      propertyPath: fighterVisuals.Array.data[1].characterId
+      value: cheese_blob_c1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2718698412881221218, guid: 7985c06711ef1bce0b3683828d7fde05, type: 3}
+      propertyPath: fighterVisuals.Array.data[2].characterId
+      value: concord_guard
+      objectReference: {fileID: 0}
+    - target: {fileID: 2718698412881221218, guid: 7985c06711ef1bce0b3683828d7fde05, type: 3}
+      propertyPath: fighterVisuals.Array.data[3].characterId
+      value: concord_guard_c1_patrol
+      objectReference: {fileID: 0}
+    - target: {fileID: 2718698412881221218, guid: 7985c06711ef1bce0b3683828d7fde05, type: 3}
+      propertyPath: fighterVisuals.Array.data[4].characterId
+      value: concord_guard_c1_pole
+      objectReference: {fileID: 0}
+    - target: {fileID: 2718698412881221218, guid: 7985c06711ef1bce0b3683828d7fde05, type: 3}
+      propertyPath: fighterVisuals.Array.data[5].characterId
+      value: concord_guard_c1_shield
+      objectReference: {fileID: 0}
+    - target: {fileID: 2718698412881221218, guid: 7985c06711ef1bce0b3683828d7fde05, type: 3}
+      propertyPath: fighterVisuals.Array.data[6].characterId
+      value: infested_chest_c1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2718698412881221218, guid: 7985c06711ef1bce0b3683828d7fde05, type: 3}
+      propertyPath: fighterVisuals.Array.data[7].characterId
+      value: jonah
+      objectReference: {fileID: 0}
+    - target: {fileID: 2718698412881221218, guid: 7985c06711ef1bce0b3683828d7fde05, type: 3}
+      propertyPath: fighterVisuals.Array.data[8].characterId
+      value: kaelo
+      objectReference: {fileID: 0}
+    - target: {fileID: 2718698412881221218, guid: 7985c06711ef1bce0b3683828d7fde05, type: 3}
+      propertyPath: fighterVisuals.Array.data[9].characterId
+      value: ordeal_warrior
+      objectReference: {fileID: 0}
+    - target: {fileID: 2718698412881221218, guid: 7985c06711ef1bce0b3683828d7fde05, type: 3}
+      propertyPath: fighterVisuals.Array.data[10].characterId
+      value: pressure_regulator
+      objectReference: {fileID: 0}
+    - target: {fileID: 2718698412881221218, guid: 7985c06711ef1bce0b3683828d7fde05, type: 3}
+      propertyPath: fighterVisuals.Array.data[11].characterId
+      value: pressure_regulator_c1_maintenance_elite
+      objectReference: {fileID: 0}
+    - target: {fileID: 2718698412881221218, guid: 7985c06711ef1bce0b3683828d7fde05, type: 3}
+      propertyPath: fighterVisuals.Array.data[12].characterId
+      value: pressure_regulator_c1_outlet
+      objectReference: {fileID: 0}
+    - target: {fileID: 2718698412881221218, guid: 7985c06711ef1bce0b3683828d7fde05, type: 3}
+      propertyPath: fighterVisuals.Array.data[13].characterId
+      value: pressure_regulator_c1_patrol
+      objectReference: {fileID: 0}
+    - target: {fileID: 2718698412881221218, guid: 7985c06711ef1bce0b3683828d7fde05, type: 3}
+      propertyPath: fighterVisuals.Array.data[14].characterId
+      value: silar
+      objectReference: {fileID: 0}
+    - target: {fileID: 2718698412881221218, guid: 7985c06711ef1bce0b3683828d7fde05, type: 3}
+      propertyPath: fighterVisuals.Array.data[15].characterId
+      value: tiria
+      objectReference: {fileID: 0}
+    - target: {fileID: 2718698412881221218, guid: 7985c06711ef1bce0b3683828d7fde05, type: 3}
+      propertyPath: fighterVisuals.Array.data[16].characterId
+      value: vein_pulsator
+      objectReference: {fileID: 0}
+    - target: {fileID: 2718698412881221218, guid: 7985c06711ef1bce0b3683828d7fde05, type: 3}
+      propertyPath: fighterVisuals.Array.data[17].characterId
+      value: vein_pulsator_c1_outlet
+      objectReference: {fileID: 0}
+    - target: {fileID: 2718698412881221218, guid: 7985c06711ef1bce0b3683828d7fde05, type: 3}
+      propertyPath: fighterVisuals.Array.data[18].characterId
+      value: water_slime_c1
+      objectReference: {fileID: 0}
     - target: {fileID: 2976530499700991010, guid: 7985c06711ef1bce0b3683828d7fde05, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -70120,7 +71218,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 1543987289}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: cf9593dcc6beff3388a44742574c96a2, type: 2}
   sceneMotionSource: {fileID: 1925189952}
   sceneFacing: {x: 0.66913056, y: 0, z: 0.7431449}
   useUnscaledSceneTime: 1
@@ -70178,7 +71276,7 @@ MonoBehaviour:
   billboardRoot: {fileID: 2029954261}
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
-  animationProfile: {fileID: 11400000, guid: 5180e166cc18157e8969ca69a753bbe6, type: 2}
+  animationProfile: {fileID: 11400000, guid: f2ff45cc2d59d2436a74a3f40dc8bd05, type: 2}
   sceneMotionSource: {fileID: 2085191241}
   sceneFacing: {x: -0.9510565, y: 0, z: 0.30901703}
   useUnscaledSceneTime: 1
@@ -70250,7 +71348,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a44aa7f997f19bfe4ae24364b3475c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 56908e6cd3f30da4cb8c503247c417d7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -70360,945 +71458,3 @@ SceneRoots:
   - {fileID: 1185676419}
   - {fileID: 507819279}
   - {fileID: 452263211}
---- !u!1 &507819274
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 507819279}
-  - component: {fileID: 507819278}
-  - component: {fileID: 507819277}
-  - component: {fileID: 507819276}
-  - component: {fileID: 507819275}
-  m_Layer: 0
-  m_Name: Arena Music
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &507819275
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 507819274}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 944f6b7970ec0b02a99dc815f161ca42, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Audio.SceneMusicController
-  player: {fileID: 507819278}
-  loop: {fileID: 8300000, guid: 1b77b82f23958519ea125cc366457994, type: 3}
-  intro: {fileID: 8300000, guid: e83d63a52501233fda235a4854d7dce1, type: 3}
-  stopForCombatMusic: 1
-  storyState: {fileID: 0}
-  waitForSequenceId: 
-  fadeIn: 1.2
-  fadeOut: 0.35
---- !u!82 &507819276
-AudioSource:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 507819274}
-  m_Enabled: 1
-  serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 6604645316749204965, guid: c416b18ad4be54f7abec30a030cdcab1, type: 2}
-  m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
-  m_PlayOnAwake: 0
-  m_Volume: 1
-  m_Pitch: 1
-  Loop: 1
-  Mute: 0
-  Spatialize: 0
-  SpatializePostEffects: 0
-  Priority: 64
-  DopplerLevel: 1
-  MinDistance: 1
-  MaxDistance: 500
-  Pan2D: 0
-  rolloffMode: 0
-  BypassEffects: 0
-  BypassListenerEffects: 0
-  BypassReverbZones: 0
-  rolloffCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  panLevelCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  spreadCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  reverbZoneMixCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
---- !u!82 &507819277
-AudioSource:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 507819274}
-  m_Enabled: 1
-  serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 6604645316749204965, guid: c416b18ad4be54f7abec30a030cdcab1, type: 2}
-  m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
-  m_PlayOnAwake: 0
-  m_Volume: 1
-  m_Pitch: 1
-  Loop: 0
-  Mute: 0
-  Spatialize: 0
-  SpatializePostEffects: 0
-  Priority: 64
-  DopplerLevel: 1
-  MinDistance: 1
-  MaxDistance: 500
-  Pan2D: 0
-  rolloffMode: 0
-  BypassEffects: 0
-  BypassListenerEffects: 0
-  BypassReverbZones: 0
-  rolloffCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  panLevelCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  spreadCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  reverbZoneMixCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
---- !u!114 &507819278
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 507819274}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 08392fed01b6627b2a4680a1909327c9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Story.NarrativeMusicPlayer
-  introSource: {fileID: 507819277}
-  loopSource: {fileID: 507819276}
-  musicMixerGroup: {fileID: 6604645316749204965, guid: c416b18ad4be54f7abec30a030cdcab1, type: 2}
---- !u!4 &507819279
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 507819274}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &84411338
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 84411339}
-  - component: {fileID: 84411340}
-  m_Layer: 0
-  m_Name: Footsteps - SFX
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &84411339
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 84411338}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 2012171223}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!82 &84411340
-AudioSource:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 84411338}
-  m_Enabled: 1
-  serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 5478695387029247462, guid: c416b18ad4be54f7abec30a030cdcab1, type: 2}
-  m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
-  m_PlayOnAwake: 0
-  m_Volume: 0.13
-  m_Pitch: 1
-  Loop: 0
-  Mute: 0
-  Spatialize: 0
-  SpatializePostEffects: 0
-  Priority: 128
-  DopplerLevel: 0
-  MinDistance: 1.5
-  MaxDistance: 16
-  Pan2D: 0
-  rolloffMode: 1
-  BypassEffects: 0
-  BypassListenerEffects: 0
-  BypassReverbZones: 0
-  rolloffCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  panLevelCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  spreadCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  reverbZoneMixCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
---- !u!1 &305114415
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 305114416}
-  - component: {fileID: 305114417}
-  m_Layer: 0
-  m_Name: Footsteps - SFX
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &305114416
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 305114415}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1955544265}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!82 &305114417
-AudioSource:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 305114415}
-  m_Enabled: 1
-  serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 5478695387029247462, guid: c416b18ad4be54f7abec30a030cdcab1, type: 2}
-  m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
-  m_PlayOnAwake: 0
-  m_Volume: 0.18
-  m_Pitch: 1
-  Loop: 0
-  Mute: 0
-  Spatialize: 0
-  SpatializePostEffects: 0
-  Priority: 128
-  DopplerLevel: 0
-  MinDistance: 1.5
-  MaxDistance: 16
-  Pan2D: 0
-  rolloffMode: 1
-  BypassEffects: 0
-  BypassListenerEffects: 0
-  BypassReverbZones: 0
-  rolloffCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  panLevelCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  spreadCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  reverbZoneMixCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
---- !u!1 &408022060 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1419745740601176862, guid: 7e82450f6cf79bac7b444e8f72f8946c, type: 3}
-  m_PrefabInstance: {fileID: 1955544264}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &452263210
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 452263211}
-  m_Layer: 0
-  m_Name: Chapter One World Audio
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &452263211
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 452263210}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 942187501}
-  - {fileID: 1447285151}
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &942187500
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 942187501}
-  - component: {fileID: 942187503}
-  - component: {fileID: 942187502}
-  m_Layer: 0
-  m_Name: Concordia crowd
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &942187501
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 942187500}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 452263211}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &942187502
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 942187500}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4befe2fe72691b6e79cf9ef1f109b19a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Audio.WorldAmbienceAudio
-  source: {fileID: 942187503}
-  loop: {fileID: 8300000, guid: 7a6154e572f4473b69ebbd3b1b48ce52, type: 3}
-  listenerTarget: {fileID: 1955544265}
-  waterSurfaces: []
-  flow: {fileID: 0}
-  progress: {fileID: 2000000103}
-  stopAfterFlag: 
-  quietVolume: 0.35
-  flowingVolume: 0.35
-  dialogueMultiplier: 0.28
---- !u!82 &942187503
-AudioSource:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 942187500}
-  m_Enabled: 1
-  serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 5478695387029247462, guid: c416b18ad4be54f7abec30a030cdcab1, type: 2}
-  m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
-  m_PlayOnAwake: 0
-  m_Volume: 0
-  m_Pitch: 1
-  Loop: 0
-  Mute: 0
-  Spatialize: 0
-  SpatializePostEffects: 0
-  Priority: 128
-  DopplerLevel: 0
-  MinDistance: 1.5
-  MaxDistance: 14
-  Pan2D: 0
-  rolloffMode: 1
-  BypassEffects: 0
-  BypassListenerEffects: 0
-  BypassReverbZones: 0
-  rolloffCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  panLevelCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  spreadCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  reverbZoneMixCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
---- !u!1 &1447285150
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1447285151}
-  - component: {fileID: 1447285153}
-  - component: {fileID: 1447285152}
-  m_Layer: 0
-  m_Name: Ritual stone contact
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1447285151
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1447285150}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 5.2}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 452263211}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1447285152
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1447285150}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: df9bea0b297148b068bea97889cdd75b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Audio.ArenaSceneAudio
-  director: {fileID: 205191687}
-  source: {fileID: 1447285153}
-  stoneBreak: {fileID: 8300000, guid: 9f20dff0f81ab366fbb38d5da975ed19, type: 3}
---- !u!82 &1447285153
-AudioSource:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1447285150}
-  m_Enabled: 1
-  serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 5478695387029247462, guid: c416b18ad4be54f7abec30a030cdcab1, type: 2}
-  m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
-  m_PlayOnAwake: 0
-  m_Volume: 0.32
-  m_Pitch: 1
-  Loop: 0
-  Mute: 0
-  Spatialize: 0
-  SpatializePostEffects: 0
-  Priority: 128
-  DopplerLevel: 0
-  MinDistance: 1.5
-  MaxDistance: 16
-  Pan2D: 0
-  rolloffMode: 1
-  BypassEffects: 0
-  BypassListenerEffects: 0
-  BypassReverbZones: 0
-  rolloffCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  panLevelCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  spreadCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  reverbZoneMixCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
---- !u!114 &1955544270
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 408022060}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0826f63e69e1f570db45a4450ae0c9de, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Audio.WorldFootstepAudio
-  source: {fileID: 305114417}
-  clips:
-  - {fileID: 8300000, guid: 2f572991e0433995fb714fc6de8170a1, type: 3}
-  - {fileID: 8300000, guid: ab3c0b096e6a3405eb804cc9bfba62eb, type: 3}
-  - {fileID: 8300000, guid: 6920d98a5f5f4a5e7829b995cf39962d, type: 3}
-  - {fileID: 8300000, guid: 592b0a29966f960598f55e5dab0cd8b4, type: 3}
-  stepDistance: 0.95
-  scriptedApproach: {fileID: 0}
---- !u!114 &2012171227
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2012171222}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0826f63e69e1f570db45a4450ae0c9de, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.Audio.WorldFootstepAudio
-  source: {fileID: 84411340}
-  clips:
-  - {fileID: 8300000, guid: 2f572991e0433995fb714fc6de8170a1, type: 3}
-  - {fileID: 8300000, guid: ab3c0b096e6a3405eb804cc9bfba62eb, type: 3}
-  - {fileID: 8300000, guid: 6920d98a5f5f4a5e7829b995cf39962d, type: 3}
-  - {fileID: 8300000, guid: 592b0a29966f960598f55e5dab0cd8b4, type: 3}
-  stepDistance: 0.95
-  scriptedApproach: {fileID: 205191688}
---- !u!23 &83187384 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 5111377779369639327, guid: 2751e6793b9c3d2b3b1e61ba5fc0e906, type: 3}
-  m_PrefabInstance: {fileID: 83187382}
-  m_PrefabAsset: {fileID: 0}
---- !u!23 &194306455 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 5111377779369639327, guid: 2751e6793b9c3d2b3b1e61ba5fc0e906, type: 3}
-  m_PrefabInstance: {fileID: 194306453}
-  m_PrefabAsset: {fileID: 0}
---- !u!23 &250438785 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 5111377779369639327, guid: 2751e6793b9c3d2b3b1e61ba5fc0e906, type: 3}
-  m_PrefabInstance: {fileID: 250438783}
-  m_PrefabAsset: {fileID: 0}
---- !u!23 &545506881 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 5111377779369639327, guid: 2751e6793b9c3d2b3b1e61ba5fc0e906, type: 3}
-  m_PrefabInstance: {fileID: 545506879}
-  m_PrefabAsset: {fileID: 0}
---- !u!23 &599394990 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 5111377779369639327, guid: 2751e6793b9c3d2b3b1e61ba5fc0e906, type: 3}
-  m_PrefabInstance: {fileID: 599394988}
-  m_PrefabAsset: {fileID: 0}
---- !u!23 &606431606 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 5111377779369639327, guid: 2751e6793b9c3d2b3b1e61ba5fc0e906, type: 3}
-  m_PrefabInstance: {fileID: 606431604}
-  m_PrefabAsset: {fileID: 0}
---- !u!23 &843129985 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 5111377779369639327, guid: 2751e6793b9c3d2b3b1e61ba5fc0e906, type: 3}
-  m_PrefabInstance: {fileID: 843129983}
-  m_PrefabAsset: {fileID: 0}
---- !u!23 &1068302306 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 5111377779369639327, guid: 2751e6793b9c3d2b3b1e61ba5fc0e906, type: 3}
-  m_PrefabInstance: {fileID: 1068302304}
-  m_PrefabAsset: {fileID: 0}
---- !u!23 &2013820195 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 5111377779369639327, guid: 2751e6793b9c3d2b3b1e61ba5fc0e906, type: 3}
-  m_PrefabInstance: {fileID: 2013820193}
-  m_PrefabAsset: {fileID: 0}

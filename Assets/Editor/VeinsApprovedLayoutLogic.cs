@@ -181,8 +181,8 @@ namespace DiviniumShardana.Editor
         {
             foreach(var actor in actors){Vector2 p;Vector2 safe;
                 switch(actor.WorldEncounterId){case "gf01_veins_patrol":p=new Vector2(54,138);safe=new Vector2(43,135);break;case "gf01_veins_checkpoint":p=new Vector2(112,97);safe=new Vector2(112,103);break;case "gf01_veins_outlet_guard":p=new Vector2(112,55);safe=new Vector2(109.5f,62);break;case "gf01_veins_maintenance_elite":p=new Vector2(112,117.4f);safe=new Vector2(112,108);break;default:p=actor.name.Contains("Blob")?new Vector2(98,117):new Vector2(58,119);safe=p+Vector2.down*2;break;}
-                actor.transform.SetPositionAndRotation(At(p.x,p.y)+Vector3.up*.025f,Quaternion.identity);var s=new SerializedObject(actor);var point=s.FindProperty("safeReturnPoint").objectReferenceValue as Transform;if(point!=null)point.position=At(safe.x,safe.y)+Vector3.up*.03f;
-                if(actor.WorldEncounterId=="gf01_veins_maintenance_elite")actor.transform.rotation=Quaternion.Euler(0,180,0);
+                actor.transform.SetPositionAndRotation(At(p.x,p.y)+Vector3.up*.025f,actor.WorldEncounterId=="gf01_veins_maintenance_elite"?Quaternion.Euler(0,180,0):Quaternion.identity);
+                var s=new SerializedObject(actor);var point=s.FindProperty("safeReturnPoint").objectReferenceValue as Transform;if(point!=null)point.position=At(safe.x,safe.y)+Vector3.up*.03f;
                 var sprites=actor.GetComponentsInChildren<PlayerSpritePresenter>(true).Select(v=>v.transform.parent).Distinct().ToArray();
                 if(actor.WorldEncounterId=="gf01_veins_patrol")for(int i=0;i<sprites.Length;i++)sprites[i].position=At(54,i==0?135.2f:140.8f);
                 if(actor.WorldEncounterId=="gf01_veins_checkpoint"||actor.WorldEncounterId=="gf01_veins_outlet_guard")for(int i=0;i<sprites.Length;i++)sprites[i].position=At(i==0?109.4f:114.6f,p.y);

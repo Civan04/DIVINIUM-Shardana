@@ -16,6 +16,10 @@ MonoBehaviour:
   presentationMode: 0
   protagonistProfile: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
   visualNovelBackground: {fileID: 0}
+  blackBackdrop: 0
+  blackFadeDuration: 0.8
+  blackRevealNodeId: 
+  blackOpeningHoldDuration: 0
   startNodeId: line_0
   nodes:
   - nodeId: line_0
@@ -24,7 +28,7 @@ MonoBehaviour:
     text:
       tableName: UI_Story
       entryKey: cells.wakeup.01
-      englishFallback: "Dove mi hanno portato? Perch\xE9 mi tengono qui?"
+      englishFallback: Where have they taken me? Why are they keeping me here?
       italianFallback: "Dove mi hanno portato? Perch\xE9 mi tengono qui?"
     speakerEmotion: 0
     protagonistEmotion: 0
@@ -41,7 +45,7 @@ MonoBehaviour:
     text:
       tableName: UI_Story
       entryKey: cells.wakeup.02
-      englishFallback: Devo capire cosa sta succedendo.
+      englishFallback: I need to find out what's happening.
       italianFallback: Devo capire cosa sta succedendo.
     speakerEmotion: 0
     protagonistEmotion: 0

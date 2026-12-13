@@ -270,7 +270,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 29972866552795136
-    m_Localized: Andiamo.
+    m_Localized: Let's go.
     m_Metadata:
       m_Items: []
   - m_Id: 30034557013561344
@@ -294,8 +294,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 30034557424603136
-    m_Localized: In combattimento, ripristina 60 Energia di un personaggio, senza
-      superarne il massimo. Si usa dalla Borsa.
+    m_Localized: In battle, restores 60 Energy to one character without exceeding
+      their maximum. Use it from the Bag.
     m_Metadata:
       m_Items: []
   - m_Id: 30034557563015168
@@ -418,11 +418,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 30381003646668800
-    m_Localized: Blocca il passaggio?
+    m_Localized: Is it blocking the way?
     m_Metadata:
       m_Items: []
   - m_Id: 30381003671834624
-    m_Localized: Solo quello del deposito. Possiamo proseguire.
+    m_Localized: Only the one into the storeroom. We can move on.
     m_Metadata:
       m_Items: []
   - m_Id: 30381003671834625
@@ -447,12 +447,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 30381003671834630
-    m_Localized: Torniamo al bivio.
+    m_Localized: Let's go back to the junction.
     m_Metadata:
       m_Items: []
   - m_Id: 30381003676028928
-    m_Localized: Scheggia bianca - Talismano. Riduce del 15% i danni da Fuoco e Aria
-      ricevuti dal portatore. Si equipaggia fuori combattimento.
+    m_Localized: White Shard - Talisman. Reduces Fire and Air damage taken by the
+      wearer by 15%. Equip it outside battle.
     m_Metadata:
       m_Items: []
   - m_Id: 30471796109578240
@@ -521,7 +521,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 30658109727281152
-    m_Localized: Cerca un riparo presso lo stagno.
+    m_Localized: Find shelter near the lagoon.
     m_Metadata:
       m_Items: []
   - m_Id: 30658109844721664
@@ -622,8 +622,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 30674852138946561
-    m_Localized: "Fine del prototipo del Capitolo I. La strada \xE8 aperta; il Capitolo
-      II non \xE8 ancora disponibile in questa versione."
+    m_Localized: End of the Chapter I prototype. The road is open; Chapter II is
+      not available in this version yet.
     m_Metadata:
       m_Items: []
   - m_Id: 42279676894744576
@@ -825,51 +825,52 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 42279677570027521
-    m_Localized: Sono in due. Ci stanno sbarrando il bordo della vasca.
+    m_Localized: There are two of them. They're blocking the walkway around the basin.
     m_Metadata:
       m_Items: []
   - m_Id: 42279677570027522
-    m_Localized: Fermiamoci.
+    m_Localized: Let's stop here.
     m_Metadata:
       m_Items: []
   - m_Id: 42279677721022464
-    m_Localized: Non ci vengono dietro.
+    m_Localized: They're not following us.
     m_Metadata:
       m_Items: []
   - m_Id: 42279677721022465
-    m_Localized: Restano vicino all'acqua. E continuano a voltarsi verso quel canale.
+    m_Localized: They're staying near the water. And they keep turning towards that
+      channel.
     m_Metadata:
       m_Items: []
   - m_Id: 42279677721022466
-    m_Localized: Andiamo a controllare, senza avvicinarci di nuovo alla vasca.
+    m_Localized: Let's take a look, without going near the basin again.
     m_Metadata:
       m_Items: []
   - m_Id: 42279677867823104
-    m_Localized: "Che odore \xE8?"
+    m_Localized: What's that smell?
     m_Metadata:
       m_Items: []
   - m_Id: 42279677867823105
-    m_Localized: "C'\xE8 una crosta piena di larve sulla canaletta. E si muove."
+    m_Localized: There's a crust full of larvae on the channel. And it's moving.
     m_Metadata:
       m_Items: []
   - m_Id: 42279677867823106
-    m_Localized: "Anche l'acqua si ferma l\xEC."
+    m_Localized: The water stops there too.
     m_Metadata:
       m_Items: []
   - m_Id: 42279677867823107
-    m_Localized: Dobbiamo liberare il passaggio.
+    m_Localized: We need to clear the way.
     m_Metadata:
       m_Items: []
   - m_Id: 42279678018818048
-    m_Localized: L'acqua passa di nuovo.
+    m_Localized: The water is flowing again.
     m_Metadata:
       m_Items: []
   - m_Id: 42279678018818049
-    m_Localized: "Anche il rumore \xE8 cambiato."
+    m_Localized: Even the sound has changed.
     m_Metadata:
       m_Items: []
   - m_Id: 42279678165618688
-    m_Localized: Torniamo alla vasca.
+    m_Localized: Let's go back to the basin.
     m_Metadata:
       m_Items: []
   - m_Id: 42279678320807936
@@ -877,7 +878,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 42279678320807937
-    m_Localized: Altri abitanti dei canali. Questi sembrano tranquilli.
+    m_Localized: More channel dwellers. These ones seem peaceful.
     m_Metadata:
       m_Items: []
   - m_Id: 42279678320807938
@@ -885,27 +886,27 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 42279678320807939
-    m_Localized: Credo che vogliano aiutarci.
+    m_Localized: I think they want to help us.
     m_Metadata:
       m_Items: []
   - m_Id: 42279678320807940
-    m_Localized: Possiamo lasciarli avvicinare.
+    m_Localized: We can let them come closer.
     m_Metadata:
       m_Items: []
   - m_Id: 42279678320807941
-    m_Localized: Non capisco una parola.
+    m_Localized: I don't understand a word.
     m_Metadata:
       m_Items: []
   - m_Id: 42279678320807942
-    m_Localized: Non credo fossero parole.
+    m_Localized: I don't think those were words.
     m_Metadata:
       m_Items: []
   - m_Id: 42279678320807943
-    m_Localized: Il problema era quel canale.
+    m_Localized: That channel was the problem.
     m_Metadata:
       m_Items: []
   - m_Id: 42279678320807944
-    m_Localized: Adesso l'acqua arriva di nuovo alla vasca.
+    m_Localized: The water is reaching the basin again.
     m_Metadata:
       m_Items: []
   - m_Id: 42279678320807945
@@ -913,7 +914,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 42279678320807946
-    m_Localized: Restiamo un momento.
+    m_Localized: Let's stay a moment.
     m_Metadata:
       m_Items: []
   - m_Id: 42279678471802880
@@ -921,7 +922,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 42279678471802881
-    m_Localized: Questa volta non ci sbarrano la strada.
+    m_Localized: They're not blocking our way this time.
     m_Metadata:
       m_Items: []
   - m_Id: 42279678471802882
@@ -929,27 +930,27 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 42279678471802883
-    m_Localized: Credo che vogliano aiutarci.
+    m_Localized: I think they want to help us.
     m_Metadata:
       m_Items: []
   - m_Id: 42279678471802884
-    m_Localized: Possiamo lasciarli avvicinare.
+    m_Localized: We can let them come closer.
     m_Metadata:
       m_Items: []
   - m_Id: 42279678471802885
-    m_Localized: Non capisco una parola.
+    m_Localized: I don't understand a word.
     m_Metadata:
       m_Items: []
   - m_Id: 42279678471802886
-    m_Localized: Non credo fossero parole.
+    m_Localized: I don't think those were words.
     m_Metadata:
       m_Items: []
   - m_Id: 42279678471802887
-    m_Localized: Il problema era quel canale.
+    m_Localized: That channel was the problem.
     m_Metadata:
       m_Items: []
   - m_Id: 42279678471802888
-    m_Localized: Adesso l'acqua arriva di nuovo alla vasca.
+    m_Localized: The water is reaching the basin again.
     m_Metadata:
       m_Items: []
   - m_Id: 42279678471802889
@@ -957,7 +958,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 42279678471802890
-    m_Localized: Restiamo un momento.
+    m_Localized: Let's stay a moment.
     m_Metadata:
       m_Items: []
   - m_Id: 42279678626992128
@@ -965,7 +966,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 42279678626992129
-    m_Localized: Ricevere le cure?
+    m_Localized: Receive healing?
     m_Metadata:
       m_Items: []
   - m_Id: 42279678626992130
@@ -973,44 +974,44 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 42279678626992131
-    m_Localized: Ricevi cure
+    m_Localized: Receive healing
     m_Metadata:
       m_Items: []
   - m_Id: 42279678626992132
-    m_Localized: Non ora
+    m_Localized: Not now
     m_Metadata:
       m_Items: []
   - m_Id: 42279678635380736
-    m_Localized: "C'\xE8 un contenitore sotto l'acqua. Ha un coperchio."
+    m_Localized: There's a container under the water. It has a lid.
     m_Metadata:
       m_Items: []
   - m_Id: 42279678635380737
-    m_Localized: "Lo scarico \xE8 sul bordo. Possiamo abbassare il livello."
+    m_Localized: The drain is at the edge. We can lower the water level.
     m_Metadata:
       m_Items: []
   - m_Id: 42279678639575040
-    m_Localized: "Ora il baule \xE8 raggiungibile."
+    m_Localized: We can reach the chest now.
     m_Metadata:
       m_Items: []
   - m_Id: 42279678643769344
-    m_Localized: La trave occupa tutto il passaggio.
+    m_Localized: The beam is blocking the entire passage.
     m_Metadata:
       m_Items: []
   - m_Id: 42279678643769345
-    m_Localized: Posso sollevarla. Ci sono due appoggi liberi, qui ai lati.
+    m_Localized: I can lift it. There are two free supports on either side.
     m_Metadata:
       m_Items: []
   - m_Id: 42279678643769346
-    m_Localized: E tu come passi?
+    m_Localized: How will you get through?
     m_Metadata:
       m_Items: []
   - m_Id: 42279678643769347
-    m_Localized: "La poso sugli appoggi. Poi non avr\xE0 pi\xF9 bisogno di me."
+    m_Localized: I'll rest it on the supports. Then it won't need me to hold it.
     m_Metadata:
       m_Items: []
   - m_Id: 42279678643769348
-    m_Localized: "Jonah pu\xF2 usare Sostenere sugli ostacoli adatti. Usa il comando
-      Interagisci per avviare l'azione: non serve tenere premuto."
+    m_Localized: Jonah can use Support on suitable obstacles. Use Interact to start
+      the action; there is no need to hold the button.
     m_Metadata:
       m_Items: []
   - m_Id: 42279678798958592
@@ -1042,51 +1043,51 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 42279678807347200
-    m_Localized: Questa volta niente segnalazioni?
+    m_Localized: No alarm this time?
     m_Metadata:
       m_Items: []
   - m_Id: 42279678807347201
-    m_Localized: No. Qui si aprono soltanto le paratie.
+    m_Localized: No. This only opens the gates.
     m_Metadata:
       m_Items: []
   - m_Id: 42279678811541504
-    m_Localized: Questo passaggio torna al Collettore.
+    m_Localized: This passage leads back to the Collector.
     m_Metadata:
       m_Items: []
   - m_Id: 42279678811541505
-    m_Localized: "E il verricello \xE8 finalmente dalla nostra parte."
+    m_Localized: And the winch is finally on our side.
     m_Metadata:
       m_Items: []
   - m_Id: 42279678815735808
-    m_Localized: Se dobbiamo tornare, passiamo di qui.
+    m_Localized: If we need to go back, we'll come this way.
     m_Metadata:
       m_Items: []
   - m_Id: 42279678819930112
-    m_Localized: Abbiamo ordine di riportarvi vivi.
+    m_Localized: We have orders to bring you back alive.
     m_Metadata:
       m_Items: []
   - m_Id: 42279678819930113
-    m_Localized: Dillo anche al tuo compagno.
+    m_Localized: Tell your companion that too.
     m_Metadata:
       m_Items: []
   - m_Id: 42279678819930114
-    m_Localized: Lasciateci passare.
+    m_Localized: Let us through.
     m_Metadata:
       m_Items: []
   - m_Id: 42279678819930115
-    m_Localized: "Il passaggio \xE8 chiuso. Tornate indietro."
+    m_Localized: The passage is closed. Turn back.
     m_Metadata:
       m_Items: []
   - m_Id: 42279678824124416
-    m_Localized: "C'\xE8 qualcosa che si muove l\xEC dentro."
+    m_Localized: Something is moving in there.
     m_Metadata:
       m_Items: []
   - m_Id: 42279678824124417
-    m_Localized: E non sembra contento di sentirci.
+    m_Localized: And it doesn't sound happy to hear us.
     m_Metadata:
       m_Items: []
   - m_Id: 42279678824124418
-    m_Localized: "Il baule si muove. Aprirlo pu\xF2 provocare uno scontro facoltativo."
+    m_Localized: The chest is moving. Opening it may trigger an optional battle.
     m_Metadata:
       m_Items: []
   - m_Id: 42279678824124419
@@ -1094,11 +1095,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 42279678824124420
-    m_Localized: Apri
+    m_Localized: Open
     m_Metadata:
       m_Items: []
   - m_Id: 42279678824124421
-    m_Localized: Non ora
+    m_Localized: Not now
     m_Metadata:
       m_Items: []
   - m_Id: 42279678828318720
@@ -1110,11 +1111,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 42279678832513024
-    m_Localized: Il flusso prosegue dall'altra parte.
+    m_Localized: The flow continues on the other side.
     m_Metadata:
       m_Items: []
   - m_Id: 42279678832513025
-    m_Localized: Verso le Bocche. Andiamo.
+    m_Localized: Towards the Outlets. Let's go.
     m_Metadata:
       m_Items: []
   - m_Id: 42279678836707328
@@ -1178,19 +1179,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 42281586376806400
-    m_Localized: "Il passaggio \xE8 occupato."
+    m_Localized: The passage is blocked.
     m_Metadata:
       m_Items: []
   - m_Id: 42281586401972224
-    m_Localized: Un Regolatore e un Pulsatore. Non si sposteranno da soli.
+    m_Localized: A Regulator and a Pulsator. They won't move out of our way.
     m_Metadata:
       m_Items: []
   - m_Id: 42281586401972225
-    m_Localized: Restami vicino.
+    m_Localized: Stay close to me.
     m_Metadata:
       m_Items: []
   - m_Id: 42281586410360832
-    m_Localized: Quanto manca?
+    m_Localized: How much farther?
     m_Metadata:
       m_Items: []
   - m_Id: 42281586410360833
@@ -1202,27 +1203,27 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 42281586410360835
-    m_Localized: Voglio sentire di nuovo il vento.
+    m_Localized: I want to feel the wind again.
     m_Metadata:
       m_Items: []
   - m_Id: 42281586410360836
-    m_Localized: "Il mare non \xE8 lontano."
+    m_Localized: The sea isn't far.
     m_Metadata:
       m_Items: []
   - m_Id: 42281586410360837
-    m_Localized: Spero sia davvero l'ultima.
+    m_Localized: I hope it really is the last one.
     m_Metadata:
       m_Items: []
   - m_Id: 42281586410360838
-    m_Localized: "L'ultima di queste Vene, s\xEC."
+    m_Localized: The last one in these Veins, yes.
     m_Metadata:
       m_Items: []
   - m_Id: 42281586410360839
-    m_Localized: E fuori? Altre guardie?
+    m_Localized: And outside? More guards?
     m_Metadata:
       m_Items: []
   - m_Id: 42281586410360840
-    m_Localized: "Non posso prometterti che sar\xE0 sicuro. Ma almeno saremo fuori."
+    m_Localized: I can't promise it'll be safe. But at least we'll be outside.
     m_Metadata:
       m_Items: []
   - m_Id: 42281586414555136
@@ -1230,11 +1231,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 42281586418749440
-    m_Localized: Niente salti, questa volta.
+    m_Localized: No jumping this time.
     m_Metadata:
       m_Items: []
   - m_Id: 42281586418749441
-    m_Localized: "Meglio cos\xEC."
+    m_Localized: That's better.
     m_Metadata:
       m_Items: []
   - m_Id: 43532588304273408
@@ -1263,12 +1264,13 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 45515848488030208
-    m_Localized: "Dietro la parete c'\xE8 un corridoio. Gira intorno al tratto crollato."
+    m_Localized: There's a corridor behind the wall. It goes around the collapsed
+      section.
     m_Metadata:
       m_Items: []
   - m_Id: 45515848521584640
-    m_Localized: I vecchi accessi sono ostruiti. Posso sollevare le lastre e fissarle
-      sui fermi.
+    m_Localized: The old entrances are blocked. I can lift the slabs and secure them
+      on the supports.
     m_Metadata:
       m_Items: []
   - m_Id: 46356829332541440
@@ -1285,11 +1287,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 46427741205532674
-    m_Localized: Le Bocche sono oltre questa vasca. Dobbiamo abbassare l'acqua.
+    m_Localized: The Outlets are beyond this basin. We need to lower the water.
     m_Metadata:
       m_Items: []
   - m_Id: 46427741205532675
-    m_Localized: Proviamo il comando.
+    m_Localized: Let's try the control.
     m_Metadata:
       m_Items: []
   - m_Id: 51712293515792384

@@ -18,6 +18,8 @@ MonoBehaviour:
   visualNovelBackground: {fileID: 21300000, guid: 47b9de11e10e4dfda92fa36c682eb06e, type: 3}
   blackBackdrop: 0
   blackFadeDuration: 0.8
+  blackRevealNodeId: 
+  blackOpeningHoldDuration: 0
   startNodeId: line_0
   nodes:
   - nodeId: line_0
@@ -26,7 +28,7 @@ MonoBehaviour:
     text:
       tableName: UI_Story
       entryKey: arena.pact.01
-      englishFallback: Questa arena non deve essere la tua tomba.
+      englishFallback: This arena need not be your grave.
       italianFallback: Questa arena non deve essere la tua tomba.
     speakerEmotion: 0
     protagonistEmotion: 4
@@ -43,7 +45,7 @@ MonoBehaviour:
     text:
       tableName: UI_Story
       entryKey: arena.pact.02
-      englishFallback: Chi parla?
+      englishFallback: Who's speaking?
       italianFallback: Chi parla?
     speakerEmotion: 4
     protagonistEmotion: 0
@@ -60,8 +62,8 @@ MonoBehaviour:
     text:
       tableName: UI_Story
       entryKey: arena.pact.03
-      englishFallback: Non cercarmi sugli spalti. Esiste una vista oltre gli occhi.
-        Posso concedertela.
+      englishFallback: Don't look for me in the stands. There is a sight beyond the
+        eyes. I can grant it to you.
       italianFallback: Non cercarmi sugli spalti. Esiste una vista oltre gli occhi.
         Posso concedertela.
     speakerEmotion: 0
@@ -79,7 +81,7 @@ MonoBehaviour:
     text:
       tableName: UI_Story
       entryKey: arena.pact.04
-      englishFallback: "Pu\xF2 farmi uscire da qui?"
+      englishFallback: Can it get me out of here?
       italianFallback: "Pu\xF2 farmi uscire da qui?"
     speakerEmotion: 0
     protagonistEmotion: 0
@@ -96,8 +98,8 @@ MonoBehaviour:
     text:
       tableName: UI_Story
       entryKey: arena.pact.05
-      englishFallback: "Pu\xF2 mostrarti ci\xF2 che ora ti \xE8 nascosto. Ma la via
-        dovrai aprirla tu."
+      englishFallback: It can show you what is hidden from you now. But you must
+        open the way yourself.
       italianFallback: "Pu\xF2 mostrarti ci\xF2 che ora ti \xE8 nascosto. Ma la via
         dovrai aprirla tu."
     speakerEmotion: 0
@@ -115,7 +117,7 @@ MonoBehaviour:
     text:
       tableName: UI_Story
       entryKey: arena.pact.06
-      englishFallback: Che cosa devo fare?
+      englishFallback: What do I have to do?
       italianFallback: Che cosa devo fare?
     speakerEmotion: 0
     protagonistEmotion: 0
@@ -132,7 +134,7 @@ MonoBehaviour:
     text:
       tableName: UI_Story
       entryKey: arena.pact.07
-      englishFallback: "Accetta il patto, e ti dar\xF2 il potere di tentare."
+      englishFallback: Accept the pact, and I will give you the power to try.
       italianFallback: "Accetta il patto, e ti dar\xF2 il potere di tentare."
     speakerEmotion: 0
     protagonistEmotion: 0
@@ -149,7 +151,7 @@ MonoBehaviour:
     text:
       tableName: UI_Story
       entryKey: arena.pact.08
-      englishFallback: Accetto.
+      englishFallback: I accept.
       italianFallback: Accetto.
     speakerEmotion: 0
     protagonistEmotion: 0

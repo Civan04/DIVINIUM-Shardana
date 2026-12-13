@@ -59,6 +59,9 @@ namespace DiviniumShardana.Editor
                     }
                     Require(covered&&stage.IsActive&&preludeShot&&maskShot,"Missing prelude, distinctive mask or covered handoff.");
                     Require(!entrance.IsPlaying&&!presentation.OpeningMask.gameObject.activeSelf,"Entrance retained a pose/curtain.");
+                    foreach(var slot in stage.PartySlots.Concat(stage.EnemySlots).Where(s=>s.gameObject.activeSelf))
+                        Require(slot.worldPresenter.Renderer.enabled&&!slot.worldPresenter.Renderer.forceRenderingOff&&
+                            slot.worldPresenter.Renderer.gameObject.activeInHierarchy,"Battle fighter was hidden with exploration art: "+slot.name);
                     for(int i=0;i<bodies.Length;i++)Require(Vector3.Distance(bodies[i].localPosition,poses[i].Item1)<.001f&&Quaternion.Angle(bodies[i].localRotation,poses[i].Item2)<.001f&&Vector3.Distance(bodies[i].localScale,poses[i].Item3)<.001f,"Entrance changed the exploration actor permanently.");
                     yield return EntranceShot("Closure_"+entrance.Style+"_Battle");
                     Debug.Log("VEINS ENTRANCE PLAY MODE PASS: "+entrance.Style+"; source="+item.Item1+"; full-black handoff, blocked input, restored visuals, native backdrop.");

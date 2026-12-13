@@ -18,6 +18,8 @@ MonoBehaviour:
   visualNovelBackground: {fileID: 0}
   blackBackdrop: 0
   blackFadeDuration: 0.8
+  blackRevealNodeId: 
+  blackOpeningHoldDuration: 0
   startNodeId: line_0
   nodes:
   - nodeId: line_0
@@ -26,7 +28,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_veins_colony_retreat.0
-      englishFallback: Non ci vengono dietro.
+      englishFallback: They're not following us.
       italianFallback: Non ci vengono dietro.
     speakerEmotion: 0
     protagonistEmotion: 0
@@ -43,8 +45,8 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_veins_colony_retreat.1
-      englishFallback: Restano vicino all'acqua. E continuano a voltarsi verso quel
-        canale.
+      englishFallback: They're staying near the water. And they keep turning towards
+        that channel.
       italianFallback: Restano vicino all'acqua. E continuano a voltarsi verso quel
         canale.
     speakerEmotion: 0
@@ -62,7 +64,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_veins_colony_retreat.2
-      englishFallback: Andiamo a controllare, senza avvicinarci di nuovo alla vasca.
+      englishFallback: Let's take a look, without going near the basin again.
       italianFallback: Andiamo a controllare, senza avvicinarci di nuovo alla vasca.
     speakerEmotion: 0
     protagonistEmotion: 0

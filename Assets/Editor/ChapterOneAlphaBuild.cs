@@ -45,14 +45,16 @@ namespace DiviniumShardana.Editor
                     ("Assets/ThirdParty/InteractiveGrass/LICENSE.txt","InteractiveGrass-CC0.txt"),
                     ("Assets/ThirdParty/InteractiveStylizedWater/LICENSE","InteractiveWater-MIT.txt"),
                     ("Assets/Fonts/Alegreya/OFL.txt","Alegreya-OFL.txt"),
-                    ("Assets/Fonts/Alegraya_Sans_SC/OFL.txt","AlegreyaSansSC-OFL.txt")})
+                    ("Assets/Fonts/Alegraya_Sans_SC/OFL.txt","AlegreyaSansSC-OFL.txt"),
+                    ("Audio/ChapterOneFinaleR2/FluidR3-LICENSE.txt","FluidR3-MIT.txt"),
+                    ("Audio/WorldEffects/ExteriorSources.json","Exterior-Ambience-CC0.json")})
                 {
                     Directory.CreateDirectory(Path.Combine(output,"Licenses"));
                     File.Copy(item.Item1,Path.Combine(output,"Licenses",item.Item2),true);
                 }
                 File.WriteAllText(Path.Combine(output,"README.txt"),
                     "DIVINIUM Shardana - Chapter I alpha\nLinux x86_64\n\nRun DIVINIUM_Shardana.x86_64. Keep the executable, _Data folder and UnityPlayer.so together.\n"+
-                    "Includes Chapter I through Mari Ermi / Sa domu and the departure toward Salinas de Putzu Idu.\nLater chapters and explorable Atlantis are outside this build. Some 2D character artwork is provisional.\n"+
+                    "Includes Chapter I through Mari Ermi / Sa domu and the departure toward Salinas de Putzu Idu.\nLater chapters and explorable Atlantis are outside this build. Includes the approved C1 NPC and creature sprites; Regolatore accepted for this delivery.\n"+
                     "Keyboard, mouse and controller bindings are available in Settings. Existing credits and attributions are accessible from the menu.\n");
                 Debug.Log("C1 STANDALONE BUILD PASSED: "+output);code=0;
             }

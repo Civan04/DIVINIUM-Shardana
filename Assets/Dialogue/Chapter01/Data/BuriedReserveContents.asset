@@ -16,6 +16,10 @@ MonoBehaviour:
   presentationMode: 0
   protagonistProfile: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
   visualNovelBackground: {fileID: 0}
+  blackBackdrop: 0
+  blackFadeDuration: 0.8
+  blackRevealNodeId: 
+  blackOpeningHoldDuration: 0
   startNodeId: end
   nodes:
   - nodeId: end
@@ -29,14 +33,16 @@ MonoBehaviour:
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
+    innerThought: 0
     autoAdvanceDelay: 2
+    minimumAdvanceDelay: 0
     nextNodeId: 
     choices: []
     events: []
   completionMessages:
   - tableName: Dialogue
     entryKey: TXT_ND_C1_009_UI_04
-    englishFallback: In combattimento, ripristina 60 Energia di un personaggio, senza
-      superarne il massimo. Si usa dalla Borsa.
+    englishFallback: In battle, restores 60 Energy to one character without exceeding
+      their maximum. Use it from the Bag.
     italianFallback: In combattimento, ripristina 60 Energia di un personaggio, senza
       superarne il massimo. Si usa dalla Borsa.

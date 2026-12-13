@@ -29,6 +29,12 @@ namespace DiviniumShardana.Audio
         [SerializeField, Range(0, 1)] private float quietVolume = .04f;
         [SerializeField, Range(0, 1)] private float flowingVolume = .12f;
         [SerializeField, Range(0, 1)] private float dialogueMultiplier = .6f;
+        [SerializeField] private bool playDuringNarrative;
+        [SerializeField] private bool daylightOnly;
+        [SerializeField] private Vector2 repeatDelay;
+        private float nextCall;
+        private WorldEnvironmentController environment;
+        [SerializeField] private bool distanceFade;
         public AudioSource Source => source;
         public float TargetVolume { get; private set; }
         private bool loopRequested;
@@ -49,24 +55,33 @@ namespace DiviniumShardana.Audio
         { exploration = state; stopAfterInteraction = interactionId; additionalStopAfterInteraction = additionalInteractionId; drainedVolumeMultiplier=Mathf.Clamp01(residualVolume); }
         public void ConfigureWaterRegions(Bounds[] regions,Transform movingAnchor=null)
         {waterRegions=regions??Array.Empty<Bounds>();waterRegionAnchor=movingAnchor;waterRegionReferencePosition=movingAnchor!=null?movingAnchor.position:Vector3.zero;}
+        public void ConfigureExterior(bool narrative, bool daylight = false, Vector2 calls = default, bool fadeByDistance = false)
+        { playDuringNarrative = narrative; daylightOnly = daylight; repeatDelay = calls; distanceFade = fadeByDistance; nextCall = Time.unscaledTime + 6; }
 
         private void LateUpdate()
         {
             if (source == null) return;
             bool audible = loop != null && !AudioListener.pause && GameSaveSession.IsGameplayReady && !GameSaveSession.IsRestoring &&
                 !LoadingScreen.IsLoading && !CombatController.IsCombatActive && !GameOverController.IsOpen &&
-                !NarrativeSlideshowController.IsPlaying &&
+                (playDuringNarrative || !NarrativeSlideshowController.IsPlaying) && !ChapterOneEndingDirector.IsOpen &&
                 (progress == null || string.IsNullOrEmpty(stopAfterFlag) || !progress.HasFlag(stopAfterFlag));
+            if (daylightOnly)
+            {
+                if (environment == null) environment = FindFirstObjectByType<WorldEnvironmentController>();
+                audible &= environment != null && environment.CurrentPhase != TimeOfDayPhase.Night && environment.CurrentPhase != TimeOfDayPhase.Sunset;
+            }
             bool drained=exploration!=null&&
                 ((!string.IsNullOrEmpty(stopAfterInteraction)&&exploration.IsInteractionCompleted(stopAfterInteraction))||
                  (!string.IsNullOrEmpty(additionalStopAfterInteraction)&&exploration.IsInteractionCompleted(additionalStopAfterInteraction)));
             audible&=!drained||drainedVolumeMultiplier>0;
+            float proximity = 1;
             if(audible && waterRegions.Length>0)
             {
                 float closest=float.PositiveInfinity;
                 var offset=waterRegionAnchor!=null?waterRegionAnchor.position-waterRegionReferencePosition:Vector3.zero;
                 if(listenerTarget!=null)foreach(var region in waterRegions){var moved=new Bounds(region.center+offset,region.size);var point=moved.ClosestPoint(listenerTarget.position);float distance=(point-listenerTarget.position).sqrMagnitude;if(distance<closest){closest=distance;source.transform.position=point;}}
                 audible=closest<source.maxDistance*source.maxDistance;
+                if (distanceFade) proximity = Mathf.SmoothStep(0, 1, 1 - Mathf.Sqrt(closest) / Mathf.Max(.1f, source.maxDistance));
             }
             else if (audible && waterSurfaces.Length > 0)
             {
@@ -82,9 +97,14 @@ namespace DiviniumShardana.Audio
                 audible = closest < source.maxDistance * source.maxDistance;
             }
             float motion = flow == null ? 0 : Mathf.Clamp01(Mathf.Abs(flow.CurrentSpeed) / .035f);
-            TargetVolume = audible ? Mathf.Lerp(quietVolume, flowingVolume, motion) * (drained?drainedVolumeMultiplier:1f) *
+            TargetVolume = audible ? proximity * Mathf.Lerp(quietVolume, flowingVolume, motion) * (drained?drainedVolumeMultiplier:1f) *
                 (DialogueController.IsDialogueActive ? dialogueMultiplier : 1f) : 0;
-            if (audible && !loopRequested)
+            if (repeatDelay.y > 0)
+            {
+                if (audible && Time.unscaledTime >= nextCall && !source.isPlaying)
+                { source.clip = loop; source.loop = false; source.Play(); nextCall = Time.unscaledTime + loop.length + UnityEngine.Random.Range(repeatDelay.x, repeatDelay.y); }
+            }
+            else if (audible && !loopRequested)
             {
                 source.clip = loop; source.loop = true; source.volume = 0; source.Play();
                 loopRequested = true;
@@ -93,7 +113,7 @@ namespace DiviniumShardana.Audio
             if (!audible && source.volume < .0001f) { source.Stop(); loopRequested = false; }
         }
 
-        private void OnEnable() { loopRequested=false; AudioSettings.OnAudioConfigurationChanged+=AudioConfigurationChanged; }
+        private void OnEnable() { loopRequested=false; nextCall = Time.unscaledTime + UnityEngine.Random.Range(6f,12f); AudioSettings.OnAudioConfigurationChanged+=AudioConfigurationChanged; }
         private void AudioConfigurationChanged(bool deviceWasChanged) { if(source!=null)source.Stop();loopRequested=false; }
 
         private void OnDisable()

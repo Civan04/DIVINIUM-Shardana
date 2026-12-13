@@ -236,13 +236,16 @@ namespace DiviniumShardana.Editor.Tests
                 var data = new SerializedObject(actor);
                 Assert.That(data.FindProperty("safeReturnPoint").objectReferenceValue, Is.Not.Null);
                 var safe = (Transform)data.FindProperty("safeReturnPoint").objectReferenceValue;
-                Assert.That(safe.position.x, Is.GreaterThan(actor.transform.position.x + 8f), "Approach now comes from the eastern gallery, before the contact volume.");
-                Assert.That(actor.transform.position.x, Is.GreaterThan(nodes.Single(value => value.name == "Accesso al Presidio delle Bocche").position.x));
+                VeinsApprovedLayoutBuilder.ReadLayout();
+                Assert.That(Vector3.Distance(safe.position, VeinsApprovedLayoutBuilder.At(109.5f,62) + Vector3.up * .03f), Is.LessThan(.001f));
+                Assert.That(safe.position.z, Is.LessThan(actor.transform.position.z - 5), "The approved approach is south of the P contact volume.");
+                Assert.That(actor.transform.position.z, Is.GreaterThan(nodes.Single(value => value.name == "Uscita Nodo").position.z));
                 var visible = actor.GetComponentsInChildren<Renderer>(true).Where(renderer => renderer.enabled &&
                     renderer.GetComponent<DiviniumShardana.Gameplay.CharacterGroundShadow>() == null).ToArray();
                 Assert.That(visible.Length, Is.EqualTo(2));
                 Assert.That(visible.All(renderer => renderer is SpriteRenderer), Is.True);
-                Assert.That(nodes.Single(value => value.name == "Final Dam Controls").GetComponent<StorySequenceInteractable>(), Is.Null);
+                Assert.That(nodes.Select(value => value.GetComponent<ContextualWorldInteractable>()).Single(a => a != null && a.InteractionId == ChapterOneVeinsContentBuilder.DamId.ToLowerInvariant())
+                    .GetComponent<StorySequenceInteractable>(), Is.Null);
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
             var dialogue = AssetDatabase.LoadAssetAtPath<DialogueAsset>("Assets/Dialogue/Chapter01/Data/OutletGuardApproach.asset");

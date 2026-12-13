@@ -1,5 +1,33 @@
 # Sprite dei personaggi - set corrente
 
+## Integrazione del Capitolo I - 13 dicembre 2026
+
+L'autore autorizza l'integrazione dei nuovi sprite per la consegna; il
+Regolatore viene accettato per questa versione senza altri ritocchi artistici.
+`ChapterOneSpriteManifest.json` aggiunge 192 PNG originali e 18 profili:
+Caliel, Chamuel, due guardie, sei varianti dei cittadini, pastore e pecora
+separati, Limarra, Frazigu, baule chiuso/aperto, Regolatore e Pulsatore.
+Il totale runtime, incluso il cast precedente, è di 1592 fotogrammi.
+
+Le guardie hanno idle e camminate a otto direzioni; gli altri nuovi soggetti
+soltanto idle. Guardie e guerriero dell'Ordalia condividono lo stesso set.
+Il pubblico usa le varianti dei cittadini. Le creature sono collegate sia
+all'esplorazione sia ai ritratti e ai profili di combattimento; la trasformazione
+del mimic non aggiunge o ripete ricompense e si riconcilia con il salvataggio.
+
+Regolatore e Pulsatore usano celle native 96x96 e pivot (48,4); gli altri
+64x64 e pivot (32,4). Tutti rimangono a 32 pixel/unità, senza riscalatura
+dell'art. I manichini restano per gli strumenti di sviluppo e come fallback,
+non come aspetto dei personaggi e nemici effettivi del Capitolo I.
+Il prototipo di cursore di Kaelo è respinto e rimosso; il gioco conserva il
+cursore di sistema. Ritratti illustrativi/VN preesistenti non ridisegnati.
+
+Sincronizzazione: `python3 Tools/Art/sync-chapter-one-sprites.py --source
+/percorso/outputs` controlla senza scrivere; `--apply --project /progetto/isolato`
+copia le celle. `ChapterOneSpriteIntegration.Build` configura e collega il
+pacchetto nella copia di verifica, prima del trasferimento controllato.
+Le sezioni seguenti documentano lo stato precedente del 20 ottobre.
+
 Aggiornamento del 20 ottobre 2026 autorizzato dall'autore: sostituiti tutti i vecchi
 sprite overworld, mantenuti ambienti 3D, UI, loghi, fondali e ritratti VN prototipo
 separati. I nuovi PNG sono copiati esattamente dai frame della cartella artistica,

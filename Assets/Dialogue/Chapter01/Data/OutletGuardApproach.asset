@@ -18,6 +18,8 @@ MonoBehaviour:
   visualNovelBackground: {fileID: 0}
   blackBackdrop: 0
   blackFadeDuration: 0.8
+  blackRevealNodeId: 
+  blackOpeningHoldDuration: 0
   startNodeId: line_0
   nodes:
   - nodeId: line_0
@@ -26,8 +28,8 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_outlet_guard_approach.0
-      englishFallback: "Il passaggio \u00e8 occupato."
-      italianFallback: "Il passaggio \u00e8 occupato."
+      englishFallback: The passage is blocked.
+      italianFallback: "Il passaggio \xE8 occupato."
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
@@ -43,7 +45,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_outlet_guard_approach.1
-      englishFallback: Un Regolatore e un Pulsatore. Non si sposteranno da soli.
+      englishFallback: A Regulator and a Pulsator. They won't move out of our way.
       italianFallback: Un Regolatore e un Pulsatore. Non si sposteranno da soli.
     speakerEmotion: 0
     protagonistEmotion: 0
@@ -60,7 +62,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_outlet_guard_approach.2
-      englishFallback: Restami vicino.
+      englishFallback: Stay close to me.
       italianFallback: Restami vicino.
     speakerEmotion: 0
     protagonistEmotion: 0

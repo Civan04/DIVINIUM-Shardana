@@ -18,6 +18,8 @@ MonoBehaviour:
   visualNovelBackground: {fileID: 0}
   blackBackdrop: 0
   blackFadeDuration: 0.8
+  blackRevealNodeId: 
+  blackOpeningHoldDuration: 0
   startNodeId: line_0
   nodes:
   - nodeId: line_0
@@ -26,8 +28,8 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_maintenance_elite_confirmation.0
-      englishFallback: "C'\u00e8 qualcosa che si muove l\u00ec dentro."
-      italianFallback: "C'\u00e8 qualcosa che si muove l\u00ec dentro."
+      englishFallback: Something is moving in there.
+      italianFallback: "C'\xE8 qualcosa che si muove l\xEC dentro."
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
@@ -43,7 +45,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_maintenance_elite_confirmation.1
-      englishFallback: E non sembra contento di sentirci.
+      englishFallback: And it doesn't sound happy to hear us.
       italianFallback: E non sembra contento di sentirci.
     speakerEmotion: 0
     protagonistEmotion: 0
@@ -60,8 +62,8 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_maintenance_elite_confirmation.2
-      englishFallback: "Il baule si muove. Aprirlo pu\u00f2 provocare uno scontro facoltativo."
-      italianFallback: "Il baule si muove. Aprirlo pu\u00f2 provocare uno scontro facoltativo."
+      englishFallback: The chest is moving. Opening it may trigger an optional battle.
+      italianFallback: "Il baule si muove. Aprirlo pu\xF2 provocare uno scontro facoltativo."
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
@@ -90,7 +92,7 @@ MonoBehaviour:
     - text:
         tableName: Dialogue
         entryKey: ven26.gf01_maintenance_elite_confirmation.accept
-        englishFallback: Apri
+        englishFallback: Open
         italianFallback: Apri
       protagonistEmotion: 0
       nextNodeId: accepted
@@ -98,7 +100,7 @@ MonoBehaviour:
     - text:
         tableName: Dialogue
         entryKey: ven26.gf01_maintenance_elite_confirmation.decline
-        englishFallback: Non ora
+        englishFallback: Not now
         italianFallback: Non ora
       protagonistEmotion: 0
       nextNodeId: declined

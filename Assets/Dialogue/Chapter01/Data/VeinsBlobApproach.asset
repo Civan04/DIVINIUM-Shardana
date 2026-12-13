@@ -18,6 +18,8 @@ MonoBehaviour:
   visualNovelBackground: {fileID: 0}
   blackBackdrop: 0
   blackFadeDuration: 0.8
+  blackRevealNodeId: 
+  blackOpeningHoldDuration: 0
   startNodeId: line_0
   nodes:
   - nodeId: line_0
@@ -26,8 +28,8 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_veins_blob_approach.0
-      englishFallback: "Che odore \u00e8?"
-      italianFallback: "Che odore \u00e8?"
+      englishFallback: What's that smell?
+      italianFallback: "Che odore \xE8?"
     speakerEmotion: 5
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
@@ -43,8 +45,8 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_veins_blob_approach.1
-      englishFallback: "C'\u00e8 una crosta piena di larve sulla canaletta. E si muove."
-      italianFallback: "C'\u00e8 una crosta piena di larve sulla canaletta. E si muove."
+      englishFallback: There's a crust full of larvae on the channel. And it's moving.
+      italianFallback: "C'\xE8 una crosta piena di larve sulla canaletta. E si muove."
     speakerEmotion: 5
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
@@ -60,8 +62,8 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_veins_blob_approach.2
-      englishFallback: "Anche l'acqua si ferma l\u00ec."
-      italianFallback: "Anche l'acqua si ferma l\u00ec."
+      englishFallback: The water stops there too.
+      italianFallback: "Anche l'acqua si ferma l\xEC."
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
@@ -77,7 +79,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_veins_blob_approach.3
-      englishFallback: Dobbiamo liberare il passaggio.
+      englishFallback: We need to clear the way.
       italianFallback: Dobbiamo liberare il passaggio.
     speakerEmotion: 0
     protagonistEmotion: 0

@@ -1,0 +1,15 @@
+{
+  "seconds": 115.99995464852607,
+  "peak_dbfs": -9.380067922717796,
+  "rms_dbfs": -23.000000163307437,
+  "clipped_samples": 0,
+  "finite": true,
+  "final_sample": 0.0,
+  "render_engine": "FluidSynth 2.3.4",
+  "source_soundfont_sha256": "74594e8f4250680adf590507a306655a299935343583256f3b722c48a1bc1cb0",
+  "master_sha256": "730e5e732ca20e1c7b12de1919a091ff2c2de02baf8ac58b4440b2458a00fb1d",
+  "listening_sha256": "0223855652018ae5ac2f73de95e0e9b583fff798d9163df6277fdd8c03a535c8",
+  "postprocessing": "Six-second release tail, two-second tail fade, one static whole-track gain; listening MP3 encoded from the identical FLAC master, no extra normalization.",
+  "static_gain_db": 27.146018880651532,
+  "status": "technical_render_verified_artistic_approval_pending"
+}

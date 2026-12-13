@@ -291,8 +291,8 @@ namespace DiviniumShardana.Editor.Tests
             foreach (bool gamepad in new[] { false, true })
             {
                 var rows = settings.FindProperty("references").FindPropertyRelative(gamepad ? "controllerBindingRows" : "keyboardBindingRows");
-                Assert.That(rows.arraySize, Is.EqualTo(gamepad ? 10 : 14));
-                for (int i = rows.arraySize - 3; i < rows.arraySize; i++)
+                Assert.That(rows.arraySize, Is.EqualTo(gamepad ? 11 : 15));
+                for (int i = rows.arraySize - 4; i < rows.arraySize; i++)
                 {
                     var row = rows.GetArrayElementAtIndex(i);
                     Assert.That(row.FindPropertyRelative("rebindButton").objectReferenceValue, Is.Not.Null);

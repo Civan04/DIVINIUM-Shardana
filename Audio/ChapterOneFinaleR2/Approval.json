@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-05",
+  "status": "listening_approved_runtime_integrated",
+  "author_direction_approval": "Queste quattro definizioni mi convincono, quindi per me possono andare.",
+  "author_creation_request": "Crea le quattro colonne sonore e risolvi questo fatto di Jonah.",
+  "author_listening_approval": "si approvo tutte e quattro le canzoni",
+  "contexts": ["Shore", "MariErmi", "Shelter", "Credits"],
+  "listening_approved": true,
+  "runtime_integrated": true,
+  "runtime_manifest": "Audio/ChapterOneFinaleR2/Runtime.json",
+  "integration_note": "Integrated and verified in Unity as revision r33. The existing r32 executable is unchanged; the next distributable build is a separate checklist step.",
+  "previous_rejected_master_folder": "Audio/ChapterOneFinale",
+  "policy": "The author approved all four recordings after listening. The approved recordings now supply the final scenes, with dedicated shore dialogue/reveal segments, streaming loops, crossfades and separate Music/SFX routing. Original MIDI, score events, FLAC masters and listening MP3 files are preserved."
+}

@@ -18,6 +18,8 @@ MonoBehaviour:
   visualNovelBackground: {fileID: 0}
   blackBackdrop: 0
   blackFadeDuration: 0.8
+  blackRevealNodeId: 
+  blackOpeningHoldDuration: 0
   startNodeId: line_0
   nodes:
   - nodeId: line_0
@@ -26,8 +28,8 @@ MonoBehaviour:
     text:
       tableName: UI_Story
       entryKey: arena.introduction.01
-      englishFallback: Cittadini di Atlantide, vi do il benvenuto alla duecentoquarantasettesima
-        Ordalia della Concordia.
+      englishFallback: Citizens of Atlantis, welcome to the two hundred and forty-seventh
+        Ordeal of Concord.
       italianFallback: Cittadini di Atlantide, vi do il benvenuto alla duecentoquarantasettesima
         Ordalia della Concordia.
     speakerEmotion: 0
@@ -45,8 +47,8 @@ MonoBehaviour:
     text:
       tableName: UI_Story
       entryKey: arena.introduction.02
-      englishFallback: "Ancora una volta, la nostra citt\xE0 si riunisce per custodire
-        la pace che ci \xE8 stata affidata."
+      englishFallback: Once again, our city gathers to safeguard the peace entrusted
+        to us.
       italianFallback: "Ancora una volta, la nostra citt\xE0 si riunisce per custodire
         la pace che ci \xE8 stata affidata."
     speakerEmotion: 0
@@ -64,8 +66,8 @@ MonoBehaviour:
     text:
       tableName: UI_Story
       entryKey: arena.introduction.03
-      englishFallback: "Il tributo \xE8 pronto. Che affronti la prova con fermezza,
-        per il bene di Atlantide."
+      englishFallback: The tribute is ready. Let him face the trial with resolve,
+        for the good of Atlantis.
       italianFallback: "Il tributo \xE8 pronto. Che affronti la prova con fermezza,
         per il bene di Atlantide."
     speakerEmotion: 0
@@ -83,7 +85,7 @@ MonoBehaviour:
     text:
       tableName: UI_Story
       entryKey: arena.introduction.04
-      englishFallback: Che la Concordia continui a proteggerci. La prova abbia inizio.
+      englishFallback: May Concord continue to protect us. Let the trial begin.
       italianFallback: Che la Concordia continui a proteggerci. La prova abbia inizio.
     speakerEmotion: 0
     protagonistEmotion: 0

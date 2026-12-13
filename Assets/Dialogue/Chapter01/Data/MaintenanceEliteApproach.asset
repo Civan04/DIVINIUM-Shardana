@@ -16,6 +16,10 @@ MonoBehaviour:
   presentationMode: 0
   protagonistProfile: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
   visualNovelBackground: {fileID: 0}
+  blackBackdrop: 0
+  blackFadeDuration: 0.8
+  blackRevealNodeId: 
+  blackOpeningHoldDuration: 0
   startNodeId: TXT_ND_C1_012_04
   nodes:
   - nodeId: TXT_ND_C1_012_04
@@ -24,12 +28,14 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: TXT_ND_C1_012_04
-      englishFallback: Blocca il passaggio?
+      englishFallback: Is it blocking the way?
       italianFallback: Blocca il passaggio?
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
+    innerThought: 0
     autoAdvanceDelay: 2
+    minimumAdvanceDelay: 0
     nextNodeId: TXT_ND_C1_012_05
     choices: []
     events: []
@@ -39,12 +45,14 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: TXT_ND_C1_012_05
-      englishFallback: Solo quello del deposito. Possiamo proseguire.
+      englishFallback: Only the one into the storeroom. We can move on.
       italianFallback: Solo quello del deposito. Possiamo proseguire.
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
+    innerThought: 0
     autoAdvanceDelay: 2
+    minimumAdvanceDelay: 0
     nextNodeId: end
     choices: []
     events: []
@@ -59,7 +67,9 @@ MonoBehaviour:
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
+    innerThought: 0
     autoAdvanceDelay: 2
+    minimumAdvanceDelay: 0
     nextNodeId: 
     choices: []
     events: []

@@ -18,6 +18,8 @@ MonoBehaviour:
   visualNovelBackground: {fileID: 0}
   blackBackdrop: 0
   blackFadeDuration: 0.8
+  blackRevealNodeId: 
+  blackOpeningHoldDuration: 0
   startNodeId: line_0
   nodes:
   - nodeId: line_0
@@ -26,7 +28,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_return_gear_approach.0
-      englishFallback: Questo passaggio torna al Collettore.
+      englishFallback: This passage leads back to the Collector.
       italianFallback: Questo passaggio torna al Collettore.
     speakerEmotion: 0
     protagonistEmotion: 0
@@ -43,8 +45,8 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_return_gear_approach.1
-      englishFallback: "E il verricello \u00e8 finalmente dalla nostra parte."
-      italianFallback: "E il verricello \u00e8 finalmente dalla nostra parte."
+      englishFallback: And the winch is finally on our side.
+      italianFallback: "E il verricello \xE8 finalmente dalla nostra parte."
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}

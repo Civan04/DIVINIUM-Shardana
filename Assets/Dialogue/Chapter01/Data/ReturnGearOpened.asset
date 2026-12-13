@@ -18,6 +18,8 @@ MonoBehaviour:
   visualNovelBackground: {fileID: 0}
   blackBackdrop: 0
   blackFadeDuration: 0.8
+  blackRevealNodeId: 
+  blackOpeningHoldDuration: 0
   startNodeId: line_0
   nodes:
   - nodeId: line_0
@@ -26,7 +28,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_return_gear_opened.0
-      englishFallback: Se dobbiamo tornare, passiamo di qui.
+      englishFallback: If we need to go back, we'll come this way.
       italianFallback: Se dobbiamo tornare, passiamo di qui.
     speakerEmotion: 0
     protagonistEmotion: 0

@@ -37,12 +37,14 @@ class FinaleAudioTests(unittest.TestCase):
                     self.assertEqual(source.getparams()[:3], (2, 2, 44100))
                     self.assertAlmostEqual(source.getnframes() / 44100, 8 * ROWS * SPEEDS[cue] / 60, places=5)
 
-    def test_no_preview_assets_or_unapproved_status(self):
+    def test_rejected_archive_is_not_artistically_approved(self):
         runtime = ROOT / "Assets/Audio/Music/ChapterOneFinale"
         self.assertEqual(sorted(p.name for p in runtime.glob("*.wav")), sorted(c + "_Loop.wav" for c in SPEEDS))
         for cue in SPEEDS:
             manifest = json.loads((ROOT / "Audio/ChapterOneFinale" / cue / (cue + "_Track.json")).read_text())
-            self.assertIn("not_artistic_approval", manifest["status"])
+            self.assertEqual("rejected_by_author_not_for_runtime", manifest["status"])
+        approval = json.loads((ROOT / "Audio/ChapterOneFinale/Approval.json").read_text())
+        self.assertEqual(approval["status"], "rejected_by_author_not_for_runtime")
 
 
 if __name__ == "__main__":

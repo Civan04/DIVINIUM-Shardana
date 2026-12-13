@@ -222,15 +222,16 @@ namespace DiviniumShardana.Editor.Tests
                 Assert.That(actor.TriggerMode, Is.EqualTo(WorldEncounterTriggerMode.Interaction)); Assert.That(actor.RespawnMode, Is.EqualTo(WorldEncounterRespawnMode.None));
                 Assert.That(data.FindProperty("safeReturnPoint").objectReferenceValue, Is.Not.Null);
                 var safe = (UnityEngine.Transform)data.FindProperty("safeReturnPoint").objectReferenceValue;
-                Assert.That(safe.position.z, Is.GreaterThan(12.75f), "Spawn must clear the serialized checkpoint barrier before world observers reopen it.");
+                VeinsApprovedLayoutBuilder.ReadLayout();
+                Assert.That(UnityEngine.Vector3.Distance(safe.position, VeinsApprovedLayoutBuilder.At(112,108) + UnityEngine.Vector3.up * .03f), Is.LessThan(.001f));
+                Assert.That(safe.position.z, Is.GreaterThan(actor.transform.position.z + 8), "Recovery must remain outside M and its interaction area.");
                 Assert.That(data.FindProperty("confirmationDialogue").objectReferenceValue, Is.Not.Null);
                 Assert.That(data.FindProperty("approachDialogue").objectReferenceValue, Is.Null);
                 var conditions = data.FindProperty("activationConditions").FindPropertyRelative("conditions");
                 Assert.That(conditions.arraySize, Is.EqualTo(1));
                 Assert.That(conditions.GetArrayElementAtIndex(0).FindPropertyRelative("key").stringValue, Is.EqualTo(ChapterOneVeinsContentBuilder.CheckpointId));
-                Assert.That(actor.transform.position, Is.EqualTo(new UnityEngine.Vector3(75, .025f, 48)));
-                Assert.That(FinalVeinsLayoutSaveMigration.GroundAt(75, 48, out float floor), Is.True);
-                Assert.That(floor, Is.EqualTo(.025f));
+                Assert.That(UnityEngine.Vector3.Distance(actor.transform.position, VeinsApprovedLayoutBuilder.At(112,117.4f) + UnityEngine.Vector3.up * .025f), Is.LessThan(.001f));
+                Assert.That(VeinsApprovedLayoutBuilder.Height(112,117.4f), Is.EqualTo(-4.5f));
                 Assert.That(actor.GetComponent<WorldChestPresentation>(), Is.Not.Null);
                 Assert.That(actor.Encounter.Enemies.Single().Enemy.EnemyId, Is.EqualTo("infested_chest_c1"));
             }

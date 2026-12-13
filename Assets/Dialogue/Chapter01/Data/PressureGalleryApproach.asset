@@ -18,6 +18,8 @@ MonoBehaviour:
   visualNovelBackground: {fileID: 0}
   blackBackdrop: 0
   blackFadeDuration: 0.8
+  blackRevealNodeId: 
+  blackOpeningHoldDuration: 0
   startNodeId: line_0
   nodes:
   - nodeId: line_0
@@ -26,7 +28,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_pressure_gallery_approach.0
-      englishFallback: La trave occupa tutto il passaggio.
+      englishFallback: The beam is blocking the entire passage.
       italianFallback: La trave occupa tutto il passaggio.
     speakerEmotion: 0
     protagonistEmotion: 0
@@ -43,7 +45,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_pressure_gallery_approach.1
-      englishFallback: Posso sollevarla. Ci sono due appoggi liberi, qui ai lati.
+      englishFallback: I can lift it. There are two free supports on either side.
       italianFallback: Posso sollevarla. Ci sono due appoggi liberi, qui ai lati.
     speakerEmotion: 0
     protagonistEmotion: 0
@@ -60,7 +62,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_pressure_gallery_approach.2
-      englishFallback: E tu come passi?
+      englishFallback: How will you get through?
       italianFallback: E tu come passi?
     speakerEmotion: 0
     protagonistEmotion: 0
@@ -77,8 +79,10 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_pressure_gallery_approach.3
-      englishFallback: "La poso sugli appoggi. Poi non avr\u00e0 pi\u00f9 bisogno di me."
-      italianFallback: "La poso sugli appoggi. Poi non avr\u00e0 pi\u00f9 bisogno di me."
+      englishFallback: I'll rest it on the supports. Then it won't need me to hold
+        it.
+      italianFallback: "La poso sugli appoggi. Poi non avr\xE0 pi\xF9 bisogno di
+        me."
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
@@ -108,5 +112,7 @@ MonoBehaviour:
   completionMessages:
   - tableName: Dialogue
     entryKey: ven26.support.help
-    englishFallback: "Jonah pu\u00f2 usare Sostenere sugli ostacoli adatti. Usa il comando Interagisci per avviare l'azione: non serve tenere premuto."
-    italianFallback: "Jonah pu\u00f2 usare Sostenere sugli ostacoli adatti. Usa il comando Interagisci per avviare l'azione: non serve tenere premuto."
+    englishFallback: Jonah can use Support on suitable obstacles. Use Interact to
+      start the action; there is no need to hold the button.
+    italianFallback: "Jonah pu\xF2 usare Sostenere sugli ostacoli adatti. Usa il
+      comando Interagisci per avviare l'azione: non serve tenere premuto."

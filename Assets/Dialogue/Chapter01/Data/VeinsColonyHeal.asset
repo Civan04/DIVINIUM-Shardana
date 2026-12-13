@@ -18,6 +18,8 @@ MonoBehaviour:
   visualNovelBackground: {fileID: 0}
   blackBackdrop: 0
   blackFadeDuration: 0.8
+  blackRevealNodeId: 
+  blackOpeningHoldDuration: 0
   startNodeId: line_0
   nodes:
   - nodeId: line_0
@@ -43,7 +45,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_veins_colony_heal.1
-      englishFallback: Ricevere le cure?
+      englishFallback: Receive healing?
       italianFallback: Ricevere le cure?
     speakerEmotion: 0
     protagonistEmotion: 0
@@ -73,7 +75,7 @@ MonoBehaviour:
     - text:
         tableName: Dialogue
         entryKey: ven26.gf01_veins_colony_heal.accept
-        englishFallback: Ricevi cure
+        englishFallback: Receive healing
         italianFallback: Ricevi cure
       protagonistEmotion: 0
       nextNodeId: accepted
@@ -81,7 +83,7 @@ MonoBehaviour:
     - text:
         tableName: Dialogue
         entryKey: ven26.gf01_veins_colony_heal.decline
-        englishFallback: Non ora
+        englishFallback: Not now
         italianFallback: Non ora
       protagonistEmotion: 0
       nextNodeId: declined

@@ -28,7 +28,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_dam_approach.0
-      englishFallback: Quanto manca?
+      englishFallback: How much farther?
       italianFallback: Quanto manca?
     speakerEmotion: 0
     protagonistEmotion: 0
@@ -45,7 +45,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.approved.DamApproach.line_1
-      englishFallback: Le Bocche sono oltre questa vasca. Dobbiamo abbassare l'acqua.
+      englishFallback: The Outlets are beyond this basin. We need to lower the water.
       italianFallback: Le Bocche sono oltre questa vasca. Dobbiamo abbassare l'acqua.
     speakerEmotion: 0
     protagonistEmotion: 0
@@ -75,7 +75,7 @@ MonoBehaviour:
     - text:
         tableName: Dialogue
         entryKey: ven26.gf01_dam_approach.3
-        englishFallback: Voglio sentire di nuovo il vento.
+        englishFallback: I want to feel the wind again.
         italianFallback: Voglio sentire di nuovo il vento.
       protagonistEmotion: 2
       nextNodeId: line_3
@@ -83,7 +83,7 @@ MonoBehaviour:
     - text:
         tableName: Dialogue
         entryKey: ven26.gf01_dam_approach.5
-        englishFallback: Spero sia davvero l'ultima.
+        englishFallback: I hope it really is the last one.
         italianFallback: Spero sia davvero l'ultima.
       protagonistEmotion: 0
       nextNodeId: line_5
@@ -91,7 +91,7 @@ MonoBehaviour:
     - text:
         tableName: Dialogue
         entryKey: ven26.gf01_dam_approach.7
-        englishFallback: E fuori? Altre guardie?
+        englishFallback: And outside? More guards?
         italianFallback: E fuori? Altre guardie?
       protagonistEmotion: 0
       nextNodeId: line_7
@@ -103,7 +103,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_dam_approach.3
-      englishFallback: Voglio sentire di nuovo il vento.
+      englishFallback: I want to feel the wind again.
       italianFallback: Voglio sentire di nuovo il vento.
     speakerEmotion: 2
     protagonistEmotion: 0
@@ -120,8 +120,8 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_dam_approach.4
-      englishFallback: "Il mare non \u00e8 lontano."
-      italianFallback: "Il mare non \u00e8 lontano."
+      englishFallback: The sea isn't far.
+      italianFallback: "Il mare non \xE8 lontano."
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
@@ -137,7 +137,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_dam_approach.5
-      englishFallback: Spero sia davvero l'ultima.
+      englishFallback: I hope it really is the last one.
       italianFallback: Spero sia davvero l'ultima.
     speakerEmotion: 0
     protagonistEmotion: 0
@@ -154,8 +154,8 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_dam_approach.6
-      englishFallback: "L'ultima di queste Vene, s\u00ec."
-      italianFallback: "L'ultima di queste Vene, s\u00ec."
+      englishFallback: The last one in these Veins, yes.
+      italianFallback: "L'ultima di queste Vene, s\xEC."
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
@@ -171,7 +171,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_dam_approach.7
-      englishFallback: E fuori? Altre guardie?
+      englishFallback: And outside? More guards?
       italianFallback: E fuori? Altre guardie?
     speakerEmotion: 0
     protagonistEmotion: 0
@@ -188,8 +188,9 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_dam_approach.8
-      englishFallback: "Non posso prometterti che sar\u00e0 sicuro. Ma almeno saremo fuori."
-      italianFallback: "Non posso prometterti che sar\u00e0 sicuro. Ma almeno saremo fuori."
+      englishFallback: I can't promise it'll be safe. But at least we'll be outside.
+      italianFallback: "Non posso prometterti che sar\xE0 sicuro. Ma almeno saremo
+        fuori."
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}
@@ -205,7 +206,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.approved.DamApproach.line_9
-      englishFallback: Proviamo il comando.
+      englishFallback: Let's try the control.
       italianFallback: Proviamo il comando.
     speakerEmotion: 0
     protagonistEmotion: 0

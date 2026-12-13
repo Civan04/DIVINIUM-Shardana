@@ -19,6 +19,8 @@ namespace DiviniumShardana.Editor.Tests
             foreach (string character in CurrentCharacterSpriteBuilder.Characters)
                 Assert.That(manifest.entries.Count(e => e.character == character), Is.EqualTo(character == "Mannequin" ? 32 : 228), character);
             var expected = new HashSet<string>(manifest.entries.Select(e => e.assetPath));
+            var c1 = JsonUtility.FromJson<CurrentCharacterSpriteBuilder.Manifest>(File.ReadAllText(ChapterOneSpriteIntegration.ManifestPath));
+            expected.UnionWith(c1.entries.Select(e => e.assetPath));
             CollectionAssert.AreEquivalent(expected,
                 Directory.GetFiles("Assets/Art/Characters", "*.png", SearchOption.AllDirectories).Select(p => p.Replace('\\', '/')));
             foreach (var entry in manifest.entries)

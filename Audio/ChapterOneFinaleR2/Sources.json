@@ -1,0 +1,20 @@
+{
+  "score_origin": "Four original, separately authored MIDI scores and arrangements; no melody, harmony table or PCM copied from the rejected finale generator or from Veins.",
+  "editable_format": "Standard MIDI File type 1, named instrumental tracks, section markers and explicit note releases; Score.json contains the authored events.",
+  "renderer": "FluidSynth 2.3.4, offline memory rendering; no audio driver or system output used during export",
+  "soundfont": {
+    "name": "FluidR3 GM",
+    "author": "Frank Wen",
+    "copyright": "Copyright (c) 2000-2002, 2008 Frank Wen",
+    "license": "MIT",
+    "license_file": "FluidR3-LICENSE.txt",
+    "source": "https://sources.debian.org/src/fluid-soundfont/3.1-5.3/",
+    "license_source": "https://sources.debian.org/src/fluid-soundfont/3.1-5.3/COPYING/",
+    "installed_input": "/usr/share/sounds/sf2/FluidR3_GM.sf2",
+    "sha256": "74594e8f4250680adf590507a306655a299935343583256f3b722c48a1bc1cb0",
+    "redistributed_in_this_folder": false
+  },
+  "approval_record": "Audio/ChapterOneFinaleR2/Approval.json",
+  "runtime_manifest": "Audio/ChapterOneFinaleR2/Runtime.json",
+  "not_claimed": ["A live orchestral performance", "Authentic Sardinian field recordings", "A fresh full-chapter standalone verification in revision r33"]
+}

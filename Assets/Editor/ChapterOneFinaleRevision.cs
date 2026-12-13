@@ -100,6 +100,7 @@ namespace DiviniumShardana.Editor
             foreach (var t in nodes.Where(t => t != null && t.name == "SaDomuWallLamp").OrderBy(t => t.position.x))
                 t.position = new Vector3(lamp++ == 0 ? -.5f : 6.5f, 1.8f, 5.975f);
             Persist(scene);
+            ShelterCompanionRevision.Apply();
         }
         private static void GroundObject(Transform item, float height)
         {

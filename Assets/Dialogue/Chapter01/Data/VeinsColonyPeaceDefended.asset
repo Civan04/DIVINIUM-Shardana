@@ -18,6 +18,8 @@ MonoBehaviour:
   visualNovelBackground: {fileID: 0}
   blackBackdrop: 0
   blackFadeDuration: 0.8
+  blackRevealNodeId: 
+  blackOpeningHoldDuration: 0
   startNodeId: line_0
   nodes:
   - nodeId: line_0
@@ -43,7 +45,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_veins_peace_defended.1
-      englishFallback: Questa volta non ci sbarrano la strada.
+      englishFallback: They're not blocking our way this time.
       italianFallback: Questa volta non ci sbarrano la strada.
     speakerEmotion: 0
     protagonistEmotion: 0
@@ -73,7 +75,7 @@ MonoBehaviour:
     - text:
         tableName: Dialogue
         entryKey: ven26.gf01_veins_peace_defended.3
-        englishFallback: Credo che vogliano aiutarci.
+        englishFallback: I think they want to help us.
         italianFallback: Credo che vogliano aiutarci.
       protagonistEmotion: 0
       nextNodeId: line_3
@@ -81,7 +83,7 @@ MonoBehaviour:
     - text:
         tableName: Dialogue
         entryKey: ven26.gf01_veins_peace_defended.5
-        englishFallback: Non capisco una parola.
+        englishFallback: I don't understand a word.
         italianFallback: Non capisco una parola.
       protagonistEmotion: 0
       nextNodeId: line_5
@@ -89,7 +91,7 @@ MonoBehaviour:
     - text:
         tableName: Dialogue
         entryKey: ven26.gf01_veins_peace_defended.7
-        englishFallback: Il problema era quel canale.
+        englishFallback: That channel was the problem.
         italianFallback: Il problema era quel canale.
       protagonistEmotion: 0
       nextNodeId: line_7
@@ -101,7 +103,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_veins_peace_defended.3
-      englishFallback: Credo che vogliano aiutarci.
+      englishFallback: I think they want to help us.
       italianFallback: Credo che vogliano aiutarci.
     speakerEmotion: 0
     protagonistEmotion: 0
@@ -118,7 +120,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_veins_peace_defended.4
-      englishFallback: Possiamo lasciarli avvicinare.
+      englishFallback: We can let them come closer.
       italianFallback: Possiamo lasciarli avvicinare.
     speakerEmotion: 0
     protagonistEmotion: 0
@@ -135,7 +137,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_veins_peace_defended.5
-      englishFallback: Non capisco una parola.
+      englishFallback: I don't understand a word.
       italianFallback: Non capisco una parola.
     speakerEmotion: 0
     protagonistEmotion: 0
@@ -152,7 +154,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_veins_peace_defended.6
-      englishFallback: Non credo fossero parole.
+      englishFallback: I don't think those were words.
       italianFallback: Non credo fossero parole.
     speakerEmotion: 0
     protagonistEmotion: 0
@@ -169,7 +171,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_veins_peace_defended.7
-      englishFallback: Il problema era quel canale.
+      englishFallback: That channel was the problem.
       italianFallback: Il problema era quel canale.
     speakerEmotion: 0
     protagonistEmotion: 0
@@ -186,7 +188,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_veins_peace_defended.8
-      englishFallback: Adesso l'acqua arriva di nuovo alla vasca.
+      englishFallback: The water is reaching the basin again.
       italianFallback: Adesso l'acqua arriva di nuovo alla vasca.
     speakerEmotion: 0
     protagonistEmotion: 0
@@ -220,7 +222,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_veins_peace_defended.10
-      englishFallback: Restiamo un momento.
+      englishFallback: Let's stay a moment.
       italianFallback: Restiamo un momento.
     speakerEmotion: 1
     protagonistEmotion: 0

@@ -18,6 +18,8 @@ MonoBehaviour:
   visualNovelBackground: {fileID: 0}
   blackBackdrop: 1
   blackFadeDuration: 0.8
+  blackRevealNodeId: 
+  blackOpeningHoldDuration: 0
   startNodeId: line_0
   nodes:
   - nodeId: line_0
@@ -26,7 +28,7 @@ MonoBehaviour:
     text:
       tableName: UI_Story
       entryKey: arena.court.01
-      englishFallback: Guardie, riprendete il fuggitivo. Lo voglio vivo.
+      englishFallback: Guards, recapture the fugitive. I want him alive.
       italianFallback: Guardie, riprendete il fuggitivo. Lo voglio vivo.
     speakerEmotion: 3
     protagonistEmotion: 4
@@ -43,8 +45,8 @@ MonoBehaviour:
     text:
       tableName: UI_Story
       entryKey: arena.court.02
-      englishFallback: "Forse potremmo invitarlo a risalire. Spiegargli che c'\xE8
-        stato un malinteso\u2026"
+      englishFallback: Perhaps we could invite him back up. Explain that there's
+        been a misunderstanding...
       italianFallback: "Forse potremmo invitarlo a risalire. Spiegargli che c'\xE8
         stato un malinteso\u2026"
     speakerEmotion: 4
@@ -62,8 +64,8 @@ MonoBehaviour:
     text:
       tableName: UI_Story
       entryKey: arena.court.03
-      englishFallback: "Si \xE8 gettato sotto l'arena, Chamuel. Le sue intenzioni
-        mi sembrano piuttosto chiare."
+      englishFallback: He threw himself beneath the arena, Chamuel. His intentions
+        seem quite clear to me.
       italianFallback: "Si \xE8 gettato sotto l'arena, Chamuel. Le sue intenzioni
         mi sembrano piuttosto chiare."
     speakerEmotion: 0

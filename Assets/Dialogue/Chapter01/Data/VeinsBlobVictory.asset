@@ -18,6 +18,8 @@ MonoBehaviour:
   visualNovelBackground: {fileID: 0}
   blackBackdrop: 0
   blackFadeDuration: 0.8
+  blackRevealNodeId: 
+  blackOpeningHoldDuration: 0
   startNodeId: line_0
   nodes:
   - nodeId: line_0
@@ -26,7 +28,7 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_veins_blob_victory.0
-      englishFallback: L'acqua passa di nuovo.
+      englishFallback: The water is flowing again.
       italianFallback: L'acqua passa di nuovo.
     speakerEmotion: 0
     protagonistEmotion: 0
@@ -43,8 +45,8 @@ MonoBehaviour:
     text:
       tableName: Dialogue
       entryKey: ven26.gf01_veins_blob_victory.1
-      englishFallback: "Anche il rumore \u00e8 cambiato."
-      italianFallback: "Anche il rumore \u00e8 cambiato."
+      englishFallback: Even the sound has changed.
+      italianFallback: "Anche il rumore \xE8 cambiato."
     speakerEmotion: 0
     protagonistEmotion: 0
     backgroundOverride: {fileID: 0}

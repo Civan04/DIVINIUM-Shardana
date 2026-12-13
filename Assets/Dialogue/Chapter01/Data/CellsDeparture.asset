@@ -16,6 +16,10 @@ MonoBehaviour:
   presentationMode: 0
   protagonistProfile: {fileID: 11400000, guid: e1579a471ba697b329d446d7e051f2ba, type: 2}
   visualNovelBackground: {fileID: 0}
+  blackBackdrop: 0
+  blackFadeDuration: 0.8
+  blackRevealNodeId: 
+  blackOpeningHoldDuration: 0
   startNodeId: line_0
   nodes:
   - nodeId: line_0
@@ -24,7 +28,7 @@ MonoBehaviour:
     text:
       tableName: UI_Story
       entryKey: cells.departure.01
-      englishFallback: "Dove mi trovo? Perch\xE9 mi tenete qui?"
+      englishFallback: Where am I? Why are you keeping me here?
       italianFallback: "Dove mi trovo? Perch\xE9 mi tenete qui?"
     speakerEmotion: 0
     protagonistEmotion: 0
@@ -41,8 +45,7 @@ MonoBehaviour:
     text:
       tableName: UI_Story
       entryKey: cells.departure.02
-      englishFallback: Ad Atlantide. La regina Cleito ti ha scelto come prossimo
-        tributo.
+      englishFallback: In Atlantis. Queen Cleito has chosen you as the next tribute.
       italianFallback: Ad Atlantide. La regina Cleito ti ha scelto come prossimo
         tributo.
     speakerEmotion: 0
@@ -60,7 +63,7 @@ MonoBehaviour:
     text:
       tableName: UI_Story
       entryKey: cells.departure.03
-      englishFallback: E per questo mi rinchiudete?
+      englishFallback: And that's why you've locked me up?
       italianFallback: E per questo mi rinchiudete?
     speakerEmotion: 0
     protagonistEmotion: 0
@@ -77,7 +80,7 @@ MonoBehaviour:
     text:
       tableName: UI_Story
       entryKey: cells.departure.04
-      englishFallback: "Non sei qui per una punizione. \xC8 un onore essere scelti."
+      englishFallback: You're not here as a punishment. It is an honour to be chosen.
       italianFallback: "Non sei qui per una punizione. \xC8 un onore essere scelti."
     speakerEmotion: 0
     protagonistEmotion: 0
@@ -94,7 +97,7 @@ MonoBehaviour:
     text:
       tableName: UI_Story
       entryKey: cells.departure.05
-      englishFallback: Io non ho scelto niente.
+      englishFallback: I didn't choose any of this.
       italianFallback: Io non ho scelto niente.
     speakerEmotion: 0
     protagonistEmotion: 0
@@ -111,7 +114,7 @@ MonoBehaviour:
     text:
       tableName: UI_Story
       entryKey: cells.departure.06
-      englishFallback: La regina lo ha fatto per te. Reputati fortunato.
+      englishFallback: The queen did this for you. Consider yourself fortunate.
       italianFallback: La regina lo ha fatto per te. Reputati fortunato.
     speakerEmotion: 0
     protagonistEmotion: 0
@@ -128,7 +131,7 @@ MonoBehaviour:
     text:
       tableName: UI_Story
       entryKey: cells.departure.07
-      englishFallback: "Su, rallegrati. \xC8 ora di andare."
+      englishFallback: Come on, cheer up. It's time to go.
       italianFallback: "Su, rallegrati. \xC8 ora di andare."
     speakerEmotion: 0
     protagonistEmotion: 0
