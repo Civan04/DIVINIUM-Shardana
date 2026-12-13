@@ -27,8 +27,28 @@ chiusure previste per il primo capitolo.
 
 ## Giocare
 
-La build locale Linux x86_64 viene generata in `Builds/Alpha_C1_R35_Linux/`,
-cartella esclusa da Git. Clonare il repository non scarica un eseguibile.
+**[Scarica il Capitolo I - Alpha 0.1.0](https://github.com/Civan04/DIVINIUM-Shardana/releases/tag/v0.1.0-alpha.1)**
+
+La prerelease contiene il gioco pronto da avviare per **Linux x86_64**.
+Non serve Unity. Windows e macOS non sono inclusi in questa distribuzione.
+Il repository è attualmente **privato**: per vedere e scaricare la release
+serve l'accesso al progetto.
+
+1. Scaricare [l'archivio Linux](https://github.com/Civan04/DIVINIUM-Shardana/releases/download/v0.1.0-alpha.1/DIVINIUM_Shardana-0.1.0-alpha.1-linux-x86_64.tar.gz)
+   dagli allegati della release, non **Source code (zip/tar.gz)**.
+2. Estrarre tutta la cartella, senza spostare soltanto l'eseguibile.
+3. Aprire la cartella estratta e avviare `./DIVINIUM_Shardana.x86_64`.
+   Se i permessi sono stati persi: `chmod +x DIVINIUM_Shardana.x86_64`.
+
+Per controllare il download, scaricare anche
+[SHA256SUMS.txt](https://github.com/Civan04/DIVINIUM-Shardana/releases/download/v0.1.0-alpha.1/SHA256SUMS.txt)
+e usare `sha256sum -c SHA256SUMS.txt` nella cartella dei due file.
+Le [note della versione](Docs/Releases/v0.1.0-alpha.1.md) riportano contenuti,
+prove e limiti noti. È un'alfa per valutazione e playtest, non una versione finale.
+
+Le build e gli archivi restano esclusi dalla cronologia Git e sono distribuiti
+come allegati delle release. Clonare il repository scarica i sorgenti, non
+un eseguibile. La build locale originale è in `Builds/Alpha_C1_R35_Linux/`.
 
 Avviare `DIVINIUM_Shardana.x86_64` mantenendo accanto la cartella
 `DIVINIUM_Shardana_Data`, `UnityPlayer.so` e gli altri file generati.
@@ -103,6 +123,8 @@ l'integrazione degli ultimi sprite e le verifiche di consegna nel
 Le verifiche tecniche non sostituiscono l'approvazione artistica dell'autore
 o una prova su altri computer e controller fisici. Il Regolatore è accettato
 per questa consegna, con eventuali rifiniture rinviate.
+Una chiusura isolata durante il collaudo non è stata riprodotta nelle prove
+conclusive: la causa resta non identificata, non dichiarata risolta.
 
 ## Crediti
 
