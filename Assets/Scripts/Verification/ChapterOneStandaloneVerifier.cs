@@ -345,8 +345,20 @@ namespace DiviniumShardana.Verification
             var music=FindFirstObjectByType<ChapterOneFinalMusic>();
             if(music!=null && music.HasAssignedCues)
             {
-                yield return Wait(()=>music.IsPlaying,"Dedicated finale cue is not playing.");
-                Debug.Log("C1 NATIVE MUSIC: "+name+" -> "+music.CurrentCue.name);
+                var preparation=FindFirstObjectByType<WorldPreparationInteractable>();
+                var ending=FindFirstObjectByType<ChapterOneEndingDirector>();
+                bool silence=preparation!=null&&(!preparation.IsPreparedVisually||preparation.IsPreparing)||
+                    ending!=null&&ChapterOneEndingDirector.IsOpen&&(ending.IsCommitted||ending.IsWaitingForSave);
+                if(silence)
+                {
+                    yield return Wait(()=>music.CurrentCue==null&&!music.IsPlaying,"Expected narrative silence retained music.");
+                    Debug.Log("C1 NATIVE MUSIC: "+name+" -> intentional silence");
+                }
+                else
+                {
+                    yield return Wait(()=>music.CurrentCue!=null&&music.IsPlaying,"Dedicated finale cue is not playing.");
+                    Debug.Log("C1 NATIVE MUSIC: "+name+" -> "+music.CurrentCue.name);
+                }
             }
             string path=Path.Combine(folder,"Native_"+name+".png");if(File.Exists(path))File.Delete(path);
             yield return Delay(.15f);ScreenCapture.CaptureScreenshot(path);yield return Wait(()=>File.Exists(path),"Screenshot not written.");
