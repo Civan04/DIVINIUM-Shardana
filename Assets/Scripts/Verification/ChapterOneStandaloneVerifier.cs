@@ -258,11 +258,15 @@ namespace DiviniumShardana.Verification
                 if(!captured&&mode=="Commands")
                 {
                     var actors=combat.Session.Party.Concat(combat.Session.Enemies).ToArray();
-                    foreach(var slot in combat.View.ActiveStageSlots.Where(s=>s.IsWorldFighter))
+                    var slots=combat.View.ActiveStageSlots.Where(s=>s.IsWorldFighter&&s.gameObject.activeSelf).ToArray();
+                    Require(slots.Length==actors.Length,"Native formation is missing a fighter slot.");
+                    foreach(var slot in slots)
                     {
-                        var actor=actors.Single(a=>a.RuntimeId==slot.RuntimeId);
-                        var expected=combat.View.fighterVisuals.Single(v=>v.characterId==actor.DefinitionId).sprites;
-                        Require(slot.worldPresenter.AnimationProfile==expected,"Wrong native fighter sprite: "+actor.DefinitionId);
+                        var actor=actors.SingleOrDefault(a=>a.RuntimeId==slot.RuntimeId);
+                        Require(actor!=null,"Unbound native fighter slot: "+slot.name);
+                        var visual=combat.View.fighterVisuals.SingleOrDefault(v=>v.characterId==actor.DefinitionId);
+                        Require(visual!=null&&visual.sprites!=null,"Missing native fighter art: "+actor.DefinitionId);
+                        Require(slot.worldPresenter.AnimationProfile==visual.sprites,"Wrong native fighter sprite: "+actor.DefinitionId);
                         Require(slot.worldPresenter.Renderer.enabled&&!slot.worldPresenter.Renderer.forceRenderingOff&&
                             slot.worldPresenter.Renderer.gameObject.activeInHierarchy,"Native fighter is hidden: "+actor.DefinitionId);
                     }
