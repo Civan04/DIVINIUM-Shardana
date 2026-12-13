@@ -13,11 +13,18 @@ caricamento concluso in un processo nuovo: PASS. Passata anche la diagnostica
 visiva reale di ingressi, accessibilità e matrice dell'acqua delle Vene.
 Corretto il filtro che inizialmente nascondeva gli slot di battaglia.
 
-Il congelamento Git precede la nuova build Linux r35 e il suo collaudo nativo.
-La candidata sarà in `Builds/Alpha_C1_R35_Linux/`; gli esiti e il commit di
-origine sono riportati nel rapporto `Integrazione_Sprite_35.md` e nel manifest
-della build. Nessuna dichiarazione di verifica su altri computer o gamepad
-fisici. Le sezioni seguenti descrivono lo storico.
+Sorgenti e README pubblicati su GitHub prima della compilazione. Candidata
+Linux in `Builds/Alpha_C1_R35_Linux/`, dal commit `4d80968`: zero errori e
+quattro avvisi shader. PASS anche nuova partita nello standalone fino ai
+titoli/menu e caricamento concluso in un processo nuovo, a 1280x720.
+`BuildInfo.json` conserva commit e hash dei 206 file della distribuzione.
+
+I tentativi non riusciti e le correzioni del solo verificatore sono distinti
+nel rapporto `Integrazione_Sprite_35.md`. Una chiusura isolata senza risultato
+non è stata riprodotta nella partita finale, ma non se ne dichiara risolta
+la causa. Nessuna dichiarazione di verifica su altri computer o gamepad
+fisici; la candidata resta alla prova manuale/artistica dell'autore.
+Le sezioni seguenti descrivono lo storico.
 
 ### Collaudo funzionale integrale C1 - 6 dicembre 2026
 
