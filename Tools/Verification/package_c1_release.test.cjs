@@ -25,6 +25,10 @@ function fixture(t) {
 }
 test('package preserves runtime bytes, licenses and mode while removing debug and machine paths', t => {
   const options = fixture(t), result = packageRelease(options);
+  const destination = path.dirname(result.archive);
+  assert.equal(fs.readFileSync(path.join(destination, 'SHA256SUMS-Linux.txt'), 'utf8'),
+    result.sha256 + '  ' + path.basename(result.archive) + '\n');
+  assert(!fs.existsSync(path.join(destination, 'SHA256SUMS.txt')));
   const manifest = JSON.parse(fs.readFileSync(path.join(result.payload, 'BuildInfo.json')));
   assert(!JSON.stringify(manifest).includes('/private/QA'));
   assert.equal(manifest.verification.manualApproval, 'pending');

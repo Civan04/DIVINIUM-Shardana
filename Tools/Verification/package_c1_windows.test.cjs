@@ -24,9 +24,9 @@ function fixture(t) {
 }
 test('Windows ZIP preserves runtime and licenses without inventing gameplay results', t => {
   const options = fixture(t), linux = path.join(options.output, 'v0.1.0-alpha.1');
-  fs.mkdirSync(linux, { recursive: true }); fs.writeFileSync(path.join(linux, 'SHA256SUMS.txt'), 'existing Linux checksum\n');
+  fs.mkdirSync(linux, { recursive: true }); fs.writeFileSync(path.join(linux, 'SHA256SUMS-Linux.txt'), 'existing Linux checksum\n');
   const result = packageWindows(options);
-  assert.equal(fs.readFileSync(path.join(linux, 'SHA256SUMS.txt'), 'utf8'), 'existing Linux checksum\n');
+  assert.equal(fs.readFileSync(path.join(linux, 'SHA256SUMS-Linux.txt'), 'utf8'), 'existing Linux checksum\n');
   const entries = execFileSync('unzip', ['-Z1', result.archive], { encoding: 'utf8' });
   assert(entries.includes('UnityPlayer.dll')); assert(entries.includes('Licenses/notice.txt')); assert(!entries.includes('DoNotShip'));
   const manifest = JSON.parse(execFileSync('unzip', ['-p', result.archive,

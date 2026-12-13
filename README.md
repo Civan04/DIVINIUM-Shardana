@@ -43,9 +43,9 @@ insieme eseguibile, cartella `_Data` e librerie. Su Linux, se necessario:
 `chmod +x DIVINIUM_Shardana.x86_64`.
 
 Per controllare i download sono disponibili
-[SHA256SUMS.txt per Linux](https://github.com/Civan04/DIVINIUM-Shardana/releases/download/v0.1.0-alpha.1/SHA256SUMS.txt)
+[SHA256SUMS-Linux.txt](https://github.com/Civan04/DIVINIUM-Shardana/releases/download/v0.1.0-alpha.1/SHA256SUMS-Linux.txt)
 e [SHA256SUMS-Windows.txt](https://github.com/Civan04/DIVINIUM-Shardana/releases/download/v0.1.0-alpha.1/SHA256SUMS-Windows.txt).
-Su Linux: `sha256sum -c SHA256SUMS.txt`. Su Windows, PowerShell:
+Su Linux: `sha256sum -c SHA256SUMS-Linux.txt`. Su Windows, PowerShell:
 `Get-FileHash .\DIVINIUM_Shardana-0.1.0-alpha.1-windows-x86_64.zip -Algorithm SHA256`;
 confrontare il risultato con il file dei checksum Windows.
 Le [note della versione](Docs/Releases/v0.1.0-alpha.1.md) riportano contenuti,

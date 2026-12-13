@@ -83,7 +83,7 @@ function packageRelease({ build, output, version, epoch }) {
   execFileSync('tar', ['--sort=name', '--mtime=@' + epoch, '--owner=0', '--group=0', '--numeric-owner',
     '-czf', archive, '-C', destination, rootName]);
   const archiveHash = hash(archive);
-  fs.writeFileSync(path.join(destination, 'SHA256SUMS.txt'), archiveHash + '  ' + path.basename(archive) + '\n');
+  fs.writeFileSync(path.join(destination, 'SHA256SUMS-Linux.txt'), archiveHash + '  ' + path.basename(archive) + '\n');
   return { version, archive, bytes: fs.statSync(archive).size, sha256: archiveHash, payload,
     runtimeFiles: Object.keys(publicInfo.sha256).length, excludedFiles };
 }
