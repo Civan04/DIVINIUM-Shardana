@@ -98,4 +98,4 @@ if (require.main === module) {
   const epoch = execFileSync('git', ['show', '-s', '--format=%ct', info.sourceCommit], { cwd: root, encoding: 'utf8' }).trim();
   console.log(JSON.stringify(packageRelease({ ...values, epoch }), null, 2));
 }
-module.exports = { packageRelease, isDebug, verifyPayload };
+module.exports = { packageRelease, isDebug, verifyPayload, files, hash };

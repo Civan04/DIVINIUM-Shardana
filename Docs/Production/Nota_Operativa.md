@@ -1,5 +1,20 @@
 # DIVINIUM: SHARDANA - Nota operativa
 
+### Distribuzione Windows e Linux - 13 dicembre 2026
+
+Preparati i due pacchetti della prerelease `v0.1.0-alpha.1`, come allegati
+GitHub e non come file nella cronologia Git. Archivio Linux invariato,
+con le prove integrali r35 sotto descritte. Aggiunto il target Windows
+allo stesso strumento Unity, senza modifiche a scene o logica runtime.
+Build Windows x86_64 dal commit `f38230e`: sei scene, zero errori e due
+avvisi shader. Cartella locale `Builds/Alpha_C1_R35_Windows/`.
+
+Il confezionamento preserva eseguibili, librerie, dati e licenze, escludendo
+`DoNotShip`. ZIP Windows con 224 file runtime e tar.gz Linux con 205,
+manifesti di provenienza e SHA-256 separati. Sei test degli strumenti di
+confezionamento superati; checksum e integrita ZIP corretti. README e note
+di versione riportano i download e l'avvio per ciascuna piattaforma.
+
 ### Integrazione finale sprite C1 - 13 dicembre 2026
 
 Integrati i 192 nuovi fotogrammi e 18 profili approvati per NPC, pubblico,

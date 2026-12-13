@@ -29,29 +29,33 @@ chiusure previste per il primo capitolo.
 
 **[Scarica il Capitolo I - Alpha 0.1.0](https://github.com/Civan04/DIVINIUM-Shardana/releases/tag/v0.1.0-alpha.1)**
 
-La prerelease contiene il gioco pronto da avviare per **Linux x86_64**.
-Non serve Unity. Windows e macOS non sono inclusi in questa distribuzione.
-Il repository è attualmente **privato**: per vedere e scaricare la release
-serve l'accesso al progetto.
+La prerelease contiene due pacchetti separati per **Windows x86_64** e
+**Linux x86_64**. Non serve installare Unity. macOS non è incluso.
 
-1. Scaricare [l'archivio Linux](https://github.com/Civan04/DIVINIUM-Shardana/releases/download/v0.1.0-alpha.1/DIVINIUM_Shardana-0.1.0-alpha.1-linux-x86_64.tar.gz)
-   dagli allegati della release, non **Source code (zip/tar.gz)**.
-2. Estrarre tutta la cartella, senza spostare soltanto l'eseguibile.
-3. Aprire la cartella estratta e avviare `./DIVINIUM_Shardana.x86_64`.
-   Se i permessi sono stati persi: `chmod +x DIVINIUM_Shardana.x86_64`.
+| Sistema | Download | Avvio dopo l'estrazione |
+| --- | --- | --- |
+| Windows 64 bit | [Archivio ZIP](https://github.com/Civan04/DIVINIUM-Shardana/releases/download/v0.1.0-alpha.1/DIVINIUM_Shardana-0.1.0-alpha.1-windows-x86_64.zip) | `DIVINIUM_Shardana.exe` |
+| Linux 64 bit | [Archivio tar.gz](https://github.com/Civan04/DIVINIUM-Shardana/releases/download/v0.1.0-alpha.1/DIVINIUM_Shardana-0.1.0-alpha.1-linux-x86_64.tar.gz) | `./DIVINIUM_Shardana.x86_64` |
 
-Per controllare il download, scaricare anche
-[SHA256SUMS.txt](https://github.com/Civan04/DIVINIUM-Shardana/releases/download/v0.1.0-alpha.1/SHA256SUMS.txt)
-e usare `sha256sum -c SHA256SUMS.txt` nella cartella dei due file.
+Scaricare il pacchetto del proprio sistema dagli allegati della release,
+non **Source code (zip/tar.gz)**. Estrarre tutta la cartella e conservare
+insieme eseguibile, cartella `_Data` e librerie. Su Linux, se necessario:
+`chmod +x DIVINIUM_Shardana.x86_64`.
+
+Per controllare i download sono disponibili
+[SHA256SUMS.txt per Linux](https://github.com/Civan04/DIVINIUM-Shardana/releases/download/v0.1.0-alpha.1/SHA256SUMS.txt)
+e [SHA256SUMS-Windows.txt](https://github.com/Civan04/DIVINIUM-Shardana/releases/download/v0.1.0-alpha.1/SHA256SUMS-Windows.txt).
+Su Linux: `sha256sum -c SHA256SUMS.txt`. Su Windows, PowerShell:
+`Get-FileHash .\DIVINIUM_Shardana-0.1.0-alpha.1-windows-x86_64.zip -Algorithm SHA256`;
+confrontare il risultato con il file dei checksum Windows.
 Le [note della versione](Docs/Releases/v0.1.0-alpha.1.md) riportano contenuti,
 prove e limiti noti. È un'alfa per valutazione e playtest, non una versione finale.
 
 Le build e gli archivi restano esclusi dalla cronologia Git e sono distribuiti
 come allegati delle release. Clonare il repository scarica i sorgenti, non
-un eseguibile. La build locale originale è in `Builds/Alpha_C1_R35_Linux/`.
+un eseguibile. Le build locali originali sono in `Builds/Alpha_C1_R35_Linux/`
+e `Builds/Alpha_C1_R35_Windows/`.
 
-Avviare `DIVINIUM_Shardana.x86_64` mantenendo accanto la cartella
-`DIVINIUM_Shardana_Data`, `UnityPlayer.so` e gli altri file generati.
 Selezionare **Nuova partita** dal menu. Il capitolo termina con i titoli
 e il ritorno al menu, senza aprire manualmente altre scene.
 
@@ -69,8 +73,8 @@ singoli pannelli sono nelle impostazioni e nelle indicazioni a schermo.
 
 ## Aprire il Progetto
 
-1. Installare **Unity 6000.3.8f1** tramite Unity Hub; aggiungere Linux Build
-   Support se si vuole generare la build Linux.
+1. Installare **Unity 6000.3.8f1** tramite Unity Hub; aggiungere il modulo
+   Build Support della piattaforma per cui si vuole generare la build.
 2. Clonare il repository e aprirne la cartella da Unity Hub.
 3. Attendere l'importazione e il ripristino dei pacchetti definiti in
    `Packages/manifest.json` e `Packages/packages-lock.json`.
