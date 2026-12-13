@@ -33,7 +33,7 @@ namespace DiviniumShardana.Verification
         private Keyboard keyboard;
         private string folder, exception;
         private double deadline;
-        private bool reload;
+        private bool reload, finished;
         private PlayerMotor Player => FindFirstObjectByType<PlayerMotor>();
         private GameSaveSession Save => FindFirstObjectByType<GameSaveSession>();
         private static double Now => Time.realtimeSinceStartupAsDouble;
@@ -62,6 +62,7 @@ namespace DiviniumShardana.Verification
             InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
             keyboard = InputSystem.AddDevice<Keyboard>(); deadline = Now + 3000;
             Application.logMessageReceived += Observe;
+            Application.quitting += Interrupted;
             work.Push(Flow());
         }
         private void Observe(string message, string trace, LogType type)
@@ -80,6 +81,7 @@ namespace DiviniumShardana.Verification
                     return;
                 }
                 File.WriteAllText(Path.Combine(folder, reload ? "StandaloneReload.txt" : "StandaloneIntegral.txt"), "PASS\n");
+                finished = true;
                 Debug.Log(reload ? "C1 NATIVE RELOAD PASSED" : "C1 NATIVE INTEGRAL PASSED: actual menu New Game, earned campaign, credits and Main Menu.");
                 StopMovement(); Application.Quit(0); enabled = false;
             }
@@ -87,11 +89,19 @@ namespace DiviniumShardana.Verification
             {
                 Debug.LogException(error);
                 File.WriteAllText(Path.Combine(folder, reload ? "StandaloneReload.txt" : "StandaloneIntegral.txt"), error.ToString());
+                finished = true;
                 StopMovement(); Application.Quit(1); enabled = false;
             }
         }
         private void OnDestroy()
-        { Application.logMessageReceived -= Observe; if (keyboard != null) InputSystem.RemoveDevice(keyboard); }
+        { Application.logMessageReceived -= Observe; Application.quitting -= Interrupted; if (keyboard != null) InputSystem.RemoveDevice(keyboard); }
+        private void Interrupted()
+        {
+            if(finished)return;
+            string message="Standalone verification interrupted before completion in "+SceneManager.GetActiveScene().name+
+                "; player="+(Player!=null?Player.transform.position.ToString():"none");
+            Debug.LogWarning(message);File.WriteAllText(Path.Combine(folder,"StandaloneInterrupted.txt"),message+"\n");
+        }
 
         private IEnumerator Flow()
         {
@@ -195,7 +205,7 @@ namespace DiviniumShardana.Verification
             while(SceneManager.GetActiveScene().name=="Chapter01_Veins"&&!LoadingScreen.IsLoading){MoveTowards(Point(new Vector2(112,16)));yield return null;}StopMovement();
         }
         private Vector3 Point(Vector2 p)=>new Vector3(p.x-45.5f,0,133.5f-p.y);
-        private IEnumerator Plan(Vector2[] points){foreach(var p in points)yield return Walk(Point(p),false);}
+        private IEnumerator Plan(Vector2[] points){foreach(var p in points)yield return Walk(Point(p));}
         private IEnumerator Command(string id)
         {
             var command=FindObjectsByType<ContextualWorldInteractable>(FindObjectsSortMode.None).Single(c=>c.InteractionId==id);
@@ -290,7 +300,7 @@ namespace DiviniumShardana.Verification
                 yield return null;
             }
         }
-        private IEnumerator Walk(Vector3 target,bool outside=true)
+        private IEnumerator Walk(Vector3 target)
         {
             var from=Player.transform.position;var direction=Vector3.ProjectOnPlane(target-from,Vector3.up).normalized;float length=Vector3.ProjectOnPlane(target-from,Vector3.up).magnitude;
             double until=Now+length/2+40;Debug.Log("NATIVE WALK "+target);
@@ -300,7 +310,7 @@ namespace DiviniumShardana.Verification
                 if(DialogueController.IsDialogueActive||CombatController.IsCombatActive){StopMovement();yield return Activities();if(ChapterOneEndingDirector.IsOpen)yield break;continue;}
                 if(!PlayerInputReader.CanReadGameplayInput){StopMovement();yield return null;continue;}
                 float progress=Mathf.Clamp(Vector3.Dot(Player.transform.position-from,direction),0,length);
-                MoveTowards(outside?from+direction*Mathf.Min(length,progress+1.5f):target);yield return null;
+                MoveTowards(from+direction*Mathf.Min(length,progress+1.5f));yield return null;
             }
             StopMovement();yield return Activities();
         }
