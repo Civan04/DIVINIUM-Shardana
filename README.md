@@ -125,16 +125,6 @@ Il collaudo funzionale è documentato nel
 [rapporto C1](Docs/Design/Territorio_1a1/Collaudo_Funzionale_34.md);
 l'integrazione degli ultimi sprite e le verifiche di consegna nel
 [rapporto r35](Docs/Design/Territorio_1a1/Integrazione_Sprite_35.md).
-Le verifiche tecniche non sostituiscono l'approvazione artistica dell'autore
-o una prova su altri computer e controller fisici. Il Regolatore è accettato
-per questa consegna, con eventuali rifiniture rinviate.
-Una chiusura isolata durante il collaudo non è stata riprodotta nelle prove
-conclusive: la causa resta non identificata, non dichiarata risolta.
-La revisione R37 include le correzioni successive alla prova dell'autore:
-ottimizzazione dell'esterno, interazioni e sprite nelle Vene, transizioni e
-diciture di Sa domu. I 99 test EditMode mirati sono superati. Resta un difetto
-visivo noto: Jonah può apparire due volte durante la scena finale nella casa,
-lasciato invariato su richiesta dell'autore.
 
 ## Crediti
 
