@@ -229,7 +229,8 @@ namespace DiviniumShardana.Editor.Tests
                 Assert.That(data.FindProperty("approachDialogue").objectReferenceValue, Is.Null);
                 var conditions = data.FindProperty("activationConditions").FindPropertyRelative("conditions");
                 Assert.That(conditions.arraySize, Is.EqualTo(1));
-                Assert.That(conditions.GetArrayElementAtIndex(0).FindPropertyRelative("key").stringValue, Is.EqualTo(ChapterOneVeinsContentBuilder.CheckpointId));
+                Assert.That(conditions.GetArrayElementAtIndex(0).FindPropertyRelative("kind").enumValueIndex, Is.EqualTo((int)DiviniumShardana.Story.StoryConditionKind.EnvironmentalInteractionCompleted));
+                Assert.That(conditions.GetArrayElementAtIndex(0).FindPropertyRelative("key").stringValue, Is.EqualTo(ChapterOneVeinsContentBuilder.GalleryId.ToLowerInvariant()), "M is reachable before the guards in L, so the chest must not depend on their defeat.");
                 Assert.That(UnityEngine.Vector3.Distance(actor.transform.position, VeinsApprovedLayoutBuilder.At(112,117.4f) + UnityEngine.Vector3.up * .025f), Is.LessThan(.001f));
                 Assert.That(VeinsApprovedLayoutBuilder.Height(112,117.4f), Is.EqualTo(-4.5f));
                 Assert.That(actor.GetComponent<WorldChestPresentation>(), Is.Not.Null);

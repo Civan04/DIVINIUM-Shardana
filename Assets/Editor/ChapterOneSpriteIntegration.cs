@@ -191,7 +191,110 @@ namespace DiviniumShardana.Editor
             }
             Assign(presenter, "CasciaChiusa");
             var presentation = actor.GetComponent<InfestedChestSpritePresentation>() ?? actor.gameObject.AddComponent<InfestedChestSpritePresentation>();
-            presentation.Configure(presenter, actor.GetComponent<WorldChestPresentation>(), actor.GetComponent<CombatEncounterEntrance>(), Profile("CasciaChiusa"), Profile("CasciaAperta"));
+            var disguise = actor.GetComponentsInChildren<MeshRenderer>(true).Where(r => {
+                var mesh = r.GetComponent<MeshFilter>();
+                return mesh != null && AssetDatabase.GetAssetPath(mesh.sharedMesh).Contains("/VeinsChest");
+            }).ToArray();
+            if (disguise.Length < 2) throw new InvalidDataException("Mimic chest base/lid are missing.");
+            foreach (var mesh in disguise) { Touch(mesh); mesh.enabled = true; }
+            presenter.Renderer.enabled = false;
+            presentation.Configure(presenter, actor.GetComponent<WorldChestPresentation>(), actor.GetComponent<CombatEncounterEntrance>(), Profile("CasciaChiusa"), Profile("CasciaAperta"), disguise);
+            Touch(presentation);
+        }
+
+        public static void ApplyVeinsReview()
+        {
+            try
+            {
+                if (!Application.isBatchMode) throw new InvalidOperationException("Batch mode required.");
+                string path = VeinsDungeonBuilder.ScenePath, original = File.ReadAllText(path); changedIds.Clear();
+                var scene = EditorSceneManager.OpenScene(path);
+                var actors = UnityEngine.Object.FindObjectsByType<WorldEncounterActor>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+                foreach (string character in new[] { "Limarra", "Frazigu", "CasciaAperta" })
+                {
+                    var data = new SerializedObject(Profile(character)); data.FindProperty("frontFacing").boolValue = true;
+                    data.ApplyModifiedPropertiesWithoutUndo(); EditorUtility.SetDirty(data.targetObject);
+                }
+                var mimic = actors.Single(a => a.WorldEncounterId == VeinsBestiaryContentBuilder.LegacySlotId);
+                ConfigureMimic(mimic);
+                var colony = UnityEngine.Object.FindFirstObjectByType<VeinsColonyService>(FindObjectsInactive.Include);
+                var peaceful = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<Transform>(true)).Single(t => t.name == "Colonia viva - nessun respawn");
+                ConfigureVeinsActors(actors,colony,peaceful);
+                EditorSceneManager.MarkSceneDirty(scene);
+                if (!EditorSceneManager.SaveScene(scene)) throw new IOException(path);
+                PreserveUntouched(path, original); AssetDatabase.SaveAssets();
+                Debug.Log("VEINS REVIEW APPLIED: stationary encounters, front-facing creatures, bridge blob, opposing/centred slimes, shared healing targets and chest disguise.");
+                if (Environment.GetCommandLineArgs().Contains("--veins-colony-regression")) VeinsDungeonPlayModeChecks.Run();
+                else EditorApplication.Exit(0);
+            }
+            catch (Exception error) { Debug.LogException(error); EditorApplication.Exit(1); }
+        }
+
+        public static void ApplyFirstPresidioFacing()
+        {
+            try
+            {
+                if (!Application.isBatchMode) throw new InvalidOperationException("Batch mode required.");
+                string path = VeinsDungeonBuilder.ScenePath, original = File.ReadAllText(path); changedIds.Clear();
+                var scene = EditorSceneManager.OpenScene(path);
+                var actor = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<WorldEncounterActor>(true))
+                    .Single(a => a.WorldEncounterId == "gf01_veins_patrol");
+                ConfigureFirstPresidioFacing(actor);
+                EditorSceneManager.MarkSceneDirty(scene);
+                if (!EditorSceneManager.SaveScene(scene)) throw new IOException(path);
+                PreserveUntouched(path, original);
+                AssetDatabase.SaveAssets();
+                Debug.Log("FIRST VEINS PRESIDIO: front idle locked on the two exploration guards only.");
+                EditorApplication.Exit(0);
+            }
+            catch (Exception error) { Debug.LogException(error); EditorApplication.Exit(1); }
+        }
+
+        private static void ConfigureFirstPresidioFacing(WorldEncounterActor actor)
+        {
+            foreach (var presenter in actor.GetComponentsInChildren<PlayerSpritePresenter>(true).Where(p => p.enabled && p.AnimationProfile != null))
+            {
+                Touch(presenter); Touch(presenter.Renderer);
+                presenter.ConfigureFrontFacing(true);
+            }
+        }
+
+        internal static void ConfigureVeinsActors(WorldEncounterActor[] actors, VeinsColonyService colony, Transform peaceful)
+        {
+                foreach (var actor in actors)
+                {
+                    Touch(actor);
+                    var data = new SerializedObject(actor); data.FindProperty("idleTurnDegrees").floatValue = 0;
+                    data.ApplyModifiedPropertiesWithoutUndo();
+                    if (actor.WorldEncounterId == "gf01_veins_patrol") ConfigureFirstPresidioFacing(actor);
+                }
+                var blob = actors.Single(a => a.WorldEncounterId == "gf01_veins_blob");
+                Touch(blob.transform); blob.transform.position = VeinsApprovedLayoutBuilder.At(98,114) + Vector3.up * .025f;
+                var blobVisual = blob.transform.Find("Presenza visibile"); Touch(blobVisual); blobVisual.localPosition = Vector3.zero;
+                var blobBody = blob.GetComponentInChildren<PlayerSpritePresenter>(true).transform.parent;
+                Touch(blobBody); blobBody.position = blob.transform.position;
+                var hostile = actors.Single(a => a.WorldEncounterId == "gf01_veins_colony");
+                Touch(hostile.transform); hostile.transform.position = VeinsApprovedLayoutBuilder.At(58,114) + Vector3.up * .025f;
+                var contact = hostile.GetComponent<BoxCollider>(); Touch(contact); contact.size = new Vector3(14,3,5.5f);
+                foreach (var actor in new[] { blob, hostile })
+                {
+                    var point = (Transform)new SerializedObject(actor).FindProperty("safeReturnPoint").objectReferenceValue;
+                    Touch(point); point.position = VeinsApprovedLayoutBuilder.At(actor == blob ? 98 : 58,actor == blob ? 117 : 119.5f) + Vector3.up * .03f;
+                }
+                var bodies = hostile.GetComponentsInChildren<PlayerSpritePresenter>(true).OrderBy(p => Hierarchy(p.transform)).ToArray();
+                for (int i = 0; i < bodies.Length; i++)
+                { var body = bodies[i].transform.parent; Touch(body); body.position = VeinsApprovedLayoutBuilder.At(i == 0 ? 52.5f : 63.5f,114) + Vector3.up * .025f; }
+                Touch(colony.transform); colony.transform.position = VeinsApprovedLayoutBuilder.At(52.5f,114);
+                Touch(peaceful); peaceful.position = colony.transform.position;
+                var slimes = peaceful.GetComponentsInChildren<PlayerSpritePresenter>(true).OrderBy(p => Hierarchy(p.transform)).ToArray();
+                for (int i = 0; i < slimes.Length; i++)
+                {
+                    var body = slimes[i].transform.parent; Touch(body); Touch(body.gameObject);
+                    body.position = colony.transform.position + new Vector3(0,.025f,i == 0 ? -1.1f : 1.1f);
+                    var target = body.GetComponent<VeinsColonyInteractable>() ?? body.gameObject.AddComponent<VeinsColonyInteractable>();
+                    target.Configure(colony); Touch(target);
+                }
+                foreach (var collider in colony.GetComponents<Collider>()) { Touch(collider); collider.enabled = false; }
         }
 
         private static void Touch(UnityEngine.Object obj)

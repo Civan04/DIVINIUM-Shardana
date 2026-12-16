@@ -84,6 +84,7 @@ MonoBehaviour:
     hurt: {fileID: 0}
     kneel: {fileID: 0}
     seated: []
+  frontFacing: 1
   walkCycleDuration: 0.72
   runCycleDuration: 0.43
   seatedHoldFrame: 2

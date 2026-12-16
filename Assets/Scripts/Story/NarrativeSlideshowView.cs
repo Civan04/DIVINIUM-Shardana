@@ -39,6 +39,15 @@ namespace DiviniumShardana.Story
         private Color authoredBackdropColor;
         private FontStyle? authoredBodyStyle;
         private bool thoughtPresentation;
+        private bool timedBlackout;
+
+        public void SetTimedBlackout(bool enabled)
+        {
+            timedBlackout = enabled;
+            slideGroup.alpha = enabled ? 0f : 1f;
+            SetClosingBlack(enabled);
+            RefreshDialogueFrame();
+        }
 
         public void SetWorldDialogue(bool enabled)
         {
@@ -72,7 +81,7 @@ namespace DiviniumShardana.Story
 
         private void RefreshDialogueFrame()
         {
-            bool boxed = (UsesDialogueBox || frameNarration) && !worldOverlayEnabled;
+            bool boxed = (UsesDialogueBox || frameNarration) && !worldOverlayEnabled && !timedBlackout;
             if (dialogueFrame != null) dialogueFrame.SetActive(boxed);
             if (subtitleBackground == null || baseSubtitleBackgroundColor.a <= 0f) return;
             Color color = boxed ? DiviniumShardana.UI.DiviniumUiPalette.Abyss(this) : baseSubtitleBackgroundColor;
@@ -370,7 +379,7 @@ namespace DiviniumShardana.Story
 
         public void SetVisibleImmediate(bool visible)
         {
-            if (!visible) { SetClosingBlack(false); SetWorldDialogue(false); }
+            if (!visible) { SetTimedBlackout(false); SetClosingBlack(false); SetWorldDialogue(false); }
             if (root != null)
             {
                 root.SetActive(visible);

@@ -67,6 +67,7 @@ namespace DiviniumShardana.Story
         [SerializeField] private bool worldOverlay;
         [SerializeField] private bool fadeThroughBlack;
         [SerializeField] private bool dialogueOverWorld;
+        [SerializeField] private bool timedBlackout;
         [Header("Music (optional)")]
         [SerializeField] private AudioClip musicIntro;
         [SerializeField] private AudioClip musicLoop;
@@ -78,6 +79,7 @@ namespace DiviniumShardana.Story
         public bool WorldOverlay => worldOverlay;
         public bool FadeThroughBlack => fadeThroughBlack;
         public bool DialogueOverWorld => dialogueOverWorld;
+        public bool TimedBlackout => timedBlackout;
         public AudioClip MusicIntro => musicIntro;
         public AudioClip MusicLoop => musicLoop;
         public IReadOnlyList<NarrativeSlide> Slides => slides;
@@ -101,6 +103,7 @@ namespace DiviniumShardana.Story
 
         public void ConfigureBlackTransitions(bool enabled) => fadeThroughBlack = enabled;
         public void ConfigureWorldDialogue(bool enabled) => dialogueOverWorld = enabled;
+        public void ConfigureTimedBlackout(bool enabled) => timedBlackout = enabled;
 
         public void ConfigureMusic(AudioClip intro, AudioClip loop)
         {
@@ -110,6 +113,12 @@ namespace DiviniumShardana.Story
 
         public bool IsValid(out string error)
         {
+            if (timedBlackout && (worldOverlay || dialogueOverWorld || fadeThroughBlack || slides == null || slides.Count != 1 ||
+                slides[0] == null || slides[0].Image != null || !slides[0].Title.IsEmpty || !slides[0].Body.IsEmpty || !slides[0].SpeakerName.IsEmpty))
+            {
+                error = "A timed blackout must contain one empty slide and no other presentation mode.";
+                return false;
+            }
             if (dialogueOverWorld && (worldOverlay || fadeThroughBlack))
             {
                 error = "World dialogue cannot also be a logo overlay or a black slideshow.";

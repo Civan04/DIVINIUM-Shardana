@@ -112,13 +112,23 @@ namespace DiviniumShardana.Editor.Tests
                 var visual = JonahSpriteBuilder.CreateVisual("Mimic fixture", ChapterOneSpriteIntegration.Profile("CasciaChiusa"), root.transform, Vector3.back, true);
                 visual.transform.SetParent(root.transform, false);
                 var p = visual.GetComponent<PlayerSpritePresenter>();
+                var disguise = new GameObject("Normal chest", typeof(MeshRenderer)); disguise.transform.SetParent(root.transform);
                 var presentation = root.AddComponent<InfestedChestSpritePresentation>();
-                presentation.Configure(p, chest, entrance, ChapterOneSpriteIntegration.Profile("CasciaChiusa"), ChapterOneSpriteIntegration.Profile("CasciaAperta"));
+                presentation.Configure(p, chest, entrance, ChapterOneSpriteIntegration.Profile("CasciaChiusa"), ChapterOneSpriteIntegration.Profile("CasciaAperta"), new[] { disguise.GetComponent<MeshRenderer>() });
                 var tick = typeof(InfestedChestSpritePresentation).GetMethod("LateUpdate", BindingFlags.NonPublic | BindingFlags.Instance);
                 Assert.That(presentation.IsRevealed, Is.False);
+                Assert.That(p.Renderer.enabled, Is.False);
+                Assert.That(disguise.GetComponent<MeshRenderer>().enabled, Is.True);
+                typeof(CombatEncounterEntrance).GetField("captured", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(entrance,true);
+                typeof(CombatEncounterEntrance).GetField("<Progress>k__BackingField", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(entrance,.5f);
+                tick.Invoke(presentation,null);
+                Assert.That(p.Renderer.enabled, Is.True);
+                Assert.That(disguise.GetComponent<MeshRenderer>().enabled, Is.False);
+                typeof(CombatEncounterEntrance).GetField("captured", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(entrance,false);
                 state.MarkEncounterDefeated("fixture.mimic"); tick.Invoke(presentation, null);
                 Assert.That(presentation.IsRevealed, Is.True);
                 Assert.That(p.AnimationProfile, Is.SameAs(ChapterOneSpriteIntegration.Profile("CasciaAperta")));
+                Assert.That(p.Renderer.enabled, Is.False, "A defeated mimic returns to a normal opened chest.");
                 state.ClearEncounterDefeated("fixture.mimic"); tick.Invoke(presentation, null);
                 Assert.That(presentation.IsRevealed, Is.False);
                 Assert.That(p.AnimationProfile, Is.SameAs(ChapterOneSpriteIntegration.Profile("CasciaChiusa")));
@@ -149,6 +159,58 @@ namespace DiviniumShardana.Editor.Tests
                 }
                 finally { EditorSceneManager.ClosePreviewScene(scene); }
             }
+        }
+
+        [TestCase("Limarra")]
+        [TestCase("Frazigu")]
+        public void CreatureFrontSpriteRemainsReadableAcrossCameraOrientations(string character)
+        {
+            var root = JonahSpriteBuilder.CreateVisual("Front-facing creature", ChapterOneSpriteIntegration.Profile(character), null, Vector3.back, true);
+            var camera = new GameObject("Creature view", typeof(Camera));
+            try
+            {
+                var p = root.GetComponent<PlayerSpritePresenter>();
+                typeof(PlayerSpritePresenter).GetField("targetCamera", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(p,camera.transform);
+                var tick = typeof(PlayerSpritePresenter).GetMethod("LateUpdate", BindingFlags.NonPublic | BindingFlags.Instance);
+                for(int angle=0;angle<360;angle+=45)
+                {
+                    camera.transform.rotation=Quaternion.Euler(12,angle,0);
+                    tick.Invoke(p,null);
+                    Assert.That(p.Renderer.sprite, Is.SameAs(p.AnimationProfile.Sample(PlayerSpriteDirection.Front,false,false,0)));
+                }
+            }
+            finally { UnityEngine.Object.DestroyImmediate(root); UnityEngine.Object.DestroyImmediate(camera); }
+        }
+
+        [Test] public void FirstVeinsPresidioKeepsTheFrontIdleWithoutChangingSharedGuardProfiles()
+        {
+            var scene = EditorSceneManager.OpenPreviewScene(VeinsDungeonBuilder.ScenePath);
+            var camera = new GameObject("Presidio orientation fixture", typeof(Camera));
+            try
+            {
+                var actors = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<WorldEncounterActor>(true)).ToArray();
+                var patrol = actors.Single(a => a.WorldEncounterId == "gf01_veins_patrol");
+                var guards = patrol.GetComponentsInChildren<PlayerSpritePresenter>(true).Where(p => p.enabled && p.AnimationProfile != null).ToArray();
+                Assert.That(guards.Length, Is.EqualTo(2));
+                foreach (var guard in guards)
+                {
+                    Assert.That(guard.ForceFrontFacing, Is.True);
+                    Assert.That(guard.AnimationProfile.FrontFacing, Is.False, "Shared guard profiles must retain directional animation.");
+                    var expected = guard.AnimationProfile.Sample(PlayerSpriteDirection.Front, false, false, 0);
+                    Assert.That(guard.Renderer.sprite, Is.SameAs(expected));
+                    typeof(PlayerSpritePresenter).GetField("targetCamera", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(guard,camera.transform);
+                    for (int angle = 0; angle < 360; angle += 45)
+                    {
+                        camera.transform.rotation = Quaternion.Euler(12,angle,0);
+                        typeof(PlayerSpritePresenter).GetMethod("LateUpdate", BindingFlags.NonPublic | BindingFlags.Instance).Invoke(guard,null);
+                        Assert.That(guard.Renderer.sprite, Is.SameAs(expected));
+                        Assert.That(guard.Renderer.flipX, Is.False);
+                    }
+                }
+                Assert.That(actors.Where(a => a != patrol).SelectMany(a => a.GetComponentsInChildren<PlayerSpritePresenter>(true))
+                    .Any(p => p.ForceFrontFacing), Is.False);
+            }
+            finally { UnityEngine.Object.DestroyImmediate(camera); EditorSceneManager.ClosePreviewScene(scene); }
         }
     }
 }

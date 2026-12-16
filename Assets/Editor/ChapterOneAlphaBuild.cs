@@ -19,7 +19,8 @@ namespace DiviniumShardana.Editor
 
         private static void Build(BuildTarget target, string platform, string directorySuffix, string executable)
         {
-            VeinsRefinementBuilder.Guard();
+            if (!Application.isBatchMode || EditorApplication.isPlayingOrWillChangePlaymode)
+                throw new InvalidOperationException("Build from batch mode outside Play Mode.");
             string company=PlayerSettings.companyName,product=PlayerSettings.productName;
             string audioPath="ProjectSettings/AudioManager.asset";byte[] audio=File.ReadAllBytes(audioPath);
             int code=1;

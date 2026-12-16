@@ -85,6 +85,65 @@ namespace DiviniumShardana.Editor.Tests
         }
 
         [Test]
+        public void CourtGuardsStandOnThePatioInFrontOfTheColumnsAndRemainInFrame()
+        {
+            var setup = EditorSceneManager.GetSceneManagerSetup();
+            try
+            {
+                var scene = EditorSceneManager.OpenScene(ChapterOneArenaArtBuilder.ScenePath);
+                var nodes = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<Transform>(true)).ToArray();
+                var guards = nodes.Where(n => n.name == "Court guard - MANNEQUIN").OrderBy(n => n.position.x).ToArray();
+                var platform = nodes.Select(n => n.GetComponent<MeshFilter>()).Where(f => f != null && f.sharedMesh != null)
+                    .Single(f => f.sharedMesh.name == "ArenaRoyalPlatform").GetComponent<MeshCollider>();
+                var camera = nodes.Select(n => n.GetComponent<Camera>()).First(c => c != null && c.CompareTag("MainCamera"));
+                Assert.That(guards.Length, Is.EqualTo(2));
+                Physics.SyncTransforms();
+                for (int i = 0; i < guards.Length; i++)
+                {
+                    var guard = guards[i];
+                    Assert.That(guard.position.x, Is.EqualTo((i == 0 ? -1 : 1) * ChapterOneArenaArtBuilder.CourtGuardOffsetX).Within(.001f));
+                    Assert.That(guard.position.z, Is.EqualTo(ChapterOneArenaArtBuilder.CourtGuardZ).Within(.001f));
+                    var body = guard.GetComponent<CapsuleCollider>();
+                    foreach (var offset in new[] { Vector3.zero, Vector3.forward, Vector3.back, Vector3.left, Vector3.right })
+                    {
+                        Assert.That(platform.Raycast(new Ray(guard.position + offset * body.radius + Vector3.up, Vector3.down), out var floor, 2), Is.True);
+                        Assert.That(floor.point.y, Is.EqualTo(guard.position.y).Within(.01f), "Keep the complete guard footprint on the patio.");
+                    }
+                }
+                foreach (string shotName in new[] { "01 - Arena and public", "02 - Cleito addresses the arena" })
+                {
+                    var shot = nodes.Single(n => n.name == shotName);
+                    camera.transform.SetPositionAndRotation(shot.position, shot.rotation);
+                    camera.fieldOfView = shotName.StartsWith("01") ? 58 : 45;
+                    foreach (float aspect in new[] { 4f / 3, 16f / 9 })
+                    {
+                        camera.aspect = aspect;
+                        foreach (var guard in guards)
+                            foreach (float height in new[] { .25f, .9f, 1.4f })
+                                foreach (float side in new[] { -.28f, .28f })
+                                {
+                                    var point = guard.position + Vector3.up * height + Vector3.right * side;
+                                    var viewport = camera.WorldToViewportPoint(point);
+                                    Assert.That(viewport.z, Is.GreaterThan(0));
+                                    Assert.That(viewport.x, Is.InRange(0f, 1f), shotName);
+                                    Assert.That(viewport.y, Is.InRange(0f, 1f), shotName);
+                                    var ray = new Ray(camera.transform.position, point - camera.transform.position);
+                                    Assert.That(platform.Raycast(ray, out _, Vector3.Distance(ray.origin, point) - .01f), Is.False, "A Court column hides a guard: " + shotName);
+                                }
+                    }
+                }
+                foreach (var canvas in nodes.Select(n => n.GetComponent<Canvas>()).Where(c => c != null)) canvas.gameObject.SetActive(false);
+                foreach (var actor in nodes.Select(n => n.GetComponent<PlayerSpritePresenter>()).Where(p => p != null))
+                    actor.Renderer.transform.rotation = Quaternion.Euler(0, camera.transform.eulerAngles.y, 0);
+                ChapterOneArenaLightingBuilder.ApplyPreview(scene);
+                Directory.CreateDirectory("Logs");
+                camera.aspect = 4f / 3;
+                ChapterOneArenaArtVisualChecks.Capture(camera, "Logs/ArenaCourtGuards.png", 1280, 960);
+            }
+            finally { Restore(setup); }
+        }
+
+        [Test]
         public void WalkwayIsContinuousAndTheBrokenTributeActuallyOpensAHole()
         {
             var setup = EditorSceneManager.GetSceneManagerSetup();

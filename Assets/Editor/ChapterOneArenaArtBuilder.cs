@@ -23,6 +23,8 @@ namespace DiviniumShardana.Editor
         public const float EntranceRadius = 28.65f;
         public const float EntranceHeight = 4.5f;
         public const float ThroneSeatHeight = .65f;
+        public const float CourtGuardOffsetX = 2.25f;
+        public const float CourtGuardZ = 24.65f;
         // Existing frame 03: lower robe / upper-leg contact line, measured from the canvas bottom.
         public const float CleitoSeatPixelY = 14;
         public static readonly string[] Modules = { "ArenaFloorSector", "ArenaSeatingSector", "ArenaAisle", "ArenaUpperWallSector",
@@ -180,7 +182,7 @@ namespace DiviniumShardana.Editor
             seated.Renderer.sprite = seated.AnimationProfile.SamplePose(PlayerSpriteDirection.Front, PlayerSpritePose.Seated, 0);
             CreateActor("Caliel - MANNEQUIN", court, new Vector3(-2.2f, 3.75f, 27.5f), false);
             CreateActor("Chamuel - MANNEQUIN", court, new Vector3(2.2f, 3.75f, 27.5f), false);
-            foreach (float x in new[] { -3f, 3f }) CreateActor("Court guard - MANNEQUIN", court, new Vector3(x, 3.75f, 25.7f), false);
+            foreach (float x in new[] { -CourtGuardOffsetX, CourtGuardOffsetX }) CreateActor("Court guard - MANNEQUIN", court, new Vector3(x, 3.75f, CourtGuardZ), false);
             var stone = nodes.First(n => n.name == "Ritual Stone");
             foreach (var renderer in stone.GetComponents<Renderer>()) renderer.enabled = false;
             foreach (var collider in stone.GetComponents<Collider>()) collider.enabled = false;

@@ -53,8 +53,9 @@ prove e limiti noti. È un'alfa per valutazione e playtest, non una versione fin
 
 Le build e gli archivi restano esclusi dalla cronologia Git e sono distribuiti
 come allegati delle release. Clonare il repository scarica i sorgenti, non
-un eseguibile. Le build locali originali sono in `Builds/Alpha_C1_R35_Linux/`
-e `Builds/Alpha_C1_R35_Windows/`.
+un eseguibile. Le build locali correnti sono in
+`Builds/DIVINIUM_Shardana-0.1.0-alpha.1-linux-x86_64/`
+e `Builds/DIVINIUM_Shardana-0.1.0-alpha.1-windows-x86_64/`.
 
 Selezionare **Nuova partita** dal menu. Il capitolo termina con i titoli
 e il ritorno al menu, senza aprire manualmente altre scene.
@@ -129,6 +130,11 @@ o una prova su altri computer e controller fisici. Il Regolatore è accettato
 per questa consegna, con eventuali rifiniture rinviate.
 Una chiusura isolata durante il collaudo non è stata riprodotta nelle prove
 conclusive: la causa resta non identificata, non dichiarata risolta.
+La revisione R37 include le correzioni successive alla prova dell'autore:
+ottimizzazione dell'esterno, interazioni e sprite nelle Vene, transizioni e
+diciture di Sa domu. I 99 test EditMode mirati sono superati. Resta un difetto
+visivo noto: Jonah può apparire due volte durante la scena finale nella casa,
+lasciato invariato su richiesta dell'autore.
 
 ## Crediti
 

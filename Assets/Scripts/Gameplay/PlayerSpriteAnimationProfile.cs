@@ -51,6 +51,8 @@ namespace DiviniumShardana.Gameplay
         [SerializeField] private DirectionFrames frontLeft = new DirectionFrames();
         [SerializeField] private DirectionFrames backRight = new DirectionFrames();
         [SerializeField] private DirectionFrames backLeft = new DirectionFrames();
+        [SerializeField] private bool frontFacing;
+        public bool FrontFacing => frontFacing;
         [SerializeField, Min(0.05f)] private float walkCycleDuration = 0.72f;
         [SerializeField, Min(0.05f)] private float runCycleDuration = 0.43f;
         [SerializeField, Min(0)] private int seatedHoldFrame = 2;

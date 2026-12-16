@@ -701,7 +701,7 @@ Transform:
   m_GameObject: {fileID: 6332567}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 12.5, y: -1.475, z: 14.5}
+  m_LocalPosition: {x: 12.5, y: -1.475, z: 19.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -731,7 +731,7 @@ MonoBehaviour:
   combat: {fileID: 2135679350}
   interactionPoint: {fileID: 6332568}
   visualRoot: {fileID: 451338025}
-  idleTurnDegrees: 8
+  idleTurnDegrees: 0
   idleTurnSpeed: 1.4
   activationConditions:
     matchMode: 0
@@ -771,7 +771,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 8, y: 3, z: 2}
+  m_Size: {x: 14, y: 3, z: 5.5}
   m_Center: {x: 0, y: 1, z: 0}
 --- !u!114 &6332571
 MonoBehaviour:
@@ -6729,7 +6729,7 @@ Transform:
   m_GameObject: {fileID: 115688996}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.004999995, z: 2}
+  m_LocalPosition: {x: 0, y: 0.004999995, z: -5.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -17451,7 +17451,7 @@ Transform:
   m_GameObject: {fileID: 318735854}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 7.5, y: -1.5, z: 17.5}
+  m_LocalPosition: {x: 7, y: -1.5, z: 19.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -17492,7 +17492,7 @@ SphereCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 1
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Radius: 1
   m_Center: {x: 0, y: 0, z: 0}
@@ -18238,7 +18238,7 @@ Transform:
   m_GameObject: {fileID: 337685162}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -0.5}
+  m_LocalPosition: {x: -5.5, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -19562,7 +19562,7 @@ Transform:
   m_GameObject: {fileID: 367446623}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 52.5, y: -1.475, z: 16.5}
+  m_LocalPosition: {x: 52.5, y: -1.475, z: 19.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -19592,7 +19592,7 @@ MonoBehaviour:
   combat: {fileID: 2135679350}
   interactionPoint: {fileID: 367446624}
   visualRoot: {fileID: 627372689}
-  idleTurnDegrees: 8
+  idleTurnDegrees: 0
   idleTurnSpeed: 1.4
   activationConditions:
     matchMode: 0
@@ -21590,6 +21590,7 @@ MonoBehaviour:
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
   animationProfile: {fileID: 11400000, guid: c88c1cf9852720b0e9a0f54b86d44481, type: 2}
+  forceFrontFacing: 1
   sceneMotionSource: {fileID: 1352205675}
   sceneFacing: {x: 0, y: 0, z: -1}
   useUnscaledSceneTime: 1
@@ -27673,7 +27674,7 @@ Transform:
   m_GameObject: {fileID: 519045645}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 7.5, y: -1.5, z: 17.5}
+  m_LocalPosition: {x: 7, y: -1.5, z: 19.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -32092,7 +32093,7 @@ Transform:
   m_GameObject: {fileID: 627372688}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.25, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -37046,7 +37047,7 @@ MonoBehaviour:
   combat: {fileID: 2135679350}
   interactionPoint: {fileID: 713693069}
   visualRoot: {fileID: 481546432}
-  idleTurnDegrees: 8
+  idleTurnDegrees: 0
   idleTurnSpeed: 1.4
   activationConditions:
     matchMode: 0
@@ -40284,7 +40285,7 @@ MonoBehaviour:
   combat: {fileID: 2135679350}
   interactionPoint: {fileID: 763115301}
   visualRoot: {fileID: 1424031077}
-  idleTurnDegrees: 8
+  idleTurnDegrees: 0
   idleTurnSpeed: 1.4
   activationConditions:
     matchMode: 0
@@ -40791,8 +40792,8 @@ MonoBehaviour:
   displayName:
     tableName: UI_Story
     entryKey: gf01.house.destination
-    englishFallback: Casa presso lo stagno
-    italianFallback: Casa presso lo stagno
+    englishFallback: Sa domu de Mari Ermi
+    italianFallback: Sa domu de Mari Ermi
   lockedMessage:
     tableName: GameData
     entryKey: 
@@ -49549,7 +49550,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 994457470}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -52531,13 +52532,13 @@ MonoBehaviour:
   combat: {fileID: 2135679350}
   interactionPoint: {fileID: 1049038761}
   visualRoot: {fileID: 335758852}
-  idleTurnDegrees: 8
+  idleTurnDegrees: 0
   idleTurnSpeed: 1.4
   activationConditions:
     matchMode: 0
     conditions:
-    - kind: 7
-      key: gf01_veins_checkpoint
+    - kind: 14
+      key: pz_c1_ven_02
       secondaryKey: 
       questState: 2
       negate: 0
@@ -52601,6 +52602,9 @@ MonoBehaviour:
   entrance: {fileID: 1049038765}
   closedProfile: {fileID: 11400000, guid: a2fc8202bc5f93abe9f87ca49c2a487f, type: 2}
   openProfile: {fileID: 11400000, guid: 1a8676250dcf36d569e94bc768630da1, type: 2}
+  chestRenderers:
+  - {fileID: 1301644108}
+  - {fileID: 1473323048}
 --- !u!1 &1049995911
 GameObject:
   m_ObjectHideFlags: 0
@@ -60460,7 +60464,7 @@ Transform:
   m_GameObject: {fileID: 1171959581}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.004999995, z: 2}
+  m_LocalPosition: {x: 0, y: 0.004999995, z: -3}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -60553,6 +60557,7 @@ GameObject:
   - component: {fileID: 1177808303}
   - component: {fileID: 1177808304}
   - component: {fileID: 1177808305}
+  - component: {fileID: 1177808306}
   m_Layer: 0
   m_Name: Slime pacifico 1
   m_TagString: Untagged
@@ -60569,7 +60574,7 @@ Transform:
   m_GameObject: {fileID: 1177808302}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 1}
+  m_LocalPosition: {x: 0, y: 0.024999976, z: 1.1000004}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -60615,6 +60620,19 @@ MonoBehaviour:
   presentation: {fileID: 865767729}
   showOnMinimap: 1
   showOnZoneMap: 1
+--- !u!114 &1177808306
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1177808302}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ee1aaeb964946c78aac6feaeaf52010, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.World.VeinsColonyInteractable
+  service: {fileID: 318735856}
 --- !u!1 &1179361987
 GameObject:
   m_ObjectHideFlags: 0
@@ -61205,6 +61223,7 @@ GameObject:
   - component: {fileID: 1186591876}
   - component: {fileID: 1186591877}
   - component: {fileID: 1186591878}
+  - component: {fileID: 1186591879}
   m_Layer: 0
   m_Name: Slime pacifico 0
   m_TagString: Untagged
@@ -61221,7 +61240,7 @@ Transform:
   m_GameObject: {fileID: 1186591875}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -0.5}
+  m_LocalPosition: {x: 0, y: 0.024999976, z: -1.1000004}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -61267,6 +61286,19 @@ MonoBehaviour:
   presentation: {fileID: 1503146671}
   showOnMinimap: 1
   showOnZoneMap: 1
+--- !u!114 &1186591879
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1186591875}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ee1aaeb964946c78aac6feaeaf52010, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::DiviniumShardana.World.VeinsColonyInteractable
+  service: {fileID: 318735856}
 --- !u!1 &1190958392
 GameObject:
   m_ObjectHideFlags: 0
@@ -67252,7 +67284,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2445490719368405385, guid: ea4bd675211aac2a3a940c8f295a4c6e, type: 3}
       propertyPath: m_Enabled
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3718721460380481074, guid: ea4bd675211aac2a3a940c8f295a4c6e, type: 3}
       propertyPath: m_Name
@@ -73535,7 +73567,7 @@ Transform:
   m_GameObject: {fileID: 1401225524}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 1}
+  m_LocalPosition: {x: 5.5, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -77292,7 +77324,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8237682459258343654, guid: ddb27ece5bd912dafa13d24b0712c59f, type: 3}
       propertyPath: m_Enabled
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -105191,6 +105223,7 @@ MonoBehaviour:
   targetCamera: {fileID: 0}
   alignToCameraPitch: 0
   animationProfile: {fileID: 11400000, guid: 5e5834cca7980e34f9467891f130ab96, type: 2}
+  forceFrontFacing: 1
   sceneMotionSource: {fileID: 1645169598}
   sceneFacing: {x: 0, y: 0, z: -1}
   useUnscaledSceneTime: 1
@@ -108553,7 +108586,7 @@ MonoBehaviour:
   combat: {fileID: 2135679350}
   interactionPoint: {fileID: 2117315871}
   visualRoot: {fileID: 49036795}
-  idleTurnDegrees: 8
+  idleTurnDegrees: 0
   idleTurnSpeed: 1.4
   activationConditions:
     matchMode: 0

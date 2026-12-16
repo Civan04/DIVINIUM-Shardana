@@ -136,7 +136,7 @@ namespace DiviniumShardana.Editor
             finally { apply.Invoke(null, new object[] { original }); }
         }
 
-        private static void Capture(Camera camera, string file, int width, int height, int minimumColors = 30)
+        internal static void Capture(Camera camera, string file, int width, int height, int minimumColors = 30)
         {
             var target = RenderTexture.GetTemporary(width, height, 24, RenderTextureFormat.ARGB32);
             var pixels = new Texture2D(width, height, TextureFormat.RGB24, false);

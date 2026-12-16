@@ -136,7 +136,10 @@ namespace DiviniumShardana.World
             !IsDefeated &&
             encounter != null &&
             ResolveCombat() != null &&
-            CombatController.CanStartFromInteraction;
+            CombatController.CanStartFromInteraction &&
+            (confirmationDialogue == null && (approachDialogue == null ||
+                FindFirstObjectByType<DialogueSaveComponent>()?.HasCompleted(approachDialogue.ConversationId) == true) ||
+                DialogueController.CanStartFromInteraction);
         public event Action AvailabilityChanged;
         public event Action Respawned;
 
@@ -216,6 +219,8 @@ namespace DiviniumShardana.World
 
         public string GetPrompt()
         {
+            if (confirmationDialogue != null && GetComponent<WorldChestPresentation>() != null)
+                return ExplorationLocalization.Get("chest.open", "Open the chest", "Apri il baule");
             return ExplorationLocalization.Get(
                 "encounter.engage",
                 "Engage {0}",
@@ -347,7 +352,10 @@ namespace DiviniumShardana.World
             introducing = false;
             introductionCoroutine = null;
             if (FindFirstObjectByType<DialogueSaveComponent>()?.HasCompleted(approachDialogue.ConversationId) == true)
+            {
+                while (!CombatController.CanStartFromInteraction || !DialogueController.CanStartFromInteraction) yield return null;
                 TryBeginEncounter();
+            }
         }
 
         private IEnumerator FinishConfirmation(DialogueController controller)
@@ -359,7 +367,7 @@ namespace DiviniumShardana.World
             if (controller != null && controller.LastCompletedDialogue == confirmationDialogue &&
                 controller.LastCompletedEndNodeId == acceptedEndNodeId)
             {
-                while (!CombatController.CanStartFromInteraction) yield return null;
+                while (!CombatController.CanStartFromInteraction || !DialogueController.CanStartFromInteraction) yield return null;
                 TryBeginEncounter(true);
             }
         }

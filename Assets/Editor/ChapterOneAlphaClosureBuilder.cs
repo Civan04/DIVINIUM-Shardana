@@ -147,7 +147,7 @@ namespace DiviniumShardana.Editor
             slides.Configure(slides.SlideshowId,true,new[]{title});slides.ConfigureWorldOverlay(true);EditorUtility.SetDirty(slides);
             var night=Load<NarrativeSlideshowDefinition>(ChapterOneShelterContentBuilder.ClosureSlideshowPath);
             var cut=new NarrativeSlide();cut.Configure(null,new LocalizedGameText(),new LocalizedGameText(),1.5f);
-            night.Configure(night.SlideshowId,true,new[]{cut});EditorUtility.SetDirty(night);
+            night.Configure(night.SlideshowId,true,new[]{cut});night.ConfigureTimedBlackout(true);EditorUtility.SetDirty(night);
             Text("c1.ending.title","Chapter I completed","Capitolo I completato");
             Text("c1.ending.menu","Main Menu","Menu principale");
             Text("c1.ending.save_error","Could not save completion. Please try again.","Impossibile salvare il completamento. Riprova.");

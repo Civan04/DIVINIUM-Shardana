@@ -45,7 +45,7 @@ namespace DiviniumShardana.Editor
                 eventId = "gf01.sa_domu.discovery", type = DialogueEventType.UnlockFlag, key = GameProgressFlags.SaDomuFound
             });
             discovery.ConfigureCompletionMessages(new[] { Text("TXT_ND_C1_017_UI_04", "Sa domu de Mari Ermi") });
-            var objective = Description(ObjectiveId, "TXT_ND_C1_017_UI_03", "Cerca un riparo presso lo stagno.");
+            var objective = Description(ObjectiveId, "TXT_ND_C1_017_UI_03", "Cerca un riparo nel villaggio di Mari Ermi.");
             var closed = Description("gf01_maimoni_closed", "TXT_ND_C1_017_UI_02", "La strada per Maimoni è chiusa. Da qui non si può proseguire.");
             var stone = AssetDatabase.LoadAssetAtPath<Material>("Assets/Materials/Chapter01/AtlantisStone.mat");
             var wood = AssetDatabase.LoadAssetAtPath<Material>("Assets/Materials/Chapter01/WeatheredWood.mat");
@@ -105,11 +105,11 @@ namespace DiviniumShardana.Editor
             Box(root, "Stagno presso il sentiero", new Vector3(-34f, -0.4f, 39f), new Vector3(18f, 0.1f, 7f), water, false);
             var entry = Child(root, "Ingresso a Sa domu", new Vector3(-38f, 0f, 46f));
             entry.gameObject.AddComponent<BoxCollider>().size = new Vector3(0.4f, 2f, 2f);
-            entry.gameObject.AddComponent<StorySceneExitInteractable>().Configure("gf01_to_sa_domu", GameText("gf01.house.destination", "Casa presso lo stagno"),
+            entry.gameObject.AddComponent<StorySceneExitInteractable>().Configure("gf01_to_sa_domu", GameText("gf01.house.destination", "Sa domu de Mari Ermi"),
                 new LocalizedGameText(), Conditions(Flag(GameProgressFlags.LogoShown)), ChapterOneContentBuilder.SaDomuSceneName,
                 "sa_domu_entry", true, entry, nodes.Select(node => node.GetComponent<GameSaveSession>()).Single(value => value != null));
             var returnPoint = Child(root, "Arrivo dal rifugio", new Vector3(-36f, 0f, 46f));
-            returnPoint.gameObject.AddComponent<SceneArrivalPoint>().Configure(ReturnArrival, GameText("gf01.crossroads.location", "Sentiero degli Stagni"));
+            returnPoint.gameObject.AddComponent<SceneArrivalPoint>().Configure(ReturnArrival, GameText("gf01.crossroads.location", "Mari Ermi"));
             var area = AssetDatabase.LoadAssetAtPath<MapAreaDefinition>("Assets/Mapping/Story/Chapter01/MapArea_Chapter01_Veins.asset");
             var areaData = new SerializedObject(area);
             areaData.FindProperty("worldBounds").boundsValue = new Bounds(new Vector3(-16f, 0f, 17f), new Vector3(56f, 8f, 84f));
@@ -139,7 +139,7 @@ namespace DiviniumShardana.Editor
             Trigger(world, "Soglia della casa - scoperta", new Vector3(3f, 0f, -1.5f), new Vector3(8f, 2f, 1f), discovery, BeforeHouse(), true);
             var exit = Child(world, "Ritorno al Sentiero degli Stagni", new Vector3(3f, 0f, -7f));
             exit.gameObject.AddComponent<BoxCollider>().size = new Vector3(2f, 2f, 0.3f);
-            exit.gameObject.AddComponent<StorySceneExitInteractable>().Configure("gf01_house_to_crossroads", GameText("gf01.crossroads.location", "Sentiero degli Stagni"),
+            exit.gameObject.AddComponent<StorySceneExitInteractable>().Configure("gf01_house_to_crossroads", GameText("gf01.crossroads.location", "Mari Ermi"),
                 new LocalizedGameText(), Conditions(Flag(GameProgressFlags.LogoShown)), ChapterOneContentBuilder.VeinsSceneName,
                 ReturnArrival, true, exit, nodes.Select(node => node.GetComponent<GameSaveSession>()).Single(value => value != null));
             Save(scene);

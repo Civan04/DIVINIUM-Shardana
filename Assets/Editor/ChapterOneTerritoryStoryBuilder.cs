@@ -114,12 +114,13 @@ namespace DiviniumShardana.Editor
                 var entrance = Child(story, "Ingresso alla casa scelta nella narrazione", door.door);
                 entrance.gameObject.AddComponent<BoxCollider>().size = new Vector3(.35f, 2, .35f);
                 entrance.gameObject.AddComponent<StorySceneExitInteractable>().Configure("gf01_to_sa_domu",
-                    Text("gf01.house.destination", "House by the lagoon", "Casa presso lo stagno"), null,
+                    Text("gf01.house.destination", "Sa domu de Mari Ermi", "Sa domu de Mari Ermi"), null,
                     Conditions(Flag(GameProgressFlags.LogoShown)), ChapterOneContentBuilder.SaDomuSceneName,
                     "sa_domu_entry", true, entrance, session);
                 entrance.rotation = Quaternion.Euler(0, door.yaw, 0);
                 ConfigureRouteTriggers(story, layout);
                 var sessionData = new SerializedObject(session); sessionData.FindProperty("fallbackLocationName").stringValue = "Mari Ermi"; sessionData.ApplyModifiedPropertiesWithoutUndo();
+                TerritoryOptimizationBuilder.ConfigureScene(scene);
                 AssetDatabase.SaveAssets(); EditorSceneManager.MarkSceneDirty(scene);
                 if (!EditorSceneManager.SaveScene(scene)) throw new IOException("Cannot save campaign territory.");
 

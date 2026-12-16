@@ -223,6 +223,12 @@ namespace DiviniumShardana.Story
                 return;
             }
 
+            if (activeSlideshow.TimedBlackout && !completionPending)
+            {
+                if (Time.unscaledTime - slideStartedAt >= CurrentSlide.MinimumDuration) AdvanceAutomatically();
+                return;
+            }
+
             if (!inputArmed)
             {
                 inputArmed = Time.unscaledTime >= inputAllowedAt &&
@@ -357,7 +363,7 @@ namespace DiviniumShardana.Story
                 Debug.LogError("Slideshow music requires a configured NarrativeMusicPlayer.", this);
                 return false;
             }
-            if (slideshow.FadeThroughBlack && (slideshow.WorldOverlay || !sceneView.HasBlackBackdrop))
+            if ((slideshow.FadeThroughBlack || slideshow.TimedBlackout) && (slideshow.WorldOverlay || !sceneView.HasBlackBackdrop))
             {
                 Debug.LogError("Black transitions require a full-screen slideshow backdrop.", this);
                 return false;
@@ -394,6 +400,12 @@ namespace DiviniumShardana.Story
             sceneView.continueButton.gameObject.SetActive(!slideshow.FadeThroughBlack);
             RefreshLocalizedContent();
             RenderCurrentSlide();
+            if (slideshow.TimedBlackout)
+            {
+                sceneView.SetTimedBlackout(true);
+                sceneView.continueButton.gameObject.SetActive(false);
+                sceneView.skipButton.gameObject.SetActive(false);
+            }
             Select(sceneView.continueButton.gameObject);
             StartTransition(FadeInRoutine());
             RefreshButtonInteractivity();
@@ -423,6 +435,12 @@ namespace DiviniumShardana.Story
             }
             completionPending = false;
             saveSession?.SuspendSaving(this);
+            if (activeSlideshow.TimedBlackout)
+            {
+                sceneView.SetTimedBlackout(true);
+                sceneView.continueButton.gameObject.SetActive(false);
+                sceneView.skipButton.gameObject.SetActive(false);
+            }
             StartTransition(FinishRoutine());
         }
 
@@ -594,6 +612,11 @@ namespace DiviniumShardana.Story
 
         private void RenderCompletionFailure()
         {
+            if (activeSlideshow?.TimedBlackout == true)
+            {
+                sceneView.SetTimedBlackout(false);
+                sceneView.continueButton.gameObject.SetActive(true);
+            }
             if (activeSlideshow?.WorldOverlay == true)
                 sceneView.SetWorldOverlay(true, CurrentSlide?.Image, true);
             sceneView.SetContent(string.Empty, StoryLocalization.Get("slideshow.save_failed",

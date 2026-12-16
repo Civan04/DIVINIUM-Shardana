@@ -31,6 +31,8 @@ namespace DiviniumShardana.Editor
         private static PlayerMotor Player=>Object.FindFirstObjectByType<PlayerMotor>();
         private static GameSaveSession Save=>Object.FindFirstObjectByType<GameSaveSession>();
         private static ExplorationStateSaveComponent World=>Object.FindFirstObjectByType<ExplorationStateSaveComponent>();
+        private static bool ColonyRegression=>Environment.GetCommandLineArgs().Contains("--veins-colony-regression");
+        private static bool InteractionRegression=>ColonyRegression||Environment.GetCommandLineArgs().Contains("--veins-interaction-regression");
         static VeinsDungeonPlayModeChecks(){EditorApplication.playModeStateChanged+=StateChanged;}
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void RestorePrivateStorageBeforeStart()
@@ -41,7 +43,8 @@ namespace DiviniumShardana.Editor
         }
         public static void Run()
         {
-            if(!CombatBalanceValidation.IsIsolatedProfile(Application.isBatchMode,Application.companyName,Application.productName))throw new InvalidOperationException("Use isolated profile.");
+            if(!CombatBalanceValidation.IsIsolatedProfile(Application.isBatchMode,Application.companyName,Application.productName)&&
+                !(Application.isBatchMode&&InteractionRegression))throw new InvalidOperationException("Use isolated profile.");
             SessionState.SetBool(Key+"running",true);SessionState.EraseString(Key+"error");
             SessionState.SetInt(Key+"old_slot",GameSaveManager.ActiveSlotIndex);
             string directory=Path.Combine(Path.GetTempPath(),"divinium-veins-dungeon-"+Guid.NewGuid().ToString("N"));Directory.CreateDirectory(directory);SessionState.SetString(Key+"directory",directory);
@@ -54,10 +57,20 @@ namespace DiviniumShardana.Editor
                 data=GameSaveManager.CreateNewGame(0,"Chapter01_Veins","Vene di Atlantide");
                 data.unlockedFlags.Add(GameProgressFlags.PactActive);data.player.position=new SerializableVector3(new Vector3(-38,0,-44));
                 data.customData.Add(new SaveKeyValue {key=VeinsLayoutSaveMigration.VersionKey,value="2"});
+                if(InteractionRegression)
+                {
+                    foreach(string id in new[]{"kaelo","jonah"})
+                    {
+                        data.party.members.Add(new PartyMemberSaveData{characterId=id,level=5,currentHealth=999,isAvailable=true});
+                        data.party.activeCharacterIds.Add(id);
+                    }
+                    foreach(string id in new[]{ChapterOneContentBuilder.JonahIntroductionDialogueId,"gf01_veins_jonah_follow"})
+                        data.customData.Add(new SaveKeyValue{key="dialogue.completed."+id,value="1"});
+                }
             }
             Require(GameSaveManager.Save(data),"Could not prepare private post-Ordalia fixture.");
             EditorSceneManager.OpenScene(VeinsDungeonBuilder.ScenePath);
-            var session=new SerializedObject(Save);foreach(string field in new[]{"autoSaveOnQuit","autoSaveOnPause"})session.FindProperty(field).boolValue=false;session.ApplyModifiedPropertiesWithoutUndo();
+            if(!InteractionRegression){var session=new SerializedObject(Save);foreach(string field in new[]{"autoSaveOnQuit","autoSaveOnPause"})session.FindProperty(field).boolValue=false;session.ApplyModifiedPropertiesWithoutUndo();}
             foreach(var trigger in Object.FindObjectsByType<WorldDialogueTrigger>(FindObjectsSortMode.None))trigger.enabled=false;
             EditorApplication.EnterPlaymode();
         }
@@ -65,12 +78,14 @@ namespace DiviniumShardana.Editor
         {
             if(!SessionState.GetBool(Key+"running",false))return;
             if(state==PlayModeStateChange.EnteredPlayMode)
-            {Storage.SetValue(null,new GameSaveStorage(SessionState.GetString(Key+"directory","")));GameSaveManager.ActiveSlotIndex=0;started=false;deadline=EditorApplication.timeSinceStartup+1200;stack.Clear();EditorApplication.update+=Tick;}
+            {Storage.SetValue(null,new GameSaveStorage(SessionState.GetString(Key+"directory","")));GameSaveManager.ActiveSlotIndex=0;started=false;deadline=EditorApplication.timeSinceStartup+(InteractionRegression?120:1200);stack.Clear();EditorApplication.update+=Tick;if(InteractionRegression)Debug.Log("VEINS REGRESSION: entered Play Mode.");}
             else if(state==PlayModeStateChange.EnteredEditMode)
             {
                 EditorApplication.update-=Tick;Storage.SetValue(null,null);GameSaveManager.ActiveSlotIndex=SessionState.GetInt(Key+"old_slot",-1);
                 string directory=SessionState.GetString(Key+"directory","");if(directory.Contains("divinium-veins-dungeon-")&&Directory.Exists(directory))Directory.Delete(directory,true);
                 SessionState.SetBool(Key+"running",false);string error=SessionState.GetString(Key+"error","");
+                if(InteractionRegression)Debug.Log(string.IsNullOrEmpty(error)?ColonyRegression?"VEINS COLONY REGRESSION PASSED: stationary/front-facing creatures, two shared healing targets, blackout/recovery/reload. Seeded state; not a full playthrough.":"VEINS INTERACTION REGRESSION PASSED: drain, gallery and shortcut dialogues, world-targeted mimic refusal/acceptance, combat startup and reload. Seeded state; not a full playthrough.":"VEINS INTERACTION REGRESSION FAILED: "+error);
+                if(!InteractionRegression)
                 Debug.Log(string.IsNullOrEmpty(error)?"VEINS DUNGEON PLAY MODE PASSED: requested route verified with actual movement, native interactions/battles and save/load. Post-Ordalia fixture; no forced victories or hardware input test.":"VEINS DUNGEON PLAY MODE FAILED: "+error);
                 EditorApplication.Exit(string.IsNullOrEmpty(error)?0:1);
             }
@@ -83,11 +98,12 @@ namespace DiviniumShardana.Editor
                 if(!started)
                 {
                     if(Save==null||!Save.IsReady)return;Require(Save.LoadActiveSlot(),Save.InitializationError);started=true;
+                    if(InteractionRegression)Debug.Log("VEINS REGRESSION: private save restored.");
                     LocalizationSettings.SelectedLocale=LocalizationSettings.AvailableLocales.GetLocale("it");
                     foreach(var trigger in Object.FindObjectsByType<WorldDialogueTrigger>(FindObjectsSortMode.None))trigger.enabled=true;
                     bool complete=Environment.GetCommandLineArgs().Contains("--veins-complete");
                     bool blobFirst=Environment.GetCommandLineArgs().Contains("--veins-blob-first");
-                    stack.Push(InputChecks.WithInput(Environment.GetCommandLineArgs().Contains("--veins-resume-tail")?ReturnTail(true):Flow(complete,blobFirst)));
+                    stack.Push(ColonyRegression?VerifyColonyRegression():InteractionRegression?VerifyInteractionRegression():InputChecks.WithInput(Environment.GetCommandLineArgs().Contains("--veins-resume-tail")?ReturnTail(true):Flow(complete,blobFirst)));
                 }
                 if(stack.Count>0)
                 {var current=stack.Peek();if(!current.MoveNext()){(current as IDisposable)?.Dispose();stack.Pop();}else if(current.Current is IEnumerator nested)stack.Push(nested);return;}
@@ -103,6 +119,170 @@ namespace DiviniumShardana.Editor
             }
             EditorApplication.update-=Tick;EditorApplication.ExitPlaymode();
         }
+        private static IEnumerator VerifyInteractionRegression()
+        {
+            yield return null;
+            foreach(var trigger in Object.FindObjectsByType<WorldDialogueTrigger>(FindObjectsSortMode.None))trigger.enabled=false;
+            Require(Object.FindFirstObjectByType<PartyRosterComponent>().ActiveCharacterIds.Contains("jonah"),"Native introduction did not recruit Jonah.");
+            World.MarkEncounterDefeated("gf01_veins_patrol");
+            World.MarkInteractionCompleted(ChapterOneVeinsContentBuilder.BuriedDiscoveryId);
+            var drain=Object.FindObjectsByType<ContextualWorldInteractable>(FindObjectsSortMode.None)
+                .Single(a=>a.InteractionId==ChapterOneVeinsContentBuilder.DrainId.ToLowerInvariant());
+            var sight=(Transform)typeof(ContextualWorldInteractable).GetField("sightPoint",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(drain);
+            PlaceForRegression(sight.position+Vector3.back*1.2f-Vector3.up);
+            Require(drain.CanInteract(Player.gameObject),"Drain cannot be targeted: "+Player.transform.position);
+            Require(Save.SaveNow(),"Cannot prepare the private drain snapshot.");
+            Debug.Log("VEINS REGRESSION: activating the actual drain.");
+            drain.Interact(Player.gameObject);
+            Require(drain.IsCompleted,"Drain commit failed: "+drain.LastCommitError);
+            yield return InputChecks.Wait(()=>DialogueController.IsDialogueActive,"Drain reaction did not start.",12);
+            yield return FinishRegressionDialogue(0);
+            var drainDialogue=AssetDatabase.LoadAssetAtPath<DialogueAsset>("Assets/Dialogue/Chapter01/Data/BuriedReservePanel.asset");
+            Require(Object.FindFirstObjectByType<DialogueSaveComponent>().HasReadLine(drainDialogue.ConversationId,drainDialogue.StartNodeId),"Deferred drain dialogue skipped its first line.");
+            Require(Save.SaveNow()&&Save.LoadActiveSlot()&&drain.IsCompleted,"Drain state did not survive a disk round trip.");
+            foreach(string id in new[]{ChapterOneVeinsContentBuilder.GalleryId,ChapterOneVeinsContentBuilder.ReturnShortcutId})
+            {
+                var command=Object.FindObjectsByType<ContextualWorldInteractable>(FindObjectsSortMode.None)
+                    .Single(a=>a.InteractionId==id.ToLowerInvariant());
+                sight=(Transform)typeof(ContextualWorldInteractable).GetField("sightPoint",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(command);
+                PlaceForRegression(sight.position+Vector3.back*1.2f-Vector3.up);
+                yield return InputChecks.Wait(()=>command.CanInteract(Player.gameObject),"Command is unavailable: "+id,5);
+                Debug.Log("VEINS REGRESSION: activating "+id);
+                command.Interact(Player.gameObject);
+                Require(command.IsCompleted,"Command failed: "+command.LastCommitError);
+                Require(DialogueController.IsDialogueActive,"Command reaction did not start: "+id);
+                yield return FinishRegressionDialogue(0);
+            }
+            Require(!World.IsEncounterDefeated(ChapterOneVeinsContentBuilder.CheckpointId),"Mimic fixture must represent the first visit, before the guards in L.");
+            var mimic=Object.FindObjectsByType<WorldEncounterActor>(FindObjectsSortMode.None)
+                .Single(a=>a.WorldEncounterId==VeinsBestiaryContentBuilder.LegacySlotId);
+            PlaceForRegression(mimic.InteractionTransform.position-mimic.transform.forward);
+            Player.transform.rotation=Quaternion.LookRotation(mimic.transform.forward);
+            Physics.SyncTransforms();
+            yield return InputChecks.Wait(()=>mimic.CanInteract(Player.gameObject),"Mimic is unavailable before confirmation.",5);
+            var interaction=Player.GetComponent<PlayerInteraction>();
+            Require(interaction.RefreshTarget()==mimic,"Normal world interaction does not target the mimic.");
+            Require(mimic.CanInteract(Player.gameObject),"Mimic is unavailable before confirmation.");
+            Debug.Log("VEINS REGRESSION: declining the actual mimic confirmation.");
+            Require(interaction.TryInteract(),"Mimic interaction failed.");
+            yield return FinishRegressionDialogue(1);
+            yield return null;yield return null;
+            Require(!CombatController.IsCombatActive&&!mimic.IsEngaged&&!mimic.IsDefeated,"Declining the mimic started an encounter.");
+            yield return InputChecks.Wait(()=>mimic.CanInteract(Player.gameObject),"Mimic cannot be retried after refusal.",5);
+            Debug.Log("VEINS REGRESSION: accepting the actual mimic confirmation.");
+            Require(interaction.RefreshTarget()==mimic&&interaction.TryInteract(),"Mimic retry interaction failed.");
+            yield return FinishRegressionDialogue(0);
+            yield return InputChecks.Wait(()=>CombatController.IsCombatActive,"Mimic battle did not start after accepting.",12);
+            Require(mimic.IsEngaged&&!mimic.IsDefeated,"Mimic startup altered its victory state.");
+            var saved=GameSaveManager.Load(Save.ActiveSlotIndex);
+            Require(saved?.checkpoint?.checkpointId=="encounter."+mimic.WorldEncounterId,"Mimic retry checkpoint was not persisted.");
+        }
+
+        private static IEnumerator VerifyColonyRegression()
+        {
+            yield return null;
+            foreach(var trigger in Object.FindObjectsByType<WorldDialogueTrigger>(FindObjectsSortMode.None))trigger.enabled=false;
+            World.MarkEncounterDefeated("gf01_veins_patrol");
+            PlaceForRegression(VeinsApprovedLayoutBuilder.At(58,108.5f));
+            var creatures=Object.FindObjectsByType<PlayerSpritePresenter>(FindObjectsSortMode.None)
+                .Where(p=>p.GetComponentInParent<WorldEncounterActor>()!=null).ToArray();
+            var positions=creatures.Select(p=>p.transform.position).ToArray();
+            yield return InputChecks.Delay(.8f);
+            for(int i=0;i<creatures.Length;i++)Require(Vector3.Distance(positions[i],creatures[i].transform.position)<.001f,"An idle encounter is drifting.");
+            foreach(var p in creatures.Where(p=>p.AnimationProfile.FrontFacing))
+                Require(p.Renderer.sprite==p.AnimationProfile.Sample(PlayerSpriteDirection.Front,false,false,0),"Creature does not show its front sprite.");
+            CaptureCreatureOverview("Logs/VeinsSlimesInitial.png",VeinsApprovedLayoutBuilder.At(58,114));
+            CaptureCreatureOverview("Logs/VeinsBlobBridge.png",VeinsApprovedLayoutBuilder.At(98,114));
+            var mimic=Object.FindFirstObjectByType<InfestedChestSpritePresentation>();
+            Require(!mimic.GetComponentInChildren<PlayerSpritePresenter>(true).Renderer.enabled,"Mimic is already exposed in exploration.");
+            CaptureCreatureOverview("Logs/VeinsMimicChest.png",mimic.transform.position,5);
+            World.MarkEncounterDefeated("gf01_veins_blob");
+            yield return null;
+            var party=Object.FindFirstObjectByType<PartyRosterComponent>();
+            var service=Object.FindFirstObjectByType<VeinsColonyService>();
+            var targets=Object.FindObjectsByType<VeinsColonyInteractable>(FindObjectsSortMode.None).OrderBy(t=>t.transform.position.z).ToArray();
+            Require(targets.Length==2&&targets.All(t=>t.Service==service),"Slimes do not share one healing service.");
+            var controller=Object.FindFirstObjectByType<DialogueController>();
+            foreach(var target in targets)
+            {
+                foreach(var member in party.Members)party.SetCurrentHealth(member.characterId,party.GetMaximumHealth(member)-10);
+                PlaceForRegression(target.transform.position+Vector3.right*1.1f);
+                Player.transform.rotation=Quaternion.LookRotation(Vector3.left);Physics.SyncTransforms();
+                yield return InputChecks.Wait(()=>target.CanInteract(Player.gameObject),"Slime healing target is unavailable.",5);
+                var input=Player.GetComponent<PlayerInteraction>();
+                Require(input.RefreshTarget()==target&&input.TryInteract(),"Healing is not targeted on the chosen slime.");
+                double limit=EditorApplication.timeSinceStartup+30;
+                RestTransition fade=null;
+                while((fade=service.GetComponentInChildren<RestTransition>())==null||!fade.IsPlaying)
+                {
+                    Require(EditorApplication.timeSinceStartup<limit,"Slime healing did not reach its fade.");
+                    Require(controller.LastCommitError==null,"Slime dialogue failed to save: "+controller.LastCommitError);
+                    if(controller.IsWaitingForChoice)controller.SelectChoice(0);else if(controller.ActiveDialogue!=null)controller.AdvanceDialogue();
+                    yield return null;
+                }
+                Require(Save.IsSavingSuspended&&GameplayTimeCoordinator.IsPaused,"Rest fade does not block partial saves and movement.");
+                yield return InputChecks.Wait(()=>fade.Opacity==1f,"Rest did not fade to black.",5);
+                if(target==targets[0])
+                {
+                    var canvas=fade.GetComponentInChildren<Canvas>();
+                    var mode=canvas.renderMode; var previousCamera=canvas.worldCamera; float distance=canvas.planeDistance;
+                    try
+                    {
+                        canvas.renderMode=RenderMode.ScreenSpaceCamera;canvas.worldCamera=Camera.main;canvas.planeDistance=Camera.main.nearClipPlane+.1f;
+                        Canvas.ForceUpdateCanvases();ChapterOneArenaArtVisualChecks.Capture(Camera.main,"Logs/VeinsHealBlack.png",1280,720,1);
+                    }
+                    finally {canvas.renderMode=mode;canvas.worldCamera=previousCamera;canvas.planeDistance=distance;}
+                }
+                yield return InputChecks.Wait(()=>!fade.IsPlaying,"Rest did not fade back from black.",5);
+                Require(party.Members.All(m=>m.currentHealth==party.GetMaximumHealth(m)),"Slime did not restore HP.");
+                Require(Save.SaveNow()&&Save.LoadActiveSlot(),"Healing did not persist/reload.");
+                Require(party.Members.All(m=>m.currentHealth==party.GetMaximumHealth(m)),"Reload lost healing.");
+            }
+            PlaceForRegression(VeinsApprovedLayoutBuilder.At(58,108.5f));
+            yield return InputChecks.Delay(1.2f);
+            CaptureCreatureOverview("Logs/VeinsSlimesHealing.png",service.transform.position,6);
+            yield return VerifyInteractionRegression();
+        }
+
+        private static void CaptureCreatureOverview(string file,Vector3 centre,float range=5.5f)
+        {
+            var camera=Camera.main;var position=camera.transform.position;var rotation=camera.transform.rotation;
+            float fieldOfView=camera.fieldOfView;
+            var tick=typeof(PlayerSpritePresenter).GetMethod("LateUpdate",BindingFlags.NonPublic|BindingFlags.Instance);
+            var presenters=Object.FindObjectsByType<PlayerSpritePresenter>(FindObjectsSortMode.None);
+            try
+            {
+                camera.fieldOfView=85;
+                var offset=file.Contains("Healing")?new Vector3(range,2.3f,0):new Vector3(0,2.3f,Mathf.Min(range,5.5f));
+                camera.transform.position=centre+offset;camera.transform.LookAt(centre+Vector3.up*.4f);
+                foreach(var p in presenters)tick.Invoke(p,null);
+                ChapterOneArenaArtVisualChecks.Capture(camera,file,1280,720);
+            }
+            finally {camera.transform.SetPositionAndRotation(position,rotation);camera.fieldOfView=fieldOfView;foreach(var p in presenters)tick.Invoke(p,null);}
+        }
+
+        private static IEnumerator FinishRegressionDialogue(int choice)
+        {
+            var controller=Object.FindFirstObjectByType<DialogueController>();
+            double limit=EditorApplication.timeSinceStartup+30;
+            while(controller.ActiveDialogue!=null)
+            {
+                Require(EditorApplication.timeSinceStartup<limit,"Dialogue did not finish: "+controller.ActiveDialogue.ConversationId);
+                var blockers=(System.Collections.IEnumerable)typeof(GameSaveSession).GetField("saveBlockers",BindingFlags.NonPublic|BindingFlags.Instance).GetValue(Save);
+                string owners=string.Join(",",blockers.Cast<Object>().Select(o=>o==null?"destroyed":o.name+":"+o.GetType().Name));
+                Require(controller.LastCommitError==null,"Dialogue commit failed: "+controller.LastCommitError+"; blockers="+owners);
+                if(controller.IsWaitingForChoice)controller.SelectChoice(choice);else controller.AdvanceDialogue();
+                yield return null;
+            }
+        }
+
+        private static void PlaceForRegression(Vector3 point)
+        {
+            var body=Player.GetComponent<CharacterController>();
+            body.enabled=false;Player.transform.position=point;body.enabled=true;
+            Player.StopMotion();Physics.SyncTransforms();
+        }
+
         internal static IEnumerator Flow(bool complete,bool blobFirst=false)
         {
             yield return InputChecks.Delay(.5f);yield return FinishActivity();

@@ -109,14 +109,31 @@ namespace DiviniumShardana.Editor.Tests
                 AssertChest(pickups.Single(p => p.PickupId == kit.dryChest.pickupId), kit.dryChest.itemId, kit.dryChest.quantity, kit.dryChest.bronze);
                 var colony = encounters.Single(a => a.WorldEncounterId == "gf01_veins_colony");
                 var blob = encounters.Single(a => a.WorldEncounterId == "gf01_veins_blob");
-                Assert.That(Vector3.Distance(colony.transform.position,VeinsApprovedLayoutBuilder.At(58,119)+Vector3.up*.025f), Is.LessThan(.001f));
-                Assert.That(Vector3.Distance(root.GetComponentInChildren<VeinsColonyService>(true).transform.position,VeinsApprovedLayoutBuilder.At(53,116)), Is.LessThan(.001f));
-                Assert.That(Vector3.Distance(blob.transform.position,VeinsApprovedLayoutBuilder.At(98,117)+Vector3.up*.025f), Is.LessThan(.001f));
+                Assert.That(Vector3.Distance(colony.transform.position,VeinsApprovedLayoutBuilder.At(58,114)+Vector3.up*.025f), Is.LessThan(.001f));
+                var service = root.GetComponentInChildren<VeinsColonyService>(true);
+                Assert.That(Vector3.Distance(service.transform.position,VeinsApprovedLayoutBuilder.At(52.5f,114)), Is.LessThan(.001f));
+                Assert.That(Vector3.Distance(blob.transform.position,VeinsApprovedLayoutBuilder.At(98,114)+Vector3.up*.025f), Is.LessThan(.001f));
                 var visual = blob.transform.Find("Presenza visibile");
-                Assert.That(visual.localPosition, Is.EqualTo(new Vector3(-1.25f, 0, 0)));
+                Assert.That(visual.localPosition, Is.EqualTo(Vector3.zero));
                 float x=visual.position.x+45.5f,y=133.5f-visual.position.z;
-                Assert.That(layout.ground.Any(t => string.IsNullOrEmpty(t.water) && x>=t.x && x<t.x+t.width && y>=t.y && y<t.y+t.height), Is.True,
-                    "The actual blob visual must stand on the approved dry bank.");
+                Assert.That(layout.plan.bridges.Any(b => b.id == "F" && x>=b.box[0] && x<b.box[0]+b.box[2] && y>=b.box[1] && y<b.box[1]+b.box[3]), Is.True,
+                    "The actual blob visual must stand on the wooden bridge.");
+                var targets = root.GetComponentsInChildren<VeinsColonyInteractable>(true);
+                Assert.That(targets.Length, Is.EqualTo(2));
+                Assert.That(targets.All(t => t.Service == service && t.GetComponent<Collider>() != null), Is.True);
+                Assert.That(service.GetComponents<Collider>().All(c => !c.enabled), Is.True);
+                Assert.That((targets[0].transform.position + targets[1].transform.position) * .5f,
+                    Is.EqualTo(service.transform.position + Vector3.up * .025f));
+                var hostilePositions = colony.GetComponentsInChildren<PlayerSpritePresenter>(true).Select(p => p.transform.parent.position).OrderBy(p => p.x).ToArray();
+                Assert.That(hostilePositions, Is.EqualTo(new[] { VeinsApprovedLayoutBuilder.At(52.5f,114) + Vector3.up * .025f, VeinsApprovedLayoutBuilder.At(63.5f,114) + Vector3.up * .025f }));
+                Assert.That(encounters.All(a => new SerializedObject(a).FindProperty("idleTurnDegrees").floatValue == 0), Is.True);
+                foreach(var actor in new[]{colony,blob})
+                {
+                    var safe=(Transform)new SerializedObject(actor).FindProperty("safeReturnPoint").objectReferenceValue;
+                    Assert.That(actor.GetComponent<BoxCollider>().bounds.Contains(safe.position+Vector3.up),Is.False,"Escape must land outside the contact trigger.");
+                    float sx=safe.position.x+45.5f,sy=133.5f-safe.position.z;
+                    Assert.That(layout.ground.Any(t=>string.IsNullOrEmpty(t.water)&&sx>=t.x&&sx<t.x+t.width&&sy>=t.y&&sy<t.y+t.height),Is.True,"Escape must land on a dry bank.");
+                }
                 Assert.That(new SerializedObject(colony).FindProperty("hideWhenActivationConditionsFail").boolValue, Is.True);
                 Assert.That(encounters.Where(a => a != colony).All(a => !new SerializedObject(a).FindProperty("hideWhenActivationConditionsFail").boolValue), Is.True, "Visibility opt-in must not change patrols or other encounters.");
                 var quest = AssetDatabase.LoadAssetAtPath<QuestDefinition>("Assets/GameData/Quests/VeinsQuietWaters.asset");

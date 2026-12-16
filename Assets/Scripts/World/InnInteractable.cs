@@ -1,5 +1,6 @@
 using System;
 using DiviniumShardana.Gameplay;
+using DiviniumShardana.Party;
 using UnityEngine;
 using UnityEngine.Localization.Settings;
 
@@ -66,6 +67,15 @@ namespace DiviniumShardana.World
         }
 
         public string Interact(GameObject interactor)
+        {
+            var resolved = ResolveService();
+            if (CanInteract(interactor) && resolved.Party != null && PartyRecoveryUtility.EvaluateActiveParty(resolved.Party).NeedsRecovery &&
+                (resolved.IsFreeRestUnlocked(city) || resolved.Inventory != null && resolved.Inventory.Bronze >= city.InnRestPrice) &&
+                RestTransition.TryBegin(this, Rest)) return string.Empty;
+            return Rest();
+        }
+
+        private string Rest()
         {
             InnService resolvedService = ResolveService();
             InnRestResult result = resolvedService != null

@@ -6,6 +6,7 @@ using UnityEngine.InputSystem;
 namespace DiviniumShardana.World
 {
     // Deliberately confined to the standalone study scene, never a campaign teleport.
+    [DefaultExecutionOrder(100)]
     public sealed class TerritoryScaleStudy : MonoBehaviour
     {
         [SerializeField] private PlayerMotor player;
@@ -94,7 +95,7 @@ namespace DiviniumShardana.World
             if (distantCamera == null) return;
             distantCamera.transform.SetPositionAndRotation(studyCamera.transform.position, studyCamera.transform.rotation);
             distantCamera.fieldOfView = studyCamera.fieldOfView; distantCamera.aspect = studyCamera.aspect;
-            distantCamera.nearClipPlane = ActiveView == 0 ? 1000 : 4;
+            distantCamera.nearClipPlane = ActiveView == 0 ? 1000 : Mathf.Max(studyCamera.nearClipPlane,studyCamera.farClipPlane-2);
             distantCamera.farClipPlane = 150000;
         }
 

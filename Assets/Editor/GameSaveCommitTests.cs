@@ -264,6 +264,63 @@ namespace DiviniumShardana.Editor.Tests
             Assert.That(inventory.PendingRewards.Single().quantity, Is.EqualTo(3));
         }
 
+        [Test]
+        public void DialogueDefersEventNodesUntilTemporarySaveBlockEnds()
+        {
+            var state = root.AddComponent<DialogueSaveComponent>();
+            var controller = root.AddComponent<DialogueController>();
+            controller.Configure(null, state);
+            var dialogue = ScriptableObject.CreateInstance<DialogueAsset>();
+            assets.Add(dialogue);
+            dialogue.Configure("blocked_dialogue", DialoguePresentationMode.Standard, null, null, "end",
+                new List<DialogueNodeData> { new DialogueNodeData { nodeId = "end", type = DialogueNodeType.End,
+                    events = new List<DialogueEventData> { new DialogueEventData {
+                        type = DialogueEventType.SetVariable, key = "ready", value = "yes" } } } });
+            typeof(DialogueController).GetField("activeDialogue", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(controller, dialogue);
+            var session = root.AddComponent<GameSaveSession>();
+            typeof(GameSaveSession).GetProperty("InitializationState").SetValue(session, GameSaveInitializationState.Ready);
+            session.SuspendSaving(root);
+            var enter = typeof(DialogueController).GetMethod("EnterNode", BindingFlags.Instance | BindingFlags.NonPublic);
+            enter.Invoke(controller, new object[] { "end" });
+            controller.AdvanceDialogue();
+            Assert.That(controller.LastCommitError, Is.Null);
+            Assert.That(state.GetVariable("ready"), Is.Empty);
+            Assert.That(state.HasCompleted(dialogue.ConversationId), Is.False);
+            Assert.That(typeof(DialogueController).GetField("pendingCommitRetry", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(controller), Is.Null);
+            var pending = (Action)typeof(DialogueController).GetField("pendingSaveContext", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(controller);
+            Assert.That(pending, Is.Not.Null);
+            session.ResumeSaving(root);
+            Object.DestroyImmediate(session);
+            pending();
+            Assert.That(controller.LastCommitError, Is.Null);
+            Assert.That(state.GetVariable("ready"), Is.EqualTo("yes"));
+            Assert.That(state.HasCompleted(dialogue.ConversationId), Is.True);
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void DialogueWaitsForExternalOwnersButAllowsItsOwnStorySave(bool storyOwned)
+        {
+            var controller = root.AddComponent<DialogueController>();
+            var session = root.AddComponent<GameSaveSession>();
+            typeof(GameSaveSession).GetProperty("InitializationState").SetValue(session, GameSaveInitializationState.Ready);
+            if (storyOwned)
+                typeof(DialogueController).GetField("storyCompletion", BindingFlags.Instance | BindingFlags.NonPublic)
+                    .SetValue(controller, new Func<Func<bool>, bool>(effect => effect()));
+            var blocked = typeof(DialogueController).GetMethod("IsSaveContextBlocked", BindingFlags.Instance | BindingFlags.NonPublic);
+            session.SuspendSaving(controller);
+            Assert.That(blocked.Invoke(controller, null), Is.EqualTo(!storyOwned));
+            session.SuspendSaving(root);
+            Assert.That(blocked.Invoke(controller, null), Is.True);
+            session.ResumeSaving(root);
+            Assert.That(blocked.Invoke(controller, null), Is.EqualTo(!storyOwned));
+            session.ResumeSaving(controller);
+            Assert.That(blocked.Invoke(controller, null), Is.False);
+            session.SuspendSaving(root);
+            typeof(DialogueController).GetField("completionMessageIndex", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(controller, 0);
+            Assert.That(blocked.Invoke(controller, null), Is.False, "Already committed messages must allow a pending scene transition to finish.");
+        }
+
         [TestCase(false)]
         [TestCase(true)]
         public void CriticalPickupRetainsOverflowWhileOrdinaryPickupStaysAvailable(bool critical)

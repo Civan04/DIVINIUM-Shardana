@@ -75,12 +75,11 @@ namespace DiviniumShardana.World
                 }
                 Apply(1); staged = true; if (clutter != null) clutter.SetActive(false);
                 preparationOnlyActor?.SetActive(false);
+                yield return Fade(0, .8f);
                 Release();
                 if (!DialogueController.TryStartDialogue(dialogue, gameObject))
                 { staged = false; Apply(0); if (clutter != null) clutter.SetActive(true); }
-                else { actors?.SetActive(true); GameplayTimeCoordinator.Pause(this); }
-                yield return Fade(0, .8f);
-                GameplayTimeCoordinator.Resume(this);
+                else actors?.SetActive(true);
                 routine = null;
                 yield break;
             }

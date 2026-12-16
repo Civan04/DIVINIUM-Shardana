@@ -14,6 +14,7 @@ namespace DiviniumShardana.Gameplay
         [SerializeField, Tooltip("Enable only when this view needs sprites to lean with the camera, e.g. an overhead shot.")]
         private bool alignToCameraPitch;
         [SerializeField] private PlayerSpriteAnimationProfile animationProfile;
+        [SerializeField] private bool forceFrontFacing;
         [SerializeField] private Transform sceneMotionSource;
         [SerializeField] private Vector3 sceneFacing = Vector3.back;
         [SerializeField] private bool useUnscaledSceneTime;
@@ -61,6 +62,17 @@ namespace DiviniumShardana.Gameplay
         public PlayerSpritePose ActivePose => activePose;
         public Transform MotionRoot => motor != null ? motor.transform : sceneMotionSource != null ? sceneMotionSource : transform;
         public SpriteRenderer Renderer => spriteRenderer;
+        public bool ForceFrontFacing => forceFrontFacing;
+
+        public void ConfigureFrontFacing(bool enabled)
+        {
+            forceFrontFacing = enabled;
+            if (enabled && animationProfile != null && spriteRenderer != null)
+            {
+                spriteRenderer.sprite = animationProfile.Sample(PlayerSpriteDirection.Front, false, false, 0);
+                spriteRenderer.flipX = false;
+            }
+        }
 
         public void FaceTowards(Vector3 position)
         {
@@ -257,7 +269,7 @@ namespace DiviniumShardana.Gameplay
             }
 
             Quaternion cameraRotation = cameraTransform != null ? cameraTransform.rotation : Quaternion.identity;
-            PlayerSpriteDirection direction = cardinalFacing
+            PlayerSpriteDirection direction = forceFrontFacing || animationProfile.FrontFacing ? PlayerSpriteDirection.Front : cardinalFacing
                 ? ResolveCardinalDirection(facingDirection, cameraRotation)
                 : ResolveDirection(facingDirection, cameraRotation);
             Sprite sprite = animationProfile.Sample(direction, moving, running, animationCycle);

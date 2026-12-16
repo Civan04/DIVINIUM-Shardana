@@ -76,6 +76,7 @@ namespace DiviniumShardana.Dialogue
         private bool inputArmed;
         private bool lineComplete;
         private Action pendingCommitRetry;
+        private Action pendingSaveContext;
         private int completionMessageIndex = -1;
         public string LastCommitError { get; private set; }
         public DialogueAsset LastCompletedDialogue { get; private set; }
@@ -226,6 +227,14 @@ namespace DiviniumShardana.Dialogue
                 return;
             }
 
+            if (pendingSaveContext != null)
+            {
+                Action continuation = pendingSaveContext;
+                pendingSaveContext = null;
+                continuation();
+                return;
+            }
+
             if (!inputArmed)
             {
                 inputArmed = Time.unscaledTime >= inputAllowedAt && !IsAdvanceInputHeld();
@@ -299,7 +308,7 @@ namespace DiviniumShardana.Dialogue
         private void LateUpdate()
         {
             if (activeDialogue != null)
-                sceneView.SetAdvanceReady(!presentingBackdrop && !logOpen && !waitingForChoice &&
+                sceneView.SetAdvanceReady(!IsProgressionBlocked() && !logOpen && !waitingForChoice &&
                     (lineComplete || pendingCommitRetry != null), GameSettingsStore.ReduceMotion);
         }
 
@@ -343,6 +352,7 @@ namespace DiviniumShardana.Dialogue
             LastCompletedEndNodeId = null;
             completionMessageIndex = -1;
             pendingCommitRetry = null;
+            pendingSaveContext = null;
             LastCommitError = null;
             dialogueOwner = owner;
             currentNode = null;
@@ -505,6 +515,7 @@ namespace DiviniumShardana.Dialogue
 
         public void AdvanceDialogue()
         {
+            if (pendingSaveContext != null) return;
             // Submit and the rebound advance action can refer to the same physical control.
             if (lastAdvanceFrame == Time.frameCount) return;
             lastAdvanceFrame = Time.frameCount;
@@ -654,6 +665,12 @@ namespace DiviniumShardana.Dialogue
 
             for (int hop = 0; hop < MaximumAutomaticNodeHops; hop++)
             {
+                // An earlier event may have started a mechanism which temporarily owns the save.
+                if (IsSaveContextBlocked())
+                {
+                    pendingSaveContext = () => EnterNode(nodeId);
+                    return;
+                }
                 if (string.IsNullOrEmpty(nodeId))
                 {
                     CompleteDialogue();
@@ -960,6 +977,7 @@ namespace DiviniumShardana.Dialogue
             storyCompletionError = null;
             completionMessageIndex = -1;
             pendingCommitRetry = null;
+            pendingSaveContext = null;
             currentNode = null;
             currentLeftSpeaker = null;
             lastDisplayedSpeaker = null;
@@ -1281,11 +1299,21 @@ namespace DiviniumShardana.Dialogue
                 (storyCompletion == null || !CombatController.IsNarrativePresentationActive)) ||
                 LoadingScreen.IsLoading ||
                 CheatConsole.IsOpen ||
-                NarrativeSlideshowController.IsPlaying)
+                NarrativeSlideshowController.IsPlaying || IsSaveContextBlocked())
             {
                 return true;
             }
             return IsPresentationPaused();
+        }
+
+        private bool IsSaveContextBlocked()
+        {
+            if (completionMessageIndex >= 0) return false;
+            var session = FindFirstObjectByType<GameSaveSession>();
+            UnityEngine.Object owner = storyCompletion == null ? null :
+                CombatController.IsNarrativePresentationActive
+                    ? FindFirstObjectByType<CombatController>() : this;
+            return session != null && !session.CanCommit(owner);
         }
 
         private bool IsPresentationPaused()

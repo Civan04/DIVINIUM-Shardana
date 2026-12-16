@@ -94,6 +94,7 @@ namespace DiviniumShardana.Editor
                 AssetDatabase.CreateAsset(profile, path);
             }
             var data = new SerializedObject(profile);
+            data.FindProperty("frontFacing").boolValue = character == "Limarra" || character == "Frazigu" || character == "CasciaAperta";
             for (int i = 0; i < Directions.Length; i++)
             {
                 string direction = Directions[i];

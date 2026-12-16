@@ -13,6 +13,7 @@ using UnityEngine.UI;
 namespace DiviniumShardana.Story
 {
     [DisallowMultipleComponent]
+    [DefaultExecutionOrder(100)]
     [GameSaveRestoreOrder(GameSaveRestorePhase.Presentation, 200)]
     public sealed class ChapterOneTerritoryStage : MonoBehaviour, IGameSaveParticipant
     {
@@ -310,7 +311,7 @@ namespace DiviniumShardana.Story
             if (distantCamera == null || nearCamera == null) return;
             distantCamera.transform.SetPositionAndRotation(nearCamera.transform.position, nearCamera.transform.rotation);
             distantCamera.fieldOfView = nearCamera.fieldOfView; distantCamera.aspect = nearCamera.aspect;
-            distantCamera.nearClipPlane = 4; distantCamera.farClipPlane = 150000;
+            distantCamera.nearClipPlane = Mathf.Max(nearCamera.nearClipPlane,nearCamera.farClipPlane-2); distantCamera.farClipPlane = 150000;
         }
     }
 }

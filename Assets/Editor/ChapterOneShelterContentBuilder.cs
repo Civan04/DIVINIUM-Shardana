@@ -116,8 +116,9 @@ namespace DiviniumShardana.Editor
                 Array.Empty<string>(), Array.Empty<StoryQuestStateEffect>(), "", true, TimeOfDayPhase.Night,
                 StoryWeatherEffect.NoChange, "", "", true);
             var slide = new NarrativeSlide();
-            slide.Configure(null, new LocalizedGameText(), GameText("TXT_ND_C1_018_UI_02", "Una notte al riparo. Domani, verso Salinas."), 0.8f);
+            slide.Configure(null, new LocalizedGameText(), new LocalizedGameText(), 1.5f);
             slideshow.Configure(ClosureId, true, new[] { slide });
+            slideshow.ConfigureTimedBlackout(true);
             closure.Configure(ClosureId, GameText("gf01.shelter.evening", "Prima serata"),
                 Conditions(Condition(StoryConditionKind.StorySequenceCompleted, HabitableId),
                     Condition(StoryConditionKind.EnvironmentalInteractionCompleted, RestId),

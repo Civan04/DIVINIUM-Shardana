@@ -26,7 +26,8 @@ namespace DiviniumShardana.Editor
         [Serializable] public sealed class CommandDefinition {public string id,mount,wall;public float[] at;}
         [Serializable] public sealed class GateDefinition {public string id,kind;public float[] a,b;}
         [Serializable] public sealed class Chest {public string id;public float[] at;}
-        [Serializable] public sealed class Plan {public Room[] rooms;public CommandDefinition[] commands;public GateDefinition[] gates;public Chest[] chests;}
+        [Serializable] public sealed class Bridge {public string id;public float[] box;}
+        [Serializable] public sealed class Plan {public Room[] rooms;public CommandDefinition[] commands;public GateDefinition[] gates;public Chest[] chests;public Bridge[] bridges;}
         [Serializable] public sealed class Manifest {public int revision,surfaceRevision;public Model[] models;public Tile[] ground;public WaterZone[] water;public Barrier[] barriers;public Plan plan;}
         private static Manifest layout;
         private static Transform artRoot,logicRoot;

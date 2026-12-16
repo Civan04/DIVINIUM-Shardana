@@ -109,6 +109,13 @@ namespace DiviniumShardana.World
 
         public string Interact(GameObject interactor)
         {
+            if (CanInteract(interactor) && (PartyRecoveryUtility.EvaluateActiveParty(ResolveParty()).NeedsRecovery || !string.IsNullOrWhiteSpace(completedInteractionId)) &&
+                RestTransition.TryBegin(this, () => Rest(interactor))) return string.Empty;
+            return Rest(interactor);
+        }
+
+        private string Rest(GameObject interactor)
+        {
             PartyRosterComponent resolvedParty = ResolveParty();
             if (!CanInteract(interactor))
             {
