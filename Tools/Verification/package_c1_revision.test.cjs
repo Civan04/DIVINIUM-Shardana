@@ -37,6 +37,8 @@ test('both archives are checked without payload copies or inherited native PASS 
     assert.equal(fs.readFileSync(path.join(options.output,name),'utf8'),result.sha256+'  '+path.basename(result.archive)+'\n');
     const info=JSON.parse(fs.readFileSync(path.join(options[result.system],'BuildInfo.json')));
     assert.equal(info.verification.compilation,'PASS');assert.equal(info.verification.standaloneNewGame,undefined);
+    assert.equal(info.revision,'R38');assert.equal(info.verification.editModeTests.passed,210);
+    assert.equal(info.verification.creatureBattleFacing,'PASS');assert.deepEqual(info.knownIssues,[]);
     assert(!JSON.stringify(info).includes(os.tmpdir()));assert(!Object.keys(info.sha256).some(name=>name.includes('DoNotShip')||name.endsWith('.pdb')));
   }
   assert.throws(()=>packageRevision(options),/Explicit replacement/);

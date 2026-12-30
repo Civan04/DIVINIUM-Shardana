@@ -34,6 +34,7 @@ namespace DiviniumShardana.Gameplay
         private bool manualPoseProgress;
         private Vector3 previousScenePosition;
         private bool cardinalFacing;
+        private bool useProfileFrontFacing = true;
         private Object narrativeMotionOwner;
         private Vector3 narrativeVelocity;
 
@@ -269,7 +270,7 @@ namespace DiviniumShardana.Gameplay
             }
 
             Quaternion cameraRotation = cameraTransform != null ? cameraTransform.rotation : Quaternion.identity;
-            PlayerSpriteDirection direction = forceFrontFacing || animationProfile.FrontFacing ? PlayerSpriteDirection.Front : cardinalFacing
+            PlayerSpriteDirection direction = forceFrontFacing || useProfileFrontFacing && animationProfile.FrontFacing ? PlayerSpriteDirection.Front : cardinalFacing
                 ? ResolveCardinalDirection(facingDirection, cameraRotation)
                 : ResolveDirection(facingDirection, cameraRotation);
             Sprite sprite = animationProfile.Sample(direction, moving, running, animationCycle);
@@ -345,10 +346,12 @@ namespace DiviniumShardana.Gameplay
         }
 
         public void ConfigureSceneActor(PlayerSpriteAnimationProfile profile, Transform motionSource,
-            SpriteRenderer renderer, Transform visualRoot, Vector3 initialFacing, bool unscaledTime = false)
+            SpriteRenderer renderer, Transform visualRoot, Vector3 initialFacing, bool unscaledTime = false,
+            bool useProfileFrontFacing = true)
         {
             Configure(null, renderer, visualRoot);
             animationProfile = profile;
+            this.useProfileFrontFacing = useProfileFrontFacing;
             sceneMotionSource = motionSource;
             sceneFacing = Vector3.ProjectOnPlane(initialFacing, Vector3.up).normalized;
             if (sceneFacing.sqrMagnitude < 0.001f) sceneFacing = Vector3.back;

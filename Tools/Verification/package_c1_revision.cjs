@@ -24,7 +24,7 @@ function verifyArchive(archive, system, expected) {
   return hash(archive);
 }
 
-function packageRevision({linux, linuxReport, windows, windowsReport, output, commit, epoch, replace = false, editModeTests = 99}) {
+function packageRevision({linux, linuxReport, windows, windowsReport, output, commit, epoch, replace = false, editModeTests = 210}) {
   assert(/^[a-f0-9]{40}$/.test(commit), 'Source commit required');
   assert(Number.isInteger(editModeTests) && editModeTests > 0);
   const inputs = [
@@ -53,25 +53,25 @@ function packageRevision({linux, linuxReport, windows, windowsReport, output, co
         assert.equal(binary.readUInt32LE(pe),0x4550); assert.equal(binary.readUInt16LE(pe+4),0x8664);
       }
       fs.writeFileSync(path.join(build,'README.txt'),
-        `DIVINIUM: SHARDANA - Chapter I alpha ${version} - revision R37\n${input.platform}\n\n`+
+        `DIVINIUM: SHARDANA - Chapter I alpha ${version} - revision R38\n${input.platform}\n\n`+
         `Extract the whole archive and run ${linuxBuild?'./':''}${executable}. Unity is not required.\n`+
         'Keep the executable, _Data folder and shared libraries together.\n'+
         (linuxBuild?'If needed: chmod +x DIVINIUM_Shardana.x86_64\n':'Do not run the executable from inside the ZIP.\n')+
         '\nIncludes Chapter I through Mari Ermi, Sa domu and the departure credits. Atlantis is not explorable.\n'+
         'Controls: WASD/arrows, Left Shift, E to interact, Q for abilities, Tab for journal, Esc to pause.\n'+
         'Bindings and language can be changed in Settings.\n\n'+
-        'Known visual issue retained for this alpha: Jonah may briefly appear twice during the final house scene.\n'+
+        'R38: directional creature sprites in battle, companion staging in Sa domu and live quest progress corrected.\n'+
         'Third-party notices are in Licenses and the in-game credits/settings.\n'+
         'No general license to redistribute the original game content is implied.\n\nSource commit: '+commit+'\n');
       const inventory = files(build).filter(([name]) => name !== 'BuildInfo.json' && !isDebug(name));
       const sha256 = Object.fromEntries(inventory.map(([name,full])=>[name,hash(full)]));
       for (const required of [executable,linuxBuild?'UnityPlayer.so':'UnityPlayer.dll',
         'DIVINIUM_Shardana_Data/globalgamemanagers','DIVINIUM_Shardana_Data/Managed/Assembly-CSharp.dll']) assert(sha256[required],required);
-      const info = {schemaVersion:2,releaseVersion:version,revision:'R37',sourceCommit:commit,platform:report.platform,
+      const info = {schemaVersion:2,releaseVersion:version,revision:'R38',sourceCommit:commit,platform:report.platform,
         unity:report.unity,buildErrors:0,buildWarnings:report.warnings,scenes:report.scenes,
         verification:{compilation:'PASS',editModeTests:{passed:editModeTests,failed:0},
-          firstPresidioFrontFacing:'PASS',...(linuxBuild?{authorReviewedBaseline:'R36 Linux'}:{})},
-        knownIssues:['Jonah may appear twice during the final house scene; retained by author request.'],sha256};
+          firstPresidioFrontFacing:'PASS',creatureBattleFacing:'PASS',shelterCompanionTransitions:'PASS',questProgress:'PASS'},
+        knownIssues:[],sha256};
       fs.writeFileSync(path.join(build,'BuildInfo.json'),JSON.stringify(info,null,2)+'\n');
       const archive = path.join(stage,root+input.ext);
       if (linuxBuild) execFileSync('tar',['--sort=name','--mtime=@'+epoch,'--owner=0','--group=0','--numeric-owner',

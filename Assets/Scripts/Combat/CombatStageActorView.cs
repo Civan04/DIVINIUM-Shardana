@@ -55,8 +55,8 @@ namespace DiviniumShardana.Combat
         {
             WorldCamera = camera;
             battleProfile = profile; battleFacing = facing;
-            worldPresenter.ConfigureSceneActor(profile, transform, worldPresenter.Renderer, worldVisual, facing, true);
-            worldPresenter.Renderer.sprite = profile.Sample(profile.FrontFacing ? PlayerSpriteDirection.Front : PlayerSpritePresenter.ResolveDirection(facing, camera.transform.rotation), false, false, 0);
+            worldPresenter.ConfigureSceneActor(profile, transform, worldPresenter.Renderer, worldVisual, facing, true, useProfileFrontFacing: false);
+            worldPresenter.Renderer.sprite = profile.Sample(PlayerSpritePresenter.ResolveDirection(facing, camera.transform.rotation), false, false, 0);
             Apply(actor, null, false);
         }
 
@@ -80,7 +80,7 @@ namespace DiviniumShardana.Combat
             if (IsWorldFighter)
             {
                 transform.position = restingPosition;
-                worldPresenter.ConfigureSceneActor(battleProfile, transform, worldPresenter.Renderer, worldVisual, battleFacing, true);
+                worldPresenter.ConfigureSceneActor(battleProfile, transform, worldPresenter.Renderer, worldVisual, battleFacing, true, useProfileFrontFacing: false);
             }
             else visualAnchor.localPosition = restingPosition;
             approaching = false;

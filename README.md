@@ -51,6 +51,10 @@ confrontare il risultato con il file dei checksum Windows.
 Le [note della versione](Docs/Releases/v0.1.0-alpha.1.md) riportano contenuti,
 prove e limiti noti. È un'alfa per valutazione e playtest, non una versione finale.
 
+La revisione **R38** mantiene la stessa release e aggiorna gli sprite direzionali
+di slime, blob e Mimic in battaglia, la presenza di Jonah a Sa domu e la
+percentuale di progresso nei menu e nei salvataggi.
+
 Le build e gli archivi restano esclusi dalla cronologia Git e sono distribuiti
 come allegati delle release. Clonare il repository scarica i sorgenti, non
 un eseguibile. Le build locali correnti sono in

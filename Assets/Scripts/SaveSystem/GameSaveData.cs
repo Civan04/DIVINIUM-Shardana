@@ -177,7 +177,7 @@ namespace DiviniumShardana.SaveSystem
                 saveId = saveId,
                 sceneName = sceneName,
                 location = location,
-                progressPercent = progressPercent,
+                progressPercent = GameProgressDefinition.Resolve(quests, progressPercent),
                 playtimeSeconds = playtimeSeconds,
                 createdAtUtcTicks = createdAtUtcTicks,
                 savedAtUtcTicks = savedAtUtcTicks,

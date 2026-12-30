@@ -1,5 +1,13 @@
 # DIVINIUM: SHARDANA - Nota operativa
 
+### Revisione R38 - 30 dicembre 2026
+
+Correzioni successive alla consegna R37: sprite direzionali delle creature
+in battaglia, presenza di Jonah a Sa domu e percentuale di progresso.
+210 test EditMode mirati superati; report in
+`Docs/Production/Alpha_R38_2026_12_30.md`. Pacchetti Windows/Linux aggiornati
+sulla stessa release, senza nuove scene o contenuti dei capitoli futuri.
+
 ### Distribuzione Windows e Linux - 13 dicembre 2026
 
 Pubblicati i due pacchetti della prerelease `v0.1.0-alpha.1`, come allegati

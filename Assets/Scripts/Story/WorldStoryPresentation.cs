@@ -62,15 +62,7 @@ namespace DiviniumShardana.Story
             progress ??= FindFirstObjectByType<GameProgressSaveComponent>();
             dialogueState ??= FindFirstObjectByType<DialogueSaveComponent>();
             session ??= FindFirstObjectByType<GameSaveSession>();
-            bool pending = useConditions
-                ? !pendingConditions.IsEmpty && StoryConditionEvaluator.Evaluate(pendingConditions, StoryConditionContext.ResolveScene())
-                : progress != null && progress.HasFlag(entranceFlag) && !progress.HasFlag(handledFlag);
-            if (NarrativeSlideshowController.IsPlaying && slideshow == null)
-                slideshow = FindFirstObjectByType<NarrativeSlideshowController>();
-            bool staging = pending || (NarrativeSlideshowController.IsPlaying && slideshow != null &&
-                finalPresentation != null && slideshow.ActiveSlideshow == finalPresentation.Slideshow);
-            if (companionVisual != null) companionVisual.SetActive(staging);
-            SetHudHidden(staging);
+            bool pending = IsPending();
             if (!pending) { readyAt = -1f; ReleaseHold(); return; }
             var flow = StoryFlowController.Instance;
             if (dialogue == null || finalPresentation == null || dialogueState == null || flow == null) return;
@@ -101,6 +93,23 @@ namespace DiviniumShardana.Story
                 flow.TryBeginSequence(finalPresentation.SequenceId);
             else if (DialogueController.CanStartFromInteraction)
                 DialogueController.TryStartDialogue(dialogue, gameObject);
+        }
+
+        private bool IsPending() => useConditions
+            ? !pendingConditions.IsEmpty && StoryConditionEvaluator.Evaluate(pendingConditions, StoryConditionContext.ResolveScene())
+            : progress != null && progress.HasFlag(entranceFlag) && !progress.HasFlag(handledFlag);
+
+        private void LateUpdate()
+        {
+            if (!GameSaveSession.IsGameplayReady || LoadingScreen.IsLoading) return;
+            if (NarrativeSlideshowController.IsPlaying && slideshow == null)
+                slideshow = FindFirstObjectByType<NarrativeSlideshowController>();
+            // Completion can commit before the outgoing fade has released its actors.
+            bool staging = NarrativeSlideshowController.IsPlaying
+                ? slideshow != null && finalPresentation != null && slideshow.ActiveSlideshow == finalPresentation.Slideshow
+                : IsPending();
+            if (companionVisual != null) companionVisual.SetActive(staging);
+            SetHudHidden(staging);
         }
 
         private void ReleaseHold()

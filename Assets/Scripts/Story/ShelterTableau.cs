@@ -5,6 +5,7 @@ using UnityEngine;
 namespace DiviniumShardana.Story
 {
     // The tableau never moves the gameplay actor or its saved position.
+    [DefaultExecutionOrder(100)]
     public sealed class ShelterTableau : MonoBehaviour
     {
         [SerializeField] private GameObject eveningSignal, actors, kaelo;

@@ -63,6 +63,26 @@ namespace DiviniumShardana.Editor.Tests
             Assert.That(File.Exists(storage.GetPath(0) + ".tmp"), Is.False);
         }
 
+        [TestCase(QuestSaveState.Active, 44, 44)]
+        [TestCase(QuestSaveState.Active, 100, 99)]
+        [TestCase(QuestSaveState.Completed, 0, 100)]
+        [TestCase(QuestSaveState.NotStarted, 80, 0)]
+        public void SaveMenusResolveOldZeroProgressFromEachSlotWithoutRewritingIt(QuestSaveState state, int percent, int expected)
+        {
+            var save = GameSaveManager.CreateNewGame(0, "Chapter01_Veins", "Vene");
+            save.quests.Add(new QuestSaveData { questId = ChapterOneContentBuilder.QuestId, state = state, progressPercent = percent });
+            save.progressPercent = 0;
+            Assert.That(GameSaveManager.Save(save), Is.True);
+            string original = File.ReadAllText(storage.GetPath(0));
+            var other = GameSaveManager.CreateNewGame(1, "Chapter01_Arena", "Arena");
+            other.quests.Add(new QuestSaveData { questId = ChapterOneContentBuilder.QuestId, state = QuestSaveState.Active, progressPercent = 22 });
+            Assert.That(GameSaveManager.Save(other), Is.True);
+            Assert.That(GameSaveManager.GetMetadata(0).progressPercent, Is.EqualTo(expected));
+            Assert.That(GameSaveManager.GetMetadata(1).progressPercent, Is.EqualTo(22));
+            Assert.That(File.ReadAllText(storage.GetPath(0)), Is.EqualTo(original));
+            Assert.That(GameSaveManager.Load(0).progressPercent, Is.Zero);
+        }
+
         [Test]
         public void ConfiguredNewGameArrivalIsAlreadyPersistedInTheFirstSave()
         {

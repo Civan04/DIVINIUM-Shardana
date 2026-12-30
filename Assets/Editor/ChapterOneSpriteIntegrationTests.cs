@@ -182,6 +182,64 @@ namespace DiviniumShardana.Editor.Tests
             finally { UnityEngine.Object.DestroyImmediate(root); UnityEngine.Object.DestroyImmediate(camera); }
         }
 
+        [TestCase("Limarra", false)]
+        [TestCase("Limarra", true)]
+        [TestCase("CasciaAperta", false)]
+        [TestCase("CasciaAperta", true)]
+        [TestCase("Frazigu", false)]
+        [TestCase("Frazigu", true)]
+        [TestCase("GuardiaMaschile", false)]
+        [TestCase("GuardiaMaschile", true)]
+        public void CombatFacingIgnoresExplorationFrontLockAndSurvivesAttackReturn(string character, bool reversed)
+        {
+            var scene = EditorSceneManager.OpenPreviewScene(VeinsDungeonBuilder.ScenePath);
+            GameObject exploration = null;
+            try
+            {
+                var stage = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<CombatWorldStage>(true)).Single();
+                stage.Camera.transform.rotation = Quaternion.Euler(12, 0, 0);
+                var profile = ChapterOneSpriteIntegration.Profile(character);
+                bool frontFacing = profile.FrontFacing;
+                var facing = reversed ? Vector3.right : Vector3.left;
+                var expected = profile.Sample(reversed ? PlayerSpriteDirection.Right : PlayerSpriteDirection.Left, false, false, 0);
+                Assert.That(expected, Is.Not.Null);
+                Assert.That(expected, Is.Not.SameAs(profile.Sample(PlayerSpriteDirection.Front, false, false, 0)));
+                var definition = AssetDatabase.LoadAssetAtPath<CharacterDefinition>("Assets/GameData/Characters/kaelo.asset");
+                var stats = definition.CalculateStats(1);
+                var actor = CombatantState.CreatePartyMember("fixture.facing", 0, definition, 1, stats, stats.maxHealth, 30, 100, "");
+                var fighter = stage.EnemySlots[0];
+                var tick = typeof(PlayerSpritePresenter).GetMethod("LateUpdate", BindingFlags.NonPublic | BindingFlags.Instance);
+                typeof(PlayerSpritePresenter).GetField("targetCamera", BindingFlags.NonPublic | BindingFlags.Instance)
+                    .SetValue(fighter.worldPresenter, stage.Camera.transform);
+                fighter.ConfigureWorld(actor, profile, facing, stage.Camera);
+                Assert.That(fighter.worldPresenter.Renderer.sprite, Is.SameAs(expected), "Initial battle frame");
+                tick.Invoke(fighter.worldPresenter, null);
+                Assert.That(fighter.worldPresenter.Renderer.sprite, Is.SameAs(expected), "Idle battle frame");
+                fighter.SetApproachOffset(facing * .2f);
+                tick.Invoke(fighter.worldPresenter, null);
+                fighter.ResetApproach();
+                tick.Invoke(fighter.worldPresenter, null);
+                Assert.That(fighter.worldPresenter.Renderer.sprite, Is.SameAs(expected), "Return after attack");
+                fighter.ConfigureWorld(actor, profile, facing, stage.Camera);
+                tick.Invoke(fighter.worldPresenter, null);
+                Assert.That(fighter.worldPresenter.Renderer.sprite, Is.SameAs(expected), "Formation refresh");
+
+                exploration = JonahSpriteBuilder.CreateVisual("Exploration facing fixture", profile, null, facing, true);
+                var presenter = exploration.GetComponent<PlayerSpritePresenter>();
+                typeof(PlayerSpritePresenter).GetField("targetCamera", BindingFlags.NonPublic | BindingFlags.Instance)
+                    .SetValue(presenter, stage.Camera.transform);
+                tick.Invoke(presenter, null);
+                Assert.That(profile.FrontFacing, Is.EqualTo(frontFacing), "Do not modify shared profiles");
+                Assert.That(presenter.Renderer.sprite, Is.SameAs(frontFacing
+                    ? profile.Sample(PlayerSpriteDirection.Front, false, false, 0) : expected), "Keep exploration facing unchanged");
+            }
+            finally
+            {
+                if (exploration != null) UnityEngine.Object.DestroyImmediate(exploration);
+                EditorSceneManager.ClosePreviewScene(scene);
+            }
+        }
+
         [Test] public void FirstVeinsPresidioKeepsTheFrontIdleWithoutChangingSharedGuardProfiles()
         {
             var scene = EditorSceneManager.OpenPreviewScene(VeinsDungeonBuilder.ScenePath);

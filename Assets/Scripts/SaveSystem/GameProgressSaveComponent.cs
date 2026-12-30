@@ -67,6 +67,7 @@ namespace DiviniumShardana.SaveSystem
         [SerializeField] private string locationName = "Prologue";
         [SerializeField, Range(0, 100)] private int progressPercent;
         [SerializeField] private List<string> unlockedFlags = new List<string>();
+        private QuestLogSaveComponent questLog;
 
         public string LocationName
         {
@@ -76,7 +77,17 @@ namespace DiviniumShardana.SaveSystem
 
         public int ProgressPercent
         {
-            get => progressPercent;
+            get
+            {
+                if (questLog == null) questLog = GetComponent<QuestLogSaveComponent>();
+                if (questLog == null && gameObject.scene.IsValid())
+                    foreach (var root in gameObject.scene.GetRootGameObjects())
+                    {
+                        questLog = root.GetComponentInChildren<QuestLogSaveComponent>(true);
+                        if (questLog != null) break;
+                    }
+                return GameProgressDefinition.Resolve(questLog != null ? questLog.Quests : null, progressPercent);
+            }
             set => progressPercent = Mathf.Clamp(value, 0, 100);
         }
 
@@ -86,7 +97,7 @@ namespace DiviniumShardana.SaveSystem
         {
             NormalizeFlags();
             saveData.location = locationName;
-            saveData.progressPercent = Mathf.Clamp(progressPercent, 0, 100);
+            saveData.progressPercent = ProgressPercent;
             saveData.unlockedFlags = unlockedFlags != null ? new List<string>(unlockedFlags) : new List<string>();
         }
 
